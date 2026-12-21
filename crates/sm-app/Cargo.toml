@@ -1,0 +1,32 @@
+[package]
+name = "sm-app"
+description = "Sirona Mail's desktop window"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "sironamail"
+path = "src/main.rs"
+
+[dependencies]
+gpui-kit = "0.12.0"
+jiff = "1"
+spellbook = "0.4"
+desktop-look.workspace = true
+gpui-look.workspace = true
+sm-core.workspace = true
+sm-engine.workspace = true
+sm-html.workspace = true
+whoami = "2"
+image = { version = "0.25", default-features = false, features = ["png"] }
+chrono = { version = "0.4", default-features = false, features = ["clock", "serde"] }
+dirs = "6"
+mime_guess = "2"
+mail-parser = "0.11"
+serde = { version = "1", features = ["derive"] }
+toml = "0.9"
+
+[target.'cfg(target_os = "linux")'.dependencies]
+# Already built for GPUI's accessibility; here for the unread count on the app icon.
+zbus = "5"

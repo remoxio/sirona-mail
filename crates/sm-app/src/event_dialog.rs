@@ -1,0 +1,488 @@
+use std::rc::Rc;
+
+use chrono::{Datelike, Days, Local, NaiveDate, NaiveDateTime, NaiveTime, TimeDelta, TimeZone, Timelike};
+use gpui_kit::component::button::{Button, ButtonVariants};
+use gpui_kit::component::calendar::Date;
+use gpui_kit::component::checkbox::Checkbox;
+use gpui_kit::component::date_picker::{DatePicker, DatePickerEvent, DatePickerState};
+use gpui_kit::component::input::{Input, InputState, Textarea, TextareaState};
+use gpui_kit::component::notification::Notification;
+use gpui_kit::component::select::{Select, SelectState};
+use gpui_kit::component::time_field::{TimeField, TimeFieldEvent, TimeFieldState, TimePrecision};
+use gpui_kit::component::{ActiveTheme, IndexPath, WindowExt, h_flex, v_flex};
+use gpui_kit::prelude::FluentBuilder;
+use gpui_kit::*;
+use gpui_look::dialogs::window::{self as dialog_window, Acting, Choice, Style};
+use gpui_look::dialogs::{Role, responses};
+use sm_core::{Calendar, CalendarEvent, Repeat};
+use sm_engine::Command;
+
+use crate::MailWindow;
+
+const LABEL: f32 = 80.;
+
+const REPEATS: [(Repeat, &str); 7] = [
+    (Repeat::Never, "Never"),
+    (Repeat::Daily, "Every day"),
+    (Repeat::Weekdays, "Every weekday"),
+    (Repeat::Weekly, "Every week"),
+    (Repeat::Monthly, "Every month"),
+    (Repeat::Yearly, "Every year"),
+    (Repeat::Other, "As it is"),
+];
+
+const REMINDERS: [(Option<i64>, &str); 11] = [
+    (None, "None"),
+    (Some(0), "At the start"),
+    (Some(5), "5 minutes before"),
+    (Some(10), "10 minutes before"),
+    (Some(15), "15 minutes before"),
+    (Some(30), "30 minutes before"),
+    (Some(60), "1 hour before"),
+    (Some(120), "2 hours before"),
+    (Some(1440), "1 day before"),
+    (Some(2880), "2 days before"),
+    (Some(10080), "1 week before"),
+];
+
+pub fn repeat_name(repeat: Repeat) -> &'static str {
+    match repeat {
+        Repeat::Other => "Repeats",
+        _ => REPEATS.iter().find(|(known, _)| *known == repeat).map_or("Repeats", |(_, name)| name),
+    }
+}
+
+fn local(time: i64) -> NaiveDateTime {
+    Local.timestamp_opt(time, 0).earliest().map(|time| time.naive_local()).unwrap_or_default()
+}
+
+fn instant(time: NaiveDateTime) -> Option<i64> {
+    Local.from_local_datetime(&time).earliest().map(|time| time.timestamp())
+}
+
+impl MailWindow {
+    // For an event of a series: this one or all of them, then edited or deleted.
+    pub fn change_event(&mut self, event: CalendarEvent, delete: bool, parent: &mut Window, cx: &mut Context<Self>) {
+        if !event.repeats() {
+            return match delete {
+                true => self.ask_delete_event(event, parent, cx),
+                false => self.edit_event(Some(event.clone()), event, false, parent, cx),
+            };
+        }
+        let (account, mail) = (self.selected.0, cx.weak_entity());
+        let choice = move |series: bool| -> Acting {
+            let (mail, event) = (mail.clone(), event.clone());
+            Rc::new(move |window, cx| {
+                let event = event.clone();
+                let _ = mail.update(cx, |mail, cx| match delete {
+                    true => mail.engine.send(account, Command::DeleteEvent(event, series)),
+                    false => mail.edit_event(Some(event.clone()), event, series, window, cx),
+                });
+            })
+        };
+        let (title, verb, style) = match delete {
+            true => ("Delete a repeating event", "Delete", Style::Danger),
+            false => ("Edit a repeating event", "Change", Style::Outline),
+        };
+        series_choice(title, verb, style, choice(false), choice(true), parent, cx);
+    }
+
+    // Dragged on the grid: saved as is, or for a series once it is said for which events.
+    pub fn move_event(
+        &mut self,
+        before: CalendarEvent,
+        after: CalendarEvent,
+        parent: &mut Window,
+        cx: &mut Context<Self>,
+    ) {
+        let account = self.selected.0;
+        if !before.repeats() {
+            return self.engine.send(account, Command::SaveEvent(Some(before), after, false));
+        }
+        let mail = cx.weak_entity();
+        let choice = move |series: bool| -> Acting {
+            let (mail, before, after) = (mail.clone(), before.clone(), after.clone());
+            Rc::new(move |_, cx| {
+                let save = Command::SaveEvent(Some(before.clone()), after.clone(), series);
+                let _ = mail.update(cx, |mail, _| mail.engine.send(account, save));
+            })
+        };
+        series_choice("Move a repeating event", "Move", Style::Outline, choice(false), choice(true), parent, cx);
+    }
+
+    // A new event when `before` is none; `event` gives its calendar and times.
+    pub fn edit_event(
+        &mut self,
+        before: Option<CalendarEvent>,
+        event: CalendarEvent,
+        series: bool,
+        parent: &mut Window,
+        cx: &mut Context<Self>,
+    ) {
+        let account = self.selected.0;
+        let writable = self.calendars.get(&account).into_iter().flatten().filter(|calendar| calendar.writable);
+        let calendars: Vec<Calendar> = writable.cloned().collect();
+        if calendars.is_empty() {
+            let note = Notification::warning("This account has no calendar that events can be added to.");
+            return parent.push_notification(note, cx);
+        }
+        let title = match &before {
+            None => "New event",
+            Some(before) if !before.repeats() => "Edit event",
+            Some(_) if series => "Edit all events",
+            Some(_) => "Edit this event",
+        };
+        let mail = cx.weak_entity();
+        let build = move |_, window: &mut Window, cx: &mut App| {
+            cx.new(|cx| EventDialog::new(mail, account, calendars, before, event, series, window, cx))
+        };
+        let save = |view: &Entity<EventDialog>, window: &mut Window, cx: &mut App| {
+            view.update(cx, |this, cx| this.save(window, cx));
+            false
+        };
+        dialog_window::show(title.into(), size(px(520.), px(600.)), parent, cx, build, save);
+    }
+
+    // Until `end`, or for an hour or the day.
+    pub fn new_event_at(
+        &mut self,
+        start: i64,
+        end: Option<i64>,
+        all_day: bool,
+        window: &mut Window,
+        cx: &mut Context<Self>,
+    ) {
+        let Some(calendars) = self.calendars.get(&self.selected.0) else {
+            return window.push_notification(Notification::info("The calendars are still loading."), cx);
+        };
+        let writable = || calendars.iter().filter(|calendar| calendar.writable);
+        let shown = writable().find(|calendar| !self.hidden.contains(&calendar.id));
+        let calendar = shown.or_else(|| writable().next()).map(|calendar| calendar.id.clone()).unwrap_or_default();
+        let end = end.unwrap_or(match all_day {
+            true => instant(local(start) + Days::new(1)).unwrap_or(start + 86_400),
+            false => start + 3600,
+        });
+        // As Outlook: new timed events remind a quarter of an hour ahead.
+        let reminder = (!all_day).then_some(15);
+        let event = CalendarEvent { calendar, start, end, all_day, reminder, ..CalendarEvent::default() };
+        self.edit_event(None, event, false, window, cx);
+    }
+
+    pub fn ask_delete_event(&mut self, event: CalendarEvent, parent: &mut Window, cx: &mut Context<Self>) {
+        let (account, mail) = (self.selected.0, cx.weak_entity());
+        let title = match event.title.trim() {
+            "" => "Delete this event?".to_string(),
+            title => format!("Delete {title}?"),
+        };
+        let text = "It is deleted from the calendar on the server.".to_string();
+        dialog_window::question(title, text, "Delete".into(), true, parent, cx, move |_, cx| {
+            let event = event.clone();
+            let _ = mail.update(cx, |mail, _| mail.engine.send(account, Command::DeleteEvent(event, false)));
+        });
+    }
+}
+
+fn series_choice(title: &str, verb: &str, style: Style, this: Acting, all: Acting, parent: &mut Window, cx: &mut App) {
+    let choices = vec![
+        Choice { label: "This event".into(), style, run: this },
+        Choice { label: "All events".into(), style, run: all },
+        Choice { label: "Cancel".into(), style: Style::Outline, run: Rc::new(|_, _| {}) },
+    ];
+    let text = format!("{verb} only this event, or every event of the series?");
+    dialog_window::choose(title.into(), None, text, choices, px(460.), parent, cx);
+}
+
+type Picker = Entity<SelectState<Vec<SharedString>>>;
+
+pub struct EventDialog {
+    mail: WeakEntity<MailWindow>,
+    account: usize,
+    calendars: Vec<Calendar>,
+    before: Option<CalendarEvent>,
+    // Keeps what the dialog doesn't show.
+    event: CalendarEvent,
+    series: bool,
+    title: Entity<InputState>,
+    calendar: Picker,
+    // None for one event of a series: it keeps the series' rule.
+    repeat: Option<(Vec<Repeat>, Picker)>,
+    reminder: (Vec<Option<i64>>, Picker),
+    all_day: bool,
+    start_day: Entity<DatePickerState>,
+    start_time: Entity<TimeFieldState>,
+    end_day: Entity<DatePickerState>,
+    end_time: Entity<TimeFieldState>,
+    // Moving the start moves the end with it.
+    length: TimeDelta,
+    location: Entity<InputState>,
+    notes: Entity<TextareaState>,
+    problem: Option<SharedString>,
+    _subscriptions: Vec<Subscription>,
+}
+
+// GPUI Kit's fields take jiff's dates and times; the app keeps chrono's.
+pub(crate) fn kit_date(day: NaiveDate) -> jiff::civil::Date {
+    jiff::civil::date(day.year() as i16, day.month() as i8, day.day() as i8)
+}
+
+pub(crate) fn picked(picker: &Entity<DatePickerState>, cx: &App) -> Option<NaiveDate> {
+    match picker.read(cx).date() {
+        Date::Single(day) => {
+            day.and_then(|day| NaiveDate::from_ymd_opt(day.year().into(), day.month() as u32, day.day() as u32))
+        }
+        Date::Range(..) => None,
+    }
+}
+
+fn kit_time(at: NaiveTime) -> jiff::civil::Time {
+    jiff::civil::time(at.hour() as i8, at.minute() as i8, at.second() as i8, 0)
+}
+
+fn field_time(field: &Entity<TimeFieldState>, cx: &App) -> NaiveTime {
+    let at = field.read(cx).time();
+    NaiveTime::from_hms_opt(at.hour() as u32, at.minute() as u32, at.second() as u32).unwrap_or(NaiveTime::MIN)
+}
+
+impl EventDialog {
+    #[allow(clippy::too_many_arguments)]
+    fn new(
+        mail: WeakEntity<MailWindow>,
+        account: usize,
+        calendars: Vec<Calendar>,
+        before: Option<CalendarEvent>,
+        event: CalendarEvent,
+        series: bool,
+        window: &mut Window,
+        cx: &mut Context<Self>,
+    ) -> Self {
+        let (start, end) = (local(event.start), local(event.end));
+        // An all-day event ends at the next midnight; the dialog shows its last day.
+        let last = if event.all_day { local(event.end - 1).date() } else { end.date() };
+        let day = |date: NaiveDate, window: &mut Window, cx: &mut Context<Self>| {
+            cx.new(|cx| {
+                let mut picker = DatePickerState::new(window, cx).first_day_of_week(jiff::civil::Weekday::Monday);
+                picker.set_date(Date::Single(Some(kit_date(date))), window, cx);
+                picker
+            })
+        };
+        let time = |at: NaiveTime, window: &mut Window, cx: &mut Context<Self>| {
+            cx.new(|cx| {
+                let mut field = TimeFieldState::new(window, cx).precision(TimePrecision::Minute);
+                field.set_time(kit_time(at), window, cx);
+                field
+            })
+        };
+        let (start_day, start_time) = (day(start.date(), window, cx), time(start.time(), window, cx));
+        let (end_day, end_time) = (day(last, window, cx), time(end.time(), window, cx));
+        let chosen = calendars.iter().position(|calendar| calendar.id == event.calendar).unwrap_or(0);
+        let names: Vec<SharedString> = calendars.iter().map(|calendar| calendar.name.clone().into()).collect();
+        let calendar = cx.new(|cx| SelectState::new(names, Some(IndexPath::new(chosen)), window, cx));
+        let one_of_series = before.as_ref().is_some_and(|before| before.repeats() && !series);
+        let repeat = (!one_of_series).then(|| {
+            let offered =
+                REPEATS.iter().filter(|(repeat, _)| *repeat != Repeat::Other || event.repeat == Repeat::Other);
+            let (offered, names): (Vec<Repeat>, Vec<SharedString>) =
+                offered.map(|(repeat, name)| (*repeat, SharedString::from(*name))).unzip();
+            let chosen = offered.iter().position(|repeat| *repeat == event.repeat).unwrap_or(0);
+            (offered, cx.new(|cx| SelectState::new(names, Some(IndexPath::new(chosen)), window, cx)))
+        });
+        // One set elsewhere and not offered here keeps its own line.
+        let mut offered: Vec<(Option<i64>, SharedString)> =
+            REMINDERS.iter().map(|(minutes, name)| (*minutes, SharedString::from(*name))).collect();
+        if !offered.iter().any(|(minutes, _)| *minutes == event.reminder) {
+            offered.push((event.reminder, format!("{} minutes before", event.reminder.unwrap_or_default()).into()));
+        }
+        let chosen = offered.iter().position(|(minutes, _)| *minutes == event.reminder).unwrap_or(0);
+        let (offered, names): (Vec<Option<i64>>, Vec<SharedString>) = offered.into_iter().unzip();
+        let reminder = (offered, cx.new(|cx| SelectState::new(names, Some(IndexPath::new(chosen)), window, cx)));
+        let text = |value: &str, window: &mut Window, cx: &mut Context<Self>| {
+            let value = value.to_string();
+            cx.new(|cx| InputState::new(window, cx).default_value(value))
+        };
+        let (title, location) = (text(&event.title, window, cx), text(&event.location, window, cx));
+        let notes = cx.new(|cx| TextareaState::new(window, cx));
+        notes.update(cx, |notes, cx| notes.set_value(event.notes.clone(), window, cx));
+        title.update(cx, |input, cx| input.focus(window, cx));
+        let _subscriptions = vec![
+            cx.subscribe_in(&start_day, window, |this, _, _: &DatePickerEvent, window, cx| {
+                this.start_moved(window, cx)
+            }),
+            cx.subscribe_in(&start_time, window, |this, _, _: &TimeFieldEvent, window, cx| {
+                this.start_moved(window, cx)
+            }),
+            cx.subscribe_in(&end_day, window, |this, _, _: &DatePickerEvent, _, cx| this.end_moved(cx)),
+            cx.subscribe_in(&end_time, window, |this, _, _: &TimeFieldEvent, _, cx| this.end_moved(cx)),
+        ];
+        let mut dialog = Self {
+            mail,
+            account,
+            calendars,
+            all_day: event.all_day,
+            before,
+            event,
+            series,
+            title,
+            calendar,
+            repeat,
+            reminder,
+            start_day,
+            start_time,
+            end_day,
+            end_time,
+            length: TimeDelta::zero(),
+            location,
+            notes,
+            problem: None,
+            _subscriptions,
+        };
+        dialog.end_moved(cx);
+        dialog
+    }
+
+    fn start(&self, cx: &App) -> Option<NaiveDateTime> {
+        let time = if self.all_day { NaiveTime::MIN } else { field_time(&self.start_time, cx) };
+        Some(picked(&self.start_day, cx)?.and_time(time))
+    }
+
+    fn end(&self, cx: &App) -> Option<NaiveDateTime> {
+        match self.all_day {
+            true => Some((picked(&self.end_day, cx)? + Days::new(1)).and_time(NaiveTime::MIN)),
+            false => Some(picked(&self.end_day, cx)?.and_time(field_time(&self.end_time, cx))),
+        }
+    }
+
+    fn end_moved(&mut self, cx: &mut Context<Self>) {
+        if let (Some(start), Some(end)) = (self.start(cx), self.end(cx)) {
+            self.length = end - start;
+        }
+        cx.notify();
+    }
+
+    fn start_moved(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        let Some(end) = self.start(cx).map(|start| start + self.length) else { return };
+        let last = if self.all_day { end - Days::new(1) } else { end };
+        self.end_day.update(cx, |picker, cx| picker.set_date(Date::Single(Some(kit_date(last.date()))), window, cx));
+        if !self.all_day {
+            self.end_time.update(cx, |field, cx| field.set_time(kit_time(end.time()), window, cx));
+        }
+        cx.notify();
+    }
+
+    fn set_all_day(&mut self, all_day: bool, cx: &mut Context<Self>) {
+        self.all_day = all_day;
+        self.end_moved(cx);
+    }
+
+    fn save(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        let (start, end) = (self.start(cx).and_then(instant), self.end(cx).and_then(instant));
+        let (Some(start), Some(end)) = (start, end) else {
+            self.problem = Some("Pick the days.".into());
+            return cx.notify();
+        };
+        if end <= start {
+            self.problem = Some("The end comes before the start.".into());
+            return cx.notify();
+        }
+        let chosen = self.calendar.read(cx).selected_index(cx).map_or(0, |index| index.row);
+        let event = CalendarEvent {
+            calendar: self.calendars.get(chosen).map_or(self.event.calendar.clone(), |calendar| calendar.id.clone()),
+            title: self.title.read(cx).value().trim().to_string(),
+            location: self.location.read(cx).value().trim().to_string(),
+            notes: self.notes.read(cx).value().to_string(),
+            start,
+            end,
+            all_day: self.all_day,
+            repeat: self.repeat.as_ref().map_or(self.event.repeat, |(offered, select)| {
+                let chosen = select.read(cx).selected_index(cx).map_or(0, |index| index.row);
+                offered.get(chosen).copied().unwrap_or(self.event.repeat)
+            }),
+            reminder: {
+                let (offered, select) = &self.reminder;
+                let chosen = select.read(cx).selected_index(cx).map_or(0, |index| index.row);
+                offered.get(chosen).copied().unwrap_or(self.event.reminder)
+            },
+            ..self.event.clone()
+        };
+        if self.before.as_ref() != Some(&event) {
+            let (account, before, series) = (self.account, self.before.clone(), self.series);
+            let save = Command::SaveEvent(before, event, series);
+            let sent = self.mail.update(cx, |mail, _| mail.engine.send(account, save));
+            if sent.is_err() {
+                self.problem = Some("The main window is closed.".into());
+                return cx.notify();
+            }
+        }
+        dialog_window::close(window, cx);
+    }
+}
+
+fn row(label: &'static str, content: impl IntoElement) -> Div {
+    h_flex().gap_3().child(div().w(px(LABEL)).flex_none().child(label)).child(div().flex_1().min_w_0().child(content))
+}
+
+impl Render for EventDialog {
+    fn render(&mut self, _: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
+        let when = |day: &Entity<DatePickerState>, time: &Entity<TimeFieldState>| {
+            h_flex()
+                .gap_2()
+                .child(div().w(px(180.)).child(DatePicker::new(day)))
+                .when(!self.all_day, |row| row.child(div().w(px(90.)).child(TimeField::new(time))))
+        };
+        v_flex()
+            .size_full()
+            .p_4()
+            .gap_3()
+            .text_sm()
+            .child(row("Title", Input::new(&self.title)))
+            // One event of a series stays with it.
+            .child(row("Calendar", Select::new(&self.calendar).disabled(self.repeat.is_none())))
+            .child(row(
+                "",
+                Checkbox::new("event-all-day")
+                    .label("All day")
+                    .checked(self.all_day)
+                    .on_click(cx.listener(|this, checked: &bool, _, cx| this.set_all_day(*checked, cx))),
+            ))
+            .child(row("Start", when(&self.start_day, &self.start_time)))
+            .child(row("End", when(&self.end_day, &self.end_time)))
+            .children(
+                self.repeat.as_ref().map(|(_, select)| row("Repeat", div().w(px(180.)).child(Select::new(select)))),
+            )
+            .child(row("Reminder", div().w(px(180.)).child(Select::new(&self.reminder.1))))
+            .child(row("Place", Input::new(&self.location)))
+            .child(
+                h_flex()
+                    .items_start()
+                    .gap_3()
+                    .child(div().w(px(LABEL)).flex_none().pt_1().child("Notes"))
+                    .child(div().flex_1().min_w_0().h(px(140.)).child(Textarea::new(&self.notes).h_full())),
+            )
+            .children(
+                self.problem
+                    .clone()
+                    .map(|problem| row("", div().text_color(cx.theme().danger).whitespace_normal().child(problem))),
+            )
+            .child(div().flex_1())
+            .child(responses(
+                cx,
+                [
+                    (
+                        Role::Main,
+                        Button::new("event-save")
+                            .primary()
+                            .label("Save")
+                            .min_w(px(80.))
+                            .on_click(cx.listener(|this, _, window, cx| this.save(window, cx))),
+                    ),
+                    (
+                        Role::Dismiss,
+                        Button::new("event-cancel")
+                            .outline()
+                            .label("Cancel")
+                            .min_w(px(80.))
+                            .on_click(|_, window, cx| dialog_window::close(window, cx)),
+                    ),
+                ],
+            ))
+    }
+}

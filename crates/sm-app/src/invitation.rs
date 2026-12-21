@@ -1,0 +1,167 @@
+// Meeting mail (iMIP): the event and Accept / Tentative / Decline; a cancellation's Remove.
+use gpui_kit::assets::IconName;
+use gpui_kit::component::button::{Button, ButtonVariants};
+use gpui_kit::component::notification::Notification;
+use gpui_kit::component::{ActiveTheme, Disableable, Icon, Sizable, StyledExt, WindowExt, h_flex, v_flex};
+use gpui_kit::prelude::FluentBuilder;
+use gpui_kit::*;
+use sm_core::{Mailbox, Outgoing, Reply, ics_uid};
+use sm_engine::{Command, Invitation};
+
+use crate::{MailWindow, calendar_view};
+
+const ANSWERS: [(Reply, &str, &str); 3] = [
+    (Reply::Accepted, "Accept", "accepted"),
+    (Reply::Tentative, "Tentative", "tentatively accepted"),
+    (Reply::Declined, "Decline", "declined"),
+];
+
+fn said(answer: Reply) -> &'static str {
+    ANSWERS.iter().find(|(known, ..)| *known == answer).map_or("answered", |(.., said)| said)
+}
+
+impl MailWindow {
+    fn me(&self, account: usize) -> Mailbox {
+        let address = self.accounts[account].address.clone();
+        let config = self.configs.iter().find(|config| config.address == address);
+        let name = config.and_then(|config| config.sender.clone()).unwrap_or_default();
+        Mailbox { name, address }
+    }
+
+    pub fn invitation_card(&self, account: usize, text: &str, cx: &mut Context<Self>) -> Option<AnyElement> {
+        let Invitation { method, uid, event } = sm_engine::invitation(text)?;
+        let theme = cx.theme();
+        let (muted, border) = (theme.muted_foreground, theme.border);
+        let place = Some(event.location.clone()).filter(|place| !place.is_empty());
+        let organizer = event.organizer.as_ref().map(|organizer| match organizer.name.is_empty() {
+            true => organizer.address.clone(),
+            false => organizer.name.clone(),
+        });
+        let state = self.answers.get(&uid).copied();
+        let line = |text: String| div().text_xs().text_color(muted).child(text);
+        let mut actions = h_flex().gap_2().flex_wrap();
+        let note = match method.as_str() {
+            "REQUEST" => {
+                for (answer, label, _) in ANSWERS {
+                    let text = text.to_string();
+                    let chosen = state.is_some_and(|(given, _)| given == Some(answer));
+                    let button = Button::new(label).small().label(label).disabled(state.is_some_and(|(_, done)| !done));
+                    let button = if chosen { button.primary() } else { button.outline() };
+                    actions = actions.child(button.on_click(cx.listener(move |this, _, _, cx| {
+                        this.answer_invitation(account, text.clone(), Some(answer), cx)
+                    })));
+                }
+                match state {
+                    Some((Some(answer), true)) => Some(format!("You {}.", said(answer))),
+                    Some((_, false)) => Some("Answering…".into()),
+                    _ => None,
+                }
+            }
+            "CANCEL" => {
+                let text = text.to_string();
+                let done = state.is_some_and(|(_, done)| done);
+                actions = actions.child(
+                    Button::new("invitation-remove")
+                        .small()
+                        .outline()
+                        .label("Remove from calendar")
+                        .disabled(state.is_some())
+                        .on_click(
+                            cx.listener(move |this, _, _, cx| this.answer_invitation(account, text.clone(), None, cx)),
+                        ),
+                );
+                Some(if done { "Removed from your calendar." } else { "This event was cancelled." }.into())
+            }
+            "REPLY" => event.attendees.first().map(|attendee| {
+                let who = match attendee.mailbox.name.is_empty() {
+                    true => attendee.mailbox.address.clone(),
+                    false => attendee.mailbox.name.clone(),
+                };
+                match attendee.reply {
+                    Reply::Waiting => format!("{who} answered."),
+                    reply => format!("{who} {}.", said(reply)),
+                }
+            }),
+            _ => None,
+        };
+        let title = if event.title.is_empty() { "(No title)".to_string() } else { event.title.clone() };
+        Some(
+            h_flex()
+                .items_start()
+                .gap_3()
+                .p_3()
+                .border_1()
+                .border_color(border)
+                .rounded(px(6.))
+                .child(Icon::new(IconName::Calendar).text_color(muted))
+                .child(
+                    v_flex()
+                        .flex_1()
+                        .min_w_0()
+                        .gap_1()
+                        .child(div().text_sm().font_semibold().child(title))
+                        .child(line(calendar_view::when(&event)))
+                        .children(place.map(line))
+                        .children(organizer.filter(|_| method != "REPLY").map(|who| line(format!("Organizer: {who}"))))
+                        .children(note.map(|note| div().pt_1().text_sm().child(note)))
+                        .when(method == "REQUEST" || method == "CANCEL", |card| {
+                            card.child(div().pt_1().child(actions))
+                        }),
+                )
+                .into_any_element(),
+        )
+    }
+
+    fn answer_invitation(&mut self, account: usize, text: String, answer: Option<Reply>, cx: &mut Context<Self>) {
+        let Some(uid) = ics_uid(&text) else { return };
+        self.answers.insert(uid, (answer, false));
+        let me = self.me(account);
+        self.engine.send(account, Command::AnswerInvitation(text, answer, me));
+        cx.notify();
+    }
+
+    pub fn answered(
+        &mut self,
+        account: usize,
+        text: String,
+        answer: Option<Reply>,
+        result: Result<bool, String>,
+        window: &mut Window,
+        cx: &mut Context<Self>,
+    ) {
+        let Some(uid) = ics_uid(&text) else { return };
+        let mail = match result {
+            Ok(mail) => mail,
+            Err(reason) => {
+                self.answers.remove(&uid);
+                let note = Notification::error(format!("The invitation was not answered: {reason}"));
+                return window.push_notification(note, cx);
+            }
+        };
+        self.answers.insert(uid, (answer, true));
+        self.events.retain(|(at, ..), _| *at != account);
+        if account == self.selected.0 {
+            self.load(true);
+        }
+        let (Some(answer), true) = (answer, mail) else { return };
+        let Some(invitation) = sm_engine::invitation(&text) else { return };
+        let Some(organizer) = invitation.event.organizer.clone() else { return };
+        let me = self.me(account);
+        let who = if me.name.is_empty() { me.address.clone() } else { me.name.clone() };
+        let subject = match answer {
+            Reply::Accepted => "Accepted",
+            Reply::Tentative => "Tentative",
+            _ => "Declined",
+        };
+        let reply = Outgoing {
+            from: me.clone(),
+            to: vec![organizer],
+            subject: format!("{subject}: {}", invitation.event.title),
+            text: format!("{who} has {} the invitation.", said(answer)),
+            calendar: sm_engine::reply_text(&text, answer, &me),
+            ..Outgoing::default()
+        };
+        self.composed += 1;
+        self.engine.send(account, Command::Send(self.composed, reply));
+    }
+}

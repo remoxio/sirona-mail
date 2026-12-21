@@ -1,0 +1,480 @@
+use std::fmt;
+use std::future::Future;
+use std::path::PathBuf;
+use std::sync::OnceLock;
+use std::time::{Duration, Instant};
+
+// Step timings on stderr when SIRONAMAIL_TIMING is set.
+pub async fn timed<T>(what: impl FnOnce() -> String, work: impl Future<Output = T>) -> T {
+    static ON: OnceLock<bool> = OnceLock::new();
+    if !*ON.get_or_init(|| std::env::var_os("SIRONAMAIL_TIMING").is_some()) {
+        return work.await;
+    }
+    let start = Instant::now();
+    let result = work.await;
+    eprintln!("{:>6} ms  {}", start.elapsed().as_millis(), what());
+    result
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum FolderRole {
+    Inbox,
+    Drafts,
+    Sent,
+    Archive,
+    Junk,
+    Trash,
+    All,
+    Flagged,
+    Important,
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct Folder {
+    pub id: String,
+    pub name: String,
+    pub role: Option<FolderRole>,
+    pub unread: u32,
+    pub total: u32,
+    pub children: Vec<Folder>,
+}
+
+#[derive(Clone, Debug)]
+pub struct Account {
+    pub name: String,
+    pub address: String,
+    pub color: u32,
+    pub icon: String,
+    pub folders: Vec<Folder>,
+}
+
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct MessageSummary {
+    // IMAP UID in decimal, or Graph/EWS item id.
+    pub id: String,
+    pub from: String,
+    pub subject: String,
+    pub date: i64,
+    pub preview: String,
+    pub unread: bool,
+    pub flagged: bool,
+}
+
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct MessageBody {
+    pub text: String,
+    pub html: Option<String>,
+    pub attachments: Vec<Attachment>,
+    pub headers: Headers,
+    // The iCalendar text of an invitation, reply or cancellation (iMIP).
+    pub invitation: Option<String>,
+}
+
+// What a reply needs from the original.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct Headers {
+    pub from: Vec<Mailbox>,
+    pub reply_to: Vec<Mailbox>,
+    pub to: Vec<Mailbox>,
+    pub cc: Vec<Mailbox>,
+    // Without angle brackets.
+    pub message_id: String,
+    pub references: Vec<String>,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub enum Respond {
+    Reply,
+    ReplyAll,
+    Forward,
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct Original {
+    pub respond: Respond,
+    pub folder: String,
+    pub id: String,
+    pub message_id: String,
+    pub references: Vec<String>,
+    // Forwarded parts the user kept.
+    pub attachments: Vec<Attachment>,
+}
+
+impl MessageBody {
+    pub fn plain(text: impl Into<String>) -> Self {
+        Self { text: text.into(), ..Self::default() }
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct Attachment {
+    // IMAP section ("2.1") or Graph attachment id.
+    pub id: String,
+    pub name: String,
+    pub mime: String,
+    pub size: u64,
+}
+
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct Mailbox {
+    pub name: String,
+    pub address: String,
+}
+
+// Err holds the first invalid entry.
+pub fn parse_addresses(text: &str) -> std::result::Result<Vec<Mailbox>, String> {
+    let mut entries = vec![String::new()];
+    let mut quoted = false;
+    for c in text.chars() {
+        match c {
+            ',' | ';' if !quoted => entries.push(String::new()),
+            _ => {
+                quoted ^= c == '"';
+                entries.last_mut().expect("starts with one").push(c);
+            }
+        }
+    }
+    let entries = entries.iter().map(|entry| entry.trim()).filter(|entry| !entry.is_empty());
+    entries
+        .map(|entry| {
+            let (name, address) = match entry.rsplit_once('<') {
+                Some((name, rest)) => (name.trim().trim_matches('"').trim(), rest.strip_suffix('>').unwrap_or("")),
+                None => ("", entry),
+            };
+            let address = address.trim();
+            let valid =
+                address.rsplit_once('@').is_some_and(|(local, domain)| {
+                    !local.is_empty() && !domain.is_empty() && !domain.starts_with('.') && !domain.ends_with('.')
+                }) && !address.chars().any(|c| c.is_whitespace() || c.is_control() || "<>()[],;:\"\\".contains(c));
+            match valid {
+                true => Ok(Mailbox { name: name.to_string(), address: address.to_string() }),
+                false => Err(entry.to_string()),
+            }
+        })
+        .collect()
+}
+
+// Files are read at send time.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct Outgoing {
+    pub from: Mailbox,
+    pub to: Vec<Mailbox>,
+    pub cc: Vec<Mailbox>,
+    pub bcc: Vec<Mailbox>,
+    pub subject: String,
+    pub text: String,
+    pub files: Vec<PathBuf>,
+    pub original: Option<Original>,
+    // An iMIP reply sent beside the text.
+    pub calendar: Option<String>,
+    // Its copy in Drafts, replaced when saved again and removed once sent.
+    pub draft: Option<String>,
+}
+
+impl Outgoing {
+    pub fn recipients(&self) -> impl Iterator<Item = &Mailbox> {
+        self.to.iter().chain(&self.cc).chain(&self.bcc)
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct NewAttachment {
+    pub name: String,
+    pub mime: String,
+    pub data: Vec<u8>,
+}
+
+// Microsoft Graph's calendar colours, by its names; offered for every account's calendars.
+pub const CALENDAR_COLORS: [(&str, u32); 9] = [
+    ("lightBlue", 0x4F9AE0),
+    ("lightGreen", 0x5CB85C),
+    ("lightOrange", 0xF0A04B),
+    ("lightGray", 0x9E9E9E),
+    ("lightYellow", 0xE5C02F),
+    ("lightTeal", 0x3CB4B4),
+    ("lightPink", 0xE36DA8),
+    ("lightBrown", 0xA67C52),
+    ("lightRed", 0xE05252),
+];
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct Calendar {
+    pub id: String,
+    pub name: String,
+    pub color: Option<u32>,
+    pub writable: bool,
+}
+
+#[derive(Clone, Copy, Debug, Default, PartialEq)]
+pub enum Reply {
+    #[default]
+    Waiting,
+    Accepted,
+    Tentative,
+    Declined,
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct Attendee {
+    pub mailbox: Mailbox,
+    pub reply: Reply,
+}
+
+#[derive(Clone, Copy, Debug, Default, PartialEq)]
+pub enum Repeat {
+    #[default]
+    Never,
+    Daily,
+    Weekdays,
+    Weekly,
+    Monthly,
+    Yearly,
+    // A rule not shown here, or one not known for an event of a series; it stays as it is.
+    Other,
+}
+
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct CalendarEvent {
+    // The server's: a CalDAV resource's address or a Graph event's id.
+    pub id: String,
+    pub calendar: String,
+    pub title: String,
+    pub location: String,
+    pub start: i64,
+    pub end: i64,
+    pub all_day: bool,
+    // The series' rule, for each of its events.
+    pub repeat: Repeat,
+    pub notes: String,
+    pub organizer: Option<Mailbox>,
+    pub attendees: Vec<Attendee>,
+    pub join: Option<String>,
+    // Minutes before the start; none for no reminder.
+    pub reminder: Option<i64>,
+    // The server's version as read, so a change made elsewhere meanwhile is not overwritten.
+    pub version: String,
+}
+
+impl CalendarEvent {
+    // Invitations wait for their own step: a change there reaches other people.
+    pub fn editable(&self) -> bool {
+        self.attendees.is_empty()
+    }
+
+    pub fn repeats(&self) -> bool {
+        self.repeat != Repeat::Never
+    }
+}
+
+// An iCalendar text's first UID, its folded lines joined.
+pub fn ics_uid(text: &str) -> Option<String> {
+    let unfolded = text.replace("\r\n ", "").replace("\n ", "").replace("\r\n\t", "").replace("\n\t", "");
+    unfolded.lines().find_map(|line| line.strip_prefix("UID:")).map(|uid| uid.trim().to_string())
+}
+
+pub fn changed_elsewhere() -> Error {
+    Error::Other("it was changed or deleted elsewhere in the meantime. The calendar now shows it as it is.".into())
+}
+
+const MEETINGS: [&str; 8] = [
+    "teams.microsoft.com",
+    "teams.live.com",
+    "meet.google.com",
+    "zoom.us",
+    "meet.jit.si",
+    "webex.com",
+    "whereby.com",
+    "meet.goto.com",
+];
+
+// The first link to a known online meeting service in the texts.
+pub fn meeting_link<'a>(texts: impl IntoIterator<Item = &'a str>) -> Option<String> {
+    texts.into_iter().find_map(|text| {
+        text.match_indices("https://").find_map(|(at, _)| {
+            let link = text[at..].split(|c: char| c.is_whitespace() || matches!(c, '<' | '>' | '"' | '\'')).next()?;
+            let link = link.trim_end_matches(['.', ',', ')', ']', ';']);
+            let host = link["https://".len()..].split(['/', '?', '#', ':']).next()?.to_ascii_lowercase();
+            let known = MEETINGS.iter().any(|known| host == *known || host.ends_with(&format!(".{known}")));
+            known.then(|| link.to_string())
+        })
+    })
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct Contact {
+    pub id: String,
+    pub name: String,
+    pub organization: String,
+    pub emails: Vec<String>,
+    pub phones: Vec<String>,
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub enum Error {
+    Auth(Option<String>),
+    // The server could not be reached; worth trying again later.
+    Offline(String),
+    Other(String),
+}
+
+impl fmt::Display for Error {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            Error::Auth(None) => f.write_str("sign-in needed"),
+            Error::Auth(Some(reason)) => write!(f, "sign-in failed: {reason}"),
+            Error::Offline(reason) => write!(f, "the server cannot be reached: {reason}"),
+            Error::Other(reason) => f.write_str(reason),
+        }
+    }
+}
+
+impl std::error::Error for Error {}
+
+pub type Result<T> = std::result::Result<T, Error>;
+
+// A send-as address.
+#[derive(Clone, Debug, PartialEq)]
+pub struct Identity {
+    pub address: String,
+    pub name: String,
+    pub signature: String,
+    pub default: bool,
+}
+
+// Times in Unix ms.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct AutoReply {
+    pub on: bool,
+    pub subject: String,
+    pub text: String,
+    pub contacts_only: bool,
+    // Workspace's "only my organisation", passed through.
+    pub domain_only: bool,
+    pub start: Option<i64>,
+    pub end: Option<i64>,
+}
+
+pub trait MailBackend: Send {
+    fn set_secret(&mut self, secret: String);
+    fn folders(&mut self) -> impl Future<Output = Result<Vec<Folder>>> + Send;
+    fn messages(&mut self, folder: &str, limit: u32) -> impl Future<Output = Result<Vec<MessageSummary>>> + Send;
+    fn body(&mut self, folder: &str, id: &str) -> impl Future<Output = Result<MessageBody>> + Send;
+    fn set_read(&mut self, folder: &str, id: &str, read: bool) -> impl Future<Output = Result<()>> + Send;
+    fn set_flagged(&mut self, folder: &str, ids: &[String], flagged: bool) -> impl Future<Output = Result<()>> + Send;
+    fn move_to(&mut self, folder: &str, ids: &[String], to: &str) -> impl Future<Output = Result<()>> + Send;
+    // For good, as from Trash.
+    fn delete(&mut self, folder: &str, ids: &[String]) -> impl Future<Output = Result<()>> + Send;
+    // Gmail's labels, named by their folder's id; the mail stays where it is.
+    fn label(
+        &mut self,
+        _folder: &str,
+        _ids: &[String],
+        _label: &str,
+        _add: bool,
+    ) -> impl Future<Output = Result<()>> + Send {
+        async { Err(Error::Other("only Gmail has labels".into())) }
+    }
+    fn attachment(&mut self, folder: &str, id: &str, part: &str) -> impl Future<Output = Result<Vec<u8>>> + Send;
+    // Keeps the message in Drafts in place of its `draft`; its id there.
+    fn save_draft(
+        &mut self,
+        message: &Outgoing,
+        files: &[NewAttachment],
+    ) -> impl Future<Output = Result<String>> + Send;
+    fn delete_draft(&mut self, id: &str) -> impl Future<Output = Result<()>> + Send;
+    // Some: a warning about mail that did go out.
+    fn send(
+        &mut self,
+        message: &Outgoing,
+        files: &[NewAttachment],
+    ) -> impl Future<Output = Result<Option<String>>> + Send;
+    fn search(
+        &mut self,
+        folder: &str,
+        query: &str,
+        limit: u32,
+    ) -> impl Future<Output = Result<Vec<MessageSummary>>> + Send;
+    // True if the inbox may have changed; false after `most`.
+    fn changes(&mut self, most: Duration) -> impl Future<Output = Result<bool>> + Send {
+        let _ = most;
+        std::future::pending()
+    }
+}
+
+pub trait CalendarBackend: Send {
+    fn set_secret(&mut self, secret: String);
+    fn calendars(&mut self) -> impl Future<Output = Result<Vec<Calendar>>> + Send;
+    fn events(
+        &mut self,
+        calendar: &str,
+        start: i64,
+        end: i64,
+    ) -> impl Future<Output = Result<Vec<CalendarEvent>>> + Send;
+    // Adds the event without `before`; otherwise changes only what differs from it: in the one
+    // event, or for an event of a series in all of them with `series`. A move to another calendar
+    // takes the whole event.
+    fn save_event(
+        &mut self,
+        before: Option<&CalendarEvent>,
+        event: &CalendarEvent,
+        series: bool,
+    ) -> impl Future<Output = Result<()>> + Send;
+    fn delete_event(&mut self, event: &CalendarEvent, series: bool) -> impl Future<Output = Result<()>> + Send;
+    // Adds the calendar without `before`; otherwise renames or recolours it as it differs.
+    fn save_calendar(
+        &mut self,
+        before: Option<&Calendar>,
+        calendar: &Calendar,
+    ) -> impl Future<Output = Result<()>> + Send;
+    fn delete_calendar(&mut self, calendar: &Calendar) -> impl Future<Output = Result<()>> + Send;
+    // Answers an invitation in the calendar, or takes a cancelled event out with none.
+    // True when the organizer is still to be told by mail.
+    fn answer_invitation(
+        &mut self,
+        invitation: &str,
+        answer: Option<Reply>,
+        me: &Mailbox,
+    ) -> impl Future<Output = Result<bool>> + Send;
+}
+
+pub trait ContactBackend: Send {
+    fn set_secret(&mut self, secret: String);
+    fn contacts(&mut self) -> impl Future<Output = Result<Vec<Contact>>> + Send;
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn mailbox(name: &str, address: &str) -> Mailbox {
+        Mailbox { name: name.into(), address: address.into() }
+    }
+
+    #[test]
+    fn reads_addresses_as_typed_and_names_the_first_wrong_one() {
+        let typed = r#" Ada Weber <ada@example.com>, bob@example.org; "Weber, Ada" <ada.w@example.com>,, "#;
+        assert_eq!(
+            parse_addresses(typed),
+            Ok(vec![
+                mailbox("Ada Weber", "ada@example.com"),
+                mailbox("", "bob@example.org"),
+                mailbox("Weber, Ada", "ada.w@example.com"),
+            ])
+        );
+        assert_eq!(parse_addresses("  "), Ok(Vec::new()));
+        for wrong in ["ada", "ada@", "@example.com", "ada @example.com", "Ada <ada@example.com", "a@b.", "a<b@c.d>e"] {
+            assert_eq!(parse_addresses(&format!("bob@example.org, {wrong}")), Err(wrong.to_string()), "{wrong}");
+        }
+    }
+
+    #[test]
+    fn finds_the_meeting_link_among_other_links() {
+        let notes = "Agenda: https://example.com/doc.\nJoin: <https://us02web.zoom.us/j/123?pwd=x>, or dial in.";
+        assert_eq!(meeting_link(["Room 4", notes]), Some("https://us02web.zoom.us/j/123?pwd=x".into()));
+        assert_eq!(
+            meeting_link(["https://meet.google.com/abc-defg-hij."]),
+            Some("https://meet.google.com/abc-defg-hij".into())
+        );
+        assert_eq!(meeting_link(["https://notzoom.us/j/1 https://example.com"]), None);
+    }
+}

@@ -1,0 +1,831 @@
+use std::path::PathBuf;
+
+use gpui_kit::assets::IconName;
+use gpui_kit::component::button::{Button, ButtonVariants};
+use gpui_kit::component::input::{Input, InputEvent, InputState, Position, Textarea, TextareaState};
+use gpui_kit::component::notification::Notification;
+use gpui_kit::component::select::{Select, SelectEvent, SelectState};
+use gpui_kit::component::{ActiveTheme, Disableable, Icon, IndexPath, Sizable, WindowExt, h_flex, v_flex};
+use gpui_kit::prelude::FluentBuilder;
+use gpui_kit::*;
+use gpui_look::dialogs::window::question;
+use sm_core::{Attachment, FolderRole, Identity, Mailbox, MessageSummary, Original, Outgoing, Respond};
+use sm_engine::{Appearance, Command};
+
+use crate::MailWindow;
+use crate::attachments_view::{icon_for, size_text};
+use crate::respond::Draft;
+
+actions!(composer, [SendMail]);
+
+const NEW: &str = "New message";
+const AUTOSAVE: u64 = 30;
+const FIELDS: [&str; 3] = ["To", "Cc", "Bcc"];
+
+type Choice = Entity<SelectState<Vec<SharedString>>>;
+
+// Typed from the start of a word of the name or of the address, or the whole name.
+fn fits(name: &str, address: &str, typed: &str) -> bool {
+    let words = name.split_whitespace().chain(address.split(['@', '.', '_', '-']));
+    name.starts_with(typed) || address.starts_with(typed) || words.into_iter().any(|word| word.starts_with(typed))
+}
+
+pub fn shown(mailbox: &Mailbox) -> String {
+    match mailbox.name.is_empty() {
+        true => mailbox.address.clone(),
+        false => format!("{} <{}>", mailbox.name, mailbox.address),
+    }
+}
+
+fn mailbox(identity: &Identity) -> Mailbox {
+    Mailbox { name: identity.name.clone(), address: identity.address.clone() }
+}
+
+// Standard "-- " delimiter.
+fn signed(signature: &str) -> String {
+    match signature.is_empty() {
+        true => String::new(),
+        false => format!("\n\n-- \n{signature}"),
+    }
+}
+
+pub struct Composer {
+    mail: WeakEntity<MailWindow>,
+    number: u64,
+    // Accounts may change meanwhile, so match by address.
+    account: String,
+    from: Mailbox,
+    // The addresses to send from, each with its account's address.
+    identities: Vec<(String, Identity)>,
+    choice: Option<Choice>,
+    // Signature last inserted, swapped while still present.
+    signature: String,
+    // The quoted original after the signature.
+    quote: String,
+    original: Option<Original>,
+    forwarded: Vec<Attachment>,
+    // The fields as first filled, to tell whether anything was written.
+    untouched: String,
+    appearance: Appearance,
+    recipients: [Entity<InputState>; 3],
+    subject: Entity<InputState>,
+    body: Entity<TextareaState>,
+    files: Vec<(PathBuf, Attachment)>,
+    bcc: bool,
+    sending: bool,
+    // Discard confirmed; don't ask again.
+    closing: bool,
+    // People seen in mail here; contacts are read from the main window as typed.
+    people: Vec<Mailbox>,
+    // The recipient field and who it may mean.
+    suggest: Option<(usize, Vec<Mailbox>)>,
+    // Its copy in Drafts, and the fields as last saved there.
+    draft: Option<String>,
+    saved: String,
+    _autosave: Task<()>,
+    problem: Option<SharedString>,
+    _subscriptions: Vec<Subscription>,
+}
+
+impl MailWindow {
+    pub fn compose(&mut self, draft: Option<Draft>, window: &mut Window, cx: &mut Context<Self>) {
+        let account = self.selected.0;
+        if !self.offers(account, crate::session::View::Mail) {
+            return;
+        }
+        let identities: Vec<(String, Identity)> = self
+            .senders(account)
+            .into_iter()
+            .map(|(at, identity)| (self.accounts[at].address.clone(), identity))
+            .collect();
+        if identities.is_empty() {
+            return;
+        }
+        // shortcut: read on the UI thread; move off it if many thousand messages make it slow.
+        let people = self.engine.store().and_then(|store| store.people().ok()).unwrap_or_default();
+        for at in (0..self.accounts.len()).filter(|at| !self.contacts.contains_key(at)) {
+            self.engine.send(at, Command::Contacts);
+        }
+        self.composers.retain(|_, (_, composer)| composer.upgrade().is_some());
+        self.composed += 1;
+        let (number, mail, appearance) = (self.composed, cx.weak_entity(), self.settings.appearance);
+        let app = cx.try_global::<gpui_look::frame::AppWindow>().cloned();
+        let options = WindowOptions {
+            titlebar: Some(TitlebarOptions { title: Some(NEW.into()), ..Default::default() }),
+            window_bounds: Some(WindowBounds::Windowed(Bounds::centered(None, size(px(760.), px(640.)), cx))),
+            window_min_size: Some(size(px(480.), px(360.))),
+            app_id: app.as_ref().map(|app| app.app_id.to_string()),
+            icon: app.and_then(|app| app.icon),
+            ..Default::default()
+        };
+        let build = |window: &mut Window, cx: &mut App| {
+            cx.new(|cx| Composer::new(mail, number, (identities, people), appearance, draft, window, cx))
+        };
+        match gpui_kit::open_window(options, cx, build) {
+            Ok((handle, composer)) => {
+                self.composers.insert(number, (handle, composer.downgrade()));
+            }
+            Err(error) => {
+                let problem = format!("The new message window could not be opened: {error}");
+                window.push_notification(Notification::error(problem), cx);
+            }
+        }
+    }
+
+    // This account's addresses first, its own signature on each; then the other accounts' own.
+    pub fn senders(&self, account: usize) -> Vec<(usize, Identity)> {
+        let others = (0..self.accounts.len()).filter(|at| *at != account);
+        let mut choices = Vec::new();
+        for at in std::iter::once(account).chain(others) {
+            let Some(own) = self.engine.sender(at).filter(|_| self.offers(at, crate::session::View::Mail)) else {
+                continue;
+            };
+            let config = self.configs.iter().find(|config| config.address == own.address);
+            let mut found = self.identities.get(&at).cloned().unwrap_or_default();
+            if found.is_empty() {
+                let (address, name) = (own.address.clone(), own.name.clone());
+                found.push(Identity { address, name, signature: String::new(), default: true });
+            }
+            if at == account {
+                let aliases = config.into_iter().flat_map(|config| &config.aliases);
+                for mailbox in aliases.flat_map(|alias| sm_core::parse_addresses(alias).unwrap_or_default()) {
+                    let name = if mailbox.name.is_empty() { own.name.clone() } else { mailbox.name };
+                    found.push(Identity { address: mailbox.address, name, signature: String::new(), default: false });
+                }
+            } else {
+                let main = found.iter().position(|identity| identity.default).unwrap_or(0);
+                found = vec![found.swap_remove(main)];
+            }
+            if let Some(signature) = config.map(|config| &config.signature).filter(|signature| !signature.is_empty()) {
+                found.iter_mut().for_each(|identity| identity.signature = signature.clone());
+            }
+            choices.extend(found.into_iter().map(|identity| (at, identity)));
+        }
+        choices
+    }
+
+    pub fn draft_saved(
+        &mut self,
+        account: usize,
+        number: u64,
+        result: Result<String, String>,
+        window: &mut Window,
+        cx: &mut Context<Self>,
+    ) {
+        match self.composers.get(&number).and_then(|(_, composer)| composer.upgrade()) {
+            Some(composer) => composer.update(cx, |composer, cx| composer.draft_saved(result, cx)),
+            None if result.is_err() => {
+                let reason = result.err().unwrap_or_default();
+                window.push_notification(Notification::error(format!("The draft was not saved: {reason}")), cx);
+            }
+            None => {}
+        }
+        // A closed composer's draft shows up in an open Drafts folder.
+        if account == self.selected.0
+            && let Some(drafts) = self.current().filter(|folder| folder.role == Some(FolderRole::Drafts))
+        {
+            self.engine.send(account, Command::Messages(drafts.id.clone()));
+        }
+    }
+
+    // Takes a saved draft up again; sending or saving replaces it.
+    pub fn edit_draft(&mut self, folder: &str, message: &MessageSummary, window: &mut Window, cx: &mut Context<Self>) {
+        let Some(body) = self.bodies.get(&(self.selected.0, folder.to_string(), message.id.clone())) else { return };
+        let text = body.html.as_deref().map_or_else(|| body.text.clone(), mail_parser::decoders::html::html_to_text);
+        let draft = Draft {
+            to: body.headers.to.clone(),
+            cc: body.headers.cc.clone(),
+            subject: message.subject.clone(),
+            text,
+            quote: String::new(),
+            original: None,
+            came_to: body.headers.from.first().map(|from| from.address.clone()),
+            draft: Some(message.id.clone()),
+        };
+        self.compose(Some(draft), window, cx);
+    }
+
+    fn contact_people(&self) -> Vec<Mailbox> {
+        let contacts = self.contacts.values().flatten();
+        contacts
+            .flat_map(|contact| {
+                contact.emails.iter().map(|address| Mailbox { name: contact.name.clone(), address: address.clone() })
+            })
+            .collect()
+    }
+
+    pub fn sending(&self, cx: &App) -> bool {
+        self.composers
+            .values()
+            .any(|(_, composer)| composer.upgrade().is_some_and(|composer| composer.read(cx).sending))
+    }
+
+    pub fn sent(
+        &mut self,
+        account: usize,
+        number: u64,
+        result: Result<Option<String>, String>,
+        window: &mut Window,
+        cx: &mut Context<Self>,
+    ) {
+        let reason = match result {
+            Ok(note) => {
+                if let Some((handle, _)) = self.composers.remove(&number) {
+                    let _ = handle.update(cx, |_, window, _| window.remove_window());
+                }
+                if let Some(note) = note {
+                    window.push_notification(Notification::warning(note).autohide(false), cx);
+                }
+                if account == self.selected.0
+                    && let Some(sent) = self.current().filter(|folder| folder.role == Some(FolderRole::Sent))
+                {
+                    self.engine.send(account, Command::Messages(sent.id.clone()));
+                }
+                return;
+            }
+            Err(reason) => reason,
+        };
+        match self.composers.get(&number).and_then(|(_, composer)| composer.upgrade()) {
+            Some(composer) => composer.update(cx, |composer, cx| {
+                composer.sending = false;
+                composer.problem = Some(format!("Not sent: {reason}").into());
+                cx.notify();
+            }),
+            None => window.push_notification(Notification::error(format!("A message was not sent: {reason}")), cx),
+        }
+    }
+}
+
+impl Composer {
+    fn new(
+        mail: WeakEntity<MailWindow>,
+        number: u64,
+        // From whom, and to whom it may go.
+        (identities, people): (Vec<(String, Identity)>, Vec<Mailbox>),
+        appearance: Appearance,
+        draft: Option<Draft>,
+        window: &mut Window,
+        cx: &mut Context<Self>,
+    ) -> Self {
+        crate::restyle(appearance, window, cx);
+        #[cfg(any(target_os = "linux", target_os = "freebsd"))]
+        gpui_look::draw_toolkit_controls(window, cx);
+        let recipients = FIELDS.map(|_| cx.new(|cx| InputState::new(window, cx)));
+        let speller = cx.global::<crate::spelling::Speller>().clone();
+        let subject = cx.new(|cx| InputState::new(window, cx).spell_checker(speller.clone()));
+        let body = cx.new(|cx| TextareaState::new(window, cx).spell_checker(speller.clone()));
+        // A reply goes out from the address it came to.
+        let came_to = draft.as_ref().and_then(|draft| draft.came_to.as_deref());
+        let chosen = identities
+            .iter()
+            .position(|(_, identity)| came_to.is_some_and(|address| identity.address.eq_ignore_ascii_case(address)))
+            .or_else(|| identities.iter().position(|(_, identity)| identity.default))
+            .unwrap_or(0);
+        let (account, identity) = identities[chosen].clone();
+        let (from, mut signature) = (mailbox(&identity), signed(&identity.signature));
+        // A saved draft has its signature already.
+        if draft.as_ref().is_some_and(|draft| draft.draft.is_some()) {
+            signature.clear();
+        }
+        let (written, quote) =
+            draft.as_ref().map_or_else(Default::default, |draft| (draft.text.clone(), draft.quote.clone()));
+        let text = format!("{written}{signature}{quote}");
+        if !text.is_empty() {
+            body.update(cx, |body, cx| body.set_value(text, window, cx));
+        }
+        if let Some(draft) = &draft {
+            let list = |list: &[Mailbox]| list.iter().map(shown).collect::<Vec<_>>().join(", ");
+            let filled = [list(&draft.to), list(&draft.cc)];
+            for (input, value) in recipients.iter().zip(filled) {
+                input.update(cx, |input, cx| input.set_value(value, window, cx));
+            }
+            subject.update(cx, |input, cx| input.set_value(draft.subject.clone(), window, cx));
+            window.set_window_title(&draft.subject);
+        }
+        let choice = (identities.len() > 1).then(|| {
+            let labels: Vec<SharedString> =
+                identities.iter().map(|(_, identity)| shown(&mailbox(identity)).into()).collect();
+            cx.new(|cx| SelectState::new(labels, Some(IndexPath::new(chosen)), window, cx))
+        });
+        let mut subscriptions = vec![
+            cx.observe_window_appearance(window, |this, window, cx| crate::restyle(this.appearance, window, cx)),
+            cx.subscribe_in(&subject, window, |_, subject, event: &InputEvent, window, cx| {
+                if let InputEvent::Change = event {
+                    let typed = subject.read(cx).value();
+                    window.set_window_title(Some(typed.trim()).filter(|typed| !typed.is_empty()).unwrap_or(NEW));
+                }
+            }),
+        ];
+        for (at, input) in recipients.iter().enumerate() {
+            subscriptions.push(cx.subscribe_in(
+                input,
+                window,
+                move |this, _, event: &InputEvent, window, cx| match event {
+                    InputEvent::Change => this.suggest_for(at, cx),
+                    InputEvent::PressEnter { .. } => this.take(at, 0, window, cx),
+                    InputEvent::Focus if this.suggest.as_ref().is_some_and(|(field, _)| *field != at) => {
+                        this.suggest = None;
+                        cx.notify();
+                    }
+                    _ => {}
+                },
+            ));
+        }
+        if let Some(choice) = &choice {
+            subscriptions.push(cx.subscribe_in(
+                choice,
+                window,
+                |this, _, event: &SelectEvent<Vec<SharedString>>, window, cx| {
+                    let SelectEvent::Confirm(Some(label)) = event else { return };
+                    if let Some(at) =
+                        this.identities.iter().position(|(_, identity)| shown(&mailbox(identity)) == label.as_ref())
+                    {
+                        this.pick(at, window, cx);
+                    }
+                },
+            ));
+        }
+        let composer = cx.weak_entity();
+        window.on_window_should_close(cx, move |window, cx| {
+            composer.update(cx, |composer, cx| composer.may_close(window, cx)).unwrap_or(true)
+        });
+        let draft_id = draft.as_ref().and_then(|draft| draft.draft.clone());
+        let (original, forwarded) = match draft.and_then(|draft| draft.original) {
+            Some(original) => (Some(original.clone()), original.attachments),
+            None => (None, Vec::new()),
+        };
+        match original.as_ref().filter(|original| original.respond != Respond::Forward) {
+            Some(_) => body.update(cx, |body, cx| {
+                body.focus(window, cx);
+                body.set_cursor_position(Position::new(0, 0), window, cx);
+            }),
+            None => recipients[0].update(cx, |input, cx| input.focus(window, cx)),
+        }
+        let mut composer = Self {
+            mail,
+            number,
+            account,
+            from,
+            identities,
+            choice,
+            signature,
+            quote,
+            original,
+            forwarded,
+            untouched: String::new(),
+            appearance,
+            recipients,
+            subject,
+            body,
+            files: Vec::new(),
+            bcc: false,
+            sending: false,
+            closing: false,
+            people,
+            suggest: None,
+            draft: draft_id,
+            saved: String::new(),
+            _autosave: cx.spawn(async move |this, cx| {
+                loop {
+                    cx.background_executor().timer(std::time::Duration::from_secs(AUTOSAVE)).await;
+                    if this.update(cx, |this, cx| this.save_draft(cx)).is_err() {
+                        break;
+                    }
+                }
+            }),
+            problem: None,
+            _subscriptions: subscriptions,
+        };
+        composer.untouched = composer.snapshot(cx);
+        composer.saved = composer.untouched.clone();
+        composer
+    }
+
+    fn snapshot(&self, cx: &App) -> String {
+        let fields = self.recipients.iter().chain([&self.subject]).map(|input| input.read(cx).value().to_string());
+        fields.chain([self.body.read(cx).value().to_string()]).collect::<Vec<_>>().join("\u{1}")
+    }
+
+    fn written(&self, cx: &App) -> bool {
+        !self.files.is_empty() || self.snapshot(cx) != self.untouched
+    }
+
+    fn pick(&mut self, at: usize, window: &mut Window, cx: &mut Context<Self>) {
+        let Some((account, identity)) = self.identities.get(at).cloned() else { return };
+        let (from, signature) = (mailbox(&identity), signed(&identity.signature));
+        self.account = account;
+        let (text, fresh) = (self.body.read(cx).value().to_string(), !self.written(cx));
+        if let Some(written) = text.strip_suffix(format!("{}{}", self.signature, self.quote).as_str()) {
+            let text = format!("{written}{signature}{}", self.quote);
+            self.body.update(cx, |body, cx| body.set_value(text, window, cx));
+            self.signature = signature;
+        }
+        if fresh {
+            self.untouched = self.snapshot(cx);
+        }
+        self.from = from;
+        cx.notify();
+    }
+
+    // Closing keeps what was written in Drafts.
+    fn may_close(&mut self, _: &mut Window, cx: &mut Context<Self>) -> bool {
+        if !self.closing && !self.sending {
+            self.save_draft(cx);
+        }
+        true
+    }
+
+    // Contacts first, then those seen in mail; by name or address, as typed after the last comma.
+    fn suggest_for(&mut self, at: usize, cx: &mut Context<Self>) {
+        let text = self.recipients[at].read(cx).value().to_lowercase();
+        let typed = text.rsplit(',').next().unwrap_or_default().trim().to_string();
+        self.suggest = None;
+        if typed.chars().count() >= 2 && !typed.contains('>') {
+            let contacts = self.mail.upgrade().map(|mail| mail.read(cx).contact_people()).unwrap_or_default();
+            let mut taken: Vec<String> = Vec::new();
+            let found: Vec<Mailbox> = contacts
+                .into_iter()
+                .chain(self.people.iter().cloned())
+                .filter(|mailbox| {
+                    let address = mailbox.address.to_lowercase();
+                    let fits = fits(&mailbox.name.to_lowercase(), &address, &typed);
+                    let fresh = !taken.contains(&address) && !text.contains(&format!("{address}>"));
+                    taken.push(address);
+                    fits && fresh
+                })
+                .take(6)
+                .collect();
+            if !found.is_empty() {
+                self.suggest = Some((at, found));
+            }
+        }
+        cx.notify();
+    }
+
+    fn take(&mut self, at: usize, index: usize, window: &mut Window, cx: &mut Context<Self>) {
+        let chosen =
+            self.suggest.take().filter(|(field, _)| *field == at).and_then(|(_, list)| list.into_iter().nth(index));
+        let Some(mailbox) = chosen else { return cx.notify() };
+        let text = self.recipients[at].read(cx).value().to_string();
+        let head = match text.rfind(',') {
+            Some(comma) => format!("{}, ", text[..comma].trim_end()),
+            None => String::new(),
+        };
+        let written = format!("{head}{}, ", shown(&mailbox));
+        let end = written.encode_utf16().count() as u32;
+        self.recipients[at].update(cx, |input, cx| {
+            input.set_value(written, window, cx);
+            input.set_cursor_position(Position::new(0, end), window, cx);
+            input.focus(window, cx);
+        });
+        cx.notify();
+    }
+
+    fn suggestions(&self, at: usize, cx: &mut Context<Self>) -> Option<AnyElement> {
+        let (_, list) = self.suggest.as_ref().filter(|(field, _)| *field == at)?;
+        let theme = cx.theme();
+        let rows = list.iter().enumerate().map(|(index, mailbox)| {
+            h_flex()
+                .id(("suggestion", index))
+                .px_3()
+                .py_1()
+                .gap_2()
+                .cursor_pointer()
+                .hover(|row| row.bg(theme.accent))
+                .child(div().text_sm().child(if mailbox.name.is_empty() {
+                    mailbox.address.clone()
+                } else {
+                    mailbox.name.clone()
+                }))
+                .when(!mailbox.name.is_empty(), |row| {
+                    row.child(div().text_xs().text_color(theme.muted_foreground).child(mailbox.address.clone()))
+                })
+                .on_click(cx.listener(move |this, _, window, cx| this.take(at, index, window, cx)))
+        });
+        let list = v_flex()
+            .absolute()
+            .top(px(36.))
+            .left(px(70.))
+            .min_w(px(320.))
+            .py_1()
+            .bg(theme.popover)
+            .border_1()
+            .border_color(theme.border)
+            .rounded(px(6.))
+            .shadow_md()
+            .children(rows);
+        Some(deferred(list).with_priority(1).into_any_element())
+    }
+
+    fn discard(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        if !self.written(cx) && self.draft.is_none() {
+            return window.remove_window();
+        }
+        let composer = cx.weak_entity();
+        let (title, text) = ("Discard this message?".into(), "It is not sent, and its draft is deleted.".into());
+        question(title, text, "Discard".into(), true, window, cx, move |window, cx| {
+            let _ = composer.update(cx, |composer, cx| {
+                composer.closing = true;
+                if let Some(draft) = composer.draft.take() {
+                    composer.to_account(cx, Command::DeleteDraft(draft));
+                }
+            });
+            window.remove_window();
+        });
+    }
+
+    // Recipients as far as they read; a draft keeps what it can.
+    fn message(&self, [to, cc, bcc]: [Vec<Mailbox>; 3], cx: &App) -> Outgoing {
+        Outgoing {
+            from: self.from.clone(),
+            to,
+            cc,
+            bcc,
+            subject: self.subject.read(cx).value().trim().to_string(),
+            text: self.body.read(cx).value().to_string(),
+            files: self.files.iter().map(|(path, _)| path.clone()).collect(),
+            original: self
+                .original
+                .clone()
+                .map(|original| Original { attachments: self.forwarded.clone(), ..original }),
+            calendar: None,
+            draft: self.draft.clone(),
+        }
+    }
+
+    fn save_draft(&mut self, cx: &mut Context<Self>) {
+        let now = self.snapshot(cx);
+        if self.sending || now == self.saved || (!self.written(cx) && self.draft.is_none()) {
+            return;
+        }
+        let lists = self
+            .recipients
+            .each_ref()
+            .map(|input| sm_core::parse_addresses(&input.read(cx).value()).unwrap_or_default());
+        let message = self.message(lists, cx);
+        self.saved = now;
+        self.to_account(cx, Command::SaveDraft(self.number, message));
+    }
+
+    pub fn draft_saved(&mut self, result: Result<String, String>, cx: &mut Context<Self>) {
+        match result {
+            Ok(id) => self.draft = Some(id),
+            Err(reason) => {
+                self.saved.clear();
+                self.problem = Some(format!("The draft was not saved: {reason}").into());
+            }
+        }
+        cx.notify();
+    }
+
+    fn to_account(&self, cx: &mut Context<Self>, command: Command) -> bool {
+        let address = self.account.clone();
+        self.mail
+            .update(cx, |mail, _| {
+                let account = mail.account_of(&address)?;
+                mail.engine.send(account, command);
+                Some(())
+            })
+            .ok()
+            .flatten()
+            .is_some()
+    }
+
+    fn send(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        if self.sending {
+            return;
+        }
+        let mut lists = Vec::new();
+        for (input, field) in self.recipients.iter().zip(FIELDS) {
+            match sm_core::parse_addresses(&input.read(cx).value()) {
+                Ok(list) => lists.push(list),
+                Err(wrong) => {
+                    self.bcc |= field == "Bcc";
+                    self.problem = Some(format!("{field}: “{wrong}” is not an email address.").into());
+                    input.update(cx, |input, cx| input.focus(window, cx));
+                    return cx.notify();
+                }
+            }
+        }
+        let Ok([to, cc, bcc]) = <[Vec<Mailbox>; 3]>::try_from(lists) else { return };
+        if to.is_empty() && cc.is_empty() && bcc.is_empty() {
+            self.problem = Some("Add at least one recipient.".into());
+            self.recipients[0].update(cx, |input, cx| input.focus(window, cx));
+            return cx.notify();
+        }
+        let message = self.message([to, cc, bcc], cx);
+        if !message.subject.is_empty() {
+            return self.hand_over(message, cx);
+        }
+        let composer = cx.weak_entity();
+        let (title, text) = ("Send without a subject?".into(), "The message has no subject.".into());
+        question(title, text, "Send".into(), false, window, cx, move |_, cx| {
+            let _ = composer.update(cx, |composer, cx| composer.hand_over(message.clone(), cx));
+        });
+    }
+
+    fn hand_over(&mut self, message: Outgoing, cx: &mut Context<Self>) {
+        let (address, number) = (self.account.clone(), self.number);
+        let handed = self.mail.update(cx, |mail, _| {
+            let account = mail.account_of(&address)?;
+            mail.engine.send(account, Command::Send(number, message));
+            Some(())
+        });
+        (self.sending, self.problem) = match handed {
+            Ok(Some(())) => (true, None),
+            Ok(None) => (false, Some(format!("{address} was removed from the accounts, so it cannot send.").into())),
+            Err(_) => (false, Some("The main window is closed, so the message cannot be sent.".into())),
+        };
+        cx.notify();
+    }
+
+    fn pick_files(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        let options =
+            PathPromptOptions { files: true, directories: false, multiple: true, prompt: Some("Attach".into()) };
+        let picked = cx.prompt_for_paths(options);
+        cx.spawn_in(window, async move |composer, cx| {
+            let _ = match picked.await {
+                Ok(Ok(Some(paths))) => composer.update(cx, |composer, cx| composer.attach(paths, cx)),
+                Ok(Err(error)) => composer.update(cx, |composer, cx| {
+                    composer.problem = Some(format!("The file chooser could not be opened: {error}").into());
+                    cx.notify();
+                }),
+                _ => Ok(()),
+            };
+        })
+        .detach();
+    }
+
+    fn attach(&mut self, paths: Vec<PathBuf>, cx: &mut Context<Self>) {
+        for path in paths {
+            let name = path.file_name().map(|name| name.to_string_lossy().into_owned()).unwrap_or_default();
+            match std::fs::metadata(&path) {
+                Ok(meta) if meta.is_file() => {
+                    if self.files.iter().all(|(known, _)| *known != path) {
+                        let mime = mime_guess::from_path(&path).first_or_octet_stream().essence_str().to_string();
+                        let id = path.display().to_string();
+                        self.files.push((path, Attachment { id, name, mime, size: meta.len() }));
+                    }
+                }
+                Ok(_) => self.problem = Some(format!("“{name}” is a folder; only files can be attached.").into()),
+                Err(error) => self.problem = Some(format!("“{name}” cannot be attached: {error}").into()),
+            }
+        }
+        cx.notify();
+    }
+
+    fn chips(&self, cx: &mut Context<Self>) -> Div {
+        let theme = cx.theme();
+        let (border, muted, radius) = (theme.border, theme.muted_foreground, theme.radius);
+        let forwarded = self.forwarded.iter().enumerate().map(|(at, file)| (file, at, true));
+        let local = self.files.iter().enumerate().map(|(at, (_, file))| (file, at, false));
+        h_flex().flex_wrap().gap_2().px_3().py_2().border_b_1().border_color(border).children(
+            forwarded.chain(local).map(|(file, at, original)| {
+                h_flex()
+                    .max_w(px(280.))
+                    .pl_2()
+                    .pr_1()
+                    .py_1()
+                    .gap_2()
+                    .rounded(radius)
+                    .border_1()
+                    .border_color(border)
+                    .child(Icon::new(icon_for(file)).text_color(muted))
+                    .child(
+                        v_flex()
+                            .min_w_0()
+                            .child(div().text_sm().truncate().child(file.name.clone()))
+                            .child(div().text_xs().text_color(muted).child(size_text(file.size))),
+                    )
+                    .child(
+                        Button::new((if original { "remove-forwarded" } else { "remove-file" }, at))
+                            .ghost()
+                            .xsmall()
+                            .icon(IconName::Close)
+                            .tooltip("Remove")
+                            .disabled(self.sending)
+                            .on_click(cx.listener(move |composer, _, _, cx| {
+                                match original {
+                                    true => drop(composer.forwarded.remove(at)),
+                                    false => drop(composer.files.remove(at)),
+                                }
+                                cx.notify();
+                            })),
+                    )
+            }),
+        )
+    }
+}
+
+impl Render for Composer {
+    fn render(&mut self, window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
+        let theme = cx.theme();
+        let (border, muted, danger, bar, drop) =
+            (theme.border, theme.muted_foreground, theme.danger, theme.title_bar, theme.drop_target);
+        let subject = self.subject.read(cx).value();
+        let title = Some(subject.trim().to_string()).filter(|subject| !subject.is_empty()).unwrap_or(NEW.into());
+        let sending = self.sending;
+        let field = |label: &'static str, content: AnyElement| {
+            h_flex()
+                .px_3()
+                .min_h(px(36.))
+                .gap_2()
+                .border_b_1()
+                .border_color(border)
+                .child(div().w(px(56.)).flex_shrink_0().text_sm().text_color(muted).child(label))
+                .child(div().flex_1().min_w_0().child(content))
+        };
+        let line =
+            |input: &Entity<InputState>| Input::new(input).appearance(false).disabled(sending).into_any_element();
+        let from = match &self.choice {
+            Some(choice) => Select::new(choice).appearance(false).disabled(sending).into_any_element(),
+            // Aligned with the inputs' text.
+            None => div().pl(px(10.)).text_sm().truncate().child(shown(&self.from)).into_any_element(),
+        };
+        let to = h_flex().child(div().flex_1().min_w_0().child(line(&self.recipients[0]))).when(!self.bcc, |row| {
+            row.child(Button::new("show-bcc").ghost().xsmall().label("Bcc").on_click(cx.listener(
+                |composer, _, _, cx| {
+                    composer.bcc = true;
+                    cx.notify();
+                },
+            )))
+        });
+        let toolbar = h_flex()
+            .h(px(44.))
+            .flex_shrink_0()
+            .px_2()
+            .gap_1()
+            .bg(bar)
+            .border_b_1()
+            .border_color(border)
+            .child(
+                Button::new("send")
+                    .primary()
+                    .small()
+                    .icon(IconName::Send)
+                    .label(if sending { "Sending…" } else { "Send" })
+                    .disabled(sending)
+                    .tooltip_with_action("Send", &SendMail, Some("Composer"))
+                    .on_click(cx.listener(|composer, _, window, cx| composer.send(window, cx))),
+            )
+            .child(
+                Button::new("attach")
+                    .ghost()
+                    .small()
+                    .icon(IconName::Paperclip)
+                    .label("Attach file")
+                    .disabled(sending)
+                    .on_click(cx.listener(|composer, _, window, cx| composer.pick_files(window, cx))),
+            )
+            .child(div().flex_1())
+            .child(
+                Button::new("discard")
+                    .ghost()
+                    .small()
+                    .icon(IconName::Trash)
+                    .tooltip("Discard")
+                    .on_click(cx.listener(|composer, _, window, cx| composer.discard(window, cx))),
+            );
+        v_flex()
+            .size_full()
+            .bg(cx.theme().background)
+            .text_color(cx.theme().foreground)
+            .key_context("Composer")
+            .on_action(cx.listener(|composer, _: &SendMail, window, cx| composer.send(window, cx)))
+            .drag_over::<ExternalPaths>(move |style, _, _, _| style.bg(drop))
+            .on_drop(cx.listener(|composer, paths: &ExternalPaths, _, cx| composer.attach(paths.paths().to_vec(), cx)))
+            .children(gpui_look::frame::title_bar(title, window, cx))
+            .child(toolbar)
+            .child(field("From", from))
+            .child(field("To", to.into_any_element()).relative().children(self.suggestions(0, cx)))
+            .child(field("Cc", line(&self.recipients[1])).relative().children(self.suggestions(1, cx)))
+            .when(self.bcc, |composer| {
+                composer.child(field("Bcc", line(&self.recipients[2])).relative().children(self.suggestions(2, cx)))
+            })
+            .child(field("Subject", line(&self.subject)))
+            .when(!self.files.is_empty() || !self.forwarded.is_empty(), |composer| composer.child(self.chips(cx)))
+            .children(self.problem.clone().map(|problem| {
+                div().px_3().py_1p5().text_sm().text_color(danger).border_b_1().border_color(border).child(problem)
+            }))
+            .child(
+                div()
+                    .flex_1()
+                    .min_h_0()
+                    .px_1()
+                    .child(Textarea::new(&self.body).appearance(false).disabled(sending).h(relative(1.))),
+            )
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::fits;
+
+    #[test]
+    fn suggests_from_the_start_of_a_word() {
+        assert!(fits("lena fischer", "lena.fischer@example.com", "fis"));
+        assert!(fits("", "sales@northwind.example", "north"));
+        assert!(fits("lena fischer", "l@x.com", "lena f"));
+        assert!(!fits("sam okafor", "sam.okafor@example.com", "le"));
+    }
+}

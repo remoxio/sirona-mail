@@ -1,0 +1,222 @@
+use std::path::{Path, PathBuf};
+
+use gpui_kit::assets::IconName;
+use gpui_kit::component::button::{Button, ButtonVariants};
+use gpui_kit::component::notification::Notification;
+use gpui_kit::component::{ActiveTheme, Icon, Sizable, WindowExt, h_flex, v_flex};
+use gpui_kit::*;
+use sm_core::Attachment;
+use sm_engine::Command;
+
+use crate::MailWindow;
+
+// Account, folder, message and attachment id.
+pub type AttachmentKey = (usize, String, String, String);
+
+pub enum Want {
+    Open,
+    Save(PathBuf),
+}
+
+// Executable types: saved only, never opened.
+const RISKY: [&str; 38] = [
+    "ade",
+    "adp",
+    "app",
+    "appimage",
+    "application",
+    "appref-ms",
+    "bat",
+    "chm",
+    "cmd",
+    "com",
+    "command",
+    "cpl",
+    "desktop",
+    "exe",
+    "gadget",
+    "hta",
+    "inf",
+    "ins",
+    "isp",
+    "jar",
+    "js",
+    "jse",
+    "lnk",
+    "msc",
+    "msi",
+    "msp",
+    "pif",
+    "ps1",
+    "psm1",
+    "reg",
+    "run",
+    "scf",
+    "scr",
+    "sh",
+    "url",
+    "vbe",
+    "vbs",
+    "wsf",
+];
+
+fn risky(name: &str) -> bool {
+    let extension = Path::new(name).extension().map(|extension| extension.to_string_lossy().to_lowercase());
+    extension.is_some_and(|extension| RISKY.contains(&extension.as_str()))
+}
+
+pub fn size_text(bytes: u64) -> String {
+    match bytes {
+        0..1024 => format!("{bytes} B"),
+        1024..1_048_576 => format!("{} KB", bytes.div_ceil(1024)),
+        _ => format!("{:.1} MB", bytes as f64 / 1_048_576.),
+    }
+}
+
+pub fn icon_for(attachment: &Attachment) -> IconName {
+    let (kind, subtype) = attachment.mime.split_once('/').unwrap_or_default();
+    match (kind, subtype) {
+        ("image", _) => IconName::FileImage,
+        ("audio", _) => IconName::FileMusic,
+        ("message", _) => IconName::Mail,
+        ("text", "csv") | (_, "vnd.ms-excel") => IconName::FileSpreadsheet,
+        (_, subtype) if subtype.contains("spreadsheet") => IconName::FileSpreadsheet,
+        (_, "zip" | "x-zip-compressed" | "gzip" | "x-7z-compressed" | "x-rar-compressed") => IconName::FileArchive,
+        ("text", _) | (_, "pdf") => IconName::FileText,
+        (_, subtype) if subtype.contains("word") => IconName::FileText,
+        _ => IconName::File,
+    }
+}
+
+// Plain copy: drop the cache's read-only flag.
+fn copy_out(from: &Path, to: &Path) -> std::io::Result<()> {
+    std::io::copy(&mut std::fs::File::open(from)?, &mut std::fs::File::create(to)?).map(drop)
+}
+
+impl MailWindow {
+    pub fn attachment_chips(
+        &self,
+        key: (usize, String, String),
+        attachments: &[Attachment],
+        cx: &mut Context<Self>,
+    ) -> Div {
+        let theme = cx.theme();
+        let (border, muted, hover, radius) = (theme.border, theme.muted_foreground, theme.secondary, theme.radius);
+        h_flex().flex_wrap().gap_2().children(attachments.iter().enumerate().map(|(at, attachment)| {
+            let (opened, saved) = (attachment.clone(), attachment.clone());
+            let (open_key, save_key) = (key.clone(), key.clone());
+            h_flex()
+                .id(("attachment", at))
+                .max_w(px(280.))
+                .pl_2()
+                .pr_1()
+                .py_1()
+                .gap_2()
+                .rounded(radius)
+                .border_1()
+                .border_color(border)
+                .cursor_pointer()
+                .hover(|style| style.bg(hover))
+                .tooltip({
+                    let name: SharedString = attachment.name.clone().into();
+                    move |window, cx| gpui_kit::component::tooltip::Tooltip::new(name.clone()).build(window, cx)
+                })
+                .on_click(cx.listener(move |this, _, window, cx| {
+                    this.open_attachment(open_key.clone(), opened.clone(), window, cx);
+                }))
+                .child(Icon::new(icon_for(attachment)).text_color(muted))
+                .child(
+                    v_flex()
+                        .min_w_0()
+                        .child(div().text_sm().truncate().child(attachment.name.clone()))
+                        .child(div().text_xs().text_color(muted).child(size_text(attachment.size))),
+                )
+                .child(
+                    Button::new(("save-attachment", at))
+                        .ghost()
+                        .xsmall()
+                        .icon(IconName::Download)
+                        .tooltip("Save…")
+                        .on_click(cx.listener(move |this, _, window, cx| {
+                            cx.stop_propagation();
+                            this.save_attachment(save_key.clone(), saved.clone(), window, cx);
+                        })),
+                )
+        }))
+    }
+
+    fn open_attachment(
+        &mut self,
+        (account, folder, id): (usize, String, String),
+        attachment: Attachment,
+        window: &mut Window,
+        cx: &mut Context<Self>,
+    ) {
+        if risky(&attachment.name) {
+            return self.save_attachment((account, folder, id), attachment, window, cx);
+        }
+        self.wanted.insert((account, folder.clone(), id.clone(), attachment.id.clone()), Want::Open);
+        self.engine.send(account, Command::Attachment(folder, id, attachment));
+    }
+
+    fn save_attachment(
+        &mut self,
+        (account, folder, id): (usize, String, String),
+        attachment: Attachment,
+        window: &mut Window,
+        cx: &mut Context<Self>,
+    ) {
+        let directory = dirs::download_dir().or_else(dirs::home_dir).unwrap_or_default();
+        let picked = cx.prompt_for_new_path(&directory, Some(&attachment.name));
+        cx.spawn_in(window, async move |this, cx| {
+            let target = match picked.await {
+                Ok(Ok(Some(target))) => target,
+                Ok(Err(error)) => {
+                    let problem = format!("The save dialog could not be opened: {error}");
+                    let _ = cx.update(|window, cx| window.push_notification(Notification::error(problem), cx));
+                    return;
+                }
+                _ => return,
+            };
+            let _ = this.update(cx, |this, _| {
+                let key = (account, folder.clone(), id.clone(), attachment.id.clone());
+                this.wanted.insert(key, Want::Save(target));
+                this.engine.send(account, Command::Attachment(folder, id, attachment));
+            });
+        })
+        .detach();
+    }
+
+    pub fn attachment_ready(&mut self, key: AttachmentKey, file: PathBuf, window: &mut Window, cx: &mut Context<Self>) {
+        match self.wanted.remove(&key) {
+            Some(Want::Open) => cx.open_with_system(&file),
+            Some(Want::Save(target)) => {
+                let copied =
+                    cx.background_spawn(async move { copy_out(&file, &target).map_err(|error| (target, error)) });
+                cx.spawn_in(window, async move |_, cx| {
+                    if let Err((target, error)) = copied.await {
+                        let problem = format!("{} could not be saved: {error}", target.display());
+                        let _ = cx.update(|window, cx| window.push_notification(Notification::error(problem), cx));
+                    }
+                })
+                .detach();
+            }
+            None => {}
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{risky, size_text};
+
+    #[test]
+    fn only_saves_files_that_run_code() {
+        assert!(risky("invoice.PDF.exe") && risky("setup.msi") && risky("run.sh") && risky("x.Desktop"));
+        assert!(!risky("invoice.pdf") && !risky("exe") && !risky("notes"));
+        assert_eq!(
+            (size_text(900), size_text(4000), size_text(3_400_000)),
+            ("900 B".into(), "4 KB".into(), "3.2 MB".into())
+        );
+    }
+}

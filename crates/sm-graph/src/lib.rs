@@ -1,0 +1,1206 @@
+use std::collections::HashMap;
+use std::fmt::Display;
+use std::future::Future;
+use std::pin::Pin;
+use std::time::Duration;
+
+use base64::Engine;
+use chrono::{DateTime, Datelike, Local, NaiveDate, NaiveDateTime, NaiveTime, TimeZone, Utc};
+use reqwest::header::{AUTHORIZATION, CONTENT_RANGE, CONTENT_TYPE, IF_MATCH, RETRY_AFTER};
+use reqwest::{Client, Method, RequestBuilder, Response, StatusCode, Url};
+use serde::Deserialize;
+use serde::de::DeserializeOwned;
+use serde_json::{Value, json};
+use sm_core::{
+    Attendee, Calendar, CalendarBackend, CalendarEvent, Contact, ContactBackend, Error, Folder, FolderRole, Headers,
+    MailBackend, Mailbox, MessageBody, MessageSummary, NewAttachment, Outgoing, Repeat, Reply, Respond, Result,
+    changed_elsewhere, ics_uid, meeting_link, timed,
+};
+
+pub const GRAPH: &str = "https://graph.microsoft.com/v1.0";
+// What a copy in another calendar takes over.
+const COPIED: &str = "subject,body,location,start,end,isAllDay,recurrence,showAs,sensitivity,importance,categories,\
+isReminderOn,reminderMinutesBeforeStart";
+const EVENT_FIELDS: &str = "id,type,subject,location,start,end,isAllDay,isCancelled,body,organizer,attendees,onlineMeeting,onlineMeetingUrl,\
+isReminderOn,reminderMinutesBeforeStart";
+const FOLDER_FIELDS: &str = "id,displayName,childFolderCount,unreadItemCount,totalItemCount";
+const MESSAGE_FIELDS: &str = "id,subject,from,receivedDateTime,bodyPreview,isRead,flag";
+const PAGE: u32 = 250;
+const RETRIES: usize = 3;
+// Graph's most requests in one $batch.
+const BATCH: usize = 20;
+const MOST_WAIT: u64 = 30;
+// Under 3 MB in one request; else chunks of n x 320 KiB.
+const SMALL: usize = 3 * 1024 * 1024;
+const PIECE: usize = 10 * 320 * 1024;
+const UPLOAD_WAIT: Duration = Duration::from_secs(120);
+// Graph pushes only to web servers, so poll.
+const POLL: Duration = Duration::from_secs(2 * 60);
+// Outlook's own order of its special folders.
+const WELL_KNOWN: [(&str, Option<FolderRole>); 8] = [
+    ("inbox", Some(FolderRole::Inbox)),
+    ("junkemail", Some(FolderRole::Junk)),
+    ("drafts", Some(FolderRole::Drafts)),
+    ("sentitems", Some(FolderRole::Sent)),
+    ("deleteditems", Some(FolderRole::Trash)),
+    ("archive", Some(FolderRole::Archive)),
+    ("outbox", None),
+    ("syncissues", None),
+];
+type Boxed<'a, T> = Pin<Box<dyn Future<Output = Result<T>> + Send + 'a>>;
+
+pub struct GraphBackend {
+    base: String,
+    token: Option<String>,
+    client: std::result::Result<Client, String>,
+}
+
+impl Default for GraphBackend {
+    fn default() -> Self {
+        Self::at(GRAPH)
+    }
+}
+
+fn other(error: impl Display) -> Error {
+    Error::Other(error.to_string())
+}
+
+#[derive(Deserialize)]
+struct Page<T> {
+    value: Vec<T>,
+    #[serde(rename = "@odata.nextLink")]
+    next: Option<String>,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct GraphFolder {
+    id: String,
+    display_name: String,
+    #[serde(default)]
+    child_folder_count: u32,
+    #[serde(default)]
+    unread_item_count: u32,
+    #[serde(default)]
+    total_item_count: u32,
+}
+
+#[derive(Default, Deserialize)]
+struct Address {
+    name: Option<String>,
+    address: Option<String>,
+}
+
+fn mailboxes(list: Vec<Recipient>) -> Vec<Mailbox> {
+    let entries = list.into_iter().map(|entry| entry.email_address);
+    entries
+        .filter_map(|entry| Some(Mailbox { address: entry.address?, name: entry.name.unwrap_or_default() }))
+        .collect()
+}
+
+impl Address {
+    fn shown(self) -> String {
+        self.name.filter(|name| !name.trim().is_empty()).or(self.address).unwrap_or_default()
+    }
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct Recipient {
+    #[serde(default)]
+    email_address: Address,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct GraphMessage {
+    id: String,
+    subject: Option<String>,
+    from: Option<Recipient>,
+    received_date_time: Option<String>,
+    body_preview: Option<String>,
+    is_read: Option<bool>,
+    flag: Option<Flag>,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct Flag {
+    flag_status: String,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct Body {
+    content_type: String,
+    content: String,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct FullMessage {
+    // eventMessageRequest and the like for meeting mail.
+    #[serde(rename = "@odata.type", default)]
+    kind: String,
+    body: Body,
+    #[serde(default)]
+    body_preview: String,
+    #[serde(default)]
+    has_attachments: bool,
+    from: Option<Recipient>,
+    #[serde(default)]
+    reply_to: Vec<Recipient>,
+    #[serde(default)]
+    to_recipients: Vec<Recipient>,
+    #[serde(default)]
+    cc_recipients: Vec<Recipient>,
+    #[serde(default)]
+    internet_message_id: String,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct DraftAttachment {
+    id: String,
+    #[serde(default)]
+    name: String,
+    #[serde(default)]
+    is_inline: bool,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct AttachmentInfo {
+    id: String,
+    #[serde(default)]
+    is_inline: bool,
+    #[serde(default)]
+    name: String,
+    content_type: Option<String>,
+    #[serde(default)]
+    size: u64,
+    #[serde(rename = "@odata.type", default)]
+    kind: String,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct Attachment {
+    content_id: Option<String>,
+    content_type: Option<String>,
+    content_bytes: Option<String>,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct GraphCalendar {
+    id: String,
+    name: String,
+    hex_color: Option<String>,
+    color: Option<String>,
+    can_edit: Option<bool>,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct When {
+    date_time: String,
+}
+
+#[derive(Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct Location {
+    display_name: Option<String>,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct GraphEvent {
+    id: String,
+    #[serde(rename = "@odata.etag", default)]
+    etag: String,
+    #[serde(rename = "type", default)]
+    kind: String,
+    subject: Option<String>,
+    #[serde(default)]
+    location: Location,
+    start: When,
+    end: When,
+    #[serde(default)]
+    is_all_day: bool,
+    #[serde(default)]
+    is_cancelled: bool,
+    body: Option<Body>,
+    organizer: Option<Recipient>,
+    #[serde(default)]
+    attendees: Vec<GraphAttendee>,
+    online_meeting: Option<OnlineMeeting>,
+    online_meeting_url: Option<String>,
+    #[serde(default)]
+    is_reminder_on: bool,
+    reminder_minutes_before_start: Option<i64>,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct Occurrence {
+    series_master_id: Option<String>,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct Master {
+    id: String,
+    #[serde(rename = "@odata.etag", default)]
+    etag: String,
+    start: When,
+    #[serde(default)]
+    is_all_day: bool,
+    #[serde(default)]
+    recurrence: Value,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct GraphAttendee {
+    #[serde(default)]
+    email_address: Address,
+    status: Option<Status>,
+}
+
+#[derive(Deserialize)]
+struct Status {
+    response: Option<String>,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct OnlineMeeting {
+    join_url: Option<String>,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct GraphContact {
+    id: String,
+    display_name: Option<String>,
+    company_name: Option<String>,
+    #[serde(default)]
+    email_addresses: Vec<Address>,
+    #[serde(default)]
+    business_phones: Vec<String>,
+    #[serde(default)]
+    home_phones: Vec<String>,
+    mobile_phone: Option<String>,
+}
+
+#[derive(Deserialize)]
+struct Batch {
+    responses: Vec<BatchReply>,
+}
+
+#[derive(Deserialize)]
+struct BatchReply {
+    id: String,
+    status: u16,
+    #[serde(default)]
+    body: Value,
+    #[serde(default)]
+    headers: Value,
+}
+
+// A path for a $batch request, which is relative to the version.
+fn relative(segments: &[&str]) -> String {
+    let mut url = Url::parse("https://graph/").expect("a valid address");
+    url.path_segments_mut().expect("a base address").pop_if_empty().extend(segments);
+    url.path().to_string()
+}
+
+fn summary(message: GraphMessage) -> MessageSummary {
+    MessageSummary {
+        id: message.id,
+        from: message.from.map(|from| from.email_address.shown()).unwrap_or_default(),
+        subject: message.subject.unwrap_or_default(),
+        date: message.received_date_time.as_deref().and_then(instant).unwrap_or_default(),
+        preview: message.body_preview.unwrap_or_default().split_whitespace().collect::<Vec<_>>().join(" "),
+        unread: !message.is_read.unwrap_or(true),
+        flagged: message.flag.is_some_and(|flag| flag.flag_status == "flagged"),
+    }
+}
+
+// ISO 8601, with or without a zone.
+fn instant(text: &str) -> Option<i64> {
+    DateTime::parse_from_rfc3339(text).map(|time| time.timestamp()).ok().or_else(|| {
+        NaiveDateTime::parse_from_str(text, "%Y-%m-%dT%H:%M:%S%.f").ok().map(|time| time.and_utc().timestamp())
+    })
+}
+
+// All-day: local midnight, rounded across zones.
+fn day(text: &str) -> Option<i64> {
+    let date: NaiveDate = DateTime::<Utc>::from_timestamp(instant(text)? + 12 * 3600, 0)?.date_naive();
+    Some(Local.from_local_datetime(&date.and_hms_opt(0, 0, 0)?).earliest()?.timestamp())
+}
+
+fn event(calendar: &str, event: GraphEvent) -> Option<CalendarEvent> {
+    if event.is_cancelled {
+        return None;
+    }
+    let (start, end) = match event.is_all_day {
+        true => (day(&event.start.date_time)?, day(&event.end.date_time)?),
+        false => (instant(&event.start.date_time)?, instant(&event.end.date_time)?),
+    };
+    let person = |address: Address| Some(Mailbox { address: address.address?, name: address.name.unwrap_or_default() });
+    let attendees = event.attendees.into_iter().filter_map(|attendee| {
+        let reply = match attendee.status.and_then(|status| status.response).as_deref() {
+            Some("accepted" | "organizer") => Reply::Accepted,
+            Some("tentativelyAccepted") => Reply::Tentative,
+            Some("declined") => Reply::Declined,
+            _ => Reply::Waiting,
+        };
+        Some(Attendee { mailbox: person(attendee.email_address)?, reply })
+    });
+    let location = event.location.display_name.unwrap_or_default();
+    let notes = event.body.map(|body| body.content.trim().to_string()).unwrap_or_default();
+    let join = event.online_meeting.and_then(|meeting| meeting.join_url).or(event.online_meeting_url);
+    Some(CalendarEvent {
+        id: event.id,
+        calendar: calendar.into(),
+        title: event.subject.unwrap_or_default(),
+        start,
+        end,
+        all_day: event.is_all_day,
+        // shortcut: only the series itself tells its rule; fetch it when the editor should show it.
+        repeat: match event.kind.as_str() {
+            "occurrence" | "exception" => Repeat::Other,
+            _ => Repeat::Never,
+        },
+        organizer: event.organizer.and_then(|organizer| person(organizer.email_address)),
+        attendees: attendees.collect(),
+        join: join.or_else(|| meeting_link([location.as_str(), notes.as_str()])),
+        location,
+        notes,
+        reminder: event.reminder_minutes_before_start.filter(|_| event.is_reminder_on),
+        version: event.etag,
+    })
+}
+
+// Local times in the computer's zone, so Outlook keeps it; all-day ones at midnight.
+fn graph_time(time: i64, all_day: bool, zone: Option<&str>) -> Value {
+    let local = Local.timestamp_opt(time, 0).earliest();
+    let shown = match (all_day, zone) {
+        (true, _) => local.map(|time| time.date_naive().and_time(NaiveTime::MIN)),
+        (false, Some(_)) => local.map(|time| time.naive_local()),
+        (false, None) => DateTime::from_timestamp(time, 0).map(|time| time.naive_utc()),
+    };
+    let shown = shown.map(|time| time.format("%Y-%m-%dT%H:%M:%S").to_string());
+    json!({ "dateTime": shown, "timeZone": zone.unwrap_or("UTC") })
+}
+
+// Only what differs from `before`, so the rest (an HTML body, the zone) stays as Outlook keeps it.
+fn event_changes(before: Option<&CalendarEvent>, event: &CalendarEvent, zone: Option<&str>) -> Value {
+    let changed =
+        |field: fn(&CalendarEvent) -> (&str, i64, i64, bool)| before.is_none_or(|before| field(before) != field(event));
+    let mut body = serde_json::Map::new();
+    if changed(|event| (&event.title, 0, 0, false)) {
+        body.insert("subject".into(), json!(event.title));
+    }
+    if changed(|event| (&event.location, 0, 0, false)) {
+        body.insert("location".into(), json!({ "displayName": event.location }));
+    }
+    if changed(|event| (&event.notes, 0, 0, false)) {
+        body.insert("body".into(), json!({ "contentType": "text", "content": event.notes }));
+    }
+    if changed(|event| ("", event.start, event.end, event.all_day)) {
+        body.insert("isAllDay".into(), json!(event.all_day));
+        body.insert("start".into(), graph_time(event.start, event.all_day, zone));
+        body.insert("end".into(), graph_time(event.end, event.all_day, zone));
+    }
+    if before.map_or(event.reminder.is_some(), |before| before.reminder != event.reminder) {
+        body.insert("isReminderOn".into(), json!(event.reminder.is_some()));
+        if let Some(minutes) = event.reminder {
+            body.insert("reminderMinutesBeforeStart".into(), json!(minutes));
+        }
+    }
+    if before.map_or(event.repeats(), |before| before.repeat != event.repeat) && event.repeat != Repeat::Other {
+        body.insert("recurrence".into(), recurrence(event.repeat, event.start));
+    }
+    Value::Object(body)
+}
+
+fn local(time: i64) -> Option<NaiveDateTime> {
+    Local.timestamp_opt(time, 0).earliest().map(|time| time.naive_local())
+}
+
+// Null for none, which ends a series.
+fn recurrence(repeat: Repeat, start: i64) -> Value {
+    const DAYS: [&str; 7] = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"];
+    let Some(day) = local(start).map(|time| time.date()) else { return Value::Null };
+    let pattern = match repeat {
+        Repeat::Never | Repeat::Other => return Value::Null,
+        Repeat::Daily => json!({ "type": "daily", "interval": 1 }),
+        Repeat::Weekdays => json!({ "type": "weekly", "interval": 1, "daysOfWeek": DAYS[..5] }),
+        Repeat::Weekly => {
+            json!({ "type": "weekly", "interval": 1, "daysOfWeek": [DAYS[day.weekday().num_days_from_monday() as usize]] })
+        }
+        Repeat::Monthly => json!({ "type": "absoluteMonthly", "interval": 1, "dayOfMonth": day.day() }),
+        Repeat::Yearly => {
+            json!({ "type": "absoluteYearly", "interval": 1, "dayOfMonth": day.day(), "month": day.month() })
+        }
+    };
+    json!({ "pattern": pattern, "range": { "type": "noEnd", "startDate": day.format("%Y-%m-%d").to_string() } })
+}
+
+// All of a series: it moves as the shown event did, in local time, its rule's first day with it.
+fn series_changes(
+    changes: &mut Value,
+    master: &Master,
+    before: &CalendarEvent,
+    event: &CalendarEvent,
+    zone: Option<&str>,
+) -> Result<()> {
+    let first = match master.is_all_day {
+        true => day(&master.start.date_time),
+        false => instant(&master.start.date_time),
+    };
+    let times = (before.start, before.end, before.all_day) != (event.start, event.end, event.all_day);
+    let shift = local(event.start).zip(local(before.start)).map(|(to, from)| to - from);
+    let start = first.and_then(local).zip(shift).and_then(|(first, shift)| {
+        Local.from_local_datetime(&(first + if times { shift } else { Default::default() })).earliest()
+    });
+    let start = start.ok_or_else(|| other("the series' start could not be read"))?.timestamp();
+    if times {
+        changes["start"] = graph_time(start, event.all_day, zone);
+        changes["end"] = graph_time(start + (event.end - event.start), event.all_day, zone);
+        if event.repeat == Repeat::Other && master.recurrence.is_object() {
+            let mut rule = master.recurrence.clone();
+            rule["range"]["startDate"] = json!(local(start).map(|time| time.date().format("%Y-%m-%d").to_string()));
+            changes["recurrence"] = rule;
+        }
+    }
+    if event.repeat != Repeat::Other && (times || before.repeat != event.repeat) {
+        changes["recurrence"] = recurrence(event.repeat, start);
+    }
+    Ok(())
+}
+
+// Only over the version read; none when Graph gave none.
+fn guarded(request: RequestBuilder, version: &str) -> RequestBuilder {
+    match version.is_empty() {
+        true => request,
+        false => request.header(IF_MATCH, version),
+    }
+}
+
+// Fallback when a calendar has no hex colour.
+fn color(calendar: &GraphCalendar) -> Option<u32> {
+    let hex = calendar.hex_color.as_deref().and_then(|hex| u32::from_str_radix(hex.trim_start_matches('#'), 16).ok());
+    let preset = calendar.color.as_deref();
+    hex.or_else(|| sm_core::CALENDAR_COLORS.iter().find(|(name, _)| Some(*name) == preset).map(|(_, rgb)| *rgb))
+}
+
+// The preset nearest to `rgb`.
+fn preset(rgb: u32) -> &'static str {
+    let channels = |rgb: u32| [rgb >> 16 & 255, rgb >> 8 & 255, rgb & 255].map(|channel| channel as i32);
+    let distance = |other: u32| channels(rgb).iter().zip(channels(other)).map(|(a, b)| (a - b).pow(2)).sum::<i32>();
+    sm_core::CALENDAR_COLORS.iter().min_by_key(|(_, other)| distance(*other)).map_or("auto", |(name, _)| name)
+}
+
+fn contact(contact: GraphContact) -> Contact {
+    let emails: Vec<String> = contact.email_addresses.into_iter().filter_map(|address| address.address).collect();
+    let phones = contact.mobile_phone.into_iter().chain(contact.business_phones).chain(contact.home_phones);
+    Contact {
+        id: contact.id,
+        name: contact
+            .display_name
+            .filter(|name| !name.trim().is_empty())
+            .or_else(|| emails.first().cloned())
+            .unwrap_or_default(),
+        organization: contact.company_name.unwrap_or_default(),
+        emails,
+        phones: phones.filter(|phone| !phone.trim().is_empty()).collect(),
+    }
+}
+
+fn sort(folders: &mut [Folder]) {
+    let order = |folder: &Folder| {
+        WELL_KNOWN.iter().position(|(_, role)| role.is_some() && *role == folder.role).unwrap_or(usize::MAX)
+    };
+    folders.sort_by_cached_key(|folder| (order(folder), folder.name.to_lowercase()));
+}
+
+// A quote would end the KQL phrase.
+fn kql(query: &str) -> String {
+    let words: Vec<&str> = query.split(['"', '\\']).flat_map(str::split_whitespace).collect();
+    format!("\"{}\"", words.join(" "))
+}
+
+impl GraphBackend {
+    pub fn at(base: impl Into<String>) -> Self {
+        let client = Client::builder().timeout(Duration::from_secs(30)).build().map_err(|error| error.to_string());
+        Self { base: base.into(), token: None, client }
+    }
+
+    fn url(&self, segments: &[&str], query: &[(&str, &str)]) -> Result<Url> {
+        let mut url = Url::parse(&self.base).map_err(other)?;
+        url.path_segments_mut().map_err(|_| other("the Graph address cannot take a path"))?.extend(segments);
+        if !query.is_empty() {
+            url.query_pairs_mut().extend_pairs(query);
+        }
+        Ok(url)
+    }
+
+    fn request(&self, method: Method, url: Url) -> Result<RequestBuilder> {
+        let client = self.client.as_ref().map_err(other)?;
+        let token = self.token.as_deref().ok_or(Error::Auth(None))?;
+        Ok(client.request(method, url).header(AUTHORIZATION, format!("Bearer {token}")))
+    }
+
+    // 401: new token; 429/503: wait as told, a few times.
+    async fn call(&self, build: impl Fn() -> Result<RequestBuilder>) -> Result<Response> {
+        for attempt in 0.. {
+            let (client, request) = build()?.build_split();
+            let request = request.map_err(other)?;
+            let (method, path) = (request.method().clone(), request.url().path().to_string());
+            let guarded = request.headers().contains_key(IF_MATCH);
+            let sent = timed(|| format!("graph {method} {path}"), client.execute(request)).await;
+            let response = sent.map_err(|error| match error.is_connect() || error.is_timeout() {
+                true => Error::Offline(error.to_string()),
+                false => other(error),
+            })?;
+            let status = response.status();
+            if status.is_success() || (status == StatusCode::NOT_FOUND && method == Method::DELETE) {
+                return Ok(response);
+            }
+            if guarded
+                && [StatusCode::NOT_FOUND, StatusCode::CONFLICT, StatusCode::PRECONDITION_FAILED].contains(&status)
+            {
+                return Err(changed_elsewhere());
+            }
+            let throttled = matches!(status, StatusCode::TOO_MANY_REQUESTS | StatusCode::SERVICE_UNAVAILABLE);
+            if throttled && attempt < RETRIES {
+                let wait = response.headers().get(RETRY_AFTER).and_then(|value| value.to_str().ok()?.parse().ok());
+                tokio::time::sleep(Duration::from_secs(wait.unwrap_or(2).min(MOST_WAIT))).await;
+                continue;
+            }
+            let text = response.text().await.unwrap_or_default();
+            let message = serde_json::from_str::<Value>(&text)
+                .ok()
+                .and_then(|reply| reply["error"]["message"].as_str().map(str::to_string))
+                .unwrap_or_else(|| status.to_string());
+            return Err(match status {
+                StatusCode::UNAUTHORIZED => Error::Auth(None),
+                _ => other(format!("Microsoft Graph: {message}")),
+            });
+        }
+        unreachable!("the loop returns")
+    }
+
+    // The series an event of it belongs to.
+    async fn master(&self, id: &str) -> Result<Master> {
+        let url = self.url(&["me", "events", id], &[("$select", "seriesMasterId")])?;
+        let occurrence: Occurrence = self.get(url, None).await?;
+        let master = occurrence.series_master_id.ok_or_else(changed_elsewhere)?;
+        let url = self.url(&["me", "events", &master], &[("$select", "id,start,isAllDay,recurrence")])?;
+        self.get(url, Some(r#"outlook.timezone="UTC""#)).await
+    }
+
+    async fn post(&self, segments: &[&str], body: String) -> Result<Value> {
+        let url = self.url(segments, &[])?;
+        let response = self
+            .call(|| {
+                let request = self.request(Method::POST, url.clone())?.header(CONTENT_TYPE, "application/json");
+                Ok(request.timeout(UPLOAD_WAIT).body(body.clone()))
+            })
+            .await?;
+        let text = response.text().await.map_err(other)?;
+        Ok(serde_json::from_str(&text).unwrap_or_default())
+    }
+
+    async fn attach(&self, draft: &str, file: &NewAttachment) -> Result<()> {
+        let attachments = ["me", "messages", draft, "attachments"];
+        if file.data.len() < SMALL {
+            let bytes = base64::engine::general_purpose::STANDARD.encode(&file.data);
+            let body = json!({
+                "@odata.type": "#microsoft.graph.fileAttachment",
+                "name": file.name,
+                "contentType": file.mime,
+                "contentBytes": bytes,
+            });
+            return self.post(&attachments, body.to_string()).await.map(drop);
+        }
+        let item = json!({ "AttachmentItem": {
+            "attachmentType": "file", "name": file.name, "size": file.data.len(), "contentType": file.mime,
+        }});
+        let session = self.post(&[&attachments[..], &["createUploadSession"]].concat(), item.to_string()).await?;
+        let upload = session["uploadUrl"].as_str().ok_or_else(|| other("Microsoft Graph gave nowhere to upload to"))?;
+        let upload = Url::parse(upload).map_err(other)?;
+        let client = self.client.as_ref().map_err(other)?;
+        for (at, piece) in (0..).step_by(PIECE).zip(file.data.chunks(PIECE)) {
+            let range = format!("bytes {at}-{}/{}", at + piece.len() - 1, file.data.len());
+            // Upload URL is pre-authorised; a token is rejected.
+            let put = || Ok(client.put(upload.clone()).header(CONTENT_RANGE, range.clone()).timeout(UPLOAD_WAIT));
+            self.call(|| Ok(put()?.body(piece.to_vec()))).await?;
+        }
+        Ok(())
+    }
+
+    // One $batch; throttled requests are asked again, as Graph runs only a few at once per mailbox.
+    async fn batch(&self, mut requests: Vec<Value>) -> Result<Vec<BatchReply>> {
+        let url = self.url(&["$batch"], &[])?;
+        let (mut replies, mut attempt) = (Vec::new(), 0);
+        loop {
+            let body = json!({ "requests": requests }).to_string();
+            let response = self
+                .call(|| {
+                    let request = self.request(Method::POST, url.clone())?.header(CONTENT_TYPE, "application/json");
+                    Ok(request.body(body.clone()))
+                })
+                .await?;
+            let batch: Batch = serde_json::from_str(&response.text().await.map_err(other)?).map_err(other)?;
+            let throttled = |reply: &BatchReply| matches!(reply.status, 429 | 503) && attempt < RETRIES;
+            let (again, done): (Vec<BatchReply>, Vec<BatchReply>) = batch.responses.into_iter().partition(throttled);
+            replies.extend(done);
+            if again.is_empty() {
+                return Ok(replies);
+            }
+            requests.retain(|request| again.iter().any(|reply| request["id"] == reply.id.as_str()));
+            let wait = again.iter().filter_map(|reply| reply.headers["Retry-After"].as_str()?.parse().ok()).max();
+            tokio::time::sleep(Duration::from_secs(wait.unwrap_or(2).min(MOST_WAIT))).await;
+            attempt += 1;
+        }
+    }
+
+    // A request per id, BATCH to a $batch.
+    async fn each(&self, ids: &[String], request: impl Fn(&str) -> Value) -> Result<()> {
+        for chunk in ids.chunks(BATCH) {
+            let requests: Vec<Value> = chunk
+                .iter()
+                .enumerate()
+                .map(|(at, id)| {
+                    let mut one = request(id);
+                    one["id"] = json!(at.to_string());
+                    if one.get("body").is_some() {
+                        one["headers"] = json!({ "Content-Type": "application/json" });
+                    }
+                    one
+                })
+                .collect();
+            let replies = self.batch(requests).await?;
+            if let Some(reply) = replies.iter().find(|reply| !(200..300).contains(&reply.status)) {
+                let message =
+                    reply.body["error"]["message"].as_str().map_or_else(|| reply.status.to_string(), str::to_string);
+                return Err(match reply.status {
+                    401 => Error::Auth(None),
+                    _ => other(format!("Microsoft Graph: {message}")),
+                });
+            }
+        }
+        Ok(())
+    }
+
+    async fn patch(&self, id: &str, body: Value) -> Result<()> {
+        let (url, body) = (self.url(&["me", "messages", id], &[])?, body.to_string());
+        self.call(|| {
+            Ok(self.request(Method::PATCH, url.clone())?.header(CONTENT_TYPE, "application/json").body(body.clone()))
+        })
+        .await
+        .map(drop)
+    }
+
+    // Drafts bring the original's attachments; the text body has no inline ones.
+    async fn keep_only(&self, draft: &str, kept: &[sm_core::Attachment]) -> Result<()> {
+        let url = self.url(&["me", "messages", draft, "attachments"], &[("$select", "id,name,isInline")])?;
+        let found: Page<DraftAttachment> = self.get(url, None).await?;
+        for attachment in found.value {
+            if attachment.is_inline || !kept.iter().any(|kept| kept.name == attachment.name) {
+                let url = self.url(&["me", "messages", draft, "attachments", &attachment.id], &[])?;
+                self.call(|| self.request(Method::DELETE, url.clone())).await?;
+            }
+        }
+        Ok(())
+    }
+
+    async fn mail(&self, message: &Outgoing, files: &[NewAttachment]) -> Result<()> {
+        let id = self.make(message, files).await?;
+        // Sent Items keeps the copy.
+        let sent = self.post(&["me", "messages", &id, "send"], String::new()).await;
+        if sent.is_err() {
+            self.remove(&id).await;
+        }
+        sent.map(drop)
+    }
+
+    async fn remove(&self, id: &str) {
+        if let Ok(url) = self.url(&["me", "messages", id], &[]) {
+            let _ = self.call(|| self.request(Method::DELETE, url.clone())).await;
+        }
+    }
+
+    // The message as a draft in Drafts, or its saved draft brought up to date; its id.
+    async fn make(&self, message: &Outgoing, files: &[NewAttachment]) -> Result<String> {
+        let recipients = |list: &[Mailbox]| -> Vec<Value> {
+            let address = |mailbox: &Mailbox| match mailbox.name.is_empty() {
+                true => json!({ "address": mailbox.address }),
+                false => json!({ "name": mailbox.name, "address": mailbox.address }),
+            };
+            list.iter().map(|mailbox| json!({ "emailAddress": address(mailbox) })).collect()
+        };
+        let draft = json!({
+            "subject": message.subject,
+            "body": { "contentType": "text", "content": message.text },
+            "toRecipients": recipients(&message.to),
+            "ccRecipients": recipients(&message.cc),
+            "bccRecipients": recipients(&message.bcc),
+        });
+        // Graph's own reply drafts keep the conversation threaded.
+        let made = match &message.original {
+            None => self.post(&["me", "messages"], draft.to_string()).await?,
+            Some(original) => {
+                let action = match original.respond {
+                    Respond::Reply => "createReply",
+                    Respond::ReplyAll => "createReplyAll",
+                    Respond::Forward => "createForward",
+                };
+                self.post(&["me", "messages", &original.id, action], "{}".into()).await?
+            }
+        };
+        let id = made["id"].as_str().ok_or_else(|| other("Microsoft Graph made no draft"))?;
+        let filling = async {
+            if let Some(original) = &message.original {
+                self.patch(id, draft).await?;
+                self.keep_only(id, &original.attachments).await?;
+            }
+            for file in files {
+                self.attach(id, file).await?;
+            }
+            Ok(())
+        };
+        if let Err(error) = filling.await {
+            self.remove(id).await;
+            return Err(error);
+        }
+        Ok(id.to_string())
+    }
+
+    async fn get<T: DeserializeOwned>(&self, url: Url, prefer: Option<&'static str>) -> Result<T> {
+        let response = self
+            .call(|| {
+                let request = self.request(Method::GET, url.clone())?;
+                Ok(match prefer {
+                    Some(prefer) => request.header("Prefer", prefer),
+                    None => request,
+                })
+            })
+            .await?;
+        let text = response.text().await.map_err(other)?;
+        serde_json::from_str(&text).map_err(|error| other(format!("Microsoft Graph sent what it should not: {error}")))
+    }
+
+    async fn pages<T: DeserializeOwned>(&self, first: Url, prefer: Option<&'static str>) -> Result<Vec<T>> {
+        let (mut all, mut next) = (Vec::new(), Some(first));
+        while let Some(url) = next.take() {
+            let page: Page<T> = self.get(url, prefer).await?;
+            all.extend(page.value);
+            next = page.next.map(|link| Url::parse(&link).map_err(other)).transpose()?;
+        }
+        Ok(all)
+    }
+
+    async fn well_known(&self) -> Result<HashMap<String, Option<FolderRole>>> {
+        let requests: Vec<Value> = WELL_KNOWN
+            .iter()
+            .map(
+                |(name, _)| json!({ "id": name, "method": "GET", "url": format!("/me/mailFolders/{name}?$select=id") }),
+            )
+            .collect();
+        // Missing ones (e.g. Archive) are skipped.
+        Ok(self
+            .batch(requests)
+            .await?
+            .into_iter()
+            .filter(|reply| reply.status == 200)
+            .filter_map(|reply| {
+                let role = WELL_KNOWN.iter().find(|(name, _)| *name == reply.id)?.1;
+                Some((reply.body["id"].as_str()?.to_string(), role))
+            })
+            .collect())
+    }
+
+    fn tree<'a>(&'a self, url: Url, roles: &'a HashMap<String, Option<FolderRole>>) -> Boxed<'a, Vec<Folder>> {
+        Box::pin(async move {
+            let mut folders = Vec::new();
+            for found in self.pages::<GraphFolder>(url, None).await? {
+                let role = roles.get(&found.id).copied();
+                // Hidden, as in Outlook on the web.
+                if role == Some(None) {
+                    continue;
+                }
+                let children = match found.child_folder_count {
+                    0 => Vec::new(),
+                    _ => {
+                        self.tree(self.url(&["me", "mailFolders", &found.id, "childFolders"], &folder_query())?, roles)
+                            .await?
+                    }
+                };
+                folders.push(Folder {
+                    id: found.id,
+                    name: found.display_name,
+                    role: role.flatten(),
+                    unread: found.unread_item_count,
+                    total: found.total_item_count,
+                    children,
+                });
+            }
+            sort(&mut folders);
+            Ok(folders)
+        })
+    }
+
+    // Inline pictures embedded; the rest listed.
+    async fn attachments(&self, id: &str, html: &mut Option<String>) -> Result<Vec<sm_core::Attachment>> {
+        let fields = [("$select", "id,name,contentType,size,isInline")];
+        let listed = self.url(&["me", "messages", id, "attachments"], &fields)?;
+        let mut attachments = Vec::new();
+        for info in self.pages::<AttachmentInfo>(listed, None).await? {
+            // Cloud links have nothing to download.
+            if info.kind.ends_with("referenceAttachment") {
+                continue;
+            }
+            if let Some(page) = html.as_mut().filter(|page| info.is_inline && page.contains("cid:")) {
+                let attachment: Attachment =
+                    self.get(self.url(&["me", "messages", id, "attachments", &info.id], &[])?, None).await?;
+                if let (Some(content_id), Some(bytes)) = (attachment.content_id, attachment.content_bytes) {
+                    let cid = format!("cid:{}", content_id.trim_matches(['<', '>']));
+                    if page.contains(&cid) {
+                        let mime = attachment.content_type.unwrap_or_else(|| "application/octet-stream".into());
+                        *page = page.replace(&cid, &format!("data:{mime};base64,{bytes}"));
+                        continue;
+                    }
+                }
+            }
+            let item = info.kind.ends_with("itemAttachment");
+            attachments.push(sm_core::Attachment {
+                id: info.id,
+                name: if item { format!("{}.eml", info.name) } else { info.name },
+                mime: info
+                    .content_type
+                    .unwrap_or_else(|| if item { "message/rfc822" } else { "application/octet-stream" }.into()),
+                size: info.size,
+            });
+        }
+        Ok(attachments)
+    }
+}
+
+impl GraphBackend {
+    // Graph gives meeting mail's iCalendar only in its MIME.
+    async fn calendar_text(&self, id: &str) -> Result<Option<String>> {
+        let url = self.url(&["me", "messages", id, "$value"], &[])?;
+        let response = self.call(|| self.request(Method::GET, url.clone())).await?;
+        let raw = response.bytes().await.map_err(other)?;
+        let Some(message) = mail_parser::MessageParser::default().parse(&raw[..]) else { return Ok(None) };
+        Ok(message.parts.iter().find_map(|part| {
+            use mail_parser::MimeHeaders;
+            let kind = part.content_type()?;
+            let calendar = kind.ctype().eq_ignore_ascii_case("text")
+                && kind.subtype().is_some_and(|subtype| subtype.eq_ignore_ascii_case("calendar"));
+            calendar.then(|| String::from_utf8_lossy(part.contents()).into_owned())
+        }))
+    }
+
+    // Outlook puts invitations in the calendar itself; answering there tells the organizer.
+    async fn answer(&self, invitation: &str, answer: Option<Reply>) -> Result<bool> {
+        let uid = ics_uid(invitation).ok_or_else(|| other("the invitation could not be read"))?;
+        let filter = format!("iCalUId eq '{}'", uid.replace('\'', "''"));
+        let url = self.url(&["me", "events"], &[("$filter", filter.as_str()), ("$select", "id")])?;
+        let page: Page<Value> = self.get(url, None).await?;
+        let id = page.value.first().and_then(|event| event["id"].as_str()).map(str::to_string);
+        let id = match (id, answer) {
+            (Some(id), _) => id,
+            (None, None) => return Ok(false),
+            (None, Some(_)) => return Err(other("the invitation is not in the Outlook calendar")),
+        };
+        let action = match answer {
+            None => {
+                let url = self.url(&["me", "events", &id], &[])?;
+                return self.call(|| self.request(Method::DELETE, url.clone())).await.map(|_| false);
+            }
+            Some(Reply::Accepted) => "accept",
+            Some(Reply::Tentative) => "tentativelyAccept",
+            Some(Reply::Declined | Reply::Waiting) => "decline",
+        };
+        self.post(&["me", "events", &id, action], json!({ "sendResponse": true }).to_string()).await.map(|_| false)
+    }
+}
+
+fn folder_query() -> [(&'static str, &'static str); 2] {
+    [("$select", FOLDER_FIELDS), ("$top", "250")]
+}
+
+impl MailBackend for GraphBackend {
+    fn set_secret(&mut self, secret: String) {
+        self.token = Some(secret);
+    }
+
+    async fn folders(&mut self) -> Result<Vec<Folder>> {
+        let roles = self.well_known().await?;
+        self.tree(self.url(&["me", "mailFolders"], &folder_query())?, &roles).await
+    }
+
+    async fn messages(&mut self, folder: &str, limit: u32) -> Result<Vec<MessageSummary>> {
+        let top = limit.to_string();
+        let query = [("$select", MESSAGE_FIELDS), ("$orderby", "receivedDateTime desc"), ("$top", top.as_str())];
+        let url = self.url(&["me", "mailFolders", folder, "messages"], &query)?;
+        let page: Page<GraphMessage> = self.get(url, None).await?;
+        Ok(page.value.into_iter().map(summary).collect())
+    }
+
+    async fn body(&mut self, _: &str, id: &str) -> Result<MessageBody> {
+        let fields = "body,bodyPreview,hasAttachments,from,replyTo,toRecipients,ccRecipients,internetMessageId";
+        let url = self.url(&["me", "messages", id], &[("$select", fields)])?;
+        let message: FullMessage = self.get(url, None).await?;
+        let (text, mut html) = match message.body.content_type.eq_ignore_ascii_case("html") {
+            true => (message.body_preview, Some(message.body.content)),
+            false => (message.body.content, None),
+        };
+        // hasAttachments ignores inline ones.
+        let attachments = match message.has_attachments || html.as_ref().is_some_and(|page| page.contains("cid:")) {
+            true => self.attachments(id, &mut html).await?,
+            false => Vec::new(),
+        };
+        let headers = Headers {
+            from: mailboxes(message.from.into_iter().collect()),
+            reply_to: mailboxes(message.reply_to),
+            to: mailboxes(message.to_recipients),
+            cc: mailboxes(message.cc_recipients),
+            message_id: message.internet_message_id.trim_matches(['<', '>']).to_string(),
+            references: Vec::new(),
+        };
+        let invitation = match message.kind.contains("eventMessage") {
+            true => self.calendar_text(id).await.unwrap_or_else(|error| {
+                eprintln!("the invitation in {id} could not be read: {error}");
+                None
+            }),
+            false => None,
+        };
+        Ok(MessageBody { text, html, attachments, headers, invitation })
+    }
+
+    async fn attachment(&mut self, _: &str, id: &str, part: &str) -> Result<Vec<u8>> {
+        let url = self.url(&["me", "messages", id, "attachments", part, "$value"], &[])?;
+        let response = self.call(|| self.request(Method::GET, url.clone())).await?;
+        Ok(response.bytes().await.map_err(other)?.to_vec())
+    }
+
+    async fn set_read(&mut self, _: &str, id: &str, read: bool) -> Result<()> {
+        self.patch(id, json!({ "isRead": read })).await
+    }
+
+    async fn set_flagged(&mut self, _: &str, ids: &[String], flagged: bool) -> Result<()> {
+        let status = if flagged { "flagged" } else { "notFlagged" };
+        let body = json!({ "flag": { "flagStatus": status } });
+        self.each(ids, |id| json!({ "method": "PATCH", "url": relative(&["me", "messages", id]), "body": body })).await
+    }
+
+    async fn move_to(&mut self, _: &str, ids: &[String], to: &str) -> Result<()> {
+        let body = json!({ "destinationId": to });
+        self.each(ids, |id| json!({ "method": "POST", "url": relative(&["me", "messages", id, "move"]), "body": body }))
+            .await
+    }
+
+    // Deleting from Deleted Items is for good.
+    async fn delete(&mut self, _: &str, ids: &[String]) -> Result<()> {
+        self.each(ids, |id| json!({ "method": "DELETE", "url": relative(&["me", "messages", id]) })).await
+    }
+
+    async fn send(&mut self, message: &Outgoing, files: &[NewAttachment]) -> Result<Option<String>> {
+        self.mail(message, files).await.map(|()| None)
+    }
+
+    // A fresh copy, then the old one gone: patching would attach the files again.
+    async fn save_draft(&mut self, message: &Outgoing, files: &[NewAttachment]) -> Result<String> {
+        let id = self.make(message, files).await?;
+        if let Some(old) = &message.draft {
+            self.remove(old).await;
+        }
+        Ok(id)
+    }
+
+    async fn delete_draft(&mut self, id: &str) -> Result<()> {
+        let url = self.url(&["me", "messages", id], &[])?;
+        self.call(|| self.request(Method::DELETE, url.clone())).await.map(drop)
+    }
+
+    async fn changes(&mut self, most: Duration) -> Result<bool> {
+        tokio::time::sleep(most.min(POLL)).await;
+        Ok(true)
+    }
+
+    async fn search(&mut self, folder: &str, query: &str, limit: u32) -> Result<Vec<MessageSummary>> {
+        let (top, search) = (limit.to_string(), kql(query));
+        let query = [("$select", MESSAGE_FIELDS), ("$search", search.as_str()), ("$top", top.as_str())];
+        let url = self.url(&["me", "mailFolders", folder, "messages"], &query)?;
+        let page: Page<GraphMessage> = self.get(url, None).await?;
+        let mut found: Vec<MessageSummary> = page.value.into_iter().map(summary).collect();
+        found.sort_by_key(|message| std::cmp::Reverse(message.date));
+        Ok(found)
+    }
+}
+
+impl CalendarBackend for GraphBackend {
+    fn set_secret(&mut self, secret: String) {
+        self.token = Some(secret);
+    }
+
+    async fn calendars(&mut self) -> Result<Vec<Calendar>> {
+        let url = self.url(&["me", "calendars"], &[("$select", "id,name,hexColor,color,canEdit"), ("$top", "100")])?;
+        let calendars: Vec<GraphCalendar> = self.pages(url, None).await?;
+        Ok(calendars
+            .into_iter()
+            .map(|calendar| Calendar {
+                color: color(&calendar),
+                writable: calendar.can_edit != Some(false),
+                id: calendar.id,
+                name: calendar.name,
+            })
+            .collect())
+    }
+
+    async fn events(&mut self, calendar: &str, start: i64, end: i64) -> Result<Vec<CalendarEvent>> {
+        let at = |time: i64| {
+            DateTime::<Utc>::from_timestamp(time, 0).map(|time| time.format("%Y-%m-%dT%H:%M:%SZ").to_string())
+        };
+        let (from, to) = (at(start).ok_or_else(|| other("bad start"))?, at(end).ok_or_else(|| other("bad end"))?);
+        let top = PAGE.to_string();
+        let query = [
+            ("startDateTime", from.as_str()),
+            ("endDateTime", to.as_str()),
+            ("$select", EVENT_FIELDS),
+            ("$top", top.as_str()),
+        ];
+        let url = self.url(&["me", "calendars", calendar, "calendarView"], &query)?;
+        let prefer = r#"outlook.timezone="UTC", outlook.body-content-type="text""#;
+        let events: Vec<GraphEvent> = self.pages(url, Some(prefer)).await?;
+        Ok(events.into_iter().filter_map(|found| event(calendar, found)).collect())
+    }
+
+    async fn save_event(&mut self, before: Option<&CalendarEvent>, event: &CalendarEvent, series: bool) -> Result<()> {
+        let zone = iana_time_zone::get_timezone().ok();
+        let Some(before) = before else {
+            let body = event_changes(None, event, zone.as_deref()).to_string();
+            return self.post(&["me", "calendars", &event.calendar, "events"], body).await.map(drop);
+        };
+        let moved = before.calendar != event.calendar;
+        let mut changes = event_changes(Some(before), event, zone.as_deref());
+        let (id, version) = match before.repeats() && (series || moved) {
+            true => {
+                let master = self.master(&before.id).await?;
+                series_changes(&mut changes, &master, before, event, zone.as_deref())?;
+                (master.id, master.etag)
+            }
+            false => (before.id.clone(), before.version.clone()),
+        };
+        let url = self.url(&["me", "events", &id], &[])?;
+        if changes.as_object().is_some_and(|changes| !changes.is_empty()) {
+            let body = changes.to_string();
+            self.call(|| {
+                let request = self.request(Method::PATCH, url.clone())?.header(CONTENT_TYPE, "application/json");
+                Ok(guarded(request, &version).body(body.clone()))
+            })
+            .await?;
+        }
+        if !moved {
+            return Ok(());
+        }
+        // Graph cannot move an event: a copy goes into the other calendar, then this one goes.
+        let mut copy: Value = self.get(self.url(&["me", "events", &id], &[("$select", COPIED)])?, None).await?;
+        if let Some(fields) = copy.as_object_mut() {
+            fields.retain(|key, _| !key.starts_with('@') && key != "id");
+        }
+        self.post(&["me", "calendars", &event.calendar, "events"], copy.to_string()).await?;
+        self.call(|| self.request(Method::DELETE, url.clone())).await.map(drop)
+    }
+
+    async fn delete_event(&mut self, event: &CalendarEvent, series: bool) -> Result<()> {
+        let (id, version) = match series && event.repeats() {
+            true => self.master(&event.id).await.map(|master| (master.id, master.etag))?,
+            false => (event.id.clone(), event.version.clone()),
+        };
+        let url = self.url(&["me", "events", &id], &[])?;
+        self.call(|| Ok(guarded(self.request(Method::DELETE, url.clone())?, &version))).await.map(drop)
+    }
+
+    async fn save_calendar(&mut self, before: Option<&Calendar>, calendar: &Calendar) -> Result<()> {
+        let mut changes = serde_json::Map::new();
+        if before.is_none_or(|before| before.name != calendar.name) {
+            changes.insert("name".into(), calendar.name.clone().into());
+        }
+        if let Some(rgb) = calendar.color.filter(|_| before.is_none_or(|before| before.color != calendar.color)) {
+            changes.insert("color".into(), preset(rgb).into());
+        }
+        let body = Value::Object(changes).to_string();
+        let Some(before) = before else {
+            return self.post(&["me", "calendars"], body).await.map(drop);
+        };
+        let url = self.url(&["me", "calendars", &before.id], &[])?;
+        self.call(|| {
+            Ok(self.request(Method::PATCH, url.clone())?.header(CONTENT_TYPE, "application/json").body(body.clone()))
+        })
+        .await
+        .map(drop)
+    }
+
+    async fn delete_calendar(&mut self, calendar: &Calendar) -> Result<()> {
+        let url = self.url(&["me", "calendars", &calendar.id], &[])?;
+        self.call(|| self.request(Method::DELETE, url.clone())).await.map(drop)
+    }
+
+    async fn answer_invitation(&mut self, invitation: &str, answer: Option<Reply>, _: &Mailbox) -> Result<bool> {
+        self.answer(invitation, answer).await
+    }
+}
+
+impl ContactBackend for GraphBackend {
+    fn set_secret(&mut self, secret: String) {
+        self.token = Some(secret);
+    }
+
+    // shortcut: default contacts folder only; walk contactFolders if needed.
+    async fn contacts(&mut self) -> Result<Vec<Contact>> {
+        let fields = "id,displayName,companyName,emailAddresses,businessPhones,homePhones,mobilePhone";
+        let url = self.url(&["me", "contacts"], &[("$select", fields), ("$top", "999")])?;
+        let found: Vec<GraphContact> = self.pages(url, None).await?;
+        let mut contacts: Vec<Contact> = found.into_iter().map(contact).collect();
+        contacts.sort_by_key(|contact| contact.name.to_lowercase());
+        Ok(contacts)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn picks_the_nearest_of_graphs_colours() {
+        assert_eq!(preset(0x4F9AE0), "lightBlue");
+        assert_eq!(preset(0xD93025), "lightRed");
+    }
+
+    #[test]
+    fn reads_graph_times_and_all_day_dates() {
+        assert_eq!(instant("2026-12-02T09:30:00Z"), Some(1_796_203_800));
+        assert_eq!(instant("2026-12-02T09:30:00.0000000"), Some(1_796_203_800));
+        let local = |date: &str| {
+            let date = NaiveDate::parse_from_str(date, "%Y-%m-%d").unwrap();
+            Local.from_local_datetime(&date.and_hms_opt(0, 0, 0).unwrap()).earliest().unwrap().timestamp()
+        };
+        // Midnight as given, and midnight in Budapest given in UTC: both the 3rd.
+        assert_eq!(day("2026-12-03T00:00:00.0000000"), Some(local("2026-12-03")));
+        assert_eq!(day("2026-12-02T23:00:00.0000000"), Some(local("2026-12-03")));
+    }
+
+    #[test]
+    fn keeps_search_words_inside_their_quotes() {
+        assert_eq!(kql(r#"invoice "2026" \x"#), r#""invoice 2026 x""#);
+    }
+}

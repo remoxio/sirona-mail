@@ -1,0 +1,1174 @@
+use gpui_kit::assets::IconName;
+use gpui_kit::component::button::{Button, ButtonVariants};
+use gpui_kit::component::checkbox::Checkbox;
+use gpui_kit::component::input::{Input, InputEvent, InputState, Textarea, TextareaState};
+use gpui_kit::component::notification::Notification;
+use gpui_kit::component::radio::Radio;
+use gpui_kit::component::{ActiveTheme, Disableable, Icon, Sizable, StyledExt, WindowExt, h_flex, v_flex};
+use gpui_kit::prelude::FluentBuilder;
+use gpui_kit::*;
+use gpui_look::dialogs::window::{self as dialog_window, Main};
+use gpui_look::dialogs::{Role, responses};
+use sm_engine::{AccountConfig, DavSettings, Found, ImapSettings, OAuthSettings, Provider, Security, SmtpSettings};
+
+use crate::{MailWindow, VIEWS, View, account_icon};
+
+#[derive(Clone, Copy, PartialEq)]
+enum Kind {
+    Gmail,
+    Outlook,
+    Icloud,
+    Yahoo,
+    Aol,
+    Fastmail,
+    Other,
+}
+
+const KINDS: [Kind; 7] =
+    [Kind::Gmail, Kind::Outlook, Kind::Icloud, Kind::Yahoo, Kind::Aol, Kind::Fastmail, Kind::Other];
+const COLORS: [u32; 8] = [0x0F6CBD, 0xD93025, 0x30B0C7, 0x188038, 0xE8710A, 0x8E24AA, 0xD81B60, 0x5F6368];
+const ICONS: [&str; 10] =
+    ["mail", "at-sign", "cloud", "briefcase", "building-2", "house", "user", "globe", "star", "heart"];
+const LABEL: f32 = 136.;
+// Editing shows all but the first on one page.
+const STEPS: [(&str, &str); 4] = [
+    ("Provider", "Select your email provider to continue."),
+    ("Connect", "Sign in and say where the mail is."),
+    ("Services", "Choose what the account brings."),
+    ("Finish", "Name the account and choose how it shows."),
+];
+const PROVIDER: usize = 0;
+const CONNECT: usize = 1;
+const SERVICES: usize = 2;
+const FINISH: usize = 3;
+const WIZARD_HEIGHT: f32 = 470.;
+
+pub const LOGOS: [(&str, &[u8]); 6] = [
+    ("logos/gmail.svg", include_bytes!("../../../assets/logos/gmail.svg")),
+    ("logos/microsoft.svg", include_bytes!("../../../assets/logos/microsoft.svg")),
+    ("logos/apple.svg", include_bytes!("../../../assets/logos/apple.svg")),
+    ("logos/yahoo.svg", include_bytes!("../../../assets/logos/yahoo.svg")),
+    ("logos/aol.svg", include_bytes!("../../../assets/logos/aol.svg")),
+    ("logos/fastmail.svg", include_bytes!("../../../assets/logos/fastmail.svg")),
+];
+
+impl Kind {
+    fn of(account: &AccountConfig) -> Self {
+        match (account.oauth.as_ref().map(|oauth| oauth.provider), account.imap.as_ref()) {
+            (Some(Provider::Google), _) => Kind::Gmail,
+            (Some(Provider::Microsoft), _) => Kind::Outlook,
+            (_, Some(imap)) => KINDS
+                .into_iter()
+                .find(|kind| kind.servers().is_some_and(|(host, ..)| host == imap.host))
+                .unwrap_or(Kind::Other),
+            _ => Kind::Other,
+        }
+    }
+
+    // Name, description, logo, logo in text colour.
+    fn shown(self) -> (&'static str, &'static str, &'static str, bool) {
+        match self {
+            Kind::Gmail => ("Google", "Gmail or Google Workspace", "logos/gmail.svg", false),
+            Kind::Outlook => ("Microsoft", "Outlook.com, Microsoft 365 (work or school)", "logos/microsoft.svg", false),
+            Kind::Icloud => ("Apple iCloud", "iCloud Mail, Calendar and Contacts", "logos/apple.svg", true),
+            Kind::Yahoo => ("Yahoo Mail", "Yahoo Mail and Calendar", "logos/yahoo.svg", false),
+            Kind::Aol => ("AOL Mail", "AOL Mail", "logos/aol.svg", false),
+            Kind::Fastmail => ("Fastmail", "Fastmail mail, calendars and contacts", "logos/fastmail.svg", false),
+            Kind::Other => ("Other email account", "Any provider; its servers are looked up", "icons/mail.svg", true),
+        }
+    }
+
+    // Default account name; Other uses the domain.
+    fn label(self) -> &'static str {
+        match self {
+            Kind::Gmail => "Gmail",
+            Kind::Outlook => "Outlook",
+            Kind::Icloud => "iCloud",
+            Kind::Yahoo => "Yahoo",
+            Kind::Aol => "AOL",
+            Kind::Fastmail => "Fastmail",
+            Kind::Other => "",
+        }
+    }
+
+    fn name_hint(self) -> &'static str {
+        match self {
+            Kind::Other => "The address's domain",
+            _ => self.label(),
+        }
+    }
+
+    fn looks(self) -> (u32, &'static str) {
+        match self {
+            Kind::Gmail => (0xD93025, "at-sign"),
+            Kind::Outlook => (0x0F6CBD, "briefcase"),
+            Kind::Icloud => (0x30B0C7, "cloud"),
+            Kind::Yahoo => (0x8E24AA, "mail"),
+            Kind::Aol => (0x0F6CBD, "mail"),
+            Kind::Fastmail => (0x0F6CBD, "mail"),
+            Kind::Other => (0x5F6368, "mail"),
+        }
+    }
+
+    // IMAP, CalDAV, CardDAV; SMTP is in sm_smtp::known.
+    #[allow(clippy::type_complexity)]
+    fn servers(self) -> Option<(&'static str, Option<&'static str>, Option<&'static str>)> {
+        let (imap, calendars, contacts) = match self {
+            Kind::Icloud => ("imap.mail.me.com", "https://caldav.icloud.com/", "https://contacts.icloud.com/"),
+            // Its contacts server is abandoned (DAVx⁵, Thunderbird).
+            Kind::Yahoo => return Some(("imap.mail.yahoo.com", Some("https://caldav.calendar.yahoo.com/"), None)),
+            Kind::Aol => return Some(("imap.aol.com", None, None)),
+            Kind::Fastmail => ("imap.fastmail.com", "https://caldav.fastmail.com/", "https://carddav.fastmail.com/"),
+            _ => return None,
+        };
+        Some((imap, Some(calendars), Some(contacts)))
+    }
+
+    // Whether the provider lets other apps have the tab; Other's calendars and contacts need its servers.
+    fn offers(self, view: View) -> bool {
+        match (view, self.servers()) {
+            (View::Mail, _) => true,
+            (View::Calendar, Some((_, calendars, _))) => calendars.is_some(),
+            (View::People, Some((.., contacts))) => contacts.is_some(),
+            (View::Calendar | View::People, None) => true,
+        }
+    }
+
+    fn app_password(self) -> &'static str {
+        match self {
+            Kind::Icloud => "An app-specific password: account.apple.com › Sign-In and Security.",
+            Kind::Yahoo => "An app password: Yahoo's Account security › Generate app password.",
+            Kind::Aol => "An app password: AOL's Account security › Generate app password.",
+            _ => "An app password: Fastmail's Settings › Privacy & Security › App passwords.",
+        }
+    }
+}
+
+// The account's switch for each tab, in VIEWS' order; a new tab gets one here.
+pub fn switches(account: &AccountConfig) -> [bool; VIEWS.len()] {
+    [account.mail, account.calendar, account.contacts]
+}
+
+pub fn set_switches(account: &mut AccountConfig, on: [bool; VIEWS.len()]) {
+    [account.mail, account.calendar, account.contacts] = on;
+}
+
+fn described(view: View) -> &'static str {
+    match view {
+        View::Mail => "Its folders and messages, in the Mail tab.",
+        View::Calendar => "Its calendars' events, in the Calendar tab.",
+        View::People => "Its address books, in the Contacts tab.",
+    }
+}
+
+// Why the account's tab can't be on, if it can't.
+pub fn lacks(account: &AccountConfig, view: View) -> Option<String> {
+    let kind = Kind::of(account);
+    let server = match view {
+        View::Calendar => account.caldav.is_some(),
+        View::People => account.carddav.is_some(),
+        _ => true,
+    };
+    match () {
+        _ if !kind.offers(view) => Some("Not offered to other apps by this provider.".into()),
+        _ if kind == Kind::Other && !server => Some("No server is set for it. Add one with Edit….".into()),
+        _ => None,
+    }
+}
+
+pub fn logo(account: &AccountConfig) -> AnyElement {
+    match Kind::of(account).shown() {
+        (.., logo, true) => Icon::default().path(logo).size_4().into_any_element(),
+        (.., logo, false) => img(logo).size_4().into_any_element(),
+    }
+}
+
+#[derive(Clone, Copy)]
+enum Field {
+    Address,
+    Name,
+    Sender,
+    Password,
+    GoogleId,
+    GoogleSecret,
+    MicrosoftId,
+    AppleId,
+    Imap,
+    ImapPort,
+    Smtp,
+    SmtpPort,
+    Username,
+    Caldav,
+    Carddav,
+    Aliases,
+}
+
+const FIELD_COUNT: usize = Field::Aliases as usize + 1;
+
+impl MailWindow {
+    // Sample accounts can't be edited.
+    pub fn edit_account(&mut self, index: Option<usize>, parent: &mut Window, cx: &mut Context<Self>) {
+        let configs = match sm_engine::load_accounts(&self.profile) {
+            Ok(configs) => configs,
+            Err(problem) => return parent.push_notification(Notification::error(problem), cx),
+        };
+        let address = index.and_then(|index| self.accounts.get(index)).map(|account| account.address.clone());
+        let editing = address.and_then(|address| configs.iter().find(|config| config.address == address).cloned());
+        if index.is_some() && editing.is_none() {
+            return;
+        }
+        let (mail, home) = (cx.weak_entity(), self.home);
+        let title = if editing.is_some() { "Edit account" } else { "Add a new account" };
+        let build = move |_, window: &mut Window, cx: &mut App| {
+            cx.new(|cx| AccountDialog::new(mail, home, &configs, editing, window, cx))
+        };
+        let save = |view: &Entity<AccountDialog>, window: &mut Window, cx: &mut App| {
+            view.update(cx, |this, cx| this.next(window, cx));
+            false
+        };
+        dialog_window::show(title.into(), size(px(560.), px(610.)), parent, cx, build, save);
+    }
+
+    // A change of looks alone needs no restart.
+    fn keep_account(
+        &mut self,
+        account: &AccountConfig,
+        password: &str,
+        restart: bool,
+        cx: &mut Context<Self>,
+    ) -> Result<(), String> {
+        if restart && self.sending(cx) {
+            return Err("A message is being sent. Save again once it has gone.".into());
+        }
+        if !password.is_empty() && self.vault.locked() {
+            return Err("Saved sign-ins are locked. Unlock them in Settings › Profile first.".into());
+        }
+        sm_engine::put_account(&self.profile, account)?;
+        if !password.is_empty() && !self.vault.set(&account.address, password) {
+            return Err("The password could not be saved in the profile.".into());
+        }
+        match self.configs.iter_mut().find(|config| config.address == account.address) {
+            Some(config) => *config = account.clone(),
+            None => self.configs.push(account.clone()),
+        }
+        if !restart && let Some(index) = self.account_of(&account.address) {
+            let shown = &mut self.accounts[index];
+            (shown.name, shown.color, shown.icon) = (account.name.clone(), account.color, account.icon.clone());
+            cx.notify();
+        }
+        Ok(())
+    }
+
+    fn accounts_saved(&mut self, added: Option<String>, window: &mut Window, cx: &mut Context<Self>) {
+        self.reload(None, window, cx);
+        // Open the added account.
+        if let Some(index) = added.and_then(|address| self.account_of(&address)) {
+            (self.selected, self.resume) = ((index, Vec::new()), None);
+        }
+    }
+
+    // Asked over `parent`, done on the main window.
+    pub fn ask_remove(&mut self, index: usize, parent: &mut Window, cx: &mut Context<Self>) {
+        let Some(account) = self.accounts.get(index) else { return };
+        let address = account.address.clone();
+        let text = format!(
+            "{address} goes from Sirona Mail with its saved sign-in and the mail, calendars and contacts kept on this computer. They stay on the server."
+        );
+        let (mail, home) = (cx.weak_entity(), self.home);
+        dialog_window::question(
+            format!("Remove {}?", account.name),
+            text,
+            "Remove".into(),
+            true,
+            parent,
+            cx,
+            move |_, cx| {
+                let (mail, address) = (mail.clone(), address.clone());
+                home.run(cx, move |window, cx| {
+                    let _ = mail.update(cx, |mail, cx| mail.forget_account(address, window, cx));
+                });
+            },
+        );
+    }
+
+    fn forget_account(&mut self, address: String, window: &mut Window, cx: &mut Context<Self>) {
+        if self.sending(cx) {
+            let note = Notification::warning("A message is being sent. Remove the account once it has gone.");
+            return window.push_notification(note, cx);
+        }
+        match sm_engine::remove_account(&self.profile, &address) {
+            Ok(()) => self.reload(Some(address), window, cx),
+            Err(problem) => window.push_notification(Notification::error(problem), cx),
+        }
+    }
+}
+
+pub struct AccountDialog {
+    mail: WeakEntity<MailWindow>,
+    home: Main,
+    // None while adding.
+    editing: Option<AccountConfig>,
+    kind: Kind,
+    step: usize,
+    fields: [Entity<InputState>; FIELD_COUNT],
+    // Each tab's switch, in VIEWS' order.
+    services: [bool; VIEWS.len()],
+    color: u32,
+    icon: String,
+    problem: Option<SharedString>,
+    note: Option<SharedString>,
+    // Other's domain whose servers were looked up, and the SMTP login found when it differs.
+    looked: Option<String>,
+    looking: bool,
+    smtp_user: Option<String>,
+    // Keeps Enter working on pages without inputs.
+    focus: FocusHandle,
+    signature: Entity<TextareaState>,
+    // Up to three letters as the icon, and how a picture or site icon went.
+    letters: Entity<InputState>,
+    icon_note: Option<SharedString>,
+    _letters: Subscription,
+}
+
+// Error and the step it belongs to.
+type Problem = (usize, String);
+
+impl AccountDialog {
+    fn new(
+        mail: WeakEntity<MailWindow>,
+        home: Main,
+        configs: &[AccountConfig],
+        editing: Option<AccountConfig>,
+        window: &mut Window,
+        cx: &mut Context<Self>,
+    ) -> Self {
+        let kind = editing.as_ref().map_or(Kind::Gmail, Kind::of);
+        let given = |provider: Provider| {
+            let mine =
+                editing.as_ref().and_then(|account| account.oauth.clone()).filter(|oauth| oauth.provider == provider);
+            // Reuse another account's app registration.
+            mine.or_else(|| {
+                configs.iter().filter_map(|config| config.oauth.clone()).find(|oauth| oauth.provider == provider)
+            })
+        };
+        let (google, microsoft) = (given(Provider::Google), given(Provider::Microsoft));
+        let account = editing.as_ref();
+        let imap = account.and_then(|account| account.imap.as_ref());
+        let smtp = account.and_then(|account| account.smtp.as_ref());
+        let url = |dav: Option<&DavSettings>| dav.map(|dav| dav.url.clone());
+        let caldav = account.and_then(|account| account.caldav.as_ref());
+        let carddav = account.and_then(|account| account.carddav.as_ref());
+        let start = |field: Field| -> (Option<String>, String) {
+            match field {
+                Field::Address => (account.map(|account| account.address.clone()), "you@example.com".into()),
+                Field::Name => (account.map(|account| account.name.clone()), kind.name_hint().into()),
+                Field::Sender => (
+                    account.and_then(|account| account.sender.clone()),
+                    whoami::realname().unwrap_or_else(|_| "Your name".into()),
+                ),
+                Field::Password => (None, if account.is_some() { "Unchanged".into() } else { String::new() }),
+                Field::GoogleId => {
+                    (google.as_ref().map(|oauth| oauth.client_id.clone()), "….apps.googleusercontent.com".into())
+                }
+                Field::GoogleSecret => (google.clone().and_then(|oauth| oauth.client_secret), "GOCSPX-…".into()),
+                Field::MicrosoftId => {
+                    (microsoft.clone().map(|oauth| oauth.client_id), "00000000-0000-0000-0000-000000000000".into())
+                }
+                Field::AppleId => {
+                    (caldav.map(|dav| dav.username.clone()), "The email address you sign in to Apple with".into())
+                }
+                Field::Imap => (imap.map(|imap| imap.host.clone()), "imap.example.com".into()),
+                Field::ImapPort => (imap.map(|imap| imap.port.to_string()), "993".into()),
+                Field::Smtp => (smtp.map(|smtp| smtp.host.clone()), "smtp.example.com".into()),
+                Field::SmtpPort => (smtp.map(|smtp| smtp.port.to_string()), "465".into()),
+                Field::Username => (imap.map(|imap| imap.username.clone()), "The email address".into()),
+                Field::Caldav => (url(caldav), "The CalDAV server: https://…".into()),
+                Field::Carddav => (url(carddav), "The CardDAV server: https://…".into()),
+                Field::Aliases => {
+                    (account.map(|account| account.aliases.join(", ")), "More addresses to send from, if any".into())
+                }
+            }
+        };
+        let fields = std::array::from_fn(|at| {
+            let field = FIELDS[at];
+            let (value, placeholder) = start(field);
+            cx.new(|cx| {
+                InputState::new(window, cx)
+                    .placeholder(placeholder)
+                    .default_value(value.unwrap_or_default())
+                    .masked(matches!(field, Field::Password | Field::GoogleSecret))
+            })
+        });
+        let (color, icon) = match account {
+            Some(account) => (account.color, account.icon.clone()),
+            None => (kind.looks().0, kind.looks().1.into()),
+        };
+        // Other needs a server URL to be on.
+        let on = |wanted: bool, dav: Option<&DavSettings>| wanted && (kind != Kind::Other || dav.is_some());
+        let services = match account {
+            Some(account) => {
+                let mut services = switches(account);
+                services[View::Calendar as usize] = on(account.calendar, caldav);
+                services[View::People as usize] = on(account.contacts, carddav);
+                services
+            }
+            None => VIEWS.map(|(view, ..)| kind.offers(view)),
+        };
+        let step = if account.is_some() { CONNECT } else { PROVIDER };
+        let focus = cx.focus_handle();
+        let signature = cx.new(|cx| TextareaState::new(window, cx));
+        let written = account.map(|account| account.signature.clone()).unwrap_or_default();
+        signature.update(cx, |signature, cx| signature.set_value(written, window, cx));
+        let typed = account_icon::letters(&icon).unwrap_or_default().to_string();
+        let letters = cx.new(|cx| InputState::new(window, cx).placeholder("Aa").default_value(typed));
+        let _letters = cx.subscribe(&letters, |this: &mut Self, letters, event: &InputEvent, cx| {
+            if !matches!(event, InputEvent::Change) {
+                return;
+            }
+            let typed: String = letters.read(cx).value().trim().chars().take(account_icon::MOST_LETTERS).collect();
+            if !typed.is_empty() {
+                this.icon = format!("text:{typed}");
+                cx.notify();
+            }
+        });
+        let this = Self {
+            mail,
+            home,
+            editing,
+            kind,
+            step,
+            fields,
+            services,
+            color,
+            icon,
+            problem: None,
+            note: None,
+            looked: None,
+            looking: false,
+            smtp_user: None,
+            focus,
+            signature,
+            letters,
+            icon_note: None,
+            _letters,
+        };
+        if this.editing.is_some() {
+            this.input(Field::Name).update(cx, |input, cx| input.focus(window, cx));
+        }
+        this
+    }
+
+    fn usable(&self, view: View) -> bool {
+        self.services[view as usize]
+    }
+
+    fn input(&self, field: Field) -> &Entity<InputState> {
+        &self.fields[field as usize]
+    }
+
+    fn text(&self, field: Field, cx: &App) -> String {
+        self.input(field).read(cx).value().trim().to_string()
+    }
+
+    // Account, password, and whether a restart is needed.
+    fn account(&self, cx: &App) -> Result<(AccountConfig, String, bool), Problem> {
+        let some = |text: String| (!text.is_empty()).then_some(text);
+        let connect = |text: &str| Err((CONNECT, text.to_string()));
+        let address = match &self.editing {
+            Some(account) => account.address.clone(),
+            None => match self.address(cx) {
+                Some(address) => address,
+                None => return connect("Enter the account's email address."),
+            },
+        };
+        let domain = address.rsplit_once('@').map_or("", |(_, domain)| domain).to_string();
+        let password = self.input(Field::Password).read(cx).value().to_string();
+        let adding = self.editing.is_none();
+        let mut account = self.editing.clone().unwrap_or_else(|| AccountConfig {
+            name: String::new(),
+            address: address.clone(),
+            color: self.color,
+            icon: self.icon.clone(),
+            imap: None,
+            caldav: None,
+            carddav: None,
+            oauth: None,
+            smtp: None,
+            sender: None,
+            mail: true,
+            calendar: true,
+            contacts: true,
+            subscriptions: Vec::new(),
+            signature: String::new(),
+            aliases: Vec::new(),
+        });
+        let fallback = if self.kind == Kind::Other { domain } else { self.kind.label().into() };
+        account.name = some(self.text(Field::Name, cx)).unwrap_or(fallback);
+        (account.color, account.icon) = (self.color, self.icon.clone());
+        account.sender = some(self.text(Field::Sender, cx));
+        set_switches(&mut account, self.services);
+        let dav =
+            |url: &str, username: &str| Some(DavSettings { url: url.into(), username: username.into(), oauth: false });
+        let imap = |host: &str, port: u16, username: &str| {
+            let tls = account.imap.as_ref().is_none_or(|imap| imap.tls);
+            Some(ImapSettings { host: host.into(), port, tls, username: username.into(), oauth: false })
+        };
+        match self.kind {
+            Kind::Gmail => {
+                let (Some(id), Some(secret)) =
+                    (some(self.text(Field::GoogleId, cx)), some(self.text(Field::GoogleSecret, cx)))
+                else {
+                    return connect("Google sign-in needs your app's client ID and secret (README › Google sign-in).");
+                };
+                account.oauth =
+                    Some(OAuthSettings { provider: Provider::Google, client_id: id, client_secret: Some(secret) });
+                if adding {
+                    account.imap = imap("imap.gmail.com", 993, &address);
+                    let calendars = format!("https://apidata.googleusercontent.com/caldav/v2/{address}/user");
+                    account.caldav = dav(&calendars, &address);
+                    account.carddav = dav("https://www.googleapis.com/.well-known/carddav", &address);
+                }
+            }
+            Kind::Outlook => {
+                let Some(id) = some(self.text(Field::MicrosoftId, cx)) else {
+                    return connect("Microsoft sign-in needs your app's client ID.");
+                };
+                account.oauth =
+                    Some(OAuthSettings { provider: Provider::Microsoft, client_id: id, client_secret: None });
+            }
+            Kind::Icloud | Kind::Yahoo | Kind::Aol | Kind::Fastmail => {
+                let Some((host, calendars, contacts)) = self.kind.servers() else { unreachable!("listed in servers") };
+                if adding && password.is_empty() {
+                    return connect(self.kind.app_password());
+                }
+                // iCloud IMAP wants the local part; DAV the Apple Account.
+                let (login, apple) = match self.kind {
+                    Kind::Icloud => (
+                        address.split('@').next().unwrap_or_default().to_string(),
+                        some(self.text(Field::AppleId, cx)).unwrap_or_else(|| address.clone()),
+                    ),
+                    _ => (address.clone(), address.clone()),
+                };
+                if adding {
+                    account.imap = imap(host, 993, &login);
+                }
+                account.caldav = calendars.and_then(|url| dav(url, &apple));
+                account.carddav = contacts.and_then(|url| dav(url, &apple));
+            }
+            Kind::Other => {
+                let port = |field: Field, default: u16| match self.text(field, cx) {
+                    text if text.is_empty() => Ok(default),
+                    text => text.parse::<u16>().map_err(|_| (CONNECT, format!("{text} is not a port number."))),
+                };
+                let Some(host) = some(self.text(Field::Imap, cx)) else {
+                    return connect("Enter the IMAP server.");
+                };
+                if adding && password.is_empty() {
+                    return connect("Enter the password.");
+                }
+                let username = some(self.text(Field::Username, cx)).unwrap_or_else(|| address.clone());
+                account.imap = imap(&host, port(Field::ImapPort, 993)?, &username);
+                let smtp_port = port(Field::SmtpPort, 465)?;
+                // Guess security from the port unless the port is unchanged.
+                let security = match account.smtp.as_ref().filter(|smtp| smtp.port == smtp_port) {
+                    Some(smtp) => smtp.security,
+                    None if [25, 587].contains(&smtp_port) => Security::Starttls,
+                    None => Security::Tls,
+                };
+                let smtp_user = account.smtp.as_ref().and_then(|smtp| smtp.username.clone()).or(self.smtp_user.clone());
+                account.smtp = some(self.text(Field::Smtp, cx)).map(|host| SmtpSettings {
+                    host,
+                    port: smtp_port,
+                    security,
+                    username: smtp_user,
+                });
+                // Off means no server URL.
+                let server = |on: bool, field: Field, problem: &str| match (on, some(self.text(field, cx))) {
+                    (false, _) => Ok(None),
+                    (true, Some(url)) => Ok(dav(&url, &username)),
+                    (true, None) => Err((SERVICES, problem.to_string())),
+                };
+                account.caldav = server(
+                    self.services[View::Calendar as usize],
+                    Field::Caldav,
+                    "Enter the calendar server's address, or leave Calendar off.",
+                )?;
+                account.carddav = server(
+                    self.services[View::People as usize],
+                    Field::Carddav,
+                    "Enter the contacts server's address, or leave Contacts off.",
+                )?;
+                (account.calendar, account.contacts) =
+                    self.editing.as_ref().map_or((true, true), |before| (before.calendar, before.contacts));
+            }
+        }
+        account.signature = self.signature.read(cx).value().trim_end().to_string();
+        account.aliases = match sm_core::parse_addresses(&self.text(Field::Aliases, cx)) {
+            Ok(list) => list.iter().map(crate::composer::shown).collect(),
+            Err(problem) => return Err((FINISH, format!("Other addresses: {problem}"))),
+        };
+        if adding && !VIEWS.iter().any(|(view, ..)| self.usable(*view)) {
+            return Err((SERVICES, "Turn on at least one of them.".into()));
+        }
+        let looks_only = self.editing.as_ref().is_some_and(|before| {
+            let mut same = before.clone();
+            (same.name, same.color, same.icon) = (account.name.clone(), account.color, account.icon.clone());
+            (same.signature, same.aliases) = (account.signature.clone(), account.aliases.clone());
+            same == account
+        });
+        Ok((account, password.clone(), !looks_only || !password.is_empty()))
+    }
+
+    fn address(&self, cx: &App) -> Option<String> {
+        match sm_core::parse_addresses(&self.text(Field::Address, cx)).as_deref() {
+            Ok([mailbox]) => Some(mailbox.address.clone()),
+            _ => None,
+        }
+    }
+
+    fn next(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        if self.looking {
+            return;
+        }
+        if self.editing.is_some() || self.step == FINISH {
+            return self.save(window, cx);
+        }
+        if self.step == CONNECT
+            && self.kind == Kind::Other
+            && let Some(address) = self.address(cx)
+            && let Some((_, domain)) = address.rsplit_once('@')
+            && self.looked.as_deref() != Some(&domain.to_lowercase())
+        {
+            return self.look_up(address.clone(), domain.to_lowercase(), window, cx);
+        }
+        if self.step > PROVIDER
+            && let Err((step, problem)) = self.account(cx)
+            && step <= self.step
+        {
+            self.problem = Some(problem.into());
+            return cx.notify();
+        }
+        self.go(self.step + 1, window, cx);
+    }
+
+    fn look_up(&mut self, address: String, domain: String, window: &mut Window, cx: &mut Context<Self>) {
+        let Ok(task) = self.mail.update(cx, |mail, _| mail.engine.find_servers(address)) else { return };
+        (self.looking, self.problem) = (true, None);
+        self.note = Some(format!("Looking up {domain}'s servers…").into());
+        cx.notify();
+        cx.spawn_in(window, async move |this, cx| {
+            let found = task.await.ok().flatten();
+            let _ = this.update_in(cx, |this, window, cx| this.found(domain, found, window, cx));
+        })
+        .detach();
+    }
+
+    fn found(&mut self, domain: String, found: Option<(Found, &str)>, window: &mut Window, cx: &mut Context<Self>) {
+        let note = match found {
+            None => format!("No settings found for {domain}. Enter its servers."),
+            Some((Found::Google, source)) => {
+                self.pick_kind(Kind::Gmail, window, cx);
+                format!("{domain}'s mail is at Google ({source}), so it signs in with Google.")
+            }
+            Some((Found::Microsoft, source)) => {
+                self.pick_kind(Kind::Outlook, window, cx);
+                format!("{domain}'s mail is at Microsoft ({source}), so it signs in with Microsoft.")
+            }
+            Some((Found::Servers { imap, smtp, caldav, carddav }, source)) => {
+                let mut put = |field: Field, value: String| {
+                    self.input(field).update(cx, |input, cx| input.set_value(value, window, cx));
+                };
+                put(Field::Imap, imap.host);
+                put(Field::ImapPort, imap.port.to_string());
+                put(Field::Username, imap.username);
+                put(Field::Smtp, smtp.as_ref().map(|smtp| smtp.host.clone()).unwrap_or_default());
+                put(Field::SmtpPort, smtp.as_ref().map(|smtp| smtp.port.to_string()).unwrap_or_default());
+                put(Field::Caldav, caldav.clone().unwrap_or_default());
+                put(Field::Carddav, carddav.clone().unwrap_or_default());
+                self.smtp_user = smtp.and_then(|smtp| smtp.username);
+                self.services[View::Calendar as usize] = caldav.is_some();
+                self.services[View::People as usize] = carddav.is_some();
+                format!("Found in {source}. Check them, then Next.")
+            }
+        };
+        (self.looking, self.looked, self.note) = (false, Some(domain), Some(note.into()));
+        cx.notify();
+    }
+
+    fn go(&mut self, step: usize, window: &mut Window, cx: &mut Context<Self>) {
+        (self.step, self.problem, self.note) = (step, None, None);
+        let first = match step {
+            CONNECT => Some(Field::Address),
+            FINISH => Some(Field::Name),
+            _ => None,
+        };
+        match first {
+            Some(field) => self.input(field).update(cx, |input, cx| input.focus(window, cx)),
+            None => window.focus(&self.focus, cx),
+        }
+        cx.notify();
+    }
+
+    fn save(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        let checked = self.account(cx).and_then(|(account, password, restart)| {
+            let kept = self.mail.update(cx, |mail, cx| mail.keep_account(&account, &password, restart, cx));
+            let kept = kept.map_err(|_| "The main window is closed.".to_string()).flatten();
+            kept.map(|()| (account, restart)).map_err(|problem| (self.step, problem))
+        });
+        let (account, restart) = match checked {
+            Ok(saved) => saved,
+            Err((step, problem)) => {
+                if self.editing.is_none() {
+                    self.step = step;
+                }
+                self.problem = Some(problem.into());
+                return cx.notify();
+            }
+        };
+        dialog_window::close(window, cx);
+        if restart {
+            let (mail, added) = (self.mail.clone(), self.editing.is_none().then_some(account.address));
+            self.home.run(cx, move |window, cx| {
+                let _ = mail.update(cx, |mail, cx| mail.accounts_saved(added, window, cx));
+            });
+        }
+    }
+
+    fn pick_kind(&mut self, kind: Kind, window: &mut Window, cx: &mut Context<Self>) {
+        let name = kind.name_hint();
+        self.input(Field::Name).update(cx, |input, cx| input.set_placeholder(name, window, cx));
+        // Looks follow the provider until changed by hand.
+        if (self.color, self.icon.as_str()) == self.kind.looks() {
+            (self.color, self.icon) = (kind.looks().0, kind.looks().1.into());
+        }
+        self.services = VIEWS.map(|(view, ..)| kind.offers(view));
+        self.kind = kind;
+        (self.problem, self.note) = (None, None);
+        cx.notify();
+    }
+
+    fn stepper(&self, cx: &Context<Self>) -> impl IntoElement {
+        let theme = cx.theme();
+        let steps = STEPS.iter().enumerate().flat_map(|(at, (label, _))| {
+            let reached = at <= self.step;
+            let mark = match at < self.step {
+                true => Icon::new(IconName::Check).size_3().into_any_element(),
+                false => (at + 1).to_string().into_any_element(),
+            };
+            let dot = div()
+                .size(px(22.))
+                .flex_none()
+                .flex()
+                .items_center()
+                .justify_center()
+                .rounded_full()
+                .text_xs()
+                .map(|dot| match reached {
+                    true => dot.bg(theme.primary).text_color(theme.primary_foreground),
+                    false => dot.border_1().border_color(theme.border).text_color(theme.muted_foreground),
+                })
+                .child(mark);
+            let step = h_flex()
+                .flex_none()
+                .gap_2()
+                .child(dot)
+                .child(div().when(at == self.step, |label| label.font_semibold()).child(*label))
+                .when(!reached, |step| step.text_color(theme.muted_foreground));
+            let line = (at > 0).then(|| div().flex_1().min_w(px(12.)).h_px().bg(theme.border).into_any_element());
+            line.into_iter().chain([step.into_any_element()])
+        });
+        h_flex().w_full().gap_2().children(steps.collect::<Vec<_>>())
+    }
+
+    fn providers(&self, cx: &Context<Self>) -> impl IntoElement {
+        let theme = cx.theme();
+        let (line, chosen_bg, hover) = (theme.border, theme.primary.opacity(0.12), theme.foreground.opacity(0.04));
+        let rows = KINDS.iter().enumerate().map(|(at, kind)| {
+            let (kind, (name, about, logo, plain)) = (*kind, kind.shown());
+            let chosen = kind == self.kind;
+            let logo = match plain {
+                true => Icon::default().path(logo).size_6().into_any_element(),
+                false => img(logo).size_6().into_any_element(),
+            };
+            h_flex()
+                .id(("provider", at))
+                .gap_3()
+                .px_3()
+                .py(px(5.))
+                .cursor_pointer()
+                .when(at > 0, |row| row.border_t_1().border_color(line))
+                .map(|row| match chosen {
+                    true => row.bg(chosen_bg),
+                    false => row.hover(|style| style.bg(hover)),
+                })
+                .child(
+                    Radio::new(("provider-pick", at))
+                        .checked(chosen)
+                        .on_click(cx.listener(move |this, _: &bool, window, cx| this.pick_kind(kind, window, cx))),
+                )
+                .child(div().size_6().flex_none().flex().items_center().justify_center().child(logo))
+                .child(
+                    v_flex()
+                        .min_w_0()
+                        .child(div().font_semibold().child(name))
+                        .child(div().text_xs().text_color(theme.muted_foreground).child(about)),
+                )
+                .on_click(cx.listener(move |this, event: &ClickEvent, window, cx| {
+                    this.pick_kind(kind, window, cx);
+                    if event.click_count() == 2 {
+                        this.next(window, cx);
+                    }
+                }))
+        });
+        v_flex().border_1().border_color(line).rounded(px(6.)).overflow_hidden().children(rows.collect::<Vec<_>>())
+    }
+
+    fn swatches(&self, cx: &Context<Self>) -> impl IntoElement {
+        let ring = cx.theme().foreground;
+        h_flex().gap_1().children(COLORS.iter().enumerate().map(|(at, color)| {
+            let color = *color;
+            div()
+                .id(("account-color", at))
+                .size(px(28.))
+                .p(px(2.))
+                .rounded_full()
+                .border_2()
+                .border_color(if color == self.color { ring } else { transparent_black() })
+                .cursor_pointer()
+                .child(div().size_full().rounded_full().bg(rgb(color)))
+                .on_click(cx.listener(move |this, _, _, cx| {
+                    this.color = color;
+                    cx.notify();
+                }))
+        }))
+    }
+
+    fn icons(&self, cx: &Context<Self>) -> impl IntoElement {
+        let hover = cx.theme().foreground.opacity(0.06);
+        let logo = (self.kind != Kind::Other).then(|| {
+            let (.., path, _) = self.kind.shown();
+            format!("logo:{}", path.trim_start_matches("logos/").trim_end_matches(".svg"))
+        });
+        // The built-in ones, the provider's logo, and a picture once one is chosen.
+        let choices: Vec<String> = ICONS
+            .iter()
+            .map(|name| name.to_string())
+            .chain(logo)
+            .chain(account_icon::picture(&self.icon).map(|_| self.icon.clone()))
+            .collect();
+        let slots = choices.into_iter().enumerate().map(|(at, name)| {
+            let chosen = name == self.icon;
+            let picture = account_icon::picture(&name).is_some();
+            div()
+                .id(("account-icon", at))
+                .size(px(32.))
+                .flex()
+                .items_center()
+                .justify_center()
+                .rounded(px(8.))
+                .cursor_pointer()
+                .map(|slot| match chosen {
+                    true if picture => slot.bg(white()).border_2().border_color(rgb(self.color)),
+                    true => slot.bg(rgb(self.color)).text_color(white()),
+                    false => slot.hover(|style| style.bg(hover)),
+                })
+                .child(account_icon::draw(&name, px(if picture { 22. } else { 16. })))
+                .on_click(cx.listener(move |this, _, _, cx| {
+                    this.icon = name.clone();
+                    cx.notify();
+                }))
+        });
+        let typed = account_icon::letters(&self.icon).is_some();
+        let own = h_flex()
+            .gap_2()
+            .child(
+                div()
+                    .w(px(64.))
+                    .rounded(px(6.))
+                    .when(typed, |slot| slot.border_2().border_color(rgb(self.color)))
+                    .child(Input::new(&self.letters).small()),
+            )
+            .child(
+                Button::new("icon-picture")
+                    .small()
+                    .outline()
+                    .label("Picture…")
+                    .on_click(cx.listener(|this, _, window, cx| this.pick_picture(window, cx))),
+            )
+            .child(
+                Button::new("icon-site")
+                    .small()
+                    .outline()
+                    .label("Site icon")
+                    .tooltip("The icon of the website at the address's domain")
+                    .on_click(cx.listener(|this, _, window, cx| this.fetch_site_icon(window, cx))),
+            );
+        v_flex().gap_2().child(h_flex().gap_1().flex_wrap().children(slots)).child(own).children(
+            self.icon_note.clone().map(|note| div().text_xs().text_color(cx.theme().muted_foreground).child(note)),
+        )
+    }
+
+    fn pick_picture(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        let options =
+            PathPromptOptions { files: true, directories: false, multiple: false, prompt: Some("Use".into()) };
+        let picked = cx.prompt_for_paths(options);
+        cx.spawn_in(window, async move |this, cx| {
+            let Ok(Ok(Some(paths))) = picked.await else { return };
+            let Some(path) = paths.into_iter().next() else { return };
+            let png = cx
+                .background_spawn(async move { std::fs::read(path).ok().and_then(|bytes| sm_engine::icon_png(&bytes)) })
+                .await;
+            let _ =
+                this.update(cx, |this, cx| this.use_picture(png, "That file is not a picture this app can read.", cx));
+        })
+        .detach();
+    }
+
+    fn fetch_site_icon(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        let address = self.text(Field::Address, cx);
+        let Some((_, domain)) = address.rsplit_once('@').filter(|(_, domain)| domain.contains('.')) else {
+            self.icon_note = Some("Enter the address first; its domain's website gives the icon.".into());
+            return cx.notify();
+        };
+        let domain = domain.to_lowercase();
+        let Ok(task) = self.mail.update(cx, |mail, _| mail.engine.find_site_icon(domain.clone())) else { return };
+        self.icon_note = Some(format!("Looking for {domain}'s icon…").into());
+        cx.notify();
+        cx.spawn_in(window, async move |this, cx| {
+            let png = task.await.ok().flatten();
+            let missing = format!("{domain} has no icon this app can use.");
+            let _ = this.update(cx, |this, cx| this.use_picture(png, &missing, cx));
+        })
+        .detach();
+    }
+
+    // Kept in the profile under its content's hash, so a new one is never an old one cached.
+    fn use_picture(&mut self, png: Option<Vec<u8>>, missing: &str, cx: &mut Context<Self>) {
+        use std::hash::{DefaultHasher, Hash, Hasher};
+        let kept = png.and_then(|png| {
+            let folder = account_icon::pictures()?;
+            let mut hasher = DefaultHasher::new();
+            png.hash(&mut hasher);
+            let name = format!("{:016x}.png", hasher.finish());
+            std::fs::create_dir_all(folder).and_then(|()| std::fs::write(folder.join(&name), png)).ok()?;
+            Some(format!("picture:{name}"))
+        });
+        match kept {
+            Some(icon) => (self.icon, self.icon_note) = (icon, None),
+            None => self.icon_note = Some(missing.to_string().into()),
+        }
+        cx.notify();
+    }
+}
+
+const FIELDS: [Field; FIELD_COUNT] = [
+    Field::Address,
+    Field::Name,
+    Field::Sender,
+    Field::Password,
+    Field::GoogleId,
+    Field::GoogleSecret,
+    Field::MicrosoftId,
+    Field::AppleId,
+    Field::Imap,
+    Field::ImapPort,
+    Field::Smtp,
+    Field::SmtpPort,
+    Field::Username,
+    Field::Caldav,
+    Field::Carddav,
+    Field::Aliases,
+];
+
+fn row(label: &'static str, content: impl IntoElement) -> Div {
+    h_flex().gap_3().child(div().w(px(LABEL)).flex_none().child(label)).child(div().flex_1().min_w_0().child(content))
+}
+
+impl AccountDialog {
+    fn field(&self, label: &'static str, field: Field) -> Div {
+        row(label, Input::new(self.input(field)))
+    }
+
+    fn connect_page(&self, cx: &Context<Self>) -> Div {
+        let muted = cx.theme().muted_foreground;
+        let server = |label: &'static str, host: Field, port: Field| {
+            row(
+                label,
+                h_flex()
+                    .gap_2()
+                    .child(div().flex_1().child(Input::new(self.input(host))))
+                    .child(div().w(px(80.)).child(Input::new(self.input(port)))),
+            )
+        };
+        let hint = |text: &'static str| row("", div().text_xs().text_color(muted).whitespace_normal().child(text));
+        let password = if self.editing.is_none() { "Password" } else { "New password" };
+        let address = match &self.editing {
+            Some(account) => row("Email address", div().child(account.address.clone())),
+            None => self.field("Email address", Field::Address),
+        };
+        let sign_in = match self.kind {
+            Kind::Gmail => v_flex()
+                .gap_2()
+                .child(self.field("Client ID", Field::GoogleId))
+                .child(self.field("Client secret", Field::GoogleSecret))
+                .child(hint("Your Google app's, as README › Google sign-in tells. You sign in in the browser.")),
+            Kind::Outlook => v_flex()
+                .gap_2()
+                .child(self.field("Client ID", Field::MicrosoftId))
+                .child(hint("Your Microsoft Entra app's. You sign in in the browser.")),
+            Kind::Icloud => v_flex()
+                .gap_2()
+                .child(self.field(password, Field::Password))
+                .child(hint(self.kind.app_password()))
+                .child(self.field("Apple Account", Field::AppleId))
+                .child(hint("For calendars and contacts, when it differs from the iCloud Mail address.")),
+            Kind::Yahoo | Kind::Aol | Kind::Fastmail => {
+                v_flex().gap_2().child(self.field(password, Field::Password)).child(hint(self.kind.app_password()))
+            }
+            Kind::Other => v_flex().gap_2().child(self.field(password, Field::Password)).when(
+                self.editing.is_some() || self.looked.is_some(),
+                |page| {
+                    page.child(server("IMAP server", Field::Imap, Field::ImapPort))
+                        .child(server("SMTP server", Field::Smtp, Field::SmtpPort))
+                        .child(self.field("User name", Field::Username))
+                },
+            ),
+        };
+        v_flex().gap_2().child(address).child(sign_in)
+    }
+
+    fn services_page(&self, cx: &Context<Self>) -> Div {
+        let muted = cx.theme().muted_foreground;
+        let about = |text: SharedString| div().pl(px(24.)).text_xs().text_color(muted).whitespace_normal().child(text);
+        let rows = VIEWS.into_iter().map(|(view, _, title)| {
+            let offered = self.kind.offers(view);
+            let check = Checkbox::new(("service", view as usize))
+                .label(title)
+                .checked(self.usable(view) && offered)
+                .disabled(!offered)
+                .on_click(cx.listener(move |this, on: &bool, _, cx| {
+                    (this.services[view as usize], this.problem) = (*on, None);
+                    cx.notify();
+                }));
+            let text: SharedString = match offered {
+                false => "Not offered to other apps by this provider.".into(),
+                true => described(view).into(),
+            };
+            let field = match view {
+                View::Calendar => Some(Field::Caldav),
+                View::People => Some(Field::Carddav),
+                _ => None,
+            };
+            let server = field
+                .filter(|_| self.kind == Kind::Other && self.services[view as usize])
+                .map(|field| div().pl(px(24.)).child(Input::new(self.input(field))));
+            v_flex().gap_1().child(check).child(about(text)).children(server)
+        });
+        v_flex().gap_3().children(rows)
+    }
+
+    fn finish_page(&self, cx: &Context<Self>) -> Div {
+        let muted = cx.theme().muted_foreground;
+        let first = match self.kind {
+            Kind::Gmail => "Finish opens the browser to sign in to Google, then the account.",
+            Kind::Outlook => "Finish opens the browser to sign in to Microsoft, then the account.",
+            _ => "Finish opens the account.",
+        };
+        let note = format!("{first} Its folders and newest mail come first, then its calendars and contacts.");
+        v_flex()
+            .gap_2()
+            .child(self.field("Account name", Field::Name))
+            .child(self.field("Your name", Field::Sender))
+            .child(row("Colour", self.swatches(cx)))
+            .child(row("Icon", self.icons(cx)))
+            .child(self.field("Other addresses", Field::Aliases))
+            .child(
+                h_flex()
+                    .items_start()
+                    .gap_3()
+                    .child(div().w(px(LABEL)).flex_none().pt_1().child("Signature"))
+                    .child(div().flex_1().min_w_0().h(px(72.)).child(Textarea::new(&self.signature).h_full())),
+            )
+            .when(self.editing.is_none(), |page| {
+                page.child(row("", div().pt_2().text_xs().text_color(muted).whitespace_normal().child(note)))
+            })
+    }
+}
+
+impl Render for AccountDialog {
+    fn render(&mut self, _: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
+        let problem =
+            self.problem.clone().map(|problem| div().text_color(cx.theme().danger).whitespace_normal().child(problem));
+        let note =
+            self.note.clone().map(|note| div().text_color(cx.theme().muted_foreground).whitespace_normal().child(note));
+        let cancel = Button::new("account-cancel")
+            .outline()
+            .label("Cancel")
+            .min_w(px(80.))
+            .on_click(|_, window, cx| dialog_window::close(window, cx));
+        if self.editing.is_some() {
+            let line = || div().h_px().my_1().bg(cx.theme().border);
+            let save = Button::new("account-save")
+                .primary()
+                .label("Save")
+                .min_w(px(80.))
+                .on_click(cx.listener(|this, _, window, cx| this.save(window, cx)));
+            let pages = v_flex()
+                .id("account-pages")
+                .flex_1()
+                .min_h_0()
+                .overflow_y_scroll()
+                .gap_2()
+                .pr_2()
+                .child(self.connect_page(cx))
+                .child(line())
+                .child(self.services_page(cx))
+                .child(line())
+                .child(self.finish_page(cx));
+            return v_flex()
+                .size_full()
+                .gap_2()
+                .text_sm()
+                .child(pages)
+                .children(problem.map(|problem| row("", problem)))
+                .child(div().pt_2().child(responses(cx, [(Role::Main, save), (Role::Dismiss, cancel)])))
+                .into_any_element();
+        }
+        let page = match self.step {
+            PROVIDER => self.providers(cx).into_any_element(),
+            CONNECT => self.connect_page(cx).into_any_element(),
+            SERVICES => self.services_page(cx).into_any_element(),
+            _ => self.finish_page(cx).into_any_element(),
+        };
+        let back = Button::new("account-back")
+            .outline()
+            .label("Back")
+            .min_w(px(80.))
+            .disabled(self.step == PROVIDER)
+            .on_click(cx.listener(|this, _, window, cx| this.go(this.step.saturating_sub(1), window, cx)));
+        let next = Button::new("account-next")
+            .primary()
+            .label(if self.step == FINISH { "Finish" } else { "Next" })
+            .min_w(px(80.))
+            .disabled(self.looking)
+            .on_click(cx.listener(|this, _, window, cx| this.next(window, cx)));
+        v_flex()
+            .track_focus(&self.focus)
+            .w_full()
+            .text_sm()
+            .child(
+                v_flex()
+                    .h(px(WIZARD_HEIGHT))
+                    .gap_3()
+                    .child(div().text_color(cx.theme().muted_foreground).child(STEPS[self.step].1))
+                    .child(self.stepper(cx))
+                    .child(div().id("account-page").flex_1().min_h_0().overflow_y_scroll().child(page))
+                    .children(note)
+                    .children(problem),
+            )
+            .child(
+                div().pt_2().child(responses(cx, [(Role::Other, back), (Role::Main, next), (Role::Dismiss, cancel)])),
+            )
+            .into_any_element()
+    }
+}

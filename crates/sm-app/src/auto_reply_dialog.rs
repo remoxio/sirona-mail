@@ -1,0 +1,229 @@
+use chrono::{DateTime, Local, NaiveDate, TimeZone};
+
+use crate::event_dialog::{kit_date, picked};
+use gpui_kit::component::button::{Button, ButtonVariants};
+use gpui_kit::component::calendar::Date;
+use gpui_kit::component::checkbox::Checkbox;
+use gpui_kit::component::date_picker::{DatePicker, DatePickerState};
+use gpui_kit::component::input::{Input, InputState, Textarea, TextareaState};
+use gpui_kit::component::switch::Switch;
+use gpui_kit::component::{ActiveTheme, Disableable, h_flex, v_flex};
+use gpui_kit::*;
+use gpui_look::dialogs::window as dialog_window;
+use gpui_look::dialogs::{Role, responses};
+use sm_core::AutoReply;
+use sm_engine::Command;
+
+use crate::MailWindow;
+
+const LABEL: f32 = 100.;
+
+impl MailWindow {
+    pub fn edit_auto_reply(&mut self, account: usize, parent: &mut Window, cx: &mut Context<Self>) {
+        let seen = self.auto_replies.get(&account).map_or(0, |(number, _)| *number);
+        self.engine.send(account, Command::AutoReply);
+        let mail = cx.entity();
+        let build = move |_, window: &mut Window, cx: &mut App| {
+            cx.new(|cx| AutoReplyDialog::new(mail, account, seen, window, cx))
+        };
+        let save = |view: &Entity<AutoReplyDialog>, window: &mut Window, cx: &mut App| {
+            view.update(cx, |this, cx| this.save(window, cx));
+            false
+        };
+        dialog_window::show("Automatic replies".into(), size(px(520.), px(500.)), parent, cx, build, save);
+    }
+}
+
+#[derive(PartialEq)]
+enum State {
+    Reading,
+    Ready,
+    Saving,
+}
+
+pub struct AutoReplyDialog {
+    mail: WeakEntity<MailWindow>,
+    account: usize,
+    // Last answer number handled.
+    seen: u64,
+    state: State,
+    // Keeps fields the dialog doesn't show.
+    read: AutoReply,
+    on: bool,
+    contacts_only: bool,
+    first: Entity<DatePickerState>,
+    last: Entity<DatePickerState>,
+    subject: Entity<InputState>,
+    text: Entity<TextareaState>,
+    problem: Option<SharedString>,
+    _mail: Subscription,
+}
+
+fn day(time: i64) -> Option<NaiveDate> {
+    DateTime::from_timestamp_millis(time).map(|time| time.with_timezone(&Local).date_naive())
+}
+
+fn midnight(day: NaiveDate) -> Option<i64> {
+    Local.from_local_datetime(&day.and_hms_opt(0, 0, 0)?).earliest().map(|time| time.timestamp_millis())
+}
+
+impl AutoReplyDialog {
+    fn new(mail: Entity<MailWindow>, account: usize, seen: u64, window: &mut Window, cx: &mut Context<Self>) -> Self {
+        let subscription = cx.observe_in(&mail, window, |this, mail, window, cx| this.heard(&mail, window, cx));
+        Self {
+            mail: mail.downgrade(),
+            account,
+            seen,
+            state: State::Reading,
+            read: AutoReply::default(),
+            on: false,
+            contacts_only: false,
+            first: cx.new(|cx| DatePickerState::new(window, cx)),
+            last: cx.new(|cx| DatePickerState::new(window, cx)),
+            subject: cx.new(|cx| InputState::new(window, cx)),
+            text: cx.new(|cx| TextareaState::new(window, cx)),
+            problem: None,
+            _mail: subscription,
+        }
+    }
+
+    fn heard(&mut self, mail: &Entity<MailWindow>, window: &mut Window, cx: &mut Context<Self>) {
+        let Some((number, answer)) = mail.read(cx).auto_replies.get(&self.account).cloned() else { return };
+        if number == self.seen {
+            return;
+        }
+        self.seen = number;
+        match (answer, &self.state) {
+            (Ok(_), State::Saving) => return dialog_window::close(window, cx),
+            (Ok(reply), _) => self.fill(reply, window, cx),
+            (Err(reason), State::Saving) => self.problem = Some(format!("Not saved: {reason}").into()),
+            (Err(reason), _) => self.problem = Some(format!("Gmail's settings could not be read: {reason}").into()),
+        }
+        self.state = State::Ready;
+        cx.notify();
+    }
+
+    fn fill(&mut self, reply: AutoReply, window: &mut Window, cx: &mut Context<Self>) {
+        (self.on, self.contacts_only) = (reply.on, reply.contacts_only);
+        // Gmail's end is exclusive.
+        let (first, last) = (reply.start.and_then(day), reply.end.and_then(|end| day(end - 1)));
+        self.first.update(cx, |picker, cx| picker.set_date(Date::Single(first.map(kit_date)), window, cx));
+        self.last.update(cx, |picker, cx| picker.set_date(Date::Single(last.map(kit_date)), window, cx));
+        self.subject.update(cx, |input, cx| input.set_value(reply.subject.clone(), window, cx));
+        self.text.update(cx, |input, cx| input.set_value(reply.text.clone(), window, cx));
+        self.read = reply;
+    }
+
+    fn save(&mut self, _: &mut Window, cx: &mut Context<Self>) {
+        if self.state != State::Ready {
+            return;
+        }
+        let (first, last) = (picked(&self.first, cx), picked(&self.last, cx));
+        let text = self.text.read(cx).value().trim().to_string();
+        self.problem = match (first, last) {
+            (Some(first), Some(last)) if last < first => Some("The last day comes before the first.".into()),
+            _ if self.on && text.is_empty() => Some("Write the reply to send.".into()),
+            _ => None,
+        };
+        if self.problem.is_some() {
+            return cx.notify();
+        }
+        let reply = AutoReply {
+            on: self.on,
+            subject: self.subject.read(cx).value().trim().to_string(),
+            text,
+            contacts_only: self.contacts_only,
+            start: first.and_then(midnight),
+            end: last.and_then(|last| last.succ_opt()).and_then(midnight),
+            ..self.read.clone()
+        };
+        let account = self.account;
+        let sent = self.mail.update(cx, |mail, _| mail.engine.send(account, Command::SetAutoReply(reply)));
+        match sent {
+            Ok(()) => self.state = State::Saving,
+            Err(_) => self.problem = Some("The main window is closed.".into()),
+        }
+        cx.notify();
+    }
+}
+
+fn row(label: &'static str, content: impl IntoElement) -> Div {
+    h_flex().gap_3().child(div().w(px(LABEL)).flex_none().child(label)).child(div().flex_1().min_w_0().child(content))
+}
+
+impl Render for AutoReplyDialog {
+    fn render(&mut self, _: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
+        let muted = cx.theme().muted_foreground;
+        let ready = self.state == State::Ready;
+        let note = match self.state {
+            State::Reading => Some("Reading Gmail's settings…"),
+            State::Saving => Some("Saving…"),
+            State::Ready => None,
+        };
+        v_flex()
+            .size_full()
+            .p_4()
+            .gap_3()
+            .text_sm()
+            .child(
+                Switch::new("auto-reply-on")
+                    .label("Send automatic replies")
+                    .checked(self.on)
+                    .disabled(!ready)
+                    .on_click(cx.listener(|this, on: &bool, _, cx| {
+                        this.on = *on;
+                        cx.notify();
+                    })),
+            )
+            .child(row("First day", DatePicker::new(&self.first).placeholder("From now").cleanable(true)))
+            .child(row("Last day", DatePicker::new(&self.last).placeholder("Until turned off").cleanable(true)))
+            .child(row("Subject", Input::new(&self.subject).disabled(!ready)))
+            .child(
+                h_flex()
+                    .items_start()
+                    .gap_3()
+                    .child(div().w(px(LABEL)).flex_none().pt_1().child("Message"))
+                    .child(div().flex_1().min_w_0().h(px(140.)).child(Textarea::new(&self.text).h_full())),
+            )
+            .child(row(
+                "",
+                Checkbox::new("auto-reply-contacts")
+                    .label("Only reply to people in my contacts")
+                    .checked(self.contacts_only)
+                    .disabled(!ready)
+                    .on_click(cx.listener(|this, checked: &bool, _, cx| {
+                        this.contacts_only = *checked;
+                        cx.notify();
+                    })),
+            ))
+            .children(note.map(|note| row("", div().text_color(muted).child(note))))
+            .children(
+                self.problem
+                    .clone()
+                    .map(|problem| row("", div().text_color(cx.theme().danger).whitespace_normal().child(problem))),
+            )
+            .child(div().flex_1())
+            .child(responses(
+                cx,
+                [
+                    (
+                        Role::Main,
+                        Button::new("auto-reply-save")
+                            .primary()
+                            .label("Save")
+                            .min_w(px(80.))
+                            .disabled(!ready)
+                            .on_click(cx.listener(|this, _, window, cx| this.save(window, cx))),
+                    ),
+                    (
+                        Role::Dismiss,
+                        Button::new("auto-reply-cancel")
+                            .outline()
+                            .label("Cancel")
+                            .min_w(px(80.))
+                            .on_click(|_, window, cx| dialog_window::close(window, cx)),
+                    ),
+                ],
+            ))
+    }
+}

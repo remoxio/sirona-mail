@@ -1,0 +1,383 @@
+use std::sync::Arc;
+
+use desktop_look::theme::{ControlStyle, control_style};
+use gpui_kit::assets::IconName;
+use gpui_kit::component::button::{Button, ButtonVariants};
+use gpui_kit::component::checkbox::Checkbox;
+use gpui_kit::component::group_box::{GroupBox, GroupBoxVariants};
+use gpui_kit::component::input::{InputEvent, InputState, NumberInput};
+use gpui_kit::component::notification::Notification;
+use gpui_kit::component::radio::RadioGroup;
+use gpui_kit::component::{ActiveTheme, Disableable, Icon, MacControls, Sizable, StyledExt, WindowExt, h_flex, v_flex};
+use gpui_kit::prelude::FluentBuilder;
+use gpui_kit::*;
+use gpui_look::dialogs::window::{self as dialog_window, Main};
+use gpui_look::dialogs::{Role, edge_scrolled, line_over, lined, ordered};
+use sm_engine::{Appearance, Settings, Vault};
+
+use crate::MailWindow;
+use crate::profile_view::{self, Ask};
+
+const APPEARANCES: [(Appearance, &str); 3] =
+    [(Appearance::System, "System"), (Appearance::Light, "Light"), (Appearance::Dark, "Dark")];
+const PAGES: [(&str, IconName); 4] = [
+    ("Appearance", IconName::Palette),
+    ("Reading", IconName::MailOpen),
+    ("Profile", IconName::UserCog),
+    ("About", IconName::Info),
+];
+pub const ABOUT: usize = PAGES.len() - 1;
+const TRADEMARKS: &str = "Google and Gmail are trademarks of Google LLC. Microsoft and Outlook are trademarks of the Microsoft group of companies. Apple and iCloud are trademarks of Apple Inc., registered in the U.S. and other countries. Yahoo, AOL and Fastmail are trademarks of their owners. Their names and logos only show which service an account is on; Sirona Mail is not affiliated with or endorsed by them.";
+const WIDTH: f32 = 680.;
+const BODY_HEIGHT: f32 = 380.;
+const HEIGHT: f32 = BODY_HEIGHT + 56.;
+
+// GNOME applies changes instantly, no buttons.
+fn instant() -> bool {
+    dialog_window::separate() && control_style() == Some(ControlStyle::Adwaita)
+}
+
+fn group(title: &'static str, content: impl IntoElement) -> GroupBox {
+    GroupBox::new().outline().title(title).child(content)
+}
+
+impl MailWindow {
+    pub fn open_settings(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        let mail = cx.weak_entity();
+        let (settings, page, vault) = (self.settings.clone(), self.settings_page, self.vault.clone());
+        let folder: SharedString = self.profile.dir().display().to_string().into();
+        let build = move |owner: Option<Main>, window: &mut Window, cx: &mut App| {
+            cx.new(|cx| SettingsDialog::new(mail, owner, settings, page, folder, vault, window, cx))
+        };
+        if dialog_window::separate() {
+            let size = size(px(WIDTH), px(HEIGHT + 76.));
+            let opened = move |main, window: &mut Window, cx: &mut App| (build(Some(main), window, cx), None);
+            return match instant() {
+                true => dialog_window::open_headed("Settings".into(), size, window, cx, opened),
+                false => dialog_window::open("Settings".into(), size, window, cx, opened),
+            };
+        }
+        let view = build(None, window, cx);
+        window.open_dialog(cx, move |dialog, _, cx| {
+            let changed = view.read(cx).draft != view.read(cx).saved;
+            dialog
+                .title("Settings")
+                .width(px(WIDTH))
+                .overlay_closable(false)
+                .child(view.clone())
+                .footer(buttons(&view, changed))
+        });
+    }
+}
+
+pub struct SettingsDialog {
+    mail: WeakEntity<MailWindow>,
+    owner: Option<Main>,
+    draft: Settings,
+    saved: Settings,
+    page: usize,
+    seconds: Entity<InputState>,
+    folder: SharedString,
+    vault: Arc<Vault>,
+    _seconds: Subscription,
+}
+
+impl SettingsDialog {
+    #[allow(clippy::too_many_arguments)]
+    fn new(
+        mail: WeakEntity<MailWindow>,
+        owner: Option<Main>,
+        settings: Settings,
+        page: usize,
+        folder: SharedString,
+        vault: Arc<Vault>,
+        window: &mut Window,
+        cx: &mut Context<Self>,
+    ) -> Self {
+        let seconds = cx.new(|cx| {
+            InputState::new(window, cx).default_value(settings.read_after.to_string()).step(1.).min(0.).max(60.)
+        });
+        let watch = cx.subscribe(&seconds, |this: &mut Self, input, event: &InputEvent, cx| {
+            let typed = input.read(cx).value().trim().parse::<u32>().ok();
+            if let (InputEvent::Change, Some(seconds)) = (event, typed) {
+                this.draft.read_after = seconds.min(60);
+                cx.notify();
+            }
+        });
+        Self { mail, owner, draft: settings.clone(), saved: settings, page, seconds, folder, vault, _seconds: watch }
+    }
+
+    fn apply(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        if self.draft == self.saved {
+            return;
+        }
+        self.saved = self.draft.clone();
+        let (mail, settings) = (self.mail.clone(), self.draft.clone());
+        dialog_window::answer(self.owner, window, cx, move |window, cx| {
+            let _ = mail.update(cx, |this, cx| this.change_settings(window, cx, |current| *current = settings));
+        });
+        cx.notify();
+    }
+
+    fn appearance_page(&self, cx: &Context<Self>) -> Vec<GroupBox> {
+        let chosen = APPEARANCES.iter().position(|(appearance, _)| *appearance == self.draft.appearance);
+        let themes = RadioGroup::horizontal("appearance")
+            .children(APPEARANCES.map(|(_, label)| label))
+            .selected_index(chosen)
+            .on_click(cx.listener(|this, index: &usize, _, cx| {
+                this.draft.appearance = APPEARANCES[*index].0;
+                cx.notify();
+            }));
+        vec![group("Theme", themes)]
+    }
+
+    fn reading_page(&self, cx: &Context<Self>) -> Vec<GroupBox> {
+        let mark_read = h_flex()
+            .gap_2()
+            .child(Checkbox::new("mark-read").label("Mark as read after").checked(self.draft.mark_read).on_click(
+                cx.listener(|this, on: &bool, _, cx| {
+                    this.draft.mark_read = *on;
+                    cx.notify();
+                }),
+            ))
+            .child(NumberInput::new(&self.seconds).small().w(px(96.)).disabled(!self.draft.mark_read))
+            .child("seconds");
+        let pictures = Checkbox::new("show-pictures")
+            .label("Always show pictures")
+            .checked(self.draft.show_pictures)
+            .on_click(cx.listener(|this, on: &bool, _, cx| {
+                this.draft.show_pictures = *on;
+                cx.notify();
+            }));
+        let hint = div()
+            .text_xs()
+            .text_color(cx.theme().muted_foreground)
+            .child("Pictures from the internet can tell the sender that you opened the mail.");
+        vec![group("Marking as read", mark_read), group("Pictures", v_flex().gap_2().child(pictures).child(hint))]
+    }
+
+    fn profile_page(&self, cx: &Context<Self>) -> Vec<GroupBox> {
+        let muted = cx.theme().muted_foreground;
+        let (mail, owner) = (self.mail.clone(), self.owner);
+        let back_up =
+            Button::new("back-up").outline().small().label("Back up profile…").on_click(move |_, window, cx| {
+                let mail = mail.clone();
+                dialog_window::answer(owner, window, cx, move |window, cx| {
+                    let _ = mail.update(cx, |this, cx| this.back_up(window, cx));
+                });
+            });
+        let folder =
+            v_flex().gap_2().child(div().text_sm().child(self.folder.clone())).child(h_flex().child(back_up)).child(
+                div()
+                    .text_xs()
+                    .text_color(muted)
+                    .child("To move to a new computer, restore a backup into the profile folder there."),
+            );
+        let this = cx.weak_entity();
+        let ask = |id: &'static str, label: &'static str, what: Ask| {
+            let (this, vault) = (this.clone(), self.vault.clone());
+            Button::new(id).outline().small().label(label).on_click(move |_, window, cx| {
+                let this = this.clone();
+                profile_view::ask(what, vault.clone(), window, cx, move |_, cx| {
+                    let _ = this.update(cx, |_, cx| cx.notify());
+                });
+            })
+        };
+        let (text, buttons) = match (self.vault.has_master(), self.vault.locked()) {
+            (_, true) => (
+                "Saved sign-ins are locked. Enter the master password to use them on this computer.",
+                vec![ask("unlock", "Unlock…", Ask::Unlock).primary()],
+            ),
+            (true, false) => {
+                let vault = self.vault.clone();
+                let forget_here = Button::new("forget-here")
+                    .outline()
+                    .small()
+                    .label("Forget on this computer")
+                    .on_click(move |_, window, cx| {
+                        vault.forget_on_this_computer();
+                        window
+                            .push_notification(Notification::info("The next start asks for the master password."), cx);
+                    });
+                (
+                    "Saved sign-ins are locked with your master password. After restoring this profile, enter it once to continue.",
+                    vec![
+                        ask("change-master", "Change…", Ask::Change),
+                        ask("remove-master", "Remove…", Ask::Remove),
+                        forget_here,
+                    ],
+                )
+            }
+            (false, false) => (
+                "Without a master password, saved sign-ins work only on this computer. After a new system install, you sign in to each account again.",
+                vec![ask("set-master", "Set master password…", Ask::Set)],
+            ),
+        };
+        let master = v_flex()
+            .gap_2()
+            .child(div().text_sm().whitespace_normal().child(text))
+            .child(h_flex().gap_2().flex_wrap().children(buttons));
+        vec![group("Profile folder", folder), group("Master password", master)]
+    }
+
+    fn about_page(&self, cx: &Context<Self>) -> Vec<GroupBox> {
+        let muted = cx.theme().muted_foreground;
+        let text = |text: &'static str| div().text_sm().whitespace_normal().child(text);
+        let app = v_flex().gap_1().child(div().text_sm().child(concat!("Version ", env!("CARGO_PKG_VERSION")))).child(
+            div()
+                .text_xs()
+                .text_color(muted)
+                .child("Free software under the GNU General Public License, version 3 or later."),
+        );
+        vec![
+            group("Sirona Mail", app),
+            group("Icons", text("Lucide icons, under the ISC License.")),
+            group("Trademarks", text(TRADEMARKS)),
+        ]
+    }
+
+    fn rail(&self, cx: &Context<Self>) -> impl IntoElement {
+        let theme = cx.theme();
+        let (selected, on_selected, hover) = (theme.primary, theme.primary_foreground, theme.foreground.opacity(0.06));
+        v_flex().w(px(172.)).flex_none().h_full().gap(px(2.)).p(px(6.)).bg(theme.muted).rounded(px(8.)).children(
+            PAGES.iter().enumerate().map(|(index, (label, icon))| {
+                h_flex()
+                    .id(("settings-page", index))
+                    .h(px(34.))
+                    .px_2()
+                    .gap_2()
+                    .rounded(px(6.))
+                    .cursor_pointer()
+                    .child(Icon::new(*icon).size_4())
+                    .child(*label)
+                    .map(|row| match index == self.page {
+                        true => row.bg(selected).text_color(on_selected),
+                        false => row.hover(|style| style.bg(hover)),
+                    })
+                    .on_click(cx.listener(move |this, _, _, cx| {
+                        this.page = index;
+                        let _ = this.mail.update(cx, |mail, _| mail.settings_page = index);
+                        cx.notify();
+                    }))
+            }),
+        )
+    }
+
+    fn page(&self, cx: &Context<Self>) -> impl IntoElement {
+        let groups = match self.page {
+            0 => self.appearance_page(cx),
+            1 => self.reading_page(cx),
+            2 => self.profile_page(cx),
+            _ => self.about_page(cx),
+        };
+        let lined = lined(cx);
+        let body = edge_scrolled(
+            v_flex()
+                .id("settings-page-body")
+                .flex_1()
+                .min_h_0()
+                .gap_3()
+                .pt_3()
+                .when(lined, |el| el.pb_4())
+                .children(groups),
+        )
+        .when(lined, |el| el.mb(px(-16.)));
+        let (mac, fluent) = (cx.has_global::<MacControls>(), control_style() == Some(ControlStyle::Fluent));
+        v_flex()
+            .flex_1()
+            .min_w_0()
+            .h_full()
+            .child(
+                div()
+                    .pt_1()
+                    .pb_2()
+                    .map(|el| match () {
+                        _ if mac => el.text_base().font_semibold(),
+                        _ if fluent => el.text_xl().font_semibold(),
+                        _ => el.text_lg().font_semibold(),
+                    })
+                    .child(PAGES[self.page].0),
+            )
+            .when(lined, |page| page.child(div().h(px(1.)).mr(px(-16.)).bg(cx.theme().border)))
+            .child(body)
+    }
+}
+
+impl Render for SettingsDialog {
+    fn render(&mut self, window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
+        if instant() {
+            if self.draft != self.saved {
+                cx.defer_in(window, |this, window, cx| this.apply(window, cx));
+            }
+            let close = Button::new("settings-close")
+                .ghost()
+                .small()
+                .icon(IconName::Close)
+                .rounded_full()
+                .on_click(|_, window, cx| dialog_window::close(window, cx));
+            let title = div().text_xl().font_weight(FontWeight::SEMIBOLD).child("Settings");
+            let page = h_flex()
+                .w_full()
+                .flex_1()
+                .min_h_0()
+                .items_start()
+                .gap_3()
+                .text_sm()
+                .child(self.rail(cx))
+                .child(self.page(cx));
+            let heading = h_flex().justify_between().items_center().child(title).child(close);
+            return v_flex().w_full().h(px(HEIGHT)).gap_4().child(heading).child(page).into_any_element();
+        }
+        let page = h_flex()
+            .w_full()
+            .map(|page| match self.owner {
+                Some(_) => page.flex_1().min_h_0(),
+                None => page.h(px(BODY_HEIGHT)),
+            })
+            .items_start()
+            .gap_3()
+            .text_sm()
+            .child(self.rail(cx))
+            .child(self.page(cx));
+        let footer = self
+            .owner
+            .is_some()
+            .then(|| line_over(div().pt_4().child(buttons(&cx.entity(), self.draft != self.saved)), px(0.), cx));
+        v_flex()
+            .w_full()
+            .when(self.owner.is_some(), |el| el.h(px(HEIGHT)))
+            .child(page)
+            .children(footer)
+            .into_any_element()
+    }
+}
+
+fn buttons(view: &Entity<SettingsDialog>, changed: bool) -> impl IntoElement {
+    let (ok, apply) = (view.clone(), view.clone());
+    h_flex().gap_2().justify_end().children(ordered([
+        (
+            Role::Main,
+            Button::new("settings-ok").primary().label("OK").min_w(px(80.)).on_click(move |_, window, cx| {
+                ok.update(cx, |this, cx| this.apply(window, cx));
+                dialog_window::close(window, cx);
+            }),
+        ),
+        (
+            Role::Dismiss,
+            Button::new("settings-cancel")
+                .outline()
+                .label("Cancel")
+                .min_w(px(80.))
+                .on_click(|_, window, cx| dialog_window::close(window, cx)),
+        ),
+        (
+            Role::Apply,
+            Button::new("settings-apply")
+                .outline()
+                .label("Apply")
+                .min_w(px(80.))
+                .disabled(!changed)
+                .on_click(move |_, window, cx| apply.update(cx, |this, cx| this.apply(window, cx))),
+        ),
+    ]))
+}

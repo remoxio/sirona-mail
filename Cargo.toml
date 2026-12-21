@@ -1,0 +1,44 @@
+[workspace]
+resolver = "3"
+members = ["crates/sm-core", "crates/sm-auth", "crates/sm-imap", "crates/sm-smtp", "crates/sm-dav", "crates/sm-graph", "crates/sm-gmail", "crates/sm-store", "crates/sm-html", "crates/sm-engine", "crates/sm-app"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+
+[workspace.dependencies]
+sm-core = { path = "crates/sm-core" }
+sm-auth = { path = "crates/sm-auth" }
+sm-imap = { path = "crates/sm-imap" }
+sm-smtp = { path = "crates/sm-smtp" }
+sm-dav = { path = "crates/sm-dav" }
+sm-graph = { path = "crates/sm-graph" }
+sm-gmail = { path = "crates/sm-gmail" }
+sm-store = { path = "crates/sm-store" }
+sm-html = { path = "crates/sm-html" }
+sm-engine = { path = "crates/sm-engine" }
+tokio = { version = "1", features = ["rt-multi-thread", "net", "sync", "macros", "time"] }
+desktop-look = { git = "https://github.com/remoxio/gpui-helper", rev = "545ccb764dfa7c30bb47d69213da4573f83e1d77" }
+gpui-look = { git = "https://github.com/remoxio/gpui-helper", rev = "545ccb764dfa7c30bb47d69213da4573f83e1d77" }
+
+[patch.crates-io]
+gpui-component = { git = "https://github.com/remoxio/gpui-helper", rev = "545ccb764dfa7c30bb47d69213da4573f83e1d77" }
+gpui-base = { git = "https://github.com/remoxio/gpui-helper", rev = "545ccb764dfa7c30bb47d69213da4573f83e1d77" }
+gpui-pre-linux = { git = "https://github.com/remoxio/gpui-helper", rev = "545ccb764dfa7c30bb47d69213da4573f83e1d77" }
+
+[profile.dev.package.argon2]
+opt-level = 3
+
+[profile.dev.package.blake2]
+opt-level = 3
+
+# Keep target/debug small: line tables are enough for backtraces, deps need no debuginfo
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+debug = false
+
+[profile.release]
+strip = true

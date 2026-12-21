@@ -1,0 +1,10 @@
+[package]
+name = "sm-store"
+description = "Sirona Mail's local SQLite store"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+rusqlite = { version = "0.43", features = ["bundled"] }
+sm-core.workspace = true

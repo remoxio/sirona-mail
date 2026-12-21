@@ -1,0 +1,17 @@
+[package]
+name = "sm-smtp"
+description = "Sirona Mail's SMTP sending: the message built from what was written, sent through the account's server"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+sm-core.workspace = true
+getrandom = "0.3"
+lettre = { version = "0.11", default-features = false, features = ["smtp-transport", "tokio1-rustls", "ring", "rustls-native-certs"] }
+mail-builder = "1"
+serde = { version = "1", features = ["derive"] }
+
+[dev-dependencies]
+mail-parser = "0.11"
+tokio = { workspace = true, features = ["io-util"] }

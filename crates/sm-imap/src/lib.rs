@@ -1,0 +1,1150 @@
+use std::collections::HashMap;
+use std::fmt::{Debug, Display};
+use std::sync::Arc;
+use std::time::Duration;
+
+use FolderRole::{All, Archive, Drafts, Flagged, Important, Inbox, Junk, Sent, Trash};
+use async_imap::extensions::idle::IdleResponse;
+use async_imap::imap_proto::{
+    BodyContentCommon, BodyStructure, ContentEncoding, MailboxDatum, MessageSection, Response, SectionPath,
+    StatusAttribute,
+};
+use async_imap::types::{Fetch, Flag, Name, NameAttribute, UnsolicitedResponse};
+use async_imap::{Client, Session};
+use futures::TryStreamExt;
+use mail_parser::decoders::base64::base64_decode;
+use mail_parser::decoders::quoted_printable::quoted_printable_decode;
+use mail_parser::{MessageParser, MimeHeaders, PartType};
+use rustls::pki_types::ServerName;
+use rustls::{ClientConfig, RootCertStore};
+use serde::Deserialize;
+use sm_core::{
+    Attachment, Error, Folder, FolderRole, Headers, MailBackend, Mailbox, MessageBody, MessageSummary, NewAttachment,
+    Outgoing, Respond, Result, timed,
+};
+use sm_smtp::SmtpSettings;
+use tokio::io::{AsyncRead, AsyncWrite};
+use tokio::net::TcpStream;
+use tokio_rustls::TlsConnector;
+
+#[derive(Clone, Debug, Deserialize, PartialEq)]
+pub struct ImapSettings {
+    pub host: String,
+    pub port: u16,
+    #[serde(default = "tls_by_default")]
+    pub tls: bool,
+    pub username: String,
+    #[serde(skip)]
+    pub oauth: bool,
+}
+
+fn tls_by_default() -> bool {
+    true
+}
+
+trait Stream: AsyncRead + AsyncWrite + Unpin + Send + Debug {}
+
+impl<T: AsyncRead + AsyncWrite + Unpin + Send + Debug> Stream for T {}
+
+type ImapSession = Session<Box<dyn Stream>>;
+
+pub struct ImapBackend {
+    settings: ImapSettings,
+    smtp: Option<SmtpSettings>,
+    password: Option<String>,
+    session: Option<ImapSession>,
+    open: Option<(String, bool)>,
+    // Open folder's message count.
+    exists: u32,
+    // IDLE support, once known.
+    idle: Option<bool>,
+    // MOVE and UIDPLUS support, once known.
+    moves: Option<(bool, bool)>,
+}
+
+// A server that does not answer is as unreachable as one that refuses.
+const CONNECT_WAIT: Duration = Duration::from_secs(20);
+
+fn other(error: impl Display) -> Error {
+    Error::Other(error.to_string())
+}
+
+// A dropped connection is worth another try; a refusal is not.
+fn lost(error: async_imap::error::Error) -> Error {
+    match error {
+        async_imap::error::Error::Io(_) | async_imap::error::Error::ConnectionLost => Error::Offline(error.to_string()),
+        error => other(error),
+    }
+}
+
+struct XOAuth2(String);
+
+impl async_imap::Authenticator for XOAuth2 {
+    type Response = String;
+
+    fn process(&mut self, _: &[u8]) -> String {
+        std::mem::take(&mut self.0)
+    }
+}
+
+async fn connect(settings: &ImapSettings, password: &str) -> Result<ImapSession> {
+    let connecting = tokio::time::timeout(CONNECT_WAIT, TcpStream::connect((settings.host.as_str(), settings.port)));
+    let tcp = match connecting.await {
+        Ok(Ok(tcp)) => tcp,
+        Ok(Err(error)) => return Err(Error::Offline(format!("{}: {error}", settings.host))),
+        Err(_) => return Err(Error::Offline(format!("{} did not answer", settings.host))),
+    };
+    // Nagle cost 40 ms per command.
+    tcp.set_nodelay(true).map_err(other)?;
+    let stream: Box<dyn Stream> = if settings.tls {
+        let mut roots = RootCertStore::empty();
+        roots.add_parsable_certificates(rustls_native_certs::load_native_certs().certs);
+        if roots.is_empty() {
+            return Err(other("no trusted root certificates were found on this system"));
+        }
+        let config = ClientConfig::builder_with_provider(Arc::new(rustls::crypto::ring::default_provider()))
+            .with_safe_default_protocol_versions()
+            .map_err(other)?
+            .with_root_certificates(roots)
+            .with_no_client_auth();
+        let name = ServerName::try_from(settings.host.clone()).map_err(other)?;
+        Box::new(TlsConnector::from(Arc::new(config)).connect(name, tcp).await.map_err(other)?)
+    } else {
+        Box::new(tcp)
+    };
+    let mut client = Client::new(stream);
+    client
+        .read_response()
+        .await
+        .map_err(|error| Error::Offline(error.to_string()))?
+        .ok_or_else(|| other("the server closed the connection"))?;
+    let signed_in = if settings.oauth {
+        let token = format!("user={}\x01auth=Bearer {password}\x01\x01", settings.username);
+        client.authenticate("XOAUTH2", XOAuth2(token)).await
+    } else {
+        client.login(&settings.username, password).await
+    };
+    signed_in.map_err(|(error, _)| match error {
+        async_imap::error::Error::No(_) | async_imap::error::Error::Bad(_) if settings.oauth => {
+            Error::Auth(Some(format!("{} did not accept the sign-in", settings.host)))
+        }
+        async_imap::error::Error::No(reason) | async_imap::error::Error::Bad(reason) => {
+            Error::Auth(Some(said(&reason)))
+        }
+        error => other(error),
+    })
+}
+
+// async-imap hands over `code: None, info: Some("…")`; keep the server's words.
+fn said(reason: &str) -> String {
+    reason
+        .split_once("info: Some(\"")
+        .and_then(|(_, rest)| rest.rsplit_once("\")"))
+        .map_or(reason, |(text, _)| text)
+        .to_string()
+}
+
+fn role(name: &Name) -> Option<FolderRole> {
+    name.attributes()
+        .iter()
+        .find_map(|attribute| match attribute {
+            NameAttribute::All => Some(FolderRole::All),
+            NameAttribute::Archive => Some(FolderRole::Archive),
+            NameAttribute::Drafts => Some(FolderRole::Drafts),
+            NameAttribute::Flagged => Some(FolderRole::Flagged),
+            NameAttribute::Junk => Some(FolderRole::Junk),
+            NameAttribute::Sent => Some(FolderRole::Sent),
+            NameAttribute::Trash => Some(FolderRole::Trash),
+            NameAttribute::Extension(flag) if flag.eq_ignore_ascii_case("\\Important") => Some(FolderRole::Important),
+            _ => None,
+        })
+        .or_else(|| name.name().eq_ignore_ascii_case("INBOX").then_some(FolderRole::Inbox))
+}
+
+struct Entry {
+    id: String,
+    delimiter: Option<String>,
+    role: Option<FolderRole>,
+    unread: u32,
+    total: u32,
+}
+
+const KNOWN_NAMES: [(FolderRole, &[&str]); 5] = [
+    (FolderRole::Drafts, &["Drafts", "Draft"]),
+    (FolderRole::Sent, &["Sent Messages", "Sent", "Sent Items", "Sent Mail"]),
+    (FolderRole::Junk, &["Junk", "Spam", "Junk E-mail", "Junk Email", "Bulk Mail", "Bulk"]),
+    (FolderRole::Trash, &["Deleted Messages", "Trash", "Deleted Items"]),
+    (FolderRole::Archive, &["Archive"]),
+];
+
+fn guess_roles(entries: &mut [Entry]) {
+    for (role, names) in KNOWN_NAMES {
+        if entries.iter().any(|entry| entry.role == Some(role)) {
+            continue;
+        }
+        let found = names.iter().find_map(|name| {
+            entries.iter().position(|entry| entry.role.is_none() && entry.id.eq_ignore_ascii_case(name))
+        });
+        if let Some(index) = found {
+            entries[index].role = Some(role);
+        }
+    }
+}
+
+fn role_name(role: FolderRole, gmail: bool) -> &'static str {
+    match role {
+        FolderRole::Junk if gmail => "Spam",
+        FolderRole::Flagged if gmail => "Starred",
+        FolderRole::Inbox => "Inbox",
+        FolderRole::Drafts => "Drafts",
+        FolderRole::Sent => "Sent",
+        FolderRole::Junk => "Junk",
+        FolderRole::Trash => "Trash",
+        FolderRole::Archive => "Archive",
+        FolderRole::All => "All Mail",
+        FolderRole::Flagged => "Flagged",
+        FolderRole::Important => "Important",
+    }
+}
+
+const ORDER: [FolderRole; 9] = [Inbox, Drafts, Sent, Junk, Trash, Archive, All, Flagged, Important];
+const GMAIL_ORDER: [FolderRole; 8] = [Inbox, Flagged, Important, Sent, Drafts, All, Junk, Trash];
+
+fn sort(folders: &mut [Folder], order: &[FolderRole]) {
+    let rank = |folder: &Folder| order.iter().position(|role| folder.role == Some(*role)).unwrap_or(usize::MAX);
+    folders.sort_by_cached_key(|folder| (rank(folder), folder.name.to_lowercase()));
+    folders.iter_mut().for_each(|folder| sort(&mut folder.children, order));
+}
+
+fn display_name(segment: &str) -> String {
+    if segment.eq_ignore_ascii_case("INBOX") { "Inbox".into() } else { utf7_imap::decode_utf7_imap(segment.into()) }
+}
+
+fn insert(folders: &mut Vec<Folder>, segments: &[&str], parent: Option<&str>, entry: &Entry, gmail: bool) {
+    let id = match (parent, &entry.delimiter) {
+        (Some(parent), Some(delimiter)) => format!("{parent}{delimiter}{}", segments[0]),
+        _ => segments[0].to_string(),
+    };
+    let index = folders.iter().position(|folder| folder.id == id).unwrap_or_else(|| {
+        let name = display_name(segments[0]);
+        folders.push(Folder { id: id.clone(), name, role: None, unread: 0, total: 0, children: Vec::new() });
+        folders.len() - 1
+    });
+    match segments {
+        [_] => {
+            let folder = &mut folders[index];
+            folder.role = entry.role;
+            folder.unread = entry.unread;
+            folder.total = entry.total;
+            if let Some(role) = entry.role {
+                folder.name = role_name(role, gmail).into();
+            }
+        }
+        [_, rest @ ..] => insert(&mut folders[index].children, rest, Some(&id), entry, gmail),
+        [] => {}
+    }
+}
+
+fn tree(entries: &mut [Entry], gmail: bool) -> Vec<Folder> {
+    guess_roles(entries);
+    let mut folders = Vec::new();
+    for entry in entries.iter() {
+        let segments: Vec<&str> = match &entry.delimiter {
+            Some(delimiter) => entry.id.split(delimiter.as_str()).collect(),
+            None => vec![entry.id.as_str()],
+        };
+        insert(&mut folders, &segments, None, entry, gmail);
+    }
+    if gmail
+        && let Some(index) = folders.iter().position(|folder| matches!(folder.id.as_str(), "[Gmail]" | "[Google Mail]"))
+    {
+        let container = folders.remove(index);
+        folders.extend(container.children);
+    }
+    sort(&mut folders, if gmail { &GMAIL_ORDER } else { &ORDER });
+    folders
+}
+
+fn uid(id: &str) -> Result<u32> {
+    id.parse().map_err(|_| other(format!("{id} is not an IMAP message id")))
+}
+
+fn uid_set(ids: &[String]) -> Result<String> {
+    Ok(ids.iter().map(|id| uid(id).map(|uid| uid.to_string())).collect::<Result<Vec<_>>>()?.join(","))
+}
+
+fn summary(fetch: &Fetch) -> Option<MessageSummary> {
+    let header = MessageParser::default().parse_headers(fetch.header().unwrap_or_default())?;
+    let from = header.from().and_then(|address| address.first());
+    Some(MessageSummary {
+        id: fetch.uid?.to_string(),
+        from: from.and_then(|from| from.name().or(from.address())).unwrap_or_default().to_string(),
+        subject: header.subject().unwrap_or_default().to_string(),
+        date: fetch
+            .internal_date()
+            .map(|date| date.timestamp())
+            .or_else(|| header.date().map(|date| date.to_timestamp()))
+            .unwrap_or_default(),
+        preview: String::new(),
+        unread: !fetch.flags().any(|flag| flag == Flag::Seen),
+        flagged: fetch.flags().any(|flag| flag == Flag::Flagged),
+    })
+}
+
+fn quote(mailbox: &str) -> String {
+    format!("\"{}\"", mailbox.replace('\\', "\\\\").replace('"', "\\\""))
+}
+
+// Gmail calls the Inbox's label \Inbox; the others by their folder names.
+fn labelled(label: &str, add: bool) -> String {
+    let name = if label == "INBOX" { "\\Inbox".to_string() } else { quote(label) };
+    format!("{}X-GM-LABELS ({name})", if add { '+' } else { '-' })
+}
+
+async fn counts(session: &mut ImapSession, host: &str, mailboxes: &[&str]) -> Result<HashMap<String, (u32, u32)>> {
+    timed(|| format!("{host} STATUS of {} folders", mailboxes.len()), statuses(session, mailboxes)).await
+}
+
+async fn statuses(session: &mut ImapSession, mailboxes: &[&str]) -> Result<HashMap<String, (u32, u32)>> {
+    for mailbox in mailboxes {
+        session.run_command(format!("STATUS {} (MESSAGES UNSEEN)", quote(mailbox))).await.map_err(lost)?;
+    }
+    let mut counts = HashMap::new();
+    let mut done = 0;
+    while done < mailboxes.len() {
+        let response = session.read_response().await.map_err(|error| Error::Offline(error.to_string()))?;
+        let response = response.ok_or_else(|| other("the server closed the connection"))?;
+        match response.parsed() {
+            Response::MailboxData(MailboxDatum::Status { mailbox, status }) => {
+                let (mut unread, mut total) = (0, 0);
+                for attribute in status {
+                    match attribute {
+                        StatusAttribute::Unseen(count) => unread = *count,
+                        StatusAttribute::Messages(count) => total = *count,
+                        _ => {}
+                    }
+                }
+                counts.insert(mailbox.to_string(), (unread, total));
+            }
+            Response::Done { .. } => done += 1,
+            _ => {}
+        }
+    }
+    Ok(counts)
+}
+
+const MAX_INLINE: u32 = 5 * 1024 * 1024;
+
+struct Leaf {
+    path: Vec<u32>,
+    mime: String,
+    size: u64,
+    // Content-ID of a picture small enough to inline.
+    embed: Option<String>,
+}
+
+enum Plan {
+    Whole,
+    Parts(Option<(Vec<u32>, bool)>, Vec<Leaf>),
+}
+
+fn dotted(path: &[u32]) -> String {
+    path.iter().map(u32::to_string).collect::<Vec<_>>().join(".")
+}
+
+fn attachment(common: &BodyContentCommon) -> bool {
+    common.disposition.as_ref().is_some_and(|disposition| disposition.ty.eq_ignore_ascii_case("attachment"))
+}
+
+fn walk(structure: &BodyStructure, path: &mut Vec<u32>, texts: &mut Vec<(Vec<u32>, bool)>, leaves: &mut Vec<Leaf>) {
+    let (common, other) = match structure {
+        BodyStructure::Multipart { bodies, .. } => {
+            for (number, body) in (1..).zip(bodies) {
+                path.push(number);
+                walk(body, path, texts, leaves);
+                path.pop();
+            }
+            return;
+        }
+        BodyStructure::Text { common, .. } if !attachment(common) && !calendar_mime(&common.ty.subtype) => {
+            texts.push((path.clone(), common.ty.subtype.eq_ignore_ascii_case("html")));
+            return;
+        }
+        BodyStructure::Text { common, other, .. }
+        | BodyStructure::Basic { common, other, .. }
+        | BodyStructure::Message { common, other, .. } => (common, other),
+    };
+    let base64 = matches!(other.transfer_encoding, ContentEncoding::Base64);
+    let embed = other
+        .id
+        .as_ref()
+        .filter(|_| common.ty.ty.eq_ignore_ascii_case("image") && !attachment(common))
+        .filter(|_| base64 && other.octets <= MAX_INLINE)
+        .map(|id| id.trim().trim_start_matches('<').trim_end_matches('>').to_string());
+    leaves.push(Leaf {
+        path: path.clone(),
+        mime: format!("{}/{}", common.ty.ty, common.ty.subtype).to_lowercase(),
+        size: if base64 { u64::from(other.octets) * 3 / 4 } else { u64::from(other.octets) },
+        embed,
+    });
+}
+
+fn calendar_mime(subtype: &str) -> bool {
+    subtype.eq_ignore_ascii_case("calendar")
+}
+
+fn invitation_leaf(leaf: &Leaf) -> bool {
+    matches!(leaf.mime.as_str(), "text/calendar" | "application/ics")
+}
+
+// An invitation's iCalendar text in a whole message.
+pub fn calendar_text(message: &mail_parser::Message) -> Option<String> {
+    message.parts.iter().find_map(|part| {
+        let kind = part.content_type()?;
+        let calendar = kind.ctype().eq_ignore_ascii_case("text") && kind.subtype().is_some_and(calendar_mime);
+        calendar.then(|| String::from_utf8_lossy(part.contents()).into_owned())
+    })
+}
+
+fn decoded(header: &[u8], data: &[u8]) -> Option<Vec<u8>> {
+    let header = MessageParser::default().parse_headers(header);
+    let encoding = header.as_ref().and_then(|header| header.content_transfer_encoding()).map(str::to_ascii_lowercase);
+    match encoding.as_deref() {
+        Some("base64") => base64_decode(data),
+        Some("quoted-printable") => quoted_printable_decode(data),
+        _ => Some(data.to_vec()),
+    }
+}
+
+fn plan(structure: &BodyStructure) -> Plan {
+    match structure {
+        BodyStructure::Text { .. } => Plan::Whole,
+        BodyStructure::Multipart { .. } => {
+            let (mut texts, mut leaves) = (Vec::new(), Vec::new());
+            walk(structure, &mut Vec::new(), &mut texts, &mut leaves);
+            let text = texts.iter().find(|(_, html)| *html).or(texts.first()).cloned();
+            Plan::Parts(text, leaves)
+        }
+        // shortcut: single-part attachment mail shows empty; list it as part 1 if seen.
+        _ => Plan::Parts(None, Vec::new()),
+    }
+}
+
+fn read(raw: &[u8]) -> Result<MessageBody> {
+    let message = MessageParser::default().parse(raw).ok_or_else(|| other("the message could not be read"))?;
+    let html = message.html_part(0).and_then(|part| match &part.body {
+        PartType::Html(html) => Some(html.to_string()),
+        _ => None,
+    });
+    let text = message.body_text(0).map(|text| text.into_owned()).unwrap_or_default();
+    let invitation = calendar_text(&message);
+    Ok(MessageBody { text, html, attachments: Vec::new(), headers: headers(&message), invitation })
+}
+
+fn unnamed(mime: &str) -> String {
+    match mime.split_once('/') {
+        Some(("message", "rfc822")) => "message.eml".into(),
+        Some(("image", kind)) => format!("image.{kind}"),
+        Some(("text", "calendar") | ("application", "ics")) => "invite.ics".into(),
+        _ => "attachment".into(),
+    }
+}
+
+fn parse_part(part: &str) -> Result<Vec<u32>> {
+    part.split('.')
+        .map(str::parse)
+        .collect::<std::result::Result<_, _>>()
+        .map_err(|_| other(format!("{part} is not a message part")))
+}
+
+const SUMMARY: &str = "(UID FLAGS INTERNALDATE BODY.PEEK[HEADER.FIELDS (FROM SUBJECT DATE)])";
+const REPLY_HEADERS: &str = "BODY.PEEK[HEADER.FIELDS (FROM REPLY-TO TO CC MESSAGE-ID REFERENCES)]";
+
+fn mailboxes(list: Option<&mail_parser::Address>) -> Vec<Mailbox> {
+    let entries = list.into_iter().flat_map(|list| list.iter());
+    entries
+        .filter_map(|entry| {
+            Some(Mailbox { name: entry.name().unwrap_or_default().to_string(), address: entry.address()?.to_string() })
+        })
+        .collect()
+}
+
+fn headers(message: &mail_parser::Message) -> Headers {
+    let references = message.references().as_text_list().unwrap_or_default();
+    Headers {
+        from: mailboxes(message.from()),
+        reply_to: mailboxes(message.reply_to()),
+        to: mailboxes(message.to()),
+        cc: mailboxes(message.cc()),
+        message_id: message.message_id().unwrap_or_default().to_string(),
+        references: references.iter().map(|id| id.to_string()).collect(),
+    }
+}
+
+fn criteria(query: &str) -> String {
+    let words: Vec<String> = query
+        .split_whitespace()
+        .map(|word| word.chars().filter(|letter| !letter.is_control()).collect::<String>())
+        .map(|word| {
+            if word.is_ascii() {
+                format!("TEXT \"{}\"", word.replace('\\', "\\\\").replace('"', "\\\""))
+            } else {
+                format!("TEXT {{{}+}}\r\n{word}", word.len())
+            }
+        })
+        .collect();
+    let charset = if query.is_ascii() { "" } else { "CHARSET UTF-8 " };
+    format!("{charset}{}", words.join(" "))
+}
+
+// Gmail search syntax via X-GM-RAW.
+fn gmail_criteria(query: &str) -> String {
+    let query: String = query.chars().filter(|letter| !letter.is_control()).collect();
+    match query.is_ascii() {
+        true => format!("X-GM-RAW \"{}\"", query.replace('\\', "\\\\").replace('"', "\\\"")),
+        false => format!("CHARSET UTF-8 X-GM-RAW {{{}+}}\r\n{query}", query.len()),
+    }
+}
+
+fn newest(fetches: &[Fetch]) -> Vec<MessageSummary> {
+    let mut messages: Vec<MessageSummary> = fetches.iter().filter_map(summary).collect();
+    messages.sort_by_key(|message| std::cmp::Reverse(message.date));
+    messages
+}
+
+async fn fetch_one(session: &mut ImapSession, host: &str, uid: u32, query: &str) -> Result<Fetch> {
+    let fetching = async { session.uid_fetch(uid.to_string(), query).await?.try_collect::<Vec<Fetch>>().await };
+    let fetches = timed(|| format!("{host} UID FETCH {uid} {query}"), fetching).await.map_err(lost)?;
+    fetches.into_iter().find(|fetch| fetch.uid == Some(uid)).ok_or_else(|| other(format!("message {uid} is gone")))
+}
+
+impl ImapBackend {
+    pub fn new(settings: ImapSettings) -> Self {
+        Self { settings, smtp: None, password: None, session: None, open: None, exists: 0, idle: None, moves: None }
+    }
+
+    fn gmail(&self) -> bool {
+        matches!(self.settings.host.as_str(), "imap.gmail.com" | "imap.googlemail.com")
+    }
+
+    // Same password or token as IMAP.
+    pub fn with_smtp(self, smtp: Option<SmtpSettings>) -> Self {
+        Self { smtp, ..self }
+    }
+
+    async fn session(&mut self) -> Result<&mut ImapSession> {
+        if self.session.is_none() {
+            let password = self.password.as_deref().ok_or(Error::Auth(None))?;
+            let host = &self.settings.host;
+            self.session = Some(timed(|| format!("{host} sign-in"), connect(&self.settings, password)).await?);
+        }
+        Ok(self.session.as_mut().expect("connected above"))
+    }
+
+    async fn list(&mut self) -> Result<Vec<Folder>> {
+        let icloud = self.settings.host.ends_with("mail.me.com");
+        let gmail = self.gmail();
+        let host = self.settings.host.clone();
+        let session = self.session().await?;
+        let listing = async { session.list(Some(""), Some("*")).await?.try_collect::<Vec<Name>>().await };
+        let names = timed(|| format!("{host} LIST"), listing).await.map_err(lost)?;
+        let names: Vec<&Name> = names.iter().filter(|name| !(icloud && name.name() == "Notes")).collect();
+        // Count only what Gmail's web UI counts; big labels are slow.
+        let counted = |name: &Name| !gmail || matches!(role(name), None | Some(Inbox | Drafts | Junk));
+        let selectable: Vec<&str> = names
+            .iter()
+            .filter(|name| !name.attributes().contains(&NameAttribute::NoSelect) && counted(name))
+            .map(|name| name.name())
+            .collect();
+        let counts = counts(session, &host, &selectable).await?;
+        // STATUS may hide news of the open folder.
+        self.open = None;
+        let mut entries: Vec<Entry> = names
+            .iter()
+            .map(|name| {
+                let (unread, total) = counts.get(name.name()).copied().unwrap_or_default();
+                Entry {
+                    id: name.name().to_string(),
+                    delimiter: name.delimiter().map(str::to_string),
+                    role: role(name),
+                    unread,
+                    total,
+                }
+            })
+            .collect();
+        Ok(tree(&mut entries, gmail))
+    }
+
+    async fn open_folder(&mut self, folder: &str, write: bool) -> Result<&mut ImapSession> {
+        let ready = self.open.as_ref().is_some_and(|(open, writable)| open == folder && (*writable || !write));
+        if !ready {
+            self.open = None;
+            let host = self.settings.host.clone();
+            let session = self.session().await?;
+            let opening = async {
+                match write {
+                    true => session.select(folder).await,
+                    false => session.examine(folder).await,
+                }
+            };
+            let mailbox = timed(|| format!("{host} {} {folder}", if write { "SELECT" } else { "EXAMINE" }), opening)
+                .await
+                .map_err(lost)?;
+            // News of the folder open before.
+            while session.unsolicited_responses.try_recv().is_ok() {}
+            self.exists = mailbox.exists;
+            self.open = Some((folder.to_string(), write));
+        }
+        self.session().await
+    }
+
+    async fn latest(&mut self, folder: &str, limit: u32) -> Result<Vec<MessageSummary>> {
+        let host = self.settings.host.clone();
+        let exists = match self.open.as_ref().is_some_and(|(open, _)| open == folder) {
+            true => self.noop(folder).await?,
+            false => {
+                self.open_folder(folder, false).await?;
+                self.exists
+            }
+        };
+        if exists == 0 || limit == 0 {
+            return Ok(Vec::new());
+        }
+        let session = self.session().await?;
+        let first = exists.saturating_sub(limit - 1).max(1);
+        let fetching = async { session.fetch(format!("{first}:*"), SUMMARY).await?.try_collect::<Vec<Fetch>>().await };
+        let fetches = timed(|| format!("{host} FETCH {} headers", exists - first + 1), fetching).await.map_err(lost)?;
+        Ok(newest(&fetches))
+    }
+
+    // NOOP is cheaper than reopening; Gmail opens big labels slowly.
+    async fn noop(&mut self, folder: &str) -> Result<u32> {
+        let (host, mut exists) = (self.settings.host.clone(), self.exists);
+        let session = self.session().await?;
+        timed(|| format!("{host} NOOP"), session.noop()).await.map_err(lost)?;
+        let full = session.unsolicited_responses.is_full();
+        while let Ok(news) = session.unsolicited_responses.try_recv() {
+            match news {
+                UnsolicitedResponse::Exists(count) => exists = count,
+                UnsolicitedResponse::Expunge(_) => exists = exists.saturating_sub(1),
+                _ => {}
+            }
+        }
+        // Updates were dropped; reopen for the count.
+        if full {
+            self.open = None;
+            self.open_folder(folder, false).await?;
+            return Ok(self.exists);
+        }
+        self.exists = exists;
+        Ok(exists)
+    }
+
+    // IDLE on the inbox, or just sleep without IDLE.
+    async fn watch(&mut self, most: Duration) -> Result<bool> {
+        if self.idle.is_none() {
+            let session = self.session().await?;
+            self.idle = Some(session.capabilities().await.map_err(lost)?.has_str("IDLE"));
+        }
+        if self.idle == Some(false) {
+            tokio::time::sleep(most).await;
+            return Ok(true);
+        }
+        let host = self.settings.host.clone();
+        self.open_folder("INBOX", false).await?;
+        let mut idle = self.session.take().expect("opened above").idle();
+        self.open = None;
+        idle.init().await.map_err(lost)?;
+        let (waiting, stop) = idle.wait_with_timeout(most);
+        // "still here" resets the wait; bound the total.
+        let heard = timed(|| format!("{host} IDLE"), tokio::time::timeout(most, waiting)).await;
+        drop(stop);
+        self.session = Some(idle.done().await.map_err(lost)?);
+        self.open = Some(("INBOX".into(), false));
+        match heard {
+            Ok(Ok(IdleResponse::NewData(_))) => Ok(true),
+            Ok(Err(error)) => Err(other(error)),
+            _ => Ok(false),
+        }
+    }
+
+    async fn flag(&mut self, folder: &str, uid: u32, read: bool) -> Result<()> {
+        let host = self.settings.host.clone();
+        let session = self.open_folder(folder, true).await?;
+        let change = if read { "+FLAGS.SILENT (\\Seen)" } else { "-FLAGS.SILENT (\\Seen)" };
+        let storing = async { session.uid_store(uid.to_string(), change).await?.try_collect::<Vec<Fetch>>().await };
+        timed(|| format!("{host} UID STORE {uid} {change}"), storing).await.map_err(lost)?;
+        Ok(())
+    }
+
+    async fn store(&mut self, folder: &str, set: &str, change: &str) -> Result<()> {
+        let host = self.settings.host.clone();
+        let session = self.open_folder(folder, true).await?;
+        let storing = async { session.uid_store(set, change).await?.try_collect::<Vec<Fetch>>().await };
+        timed(|| format!("{host} UID STORE {set} {change}"), storing).await.map_err(lost)?;
+        Ok(())
+    }
+
+    async fn moves(&mut self) -> Result<(bool, bool)> {
+        if self.moves.is_none() {
+            let found = self.session().await?.capabilities().await.map_err(lost)?;
+            self.moves = Some((found.has_str("MOVE"), found.has_str("UIDPLUS")));
+        }
+        Ok(self.moves.unwrap_or_default())
+    }
+
+    async fn erase(&mut self, folder: &str, set: &str) -> Result<()> {
+        let (host, (_, uidplus)) = (self.settings.host.clone(), self.moves().await?);
+        self.store(folder, set, "+FLAGS.SILENT (\\Deleted)").await?;
+        let session = self.open_folder(folder, true).await?;
+        // Without UIDPLUS, EXPUNGE also takes others' deleted mail.
+        let expunging = async {
+            match uidplus {
+                true => session.uid_expunge(set).await?.try_collect::<Vec<u32>>().await,
+                false => session.expunge().await?.try_collect::<Vec<u32>>().await,
+            }
+        };
+        let expunged = timed(|| format!("{host} EXPUNGE {set}"), expunging).await.map_err(lost);
+        self.open = None;
+        expunged.map(drop)
+    }
+
+    async fn relocate(&mut self, folder: &str, set: &str, to: &str) -> Result<()> {
+        let (host, (moves, _)) = (self.settings.host.clone(), self.moves().await?);
+        let session = self.open_folder(folder, true).await?;
+        if !moves {
+            timed(|| format!("{host} UID COPY {set}"), session.uid_copy(set, to)).await.map_err(lost)?;
+            return self.erase(folder, set).await;
+        }
+        let moved = timed(|| format!("{host} UID MOVE {set}"), session.uid_mv(set, to)).await.map_err(lost);
+        self.open = None;
+        moved
+    }
+
+    async fn find(&mut self, folder: &str, query: &str, limit: u32) -> Result<Vec<MessageSummary>> {
+        let host = self.settings.host.clone();
+        let criteria = if self.gmail() { gmail_criteria(query) } else { criteria(query) };
+        let session = self.open_folder(folder, false).await?;
+        let searching = timed(|| format!("{host} UID SEARCH"), session.uid_search(criteria));
+        let mut uids: Vec<u32> = searching.await.map_err(lost)?.into_iter().collect();
+        uids.sort_unstable_by(|a, b| b.cmp(a));
+        uids.truncate(limit as usize);
+        if uids.is_empty() {
+            return Ok(Vec::new());
+        }
+        let set: Vec<String> = uids.iter().map(u32::to_string).collect();
+        let fetching = async { session.uid_fetch(set.join(","), SUMMARY).await?.try_collect::<Vec<Fetch>>().await };
+        let fetches = timed(|| format!("{host} UID FETCH {} headers", set.len()), fetching).await.map_err(lost)?;
+        Ok(newest(&fetches))
+    }
+
+    async fn text(&mut self, folder: &str, uid: u32) -> Result<MessageBody> {
+        let host = self.settings.host.clone();
+        let session = self.open_folder(folder, false).await?;
+        let structure = fetch_one(session, &host, uid, "BODYSTRUCTURE").await?;
+        let (text, leaves) = match structure.bodystructure().map(plan).unwrap_or(Plan::Whole) {
+            Plan::Whole => {
+                return read(fetch_one(session, &host, uid, "BODY.PEEK[]").await?.body().unwrap_or_default());
+            }
+            Plan::Parts(text, leaves) => (text, leaves),
+        };
+        let html = text.as_ref().is_some_and(|(_, html)| *html);
+        let mut query = vec![REPLY_HEADERS.to_string()];
+        if let Some((path, _)) = &text {
+            query.push(format!("BODY.PEEK[{0}.MIME] BODY.PEEK[{0}]", dotted(path)));
+        }
+        let invite = leaves.iter().position(invitation_leaf);
+        for (at, leaf) in leaves.iter().enumerate() {
+            if (html && leaf.embed.is_some()) || invite == Some(at) {
+                query.push(format!("BODY.PEEK[{}]", dotted(&leaf.path)));
+            }
+            query.push(format!("BODY.PEEK[{}.MIME]", dotted(&leaf.path)));
+        }
+        let fetch = fetch_one(session, &host, uid, &format!("({})", query.join(" "))).await?;
+        let section = |path: &[u32], mime: bool| {
+            fetch.section(&SectionPath::Part(path.to_vec(), mime.then_some(MessageSection::Mime))).unwrap_or_default()
+        };
+        let mut body = match &text {
+            Some((path, _)) => {
+                let mut raw = section(path, true).to_vec();
+                if !raw.ends_with(b"\n\n") && !raw.ends_with(b"\r\n\r\n") {
+                    raw.extend_from_slice(b"\r\n");
+                }
+                raw.extend_from_slice(section(path, false));
+                read(&raw)?
+            }
+            None => MessageBody::default(),
+        };
+        if let Some(leaf) = invite.map(|at| &leaves[at]) {
+            let data = decoded(section(&leaf.path, true), section(&leaf.path, false));
+            body.invitation = data.map(|data| String::from_utf8_lossy(&data).into_owned());
+        }
+        let parsed = MessageParser::default().parse_headers(fetch.header().unwrap_or_default());
+        body.headers = parsed.as_ref().map(headers).unwrap_or_default();
+        for leaf in leaves {
+            let cid = leaf.embed.as_ref().map(|id| format!("cid:{id}"));
+            if let (Some(cid), Some(page)) = (cid.filter(|_| html), body.html.as_mut())
+                && page.contains(&cid)
+            {
+                let base64: String = section(&leaf.path, false)
+                    .iter()
+                    .filter(|byte| !byte.is_ascii_whitespace())
+                    .map(|&byte| byte as char)
+                    .collect();
+                *page = page.replace(&cid, &format!("data:{};base64,{base64}", leaf.mime));
+                continue;
+            }
+            let header = MessageParser::default().parse_headers(section(&leaf.path, true));
+            let name = header.as_ref().and_then(|header| header.attachment_name()).map(str::to_string);
+            body.attachments.push(Attachment {
+                id: dotted(&leaf.path),
+                name: name.unwrap_or_else(|| unnamed(&leaf.mime)),
+                mime: leaf.mime,
+                size: leaf.size,
+            });
+        }
+        Ok(body)
+    }
+
+    async fn part(&mut self, folder: &str, uid: u32, path: Vec<u32>) -> Result<Vec<u8>> {
+        let (part, host) = (dotted(&path), self.settings.host.clone());
+        let session = self.open_folder(folder, false).await?;
+        let fetch = fetch_one(session, &host, uid, &format!("(BODY.PEEK[{part}.MIME] BODY.PEEK[{part}])")).await?;
+        let header = fetch.section(&SectionPath::Part(path.clone(), Some(MessageSection::Mime))).unwrap_or_default();
+        let data = fetch.section(&SectionPath::Part(path, None)).ok_or_else(|| other("the attachment is gone"))?;
+        decoded(header, data).ok_or_else(|| other("the attachment could not be decoded"))
+    }
+
+    async fn drafts(&mut self) -> Result<String> {
+        let folders = self.list().await?;
+        Ok(with_role(&folders, FolderRole::Drafts).ok_or_else(|| other("there is no Drafts folder"))?.id.clone())
+    }
+
+    async fn keep_draft(&mut self, message: &Outgoing, files: &[NewAttachment]) -> Result<String> {
+        let (drafts, host) = (self.drafts().await?, self.settings.host.clone());
+        let (mime, id) = sm_smtp::compose(message, files);
+        let session = self.open_folder(&drafts, false).await?;
+        let appending = session.append(&drafts, Some("(\\Seen \\Draft)"), None, &mime);
+        timed(|| format!("{host} APPEND draft {} bytes", mime.len()), appending).await.map_err(lost)?;
+        // Some servers give no APPENDUID: find it by its Message-ID.
+        self.open = None;
+        let session = self.open_folder(&drafts, false).await?;
+        let searching = session.uid_search(format!("HEADER Message-ID \"{id}\""));
+        let found = timed(|| format!("{host} UID SEARCH Message-ID"), searching).await.map_err(lost)?;
+        let saved = found.into_iter().max().ok_or_else(|| other("the draft was saved but could not be found"))?;
+        if let Some(old) = message.draft.as_deref().and_then(|old| uid(old).ok()) {
+            self.erase(&drafts, &old.to_string()).await?;
+        }
+        Ok(saved.to_string())
+    }
+
+    async fn keep_sent(&mut self, mime: &[u8], id: &str) -> Result<()> {
+        let folders = self.list().await?;
+        let sent = with_role(&folders, FolderRole::Sent).ok_or_else(|| other("there is no Sent folder"))?.id.clone();
+        let host = self.settings.host.clone();
+        let session = self.open_folder(&sent, false).await?;
+        // Skip if the server already filed it (Gmail, maybe iCloud).
+        let searching = session.uid_search(format!("HEADER Message-ID \"{id}\""));
+        let found = timed(|| format!("{host} UID SEARCH Message-ID"), searching).await.map_err(lost)?;
+        if found.is_empty() {
+            let appending = session.append(&sent, Some("(\\Seen)"), None, mime);
+            timed(|| format!("{host} APPEND {} bytes", mime.len()), appending).await.map_err(lost)?;
+        }
+        Ok(())
+    }
+
+    fn after<T>(&mut self, result: Result<T>) -> Result<T> {
+        if result.is_err() {
+            self.session = None;
+            self.open = None;
+        }
+        result
+    }
+}
+
+impl MailBackend for ImapBackend {
+    fn set_secret(&mut self, secret: String) {
+        self.password = Some(secret);
+        self.session = None;
+        self.open = None;
+    }
+
+    async fn folders(&mut self) -> Result<Vec<Folder>> {
+        let result = self.list().await;
+        self.after(result)
+    }
+
+    async fn messages(&mut self, folder: &str, limit: u32) -> Result<Vec<MessageSummary>> {
+        let result = self.latest(folder, limit).await;
+        self.after(result)
+    }
+
+    async fn body(&mut self, folder: &str, id: &str) -> Result<MessageBody> {
+        let result = match uid(id) {
+            Ok(uid) => self.text(folder, uid).await,
+            Err(error) => Err(error),
+        };
+        self.after(result)
+    }
+
+    async fn search(&mut self, folder: &str, query: &str, limit: u32) -> Result<Vec<MessageSummary>> {
+        let result = self.find(folder, query, limit).await;
+        self.after(result)
+    }
+
+    async fn attachment(&mut self, folder: &str, id: &str, part: &str) -> Result<Vec<u8>> {
+        let (uid, path) = (uid(id)?, parse_part(part)?);
+        let result = self.part(folder, uid, path).await;
+        self.after(result)
+    }
+
+    async fn set_read(&mut self, folder: &str, id: &str, read: bool) -> Result<()> {
+        let result = match uid(id) {
+            Ok(uid) => self.flag(folder, uid, read).await,
+            Err(error) => Err(error),
+        };
+        self.after(result)
+    }
+
+    async fn set_flagged(&mut self, folder: &str, ids: &[String], flagged: bool) -> Result<()> {
+        let change = if flagged { "+FLAGS.SILENT (\\Flagged)" } else { "-FLAGS.SILENT (\\Flagged)" };
+        let result = match uid_set(ids) {
+            Ok(set) => self.store(folder, &set, change).await,
+            Err(error) => Err(error),
+        };
+        self.after(result)
+    }
+
+    async fn move_to(&mut self, folder: &str, ids: &[String], to: &str) -> Result<()> {
+        let result = match uid_set(ids) {
+            Ok(set) => self.relocate(folder, &set, to).await,
+            Err(error) => Err(error),
+        };
+        self.after(result)
+    }
+
+    async fn delete(&mut self, folder: &str, ids: &[String]) -> Result<()> {
+        let result = match uid_set(ids) {
+            Ok(set) => self.erase(folder, &set).await,
+            Err(error) => Err(error),
+        };
+        self.after(result)
+    }
+
+    async fn label(&mut self, folder: &str, ids: &[String], label: &str, add: bool) -> Result<()> {
+        let result = match (self.gmail(), uid_set(ids)) {
+            (false, _) => Err(other("only Gmail has labels")),
+            (true, Ok(set)) => self.store(folder, &set, &labelled(label, add)).await,
+            (true, Err(error)) => Err(error),
+        };
+        // Taking the label of the open folder takes the mail out of it.
+        self.open = None;
+        self.after(result)
+    }
+
+    async fn save_draft(&mut self, message: &Outgoing, files: &[NewAttachment]) -> Result<String> {
+        let result = self.keep_draft(message, files).await;
+        self.after(result)
+    }
+
+    async fn delete_draft(&mut self, id: &str) -> Result<()> {
+        let result = match self.drafts().await {
+            Ok(drafts) => self.erase(&drafts, &uid(id)?.to_string()).await,
+            Err(error) => Err(error),
+        };
+        self.after(result)
+    }
+
+    async fn send(&mut self, message: &Outgoing, files: &[NewAttachment]) -> Result<Option<String>> {
+        let host = &self.settings.host;
+        let smtp = self.smtp.clone().ok_or_else(|| {
+            other(format!("No SMTP server is known for {host}: add smtp = {{ host = \"…\", port = 465 }} to the account in accounts.toml"))
+        })?;
+        let secret = self.password.clone().ok_or(Error::Auth(None))?;
+        let username = smtp.username.clone().unwrap_or_else(|| self.settings.username.clone());
+        let mut files = files.to_vec();
+        if let Some(original) = message.original.as_ref().filter(|original| original.respond == Respond::Forward) {
+            let uid = uid(&original.id)?;
+            for kept in &original.attachments {
+                let data = self.part(&original.folder, uid, parse_part(&kept.id)?).await;
+                let data = self.after(data)?;
+                files.push(NewAttachment { name: kept.name.clone(), mime: kept.mime.clone(), data });
+            }
+        }
+        let (mime, id) = sm_smtp::compose(message, &files);
+        let sending = sm_smtp::send(&smtp, &username, &secret, self.settings.oauth, message, &mime);
+        timed(|| format!("{} SMTP {} bytes", smtp.host, mime.len()), sending).await?;
+        if let Some(original) = &message.original
+            && let Ok(uid) = uid(&original.id)
+        {
+            let flag = if original.respond == Respond::Forward { "$Forwarded" } else { "\\Answered" };
+            // Sent is what counts; a lost mark is only logged.
+            if let Err(error) = self.store(&original.folder, &uid.to_string(), &format!("+FLAGS.SILENT ({flag})")).await
+            {
+                eprintln!("{} could not be marked {flag}: {error}", original.id);
+            }
+        }
+        // Gmail files what it sends in Sent itself.
+        if self.gmail() {
+            return Ok(None);
+        }
+        let kept = self.keep_sent(&mime, &id).await;
+        Ok(self.after(kept).err().map(|error| format!("The message was sent, but no copy was saved in Sent: {error}")))
+    }
+
+    async fn changes(&mut self, most: Duration) -> Result<bool> {
+        let result = self.watch(most).await;
+        self.after(result)
+    }
+}
+
+fn with_role(folders: &[Folder], role: FolderRole) -> Option<&Folder> {
+    folders.iter().find_map(|folder| match folder.role == Some(role) {
+        true => Some(folder),
+        false => with_role(&folder.children, role),
+    })
+}
+
+#[cfg(test)]
+mod tests {
+    #[test]
+    fn finds_the_invitation_beside_the_text() {
+        let raw = "From: Ann <ann@example.com>\r\nSubject: Planning\r\nMIME-Version: 1.0\r\n\
+Content-Type: multipart/alternative; boundary=b\r\n\r\n--b\r\nContent-Type: text/plain\r\n\r\nCome along.\r\n\
+--b\r\nContent-Type: text/calendar; method=REQUEST; charset=utf-8\r\nContent-Transfer-Encoding: base64\r\n\r\n\
+QkVHSU46VkNBTEVOREFSDQpNRVRIT0Q6UkVRVUVTVA0KRU5EOlZDQUxFTkRBUg0K\r\n--b--\r\n";
+        let body = read(raw.as_bytes()).unwrap();
+        assert_eq!(body.text.trim(), "Come along.");
+        assert_eq!(body.invitation.as_deref(), Some("BEGIN:VCALENDAR\r\nMETHOD:REQUEST\r\nEND:VCALENDAR\r\n"));
+    }
+
+    use super::*;
+
+    #[test]
+    fn keeps_the_servers_words_of_a_refusal() {
+        assert_eq!(said(r#"code: None, info: Some("Authentication failed")"#), "Authentication failed");
+        assert_eq!(said("Invalid credentials"), "Invalid credentials");
+    }
+
+    #[test]
+    fn names_gmail_labels() {
+        assert_eq!(labelled("INBOX", false), "-X-GM-LABELS (\\Inbox)");
+        assert_eq!(labelled("Travel/2026", true), "+X-GM-LABELS (\"Travel/2026\")");
+    }
+
+    fn entry(id: &str, role: Option<FolderRole>) -> Entry {
+        Entry { id: id.into(), delimiter: Some("/".into()), role, unread: 1, total: 2 }
+    }
+
+    fn outline(folders: &[Folder], depth: usize, lines: &mut Vec<String>) {
+        for folder in folders {
+            lines.push(format!("{}{} [{}]", " ".repeat(depth), folder.name, folder.id));
+            outline(&folder.children, depth + 1, lines);
+        }
+    }
+
+    #[test]
+    fn guesses_yahoo_folders_without_flags() {
+        let mut entries = ["INBOX", "Draft", "Bulk Mail"].map(|id| entry(id, None));
+        guess_roles(&mut entries);
+        assert_eq!(entries.map(|entry| entry.role), [None, Some(FolderRole::Drafts), Some(FolderRole::Junk)]);
+    }
+
+    #[test]
+    fn puts_special_folders_first_and_sorts_the_rest() {
+        let mut entries = [
+            "Sent Items",
+            "Archive",
+            "Remoxio",
+            "Remoxio/Info",
+            "Remoxio/Support",
+            "Remoxio/Store",
+            "Junk E-mail",
+            "Sent",
+            "Sent Messages",
+            "Junk",
+            "Deleted Messages",
+            "Drafts",
+            "INBOX",
+            "Entw&APw-rfe",
+            "Travel/2026",
+        ]
+        .map(|id| {
+            let role = match id {
+                "INBOX" => Some(FolderRole::Inbox),
+                "Sent Messages" => Some(FolderRole::Sent),
+                "Deleted Messages" => Some(FolderRole::Trash),
+                _ => None,
+            };
+            entry(id, role)
+        });
+        let folders = tree(&mut entries, false);
+        let mut lines = Vec::new();
+        outline(&folders, 0, &mut lines);
+        assert_eq!(
+            lines,
+            [
+                "Inbox [INBOX]",
+                "Drafts [Drafts]",
+                "Sent [Sent Messages]",
+                "Junk [Junk]",
+                "Trash [Deleted Messages]",
+                "Archive [Archive]",
+                "Entwürfe [Entw&APw-rfe]",
+                "Junk E-mail [Junk E-mail]",
+                "Remoxio [Remoxio]",
+                " Info [Remoxio/Info]",
+                " Store [Remoxio/Store]",
+                " Support [Remoxio/Support]",
+                "Sent [Sent]",
+                "Sent Items [Sent Items]",
+                "Travel [Travel]",
+                " 2026 [Travel/2026]",
+            ]
+        );
+        assert_eq!((folders[1].role, folders[1].unread, folders[1].total), (Some(FolderRole::Drafts), 1, 2));
+        assert_eq!((folders[9].role, folders[11].unread), (None, 0));
+    }
+
+    #[test]
+    fn hands_gmail_its_own_search_words() {
+        assert_eq!(gmail_criteria(r#"from:ada "big \ plan""#), r#"X-GM-RAW "from:ada \"big \\ plan\"""#);
+        assert_eq!(gmail_criteria("Café"), "CHARSET UTF-8 X-GM-RAW {5+}\r\nCafé");
+    }
+
+    #[test]
+    fn lays_out_gmail_like_its_web_page() {
+        let mut entries = [
+            ("INBOX", Some(Inbox)),
+            ("[Gmail]", None),
+            ("[Gmail]/All Mail", Some(All)),
+            ("[Gmail]/Drafts", Some(Drafts)),
+            ("[Gmail]/Important", Some(Important)),
+            ("[Gmail]/Elk&APw-ld&APY-tt levelek", Some(Sent)),
+            ("[Gmail]/Spam", Some(Junk)),
+            ("[Gmail]/Starred", Some(Flagged)),
+            ("[Gmail]/Trash", Some(Trash)),
+            ("Work/Clients", None),
+            ("Receipts", None),
+        ]
+        .map(|(id, role)| entry(id, role));
+        let mut lines = Vec::new();
+        outline(&tree(&mut entries, true), 0, &mut lines);
+        assert_eq!(
+            lines,
+            [
+                "Inbox [INBOX]",
+                "Starred [[Gmail]/Starred]",
+                "Important [[Gmail]/Important]",
+                "Sent [[Gmail]/Elk&APw-ld&APY-tt levelek]",
+                "Drafts [[Gmail]/Drafts]",
+                "All Mail [[Gmail]/All Mail]",
+                "Spam [[Gmail]/Spam]",
+                "Trash [[Gmail]/Trash]",
+                "Receipts [Receipts]",
+                "Work [Work]",
+                " Clients [Work/Clients]",
+            ]
+        );
+    }
+}

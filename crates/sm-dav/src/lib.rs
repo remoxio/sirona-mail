@@ -1,0 +1,1587 @@
+use std::fmt::Display;
+use std::time::Duration;
+
+use calcard::common::PartialDateTime;
+use calcard::common::timezone::Tz;
+use calcard::icalendar::dates::TimeOrDelta;
+use calcard::icalendar::{
+    ICalendar, ICalendarAction, ICalendarComponent, ICalendarComponentType, ICalendarDay, ICalendarDuration,
+    ICalendarEntry, ICalendarFrequency, ICalendarMethod, ICalendarParameter, ICalendarParameterName,
+    ICalendarParameterValue, ICalendarParticipationStatus, ICalendarProperty, ICalendarRecurrenceRule, ICalendarValue,
+    ICalendarValueType, ICalendarWeekday,
+};
+use calcard::vcard::{VCard, VCardProperty};
+use chrono::{DateTime, Local, NaiveDateTime, TimeZone};
+use reqwest::header::{CONTENT_TYPE, HeaderName, IF_MATCH, IF_NONE_MATCH, LOCATION};
+use reqwest::{Client, Method, StatusCode, Url};
+use roxmltree::{Document, Node};
+use serde::Deserialize;
+use sm_core::{
+    Attendee, Calendar, CalendarBackend, CalendarEvent, Contact, ContactBackend, Error, Mailbox, Repeat, Reply, Result,
+    changed_elsewhere, meeting_link,
+};
+
+const DAV: &str = "DAV:";
+const CALDAV: &str = "urn:ietf:params:xml:ns:caldav";
+const CARDDAV: &str = "urn:ietf:params:xml:ns:carddav";
+const APPLE: &str = "http://apple.com/ns/ical/";
+const BATCH: usize = 50;
+const OCCURRENCES: usize = 20_000;
+const XML: &str = "application/xml; charset=utf-8";
+const ICS: &str = "text/calendar; charset=utf-8";
+// Google's CalDAV makes no calendars; its Calendar API does, under the same sign-in.
+const GOOGLE_DAV: &str = "apidata.googleusercontent.com";
+const GOOGLE_API: &str = "https://www.googleapis.com/calendar/v3/";
+const FEED_MOST: u64 = 20 << 20;
+
+#[derive(Clone, Debug, Deserialize, PartialEq)]
+pub struct DavSettings {
+    pub url: String,
+    pub username: String,
+    #[serde(skip)]
+    pub oauth: bool,
+}
+
+pub struct DavBackend {
+    settings: DavSettings,
+    password: Option<String>,
+    client: std::result::Result<Client, String>,
+    home: Option<Url>,
+}
+
+fn other(error: impl Display) -> Error {
+    Error::Other(error.to_string())
+}
+
+fn xml(root: &str, inner: &str) -> String {
+    format!(
+        r#"<?xml version="1.0" encoding="utf-8"?><{root} xmlns:d="DAV:" xmlns:c="{CALDAV}" xmlns:r="{CARDDAV}" xmlns:a="{APPLE}">{inner}</{root}>"#
+    )
+}
+
+fn escaped(text: &str) -> String {
+    text.replace('&', "&amp;").replace('<', "&lt;").replace('>', "&gt;")
+}
+
+// The name and colour that differ from `before`, as DAV properties.
+fn calendar_props(before: Option<&Calendar>, calendar: &Calendar) -> String {
+    let mut props = String::new();
+    if before.is_none_or(|before| before.name != calendar.name) {
+        props += &format!("<d:displayname>{}</d:displayname>", escaped(&calendar.name));
+    }
+    if let Some(color) = calendar.color.filter(|_| before.is_none_or(|before| before.color != calendar.color)) {
+        props += &format!("<a:calendar-color>#{color:06X}FF</a:calendar-color>");
+    }
+    props
+}
+
+// A PROPPATCH is answered 207 even when a property was refused.
+fn refusal(text: &str) -> Option<String> {
+    let document = Document::parse(text).ok()?;
+    let status =
+        document.descendants().filter(|node| node.has_tag_name((DAV, "status"))).filter_map(|node| node.text());
+    status.map(str::trim).find(|status| !status.contains(" 2")).map(str::to_string)
+}
+
+// Google's calendar id in its CalDAV address: /caldav/v2/<id>/events/.
+fn google_id(calendar: &Url) -> Option<String> {
+    let mut segments = calendar.path_segments()?;
+    (segments.next() == Some("caldav") && segments.next() == Some("v2")).then_some(())?;
+    segments.next().filter(|id| !id.is_empty()).map(str::to_string)
+}
+
+fn hrefs_xml(hrefs: &[String]) -> String {
+    hrefs.iter().map(|href| format!("<d:href>{}</d:href>", href.replace('&', "&amp;").replace('<', "&lt;"))).collect()
+}
+
+fn responses<'a, 'i>(document: &'a Document<'i>) -> impl Iterator<Item = (&'a str, Node<'a, 'i>)> {
+    document.descendants().filter(|node| node.has_tag_name((DAV, "response"))).filter_map(|response| {
+        let href = response.children().find(|node| node.has_tag_name((DAV, "href")))?.text()?.trim();
+        Some((href, response))
+    })
+}
+
+fn prop<'a, 'i>(response: Node<'a, 'i>, namespace: &str, name: &str) -> Option<Node<'a, 'i>> {
+    response
+        .children()
+        .filter(|propstat| propstat.has_tag_name((DAV, "propstat")))
+        .filter(|propstat| {
+            propstat.children().any(|status| {
+                status.has_tag_name((DAV, "status")) && status.text().is_some_and(|text| text.contains(" 200 "))
+            })
+        })
+        .find_map(|propstat| propstat.descendants().find(|node| node.has_tag_name((namespace, name))))
+}
+
+fn inner_href<'a>(node: Node<'a, '_>) -> Option<&'a str> {
+    node.descendants().find(|node| node.has_tag_name((DAV, "href")))?.text().map(str::trim)
+}
+
+fn is_collection(response: Node, namespace: &str, kind: &str) -> bool {
+    prop(response, DAV, "resourcetype")
+        .is_some_and(|types| types.children().any(|node| node.has_tag_name((namespace, kind))))
+}
+
+fn members(text: &str) -> Result<Vec<String>> {
+    let document = Document::parse(text).map_err(other)?;
+    Ok(responses(&document).map(|(href, _)| href).filter(|href| !href.ends_with('/')).map(str::to_string).collect())
+}
+
+// Each member's address, version and data.
+fn data(text: &str, namespace: &str, name: &str) -> Result<Vec<(String, String, String)>> {
+    let document = Document::parse(text).map_err(other)?;
+    Ok(responses(&document)
+        .filter_map(|(href, response)| {
+            let etag = prop(response, DAV, "getetag").and_then(|node| node.text()).unwrap_or_default();
+            Some((href.to_string(), etag.trim().to_string(), prop(response, namespace, name)?.text()?.to_string()))
+        })
+        .collect())
+}
+
+fn color(text: &str) -> Option<u32> {
+    u32::from_str_radix(text.trim().strip_prefix('#')?.get(..6)?, 16).ok()
+}
+
+fn calendars(base: &Url, text: &str) -> Result<Vec<Calendar>> {
+    let document = Document::parse(text).map_err(other)?;
+    Ok(responses(&document)
+        .filter(|(_, response)| is_collection(*response, CALDAV, "calendar"))
+        .filter(|(_, response)| {
+            prop(*response, CALDAV, "supported-calendar-component-set")
+                .is_none_or(|set| set.children().any(|comp| comp.attribute("name") == Some("VEVENT")))
+        })
+        .filter_map(|(href, response)| {
+            Some(Calendar {
+                id: base.join(href).ok()?.to_string(),
+                name: prop(response, DAV, "displayname").and_then(|node| node.text()).unwrap_or(href).trim().into(),
+                color: prop(response, APPLE, "calendar-color").and_then(|node| node.text()).and_then(color),
+                // Without the property, the server leaves it to the save to tell.
+                writable: prop(response, DAV, "current-user-privilege-set").is_none_or(|set| {
+                    set.descendants().any(|node| {
+                        ["all", "write", "write-content", "bind"].iter().any(|name| node.has_tag_name((DAV, *name)))
+                    })
+                }),
+            })
+        })
+        .collect())
+}
+
+fn stamp(timestamp: i64) -> String {
+    DateTime::from_timestamp(timestamp, 0).map(|time| time.format("%Y%m%dT%H%M%SZ").to_string()).unwrap_or_default()
+}
+
+fn timestamp(time: &DateTime<Tz>) -> Option<i64> {
+    if time.timezone().is_floating() {
+        Local.from_local_datetime(&time.naive_local()).earliest().map(|time| time.timestamp())
+    } else {
+        Some(time.timestamp())
+    }
+}
+
+fn mailbox(entry: &ICalendarEntry) -> Option<Mailbox> {
+    let value = entry.values.first()?.as_text()?.trim();
+    let address = match value.get(..7) {
+        Some(scheme) if scheme.eq_ignore_ascii_case("mailto:") => &value[7..],
+        _ => value,
+    };
+    let name = entry.params.iter().find(|param| param.name == ICalendarParameterName::Cn);
+    let name = name.and_then(|param| param.value.as_text()).unwrap_or_default();
+    Some(Mailbox { name: name.trim().into(), address: address.trim().into() })
+}
+
+fn attendee(entry: &ICalendarEntry) -> Option<Attendee> {
+    let reply = entry.params.iter().find_map(|param| match param.value {
+        ICalendarParameterValue::Partstat(ICalendarParticipationStatus::Accepted) => Some(Reply::Accepted),
+        ICalendarParameterValue::Partstat(ICalendarParticipationStatus::Tentative) => Some(Reply::Tentative),
+        ICalendarParameterValue::Partstat(ICalendarParticipationStatus::Declined) => Some(Reply::Declined),
+        _ => None,
+    });
+    Some(Attendee { mailbox: mailbox(entry)?, reply: reply.unwrap_or_default() })
+}
+
+// An invitation, reply or cancellation as mail brings it (iMIP).
+#[derive(Clone, Debug, PartialEq)]
+pub struct Invitation {
+    pub method: String,
+    pub uid: String,
+    pub event: CalendarEvent,
+}
+
+pub fn invitation(text: &str) -> Option<Invitation> {
+    let method = text.lines().find_map(|line| line.strip_prefix("METHOD:"))?.trim().to_ascii_uppercase();
+    let ical = ICalendar::parse(text).ok()?;
+    let uid = ical.components[events(&ical).next()?].property(&ICalendarProperty::Uid)?.values.first()?.as_text()?;
+    let event = occurrences("", "", "", text, i64::MIN, i64::MAX).into_iter().next()?;
+    Some(Invitation { method, uid: uid.to_string(), event })
+}
+
+fn partstat(answer: Reply) -> ICalendarParticipationStatus {
+    match answer {
+        Reply::Accepted => ICalendarParticipationStatus::Accepted,
+        Reply::Tentative => ICalendarParticipationStatus::Tentative,
+        Reply::Declined => ICalendarParticipationStatus::Declined,
+        Reply::Waiting => ICalendarParticipationStatus::NeedsAction,
+    }
+}
+
+// My ATTENDEE line in each VEVENT says `answer`; added where the invitation came through a list or alias.
+fn set_answer(ical: &mut ICalendar, answer: Reply, me: &Mailbox) {
+    let answered = ICalendarParameter {
+        name: ICalendarParameterName::Partstat,
+        value: ICalendarParameterValue::Partstat(partstat(answer)),
+    };
+    for at in events(ical).collect::<Vec<_>>() {
+        let component = &mut ical.components[at];
+        let mine = |entry: &ICalendarEntry| {
+            entry.name == ICalendarProperty::Attendee
+                && mailbox(entry).is_some_and(|found| found.address.eq_ignore_ascii_case(&me.address))
+        };
+        if !component.entries.iter().any(mine) {
+            let mut params = Vec::new();
+            if !me.name.is_empty() {
+                params.push(ICalendarParameter::cn(me.name.clone()));
+            }
+            let address = format!("mailto:{}", me.address);
+            component.entries.push(entry(ICalendarProperty::Attendee, params, ICalendarValue::Text(address)));
+        }
+        for entry in component.entries.iter_mut().filter(|entry| mine(entry)) {
+            entry
+                .params
+                .retain(|param| !matches!(param.name, ICalendarParameterName::Partstat | ICalendarParameterName::Rsvp));
+            entry.params.push(answered.clone());
+        }
+    }
+}
+
+// The iMIP REPLY for the organizer: the event with only me among its people.
+pub fn reply_text(invitation: &str, answer: Reply, me: &Mailbox) -> Option<String> {
+    let mut ical = ICalendar::parse(invitation).ok()?;
+    set_answer(&mut ical, answer, me);
+    let keep = [
+        ICalendarProperty::Uid,
+        ICalendarProperty::Dtstart,
+        ICalendarProperty::Dtend,
+        ICalendarProperty::Duration,
+        ICalendarProperty::Summary,
+        ICalendarProperty::Organizer,
+        ICalendarProperty::Sequence,
+        ICalendarProperty::RecurrenceId,
+        ICalendarProperty::Rrule,
+        ICalendarProperty::Attendee,
+    ];
+    for at in events(&ical).collect::<Vec<_>>() {
+        let component = &mut ical.components[at];
+        component.entries.retain(|entry| {
+            keep.contains(&entry.name)
+                && (entry.name != ICalendarProperty::Attendee
+                    || mailbox(entry).is_some_and(|found| found.address.eq_ignore_ascii_case(&me.address)))
+        });
+        component.entries.push(entry(ICalendarProperty::Dtstamp, Vec::new(), PartialDateTime::now().into()));
+        component.component_ids.clear();
+    }
+    let method = entry(ICalendarProperty::Method, Vec::new(), ICalendarValue::Method(ICalendarMethod::Reply));
+    replace(&mut ical.components[0], &[ICalendarProperty::Method], [method]);
+    Some(ical.to_string())
+}
+
+// The invitation as kept in my calendar: my answer in it, without the mail's METHOD.
+fn answered_copy(invitation: &str, answer: Reply, me: &Mailbox) -> Option<ICalendar> {
+    let mut ical = ICalendar::parse(invitation).ok()?;
+    set_answer(&mut ical, answer, me);
+    replace(&mut ical.components[0], &[ICalendarProperty::Method], []);
+    Some(ical)
+}
+
+const WEEKDAYS: [ICalendarWeekday; 5] = [
+    ICalendarWeekday::Monday,
+    ICalendarWeekday::Tuesday,
+    ICalendarWeekday::Wednesday,
+    ICalendarWeekday::Thursday,
+    ICalendarWeekday::Friday,
+];
+
+// The plain rules the editor offers; anything more is kept as it is.
+fn repeat(rule: &ICalendarRecurrenceRule) -> Repeat {
+    let plain = rule.until.is_none()
+        && rule.count.is_none()
+        && rule.interval.unwrap_or(1) == 1
+        && [rule.bysecond.len(), rule.byminute.len(), rule.byhour.len()].iter().all(|len| *len == 0)
+        && [rule.byyearday.len(), rule.byweekno.len(), rule.bysetpos.len()].iter().all(|len| *len == 0)
+        && rule.byday.iter().all(|day| day.ordwk.is_none());
+    let days: Vec<ICalendarWeekday> = rule.byday.iter().map(|day| day.weekday).collect();
+    let (month_days, months) = (rule.bymonthday.len(), rule.bymonth.len());
+    match rule.freq {
+        _ if !plain => Repeat::Other,
+        ICalendarFrequency::Daily | ICalendarFrequency::Weekly if days == WEEKDAYS && month_days + months == 0 => {
+            Repeat::Weekdays
+        }
+        ICalendarFrequency::Daily if days.is_empty() && month_days + months == 0 => Repeat::Daily,
+        ICalendarFrequency::Weekly if days.len() <= 1 && month_days + months == 0 => Repeat::Weekly,
+        ICalendarFrequency::Monthly if days.is_empty() && month_days <= 1 && months == 0 => Repeat::Monthly,
+        ICalendarFrequency::Yearly if days.is_empty() && month_days <= 1 && months <= 1 => Repeat::Yearly,
+        _ => Repeat::Other,
+    }
+}
+
+fn rule(repeat: Repeat) -> Option<ICalendarRecurrenceRule> {
+    let (freq, byday) = match repeat {
+        Repeat::Never | Repeat::Other => return None,
+        Repeat::Daily => (ICalendarFrequency::Daily, Vec::new()),
+        Repeat::Weekdays => {
+            (ICalendarFrequency::Weekly, WEEKDAYS.map(|weekday| ICalendarDay { ordwk: None, weekday }).to_vec())
+        }
+        Repeat::Weekly => (ICalendarFrequency::Weekly, Vec::new()),
+        Repeat::Monthly => (ICalendarFrequency::Monthly, Vec::new()),
+        Repeat::Yearly => (ICalendarFrequency::Yearly, Vec::new()),
+    };
+    Some(ICalendarRecurrenceRule { freq, byday, ..Default::default() })
+}
+
+// A subscribed feed's events: many UIDs in one file, each event its own id.
+pub fn feed_events(calendar: &str, text: &str, start: i64, end: i64) -> Vec<CalendarEvent> {
+    occurrences(calendar, calendar, "", text, start, end)
+}
+
+// The name a feed gives itself (X-WR-CALNAME), if any.
+pub fn feed_name(text: &str) -> Option<String> {
+    let line = text.lines().find_map(|line| line.strip_prefix("X-WR-CALNAME"))?;
+    let name = line.split_once(':')?.1.trim().replace("\\,", ",").replace("\\;", ";");
+    (!name.is_empty()).then_some(name)
+}
+
+// An `.ics` link's text; webcal:// is https:// as Apple's and Google's links mean it.
+pub async fn fetch_feed(url: &str) -> Result<String> {
+    let url = match url.trim().strip_prefix("webcal://") {
+        Some(rest) => format!("https://{rest}"),
+        None => url.trim().to_string(),
+    };
+    let url = Url::parse(&url).map_err(|_| other("that is not a web address"))?;
+    if !["https", "http"].contains(&url.scheme()) {
+        return Err(other("the link must start with https://, http:// or webcal://"));
+    }
+    let client = Client::builder().timeout(Duration::from_secs(60)).build().map_err(other)?;
+    let response =
+        client.get(url.clone()).send().await.map_err(|error| match error.is_connect() || error.is_timeout() {
+            true => Error::Offline(error.to_string()),
+            false => other(error),
+        })?;
+    if !response.status().is_success() {
+        return Err(other(format!("{url}: {}", response.status())));
+    }
+    if response.content_length().is_some_and(|length| length > FEED_MOST) {
+        return Err(other("the calendar is too large"));
+    }
+    let bytes = response.bytes().await.map_err(other)?;
+    if bytes.len() as u64 > FEED_MOST {
+        return Err(other("the calendar is too large"));
+    }
+    let text = String::from_utf8_lossy(&bytes).into_owned();
+    match text.trim_start().starts_with("BEGIN:VCALENDAR") {
+        true => Ok(text),
+        false => Err(other("the link does not give a calendar")),
+    }
+}
+
+fn occurrences(calendar: &str, href: &str, etag: &str, text: &str, start: i64, end: i64) -> Vec<CalendarEvent> {
+    let Ok(ical) = ICalendar::parse(text) else { return Vec::new() };
+    let mut vevents =
+        ical.components.iter().filter(|component| component.component_type == ICalendarComponentType::VEvent);
+    let series = vevents.find_map(|component| match component.property(&ICalendarProperty::Rrule) {
+        Some(entry) => match entry.values.first() {
+            Some(ICalendarValue::RecurrenceRule(rule)) => Some(repeat(rule)),
+            _ => Some(Repeat::Other),
+        },
+        None => component.property(&ICalendarProperty::Rdate).map(|_| Repeat::Other),
+    });
+    ical.expand_dates(Tz::Floating, OCCURRENCES)
+        .events
+        .into_iter()
+        .filter_map(|occurrence| {
+            let component = ical.component_by_id(occurrence.comp_id)?;
+            if component.component_type != ICalendarComponentType::VEvent {
+                return None;
+            }
+            let from = timestamp(&occurrence.start)?;
+            let to = match occurrence.end {
+                TimeOrDelta::Time(time) => timestamp(&time)?,
+                TimeOrDelta::Delta(delta) => from + delta.num_seconds(),
+            };
+            if from >= end || to.max(from + 1) <= start {
+                return None;
+            }
+            let value = |property| component.property(&property).and_then(|entry| entry.values.first());
+            let own_rule = match value(ICalendarProperty::Rrule) {
+                Some(ICalendarValue::RecurrenceRule(rule)) => Some(repeat(rule)),
+                _ => None,
+            };
+            // A feed holds many events: each by its UID; a CalDAV file is one, by its address.
+            let id = match etag.is_empty() && href == calendar {
+                true => format!("{href}#{}", value(ICalendarProperty::Uid).and_then(ICalendarValue::as_text).unwrap_or_default()),
+                false => href.to_string(),
+            };
+            let text = |property| value(property).and_then(ICalendarValue::as_text).unwrap_or_default().trim().to_string();
+            let all_day = matches!(value(ICalendarProperty::Dtstart), Some(ICalendarValue::PartialDateTime(date)) if !date.has_time());
+            let (location, notes) = (text(ICalendarProperty::Location), text(ICalendarProperty::Description));
+            let conference = [ICalendarProperty::Conference, ICalendarProperty::Other("X-GOOGLE-CONFERENCE".into())];
+            let links: Vec<&str> = conference
+                .iter()
+                .flat_map(|property| component.properties(property))
+                .filter_map(|entry| entry.values.first()?.as_text())
+                .collect();
+            let join = links.iter().find(|link| link.starts_with("https://")).map(|link| link.to_string());
+            let url = text(ICalendarProperty::Url);
+            let reminder = reminder(&ical, component, from);
+            Some(CalendarEvent {
+                id,
+                calendar: calendar.into(),
+                title: text(ICalendarProperty::Summary),
+                start: from,
+                end: to,
+                all_day,
+                repeat: match component.is_recurrent_or_override() {
+                    true => own_rule.or(series).unwrap_or(Repeat::Other),
+                    false => Repeat::Never,
+                },
+                organizer: component.property(&ICalendarProperty::Organizer).and_then(mailbox),
+                attendees: component.properties(&ICalendarProperty::Attendee).filter_map(attendee).collect(),
+                join: join.or_else(|| meeting_link([location.as_str(), notes.as_str(), url.as_str()])),
+                location,
+                notes,
+                reminder,
+                version: etag.into(),
+            })
+        })
+        .collect()
+}
+
+// The first alarm's minutes before the start; one after it counts as at the start.
+fn reminder(ical: &ICalendar, component: &ICalendarComponent, start: i64) -> Option<i64> {
+    let alarms = component.component_ids.iter().filter_map(|id| ical.component_by_id(*id));
+    alarms.filter(|alarm| alarm.component_type == ICalendarComponentType::VAlarm).find_map(|alarm| {
+        let trigger = alarm.property(&ICalendarProperty::Trigger)?;
+        let before = match trigger.values.first()? {
+            ICalendarValue::Duration(duration) => -duration.as_seconds(),
+            ICalendarValue::PartialDateTime(date) => start - timestamp(&date.to_date_time_with_tz(Tz::UTC)?)?,
+            _ => return None,
+        };
+        Some((before / 60).max(0))
+    })
+}
+
+// The event's alarms replaced by one, or by none.
+fn write_reminder(ical: &mut ICalendar, at: usize, reminder: Option<i64>) {
+    let alarms: Vec<u32> = ical.components[at]
+        .component_ids
+        .iter()
+        .copied()
+        .filter(|id| {
+            ical.components.get(*id as usize).is_some_and(|c| c.component_type == ICalendarComponentType::VAlarm)
+        })
+        .collect();
+    ical.components[at].component_ids.retain(|id| !alarms.contains(id));
+    let Some(minutes) = reminder else { return };
+    let alarm = ICalendarComponent {
+        component_type: ICalendarComponentType::VAlarm,
+        entries: vec![
+            entry(ICalendarProperty::Action, Vec::new(), ICalendarValue::Action(ICalendarAction::Display)),
+            entry(
+                ICalendarProperty::Trigger,
+                Vec::new(),
+                ICalendarValue::Duration(ICalendarDuration::from_seconds(-minutes * 60)),
+            ),
+            entry(ICalendarProperty::Description, Vec::new(), "Reminder".to_string().into()),
+        ],
+        component_ids: Vec::new(),
+    };
+    ical.components.push(alarm);
+    let id = (ical.components.len() - 1) as u32;
+    ical.components[at].component_ids.push(id);
+}
+
+// The computer's zone, so a weekly 9:00 stays at 9:00 across summer time; none if not known.
+fn local_zone() -> Option<String> {
+    iana_time_zone::get_timezone().ok().filter(|zone| zone.parse::<Tz>().is_ok())
+}
+
+fn local(time: i64) -> Option<NaiveDateTime> {
+    Local.timestamp_opt(time, 0).earliest().map(|time| time.naive_local())
+}
+
+fn date_time(all_day: bool, time: i64, zone: Option<&str>) -> (Vec<ICalendarParameter>, ICalendarValue) {
+    let zoned = zone.and_then(|zone| Some((zone, zone.parse::<Tz>().ok()?.timestamp_opt(time, 0).single()?)));
+    match (all_day, zoned) {
+        // The local day, as a date without a zone.
+        (true, _) => {
+            let midnight = local(time).map(|time| time.date().and_time(Default::default()).and_utc().timestamp());
+            let date = PartialDateTime::from_date_timestamp(midnight.unwrap_or(time));
+            (vec![ICalendarParameter::value(ICalendarValueType::Date)], date.into())
+        }
+        (false, Some((zone, time))) => {
+            let wall = PartialDateTime::from_naive_timestamp(time.naive_local().and_utc().timestamp());
+            (vec![ICalendarParameter::tzid(zone.to_string())], wall.into())
+        }
+        (false, None) => (Vec::new(), PartialDateTime::from_utc_timestamp(time).into()),
+    }
+}
+
+fn entry(name: ICalendarProperty, params: Vec<ICalendarParameter>, value: ICalendarValue) -> ICalendarEntry {
+    ICalendarEntry { name, params, values: vec![value] }
+}
+
+fn replace(
+    component: &mut ICalendarComponent,
+    names: &[ICalendarProperty],
+    entries: impl IntoIterator<Item = ICalendarEntry>,
+) {
+    component.entries.retain(|entry| !names.contains(&entry.name));
+    component.entries.extend(entries);
+}
+
+// One revision for all of the event's VEVENTs: calcard pairs a changed event with its series by it.
+fn bump(ical: &mut ICalendar) {
+    let at: Vec<usize> = events(ical).collect();
+    let sequence = at
+        .iter()
+        .filter_map(|at| ical.components[*at].property(&ICalendarProperty::Sequence)?.values.first()?.as_integer())
+        .max();
+    for at in at {
+        let entries = [
+            entry(ICalendarProperty::Dtstamp, Vec::new(), PartialDateTime::now().into()),
+            entry(ICalendarProperty::Sequence, Vec::new(), ICalendarValue::Integer(sequence.map_or(0, |at| at + 1))),
+        ];
+        replace(&mut ical.components[at], &[ICalendarProperty::Dtstamp, ICalendarProperty::Sequence], entries);
+    }
+}
+
+// The texts that differ from `before`; all of them for a new event.
+fn write_texts(component: &mut ICalendarComponent, before: Option<&CalendarEvent>, event: &CalendarEvent) {
+    let changed = |field: fn(&CalendarEvent) -> &String| before.is_none_or(|before| field(before) != field(event));
+    // A title stays even when empty; an empty place or note goes.
+    let kept =
+        |name, value: &str| (!value.trim().is_empty()).then(|| entry(name, Vec::new(), value.to_string().into()));
+    if changed(|event| &event.title) {
+        let title = entry(ICalendarProperty::Summary, Vec::new(), event.title.clone().into());
+        replace(component, &[ICalendarProperty::Summary], [title]);
+    }
+    if changed(|event| &event.location) {
+        replace(component, &[ICalendarProperty::Location], kept(ICalendarProperty::Location, &event.location));
+    }
+    if changed(|event| &event.notes) {
+        // Outlook's HTML copy of the notes would no longer match.
+        let names = [ICalendarProperty::Description, ICalendarProperty::Other("X-ALT-DESC".into())];
+        replace(component, &names, kept(ICalendarProperty::Description, &event.notes));
+    }
+}
+
+fn write_times(component: &mut ICalendarComponent, all_day: bool, start: i64, end: i64, zone: Option<&str>) {
+    let entries = [(ICalendarProperty::Dtstart, start), (ICalendarProperty::Dtend, end)].map(|(name, time)| {
+        let (params, value) = date_time(all_day, time, zone);
+        entry(name, params, value)
+    });
+    replace(component, &[ICalendarProperty::Dtstart, ICalendarProperty::Dtend, ICalendarProperty::Duration], entries);
+}
+
+// A new rule drops the dates the old one added or left out.
+fn write_rule(component: &mut ICalendarComponent, repeat: Repeat) {
+    let rule = rule(repeat)
+        .map(|rule| entry(ICalendarProperty::Rrule, Vec::new(), ICalendarValue::RecurrenceRule(Box::new(rule))));
+    replace(component, &[ICalendarProperty::Rrule, ICalendarProperty::Rdate, ICalendarProperty::Exdate], rule);
+}
+
+fn events(ical: &ICalendar) -> impl Iterator<Item = usize> + '_ {
+    (ical.components.iter().enumerate())
+        .filter(|(_, component)| component.component_type == ICalendarComponentType::VEvent)
+        .map(|(at, _)| at)
+}
+
+// The VEVENT that is not one changed event of a series.
+fn master(ical: &ICalendar) -> Result<usize> {
+    events(ical)
+        .find(|at| !ical.components[*at].is_recurrence_override())
+        .ok_or_else(|| other("the event on the server could not be read"))
+}
+
+// Where the event shown at `start` comes from, with its RECURRENCE-ID in the series' own form.
+fn occurrence(ical: &ICalendar, start: i64) -> Result<(usize, ICalendarEntry)> {
+    let found = ical.expand_dates(Tz::Floating, OCCURRENCES).events.into_iter().find(|found| {
+        let component = &ical.components[found.comp_id as usize];
+        component.component_type == ICalendarComponentType::VEvent && timestamp(&found.start) == Some(start)
+    });
+    let found = found.ok_or_else(changed_elsewhere)?;
+    let (at, component) = (found.comp_id as usize, &ical.components[found.comp_id as usize]);
+    if let Some(id) = component.property(&ICalendarProperty::RecurrenceId) {
+        return Ok((at, id.clone()));
+    }
+    let first = component.property(&ICalendarProperty::Dtstart).ok_or_else(changed_elsewhere)?;
+    let wall = found.start.naive_local().and_utc().timestamp();
+    let value = match first.values.first().and_then(ICalendarValue::as_partial_date_time) {
+        Some(date) if !date.has_time() => PartialDateTime::from_date_timestamp(wall),
+        Some(date) if date.tz_hour.is_some() => PartialDateTime::from_utc_timestamp(found.start.timestamp()),
+        _ => PartialDateTime::from_naive_timestamp(wall),
+    };
+    Ok((at, entry(ICalendarProperty::RecurrenceId, first.params.clone(), value.into())))
+}
+
+// Out of the file: the writer only follows the calendar's list.
+fn unlink(ical: &mut ICalendar, at: usize) {
+    ical.components[0].component_ids.retain(|id| *id as usize != at);
+}
+
+// What changed since `before` written into the event's VEVENTs; the rest stays as it was.
+fn change(
+    ical: &mut ICalendar,
+    before: Option<&CalendarEvent>,
+    event: &CalendarEvent,
+    series: bool,
+    zone: Option<&str>,
+) -> Result<()> {
+    let times = before
+        .is_none_or(|before| (before.start, before.end, before.all_day) != (event.start, event.end, event.all_day));
+    let ruled = before.map_or(event.repeats(), |before| before.repeat != event.repeat);
+    let master = master(ical)?;
+    let repeating = events(ical).any(|at| ical.components[at].is_recurrent_or_override());
+    match before {
+        Some(before) if repeating && !series => {
+            let (mut at, id) = occurrence(ical, before.start)?;
+            if at == master {
+                // The one event becomes a copy of the series' own, at its own time.
+                let mut copy = ical.components[master].clone();
+                let series_only = [ICalendarProperty::Rrule, ICalendarProperty::Rdate, ICalendarProperty::Exdate];
+                replace(&mut copy, &series_only, [id]);
+                write_times(&mut copy, event.all_day, event.start, event.end, zone);
+                ical.components.push(copy);
+                at = ical.components.len() - 1;
+                ical.components[0].component_ids.push(at as u32);
+            } else if times {
+                write_times(&mut ical.components[at], event.all_day, event.start, event.end, zone);
+            }
+            write_texts(&mut ical.components[at], Some(before), event);
+        }
+        Some(before) if repeating => {
+            let all: Vec<usize> = events(ical).collect();
+            for at in all {
+                write_texts(&mut ical.components[at], Some(before), event);
+            }
+            if times || ruled {
+                // As Outlook: a new time or rule drops the events changed or left out one by one.
+                for at in events(ical).filter(|at| *at != master).collect::<Vec<_>>() {
+                    unlink(ical, at);
+                }
+                replace(&mut ical.components[master], &[ICalendarProperty::Exdate], []);
+            }
+            if times {
+                // The series moves as the shown event did, in local time.
+                let resolver = ical.build_tz_resolver();
+                let first = ical.components[master].property(&ICalendarProperty::Dtstart);
+                let first = first.and_then(|entry| {
+                    let date = entry.values.first()?.as_partial_date_time()?;
+                    timestamp(&date.to_date_time_with_tz(resolver.resolve_or_default(entry.tz_id()))?)
+                });
+                let shift = local(event.start).zip(local(before.start)).map(|(to, from)| to - from);
+                let start = first.and_then(local).zip(shift).and_then(|(first, shift)| {
+                    Local.from_local_datetime(&(first + shift)).earliest().map(|time| time.timestamp())
+                });
+                let start = start.ok_or_else(changed_elsewhere)?;
+                let end = start + (event.end - event.start);
+                write_times(&mut ical.components[master], event.all_day, start, end, zone);
+            }
+            if event.repeat != Repeat::Other && (times || ruled) {
+                write_rule(&mut ical.components[master], event.repeat);
+            }
+        }
+        _ => {
+            let component = &mut ical.components[master];
+            write_texts(component, before, event);
+            if times {
+                write_times(component, event.all_day, event.start, event.end, zone);
+            }
+            if ruled {
+                write_rule(component, event.repeat);
+            }
+        }
+    }
+    if before.is_none_or(|before| before.reminder != event.reminder) {
+        let at = match before {
+            Some(before) if repeating && !series => {
+                occurrence(ical, event.start).or_else(|_| occurrence(ical, before.start))?.0
+            }
+            _ => master,
+        };
+        write_reminder(ical, at, event.reminder);
+    }
+    bump(ical);
+    ical.add_missing_timezones();
+    Ok(())
+}
+
+// Leaves the event shown at `start` out of its series.
+fn skip(ical: &mut ICalendar, start: i64) -> Result<()> {
+    let (at, id) = occurrence(ical, start)?;
+    let master = master(ical)?;
+    if at != master {
+        unlink(ical, at);
+    }
+    ical.components[master].entries.push(ICalendarEntry { name: ICalendarProperty::Exdate, ..id });
+    bump(ical);
+    Ok(())
+}
+
+// Only over the version read; none when the server gave none.
+fn matching(event: &CalendarEvent) -> impl Iterator<Item = (HeaderName, &str)> {
+    (!event.version.is_empty()).then_some((IF_MATCH, event.version.as_str())).into_iter()
+}
+
+// A file's address in the calendar's collection.
+fn in_calendar(calendar: &str, name: &str) -> Result<Url> {
+    let mut calendar = Url::parse(calendar).map_err(other)?;
+    if !calendar.path().ends_with('/') {
+        calendar.set_path(&format!("{}/", calendar.path()));
+    }
+    calendar.join(name).map_err(other)
+}
+
+fn new_calendar(uid: &str) -> Result<ICalendar> {
+    let text = format!(
+        "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Sirona Mail//EN\r\nBEGIN:VEVENT\r\nUID:{uid}\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n"
+    );
+    ICalendar::parse(&text).map_err(|_| other("the new event could not be written"))
+}
+
+fn contact(id: String, text: &str) -> Option<Contact> {
+    let card = VCard::parse(text).ok()?;
+    let values = |property: VCardProperty| -> Vec<String> {
+        card.properties(&property)
+            .filter_map(|entry| entry.values.first()?.as_text())
+            .map(|value| value.trim().trim_start_matches("tel:").to_string())
+            .filter(|value| !value.is_empty())
+            .collect()
+    };
+    let group = card.entries.iter().any(|entry| {
+        let kind = match &entry.name {
+            VCardProperty::Kind => true,
+            VCardProperty::Other(name) => name.eq_ignore_ascii_case("X-ADDRESSBOOKSERVER-KIND"),
+            _ => false,
+        };
+        kind && entry
+            .values
+            .first()
+            .and_then(|value| value.as_text())
+            .is_some_and(|kind| kind.eq_ignore_ascii_case("group"))
+    });
+    if group {
+        return None;
+    }
+    let organization = values(VCardProperty::Org).into_iter().next().unwrap_or_default();
+    let emails = values(VCardProperty::Email);
+    let phones = values(VCardProperty::Tel);
+    let name = values(VCardProperty::Fn)
+        .into_iter()
+        .next()
+        .or_else(|| (!organization.is_empty()).then(|| organization.clone()))
+        .or_else(|| emails.first().cloned())
+        .or_else(|| phones.first().cloned())?;
+    Some(Contact { id, name, organization, emails, phones })
+}
+
+impl DavBackend {
+    pub fn new(settings: DavSettings) -> Self {
+        let client = Client::builder()
+            .redirect(reqwest::redirect::Policy::none())
+            .timeout(Duration::from_secs(60))
+            .build()
+            .map_err(|error| error.to_string());
+        Self { settings, password: None, client, home: None }
+    }
+
+    pub fn set_secret(&mut self, secret: String) {
+        self.password = Some(secret);
+    }
+
+    async fn dav(&self, method: &str, url: Url, depth: &str, body: String) -> Result<(Url, String)> {
+        self.send(method, url, &[(HeaderName::from_static("depth"), depth), (CONTENT_TYPE, XML)], body).await
+    }
+
+    async fn send(
+        &self,
+        method: &str,
+        mut url: Url,
+        headers: &[(HeaderName, &str)],
+        body: String,
+    ) -> Result<(Url, String)> {
+        let password = self.password.as_deref().ok_or(Error::Auth(None))?;
+        let client = self.client.as_ref().map_err(other)?;
+        let method = Method::from_bytes(method.as_bytes()).map_err(other)?;
+        let configured = Url::parse(&self.settings.url).map_err(other)?;
+        for _ in 0..5 {
+            if self.settings.url.starts_with("https:") && url.scheme() != "https" {
+                return Err(other(format!("refusing to send the password over plain HTTP to {url}")));
+            }
+            if self.settings.oauth && url.host_str() != configured.host_str() {
+                return Err(other(format!("refusing to send the sign-in to another server: {url}")));
+            }
+            let request = client.request(method.clone(), url.clone());
+            let request = match self.settings.oauth {
+                true => request.bearer_auth(password),
+                false => request.basic_auth(&self.settings.username, Some(password)),
+            };
+            let request = headers.iter().fold(request, |request, (name, value)| request.header(name, *value));
+            let response = request.body(body.clone()).send().await.map_err(other)?;
+            let status = response.status();
+            if status.is_redirection() {
+                let location = response.headers().get(LOCATION).and_then(|value| value.to_str().ok());
+                url = url
+                    .join(location.ok_or_else(|| other(format!("{url}: {status} without a location")))?)
+                    .map_err(other)?;
+            } else if status == StatusCode::UNAUTHORIZED {
+                let host = url.host_str().unwrap_or_default();
+                let what = if self.settings.oauth { "the sign-in" } else { "the user name or password" };
+                return Err(Error::Auth(Some(format!("{host} did not accept {what}"))));
+            } else if status.is_success() {
+                return Ok((url, response.text().await.map_err(other)?));
+            } else if status == StatusCode::NOT_FOUND && method == Method::DELETE {
+                return Ok((url, String::new()));
+            } else if status == StatusCode::PRECONDITION_FAILED
+                || (status == StatusCode::NOT_FOUND && [Method::GET, Method::PUT].contains(&method))
+            {
+                return Err(changed_elsewhere());
+            } else {
+                let json = response.headers().get(CONTENT_TYPE).is_some_and(|kind| kind.as_bytes().ends_with(b"json"));
+                let text = if json { response.text().await.unwrap_or_default() } else { String::new() };
+                if self.settings.oauth && status == StatusCode::FORBIDDEN && text.contains("insufficient") {
+                    let host = url.host_str().unwrap_or_default();
+                    return Err(Error::Auth(Some(format!(
+                        "{host} needs more access. Sign in again and allow calendar and contacts."
+                    ))));
+                }
+                let detail: String = text.split_whitespace().collect::<Vec<_>>().join(" ").chars().take(300).collect();
+                return Err(other(format!("{method} {url}: {status} {detail}").trim_end().to_string()));
+            }
+        }
+        Err(other(format!("too many redirects at {url}")))
+    }
+
+    async fn home(&mut self, namespace: &str, name: &str) -> Result<Url> {
+        if let Some(home) = &self.home {
+            return Ok(home.clone());
+        }
+        let mut next = Some(Url::parse(&self.settings.url).map_err(other)?);
+        let props = format!(r#"<d:prop><d:current-user-principal/><x:{name} xmlns:x="{namespace}"/></d:prop>"#);
+        let mut asked = Vec::new();
+        while let Some(url) = next.take().filter(|url| asked.len() < 3 && !asked.contains(url)) {
+            let (url, text) = self.dav("PROPFIND", url, "0", xml("d:propfind", &props)).await?;
+            let document = Document::parse(&text).map_err(other)?;
+            let find = |namespace, name| -> Result<Option<Url>> {
+                let href = responses(&document).find_map(|(_, response)| inner_href(prop(response, namespace, name)?));
+                href.map(|href| url.join(href).map_err(other)).transpose()
+            };
+            if let Some(home) = find(namespace, name)? {
+                self.home = Some(home.clone());
+                return Ok(home);
+            }
+            next = find(DAV, "current-user-principal")?;
+            asked.push(url);
+        }
+        Err(other(format!("{} has no {name}", asked.last().map_or(&self.settings.url[..], Url::as_str))))
+    }
+
+    async fn multiget(&self, url: &Url, root: &str, data: &str, hrefs: &[String]) -> Result<String> {
+        let body = xml(root, &format!("<d:prop>{data}</d:prop>{}", hrefs_xml(hrefs)));
+        Ok(self.dav("REPORT", url.clone(), "1", body).await?.1)
+    }
+
+    fn after<T>(&mut self, result: Result<T>) -> Result<T> {
+        if result.is_err() {
+            self.home = None;
+        }
+        result
+    }
+
+    async fn list_calendars(&mut self) -> Result<Vec<Calendar>> {
+        let home = self.home(CALDAV, "calendar-home-set").await?;
+        let props = "<d:prop><d:resourcetype/><d:displayname/><a:calendar-color/><c:supported-calendar-component-set/><d:current-user-privilege-set/></d:prop>";
+        let (url, text) = self.dav("PROPFIND", home, "1", xml("d:propfind", props)).await?;
+        calendars(&url, &text)
+    }
+
+    async fn list_events(&mut self, calendar: &str, start: i64, end: i64) -> Result<Vec<CalendarEvent>> {
+        let url = Url::parse(calendar).map_err(other)?;
+        let filter = format!(
+            r#"<d:prop><d:getetag/></d:prop><c:filter><c:comp-filter name="VCALENDAR"><c:comp-filter name="VEVENT"><c:time-range start="{}" end="{}"/></c:comp-filter></c:comp-filter></c:filter>"#,
+            stamp(start),
+            stamp(end)
+        );
+        let (url, text) = self.dav("REPORT", url, "1", xml("c:calendar-query", &filter)).await?;
+        let mut events = Vec::new();
+        for batch in members(&text)?.chunks(BATCH) {
+            let text = self.multiget(&url, "c:calendar-multiget", "<d:getetag/><c:calendar-data/>", batch).await?;
+            for (href, etag, data) in data(&text, CALDAV, "calendar-data")? {
+                let href = url.join(&href).map_or(href, |url| url.to_string());
+                events.extend(occurrences(calendar, &href, &etag, &data, start, end));
+            }
+        }
+        Ok(events)
+    }
+
+    async fn save(&self, before: Option<&CalendarEvent>, event: &CalendarEvent, series: bool) -> Result<()> {
+        let (zone, new) = (local_zone(), [(CONTENT_TYPE, ICS), (IF_NONE_MATCH, "*")]);
+        let Some(before) = before else {
+            let uid = format!("{:016x}{:016x}", getrandom::u64().map_err(other)?, getrandom::u64().map_err(other)?);
+            let mut ical = new_calendar(&uid)?;
+            change(&mut ical, None, event, series, zone.as_deref())?;
+            let url = in_calendar(&event.calendar, &format!("{uid}.ics"))?;
+            return self.send("PUT", url, &new, ical.to_string()).await.map(drop);
+        };
+        let url = Url::parse(&before.id).map_err(other)?;
+        let mut ical = self.read(url.clone()).await?;
+        let moved = before.calendar != event.calendar;
+        change(&mut ical, Some(before), event, series || moved, zone.as_deref())?;
+        if !moved {
+            let headers: Vec<_> = [(CONTENT_TYPE, ICS)].into_iter().chain(matching(before)).collect();
+            return self.send("PUT", url, &headers, ical.to_string()).await.map(drop);
+        }
+        // The whole file into the other calendar under its own name, then out of this one.
+        let name = url.path_segments().and_then(|mut segments| segments.next_back()).unwrap_or_default();
+        let name = if name.is_empty() { format!("{}.ics", getrandom::u64().map_err(other)?) } else { name.to_string() };
+        self.send("PUT", in_calendar(&event.calendar, &name)?, &new, ical.to_string()).await?;
+        self.send("DELETE", url, &matching(before).collect::<Vec<_>>(), String::new()).await.map(drop)
+    }
+
+    // The calendar file holding the event with this UID, with its version and text.
+    async fn find_uid(&mut self, uid: &str) -> Result<Option<(Url, String, String)>> {
+        let filter = format!(
+            r#"<d:prop><d:getetag/><c:calendar-data/></d:prop><c:filter><c:comp-filter name="VCALENDAR"><c:comp-filter name="VEVENT"><c:prop-filter name="UID"><c:text-match collation="i;octet">{}</c:text-match></c:prop-filter></c:comp-filter></c:comp-filter></c:filter>"#,
+            escaped(uid)
+        );
+        for calendar in self.list_calendars().await?.into_iter().filter(|calendar| calendar.writable) {
+            let url = Url::parse(&calendar.id).map_err(other)?;
+            let (url, text) = self.dav("REPORT", url, "1", xml("c:calendar-query", &filter)).await?;
+            if let Some((href, etag, data)) = data(&text, CALDAV, "calendar-data")?.into_iter().next() {
+                return Ok(Some((url.join(&href).map_err(other)?, etag, data)));
+            }
+        }
+        Ok(None)
+    }
+
+    // Already in a calendar: the server put it there and tells the organizer itself.
+    // Otherwise it is added (unless declined), and the organizer is to be told by mail.
+    async fn answer(&mut self, text: &str, answer: Option<Reply>, me: &Mailbox) -> Result<bool> {
+        let found = invitation(text).ok_or_else(|| other("the invitation could not be read"))?;
+        let kept = self.find_uid(&found.uid).await?;
+        let unreadable = || other("the invitation could not be read");
+        match (kept, answer) {
+            (Some((url, etag, _)), None) => {
+                let headers: Vec<_> = (!etag.is_empty()).then_some((IF_MATCH, etag.as_str())).into_iter().collect();
+                self.send("DELETE", url, &headers, String::new()).await.map(|_| false)
+            }
+            (Some((url, etag, text)), Some(answer)) => {
+                let mut ical = ICalendar::parse(&text).map_err(|_| unreadable())?;
+                set_answer(&mut ical, answer, me);
+                let headers: Vec<_> = [(CONTENT_TYPE, ICS)]
+                    .into_iter()
+                    .chain((!etag.is_empty()).then_some((IF_MATCH, etag.as_str())))
+                    .collect();
+                self.send("PUT", url, &headers, ical.to_string()).await.map(|_| false)
+            }
+            (None, None) => Ok(false),
+            (None, Some(Reply::Declined)) => Ok(true),
+            (None, Some(answer)) => {
+                let ical = answered_copy(text, answer, me).ok_or_else(unreadable)?;
+                let calendars = self.list_calendars().await?;
+                let calendar = calendars
+                    .iter()
+                    .find(|calendar| calendar.writable)
+                    .ok_or_else(|| other("no calendar takes new events"))?;
+                let name: String = found.uid.chars().filter(char::is_ascii_alphanumeric).take(60).collect();
+                let name = if name.is_empty() { format!("{:016x}", getrandom::u64().map_err(other)?) } else { name };
+                let url = in_calendar(&calendar.id, &format!("{name}.ics"))?;
+                self.send("PUT", url, &[(CONTENT_TYPE, ICS), (IF_NONE_MATCH, "*")], ical.to_string())
+                    .await
+                    .map(|_| true)
+            }
+        }
+    }
+
+    async fn read(&self, url: Url) -> Result<ICalendar> {
+        let (_, text) = self.send("GET", url, &[], String::new()).await?;
+        ICalendar::parse(&text).map_err(|_| other("the event on the server could not be read"))
+    }
+
+    async fn delete(&self, event: &CalendarEvent, series: bool) -> Result<()> {
+        let url = Url::parse(&event.id).map_err(other)?;
+        let mut headers: Vec<_> = matching(event).collect();
+        if series || !event.repeats() {
+            return self.send("DELETE", url, &headers, String::new()).await.map(drop);
+        }
+        let mut ical = self.read(url.clone()).await?;
+        skip(&mut ical, event.start)?;
+        headers.push((CONTENT_TYPE, ICS));
+        self.send("PUT", url, &headers, ical.to_string()).await.map(drop)
+    }
+
+    async fn save_dav_calendar(&mut self, before: Option<&Calendar>, calendar: &Calendar) -> Result<()> {
+        if self.settings.url.contains(GOOGLE_DAV) {
+            return self.save_google_calendar(before, calendar).await;
+        }
+        let props = calendar_props(before, calendar);
+        let Some(before) = before else {
+            let home = self.home(CALDAV, "calendar-home-set").await?;
+            let url = home.join(&format!("{:016x}/", getrandom::u64().map_err(other)?)).map_err(other)?;
+            let only_events =
+                r#"<c:supported-calendar-component-set><c:comp name="VEVENT"/></c:supported-calendar-component-set>"#;
+            let body = xml("c:mkcalendar", &format!("<d:set><d:prop>{props}{only_events}</d:prop></d:set>"));
+            return self.dav("MKCALENDAR", url, "0", body).await.map(drop);
+        };
+        if props.is_empty() {
+            return Ok(());
+        }
+        let url = Url::parse(&before.id).map_err(other)?;
+        let body = xml("d:propertyupdate", &format!("<d:set><d:prop>{props}</d:prop></d:set>"));
+        let (_, text) = self.dav("PROPPATCH", url, "0", body).await?;
+        match refusal(&text) {
+            Some(status) => Err(other(format!("the server refused the change ({status})"))),
+            None => Ok(()),
+        }
+    }
+
+    async fn delete_dav_calendar(&mut self, calendar: &Calendar) -> Result<()> {
+        let url = Url::parse(&calendar.id).map_err(other)?;
+        if url.host_str() == Some(GOOGLE_DAV) {
+            let id = google_id(&url).ok_or_else(|| other("not a Google calendar"))?;
+            return self.google(Method::DELETE, &format!("calendars/{id}"), None).await.map(drop);
+        }
+        self.send("DELETE", url, &[], String::new()).await.map(drop)
+    }
+
+    async fn save_google_calendar(&mut self, before: Option<&Calendar>, calendar: &Calendar) -> Result<()> {
+        let summary = serde_json::json!({ "summary": calendar.name });
+        let id = match before {
+            None => {
+                let made = self.google(Method::POST, "calendars", Some(summary)).await?;
+                let id = made["id"].as_str().ok_or_else(|| other("Google gave the new calendar no id"))?;
+                id.replace('%', "%25").replace('#', "%23").replace('?', "%3F").replace('/', "%2F")
+            }
+            Some(before) => {
+                let url = Url::parse(&before.id).map_err(other)?;
+                let id = google_id(&url).ok_or_else(|| other("not a Google calendar"))?;
+                if before.name != calendar.name {
+                    self.google(Method::PATCH, &format!("calendars/{id}"), Some(summary)).await?;
+                }
+                id
+            }
+        };
+        let Some(color) = calendar.color.filter(|_| before.is_none_or(|before| before.color != calendar.color)) else {
+            return Ok(());
+        };
+        // The colour is the user's own, in their calendar list; the text on it is asked with it.
+        let colors = serde_json::json!({ "backgroundColor": format!("#{color:06x}"), "foregroundColor": "#ffffff" });
+        let path = format!("users/me/calendarList/{id}?colorRgbFormat=true");
+        self.google(Method::PATCH, &path, Some(colors)).await.map(drop)
+    }
+
+    // Google's Calendar API with the account's token, only at its own address.
+    async fn google(&self, method: Method, path: &str, body: Option<serde_json::Value>) -> Result<serde_json::Value> {
+        let token = self.password.as_deref().ok_or(Error::Auth(None))?;
+        let client = self.client.as_ref().map_err(other)?;
+        let url = Url::parse(GOOGLE_API).and_then(|api| api.join(path)).map_err(other)?;
+        let request = client.request(method.clone(), url).bearer_auth(token);
+        let request = match body {
+            Some(body) => request.header(CONTENT_TYPE, "application/json").body(body.to_string()),
+            None => request,
+        };
+        let response = request.send().await.map_err(other)?;
+        let status = response.status();
+        let text = response.text().await.unwrap_or_default();
+        let reply: serde_json::Value = serde_json::from_str(&text).unwrap_or_default();
+        match status {
+            _ if status.is_success() => Ok(reply),
+            StatusCode::NOT_FOUND | StatusCode::GONE if method == Method::DELETE => Ok(reply),
+            StatusCode::UNAUTHORIZED => Err(Error::Auth(Some("Google did not accept the sign-in".into()))),
+            _ => Err(other(format!(
+                "Google Calendar: {}",
+                reply["error"]["message"].as_str().unwrap_or(status.as_str())
+            ))),
+        }
+    }
+
+    async fn list_contacts(&mut self) -> Result<Vec<Contact>> {
+        let home = self.home(CARDDAV, "addressbook-home-set").await?;
+        let props = xml("d:propfind", "<d:prop><d:resourcetype/></d:prop>");
+        let (url, text) = self.dav("PROPFIND", home, "1", props).await?;
+        let document = Document::parse(&text).map_err(other)?;
+        let books: Vec<Url> = responses(&document)
+            .filter(|(_, response)| is_collection(*response, CARDDAV, "addressbook"))
+            .filter_map(|(href, _)| url.join(href).ok())
+            .collect();
+        let mut contacts = Vec::new();
+        for book in books {
+            let props = xml("d:propfind", "<d:prop><d:getetag/></d:prop>");
+            let (url, text) = self.dav("PROPFIND", book, "1", props).await?;
+            for batch in members(&text)?.chunks(BATCH) {
+                let text = self.multiget(&url, "r:addressbook-multiget", "<r:address-data/>", batch).await?;
+                contacts.extend(
+                    data(&text, CARDDAV, "address-data")?.into_iter().filter_map(|(href, _, card)| {
+                        contact(url.join(&href).map_or(href, |url| url.to_string()), &card)
+                    }),
+                );
+            }
+        }
+        contacts.sort_by_key(|contact| contact.name.to_lowercase());
+        Ok(contacts)
+    }
+}
+
+impl CalendarBackend for DavBackend {
+    fn set_secret(&mut self, secret: String) {
+        self.password = Some(secret);
+    }
+
+    async fn calendars(&mut self) -> Result<Vec<Calendar>> {
+        let result = self.list_calendars().await;
+        self.after(result)
+    }
+
+    async fn events(&mut self, calendar: &str, start: i64, end: i64) -> Result<Vec<CalendarEvent>> {
+        let result = self.list_events(calendar, start, end).await;
+        self.after(result)
+    }
+
+    async fn save_event(&mut self, before: Option<&CalendarEvent>, event: &CalendarEvent, series: bool) -> Result<()> {
+        self.save(before, event, series).await
+    }
+
+    async fn delete_event(&mut self, event: &CalendarEvent, series: bool) -> Result<()> {
+        self.delete(event, series).await
+    }
+
+    async fn save_calendar(&mut self, before: Option<&Calendar>, calendar: &Calendar) -> Result<()> {
+        self.save_dav_calendar(before, calendar).await
+    }
+
+    async fn answer_invitation(&mut self, invitation: &str, answer: Option<Reply>, me: &Mailbox) -> Result<bool> {
+        let result = self.answer(invitation, answer, me).await;
+        self.after(result)
+    }
+
+    async fn delete_calendar(&mut self, calendar: &Calendar) -> Result<()> {
+        self.delete_dav_calendar(calendar).await
+    }
+}
+
+impl ContactBackend for DavBackend {
+    fn set_secret(&mut self, secret: String) {
+        self.password = Some(secret);
+    }
+
+    async fn contacts(&mut self) -> Result<Vec<Contact>> {
+        let result = self.list_contacts().await;
+        self.after(result)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    const HOME: &str = r##"<?xml version="1.0" encoding="UTF-8"?>
+<multistatus xmlns="DAV:">
+  <response><href>/1234/calendars/</href>
+    <propstat><prop><resourcetype><collection/></resourcetype><displayname>Home</displayname></prop><status>HTTP/1.1 200 OK</status></propstat>
+  </response>
+  <response><href>/1234/calendars/home/</href>
+    <propstat><prop>
+      <resourcetype><collection/><calendar xmlns="urn:ietf:params:xml:ns:caldav"/></resourcetype>
+      <displayname>Home</displayname>
+      <calendar-color xmlns="http://apple.com/ns/ical/">#34AADCFF</calendar-color>
+      <supported-calendar-component-set xmlns="urn:ietf:params:xml:ns:caldav"><comp name="VEVENT"/></supported-calendar-component-set>
+      <current-user-privilege-set><privilege><read/></privilege><privilege><write/></privilege></current-user-privilege-set>
+    </prop><status>HTTP/1.1 200 OK</status></propstat>
+  </response>
+  <response><href>/1234/calendars/tasks/</href>
+    <propstat><prop>
+      <resourcetype><collection/><calendar xmlns="urn:ietf:params:xml:ns:caldav"/></resourcetype>
+      <displayname>Reminders</displayname>
+      <supported-calendar-component-set xmlns="urn:ietf:params:xml:ns:caldav"><comp name="VTODO"/></supported-calendar-component-set>
+    </prop><status>HTTP/1.1 200 OK</status></propstat>
+  </response>
+  <response><href>https://p42-caldav.icloud.com/1234/calendars/work%20%26%20travel/</href>
+    <propstat><prop><resourcetype><collection/><calendar xmlns="urn:ietf:params:xml:ns:caldav"/></resourcetype><displayname>Work &amp; travel</displayname><current-user-privilege-set><privilege><read/></privilege></current-user-privilege-set></prop><status>HTTP/1.1 200 OK</status></propstat>
+    <propstat><prop><calendar-color xmlns="http://apple.com/ns/ical/"/><supported-calendar-component-set xmlns="urn:ietf:params:xml:ns:caldav"/></prop><status>HTTP/1.1 404 Not Found</status></propstat>
+  </response>
+</multistatus>"##;
+
+    #[test]
+    fn reads_a_feed_of_many_events_each_by_its_uid() {
+        let feed = "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nX-WR-CALNAME:Holidays in Hungary\r\n\
+BEGIN:VEVENT\r\nUID:new-year\r\nDTSTART;VALUE=DATE:20270101\r\nDTEND;VALUE=DATE:20270102\r\nSUMMARY:New Year\r\nEND:VEVENT\r\n\
+BEGIN:VEVENT\r\nUID:standup\r\nDTSTART:20261228T090000Z\r\nDTEND:20261228T091500Z\r\nRRULE:FREQ=DAILY\r\nSUMMARY:Stand-up\r\nEND:VEVENT\r\n\
+END:VCALENDAR\r\n";
+        assert_eq!(feed_name(feed).as_deref(), Some("Holidays in Hungary"));
+        let events = feed_events("subscribed:x", feed, utc("2026-12-28T00:00:00Z"), utc("2027-01-04T00:00:00Z"));
+        let new_year = events.iter().find(|event| event.title == "New Year").expect("New Year");
+        assert!(new_year.all_day && new_year.repeat == Repeat::Never && new_year.id == "subscribed:x#new-year");
+        let standups: Vec<_> = events.iter().filter(|event| event.title == "Stand-up").collect();
+        assert_eq!(standups.len(), 7);
+        assert!(standups.iter().all(|event| event.repeat == Repeat::Daily && event.id == "subscribed:x#standup"));
+    }
+
+    #[test]
+    fn sends_only_the_calendars_changes_and_reads_refusals() {
+        let home = Calendar { id: "x".into(), name: "Home & Co".into(), color: Some(0x4F9AE0), writable: true };
+        assert_eq!(
+            calendar_props(None, &home),
+            "<d:displayname>Home &amp; Co</d:displayname><a:calendar-color>#4F9AE0FF</a:calendar-color>"
+        );
+        let renamed = Calendar { name: "Work".into(), ..home.clone() };
+        assert_eq!(calendar_props(Some(&home), &renamed), "<d:displayname>Work</d:displayname>");
+        assert_eq!(calendar_props(Some(&home), &home), "");
+        let answer = |status: &str| {
+            format!(
+                r#"<multistatus xmlns="DAV:"><response><href>/c/</href><propstat><prop><displayname/></prop><status>{status}</status></propstat></response></multistatus>"#
+            )
+        };
+        assert_eq!(refusal(&answer("HTTP/1.1 200 OK")), None);
+        assert_eq!(refusal(&answer("HTTP/1.1 403 Forbidden")), Some("HTTP/1.1 403 Forbidden".into()));
+        let google =
+            Url::parse("https://apidata.googleusercontent.com/caldav/v2/abc%40group.calendar.google.com/events/")
+                .unwrap();
+        assert_eq!(google_id(&google).as_deref(), Some("abc%40group.calendar.google.com"));
+        assert_eq!(google_id(&Url::parse("https://caldav.icloud.com/1/calendars/home/").unwrap()), None);
+    }
+
+    #[test]
+    fn lists_event_calendars_only() {
+        let base = Url::parse("https://p42-caldav.icloud.com/1234/calendars/").unwrap();
+        let found = calendars(&base, HOME).unwrap();
+        assert_eq!(
+            found,
+            [
+                Calendar {
+                    id: "https://p42-caldav.icloud.com/1234/calendars/home/".into(),
+                    name: "Home".into(),
+                    color: Some(0x34AADC),
+                    writable: true,
+                },
+                Calendar {
+                    id: "https://p42-caldav.icloud.com/1234/calendars/work%20%26%20travel/".into(),
+                    name: "Work & travel".into(),
+                    color: None,
+                    writable: false,
+                },
+            ]
+        );
+        assert_eq!(members(HOME).unwrap(), Vec::<String>::new());
+        assert_eq!(hrefs_xml(&["/a&b.ics".into()]), "<d:href>/a&amp;b.ics</d:href>");
+    }
+
+    const WEEKLY: &str = "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:test\r\n\
+BEGIN:VEVENT\r\nUID:standup\r\nDTSTAMP:20261101T000000Z\r\n\
+DTSTART;TZID=Europe/Budapest:20261102T093000\r\nDTEND;TZID=Europe/Budapest:20261102T094500\r\n\
+RRULE:FREQ=WEEKLY;BYDAY=MO,WE\r\nEXDATE;TZID=Europe/Budapest:20261202T093000\r\n\
+SUMMARY:Stand-up\r\nLOCATION:Room 4\r\nEND:VEVENT\r\n\
+BEGIN:VEVENT\r\nUID:standup\r\nDTSTAMP:20261101T000000Z\r\nRECURRENCE-ID;TZID=Europe/Budapest:20261130T093000\r\n\
+DTSTART;TZID=Europe/Budapest:20261130T110000\r\nDTEND;TZID=Europe/Budapest:20261130T111500\r\nSUMMARY:Stand-up (moved)\r\nEND:VEVENT\r\n\
+END:VCALENDAR\r\n";
+
+    const HOLIDAY: &str = "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:test\r\nBEGIN:VEVENT\r\nUID:holiday\r\n\
+DTSTAMP:20261101T000000Z\r\nDTSTART;VALUE=DATE:20261203\r\nDTEND;VALUE=DATE:20261204\r\nSUMMARY:Holiday\r\n\
+END:VEVENT\r\nEND:VCALENDAR\r\n";
+
+    fn utc(text: &str) -> i64 {
+        DateTime::parse_from_rfc3339(text).unwrap().timestamp()
+    }
+
+    #[test]
+    fn expands_recurrences_within_the_range() {
+        let (start, end) = (utc("2026-11-30T00:00:00+01:00"), utc("2026-12-07T00:00:00+01:00"));
+        let events = occurrences("home", "/w.ics", "", WEEKLY, start, end);
+        let mut found: Vec<(i64, i64, &str, bool)> =
+            events.iter().map(|event| (event.start, event.end, event.title.as_str(), event.all_day)).collect();
+        found.sort();
+        assert_eq!(
+            found,
+            [(utc("2026-11-30T11:00:00+01:00"), utc("2026-11-30T11:15:00+01:00"), "Stand-up (moved)", false)]
+        );
+
+        let holiday = occurrences("home", "/h.ics", "", HOLIDAY, start, end);
+        assert_eq!(holiday.len(), 1);
+        let day = Local.timestamp_opt(holiday[0].start, 0).unwrap();
+        assert_eq!((day.format("%Y-%m-%d %H:%M").to_string(), holiday[0].all_day), ("2026-12-03 00:00".into(), true));
+        assert_eq!(holiday[0].end - holiday[0].start, 86_400);
+        assert!(occurrences("home", "/h.ics", "", HOLIDAY, end, end + 86_400).is_empty());
+    }
+
+    #[test]
+    fn reads_who_comes_the_notes_and_the_meeting_link() {
+        let meeting = "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:test\r\nBEGIN:VEVENT\r\nUID:review\r\n\
+DTSTAMP:20261101T000000Z\r\nDTSTART:20261201T090000Z\r\nDTEND:20261201T100000Z\r\nSUMMARY:Review\r\n\
+ORGANIZER;CN=Ada Weber:mailto:ada@example.com\r\n\
+ATTENDEE;CN=Bob;PARTSTAT=ACCEPTED:MAILTO:bob@example.org\r\nATTENDEE;PARTSTAT=DECLINED:mailto:cy@example.org\r\n\
+ATTENDEE:mailto:dee@example.org\r\n\
+DESCRIPTION:Slides: https://example.com/s\\nJoin: https://teams.microsoft.com/l/meetup-join/1\r\n\
+END:VEVENT\r\nEND:VCALENDAR\r\n";
+        let found = occurrences("work", "https://dav/work/review.ics", "", meeting, 0, i64::MAX);
+        let [event] = found.as_slice() else { panic!("one event: {found:?}") };
+        let person = |name: &str, address: &str| Mailbox { name: name.into(), address: address.into() };
+        assert_eq!((event.id.as_str(), event.repeats()), ("https://dav/work/review.ics", false));
+        assert_eq!(event.organizer, Some(person("Ada Weber", "ada@example.com")));
+        assert_eq!(
+            event.attendees,
+            [
+                Attendee { mailbox: person("Bob", "bob@example.org"), reply: Reply::Accepted },
+                Attendee { mailbox: person("", "cy@example.org"), reply: Reply::Declined },
+                Attendee { mailbox: person("", "dee@example.org"), reply: Reply::Waiting },
+            ]
+        );
+        assert_eq!(event.notes, "Slides: https://example.com/s\nJoin: https://teams.microsoft.com/l/meetup-join/1");
+        assert_eq!(event.join.as_deref(), Some("https://teams.microsoft.com/l/meetup-join/1"));
+        let (start, end) = (utc("2026-11-30T00:00:00+01:00"), utc("2026-12-07T00:00:00+01:00"));
+        assert!(occurrences("home", "/w.ics", "", WEEKLY, start, end).iter().all(|event| event.repeats()));
+    }
+
+    #[test]
+    fn reads_an_invitation_and_answers_only_for_me() {
+        let text = "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:test\r\nMETHOD:REQUEST\r\nBEGIN:VEVENT\r\nUID:plan-1\r\n\
+DTSTAMP:20261201T000000Z\r\nSEQUENCE:1\r\nDTSTART:20261202T150000Z\r\nDTEND:20261202T160000Z\r\nSUMMARY:Planning\r\n\
+DESCRIPTION:Long notes\r\nORGANIZER;CN=Ann:mailto:ann@example.com\r\n\
+ATTENDEE;CN=Me;PARTSTAT=NEEDS-ACTION;RSVP=TRUE:mailto:ME@example.com\r\n\
+ATTENDEE;PARTSTAT=ACCEPTED:mailto:bob@example.com\r\n\
+BEGIN:VALARM\r\nACTION:DISPLAY\r\nTRIGGER:-PT15M\r\nEND:VALARM\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n";
+        let found = invitation(text).unwrap();
+        assert_eq!(
+            (found.method.as_str(), found.uid.as_str(), found.event.title.as_str()),
+            ("REQUEST", "plan-1", "Planning")
+        );
+        assert_eq!(found.event.organizer.unwrap().address, "ann@example.com");
+        let me = Mailbox { name: "Me".into(), address: "me@example.com".into() };
+        let reply = reply_text(text, Reply::Tentative, &me).unwrap();
+        assert!(reply.contains("METHOD:REPLY") && reply.contains("PARTSTAT=TENTATIVE"), "{reply}");
+        for gone in ["bob@example.com", "Long notes", "VALARM", "RSVP", "NEEDS-ACTION"] {
+            assert!(!reply.contains(gone), "{gone} in {reply}");
+        }
+        let kept = answered_copy(text, Reply::Accepted, &me).unwrap().to_string();
+        assert!(
+            !kept.contains("METHOD")
+                && kept.contains("bob@example.com")
+                && kept.contains("PARTSTAT=ACCEPTED:mailto:ME"),
+            "{kept}"
+        );
+        let other = Mailbox { name: String::new(), address: "alias@example.com".into() };
+        assert!(
+            reply_text(text, Reply::Declined, &other).unwrap().contains("PARTSTAT=DECLINED:mailto:alias@example.com")
+        );
+    }
+
+    #[test]
+    fn reads_and_writes_the_reminder() {
+        let text = "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:test\r\nBEGIN:VEVENT\r\nUID:dentist\r\n\
+DTSTART:20261202T150000Z\r\nDURATION:PT1H\r\nSUMMARY:Dentist\r\n\
+BEGIN:VALARM\r\nACTION:DISPLAY\r\nTRIGGER:-PT15M\r\nDESCRIPTION:Reminder\r\nEND:VALARM\r\n\
+BEGIN:VALARM\r\nACTION:EMAIL\r\nTRIGGER:-P1D\r\nEND:VALARM\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n";
+        let read = |text: &str| occurrences("home", "/d.ics", "2", text, 0, i64::MAX).remove(0);
+        let original = read(text);
+        assert_eq!(original.reminder, Some(15));
+        for (reminder, trigger) in [(Some(60), Some("TRIGGER:-PT1H")), (None, None)] {
+            let mut ical = ICalendar::parse(text).unwrap();
+            let event = CalendarEvent { reminder, ..original.clone() };
+            change(&mut ical, Some(&original), &event, false, None).unwrap();
+            let written = ical.to_string();
+            assert_eq!(written.matches("BEGIN:VALARM").count(), usize::from(reminder.is_some()), "{written}");
+            assert!(trigger.is_none_or(|trigger| written.contains(trigger)), "{written}");
+            assert_eq!(read(&written).reminder, reminder);
+        }
+    }
+
+    #[test]
+    fn writes_the_edited_fields_and_keeps_the_rest() {
+        let text = "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:test\r\nBEGIN:VEVENT\r\nUID:dentist\r\n\
+DTSTAMP:20261101T000000Z\r\nSEQUENCE:2\r\nDTSTART;TZID=Europe/Budapest:20261202T160000\r\nDURATION:PT1H\r\n\
+SUMMARY:Dentist\r\nLOCATION:Main Street 12\r\nX-APPLE-TRAVEL-ADVISORY-BEHAVIOR:AUTOMATIC\r\n\
+BEGIN:VALARM\r\nACTION:DISPLAY\r\nTRIGGER:-PT15M\r\nDESCRIPTION:Reminder\r\nEND:VALARM\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n";
+        let read = |text: &str| occurrences("home", "/d.ics", "2", text, 0, i64::MAX);
+        let original = read(text).remove(0);
+        assert_eq!((original.start, original.end - original.start), (utc("2026-12-02T16:00:00+01:00"), 3600));
+        let mut event = CalendarEvent { title: "Dentist, again".into(), ..original.clone() };
+        let mut ical = ICalendar::parse(text).unwrap();
+        change(&mut ical, Some(&original), &event, false, None).unwrap();
+        let written = ical.to_string();
+        for kept in ["DTSTART;TZID=Europe/Budapest:20261202T160000", "DURATION:PT1H", "LOCATION:Main Street 12"] {
+            assert!(written.contains(kept), "{kept} in {written}");
+        }
+
+        event.location.clear();
+        event.notes = "Bring the card".into();
+        (event.start, event.end) = (event.start + 3600, event.end + 7200);
+        let mut ical = ICalendar::parse(text).unwrap();
+        change(&mut ical, Some(&original), &event, false, None).unwrap();
+        let written = ical.to_string();
+        for kept in ["UID:dentist", "X-APPLE-TRAVEL-ADVISORY-BEHAVIOR:AUTOMATIC", "TRIGGER:-PT15M", "SEQUENCE:3"] {
+            assert!(written.contains(kept), "{kept} in {written}");
+        }
+        assert!(!written.contains("LOCATION") && !written.contains("DURATION"), "{written}");
+        let again = read(&written).remove(0);
+        assert_eq!(
+            (again.title.as_str(), again.location.as_str(), again.notes.as_str(), again.start, again.end),
+            ("Dentist, again", "", "Bring the card", event.start, event.end)
+        );
+
+        let day = Local
+            .from_local_datetime(&chrono::NaiveDate::from_ymd_opt(2026, 12, 3).unwrap().and_hms_opt(0, 0, 0).unwrap());
+        let start = day.unwrap().timestamp();
+        let trip = CalendarEvent { title: "Trip".into(), all_day: true, start, end: start + 2 * 86_400, ..event };
+        let mut ical = new_calendar("trip").unwrap();
+        change(&mut ical, None, &trip, false, None).unwrap();
+        let written = ical.to_string();
+        assert!(written.contains("DTSTART;VALUE=DATE:20261203\r\n") && written.contains("UID:trip"), "{written}");
+        let again = read(&written).remove(0);
+        assert_eq!((again.start, again.end, again.all_day), (trip.start, trip.end, true));
+    }
+
+    fn week(text: &str, monday: &str) -> Vec<(i64, i64, String)> {
+        let start = utc(&format!("{monday}T00:00:00+01:00"));
+        let mut found: Vec<_> = occurrences("home", "/w.ics", "", text, start, start + 7 * 86_400)
+            .into_iter()
+            .map(|event| (event.start, event.end, event.title))
+            .collect();
+        found.sort();
+        found
+    }
+
+    fn written(text: &str, change: impl FnOnce(&mut ICalendar)) -> String {
+        let mut ical = ICalendar::parse(text).unwrap();
+        change(&mut ical);
+        ical.to_string()
+    }
+
+    #[test]
+    fn reads_the_plain_rules_only() {
+        let read = |rule: &str| {
+            let text = WEEKLY.replace("FREQ=WEEKLY;BYDAY=MO,WE", rule);
+            occurrences("home", "/w.ics", "", &text, 0, i64::MAX).remove(0).repeat
+        };
+        assert_eq!(read("FREQ=WEEKLY;BYDAY=MO,WE"), Repeat::Other);
+        assert_eq!(read("FREQ=WEEKLY;BYDAY=MO"), Repeat::Weekly);
+        assert_eq!(read("FREQ=DAILY;BYDAY=MO,TU,WE,TH,FR"), Repeat::Weekdays);
+        assert_eq!(read("FREQ=MONTHLY;BYMONTHDAY=2"), Repeat::Monthly);
+        assert_eq!(read("FREQ=WEEKLY;INTERVAL=2"), Repeat::Other);
+        assert_eq!(read("FREQ=DAILY;COUNT=3"), Repeat::Other);
+    }
+
+    #[test]
+    fn changes_one_event_of_a_series_or_all() {
+        let zone = Some("Europe/Budapest");
+        let wednesday = occurrences(
+            "home",
+            "/w.ics",
+            "",
+            WEEKLY,
+            utc("2026-11-25T00:00:00+01:00"),
+            utc("2026-11-26T00:00:00+01:00"),
+        )
+        .remove(0);
+        let longer = CalendarEvent { title: "Planning".into(), end: wednesday.end + 900, ..wednesday.clone() };
+        let text = written(WEEKLY, |ical| change(ical, Some(&wednesday), &longer, false, zone).unwrap());
+        assert!(text.contains("RECURRENCE-ID;TZID=Europe/Budapest:20261125T093000"), "{text}");
+        let (monday, ten) = (utc("2026-11-23T09:30:00+01:00"), utc("2026-11-25T10:00:00+01:00"));
+        assert_eq!(
+            week(&text, "2026-11-23"),
+            [(monday, monday + 900, "Stand-up".into()), (wednesday.start, ten, "Planning".into())]
+        );
+
+        // The one already moved is changed where it is.
+        let moved = occurrences(
+            "home",
+            "/w.ics",
+            "",
+            WEEKLY,
+            utc("2026-11-30T00:00:00+01:00"),
+            utc("2026-12-01T00:00:00+01:00"),
+        )
+        .remove(0);
+        let renamed = CalendarEvent { title: "Retro".into(), ..moved.clone() };
+        let text = written(WEEKLY, |ical| change(ical, Some(&moved), &renamed, false, zone).unwrap());
+        assert_eq!(text.matches("BEGIN:VEVENT").count(), 2, "{text}");
+        assert_eq!(week(&text, "2026-11-30"), [(moved.start, moved.end, "Retro".into())]);
+
+        // All of them: a new title everywhere; a new time moves the series and drops what was changed one by one.
+        let retro = CalendarEvent { title: "Retro".into(), ..wednesday.clone() };
+        let text = written(WEEKLY, |ical| change(ical, Some(&wednesday), &retro, true, zone).unwrap());
+        assert_eq!(week(&text, "2026-11-30"), [(moved.start, moved.end, "Retro".into())]);
+        let later = CalendarEvent { start: wednesday.start + 3600, end: wednesday.end + 3600, ..wednesday.clone() };
+        let text = written(WEEKLY, |ical| change(ical, Some(&wednesday), &later, true, zone).unwrap());
+        assert!(text.contains("DTSTART;TZID=Europe/Budapest:20261102T103000"), "{text}");
+        assert!(text.contains("RRULE:FREQ=WEEKLY;BYDAY=MO,WE") && !text.contains("EXDATE"), "{text}");
+        let (monday, wednesday) = (utc("2026-11-30T10:30:00+01:00"), utc("2026-12-02T10:30:00+01:00"));
+        assert_eq!(
+            week(&text, "2026-11-30"),
+            [(monday, monday + 900, "Stand-up".into()), (wednesday, wednesday + 900, "Stand-up".into())]
+        );
+        // A plain rule picked takes the weekday of the new start.
+        let weekly = CalendarEvent { repeat: Repeat::Weekly, ..later };
+        let text = written(WEEKLY, |ical| change(ical, Some(&longer), &weekly, true, zone).unwrap());
+        assert!(text.contains("RRULE:FREQ=WEEKLY\r\n"), "{text}");
+    }
+
+    #[test]
+    fn leaves_one_event_out_of_its_series() {
+        let read = |text: &str, day: &str| {
+            let start = utc(&format!("{day}T00:00:00+01:00"));
+            occurrences("home", "/w.ics", "", text, start, start + 86_400).remove(0)
+        };
+        let wednesday = read(WEEKLY, "2026-11-25");
+        let text = written(WEEKLY, |ical| skip(ical, wednesday.start).unwrap());
+        assert!(text.contains("EXDATE;TZID=Europe/Budapest:20261125T093000"), "{text}");
+        assert_eq!(week(&text, "2026-11-23").len(), 1);
+        let moved = read(WEEKLY, "2026-11-30");
+        let text = written(WEEKLY, |ical| skip(ical, moved.start).unwrap());
+        assert!(!text.contains("moved") && week(&text, "2026-11-30").is_empty(), "{text}");
+        assert!(written(WEEKLY, |ical| assert!(skip(ical, wednesday.start + 60).is_err())).contains("Stand-up"));
+    }
+
+    #[test]
+    fn writes_a_new_series_in_the_local_zone() {
+        let start = utc("2026-12-07T09:00:00+01:00");
+        let event = CalendarEvent {
+            title: "Gym".into(),
+            start,
+            end: start + 3600,
+            repeat: Repeat::Weekly,
+            ..Default::default()
+        };
+        let mut ical = new_calendar("gym").unwrap();
+        change(&mut ical, None, &event, false, Some("Europe/Budapest")).unwrap();
+        let text = ical.to_string();
+        for part in ["RRULE:FREQ=WEEKLY", "DTSTART;TZID=Europe/Budapest:20261207T090000", "BEGIN:VTIMEZONE"] {
+            assert!(text.contains(part), "{part} in {text}");
+        }
+        // Summer time keeps the hour.
+        let june = occurrences(
+            "home",
+            "/g.ics",
+            "",
+            &text,
+            utc("2027-06-07T00:00:00+02:00"),
+            utc("2027-06-08T00:00:00+02:00"),
+        );
+        assert_eq!((june[0].start, june[0].repeat), (utc("2027-06-07T09:00:00+02:00"), Repeat::Weekly));
+    }
+
+    #[test]
+    fn reads_cards_and_skips_groups() {
+        let person = "BEGIN:VCARD\r\nVERSION:3.0\r\nN:Kovács;Nina;;;\r\nFN:Nina Kovács\r\nORG:Wide World Importers;\r\n\
+EMAIL;TYPE=INTERNET:nina@example.com\r\nTEL;TYPE=CELL:+36 30 123 4567\r\nEND:VCARD\r\n";
+        let group = "BEGIN:VCARD\r\nVERSION:3.0\r\nFN:Family\r\nX-ADDRESSBOOKSERVER-KIND:group\r\nEND:VCARD\r\n";
+        let unnamed = "BEGIN:VCARD\r\nVERSION:4.0\r\nTEL;VALUE=uri:tel:+1-555-0100\r\nEND:VCARD\r\n";
+        assert_eq!(
+            contact("a".into(), person),
+            Some(Contact {
+                id: "a".into(),
+                name: "Nina Kovács".into(),
+                organization: "Wide World Importers".into(),
+                emails: vec!["nina@example.com".into()],
+                phones: vec!["+36 30 123 4567".into()],
+            })
+        );
+        assert_eq!(contact("b".into(), group), None);
+        assert_eq!(contact("c".into(), unnamed).map(|contact| contact.name), Some("+1-555-0100".into()));
+    }
+}

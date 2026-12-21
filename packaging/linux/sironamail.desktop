@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Sirona Mail
+Comment=Mail, calendar and contacts
+Exec=sironamail %u
+MimeType=x-scheme-handler/mailto;
+Icon=sirona-mail
+Terminal=false
+Categories=Network;Email;Calendar;ContactManagement;
+StartupWMClass=sironamail

@@ -1,0 +1,394 @@
+use std::cell::Cell;
+use std::rc::Rc;
+use std::sync::Arc;
+use std::time::{Duration, Instant};
+
+use gpui_kit::assets::IconName;
+use gpui_kit::component::button::Button;
+use gpui_kit::component::menu::ContextMenuExt;
+use gpui_kit::component::scroll::ScrollableElement;
+use gpui_kit::component::tooltip::Tooltip;
+use gpui_kit::component::{ActiveTheme, Icon, Sizable, h_flex, v_flex};
+use gpui_kit::prelude::FluentBuilder;
+use gpui_kit::*;
+use image::{Frame, RgbaImage};
+use sm_html::{Link, Options};
+
+use crate::{MailWindow, placeholder};
+
+pub type BodyKey = (usize, String, String);
+
+actions!(message, [Copy, SelectAll]);
+
+#[derive(Clone, PartialEq)]
+pub struct Spec {
+    key: BodyKey,
+    width: u32,
+    scale: f32,
+    dark: bool,
+    remote: bool,
+}
+
+pub struct HtmlPage {
+    spec: Spec,
+    width: f32,
+    height: f32,
+    tiles: Vec<(Arc<RenderImage>, f32)>,
+    links: Vec<Link>,
+    text: sm_html::Text,
+    blocked: bool,
+}
+
+#[derive(Default)]
+pub struct HtmlState {
+    page: Option<HtmlPage>,
+    wanted: Option<Spec>,
+    task: Option<Task<()>>,
+    width: Rc<Cell<f32>>,
+    remote: std::collections::HashSet<BodyKey>,
+    pub scroll: ScrollHandle,
+    pub target: Cell<Option<f32>>,
+    pub restore: Cell<Option<f32>>,
+    tick: Cell<Option<Instant>>,
+    speed: Cell<f32>,
+    selection: Option<(usize, usize)>,
+    origin: Rc<Cell<Point<Pixels>>>,
+}
+
+fn prepare(spec: Spec, page: sm_html::Page) -> HtmlPage {
+    let tiles = page
+        .tiles
+        .into_iter()
+        .filter_map(|tile| {
+            let mut bgra = tile.rgba;
+            bgra.as_chunks_mut::<4>().0.iter_mut().for_each(|pixel| pixel.swap(0, 2));
+            let image = RgbaImage::from_raw(page.width, tile.height, bgra)?;
+            Some((Arc::new(RenderImage::new(vec![Frame::new(image)])), tile.height as f32 / page.scale))
+        })
+        .collect();
+    HtmlPage {
+        width: page.width as f32 / page.scale,
+        height: page.height as f32 / page.scale,
+        spec,
+        tiles,
+        links: page.links,
+        text: page.text,
+        blocked: page.blocked,
+    }
+}
+
+// A critically damped spring: eases in and out, and notches in a row run into one glide.
+const STIFFNESS: f32 = 22.;
+
+// One frame of the spring, in small steps so a slow frame stays steady.
+fn spring(mut at: f32, mut speed: f32, target: f32, elapsed: f32) -> (f32, f32) {
+    let steps = (elapsed / 0.004).ceil().max(1.);
+    let dt = elapsed / steps;
+    for _ in 0..steps as u32 {
+        speed += (STIFFNESS * STIFFNESS * (target - at) - 2. * STIFFNESS * speed) * dt;
+        at += speed * dt;
+    }
+    (at, speed)
+}
+
+impl MailWindow {
+    pub fn scroll_to_top(&self) {
+        self.html.target.set(None);
+        self.html.speed.set(0.);
+        self.html.restore.set(None);
+        self.html.scroll.set_offset(point(px(0.), px(0.)));
+    }
+
+    fn wheel(&mut self, event: &ScrollEvent, window: &mut Window, cx: &mut Context<Self>) {
+        let ScrollDelta::Lines(lines) = event.delta else {
+            self.html.target.set(None);
+            self.html.speed.set(0.);
+            return;
+        };
+        if cx.reduce_motion() {
+            return;
+        }
+        let max = f32::from(self.html.scroll.max_offset().y);
+        let from = self.html.target.get().unwrap_or_else(|| f32::from(self.html.scroll.offset().y));
+        self.html.target.set(Some((from + lines.y * f32::from(window.line_height())).clamp(-max, 0.)));
+        cx.stop_propagation();
+        cx.notify();
+    }
+
+    pub fn step_scroll(&self, window: &Window) {
+        let Some(target) = self.html.target.get() else { return };
+        let now = Instant::now();
+        let elapsed = self.html.tick.replace(Some(now)).map_or(1. / 60., |last| (now - last).as_secs_f32()).min(0.05);
+        let offset = self.html.scroll.offset();
+        let (next, speed) = spring(f32::from(offset.y), self.html.speed.get(), target, elapsed);
+        let done = (target - next).abs() < 0.5 && speed.abs() < 20.;
+        self.html.scroll.set_offset(point(offset.x, px(if done { target } else { next })));
+        self.html.speed.set(if done { 0. } else { speed });
+        if done {
+            self.html.target.set(None);
+            self.html.tick.set(None);
+        } else {
+            window.request_animation_frame();
+        }
+    }
+
+    pub fn smooth_scroll(&self, content: impl IntoElement, cx: &mut Context<Self>) -> impl IntoElement {
+        let wheel = cx.listener(|this, event: &ScrollEvent, window, cx| this.wheel(event, window, cx));
+        div()
+            .relative()
+            .size_full()
+            .child(
+                div()
+                    .id("message-scroll")
+                    .size_full()
+                    .overflow_y_scroll()
+                    .track_scroll(&self.html.scroll)
+                    .child(div().w_full().on_scroll(wheel).child(content)),
+            )
+            .vertical_scrollbar(&self.html.scroll)
+    }
+
+    fn forced_light(&self, cx: &App) -> bool {
+        self.settings.light_mail && cx.theme().is_dark()
+    }
+
+    fn open_key(&self) -> Option<BodyKey> {
+        let (folder, message) = self.shown()?;
+        let key = (self.selected.0, folder, message.id);
+        self.bodies.contains_key(&key).then_some(key)
+    }
+
+    pub fn mail_shown(&self) -> bool {
+        self.open_key().is_some_and(|key| self.html.page.as_ref().is_some_and(|page| page.spec.key == key))
+    }
+
+    pub fn sync_html(&mut self, window: &Window, cx: &mut Context<Self>) {
+        let Some(key) = self.open_key().filter(|_| self.view == crate::View::Mail) else { return };
+        let width = self.html.width.get().round() as u32;
+        if width < 80 {
+            return;
+        }
+        let spec = Spec {
+            remote: self.settings.show_pictures || self.html.remote.contains(&key),
+            key,
+            width,
+            scale: window.scale_factor(),
+            dark: cx.theme().is_dark() && !self.settings.light_mail,
+        };
+        if self.html.wanted.as_ref() == Some(&spec) {
+            return;
+        }
+        let Some(body) = self.bodies.get(&spec.key) else { return };
+        let html = body.html.clone().unwrap_or_else(|| {
+            let theme = cx.theme();
+            let css = |color: Hsla| {
+                format!("hsla({}, {}%, {}%, {})", color.h * 360., color.s * 100., color.l * 100., color.a)
+            };
+            let (color, background) = match self.forced_light(cx) {
+                true => (css(black()), css(white())),
+                false => (css(theme.foreground), css(theme.background)),
+            };
+            sm_html::plain(&body.text, &theme.font_family, &color, &background)
+        });
+        self.html.wanted = Some(spec.clone());
+        let resizing = self.html.page.as_ref().is_some_and(|page| page.spec.key == spec.key);
+        self.html.task = Some(cx.spawn(async move |this, cx| {
+            if resizing {
+                cx.background_executor().timer(Duration::from_millis(150)).await;
+            }
+            let options = Options { width: spec.width as f32, scale: spec.scale, dark: spec.dark, remote: spec.remote };
+            let (page, loading) = cx
+                .background_spawn(async move {
+                    let page = sm_html::render(&html, &options);
+                    let loading = page.loading;
+                    (prepare(spec, page), loading)
+                })
+                .await;
+            let _ = this.update(cx, |this, cx| {
+                let first = this.html.page.as_ref().is_none_or(|old| old.spec.key != page.spec.key);
+                if first {
+                    this.html.selection = None;
+                }
+                if let Some(old) = this.html.page.replace(page) {
+                    old.tiles.into_iter().for_each(|(image, _)| cx.drop_image(image, None));
+                }
+                if first {
+                    if let Some(y) = this.html.restore.take() {
+                        this.html.scroll.set_offset(point(px(0.), px(y)));
+                    }
+                    this.schedule_read(cx);
+                }
+                cx.notify();
+            });
+            if let Some(drawn) = loading {
+                cx.background_executor().timer(Duration::from_millis(400)).await;
+                cx.background_spawn(async move { sm_html::wait_for_pictures(drawn, Duration::from_secs(20)) }).await;
+                let _ = this.update(cx, |this, cx| {
+                    this.html.wanted = None;
+                    cx.notify();
+                });
+            }
+        }));
+    }
+
+    fn caret(&self, position: Point<Pixels>) -> Option<usize> {
+        let at = position - self.html.origin.get();
+        Some(self.html.page.as_ref()?.text.caret(f32::from(at.x), f32::from(at.y)))
+    }
+
+    fn word(&self, position: Point<Pixels>) -> Option<(usize, usize)> {
+        let at = position - self.html.origin.get();
+        Some(self.html.page.as_ref()?.text.word(f32::from(at.x), f32::from(at.y)))
+    }
+
+    fn copy(&mut self, _: &Copy, _: &mut Window, cx: &mut Context<Self>) {
+        let Some(((from, to), page)) = self.html.selection.zip(self.html.page.as_ref()) else { return };
+        let text = page.text.selected(from, to);
+        if !text.is_empty() {
+            cx.write_to_clipboard(ClipboardItem::new_string(text));
+        }
+    }
+
+    fn select_all(&mut self, _: &SelectAll, _: &mut Window, cx: &mut Context<Self>) {
+        self.html.selection = self.html.page.as_ref().map(|page| (0, page.text.glyphs.len()));
+        cx.notify();
+    }
+
+    fn page_view(&self, page: &HtmlPage, cx: &mut Context<Self>) -> Div {
+        let tiles = page.tiles.iter().map(|(image, height)| img(image.clone()).w(px(page.width)).h(px(*height)));
+        let shade = cx.theme().selection.opacity(0.5);
+        let marks = self.html.selection.map(|(from, to)| page.text.marks(from, to)).unwrap_or_default();
+        let marks = marks.into_iter().map(move |mark| {
+            div().absolute().left(px(mark.x)).top(px(mark.y)).w(px(mark.width)).h(px(mark.height)).bg(shade)
+        });
+        let origin = self.html.origin.clone();
+        let links = page.links.iter().enumerate().map(|(index, link)| {
+            let (url, tip) = (link.url.clone(), SharedString::from(link.url.clone()));
+            div()
+                .id(("link", index))
+                .absolute()
+                .left(px(link.x))
+                .top(px(link.y))
+                .w(px(link.width))
+                .h(px(link.height))
+                .cursor_pointer()
+                .tooltip(move |window, cx| Tooltip::new(tip.clone()).build(window, cx))
+                .on_click(cx.listener(move |this, _, _, cx| {
+                    if this.html.selection.is_none_or(|(from, to)| from == to) {
+                        cx.open_url(&url);
+                    }
+                }))
+        });
+        div()
+            .relative()
+            .flex_none()
+            .w(px(page.width))
+            .h(px(page.height))
+            .cursor(CursorStyle::IBeam)
+            .on_mouse_down(
+                MouseButton::Left,
+                cx.listener(|this, event: &MouseDownEvent, window, cx| {
+                    this.html.selection = match event.click_count {
+                        2 => this.word(event.position),
+                        _ => this.caret(event.position).map(|caret| (caret, caret)),
+                    };
+                    window.focus(&this.reading, cx);
+                    cx.notify();
+                }),
+            )
+            .on_mouse_move(cx.listener(|this, event: &MouseMoveEvent, _, cx| {
+                let Some((anchor, _)) = this.html.selection.filter(|_| event.pressed_button == Some(MouseButton::Left))
+                else {
+                    return;
+                };
+                if let Some(caret) = this.caret(event.position) {
+                    this.html.selection = Some((anchor, caret));
+                    cx.notify();
+                }
+            }))
+            .child(canvas(move |bounds, _, _| origin.set(bounds.origin), |_, _, _, _| {}).absolute().size_full())
+            .child(v_flex().children(tiles))
+            .children(marks)
+            .children(links)
+    }
+
+    pub fn html_body(&self, key: BodyKey, cx: &mut Context<Self>) -> impl IntoElement {
+        let theme = cx.theme();
+        let (muted, panel) = (theme.muted_foreground, theme.muted);
+        let page = self.html.page.as_ref().filter(|page| page.spec.key == key);
+        let banner = page.filter(|page| page.blocked && !page.spec.remote).map(|_| {
+            h_flex()
+                .flex_none()
+                .gap_2()
+                .px_3()
+                .py_2()
+                .mb_2()
+                .rounded(theme.radius)
+                .bg(panel)
+                .text_xs()
+                .text_color(muted)
+                .child(Icon::new(IconName::ImageOff).small())
+                .child(div().flex_1().child("Pictures from the internet are hidden to protect your privacy."))
+                .child(Button::new("show-pictures").small().label("Show pictures").on_click(cx.listener(
+                    move |this, _, _, cx| {
+                        this.html.remote.insert(key.clone());
+                        cx.notify();
+                    },
+                )))
+        });
+        let content = match page {
+            Some(page) => self.page_view(page, cx).into_any_element(),
+            None => placeholder(IconName::Mail, "Loading…", muted).into_any_element(),
+        };
+        let measured = self.html.width.clone();
+        let entity = cx.entity().downgrade();
+        let measure = canvas(
+            move |bounds, _, cx| {
+                let width = f32::from(bounds.size.width);
+                if (measured.get() - width).abs() >= 1. {
+                    measured.set(width);
+                    cx.defer(move |cx| {
+                        let _ = entity.update(cx, |_, cx| cx.notify());
+                    });
+                }
+            },
+            |_, _, _, _| {},
+        );
+        let (mail, reading) = (cx.entity().downgrade(), self.reading.clone());
+        let light = self.forced_light(cx);
+        div()
+            .id("message")
+            .relative()
+            .flex_1()
+            .min_h_0()
+            .w_full()
+            .key_context("Message")
+            .track_focus(&self.reading)
+            .on_action(cx.listener(Self::copy))
+            .on_action(cx.listener(Self::select_all))
+            // Fill the whole area, not just the mail's height.
+            .when(light, |area| area.bg(white()))
+            .child(measure.absolute().size_full())
+            .child(self.smooth_scroll(v_flex().children(banner).child(content), cx))
+            // Spark Commander's viewer menu.
+            .context_menu(move |menu, _, cx| {
+                let none = mail.read_with(cx, |this, _| this.html.selection.is_none_or(|(from, to)| from == to));
+                menu.action_context(reading.clone()).menu_with_disabled("Copy", Box::new(Copy), none.unwrap_or(true))
+            })
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    #[test]
+    fn the_spring_settles_on_the_target_without_overshoot() {
+        let (mut at, mut speed, mut most) = (0., 0., 0f32);
+        for _ in 0..30 {
+            (at, speed) = super::spring(at, speed, -60., 1. / 60.);
+            most = most.min(at);
+        }
+        assert!((at + 60.).abs() < 0.5 && most >= -60.01, "{at} {most}");
+        let (first, _) = super::spring(0., 0., -60., 1. / 60.);
+        assert!(first > -10., "starts gently: {first}");
+    }
+}

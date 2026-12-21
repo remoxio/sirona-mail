@@ -1,0 +1,6 @@
+[package]
+name = "sm-core"
+description = "Sirona Mail's domain types and backend traits"
+version.workspace = true
+edition.workspace = true
+license.workspace = true

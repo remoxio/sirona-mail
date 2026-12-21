@@ -1,0 +1,176 @@
+# Feature List
+
+What other mail, calendar and contacts apps do, and where Sirona Mail stands. The plan (`PROJECT-PLAN.md`) says how; this file says what and in which order. Update both as features land.
+
+**Who has it:** OL Outlook (new and classic), TB Thunderbird, AP Apple Mail / Calendar / Contacts, GM Gmail and Google Calendar on the web, SP Spark, EM eM Client, FX Fantastical, SH Superhuman.
+**Ours:** Done, Partly (what is missing says so), — (not started).
+**Priority:** P1 expected every day, next up; P2 strong, after P1; P3 later or niche.
+
+## Mail
+
+| Feature | Who has it | Ours | Priority |
+|---|---|---|---|
+| Drafts (autosave, Drafts folder, resume) | all | Done (untested on real servers) | — |
+| Rich text composer (bold, lists, links, inline pictures) | all | — (plain text; §11 open question) | P1 |
+| Own signatures per account and address | all | Done per account, plain text (Gmail's per address when none is set) | — |
+| Recipient suggestions from contacts and sent mail | all | Done (contacts, then everyone in mail read here; no ranking by recent use) | — |
+| Choose the From account and alias in the composer | all | Done (other accounts, own aliases, Gmail send-as) | — |
+| Reply from the address the mail came to; mark answered | OL, TB, AP, EM | Done (IMAP `\Answered` / `$Forwarded`; Outlook marks its own; not shown in the list yet) | — |
+| Spell check while writing | all | Partly (Linux Hunspell dictionaries: own language and English; macOS/Windows not yet) | P2 |
+| Conversation view / threads | OL, GM, AP, SP, TB | — | P1 |
+| Desktop notifications for new mail | all | Done (Inboxes; one summary over three; click opens the message) | — |
+| Unread count on the dock / taskbar icon | all | Done on Linux (Unity launcher entry: KDE, GNOME docks); macOS/Windows not yet | P2 |
+| Default mail app, `mailto:` links | all | Done on Linux (desktop file; a second launch hands the link over); macOS/Windows registration not yet | P2 |
+| List filters: unread, flagged, with attachments, to me | OL, TB, AP, SP, EM | — | P1 |
+| Sorting the list (date, sender, size, subject) | OL, TB, AP, EM | — | P2 |
+| Search across all folders and accounts | all | — (open folder only) | P1 |
+| Search fields (from:, to:, has:attachment, dates) | all | Partly (Gmail's own words) | P2 |
+| Offline search (local index) | TB, AP, EM, OL | — (`tantivy` planned) | P2 |
+| Saved searches / smart folders | TB, AP, OL, EM | — | P3 |
+| Unified inbox (all accounts) | TB, AP, SP, EM | — | P2 |
+| Folder create, rename, move, delete; empty Trash and Junk | all | — | P1 |
+| Read, flag, move, delete, archive, junk with undo | all | Done | — |
+| Offline changes queued | all | Done | — |
+| Message tabs, multi-select, keyboard navigation | OL, TB | Done | — |
+| HTML mail with remote pictures blocked | all | Done | — |
+| Remember "Show pictures" per sender | TB, OL, EM | — | P2 |
+| Snooze (mail comes back later) | GM, OL, AP, SP, EM, SH | — | P2 |
+| Send later | GM, OL, AP, SP, EM, SH | — | P2 |
+| Undo send (hold a few seconds) | GM, OL, AP, SP, SH | — | P2 |
+| Follow-up flags with a date and reminder | OL, AP | — | P3 |
+| Pin and mute a conversation | OL, GM, SP, AP | — | P3 |
+| Categories / tags in colours | OL, TB, EM, GM (labels) | Partly (Gmail labels, not on rows) | P2 |
+| Focused inbox / sorting newsletters apart | OL, GM, SP | — | P3 |
+| Rules and filters (on the server: Sieve, Graph rules, Gmail filters) | all | — | P2 |
+| Automatic replies | OL, GM, EM | Partly (Gmail only) | P2 |
+| Templates and quick parts | OL, TB, GM, SP, EM | — | P3 |
+| Unsubscribe button (`List-Unsubscribe`) | GM, OL, AP, SP | — | P2 |
+| Block a sender | OL, GM, AP, SP | — | P2 |
+| Phishing hints (link text ≠ address, look-alike domains) | TB, OL | — | P2 |
+| Sender pictures (contacts, BIMI) | OL, AP, GM, SP | — | P3 |
+| Importance and read receipts | OL, TB, EM | — | P3 |
+| Print a message | all | — | P2 |
+| Open and save `.eml`; drag mail out | OL, TB, AP, EM | — | P2 |
+| Attachments: preview, drag out, save all | OL, AP, TB, EM | Partly (open and save one) | P2 |
+| Large files as cloud links (OneDrive, Nextcloud) | OL, TB, AP | — | P3 |
+| Message in its own window | OL, TB, AP, EM | — | P3 |
+| Import mbox / PST; export | TB, EM, OL | — | P3 |
+| S/MIME | OL, TB, AP, EM | — | P3 |
+| OpenPGP (Autocrypt) | TB, EM | — | P3 |
+| `winmail.dat` (TNEF) | TB, AP, EM | — | P2 |
+| Translate and summarize | OL, GM, SP, SH | — (needs an AI provider; privacy) | P3 |
+
+## Calendar
+
+| Feature | Who has it | Ours | Priority |
+|---|---|---|---|
+| Event details (time, place, people, notes, links) | all | Done | — |
+| Create, edit, delete events | all | Yes, without invited people; also moving to another calendar | P1 |
+| Repeating events and their exceptions | all | Yes: every day, weekday, week, month or year, changed for one event or all; no end date or custom rules yet (kept as they are) | P1 |
+| Drag to create, move and resize | all | Yes, on the week grid in quarter hours (all-day events not yet) | P1 |
+| Day, work week, month views | all | Partly (week only) | P1 |
+| Agenda / list and year views | OL, GM, TB, FX | — | P2 |
+| Mini month in the side pane | OL, TB, AP | — | P2 |
+| Show and hide calendars, remembered | all | Done | — |
+| Create, rename, recolour, delete calendars | all | Done (untested on real servers) | — |
+| Subscriptions (`.ics` links, holidays) | all | Done (kept on this computer, not on the server) | — |
+| Import and export `.ics` | all | — | P2 |
+| Reminders with notifications | all | Done (CalDAV VALARM, Graph; while the app runs; no snooze yet) | — |
+| Invitations in mail: accept, tentative, decline (iMIP) | all | Done (untested on real servers); cancellations: Remove from calendar; replies shown | — |
+| Inviting people, their replies shown | all | — | P2 |
+| Free/busy and finding a time | OL, GM, EM | — | P2 |
+| Online meeting link and a Join button (Teams, Meet, Zoom, Jitsi) | OL, GM, FX | Partly (Join; no link added yet) | P2 |
+| Time zone per event; a second time zone | OL, GM, AP, TB | — | P2 |
+| Busy / free / away; private events | OL, GM | — | P2 |
+| Birthdays from contacts | OL, GM, AP | — | P3 |
+| Week numbers, first day of week, working hours | all | — | P2 |
+| Natural language ("lunch with Ana Friday 1pm") | FX | — | P3 |
+| Sharing a calendar | OL, GM, AP | — | P3 |
+| Booking pages (let others pick a time) | GM, OL, FX | — | P3 |
+| Travel time, weather | AP, FX, OL | — | P3 |
+| Print | OL, GM, TB | — | P3 |
+
+## Contacts
+
+| Feature | Who has it | Ours | Priority |
+|---|---|---|---|
+| Contact list and card | all | Done | — |
+| Create, edit, delete contacts | all | — | P1 |
+| Add the sender to contacts from a mail | all | — | P1 |
+| Groups and mailing lists | all | — | P2 |
+| Photos | all | — | P2 |
+| Several address books, shown or hidden | all | — | P2 |
+| Directory search (company address list, LDAP) | OL, TB, EM, AP | — | P2 |
+| Collected addresses (people written to) | TB, GM, AP | — | P2 |
+| Import and export vCard and CSV | all | — | P2 |
+| Merge duplicates | GM, AP, OL | — | P3 |
+| Favourites | OL, AP | — | P3 |
+
+## Tasks and notes
+
+| Feature | Who has it | Ours | Priority |
+|---|---|---|---|
+| Tasks with due dates (CalDAV `VTODO`, Microsoft To Do, Google Tasks) | OL, TB, AP, GM, EM | — | P2 |
+| Mail flagged into a task | OL, GM | — | P3 |
+| Notes (Exchange and grommunio notes over EWS) | OL, EM | — | P3 |
+| Google Keep notes | GM | — (Google's Keep API is for Workspace admins only, not personal accounts) | — |
+
+## Accounts and servers
+
+| Feature | Who has it | Ours | Priority |
+|---|---|---|---|
+| IMAP, SMTP, CalDAV, CardDAV | all | Done | — |
+| Microsoft 365 / Outlook.com through Graph | OL, TB | Partly (untested at Microsoft) | P1 |
+| Exchange on its own server and grommunio (EWS) | OL, TB, EM | — (Phase 6) | P2 |
+| JMAP (Fastmail, Stalwart) | few | — | P3 |
+| POP3 | OL, TB, AP, EM | — | P3 |
+| Several addresses per IMAP account (aliases) | TB, AP, OL, SP, EM | — | P2 |
+| Shared mailboxes and acting for someone else | OL, EM | — | P3 |
+| Checking the servers before saving; Autodiscover | OL, TB, EM | — | P2 |
+| How much mail the first sync brings | OL, TB, AP | — | P3 |
+| Graph delta sync, IMAP CONDSTORE / QRESYNC | — (inside) | — | P2 |
+| Account icon: letters, provider logo, picture, the site's own icon | OL, SP | Done | — |
+| Sharing accounts to another device (QR code, file, text; with a one-time code; adds only the missing ones) | SP | Partly: packing done and tested (`sm_engine::pack`/`unpack`, Argon2id + XChaCha20, deflated `accounts.toml` with passwords if chosen); export and import dialogs and the QR picture not yet. Google and Microsoft sign-ins never travel: each device signs in itself | P2 |
+
+## The app
+
+| Feature | Who has it | Ours | Priority |
+|---|---|---|---|
+| Light, dark, system theme; desktop look | all | Done | — |
+| Profile backup, master password | TB | Done | — |
+| Translations (Hungarian first) | all | — | P2 |
+| Screen readers, keyboard-only use | OL, TB, AP | Partly (keyboard in mail) | P2 |
+| Text size and density (compact, roomy) | OL, GM, TB | — | P2 |
+| Keyboard shortcuts list; Gmail-style keys | GM, SH, SP, OL | — | P3 |
+| Command palette | SH | — | P3 |
+| Tray icon, start with the system | TB, EM, OL | — | P3 |
+| Updates | all | — | P2 |
+| Moving in from Thunderbird or Outlook (accounts, mail) | EM, TB | — | P3 |
+
+## Suggested order
+
+1. The calendar plan already proposed: details, create/edit/delete, repeats, managing calendars, subscriptions; then reminders and invitations.
+2. ~~A Notes tab for Apple Notes kept in an IMAP `Notes` folder.~~ Built, then dropped (not needed).
+3. EWS, which brings on-prem Exchange and grommunio, then tasks and notes.
+4. Composer: drafts, signatures, recipient suggestions, From choice, spell check; rich text once §11 is decided.
+5. Desktop presence: notifications, unread badge, `mailto:`.
+6. Mail list: conversations, filters and sorting, search everywhere, folder management.
+7. Contacts: editing, adding senders, groups.
+8. Rules, snooze, send later, undo send, templates.
+
+## grommunio
+
+grommunio is an Exchange replacement. Its server, Gromox, speaks RPC/HTTP, MAPI/HTTP, EAS, EWS, IMAP, POP3, SMTP, CalDAV, CardDAV and LDAP; EWS is fully supported since 2023.11.3. Meet, Chat, Files, Office and Archive are separate web apps beside it, Meet built on Jitsi, Files on Nextcloud, Office on OnlyOffice, Archive on Piler.
+
+| What | Route | Size |
+|---|---|---|
+| Mail, calendars, contacts | Works now as an Other account (IMAP, SMTP, CalDAV, CardDAV); untested | Done, check it |
+| Tasks | CalDAV `VTODO`, the same Tasks view other servers need | Medium |
+| Everything Exchange-like: notes, free/busy, company address list, automatic replies, shared calendars, delegates | EWS, the same backend as on-prem Exchange (Phase 6) | Large |
+| Meet | A "Add meeting link" button (a room address put in the event) and Join on events; the call runs in the browser | Small |
+| Files | Large attachments as share links (Nextcloud's share API) | Medium |
+| Chat, Office, Archive | Their own web apps; links at most | Not worth it |
+| MAPI/HTTP or EAS | MAPI is Outlook's own protocol family, dozens of specifications; EAS is a phone protocol under Microsoft's licence | Not worth it |
+| Graph | grommunio Next talks Graph to the server, a tech preview in 2024; if it opens to other clients, `sm-graph` could point at it | Watch |
+
+Sources: [architecture](https://docs.grommunio.com/admin/architecture/), [features and FAQ](https://ng.grommunio.com/features/), [EWS status](https://grommunio.com/blog/grommunios-exchange-web-services), [components](https://docs.grommunio.com/admin/introduction/), [grommunio Next](https://admin-magazine.com/Articles/A-feature-rich-drop-in-replacement-for-Microsoft-Exchange/(offset)/6), [groupware clients](https://docs.grommunio.com/user/groupware/).

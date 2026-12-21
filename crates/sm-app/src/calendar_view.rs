@@ -1,0 +1,748 @@
+use std::cell::Cell;
+use std::rc::Rc;
+
+use chrono::{Datelike, Days, Local, NaiveDate, NaiveTime, TimeZone, Timelike};
+use gpui_kit::assets::IconName;
+use gpui_kit::component::button::{Button, ButtonVariants};
+use gpui_kit::component::menu::{ContextMenuExt, DropdownMenu, PopupMenuItem};
+use gpui_kit::component::popover::{Popover, PopoverState};
+use gpui_kit::component::scroll::ScrollableElement;
+use gpui_kit::component::tooltip::Tooltip;
+use gpui_kit::component::{ActiveTheme, Icon, Selectable, Sizable, StyledExt, h_flex, v_flex};
+use gpui_kit::prelude::FluentBuilder;
+use gpui_kit::*;
+use sm_core::{CalendarEvent, Reply};
+use sm_engine::SUBSCRIBED;
+
+use crate::calendar_dialog::Adding;
+use crate::event_dialog::repeat_name;
+use crate::{MailWindow, Status, dates, placeholder};
+
+pub const HOUR: f32 = 44.;
+const GUTTER: f32 = 56.;
+const DAY: i64 = 86_400;
+// Dragged times snap to a quarter hour.
+const SNAP: i64 = 900;
+
+#[derive(Clone)]
+enum Dragged {
+    Move(CalendarEvent),
+    Resize(CalendarEvent),
+    Create,
+}
+
+// Something dragged on the week grid; the grid itself shows where it would go.
+#[derive(Clone)]
+struct GridDrag {
+    what: Dragged,
+    // From the first move: where the pointer took hold, then the times it points at.
+    at: Rc<Cell<Option<(i64, i64, i64)>>>,
+}
+
+impl GridDrag {
+    fn new(what: Dragged) -> Self {
+        Self { what, at: Rc::default() }
+    }
+
+    // `pointer` the time under it; `hold` what the first move set.
+    fn times(&self, pointer: i64) -> (i64, i64, i64) {
+        let snap = |time: i64| (time as f64 / SNAP as f64).round() as i64 * SNAP;
+        let hold = self.at.get().map(|(hold, ..)| hold);
+        match &self.what {
+            Dragged::Move(event) => {
+                let hold = hold.unwrap_or(pointer - event.start);
+                let start = snap(pointer - hold);
+                (hold, start, start + event.end - event.start)
+            }
+            Dragged::Resize(event) => (0, event.start, snap(pointer).max(event.start + SNAP)),
+            Dragged::Create => {
+                let (hold, pointer) =
+                    (hold.unwrap_or(pointer - pointer.rem_euclid(SNAP)), pointer - pointer.rem_euclid(SNAP));
+                (hold, hold.min(pointer), hold.max(pointer) + SNAP)
+            }
+        }
+    }
+}
+
+struct NoGhost;
+
+impl Render for NoGhost {
+    fn render(&mut self, _: &mut Window, _: &mut Context<Self>) -> impl IntoElement {
+        Empty
+    }
+}
+
+fn ghost(_: &GridDrag, _: Point<Pixels>, _: &mut Window, cx: &mut App) -> Entity<NoGhost> {
+    cx.new(|_| NoGhost)
+}
+
+pub fn search_window() -> (i64, i64) {
+    let week = dates::week_start(Local::now().date_naive());
+    (dates::midnight(week - Days::new(364)), dates::midnight(week + Days::new(371)))
+}
+
+const PEOPLE: usize = 12;
+
+fn at_hour(day: NaiveDate, hour: u32) -> i64 {
+    let time = NaiveTime::from_hms_opt(hour, 0, 0).unwrap_or(NaiveTime::MIN);
+    Local.from_local_datetime(&day.and_time(time)).earliest().map_or(dates::midnight(day), |time| time.timestamp())
+}
+
+fn clock(timestamp: i64) -> String {
+    Local.timestamp_opt(timestamp, 0).single().map(|time| time.format("%H:%M").to_string()).unwrap_or_default()
+}
+
+// The event's days and times, as one line.
+pub fn when(event: &CalendarEvent) -> String {
+    let at = |time: i64| Local.timestamp_opt(time, 0).single();
+    let (Some(start), Some(last)) = (at(event.start), at(event.end.max(event.start + 1) - 1)) else {
+        return String::new();
+    };
+    let one_day = start.date_naive() == last.date_naive();
+    match (event.all_day, one_day) {
+        (true, true) => format!("{} · All day", start.format("%A, %B %-d, %Y")),
+        (true, false) => format!("{} – {} · All day", start.format("%a, %b %-d"), last.format("%a, %b %-d, %Y")),
+        (false, true) => format!("{} · {} – {}", start.format("%A, %B %-d, %Y"), clock(event.start), clock(event.end)),
+        (false, false) => format!(
+            "{} – {}",
+            start.format("%a, %b %-d, %H:%M"),
+            at(event.end).map_or(String::new(), |end| end.format("%a, %b %-d, %H:%M").to_string())
+        ),
+    }
+}
+
+// An event chip that shows it is open while its card is.
+#[derive(IntoElement)]
+struct Chip {
+    element: Stateful<Div>,
+    color: Hsla,
+    tip: SharedString,
+    open: bool,
+}
+
+impl Selectable for Chip {
+    fn selected(mut self, open: bool) -> Self {
+        self.open = open;
+        self
+    }
+
+    fn is_selected(&self) -> bool {
+        self.open
+    }
+}
+
+impl RenderOnce for Chip {
+    fn render(self, _: &mut Window, _: &mut App) -> impl IntoElement {
+        let tip = self.tip;
+        match self.open {
+            true => self.element.bg(self.color.opacity(0.45)),
+            false => self.element.tooltip(move |window, cx| Tooltip::new(tip.clone()).build(window, cx)),
+        }
+    }
+}
+
+fn detail_row(icon: IconName, muted: Hsla, content: impl IntoElement) -> Div {
+    h_flex().gap_2().items_start().child(Icon::new(icon).small().mt(px(2.)).text_color(muted)).child(content)
+}
+
+// Edit and Delete on the card; they close it first.
+fn card_actions(event: &CalendarEvent, mail: WeakEntity<MailWindow>, card: Entity<PopoverState>) -> Div {
+    let button = |id: &'static str, icon: IconName, label: &'static str, delete: bool| {
+        let (event, mail, card) = (event.clone(), mail.clone(), card.clone());
+        Button::new(id).small().ghost().icon(icon).label(label).on_click(move |_, window, cx| {
+            card.update(cx, |card, cx| card.dismiss(window, cx));
+            let event = event.clone();
+            let _ = mail.update(cx, |mail, cx| mail.change_event(event, delete, window, cx));
+        })
+    };
+    h_flex().gap_1().child(button("edit-event", IconName::Pencil, "Edit", false)).child(button(
+        "delete-event",
+        IconName::Trash,
+        "Delete",
+        true,
+    ))
+}
+
+// Outlook's peek: what, when, where, who and the notes.
+fn event_card(
+    event: &CalendarEvent,
+    calendar: &str,
+    color: Hsla,
+    actions: Option<Div>,
+    cx: &App,
+) -> impl IntoElement + use<> {
+    let theme = cx.theme();
+    let (muted, border) = (theme.muted_foreground, theme.border);
+    let (success, warning, danger) = (theme.success, theme.warning, theme.danger);
+    let mut card = v_flex().w(px(360.)).gap_3().child(
+        h_flex().gap_3().items_start().child(div().flex_none().w(px(4.)).h(px(40.)).rounded_full().bg(color)).child(
+            v_flex()
+                .min_w_0()
+                .gap_1()
+                .child(div().text_lg().font_semibold().child(event.title.clone()))
+                .child(div().text_sm().text_color(muted).child(when(event))),
+        ),
+    );
+    if let Some(actions) = actions {
+        card = card.child(actions);
+    }
+    if let Some(link) = event.join.clone() {
+        let host = link.trim_start_matches("https://").split('/').next().unwrap_or_default().to_string();
+        card = card.child(
+            h_flex()
+                .gap_2()
+                .child(
+                    Button::new("join")
+                        .primary()
+                        .small()
+                        .icon(IconName::Video)
+                        .label("Join")
+                        .on_click(move |_, _, cx| cx.open_url(&link)),
+                )
+                .child(div().text_xs().text_color(muted).truncate().child(host)),
+        );
+    }
+    let mut details = v_flex().gap_2().text_sm();
+    if event.repeats() {
+        details = details.child(detail_row(IconName::Repeat, muted, div().child(repeat_name(event.repeat))));
+    }
+    if !event.location.is_empty() {
+        details = details.child(detail_row(IconName::MapPin, muted, div().min_w_0().child(event.location.clone())));
+    }
+    details = details.child(detail_row(IconName::Calendar, muted, div().child(calendar.to_string())));
+    card = card.child(details);
+
+    let organizer = event.organizer.as_ref();
+    let invited: Vec<_> = event
+        .attendees
+        .iter()
+        .filter(|attendee| {
+            organizer.is_none_or(|organizer| !organizer.address.eq_ignore_ascii_case(&attendee.mailbox.address))
+        })
+        .collect();
+    if organizer.is_some() || !invited.is_empty() {
+        let shown = |name: &str, address: &str| if name.is_empty() { address.to_string() } else { name.to_string() };
+        let person = |icon: IconName, tint: Hsla, name: String, role: &'static str| {
+            h_flex()
+                .gap_2()
+                .child(Icon::new(icon).xsmall().text_color(tint))
+                .child(div().min_w_0().truncate().child(name))
+                .child(div().flex_none().text_xs().text_color(muted).child(role))
+        };
+        let mut people = v_flex().min_w_0().flex_1().gap_1();
+        if let Some(organizer) = organizer {
+            people =
+                people.child(person(IconName::User, muted, shown(&organizer.name, &organizer.address), "Organizer"));
+        }
+        for attendee in invited.iter().take(PEOPLE) {
+            let (icon, tint, role) = match attendee.reply {
+                Reply::Accepted => (IconName::CircleCheck, success, "Accepted"),
+                Reply::Tentative => (IconName::CircleQuestionMark, warning, "Tentative"),
+                Reply::Declined => (IconName::CircleX, danger, "Declined"),
+                Reply::Waiting => (IconName::CircleDashed, muted, "No reply"),
+            };
+            people = people.child(person(icon, tint, shown(&attendee.mailbox.name, &attendee.mailbox.address), role));
+        }
+        if invited.len() > PEOPLE {
+            people =
+                people.child(div().text_xs().text_color(muted).child(format!("and {} more", invited.len() - PEOPLE)));
+        }
+        card = card.child(detail_row(IconName::Users, muted, people).text_sm());
+    }
+    if !event.notes.is_empty() {
+        card = card.child(
+            div()
+                .id("event-notes")
+                .max_h(px(180.))
+                .overflow_y_scroll()
+                .pt_3()
+                .border_t_1()
+                .border_color(border)
+                .text_sm()
+                .child(event.notes.clone()),
+        );
+    }
+    card
+}
+
+impl MailWindow {
+    pub fn week_bounds(&self) -> (i64, i64) {
+        (dates::midnight(self.week), dates::midnight(self.week + Days::new(7)))
+    }
+
+    // The next full hour today, or 9:00 on the shown week's Monday.
+    pub fn new_event(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        let now = Local::now();
+        let (day, hour) = match now.date_naive() {
+            today if (self.week..self.week + Days::new(7)).contains(&today) && now.hour() < 23 => {
+                (today, now.hour() + 1)
+            }
+            _ => (self.week, 9),
+        };
+        self.new_event_at(at_hour(day, hour), None, false, window, cx);
+    }
+
+    fn dropped(&mut self, drag: &GridDrag, window: &mut Window, cx: &mut Context<Self>) {
+        self.dragged = None;
+        cx.notify();
+        let Some((_, start, end)) = drag.at.get() else { return };
+        match &drag.what {
+            Dragged::Create => self.new_event_at(start, Some(end), false, window, cx),
+            Dragged::Move(event) | Dragged::Resize(event) if (start, end) != (event.start, event.end) => {
+                self.move_event(event.clone(), CalendarEvent { start, end, ..event.clone() }, window, cx);
+            }
+            _ => {}
+        }
+    }
+
+    pub fn week_label(&self) -> String {
+        let last = self.week + Days::new(6);
+        let first = if self.week.year() == last.year() { "%B %-d" } else { "%B %-d, %Y" };
+        format!("{} – {}", self.week.format(first), last.format("%B %-d, %Y"))
+    }
+
+    fn event_color(&self, event: &CalendarEvent) -> Hsla {
+        let account = self.selected.0;
+        let calendar = self.calendars.get(&account).and_then(|list| list.iter().find(|c| c.id == event.calendar));
+        rgb(calendar.and_then(|calendar| calendar.color).unwrap_or(self.accounts[account].color)).into()
+    }
+
+    fn visible(&self, event: &CalendarEvent) -> bool {
+        !self.hidden.contains(&event.calendar)
+    }
+
+    fn toggle_calendar(&mut self, id: &str, cx: &mut Context<Self>) {
+        match self.hidden.iter().position(|hidden| hidden == id) {
+            Some(at) => _ = self.hidden.remove(at),
+            None => self.hidden.push(id.to_string()),
+        }
+        if let Some(resume) = &mut self.resume {
+            resume.hidden = self.hidden.clone();
+        }
+        self.save_session();
+        cx.notify();
+    }
+
+    pub fn calendar_pane(&self, cx: &mut Context<Self>) -> impl IntoElement {
+        let account = &self.accounts[self.selected.0];
+        let (muted, hover) = (cx.theme().muted_foreground, cx.theme().list_hover);
+        let content = self.calendars.get(&self.selected.0).map(|calendars| {
+            let heading = h_flex()
+                .pl_2()
+                .justify_between()
+                .text_xs()
+                .font_semibold()
+                .text_color(muted)
+                .child("MY CALENDARS")
+                .child(
+                    Button::new("new-calendar")
+                        .ghost()
+                        .xsmall()
+                        .icon(IconName::Plus)
+                        .tooltip("Add a calendar")
+                        .dropdown_menu({
+                            let mail = cx.weak_entity();
+                            move |menu, _, _| {
+                                let item = |label: &'static str, adding: Adding| {
+                                    let mail = mail.clone();
+                                    PopupMenuItem::new(label).on_click(move |_, window, cx| {
+                                        let _ =
+                                            mail.update(cx, |this, cx| this.edit_calendar(adding, None, window, cx));
+                                    })
+                                };
+                                menu.item(item("New calendar…", Adding::Calendar))
+                                    .item(item("Subscribe to a calendar…", Adding::Link))
+                                    .item(item("Add holidays…", Adding::Holidays))
+                            }
+                        }),
+                );
+            let mut list = v_flex().flex_1().min_h_0().p_2().child(heading);
+            if calendars.is_empty() {
+                list = list.child(div().px_2().text_xs().text_color(muted).child("No calendars for this account."));
+            }
+            for (at, calendar) in calendars.iter().enumerate() {
+                let (color, shown) =
+                    (rgb(calendar.color.unwrap_or(account.color)), !self.hidden.contains(&calendar.id));
+                let id = calendar.id.clone();
+                let tick = div()
+                    .flex_none()
+                    .size(px(14.))
+                    .flex()
+                    .items_center()
+                    .justify_center()
+                    .rounded(px(3.))
+                    .border_1()
+                    .border_color(color)
+                    .when(shown, |tick| tick.bg(color).child(Icon::new(IconName::Check).xsmall().text_color(white())));
+                let row = h_flex()
+                    .id(("calendar", at))
+                    .h(px(30.))
+                    .px_2()
+                    .gap_2()
+                    .rounded(px(4.))
+                    .cursor_pointer()
+                    .hover(|row| row.bg(hover))
+                    .child(tick)
+                    .child(div().truncate().child(calendar.name.clone()))
+                    .on_click(cx.listener(move |this, _, _, cx| this.toggle_calendar(&id, cx)));
+                // The account's own to rename, recolour and delete, and its subscriptions.
+                let subscribed = calendar.id.starts_with(SUBSCRIBED);
+                if !calendar.writable && !subscribed {
+                    list = list.child(row);
+                    continue;
+                }
+                let (mail, calendar) = (cx.weak_entity(), calendar.clone());
+                list = list.child(row.context_menu(move |menu, _, _| {
+                    let (edit, delete) = ((mail.clone(), calendar.clone()), (mail.clone(), calendar.clone()));
+                    menu.item(PopupMenuItem::new("Edit…").icon(IconName::Pencil).on_click(move |_, window, cx| {
+                        let calendar = edit.1.clone();
+                        let _ = edit
+                            .0
+                            .update(cx, |this, cx| this.edit_calendar(Adding::Calendar, Some(calendar), window, cx));
+                    }))
+                    .item(
+                        PopupMenuItem::new(if subscribed { "Unsubscribe…" } else { "Delete…" })
+                            .icon(IconName::Delete)
+                            .on_click(move |_, window, cx| {
+                                let calendar = delete.1.clone();
+                                let _ = delete.0.update(cx, |this, cx| this.ask_delete_calendar(calendar, window, cx));
+                            }),
+                    )
+                }));
+            }
+            list.overflow_y_scrollbar().into_any_element()
+        });
+        self.account_pane(content, IconName::Calendar, cx)
+    }
+
+    fn event_chip(
+        &self,
+        index: usize,
+        event: &CalendarEvent,
+        height: f32,
+        anchor: Anchor,
+        cx: &mut Context<Self>,
+    ) -> Popover {
+        let color = self.event_color(event);
+        let muted = cx.theme().muted_foreground;
+        let time = if event.all_day {
+            "All day".to_string()
+        } else {
+            format!("{} – {}", clock(event.start), clock(event.end))
+        };
+        let detail =
+            [time.as_str(), event.location.as_str()].into_iter().filter(|part| !part.is_empty()).collect::<Vec<_>>();
+        let tip: SharedString = format!("{}\n{}", event.title, detail.join("\n")).into();
+        let calendars = self.calendars.get(&self.selected.0).into_iter().flatten();
+        let calendar = calendars.into_iter().find(|calendar| calendar.id == event.calendar);
+        let editable = calendar.is_some_and(|calendar| calendar.writable) && event.editable();
+        let calendar = calendar.map(|calendar| calendar.name.clone()).unwrap_or_default();
+        let element = v_flex()
+            .id(("event", index))
+            .relative()
+            .size_full()
+            .overflow_hidden()
+            .px_1()
+            .rounded(px(4.))
+            .bg(color.opacity(0.22))
+            .border_l_2()
+            .border_color(color)
+            .text_xs()
+            .cursor_pointer()
+            .child(div().font_semibold().truncate().child(event.title.clone()))
+            .when(height > 32., |chip| chip.child(div().truncate().text_color(muted).child(detail.join(" · "))))
+            .when(editable && !event.all_day, |chip| {
+                let edge = div()
+                    .id(("event-end", index))
+                    .absolute()
+                    .left_0()
+                    .right_0()
+                    .bottom_0()
+                    .h(px(5.))
+                    .cursor_row_resize()
+                    .on_drag(GridDrag::new(Dragged::Resize(event.clone())), ghost);
+                chip.on_drag(GridDrag::new(Dragged::Move(event.clone())), ghost).child(edge)
+            });
+        let (event, mail) = (event.clone(), cx.weak_entity());
+        // A day in the id: an event across midnight has a chip on both days.
+        let key = SharedString::from(format!("event-{index}-{}-{}", event.id, event.start));
+        let (opened, closed) = (key.clone(), key.clone());
+        let element = element.on_click(cx.listener(move |this, _, _, cx| {
+            this.card = Some(opened.clone());
+            cx.notify();
+        }));
+        let on_close = mail.clone();
+        Popover::new(key.clone())
+            .open(self.card.as_ref() == Some(&key))
+            .mouse_button(MouseButton::Middle)
+            .on_open_change(move |open, _, cx| {
+                let _ = on_close.update(cx, |this, cx| {
+                    if !*open && this.card.as_ref() == Some(&closed) {
+                        this.card = None;
+                        cx.notify();
+                    }
+                });
+            })
+            .anchor(anchor)
+            .arrow(true)
+            .trigger_style(StyleRefinement::default().size_full())
+            .trigger(Chip { element, color, tip, open: false })
+            .content(move |_, _, cx| {
+                let actions = editable.then(|| card_actions(&event, mail.clone(), cx.entity()));
+                event_card(&event, &calendar, color, actions, cx)
+            })
+    }
+
+    pub fn week_view(&self, cx: &mut Context<Self>) -> AnyElement {
+        if self.query[1].is_empty() {
+            self.week_grid(cx).into_any_element()
+        } else {
+            self.event_results(cx).into_any_element()
+        }
+    }
+
+    fn waiting(&self) -> &'static str {
+        match self.status[self.selected.0] {
+            Status::Failed(_) | Status::SignIn(_) | Status::Browser => "",
+            _ => "Loading…",
+        }
+    }
+
+    fn open_event(&mut self, day: NaiveDate, window: &mut Window, cx: &mut Context<Self>) {
+        self.search[1].update(cx, |input, cx| input.set_value("", window, cx));
+        self.query[1].clear();
+        self.move_week(day, cx);
+    }
+
+    fn event_results(&self, cx: &mut Context<Self>) -> impl IntoElement {
+        let theme = cx.theme();
+        let (border, muted, hover) = (theme.border, theme.muted_foreground, theme.list_hover);
+        let (start, end) = search_window();
+        let Some(events) = self.events.get(&(self.selected.0, start, end)) else {
+            return div().size_full().child(placeholder(IconName::Calendar, self.waiting(), muted));
+        };
+        let mut found: Vec<&CalendarEvent> = events
+            .iter()
+            .filter(|event| {
+                self.visible(event) && crate::matches(&self.query[1], &[&event.title, &event.location, &event.notes])
+            })
+            .collect();
+        if found.is_empty() {
+            return div().size_full().child(placeholder(IconName::Calendar, "No events match", muted));
+        }
+        found.sort_by_key(|event| event.start);
+        let rows = found.into_iter().enumerate().map(|(index, event)| {
+            let when = Local.timestamp_opt(event.start, 0).single();
+            let day = when.map_or(self.week, |time| time.date_naive());
+            let date = when.map(|time| time.format("%a, %b %-d, %Y").to_string()).unwrap_or_default();
+            let time = if event.all_day {
+                "All day".to_string()
+            } else {
+                format!("{}–{}", clock(event.start), clock(event.end))
+            };
+            let detail: Vec<&str> = [date.as_str(), time.as_str(), event.location.as_str()]
+                .into_iter()
+                .filter(|part| !part.is_empty())
+                .collect();
+            h_flex()
+                .id(("found-event", index))
+                .px_3()
+                .py_2()
+                .gap_3()
+                .border_b_1()
+                .border_color(border)
+                .cursor_pointer()
+                .hover(|row| row.bg(hover))
+                .child(div().flex_none().w(px(4.)).h(px(32.)).rounded_full().bg(self.event_color(event)))
+                .child(
+                    v_flex()
+                        .min_w_0()
+                        .child(div().text_sm().truncate().child(event.title.clone()))
+                        .child(div().text_xs().text_color(muted).truncate().child(detail.join(" · "))),
+                )
+                .on_click(cx.listener(move |this, _, window, cx| this.open_event(day, window, cx)))
+        });
+        div().size_full().child(v_flex().id("event-results").size_full().overflow_y_scroll().children(rows))
+    }
+
+    fn week_grid(&self, cx: &mut Context<Self>) -> impl IntoElement {
+        let theme = cx.theme();
+        let (border, muted, accent, on_accent, danger) =
+            (theme.border, theme.muted_foreground, theme.primary, theme.primary_foreground, theme.danger);
+        let today = Local::now().date_naive();
+        let days: Vec<NaiveDate> = (0..7).map(|offset| self.week + Days::new(offset)).collect();
+        let mut header =
+            h_flex().h(px(52.)).flex_none().border_b_1().border_color(border).child(div().w(px(GUTTER)).flex_none());
+        for &day in &days {
+            header = header.child(
+                v_flex()
+                    .flex_1()
+                    .min_w_0()
+                    .h_full()
+                    .justify_center()
+                    .items_center()
+                    .border_l_1()
+                    .border_color(border)
+                    .child(div().text_xs().text_color(muted).child(day.format("%a").to_string()))
+                    .child(
+                        div()
+                            .size(px(28.))
+                            .flex()
+                            .items_center()
+                            .justify_center()
+                            .rounded_full()
+                            .when(day == today, |date| date.bg(accent).text_color(on_accent).font_semibold())
+                            .child(day.day().to_string()),
+                    ),
+            );
+        }
+        let view = v_flex().size_full().child(header);
+        let (start, end) = self.week_bounds();
+        let Some(events) = self.events.get(&(self.selected.0, start, end)) else {
+            return view.child(placeholder(IconName::Calendar, self.waiting(), muted));
+        };
+
+        let mut all_day = h_flex()
+            .flex_none()
+            .min_h(px(24.))
+            .border_b_1()
+            .border_color(border)
+            .child(div().w(px(GUTTER)).flex_none().px_2().py_1().text_xs().text_color(muted).child("All day"));
+        let gutter = v_flex().w(px(GUTTER)).flex_none().children((0..24).map(|hour| {
+            let label = if hour == 0 { String::new() } else { format!("{hour:02}:00") };
+            div().h(px(HOUR)).px_2().text_xs().text_color(muted).child(label)
+        }));
+        let mut columns = h_flex().h(px(24. * HOUR)).child(gutter);
+        let mut chips = 0;
+        for (column_at, &day) in days.iter().enumerate() {
+            let (day_start, day_end) = (dates::midnight(day), dates::midnight(day + Days::new(1)));
+            let beside = if column_at < 4 { Anchor::LeftCenter } else { Anchor::RightCenter };
+            let mut cell = v_flex().flex_1().min_w_0().p(px(2.)).gap(px(2.)).border_l_1().border_color(border);
+            let mut timed: Vec<(i64, i64, &CalendarEvent)> = Vec::new();
+            let on_day = |event: &&CalendarEvent| event.start < day_end && event.end.max(event.start + 1) > day_start;
+            for event in events.iter().filter(|event| self.visible(event)).filter(on_day) {
+                if event.all_day || event.end - event.start >= DAY {
+                    chips += 1;
+                    cell = cell.child(div().h(px(20.)).child(self.event_chip(chips, event, 20., Anchor::TopLeft, cx)));
+                } else {
+                    timed.push((event.start.max(day_start), event.end.min(day_end), event));
+                }
+            }
+            let double = |click: &ClickEvent| click.click_count() == 2;
+            all_day = all_day.child(cell.child(div().id(("all-day-slot", column_at)).min_h(px(18.)).on_click(
+                cx.listener(move |this, click: &ClickEvent, window, cx| {
+                    if double(click) {
+                        this.new_event_at(dates::midnight(day), None, true, window, cx);
+                    }
+                }),
+            )));
+            timed.sort_by_key(|&(start, end, _)| (start, std::cmp::Reverse(end)));
+            let spans: Vec<(i64, i64)> = timed.iter().map(|&(start, end, _)| (start, end)).collect();
+            let mut column = div()
+                .relative()
+                .flex_1()
+                .min_w_0()
+                .h_full()
+                .border_l_1()
+                .border_color(border)
+                .when(day == today, |column| column.bg(accent.opacity(0.04)))
+                .children((0..24).map(|hour| {
+                    div()
+                        .id(("slot", column_at * 24 + hour))
+                        .h(px(HOUR))
+                        .border_b_1()
+                        .border_color(border.opacity(0.6))
+                        .on_click(cx.listener(move |this, click: &ClickEvent, window, cx| {
+                            if double(click) {
+                                this.new_event_at(at_hour(day, hour as u32), None, false, window, cx);
+                            }
+                        }))
+                        .on_drag(GridDrag::new(Dragged::Create), ghost)
+                }))
+                .on_drag_move(cx.listener(move |this, moved: &DragMoveEvent<GridDrag>, _, cx| {
+                    if !moved.bounds.contains(&moved.event.position) {
+                        return;
+                    }
+                    let offset = (moved.event.position.y - moved.bounds.top()) / px(HOUR) * 3600.;
+                    let drag = moved.drag(cx).clone();
+                    let times = drag.times(day_start + offset as i64);
+                    drag.at.set(Some(times));
+                    if this.dragged != Some((times.1, times.2)) {
+                        this.dragged = Some((times.1, times.2));
+                        cx.notify();
+                    }
+                }))
+                .on_drop(cx.listener(|this, drag: &GridDrag, window, cx| this.dropped(drag, window, cx)));
+            for (&(start, end, event), (lane, lanes)) in timed.iter().zip(dates::lanes(&spans)) {
+                let top = (start - day_start) as f32 / 3600. * HOUR;
+                let height = ((end - start) as f32 / 3600. * HOUR).max(18.);
+                chips += 1;
+                column = column.child(
+                    div()
+                        .absolute()
+                        .top(px(top))
+                        .h(px(height))
+                        .left(relative(lane as f32 / lanes as f32))
+                        .w(relative(1. / lanes as f32))
+                        .p(px(1.))
+                        .child(self.event_chip(chips, event, height, beside, cx)),
+                );
+            }
+            if let Some((start, end)) = self.dragged.filter(|_| cx.has_active_drag())
+                && start < day_end
+                && end > day_start
+            {
+                let (top, bottom) = (start.max(day_start) - day_start, end.min(day_end) - day_start);
+                column = column.child(
+                    div()
+                        .absolute()
+                        .left_0()
+                        .right_0()
+                        .top(px(top as f32 / 3600. * HOUR))
+                        .h(px((bottom - top) as f32 / 3600. * HOUR))
+                        .px_1()
+                        .rounded(px(4.))
+                        .border_1()
+                        .border_color(accent)
+                        .bg(accent.opacity(0.18))
+                        .text_xs()
+                        .child(format!("{} – {}", clock(start), clock(end))),
+                );
+            }
+            if day == today {
+                let now = (Local::now().timestamp() - day_start) as f32 / 3600. * HOUR;
+                column = column.child(div().absolute().left_0().right_0().top(px(now)).h(px(2.)).bg(danger));
+            }
+            columns = columns.child(column);
+        }
+        let grid = div().id("week-grid").size_full().overflow_y_scroll().track_scroll(&self.grid).child(columns);
+        view.child(all_day).child(div().relative().flex_1().min_h_0().child(grid).vertical_scrollbar(&self.grid))
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use chrono::{Days, NaiveDate};
+    use sm_core::CalendarEvent;
+
+    use super::when;
+    use crate::dates;
+
+    #[test]
+    fn says_when_in_one_line() {
+        let day = NaiveDate::from_ymd_opt(2026, 12, 15).unwrap();
+        let (morning, next) = (dates::midnight(day), dates::midnight(day + Days::new(1)));
+        let event = |start, end, all_day| CalendarEvent { start, end, all_day, ..CalendarEvent::default() };
+        let hours = |hours: i64| hours * 3600;
+        assert_eq!(when(&event(morning, next, true)), "Tuesday, December 15, 2026 · All day");
+        assert_eq!(
+            when(&event(morning, dates::midnight(day + Days::new(3)), true)),
+            "Tue, Dec 15 – Thu, Dec 17, 2026 · All day"
+        );
+        assert_eq!(when(&event(morning + hours(23), next, false)), "Tuesday, December 15, 2026 · 23:00 – 00:00");
+        assert_eq!(
+            when(&event(morning + hours(22), next + hours(2), false)),
+            "Tue, Dec 15, 22:00 – Wed, Dec 16, 02:00"
+        );
+    }
+}

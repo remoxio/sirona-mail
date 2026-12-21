@@ -1,0 +1,190 @@
+use gpui_kit::assets::IconName;
+use gpui_kit::component::avatar::Avatar;
+use gpui_kit::component::scroll::Scrollbar;
+use gpui_kit::component::{ActiveTheme, Icon, Sizable, StyledExt, h_flex, v_flex, v_virtual_list};
+use gpui_kit::prelude::FluentBuilder;
+use gpui_kit::*;
+
+use std::rc::Rc;
+
+use crate::{MailWindow, Status, placeholder};
+
+impl MailWindow {
+    pub fn people_pane(&self, cx: &mut Context<Self>) -> impl IntoElement {
+        let theme = cx.theme();
+        let (active, accent, muted, radius) =
+            (theme.sidebar_accent, theme.primary, theme.muted_foreground, theme.radius);
+        let content = self.contacts.get(&self.selected.0).map(|contacts| {
+            v_flex()
+                .flex_1()
+                .p_2()
+                .child(
+                    h_flex()
+                        .h(px(30.))
+                        .px_2()
+                        .gap_1p5()
+                        .rounded(radius)
+                        .bg(active)
+                        .font_semibold()
+                        .child(Icon::new(IconName::BookUser).small().text_color(accent))
+                        .child(div().flex_1().child("Contacts"))
+                        .child(div().text_xs().text_color(muted).child(contacts.len().to_string())),
+                )
+                .into_any_element()
+        });
+        self.account_pane(content, IconName::Users, cx)
+    }
+
+    pub fn contact_list(&self, window: &Window, cx: &mut Context<Self>) -> impl IntoElement {
+        let account = self.selected.0;
+        let theme = cx.theme();
+        let (border, muted) = (theme.border, theme.muted_foreground);
+        let header = v_flex()
+            .h(px(52.))
+            .flex_none()
+            .px_3()
+            .justify_center()
+            .border_b_1()
+            .border_color(border)
+            .child(div().text_base().font_semibold().child("Contacts"));
+        let pane = v_flex().size_full().child(header);
+        let Some(contacts) = self.contacts.get(&account) else {
+            let text = if matches!(self.status[account], Status::Failed(_) | Status::SignIn(_) | Status::Browser) {
+                ""
+            } else {
+                "Loading…"
+            };
+            return pane.child(placeholder(IconName::Users, text, muted));
+        };
+        if contacts.is_empty() {
+            return pane.child(placeholder(IconName::Users, "No contacts", muted));
+        }
+        let mut lines = Vec::new();
+        let mut last_letter = None;
+        for (index, contact) in contacts.iter().enumerate() {
+            let (emails, phones) = (contact.emails.join(" "), contact.phones.join(" "));
+            if !crate::matches(&self.query[2], &[&contact.name, &contact.organization, &emails, &phones]) {
+                continue;
+            }
+            let letter = contact.name.chars().next().map(|letter| letter.to_uppercase().to_string());
+            if letter != last_letter {
+                lines.push(Line::Letter(letter.clone().unwrap_or_default()));
+                last_letter = letter;
+            }
+            lines.push(Line::Contact(index));
+        }
+        if lines.is_empty() {
+            return pane.child(placeholder(IconName::Users, "No contacts match", muted));
+        }
+        let rem = window.rem_size();
+        let sizes = lines.iter().map(|line| size(px(0.), line.height().to_pixels(rem))).collect();
+        let list = v_virtual_list(cx.entity(), "contacts", Rc::new(sizes), move |this, range, _, cx| {
+            range.map(|index| this.contact_line(&lines[index], cx)).collect::<Vec<_>>()
+        })
+        .track_scroll(&self.contact_scroll);
+        pane.child(
+            v_flex()
+                .flex_1()
+                .min_h_0()
+                .relative()
+                .overflow_hidden()
+                .child(list)
+                .child(Scrollbar::vertical(&self.contact_scroll)),
+        )
+    }
+
+    fn contact_line(&self, line: &Line, cx: &mut Context<Self>) -> AnyElement {
+        let theme = cx.theme();
+        let (muted, active, hover) = (theme.muted_foreground, theme.list_active, theme.list_hover);
+        let found = match line {
+            Line::Letter(letter) => {
+                return div()
+                    .w_full()
+                    .h(line.height())
+                    .px_3()
+                    .pt_3()
+                    .pb_1()
+                    .text_xs()
+                    .font_semibold()
+                    .text_color(muted)
+                    .child(letter.clone())
+                    .into_any_element();
+            }
+            Line::Contact(index) => self.contacts.get(&self.selected.0).and_then(|contacts| contacts.get(*index)),
+        };
+        let Some(contact) = found else { return div().into_any_element() };
+        let selected = self.contact.as_deref() == Some(contact.id.as_str());
+        let id = contact.id.clone();
+        let detail = contact.emails.first().or(contact.phones.first()).cloned().unwrap_or_default();
+        h_flex()
+            .id(SharedString::from(format!("contact-{}", contact.id)))
+            .w_full()
+            .h(line.height())
+            .px_3()
+            .gap_3()
+            .cursor_pointer()
+            .map(|row| if selected { row.bg(active) } else { row.hover(|style| style.bg(hover)) })
+            .child(Avatar::new().name(contact.name.clone()).small())
+            .child(
+                v_flex()
+                    .min_w_0()
+                    .child(div().text_sm().truncate().child(contact.name.clone()))
+                    .child(div().text_xs().truncate().text_color(muted).child(detail)),
+            )
+            .on_click(cx.listener(move |this, _, _, cx| {
+                this.contact = Some(id.clone());
+                cx.notify();
+            }))
+            .into_any_element()
+    }
+
+    pub fn contact_card(&self, cx: &mut Context<Self>) -> impl IntoElement {
+        let muted = cx.theme().muted_foreground;
+        let found = self
+            .contacts
+            .get(&self.selected.0)
+            .and_then(|contacts| contacts.iter().find(|contact| self.contact.as_deref() == Some(contact.id.as_str())));
+        let Some(contact) = found else {
+            return v_flex().size_full().child(placeholder(IconName::User, "Select a contact", muted));
+        };
+        let section = |title: &'static str, icon: IconName, values: &[String]| {
+            v_flex().gap_1().child(div().text_xs().font_semibold().text_color(muted).child(title)).children(
+                values.iter().map(|value| {
+                    h_flex().gap_2().text_sm().child(Icon::new(icon).small().text_color(muted)).child(value.clone())
+                }),
+            )
+        };
+        v_flex()
+            .size_full()
+            .p_6()
+            .gap_5()
+            .child(
+                h_flex().gap_4().child(Avatar::new().name(contact.name.clone()).large()).child(
+                    v_flex()
+                        .min_w_0()
+                        .child(div().text_2xl().font_semibold().child(contact.name.clone()))
+                        .when(!contact.organization.is_empty(), |name| {
+                            name.child(div().text_sm().text_color(muted).child(contact.organization.clone()))
+                        }),
+                ),
+            )
+            .child(div().h_px().flex_none().bg(cx.theme().border))
+            .when(!contact.emails.is_empty(), |card| card.child(section("EMAIL", IconName::Mail, &contact.emails)))
+            .when(!contact.phones.is_empty(), |card| card.child(section("PHONE", IconName::Phone, &contact.phones)))
+    }
+}
+
+enum Line {
+    Letter(String),
+    Contact(usize),
+}
+
+impl Line {
+    // Fixed row height so only visible rows are built.
+    fn height(&self) -> Rems {
+        match self {
+            Line::Letter(_) => rems(2.25),
+            Line::Contact(_) => rems(3.375),
+        }
+    }
+}
