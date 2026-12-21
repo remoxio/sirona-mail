@@ -194,6 +194,13 @@ DELETE FROM sync_state WHERE scope LIKE 'events:%';
 PRAGMA user_version = 11;
 COMMIT;";
 
+// Kept for offline use; the next fetch of a list fills these in.
+const LIST_DETAILS: &str = "BEGIN;
+ALTER TABLE message ADD COLUMN attachments INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE message ADD COLUMN recipients TEXT NOT NULL DEFAULT '';
+PRAGMA user_version = 13;
+COMMIT;";
+
 // Bodies are fetched again to bring their invitations.
 const INVITATIONS: &str = "BEGIN;
 ALTER TABLE message_body ADD COLUMN invitation TEXT;
@@ -389,6 +396,9 @@ impl Store {
         if version < 12 {
             connection.execute_batch(INVITATIONS)?;
         }
+        if version < 13 {
+            connection.execute_batch(LIST_DETAILS)?;
+        }
         Ok(Self { connection: Mutex::new(connection) })
     }
 
@@ -465,7 +475,7 @@ impl Store {
         if !synced(&connection, account, &format!("messages:{folder}"))? {
             return Ok(None);
         }
-        let query = "SELECT id, sender, subject, date, preview, unread, flagged FROM message
+        let query = "SELECT id, sender, subject, date, preview, unread, flagged, attachments, recipients FROM message
                      WHERE account_id = ?1 AND folder = ?2 ORDER BY date DESC, rowid";
         let messages = connection
             .prepare(query)?
@@ -478,6 +488,8 @@ impl Store {
                     preview: row.get(4)?,
                     unread: row.get(5)?,
                     flagged: row.get(6)?,
+                    attachments: row.get(7)?,
+                    to: row.get::<_, String>(8)?.split_whitespace().map(str::to_string).collect(),
                 })
             })?
             .collect::<Result<Vec<_>>>()?;
@@ -491,8 +503,8 @@ impl Store {
         transaction.execute("DELETE FROM message WHERE account_id = ?1 AND folder = ?2", params![account, folder])?;
         {
             let mut insert = transaction.prepare(
-                "INSERT OR REPLACE INTO message (account_id, folder, id, sender, subject, date, preview, unread, flagged)
-                 VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9)",
+                "INSERT OR REPLACE INTO message (account_id, folder, id, sender, subject, date, preview, unread, flagged, attachments, recipients)
+                 VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11)",
             )?;
             for message in messages {
                 insert.execute(params![
@@ -504,7 +516,9 @@ impl Store {
                     message.date,
                     message.preview,
                     message.unread,
-                    message.flagged
+                    message.flagged,
+                    message.attachments,
+                    message.to.join(" ")
                 ])?;
             }
         }
@@ -828,6 +842,8 @@ mod tests {
             preview: String::new(),
             unread: true,
             flagged: false,
+            attachments: id == "2",
+            to: vec!["me@x".into(), "bob@x".into()],
         }
     }
 

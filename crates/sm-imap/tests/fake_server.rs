@@ -1,7 +1,7 @@
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
-use sm_core::{Attachment, Error, Folder, MailBackend, Mailbox, Outgoing};
+use sm_core::{Attachment, Error, Folder, FolderChange, MailBackend, Mailbox, Outgoing};
 use sm_imap::{ImapBackend, ImapSettings};
 use sm_smtp::{Security, SmtpSettings};
 use tokio::io::{AsyncBufReadExt, AsyncWriteExt, BufReader};
@@ -17,6 +17,8 @@ fn literal(text: &str) -> String {
 
 fn respond(tag: &str, command: &str) -> String {
     let ok = format!("{tag} OK done\r\n");
+    // Ada's comes to me, with a file.
+    let ada = "Ada Weber <ada@example.com>\r\nTo: Me <ME@example.com>\r\nContent-Type: multipart/mixed; boundary=b1";
     let headers = |from: &str, subject: &str, date: &str| {
         literal(&format!("From: {from}\r\nSubject: {subject}\r\nDate: {date}\r\n\r\n"))
     };
@@ -40,6 +42,19 @@ fn respond(tag: &str, command: &str) -> String {
             .concat()
                 + &ok
         }
+        list if list.starts_with("LIST \"\" ") && list.contains("Remoxio/") => {
+            format!("* LIST (\\HasNoChildren) \"/\" \"Remoxio/Info\"\r\n{ok}")
+        }
+        list if list.starts_with("LIST \"\" ") && !list.ends_with('*') => {
+            format!("* LIST (\\Noselect) \"/\" \"\"\r\n{ok}")
+        }
+        change
+            if ["CREATE ", "RENAME ", "DELETE ", "SUBSCRIBE ", "UNSUBSCRIBE "]
+                .iter()
+                .any(|verb| change.starts_with(verb)) =>
+        {
+            ok
+        }
         status if status.starts_with("STATUS") => {
             let mailbox = status.split('"').nth(1).unwrap_or_default();
             let (messages, unseen) = match mailbox {
@@ -58,17 +73,19 @@ fn respond(tag: &str, command: &str) -> String {
         // Two came, one went.
         "NOOP" => format!("* 4 EXISTS\r\n* 1 EXPUNGE\r\n{ok}"),
         "CAPABILITY" => format!("* CAPABILITY IMAP4rev1 IDLE\r\n{ok}"),
-        "FETCH 2:* (UID FLAGS INTERNALDATE BODY.PEEK[HEADER.FIELDS (FROM SUBJECT DATE)])" => format!(
-            "* 2 FETCH (UID 7 FLAGS () INTERNALDATE \"01-Dec-2026 10:00:00 +0100\" BODY[HEADER.FIELDS (FROM SUBJECT DATE)] {})\r\n{ok}",
-            headers("Ada Weber <ada@example.com>", "=?UTF-8?Q?Caf=C3=A9?=", "Tue, 01 Dec 2026 10:00:00 +0100"),
-        ),
+        "FETCH 2:* (UID FLAGS INTERNALDATE BODY.PEEK[HEADER.FIELDS (FROM TO CC SUBJECT DATE CONTENT-TYPE)])" => {
+            format!(
+                "* 2 FETCH (UID 7 FLAGS () INTERNALDATE \"01-Dec-2026 10:00:00 +0100\" BODY[HEADER.FIELDS (FROM TO CC SUBJECT DATE CONTENT-TYPE)] {})\r\n{ok}",
+                headers(ada, "=?UTF-8?Q?Caf=C3=A9?=", "Tue, 01 Dec 2026 10:00:00 +0100"),
+            )
+        }
         "UID SEARCH TEXT \"nothing\"" => format!("* SEARCH\r\n{ok}"),
         "UID SEARCH CHARSET UTF-8 TEXT {5+}\r\nCafé TEXT \"see\"" => format!("* SEARCH 7 8\r\n{ok}"),
         fetch if fetch.starts_with("FETCH 1:*") || fetch.starts_with("UID FETCH 8,7 (UID FLAGS") => format!(
-            "* 1 FETCH (UID 8 FLAGS (\\Seen) INTERNALDATE \"30-Nov-2026 09:00:00 +0100\" BODY[HEADER.FIELDS (FROM SUBJECT DATE)] {})\r\n\
-             * 2 FETCH (UID 7 FLAGS () INTERNALDATE \"01-Dec-2026 10:00:00 +0100\" BODY[HEADER.FIELDS (FROM SUBJECT DATE)] {})\r\n{ok}",
+            "* 1 FETCH (UID 8 FLAGS (\\Seen) INTERNALDATE \"30-Nov-2026 09:00:00 +0100\" BODY[HEADER.FIELDS (FROM TO CC SUBJECT DATE CONTENT-TYPE)] {})\r\n\
+             * 2 FETCH (UID 7 FLAGS () INTERNALDATE \"01-Dec-2026 10:00:00 +0100\" BODY[HEADER.FIELDS (FROM TO CC SUBJECT DATE CONTENT-TYPE)] {})\r\n{ok}",
             headers("Build Server <ci@example.com>", "Build passed", "Mon, 30 Nov 2026 09:00:00 +0100"),
-            headers("Ada Weber <ada@example.com>", "=?UTF-8?Q?Caf=C3=A9?=", "Tue, 01 Dec 2026 10:00:00 +0100"),
+            headers(ada, "=?UTF-8?Q?Caf=C3=A9?=", "Tue, 01 Dec 2026 10:00:00 +0100"),
         ),
         "UID FETCH 7 BODYSTRUCTURE" => format!(
             "* 2 FETCH (UID 7 BODYSTRUCTURE ({related}{pdf} \"MIXED\" (\"BOUNDARY\" \"b1\") NIL NIL NIL))\r\n{ok}"
@@ -176,6 +193,56 @@ async fn serve(stream: TcpStream, log: Arc<Mutex<Vec<String>>>) {
     }
 }
 
+async fn fake_server() -> (ImapBackend, Arc<Mutex<Vec<String>>>) {
+    let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let port = listener.local_addr().unwrap().port();
+    let log = Arc::new(Mutex::new(Vec::new()));
+    let server_log = log.clone();
+    tokio::spawn(async move {
+        loop {
+            let (stream, _) = listener.accept().await.unwrap();
+            tokio::spawn(serve(stream, server_log.clone()));
+        }
+    });
+    let settings = ImapSettings { host: "127.0.0.1".into(), port, tls: false, username: "test".into(), oauth: false };
+    let mut backend = ImapBackend::new(settings);
+    backend.set_secret("pass".into());
+    (backend, log)
+}
+
+#[tokio::test]
+async fn makes_renames_moves_and_deletes_folders_by_the_delimiter() {
+    let (mut backend, log) = fake_server().await;
+    let changes = [
+        FolderChange::Create { parent: Some("Remoxio".into()), name: "Képek".into() },
+        FolderChange::Rename { id: "Remoxio/Info".into(), name: "News".into() },
+        FolderChange::Move { id: "Remoxio/Info".into(), parent: None },
+        FolderChange::Delete { id: "Remoxio".into() },
+    ];
+    for change in &changes {
+        backend.change_folder(change).await.unwrap();
+    }
+    let bad = FolderChange::Create { parent: None, name: "a/b".into() };
+    assert!(backend.change_folder(&bad).await.is_err());
+    let sent: Vec<String> = log
+        .lock()
+        .unwrap()
+        .iter()
+        .filter_map(|line| line.split_once(' ').map(|(_, command)| command.to_string()))
+        .filter(|command| ["CREATE", "RENAME", "DELETE"].iter().any(|verb| command.starts_with(verb)))
+        .collect();
+    assert_eq!(
+        sent,
+        [
+            "CREATE \"Remoxio/K&AOk-pek\"",
+            "RENAME \"Remoxio/Info\" \"Remoxio/News\"",
+            "RENAME \"Remoxio/Info\" \"Info\"",
+            "DELETE \"Remoxio/Info\"",
+            "DELETE \"Remoxio\"",
+        ]
+    );
+}
+
 // Accepts anything after login.
 async fn smtp(stream: TcpStream) {
     let (reader, mut writer) = stream.into_split();
@@ -232,6 +299,8 @@ async fn asks_for_counts_at_once_and_downloads_only_text() {
     let summary: Vec<_> =
         messages.iter().map(|m| (m.id.as_str(), m.from.as_str(), m.subject.as_str(), m.unread)).collect();
     assert_eq!(summary, [("7", "Ada Weber", "Café", true), ("8", "Build Server", "Build passed", false)]);
+    assert_eq!((messages[0].attachments, messages[0].to.as_slice()), (true, ["me@example.com".to_string()].as_slice()));
+    assert!(!messages[1].attachments && messages[1].to.is_empty());
 
     let html = backend.body("INBOX", "7").await.unwrap();
     assert_eq!(html.text.trim(), "Café at 10, see you");

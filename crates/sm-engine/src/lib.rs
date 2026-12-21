@@ -20,8 +20,8 @@ pub use site_icon::icon_png;
 use sm_auth::Tokens;
 pub use sm_auth::{OAuthSettings, Provider};
 use sm_core::{
-    Attachment, AutoReply, Calendar, CalendarBackend, CalendarEvent, Contact, ContactBackend, Error, Folder, Identity,
-    MailBackend, Mailbox, MessageBody, MessageSummary, NewAttachment, Outgoing, Reply,
+    Attachment, AutoReply, Calendar, CalendarBackend, CalendarEvent, Contact, ContactBackend, Error, Folder,
+    FolderChange, Identity, MailBackend, Mailbox, MessageBody, MessageSummary, NewAttachment, Outgoing, Reply,
 };
 use sm_dav::DavBackend;
 pub use sm_dav::{DavSettings, Invitation, invitation, reply_text};
@@ -207,6 +207,7 @@ pub enum Command {
     // Composer number; the message's `draft` is the copy it replaces.
     SaveDraft(u64, Outgoing),
     DeleteDraft(String),
+    ChangeFolder(FolderChange),
     Identities,
     AutoReply,
     SetAutoReply(AutoReply),
@@ -237,6 +238,7 @@ pub enum Event {
     Sent(u64, Result<Option<String>, String>),
     // Composer number and the draft's id in Drafts.
     DraftSaved(u64, Result<String, String>),
+    FolderChanged(FolderChange, Result<(), String>),
     // The inbox may have changed.
     Changed,
     // Send-as addresses; empty if only its own.
@@ -289,7 +291,7 @@ impl Handle {
     fn queue(&self, command: &Command) -> Option<&UnboundedSender<Input>> {
         match command {
             // Downloads run here, not ahead of message opens.
-            Command::Refresh | Command::Attachment(..) => Some(&self.folders),
+            Command::Refresh | Command::Attachment(..) | Command::ChangeFolder(_) => Some(&self.folders),
             Command::Messages(_)
             | Command::Body(..)
             | Command::Search(..)
@@ -824,6 +826,10 @@ impl<B: MailBackend + 'static> Worker for Mail<B> {
                 self.0.delete_draft(&draft).await?;
                 Event::Changed
             }
+            Command::ChangeFolder(change) => {
+                self.0.change_folder(&change).await?;
+                Event::FolderChanged(change, Ok(()))
+            }
             command => return Err(misrouted(command)),
         })
     }
@@ -945,6 +951,7 @@ fn answer(command: &Command, reason: String) -> Option<Event> {
     match command {
         Command::Send(id, _) => Some(Event::Sent(*id, Err(reason))),
         Command::SaveDraft(id, _) => Some(Event::DraftSaved(*id, Err(reason))),
+        Command::ChangeFolder(change) => Some(Event::FolderChanged(change.clone(), Err(reason))),
         Command::Move(folder, ids, _) | Command::Delete(folder, ids) => {
             Some(Event::Moved(folder.clone(), ids.clone(), Err(reason)))
         }
@@ -1002,6 +1009,7 @@ fn stored(store: &Store, address: &str, command: &Command) -> sm_store::Result<O
         | Command::Send(..)
         | Command::SaveDraft(..)
         | Command::DeleteDraft(_)
+        | Command::ChangeFolder(_)
         | Command::Identities
         | Command::AutoReply
         | Command::SetAutoReply(_) => None,
@@ -1305,6 +1313,10 @@ mod tests {
         }
 
         async fn delete_draft(&mut self, _: &str) -> sm_core::Result<()> {
+            Ok(())
+        }
+
+        async fn change_folder(&mut self, _: &FolderChange) -> sm_core::Result<()> {
             Ok(())
         }
 

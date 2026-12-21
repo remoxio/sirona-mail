@@ -83,6 +83,7 @@ pub fn summary(tab: &session::Tab) -> MessageSummary {
         preview: String::new(),
         unread: tab.unread,
         flagged: false,
+        ..MessageSummary::default()
     }
 }
 
@@ -403,6 +404,7 @@ mod tests {
             preview: String::new(),
             unread: false,
             flagged: false,
+            ..MessageSummary::default()
         }
     }
 }

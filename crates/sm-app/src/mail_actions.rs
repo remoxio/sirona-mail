@@ -407,7 +407,7 @@ impl MailWindow {
             }
             _ if modifiers.shift => {
                 let anchor = self.anchor.clone().or_else(|| self.message.clone()).unwrap_or_else(|| id.clone());
-                match self.listed().and_then(|list| range(list, &anchor, &id)) {
+                match self.listed().and_then(|list| range(&list, &anchor, &id)) {
                     Some(picked) => {
                         self.selection = picked;
                         self.show_selection(cx);
@@ -440,7 +440,7 @@ impl MailWindow {
         let headings = list[..=next].chunk_by(|a, b| group(a) == group(b)).count();
         let (id, anchor) = (list[next].id.clone(), anchor.map(|anchor| list[anchor].id.clone()));
         self.list_scroll.scroll_to_item(next + headings);
-        match anchor.filter(|_| grow).and_then(|anchor| Some((range(self.listed()?, &anchor, &id)?, anchor))) {
+        match anchor.filter(|_| grow).and_then(|anchor| Some((range(&self.listed()?, &anchor, &id)?, anchor))) {
             Some((picked, anchor)) => {
                 (self.selection, self.anchor) = (picked, Some(anchor));
                 self.show_selection(cx);
@@ -495,6 +495,7 @@ mod tests {
             preview: String::new(),
             unread: false,
             flagged: false,
+            ..MessageSummary::default()
         };
         let list: Vec<MessageSummary> = ["a", "b", "c", "d"].map(message).into();
         assert_eq!(range(&list, "b", "d").unwrap(), ["b", "c", "d"]);

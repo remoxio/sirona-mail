@@ -1,0 +1,282 @@
+// Folders made, renamed, moved, deleted and emptied from the folder pane.
+use gpui_kit::assets::IconName;
+use gpui_kit::component::button::{Button, ButtonVariants};
+use gpui_kit::component::input::{Input, InputEvent, InputState};
+use gpui_kit::component::menu::{PopupMenu, PopupMenuItem};
+use gpui_kit::component::notification::Notification;
+use gpui_kit::component::{ActiveTheme, Icon, Sizable, WindowExt, h_flex, v_flex};
+use gpui_kit::*;
+use gpui_look::dialogs::window as dialog_window;
+use gpui_look::dialogs::{Role, responses};
+use sm_core::{Folder, FolderChange, FolderRole};
+use sm_engine::Command;
+
+use crate::{MailWindow, account_dialog, folder_tree};
+
+// A folder being dragged onto another, or onto the FOLDERS heading for the top.
+#[derive(Clone)]
+pub struct DraggedFolder {
+    pub account: usize,
+    pub id: String,
+    pub name: String,
+}
+
+impl Render for DraggedFolder {
+    fn render(&mut self, _: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
+        let theme = cx.theme();
+        h_flex()
+            .gap_2()
+            .px_3()
+            .py_1p5()
+            .rounded(theme.radius)
+            .border_1()
+            .border_color(theme.border)
+            .bg(theme.popover)
+            .text_color(theme.popover_foreground)
+            .shadow_md()
+            .text_sm()
+            .child(Icon::new(IconName::Folder).small())
+            .child(self.name.clone())
+    }
+}
+
+// The server's own folders keep their place and name.
+pub fn own_folder(folder: &Folder) -> bool {
+    folder.role.is_none()
+}
+
+fn holds(folder: &Folder, id: &str) -> bool {
+    folder.id == id || folder.children.iter().any(|child| holds(child, id))
+}
+
+type Run = Box<dyn Fn(&mut MailWindow, &mut Window, &mut Context<MailWindow>)>;
+
+#[derive(Clone)]
+enum Naming {
+    New(Option<String>),
+    Rename(String),
+}
+
+impl MailWindow {
+    pub fn folder_menu(account: usize, folder: &Folder, menu: PopupMenu, mail: WeakEntity<Self>) -> PopupMenu {
+        let item = |label: &'static str, icon: IconName, run: Run| {
+            let mail = mail.clone();
+            PopupMenuItem::new(label).icon(icon).on_click(move |_, window, cx| {
+                let _ = mail.update(cx, |mail, cx| run(mail, window, cx));
+            })
+        };
+        let (id, name) = (folder.id.clone(), folder.name.clone());
+        let mut menu = menu.item(item("New folder…", IconName::FolderPlus, {
+            let id = id.clone();
+            Box::new(move |mail, window, cx| {
+                mail.ask_folder_name(account, Naming::New(Some(id.clone())), String::new(), window, cx)
+            })
+        }));
+        if own_folder(folder) {
+            let (rename, delete) = ((id.clone(), name.clone()), (id.clone(), name.clone()));
+            menu = menu
+                .item(item(
+                    "Rename…",
+                    IconName::Pencil,
+                    Box::new(move |mail, window, cx| {
+                        mail.ask_folder_name(account, Naming::Rename(rename.0.clone()), rename.1.clone(), window, cx)
+                    }),
+                ))
+                .item(item(
+                    "Delete folder",
+                    IconName::Trash,
+                    Box::new(move |mail, window, cx| mail.ask_delete_folder(account, &delete.0, &delete.1, window, cx)),
+                ));
+        }
+        if matches!(folder.role, Some(FolderRole::Trash | FolderRole::Junk)) {
+            menu = menu.separator().item(item(
+                "Empty folder",
+                IconName::Trash,
+                Box::new(move |mail, window, cx| mail.ask_empty_folder(account, &id, &name, window, cx)),
+            ));
+        }
+        menu
+    }
+
+    pub fn new_top_folder(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        self.ask_folder_name(self.selected.0, Naming::New(None), String::new(), window, cx);
+    }
+
+    fn ask_folder_name(
+        &mut self,
+        account: usize,
+        naming: Naming,
+        name: String,
+        parent: &mut Window,
+        cx: &mut Context<Self>,
+    ) {
+        let mail = cx.weak_entity();
+        let title = if matches!(naming, Naming::New(_)) { "New folder" } else { "Rename folder" };
+        let build = move |_, window: &mut Window, cx: &mut App| {
+            cx.new(|cx| FolderDialog::new(mail, account, naming, name, window, cx))
+        };
+        let save = |view: &Entity<FolderDialog>, window: &mut Window, cx: &mut App| {
+            view.update(cx, |this, cx| this.save(window, cx));
+            false
+        };
+        dialog_window::show(title.into(), size(px(400.), px(150.)), parent, cx, build, save);
+    }
+
+    // Into Trash, as Outlook and Thunderbird do; only from Trash, or on Gmail where mail stays in All Mail, for good.
+    fn ask_delete_folder(&mut self, account: usize, id: &str, name: &str, parent: &mut Window, cx: &mut Context<Self>) {
+        let folders = &self.accounts[account].folders;
+        let trash = folder_tree::with_role(folders, FolderRole::Trash).filter(|trash| !holds(trash, id));
+        let gmail = self.configs.get(account).is_some_and(account_dialog::gmail);
+        let (title, text, change) = match trash.filter(|_| !gmail) {
+            Some(trash) => (
+                format!("Move {name} to {}?", trash.name),
+                format!("The folder and the mail in it go to {}, from where they can come back.", trash.name),
+                FolderChange::Move { id: id.into(), parent: Some(trash.id.clone()) },
+            ),
+            None if gmail => (
+                format!("Delete the {name} label?"),
+                "Its mail stays in All Mail.".to_string(),
+                FolderChange::Delete { id: id.into() },
+            ),
+            None => (
+                format!("Delete {name} for good?"),
+                "The folder, the folders in it and all their mail are deleted on the server.".to_string(),
+                FolderChange::Delete { id: id.into() },
+            ),
+        };
+        let mail = cx.weak_entity();
+        dialog_window::question(title, text, "Delete".into(), true, parent, cx, move |_, cx| {
+            let change = change.clone();
+            let _ = mail.update(cx, |mail, _| mail.engine.send(account, Command::ChangeFolder(change)));
+        });
+    }
+
+    fn ask_empty_folder(&mut self, account: usize, id: &str, name: &str, parent: &mut Window, cx: &mut Context<Self>) {
+        let (mail, id) = (cx.weak_entity(), id.to_string());
+        let title = format!("Empty {name}?");
+        let text = "All mail in it is deleted for good.".to_string();
+        dialog_window::question(title, text, "Empty".into(), true, parent, cx, move |_, cx| {
+            let change = FolderChange::Empty { id: id.clone() };
+            let _ = mail.update(cx, |mail, _| mail.engine.send(account, Command::ChangeFolder(change)));
+        });
+    }
+
+    pub fn drop_folder(&mut self, dragged: &DraggedFolder, onto: Option<&Folder>, cx: &mut Context<Self>) {
+        let folders = &self.accounts[dragged.account].folders;
+        let Some(moved) = folder_tree::path(folders, &dragged.id)
+            .and_then(|path| folder_tree::folder(&self.accounts, &(dragged.account, path)).cloned())
+        else {
+            return;
+        };
+        // Not into itself or a folder in it.
+        if onto.is_some_and(|onto| holds(&moved, &onto.id)) || dragged.account != self.selected.0 {
+            return;
+        }
+        let change = FolderChange::Move { id: dragged.id.clone(), parent: onto.map(|onto| onto.id.clone()) };
+        self.engine.send(dragged.account, Command::ChangeFolder(change));
+        cx.notify();
+    }
+
+    pub fn folder_changed(
+        &mut self,
+        account: usize,
+        change: FolderChange,
+        result: Result<(), String>,
+        window: &mut Window,
+        cx: &mut Context<Self>,
+    ) {
+        if let Err(reason) = result {
+            let what = match change {
+                FolderChange::Create { .. } => "made",
+                FolderChange::Rename { .. } => "renamed",
+                FolderChange::Move { .. } => "moved",
+                FolderChange::Delete { .. } => "deleted",
+                FolderChange::Empty { .. } => "emptied",
+            };
+            window.push_notification(Notification::error(format!("The folder was not {what}: {reason}")), cx);
+        }
+        self.engine.send(account, Command::Refresh);
+        if let FolderChange::Empty { id } = change {
+            self.engine.send(account, Command::Messages(id));
+        }
+    }
+}
+
+struct FolderDialog {
+    mail: WeakEntity<MailWindow>,
+    account: usize,
+    naming: Naming,
+    name: Entity<InputState>,
+    problem: Option<SharedString>,
+    _enter: gpui_kit::Subscription,
+}
+
+impl FolderDialog {
+    fn new(
+        mail: WeakEntity<MailWindow>,
+        account: usize,
+        naming: Naming,
+        before: String,
+        window: &mut Window,
+        cx: &mut Context<Self>,
+    ) -> Self {
+        let name = cx.new(|cx| InputState::new(window, cx).placeholder("Name").default_value(before));
+        name.update(cx, |input, cx| input.focus(window, cx));
+        let _enter = cx.subscribe_in(&name, window, |this, _, event: &InputEvent, window, cx| {
+            if matches!(event, InputEvent::PressEnter { .. }) {
+                this.save(window, cx);
+            }
+        });
+        Self { mail, account, naming, name, problem: None, _enter }
+    }
+
+    fn save(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        let name = self.name.read(cx).value().trim().to_string();
+        if name.is_empty() {
+            self.problem = Some("Give it a name.".into());
+            return cx.notify();
+        }
+        let change = match self.naming.clone() {
+            Naming::New(parent) => FolderChange::Create { parent, name },
+            Naming::Rename(id) => FolderChange::Rename { id, name },
+        };
+        let account = self.account;
+        let _ = self.mail.update(cx, |mail, _| mail.engine.send(account, Command::ChangeFolder(change)));
+        dialog_window::close(window, cx);
+    }
+}
+
+impl Render for FolderDialog {
+    fn render(&mut self, _: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
+        let danger = cx.theme().danger;
+        v_flex()
+            .size_full()
+            .p_4()
+            .gap_3()
+            .text_sm()
+            .child(Input::new(&self.name))
+            .children(self.problem.clone().map(|problem| div().text_color(danger).child(problem)))
+            .child(div().flex_1())
+            .child(responses(
+                cx,
+                [
+                    (
+                        Role::Main,
+                        Button::new("folder-save")
+                            .primary()
+                            .label("Save")
+                            .min_w(px(80.))
+                            .on_click(cx.listener(|this, _, window, cx| this.save(window, cx))),
+                    ),
+                    (
+                        Role::Dismiss,
+                        Button::new("folder-cancel")
+                            .outline()
+                            .label("Cancel")
+                            .min_w(px(80.))
+                            .on_click(|_, window, cx| dialog_window::close(window, cx)),
+                    ),
+                ],
+            ))
+    }
+}

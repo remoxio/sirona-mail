@@ -124,6 +124,7 @@ mod tests {
             preview: String::new(),
             unread: false,
             flagged: false,
+            ..MessageSummary::default()
         };
         let headers = Headers {
             from: vec![from],

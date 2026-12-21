@@ -5,7 +5,8 @@ use std::time::{SystemTime, UNIX_EPOCH};
 use sm_core::FolderRole::{self, *};
 use sm_core::{
     Account, Attachment, Attendee, Calendar, CalendarBackend, CalendarEvent, Contact, ContactBackend, Error, Folder,
-    Headers, MailBackend, Mailbox, MessageBody, MessageSummary, NewAttachment, Outgoing, Repeat, Reply, Result,
+    FolderChange, Headers, MailBackend, Mailbox, MessageBody, MessageSummary, NewAttachment, Outgoing, Repeat, Reply,
+    Result,
 };
 use sm_engine::{Backends, Engine};
 
@@ -17,6 +18,20 @@ struct Message {
     subject: &'static str,
     preview: &'static str,
     unread: bool,
+}
+
+fn find<'a>(folders: &'a mut [Folder], id: &str) -> Option<&'a mut Folder> {
+    folders.iter_mut().find_map(|folder| match folder.id == id {
+        true => Some(folder),
+        false => find(&mut folder.children, id),
+    })
+}
+
+fn take(folders: &mut Vec<Folder>, id: &str) -> Option<Folder> {
+    match folders.iter().position(|folder| folder.id == id) {
+        Some(at) => Some(folders.remove(at)),
+        None => folders.iter_mut().find_map(|folder| take(&mut folder.children, id)),
+    }
 }
 
 fn folder(name: &str, role: Option<FolderRole>, unread: u32, children: Vec<Folder>) -> Folder {
@@ -306,7 +321,7 @@ fn attachment(name: &str, mime: &str, size: usize) -> Attachment {
 
 #[derive(Clone)]
 struct SampleBackend {
-    folders: Vec<Folder>,
+    folders: Arc<Mutex<Vec<Folder>>>,
     inbox: &'static [Message],
     read: Arc<Mutex<HashMap<u32, bool>>>,
     flagged: Arc<Mutex<HashMap<u32, bool>>>,
@@ -330,7 +345,7 @@ impl MailBackend for SampleBackend {
     fn set_secret(&mut self, _: String) {}
 
     async fn folders(&mut self) -> Result<Vec<Folder>> {
-        Ok(self.folders.clone())
+        Ok(self.folders.lock().unwrap().clone())
     }
 
     async fn messages(&mut self, folder: &str, _: u32) -> Result<Vec<MessageSummary>> {
@@ -349,6 +364,12 @@ impl MailBackend for SampleBackend {
                 preview: message.preview.into(),
                 unread: self.read.lock().unwrap().get(&number).map_or(message.unread, |read| !read),
                 flagged: self.flagged.lock().unwrap().get(&number).copied().unwrap_or_default(),
+                attachments: message.from == "Northwind Travel",
+                // Every other one to a list, not to you; the samples share one inbox.
+                to: match number % 2 {
+                    0 => vec!["team@example.com".into()],
+                    _ => ["you@outlook.com", "you@gmail.com", "you@icloud.com"].map(String::from).to_vec(),
+                },
             })
             .collect())
     }
@@ -418,6 +439,49 @@ impl MailBackend for SampleBackend {
     }
 
     async fn delete_draft(&mut self, _: &str) -> Result<()> {
+        Ok(())
+    }
+
+    async fn change_folder(&mut self, change: &FolderChange) -> Result<()> {
+        let mut folders = self.folders.lock().unwrap();
+        match change {
+            FolderChange::Create { parent, name } => {
+                let id = parent.as_ref().map_or_else(|| name.clone(), |parent| format!("{parent}/{name}"));
+                let made = folder(&id, None, 0, Vec::new());
+                let made = Folder { name: name.clone(), ..made };
+                match parent {
+                    Some(parent) => {
+                        if let Some(parent) = find(&mut folders, parent) {
+                            parent.children.push(made);
+                        }
+                    }
+                    None => folders.push(made),
+                }
+            }
+            FolderChange::Rename { id, name } => {
+                if let Some(renamed) = find(&mut folders, id) {
+                    renamed.name = name.clone();
+                }
+            }
+            FolderChange::Move { id, parent } => {
+                if let Some(moved) = take(&mut folders, id) {
+                    match parent.as_ref().and_then(|parent| find(&mut folders, parent)) {
+                        Some(parent) => parent.children.push(moved),
+                        None => folders.push(moved),
+                    }
+                }
+            }
+            FolderChange::Delete { id } => drop(take(&mut folders, id)),
+            FolderChange::Empty { id } => {
+                // An empty place is a deleted sample.
+                for folder in self.moved.lock().unwrap().values_mut().filter(|folder| *folder == id) {
+                    folder.clear();
+                }
+                if let Some(emptied) = find(&mut folders, id) {
+                    (emptied.unread, emptied.total) = (0, 0);
+                }
+            }
+        }
         Ok(())
     }
 
@@ -537,7 +601,7 @@ pub fn start(engine: &mut Engine) -> Vec<Account> {
         .map(|(mut account, inbox)| {
             let folders = std::mem::take(&mut account.folders);
             let sample = SampleBackend {
-                folders,
+                folders: Arc::new(Mutex::new(folders)),
                 inbox,
                 read: Arc::default(),
                 flagged: Arc::default(),

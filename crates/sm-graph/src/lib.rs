@@ -12,9 +12,9 @@ use serde::Deserialize;
 use serde::de::DeserializeOwned;
 use serde_json::{Value, json};
 use sm_core::{
-    Attendee, Calendar, CalendarBackend, CalendarEvent, Contact, ContactBackend, Error, Folder, FolderRole, Headers,
-    MailBackend, Mailbox, MessageBody, MessageSummary, NewAttachment, Outgoing, Repeat, Reply, Respond, Result,
-    changed_elsewhere, ics_uid, meeting_link, timed,
+    Attendee, Calendar, CalendarBackend, CalendarEvent, Contact, ContactBackend, Error, Folder, FolderChange,
+    FolderRole, Headers, MailBackend, Mailbox, MessageBody, MessageSummary, NewAttachment, Outgoing, Repeat, Reply,
+    Respond, Result, changed_elsewhere, ics_uid, meeting_link, timed,
 };
 
 pub const GRAPH: &str = "https://graph.microsoft.com/v1.0";
@@ -24,7 +24,8 @@ isReminderOn,reminderMinutesBeforeStart";
 const EVENT_FIELDS: &str = "id,type,subject,location,start,end,isAllDay,isCancelled,body,organizer,attendees,onlineMeeting,onlineMeetingUrl,\
 isReminderOn,reminderMinutesBeforeStart";
 const FOLDER_FIELDS: &str = "id,displayName,childFolderCount,unreadItemCount,totalItemCount";
-const MESSAGE_FIELDS: &str = "id,subject,from,receivedDateTime,bodyPreview,isRead,flag";
+const MESSAGE_FIELDS: &str =
+    "id,subject,from,receivedDateTime,bodyPreview,isRead,flag,hasAttachments,toRecipients,ccRecipients";
 const PAGE: u32 = 250;
 const RETRIES: usize = 3;
 // Graph's most requests in one $batch.
@@ -121,6 +122,12 @@ struct GraphMessage {
     body_preview: Option<String>,
     is_read: Option<bool>,
     flag: Option<Flag>,
+    #[serde(default)]
+    has_attachments: bool,
+    #[serde(default)]
+    to_recipients: Vec<Recipient>,
+    #[serde(default)]
+    cc_recipients: Vec<Recipient>,
 }
 
 #[derive(Deserialize)]
@@ -300,6 +307,11 @@ struct Batch {
 }
 
 #[derive(Deserialize)]
+struct Item {
+    id: String,
+}
+
+#[derive(Deserialize)]
 struct BatchReply {
     id: String,
     status: u16,
@@ -325,6 +337,14 @@ fn summary(message: GraphMessage) -> MessageSummary {
         preview: message.body_preview.unwrap_or_default().split_whitespace().collect::<Vec<_>>().join(" "),
         unread: !message.is_read.unwrap_or(true),
         flagged: message.flag.is_some_and(|flag| flag.flag_status == "flagged"),
+        attachments: message.has_attachments,
+        to: message
+            .to_recipients
+            .iter()
+            .chain(&message.cc_recipients)
+            .filter_map(|to| to.email_address.address.as_deref())
+            .map(str::to_lowercase)
+            .collect(),
     }
 }
 
@@ -1029,6 +1049,49 @@ impl MailBackend for GraphBackend {
     async fn delete_draft(&mut self, id: &str) -> Result<()> {
         let url = self.url(&["me", "messages", id], &[])?;
         self.call(|| self.request(Method::DELETE, url.clone())).await.map(drop)
+    }
+
+    async fn change_folder(&mut self, change: &FolderChange) -> Result<()> {
+        match change {
+            FolderChange::Create { parent: None, name } => {
+                self.post(&["me", "mailFolders"], json!({ "displayName": name }).to_string()).await.map(drop)
+            }
+            FolderChange::Create { parent: Some(parent), name } => {
+                let body = json!({ "displayName": name }).to_string();
+                self.post(&["me", "mailFolders", parent, "childFolders"], body).await.map(drop)
+            }
+            FolderChange::Rename { id, name } => {
+                let (url, body) =
+                    (self.url(&["me", "mailFolders", id], &[])?, json!({ "displayName": name }).to_string());
+                self.call(|| {
+                    Ok(self
+                        .request(Method::PATCH, url.clone())?
+                        .header(CONTENT_TYPE, "application/json")
+                        .body(body.clone()))
+                })
+                .await
+                .map(drop)
+            }
+            FolderChange::Move { id, parent } => {
+                let to = parent.as_deref().unwrap_or("msgfolderroot");
+                let body = json!({ "destinationId": to }).to_string();
+                self.post(&["me", "mailFolders", id, "move"], body).await.map(drop)
+            }
+            // Into Deleted Items, as Outlook does.
+            FolderChange::Delete { id } => {
+                let url = self.url(&["me", "mailFolders", id], &[])?;
+                self.call(|| self.request(Method::DELETE, url.clone())).await.map(drop)
+            }
+            FolderChange::Empty { id } => {
+                let url = self.url(&["me", "mailFolders", id, "messages"], &[("$select", "id"), ("$top", "100")])?;
+                let ids: Vec<String> = self.pages::<Item>(url, None).await?.into_iter().map(|item| item.id).collect();
+                self.each(
+                    &ids,
+                    |id| json!({ "method": "POST", "url": relative(&["me", "messages", id, "permanentDelete"]) }),
+                )
+                .await
+            }
+        }
     }
 
     async fn changes(&mut self, most: Duration) -> Result<bool> {

@@ -21,14 +21,14 @@ What other mail, calendar and contacts apps do, and where Sirona Mail stands. Th
 | Desktop notifications for new mail | all | Done (Inboxes; one summary over three; click opens the message) | — |
 | Unread count on the dock / taskbar icon | all | Done on Linux (Unity launcher entry: KDE, GNOME docks); macOS/Windows not yet | P2 |
 | Default mail app, `mailto:` links | all | Done on Linux (desktop file; a second launch hands the link over); macOS/Windows registration not yet | P2 |
-| List filters: unread, flagged, with attachments, to me | OL, TB, AP, SP, EM | — | P1 |
+| List filters: unread, flagged, with attachments, to me | OL, TB, AP, SP, EM | Done (one at a time; files guessed from multipart/mixed on IMAP) | — |
 | Sorting the list (date, sender, size, subject) | OL, TB, AP, EM | — | P2 |
 | Search across all folders and accounts | all | — (open folder only) | P1 |
 | Search fields (from:, to:, has:attachment, dates) | all | Partly (Gmail's own words) | P2 |
 | Offline search (local index) | TB, AP, EM, OL | — (`tantivy` planned) | P2 |
 | Saved searches / smart folders | TB, AP, OL, EM | — | P3 |
 | Unified inbox (all accounts) | TB, AP, SP, EM | — | P2 |
-| Folder create, rename, move, delete; empty Trash and Junk | all | — | P1 |
+| Folder create, rename, move, delete; empty Trash and Junk | all | Done (right-click and drag; delete goes to Trash first) | — |
 | Read, flag, move, delete, archive, junk with undo | all | Done | — |
 | Offline changes queued | all | Done | — |
 | Message tabs, multi-select, keyboard navigation | OL, TB | Done | — |

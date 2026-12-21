@@ -58,6 +58,9 @@ pub struct MessageSummary {
     pub preview: String,
     pub unread: bool,
     pub flagged: bool,
+    pub attachments: bool,
+    // To and Cc addresses, lowercase.
+    pub to: Vec<String>,
 }
 
 #[derive(Clone, Debug, Default, PartialEq)]
@@ -175,6 +178,18 @@ impl Outgoing {
     pub fn recipients(&self) -> impl Iterator<Item = &Mailbox> {
         self.to.iter().chain(&self.cc).chain(&self.bcc)
     }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub enum FolderChange {
+    // At the top without a parent.
+    Create { parent: Option<String>, name: String },
+    Rename { id: String, name: String },
+    Move { id: String, parent: Option<String> },
+    // With the folders in it.
+    Delete { id: String },
+    // Its messages gone for good.
+    Empty { id: String },
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -382,6 +397,7 @@ pub trait MailBackend: Send {
         files: &[NewAttachment],
     ) -> impl Future<Output = Result<String>> + Send;
     fn delete_draft(&mut self, id: &str) -> impl Future<Output = Result<()>> + Send;
+    fn change_folder(&mut self, change: &FolderChange) -> impl Future<Output = Result<()>> + Send;
     // Some: a warning about mail that did go out.
     fn send(
         &mut self,

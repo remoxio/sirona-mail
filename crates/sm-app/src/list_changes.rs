@@ -113,6 +113,7 @@ mod tests {
             preview: String::new(),
             unread: false,
             flagged: false,
+            ..MessageSummary::default()
         };
         ids.iter().map(summary).collect()
     }

@@ -19,8 +19,8 @@ use rustls::pki_types::ServerName;
 use rustls::{ClientConfig, RootCertStore};
 use serde::Deserialize;
 use sm_core::{
-    Attachment, Error, Folder, FolderRole, Headers, MailBackend, Mailbox, MessageBody, MessageSummary, NewAttachment,
-    Outgoing, Respond, Result, timed,
+    Attachment, Error, Folder, FolderChange, FolderRole, Headers, MailBackend, Mailbox, MessageBody, MessageSummary,
+    NewAttachment, Outgoing, Respond, Result, timed,
 };
 use sm_smtp::SmtpSettings;
 use tokio::io::{AsyncRead, AsyncWrite};
@@ -288,6 +288,18 @@ fn summary(fetch: &Fetch) -> Option<MessageSummary> {
         preview: String::new(),
         unread: !fetch.flags().any(|flag| flag == Flag::Seen),
         flagged: fetch.flags().any(|flag| flag == Flag::Flagged),
+        // As most clients guess it: mixed parts are files beside the text.
+        attachments: header.content_type().is_some_and(|kind| {
+            kind.ctype().eq_ignore_ascii_case("multipart")
+                && kind.subtype().is_some_and(|sub| sub.eq_ignore_ascii_case("mixed"))
+        }),
+        to: [header.to(), header.cc()]
+            .into_iter()
+            .flatten()
+            .flat_map(|list| list.iter())
+            .filter_map(|address| address.address())
+            .map(str::to_lowercase)
+            .collect(),
     })
 }
 
@@ -457,7 +469,7 @@ fn parse_part(part: &str) -> Result<Vec<u32>> {
         .map_err(|_| other(format!("{part} is not a message part")))
 }
 
-const SUMMARY: &str = "(UID FLAGS INTERNALDATE BODY.PEEK[HEADER.FIELDS (FROM SUBJECT DATE)])";
+const SUMMARY: &str = "(UID FLAGS INTERNALDATE BODY.PEEK[HEADER.FIELDS (FROM TO CC SUBJECT DATE CONTENT-TYPE)])";
 const REPLY_HEADERS: &str = "BODY.PEEK[HEADER.FIELDS (FROM REPLY-TO TO CC MESSAGE-ID REFERENCES)]";
 
 fn mailboxes(list: Option<&mail_parser::Address>) -> Vec<Mailbox> {
@@ -709,6 +721,64 @@ impl ImapBackend {
         expunged.map(drop)
     }
 
+    async fn reshape(&mut self, change: &FolderChange) -> Result<()> {
+        if let FolderChange::Empty { id } = change {
+            self.open_folder(id, true).await?;
+            return match self.exists {
+                0 => Ok(()),
+                _ => self.erase(id, "1:*").await,
+            };
+        }
+        let host = self.settings.host.clone();
+        self.open = None;
+        let session = self.session().await?;
+        // LIST "" "" tells the hierarchy delimiter.
+        let root = async { session.list(Some(""), Some("")).await?.try_collect::<Vec<Name>>().await };
+        let root = timed(|| format!("{host} LIST delimiter"), root).await.map_err(lost)?;
+        let delimiter = root.first().and_then(|name| name.delimiter()).unwrap_or("/").to_string();
+        let named = |name: &str| match name.contains(delimiter.as_str()) || name.trim().is_empty() {
+            true => Err(other(format!("A folder's name can't be empty or have {delimiter} in it."))),
+            false => Ok(utf7_imap::encode_utf7_imap(name.trim().to_string())),
+        };
+        let under = |parent: Option<&str>, leaf: &str| match parent {
+            Some(parent) => format!("{parent}{delimiter}{leaf}"),
+            None => leaf.to_string(),
+        };
+        let parent_of = |id: &str| id.rsplit_once(delimiter.as_str()).map(|(parent, _)| parent.to_string());
+        let leaf_of = |id: &str| id.rsplit(delimiter.as_str()).next().unwrap_or(id).to_string();
+        match change {
+            FolderChange::Create { parent, name } => {
+                let id = under(parent.as_deref(), &named(name)?);
+                timed(|| format!("{host} CREATE"), session.create(&id)).await.map_err(lost)?;
+                // Some servers list only subscribed folders to other apps.
+                let _ = session.subscribe(&id).await;
+            }
+            FolderChange::Rename { id, name } => {
+                let to = under(parent_of(id).as_deref(), &named(name)?);
+                timed(|| format!("{host} RENAME"), session.rename(id, &to)).await.map_err(lost)?;
+            }
+            FolderChange::Move { id, parent } => {
+                let to = under(parent.as_deref(), &leaf_of(id));
+                timed(|| format!("{host} RENAME"), session.rename(id, &to)).await.map_err(lost)?;
+            }
+            FolderChange::Delete { id } => {
+                let pattern = format!("{id}{delimiter}*");
+                let inside = async { session.list(Some(""), Some(&pattern)).await?.try_collect::<Vec<Name>>().await };
+                let inside = timed(|| format!("{host} LIST {pattern}"), inside).await.map_err(lost)?;
+                let mut ids: Vec<String> = inside.iter().map(|name| name.name().to_string()).collect();
+                // Deepest first; servers refuse a folder that still has folders.
+                ids.sort_by_key(|id| std::cmp::Reverse(id.len()));
+                ids.push(id.clone());
+                for id in ids {
+                    let _ = session.unsubscribe(&id).await;
+                    timed(|| format!("{host} DELETE"), session.delete(&id)).await.map_err(lost)?;
+                }
+            }
+            FolderChange::Empty { .. } => {}
+        }
+        Ok(())
+    }
+
     async fn relocate(&mut self, folder: &str, set: &str, to: &str) -> Result<()> {
         let (host, (moves, _)) = (self.settings.host.clone(), self.moves().await?);
         let session = self.open_folder(folder, true).await?;
@@ -944,6 +1014,11 @@ impl MailBackend for ImapBackend {
 
     async fn save_draft(&mut self, message: &Outgoing, files: &[NewAttachment]) -> Result<String> {
         let result = self.keep_draft(message, files).await;
+        self.after(result)
+    }
+
+    async fn change_folder(&mut self, change: &FolderChange) -> Result<()> {
+        let result = self.reshape(change).await;
         self.after(result)
     }
 

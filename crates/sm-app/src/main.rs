@@ -16,10 +16,12 @@ mod calendar_view;
 mod composer;
 mod dates;
 mod event_dialog;
+mod folder_actions;
 mod folder_tree;
 mod html_view;
 mod invitation;
 mod list_changes;
+mod list_filter;
 mod mail_actions;
 mod mailto;
 mod message_tabs;
@@ -34,6 +36,7 @@ mod settings_dialog;
 mod spelling;
 mod window_place;
 
+use std::borrow::Cow;
 use std::cell::RefCell;
 use std::collections::{HashMap, HashSet};
 use std::rc::Rc;
@@ -95,6 +98,7 @@ struct MailWindow {
     answers: HashMap<String, (Option<sm_core::Reply>, bool)>,
     // Reminders shown, so each comes once.
     reminded: HashSet<String>,
+    filter: list_filter::Filter,
     _reminders: Task<()>,
     status: Vec<Status>,
     collapsed: HashSet<FolderKey>,
@@ -388,6 +392,7 @@ impl MailWindow {
             restarting: None,
             subscribing: None,
             reminded: HashSet::new(),
+            filter: list_filter::Filter::All,
             answers: HashMap::new(),
             _reminders: Self::start_reminders(window, cx),
             collapsed: HashSet::new(),
@@ -619,6 +624,7 @@ impl MailWindow {
             Event::FeedChecked(link, result) => self.feed_checked(link, result, cx),
             Event::Answered(text, answer, result) => self.answered(account, text, answer, result, window, cx),
             Event::DraftSaved(number, result) => self.draft_saved(account, number, result, window, cx),
+            Event::FolderChanged(change, result) => self.folder_changed(account, change, result, window, cx),
             Event::Found(folder, query, messages) => self.found = Some(((account, folder, query), messages)),
             Event::Read(..) | Event::Flagged(..) => {}
             Event::Moved(folder, ids, result) => self.moved(account, folder, ids, result, window, cx),
@@ -686,7 +692,7 @@ impl MailWindow {
     }
 
     fn summary(&self, id: &str) -> Option<&MessageSummary> {
-        self.listed()?.iter().find(|message| message.id == id)
+        self.unfiltered()?.iter().find(|message| message.id == id)
     }
 
     fn schedule_read(&mut self, cx: &mut Context<Self>) {
@@ -762,13 +768,34 @@ impl MailWindow {
         cx.notify();
     }
 
-    fn listed(&self) -> Option<&Vec<MessageSummary>> {
+    // The folder's list or the search's, before the filter.
+    fn unfiltered(&self) -> Option<&Vec<MessageSummary>> {
         let key = (self.selected.0, self.current()?.id.clone());
         if self.query[0].is_empty() {
             return self.messages.get(&key);
         }
         let searched = (key.0, key.1, self.query[0].clone());
         self.found.as_ref().filter(|(found, _)| *found == searched).map(|(_, messages)| messages)
+    }
+
+    fn listed(&self) -> Option<Cow<'_, [MessageSummary]>> {
+        let all = self.unfiltered()?;
+        let account = self.selected.0;
+        if self.filter == list_filter::Filter::All {
+            return Some(Cow::Borrowed(all));
+        }
+        let own: Vec<String> = match self.filter {
+            list_filter::Filter::ToMe => {
+                let senders = self.senders(account).into_iter().filter(|(of, _)| *of == account);
+                senders.map(|(_, identity)| identity.address.to_lowercase()).collect()
+            }
+            _ => Vec::new(),
+        };
+        // The open message stays while it is read, as Outlook keeps it.
+        let keeps = |message: &&MessageSummary| {
+            self.message.as_ref() == Some(&message.id) || list_filter::keeps(self.filter, message, &own)
+        };
+        Some(Cow::Owned(all.iter().filter(keeps).cloned().collect()))
     }
 
     fn switch(&mut self, account: usize, cx: &mut Context<Self>) {
@@ -1386,6 +1413,13 @@ impl MailWindow {
         let drop = theme.drop_target;
         let chevron = expanded.map(|open| self.chevron(key_id("chevron", key), key.clone(), open, cx));
         let (target, into) = (key.clone(), folder.id.clone());
+        let (onto, menu_folder, mail) = (folder.clone(), folder.clone(), cx.weak_entity());
+        let account = key.0;
+        let dragged = folder_actions::own_folder(folder).then(|| folder_actions::DraggedFolder {
+            account,
+            id: folder.id.clone(),
+            name: folder.name.clone(),
+        });
         h_flex()
             .id(key_id("folder", key))
             .h(px(30.))
@@ -1419,6 +1453,12 @@ impl MailWindow {
                 let (folder, ids) = (dragged.folder.clone(), dragged.ids.clone());
                 this.act_on(Act::Move(into.clone()), folder, ids, window, cx);
             }))
+            .drag_over::<folder_actions::DraggedFolder>(move |style, _, _, _| style.bg(drop))
+            .on_drop(cx.listener(move |this, dragged: &folder_actions::DraggedFolder, _, cx| {
+                this.drop_folder(dragged, Some(&onto), cx)
+            }))
+            .when_some(dragged, |row, dragged| row.on_drag(dragged, |dragged, _, _, cx| cx.new(|_| dragged.clone())))
+            .context_menu(move |menu, _, _| MailWindow::folder_menu(account, &menu_folder, menu, mail.clone()))
     }
 
     fn sign_in_form(&self, index: usize, reason: Option<&str>, cx: &mut Context<Self>) -> impl IntoElement {
@@ -1524,8 +1564,31 @@ impl MailWindow {
                 if heading && row.depth == 0 && row.folder.role.is_none() {
                     heading = false;
                     let muted = cx.theme().muted_foreground;
-                    tree = tree
-                        .child(div().px_2().pt_3().pb_1().text_xs().font_semibold().text_color(muted).child("FOLDERS"));
+                    let drop = cx.theme().drop_target;
+                    let heading = h_flex()
+                        .id("folders-heading")
+                        .px_2()
+                        .pt_3()
+                        .pb_1()
+                        .justify_between()
+                        .text_xs()
+                        .font_semibold()
+                        .text_color(muted)
+                        .rounded(cx.theme().radius)
+                        .child("FOLDERS")
+                        .child(
+                            Button::new("new-folder")
+                                .ghost()
+                                .xsmall()
+                                .icon(IconName::Plus)
+                                .tooltip("New folder")
+                                .on_click(cx.listener(|this, _, window, cx| this.new_top_folder(window, cx))),
+                        )
+                        .drag_over::<folder_actions::DraggedFolder>(move |style, _, _, _| style.bg(drop))
+                        .on_drop(cx.listener(|this, dragged: &folder_actions::DraggedFolder, _, cx| {
+                            this.drop_folder(dragged, None, cx)
+                        }));
+                    tree = tree.child(heading);
                 }
                 tree = tree.child(self.folder_row(&row.key, row.folder, row.depth, row.expanded, cx));
             }
@@ -1550,7 +1613,25 @@ impl MailWindow {
             .border_b_1()
             .border_color(border)
             .child(div().min_w_0().text_base().font_semibold().truncate().child(title))
-            .child(Button::new("filter").ghost().small().icon(IconName::Funnel).tooltip("Filter"));
+            .child({
+                let (mail, chosen) = (cx.weak_entity(), self.filter);
+                let button = Button::new("filter").ghost().small().icon(IconName::Funnel).tooltip("Filter");
+                let button = match chosen {
+                    list_filter::Filter::All => button,
+                    _ => button.label(list_filter::name(chosen)).selected(true),
+                };
+                button.dropdown_menu(move |menu, _, _| {
+                    list_filter::FILTERS.iter().fold(menu, |menu, &(filter, name)| {
+                        let mail = mail.clone();
+                        menu.item(PopupMenuItem::new(name).checked(filter == chosen).on_click(move |_, _, cx| {
+                            let _ = mail.update(cx, |mail, cx| {
+                                mail.filter = filter;
+                                cx.notify();
+                            });
+                        }))
+                    })
+                })
+            });
         let pane = v_flex().size_full().track_focus(&self.list_focus).key_context("MessageList").child(header);
         let Some(messages) = messages else {
             let text = match (folder, query.is_empty()) {
@@ -1561,7 +1642,11 @@ impl MailWindow {
             return pane.child(placeholder(IconName::Inbox, text, muted));
         };
         if messages.is_empty() {
-            let text = if query.is_empty() { format!("Nothing in {name}") } else { format!("No results in {name}") };
+            let text = match (query.is_empty(), self.filter) {
+                (true, list_filter::Filter::All) => format!("Nothing in {name}"),
+                (true, filter) => format!("Nothing in {name} is {}", list_filter::name(filter).to_lowercase()),
+                (false, _) => format!("No results in {name}"),
+            };
             return pane.child(placeholder(IconName::Inbox, text, muted));
         }
         let now = chrono::Local::now();
@@ -1573,7 +1658,7 @@ impl MailWindow {
             })
             .and_then(|changes| Some((changes, changes.progress(window)?)));
         let rows = match moving {
-            Some((changes, _)) => changes.rows(messages),
+            Some((changes, _)) => changes.rows(&messages),
             None => messages.iter().map(|message| (message, Motion::Stays)).collect(),
         };
         let place = |key: String, motion: Motion, element: AnyElement| match moving {
@@ -1684,7 +1769,7 @@ impl MailWindow {
             true => self.selection.clone(),
             false => vec![id.clone()],
         };
-        let flagged = ids.iter().all(|id| self.listed().into_iter().flatten().any(|m| m.id == *id && m.flagged));
+        let flagged = ids.iter().all(|id| self.unfiltered().into_iter().flatten().any(|m| m.id == *id && m.flagged));
         let dragged = message_tabs::DraggedMessage { folder, message: message.clone(), ids };
         let (clicked, middle, menu) = (dragged.clone(), dragged.clone(), dragged.clone());
         let (mail, dragging) = (cx.weak_entity(), self.dragging.clone());

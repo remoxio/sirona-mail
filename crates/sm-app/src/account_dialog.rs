@@ -52,6 +52,10 @@ pub const LOGOS: [(&str, &[u8]); 6] = [
     ("logos/fastmail.svg", include_bytes!("../../../assets/logos/fastmail.svg")),
 ];
 
+pub fn gmail(account: &AccountConfig) -> bool {
+    Kind::of(account) == Kind::Gmail
+}
+
 impl Kind {
     fn of(account: &AccountConfig) -> Self {
         match (account.oauth.as_ref().map(|oauth| oauth.provider), account.imap.as_ref()) {
