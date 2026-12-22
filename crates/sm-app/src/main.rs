@@ -2296,12 +2296,18 @@ impl MailWindow {
                     let _ = mail.update(cx, |this, cx| this.rule_from(this.selected.0, &message, window, cx));
                 }
             });
+            let block = PopupMenuItem::new("Block sender").icon(IconName::Ban).on_click({
+                let (mail, message, folder) = (mail.clone(), menu.message.clone(), menu.folder.clone());
+                move |_, window, cx| {
+                    let _ = mail.update(cx, |this, cx| this.block_sender(&folder, &message, window, cx));
+                }
+            });
             popup
                 .when(single, |popup| popup.item(open).separator())
                 .item(item(if flagged { "Unflag" } else { "Flag" }, IconName::Flag, None))
                 .item(item("Archive", IconName::Archive, Some(Act::Archive)))
                 .item(item("Delete", IconName::Trash, Some(Act::Delete)))
-                .when(single, |popup| popup.separator().item(rule))
+                .when(single, |popup| popup.separator().item(rule).item(block))
         })
         .into_any_element()
     }

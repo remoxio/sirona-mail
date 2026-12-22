@@ -14,6 +14,7 @@ use gpui_look::dialogs::{Role, responses};
 use sm_core::{FolderRole, MessageSummary, Rule};
 use sm_engine::Command;
 
+use crate::mail_actions::Act;
 use crate::{MailWindow, folder_tree};
 
 const LABEL: f32 = 110.;
@@ -151,8 +152,29 @@ impl MailWindow {
     }
 
     // New Inbox mail meets the app's rules; `all` runs them on the whole list.
+    // Its mail goes to Junk, now and as it arrives.
+    pub fn block_sender(
+        &mut self,
+        folder: &str,
+        message: &MessageSummary,
+        window: &mut Window,
+        cx: &mut Context<Self>,
+    ) {
+        let address = message.from_address.to_lowercase();
+        if address.is_empty() {
+            return;
+        }
+        if !self.settings.blocked_senders.contains(&address) {
+            self.change_settings(window, cx, |settings| settings.blocked_senders.push(address.clone()));
+        }
+        self.act_on(Act::Junk, folder.to_string(), vec![message.id.clone()], window, cx);
+    }
+
     pub fn run_rules(&mut self, account: usize, folder: &str, list: &[MessageSummary], all: bool) {
-        let Some(rules) = self.app_rules(account).filter(|rules| !rules.is_empty()) else { return };
+        let rules = self.app_rules(account).unwrap_or_default();
+        if rules.is_empty() && self.settings.blocked_senders.is_empty() {
+            return;
+        }
         let folders = &self.accounts[account].folders;
         if folder_tree::with_role(folders, FolderRole::Inbox).is_none_or(|inbox| inbox.id != folder) {
             return;
@@ -165,8 +187,16 @@ impl MailWindow {
             .iter()
             .filter(|message| all || old.is_some_and(|old| !old.iter().any(|seen| seen.id == message.id)))
             .collect();
+        let junk = folder_tree::with_role(folders, FolderRole::Junk).map(|junk| junk.id.clone());
+        let (out, arrived) = match junk.is_some() {
+            true => sm_core::rules::blocked(&self.settings.blocked_senders, &arrived),
+            false => (Vec::new(), arrived),
+        };
         let trash = folder_tree::with_role(folders, FolderRole::Trash).map(|trash| trash.id.as_str());
-        let (read, moves) = sm_core::rules::planned(&rules, &arrived, trash);
+        let (read, mut moves) = sm_core::rules::planned(&rules, &arrived, trash);
+        if let Some(junk) = junk.filter(|_| !out.is_empty()) {
+            moves.push((junk, out));
+        }
         for id in &read {
             self.engine.send(account, Command::SetRead(folder.to_string(), id.clone(), true));
         }

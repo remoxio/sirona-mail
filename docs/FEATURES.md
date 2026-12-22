@@ -45,7 +45,7 @@ What other mail, calendar and contacts apps do, and where Sirona Mail stands. Th
 | Automatic replies | OL, GM, EM | Partly (Gmail only) | P2 |
 | Templates and quick parts | OL, TB, GM, SP, EM | — | P3 |
 | Unsubscribe button (`List-Unsubscribe`) | GM, OL, AP, SP | Done (one click by RFC 8058 when offered, else a prefilled mail, else the list's page; not in Junk; DKIM not checked) | — |
-| Block a sender | OL, GM, AP, SP | — | P2 |
+| Block a sender | OL, GM, AP, SP | Done (message menu; its mail goes to Junk as it arrives while the app runs, every account; Settings › Mail lists them with Forget; kept on this computer, not on the server) | — |
 | Warn before sending: "attached" but no file, no subject | OL, TB, GM, SP | Done (own words only, not the signature or quote; English, Hungarian, German, French, Spanish, Italian, Dutch; file names like report.pdf) | — |
 | Copy a one-time login code from the list | AP, SP | Done (from the subject and preview; dates, prices and phone numbers left out) | — |
 | Strip tracking from links | TB, SP | — | P2 |

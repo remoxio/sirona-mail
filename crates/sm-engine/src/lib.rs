@@ -123,6 +123,8 @@ pub struct Settings {
     pub show_pictures: bool,
     // Senders, or "@domain"s, whose pictures always show.
     pub picture_senders: Vec<String>,
+    // Mail from these goes to Junk as it arrives.
+    pub blocked_senders: Vec<String>,
     // Mail drawn light while the app is dark.
     pub light_mail: bool,
     pub conversations: bool,
@@ -139,6 +141,7 @@ impl Default for Settings {
             read_after: 0,
             show_pictures: false,
             picture_senders: Vec::new(),
+            blocked_senders: Vec::new(),
             light_mail: false,
             conversations: true,
             sort: Sort::Date,

@@ -77,6 +77,28 @@ pub struct SettingsDialog {
     _seconds: Subscription,
 }
 
+// A list of senders, with a button to forget them all.
+fn forgettable(
+    id: &str,
+    label: &str,
+    list: &[String],
+    cx: &Context<SettingsDialog>,
+    field: fn(&mut Settings) -> &mut Vec<String>,
+) -> Option<Div> {
+    (!list.is_empty()).then(|| {
+        h_flex()
+            .gap_2()
+            .text_xs()
+            .child(div().flex_1().whitespace_normal().child(format!("{label}: {}", list.join(", "))))
+            .child(Button::new(SharedString::from(format!("forget-{id}"))).outline().small().label("Forget").on_click(
+                cx.listener(move |this, _, _, cx| {
+                    field(&mut this.draft).clear();
+                    cx.notify();
+                }),
+            ))
+    })
+}
+
 impl SettingsDialog {
     #[allow(clippy::too_many_arguments)]
     fn new(
@@ -148,21 +170,16 @@ impl SettingsDialog {
             .text_xs()
             .text_color(cx.theme().muted_foreground)
             .child("Pictures from the internet can tell the sender that you opened the mail.");
-        let senders = self.draft.picture_senders.clone();
-        let trusted = (!senders.is_empty()).then(|| {
-            h_flex()
-                .gap_2()
-                .text_xs()
-                .child(div().flex_1().whitespace_normal().child(format!("Always shown from: {}", senders.join(", "))))
-                .child(Button::new("forget-senders").outline().small().label("Forget").on_click(cx.listener(
-                    |this, _, _, cx| {
-                        this.draft.picture_senders.clear();
-                        cx.notify();
-                    },
-                )))
+        let trusted = forgettable("pictures", "Always shown from", &self.draft.picture_senders, cx, |settings| {
+            &mut settings.picture_senders
         });
         let pictures = v_flex().gap_2().child(pictures).child(hint).children(trusted);
-        vec![group("Marking as read", mark_read), group("Pictures", pictures)]
+        let blocked = forgettable("blocked", "Blocked", &self.draft.blocked_senders, cx, |settings| {
+            &mut settings.blocked_senders
+        });
+        let mut groups = vec![group("Marking as read", mark_read), group("Pictures", pictures)];
+        groups.extend(blocked.map(|blocked| group("Blocked senders", blocked)));
+        groups
     }
 
     fn profile_page(&self, cx: &Context<Self>) -> Vec<GroupBox> {

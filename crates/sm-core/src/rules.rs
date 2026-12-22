@@ -49,6 +49,13 @@ pub fn summary(rule: &Rule, folder_name: impl Fn(&str) -> String) -> String {
     format!("{} → {}", when.join(", "), then.join(", "))
 }
 
+// Mail from blocked senders, and the rest for the rules.
+pub fn blocked<'a>(list: &[String], messages: &[&'a MessageSummary]) -> (Vec<String>, Vec<&'a MessageSummary>) {
+    let (out, kept): (Vec<&MessageSummary>, _) =
+        messages.iter().partition(|message| crate::checks::listed(list, &message.from_address));
+    (out.into_iter().map(|message| message.id.clone()).collect(), kept)
+}
+
 #[cfg(test)]
 mod tests {
     use super::planned;
@@ -83,5 +90,18 @@ mod tests {
             [("Feeds".to_string(), vec!["1".to_string(), "4".into()]), ("Trash".into(), vec!["2".into()])]
         );
         assert!(planned(&rules[1..2], &listed, None).1.is_empty());
+    }
+
+    #[test]
+    fn blocked_mail_is_kept_from_the_rules() {
+        let from = |id: &str, address: &str| MessageSummary {
+            id: id.into(),
+            from_address: address.into(),
+            ..MessageSummary::default()
+        };
+        let (spam, ok) = (from("1", "spam@example.com"), from("2", "joespam@example.com"));
+        let (out, kept) = super::blocked(&["spam@example.com".into()], &[&spam, &ok]);
+        assert_eq!(out, ["1"]);
+        assert_eq!(kept.iter().map(|message| message.id.as_str()).collect::<Vec<_>>(), ["2"]);
     }
 }
