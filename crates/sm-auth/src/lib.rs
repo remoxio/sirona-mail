@@ -1,5 +1,4 @@
 use std::collections::HashMap;
-use std::fmt::Display;
 use std::net::Ipv4Addr;
 use std::time::{Duration, Instant};
 
@@ -9,7 +8,7 @@ use reqwest::Url;
 use reqwest::redirect::Policy;
 use ring::rand::{SecureRandom, SystemRandom};
 use serde::Deserialize;
-use sm_core::{Error, Result};
+use sm_core::{Error, Result, other};
 use tokio::io::{AsyncReadExt, AsyncWriteExt};
 use tokio::net::{TcpListener, TcpStream};
 use tokio::time::timeout;
@@ -90,10 +89,6 @@ pub struct Tokens {
     pub access: String,
     pub refresh: Option<String>,
     pub expires: Instant,
-}
-
-fn other(error: impl Display) -> Error {
-    Error::Other(error.to_string())
 }
 
 fn random(bytes: usize) -> Result<String> {

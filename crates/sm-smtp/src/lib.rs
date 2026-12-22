@@ -9,7 +9,7 @@ use mail_builder::headers::address::Address;
 use mail_builder::headers::content_type::ContentType;
 use mail_builder::mime::MimePart;
 use serde::Deserialize;
-use sm_core::{Error, Mailbox, NewAttachment, Outgoing, Respond, Result};
+use sm_core::{Error, Mailbox, NewAttachment, Outgoing, Respond, Result, other};
 
 #[derive(Clone, Debug, Deserialize, PartialEq)]
 pub struct SmtpSettings {
@@ -42,10 +42,6 @@ pub fn known(imap_host: &str, address: &str) -> Option<SmtpSettings> {
         _ => return None,
     };
     Some(SmtpSettings { host: host.into(), port, security, username })
-}
-
-fn other(error: impl std::fmt::Display) -> Error {
-    Error::Other(error.to_string())
 }
 
 fn address(mailbox: &Mailbox) -> Address<'_> {

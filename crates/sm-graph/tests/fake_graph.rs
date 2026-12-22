@@ -3,8 +3,8 @@ use std::sync::{Arc, Mutex};
 use chrono::{Local, TimeZone};
 use serde_json::json;
 use sm_core::{
-    Attachment, CalendarBackend, CalendarEvent, ContactBackend, Error, FolderRole, MailBackend, Mailbox, MessageBody,
-    NewAttachment, Original, Outgoing, Repeat, Reply, Respond, changed_elsewhere,
+    Attachment, CalendarBackend, CalendarEvent, ContactBackend, Error, FolderChange, FolderRole, MailBackend, Mailbox,
+    MessageBody, NewAttachment, Original, Outgoing, Repeat, Reply, Respond, changed_elsewhere,
 };
 use sm_graph::GraphBackend;
 use tokio::io::{AsyncReadExt, AsyncWriteExt};
@@ -195,10 +195,10 @@ async fn reads_messages_bodies_and_marks_them_read() {
         ),
         ("GET", "/me/messages/m1/attachments/a2/$value", 200, "%PDF-"),
         (
-            "GET",
-            "/me/messages/m1/attachments/a1",
+            "POST",
+            "/v1.0/$batch",
             200,
-            r##"{"@odata.type":"#microsoft.graph.fileAttachment","contentId":"<logo@x>","contentType":"image/png","contentBytes":"iVBORw0K"}"##,
+            r##"{"responses":[{"id":"0","status":200,"body":{"@odata.type":"#microsoft.graph.fileAttachment","contentId":"<logo@x>","contentType":"image/png","contentBytes":"iVBORw0K"}}]}"##,
         ),
         (
             "GET",
@@ -251,6 +251,8 @@ async fn reads_messages_bodies_and_marks_them_read() {
         |method: &str, piece: &str| seen.iter().filter(|s| s.method == method && s.target.contains(piece)).count();
     assert_eq!(asked("GET", "%24orderby"), 2, "throttled once, then asked again");
     assert_eq!(asked("GET", "/attachments/a2"), 1, "only inline pictures come with the body");
+    let batch = seen.iter().find(|s| s.method == "POST").unwrap();
+    assert!(batch.body.contains(r#""url":"/me/messages/m1/attachments/a1""#));
     let patch = seen.iter().find(|s| s.method == "PATCH").unwrap();
     assert_eq!(patch.body, r#"{"isRead":true}"#);
 }
@@ -610,4 +612,51 @@ async fn changes_whole_series_and_moves_by_copying() {
     let gym = body(11);
     assert_eq!(gym["recurrence"]["pattern"]["daysOfWeek"], json!(["thursday"]));
     assert_eq!(gym["recurrence"]["range"]["startDate"], "2026-12-03");
+}
+
+#[tokio::test]
+async fn makes_renames_moves_deletes_and_empties_folders() {
+    let page = r#"{"value":[{"id":"m1"},{"id":"m2"}]}"#;
+    let gone = r#"{"responses":[{"id":"0","status":204},{"id":"1","status":204}]}"#;
+    let (base, seen) = graph(vec![
+        ("POST", "/v1.0/$batch", 200, gone),
+        ("GET", "/me/mailFolders/f-trash/messages", 200, page),
+        ("POST", "/me/mailFolders", 201, r#"{"id":"new"}"#),
+        ("PATCH", "/me/mailFolders/f1", 200, "{}"),
+        ("DELETE", "/me/mailFolders/f1", 204, ""),
+    ])
+    .await;
+    let mut outlook = backend(&base);
+    let changes = [
+        FolderChange::Create { parent: None, name: "Clients".into() },
+        FolderChange::Create { parent: Some("f-inbox".into()), name: "Képek".into() },
+        FolderChange::Rename { id: "f1".into(), name: "News".into() },
+        FolderChange::Move { id: "f1".into(), parent: None },
+        FolderChange::Delete { id: "f1".into() },
+        FolderChange::Empty { id: "f-trash".into() },
+    ];
+    for change in &changes {
+        MailBackend::change_folder(&mut outlook, change).await.unwrap();
+    }
+    let seen = seen.lock().unwrap();
+    let body = |s: &Seen| if s.target.contains("$batch") { String::new() } else { s.body.clone() };
+    let asked: Vec<String> =
+        seen.iter().map(|s| format!("{} {} {}", s.method, s.target.split('?').next().unwrap(), body(s))).collect();
+    assert_eq!(
+        asked,
+        [
+            r#"POST /v1.0/me/mailFolders {"displayName":"Clients"}"#,
+            r#"POST /v1.0/me/mailFolders/f-inbox/childFolders {"displayName":"Képek"}"#,
+            r#"PATCH /v1.0/me/mailFolders/f1 {"displayName":"News"}"#,
+            r#"POST /v1.0/me/mailFolders/f1/move {"destinationId":"msgfolderroot"}"#,
+            "DELETE /v1.0/me/mailFolders/f1 ",
+            "GET /v1.0/me/mailFolders/f-trash/messages ",
+            "POST /v1.0/$batch ",
+        ]
+    );
+    // Key order depends on serde_json's preserve_order, which the workspace may turn on.
+    let batch: serde_json::Value = serde_json::from_str(&seen[6].body).unwrap();
+    let delete = |id: &str, message: &str| json!({"id": id, "method": "POST", "url": format!("/me/messages/{message}/permanentDelete")});
+    assert_eq!(batch, json!({"requests": [delete("0", "m1"), delete("1", "m2")]}));
+    assert!(seen[5].target.contains("%24top=1000"));
 }

@@ -1,5 +1,5 @@
 use std::collections::HashMap;
-use std::fmt::{Debug, Display};
+use std::fmt::Debug;
 use std::sync::Arc;
 use std::time::Duration;
 
@@ -20,7 +20,7 @@ use rustls::{ClientConfig, RootCertStore};
 use serde::Deserialize;
 use sm_core::{
     Attachment, Error, Folder, FolderChange, FolderRole, Headers, MailBackend, Mailbox, MessageBody, MessageSummary,
-    NewAttachment, Outgoing, Respond, Result, timed,
+    NewAttachment, Outgoing, Respond, Result, other, timed,
 };
 use sm_smtp::SmtpSettings;
 use tokio::io::{AsyncRead, AsyncWrite};
@@ -60,14 +60,12 @@ pub struct ImapBackend {
     idle: Option<bool>,
     // MOVE and UIDPLUS support, once known.
     moves: Option<(bool, bool)>,
+    // Last listing, so saving a draft needs no LIST and STATUS of every folder.
+    folders: Option<Vec<Folder>>,
 }
 
 // A server that does not answer is as unreachable as one that refuses.
-const CONNECT_WAIT: Duration = Duration::from_secs(20);
-
-fn other(error: impl Display) -> Error {
-    Error::Other(error.to_string())
-}
+const CONNECT_WAIT: Duration = Duration::from_secs(30);
 
 // A dropped connection is worth another try; a refusal is not.
 fn lost(error: async_imap::error::Error) -> Error {
@@ -87,13 +85,17 @@ impl async_imap::Authenticator for XOAuth2 {
     }
 }
 
+// A server that takes the connection but never greets or signs in would hang the account.
 async fn connect(settings: &ImapSettings, password: &str) -> Result<ImapSession> {
-    let connecting = tokio::time::timeout(CONNECT_WAIT, TcpStream::connect((settings.host.as_str(), settings.port)));
-    let tcp = match connecting.await {
-        Ok(Ok(tcp)) => tcp,
-        Ok(Err(error)) => return Err(Error::Offline(format!("{}: {error}", settings.host))),
-        Err(_) => return Err(Error::Offline(format!("{} did not answer", settings.host))),
-    };
+    tokio::time::timeout(CONNECT_WAIT, sign_in(settings, password))
+        .await
+        .unwrap_or_else(|_| Err(Error::Offline(format!("{} did not answer", settings.host))))
+}
+
+async fn sign_in(settings: &ImapSettings, password: &str) -> Result<ImapSession> {
+    let tcp = TcpStream::connect((settings.host.as_str(), settings.port))
+        .await
+        .map_err(|error| Error::Offline(format!("{}: {error}", settings.host)))?;
     // Nagle cost 40 ms per command.
     tcp.set_nodelay(true).map_err(other)?;
     let stream: Box<dyn Stream> = if settings.tls {
@@ -313,10 +315,6 @@ fn labelled(label: &str, add: bool) -> String {
     format!("{}X-GM-LABELS ({name})", if add { '+' } else { '-' })
 }
 
-async fn counts(session: &mut ImapSession, host: &str, mailboxes: &[&str]) -> Result<HashMap<String, (u32, u32)>> {
-    timed(|| format!("{host} STATUS of {} folders", mailboxes.len()), statuses(session, mailboxes)).await
-}
-
 async fn statuses(session: &mut ImapSession, mailboxes: &[&str]) -> Result<HashMap<String, (u32, u32)>> {
     for mailbox in mailboxes {
         session.run_command(format!("STATUS {} (MESSAGES UNSEEN)", quote(mailbox))).await.map_err(lost)?;
@@ -410,7 +408,7 @@ fn invitation_leaf(leaf: &Leaf) -> bool {
 }
 
 // An invitation's iCalendar text in a whole message.
-pub fn calendar_text(message: &mail_parser::Message) -> Option<String> {
+fn calendar_text(message: &mail_parser::Message) -> Option<String> {
     message.parts.iter().find_map(|part| {
         let kind = part.content_type()?;
         let calendar = kind.ctype().eq_ignore_ascii_case("text") && kind.subtype().is_some_and(calendar_mime);
@@ -532,7 +530,17 @@ async fn fetch_one(session: &mut ImapSession, host: &str, uid: u32, query: &str)
 
 impl ImapBackend {
     pub fn new(settings: ImapSettings) -> Self {
-        Self { settings, smtp: None, password: None, session: None, open: None, exists: 0, idle: None, moves: None }
+        Self {
+            settings,
+            smtp: None,
+            password: None,
+            session: None,
+            open: None,
+            exists: 0,
+            idle: None,
+            moves: None,
+            folders: None,
+        }
     }
 
     fn gmail(&self) -> bool {
@@ -568,7 +576,8 @@ impl ImapBackend {
             .filter(|name| !name.attributes().contains(&NameAttribute::NoSelect) && counted(name))
             .map(|name| name.name())
             .collect();
-        let counts = counts(session, &host, &selectable).await?;
+        let counts =
+            timed(|| format!("{host} STATUS of {} folders", selectable.len()), statuses(session, &selectable)).await?;
         // STATUS may hide news of the open folder.
         self.open = None;
         let mut entries: Vec<Entry> = names
@@ -584,7 +593,19 @@ impl ImapBackend {
                 }
             })
             .collect();
-        Ok(tree(&mut entries, gmail))
+        let folders = tree(&mut entries, gmail);
+        self.folders = Some(folders.clone());
+        Ok(folders)
+    }
+
+    async fn with_role(&mut self, role: FolderRole) -> Result<String> {
+        let folders = match self.folders.take() {
+            Some(folders) => folders,
+            None => self.list().await?,
+        };
+        let found = with_role(&folders, role).map(|folder| folder.id.clone());
+        self.folders = Some(folders);
+        found.ok_or_else(|| other(format!("there is no {} folder", role_name(role, false))))
     }
 
     async fn open_folder(&mut self, folder: &str, write: bool) -> Result<&mut ImapSession> {
@@ -680,15 +701,6 @@ impl ImapBackend {
         }
     }
 
-    async fn flag(&mut self, folder: &str, uid: u32, read: bool) -> Result<()> {
-        let host = self.settings.host.clone();
-        let session = self.open_folder(folder, true).await?;
-        let change = if read { "+FLAGS.SILENT (\\Seen)" } else { "-FLAGS.SILENT (\\Seen)" };
-        let storing = async { session.uid_store(uid.to_string(), change).await?.try_collect::<Vec<Fetch>>().await };
-        timed(|| format!("{host} UID STORE {uid} {change}"), storing).await.map_err(lost)?;
-        Ok(())
-    }
-
     async fn store(&mut self, folder: &str, set: &str, change: &str) -> Result<()> {
         let host = self.settings.host.clone();
         let session = self.open_folder(folder, true).await?;
@@ -708,8 +720,20 @@ impl ImapBackend {
     async fn erase(&mut self, folder: &str, set: &str) -> Result<()> {
         let (host, (_, uidplus)) = (self.settings.host.clone(), self.moves().await?);
         self.store(folder, set, "+FLAGS.SILENT (\\Deleted)").await?;
+        // Without UIDPLUS, EXPUNGE takes every deleted message: keep others' out of it meanwhile.
+        let others = match uidplus {
+            true => String::new(),
+            false => {
+                let session = self.open_folder(folder, true).await?;
+                let searching = session.uid_search(format!("DELETED NOT UID {set}"));
+                let found = timed(|| format!("{host} UID SEARCH DELETED"), searching).await.map_err(lost)?;
+                found.iter().map(u32::to_string).collect::<Vec<_>>().join(",")
+            }
+        };
+        if !others.is_empty() {
+            self.store(folder, &others, "-FLAGS.SILENT (\\Deleted)").await?;
+        }
         let session = self.open_folder(folder, true).await?;
-        // Without UIDPLUS, EXPUNGE also takes others' deleted mail.
         let expunging = async {
             match uidplus {
                 true => session.uid_expunge(set).await?.try_collect::<Vec<u32>>().await,
@@ -717,11 +741,16 @@ impl ImapBackend {
             }
         };
         let expunged = timed(|| format!("{host} EXPUNGE {set}"), expunging).await.map_err(lost);
+        let marked = match others.is_empty() {
+            true => Ok(()),
+            false => self.store(folder, &others, "+FLAGS.SILENT (\\Deleted)").await,
+        };
         self.open = None;
-        expunged.map(drop)
+        expunged.map(drop).and(marked)
     }
 
     async fn reshape(&mut self, change: &FolderChange) -> Result<()> {
+        self.folders = None;
         if let FolderChange::Empty { id } = change {
             self.open_folder(id, true).await?;
             return match self.exists {
@@ -733,7 +762,7 @@ impl ImapBackend {
         self.open = None;
         let session = self.session().await?;
         // LIST "" "" tells the hierarchy delimiter.
-        let root = async { session.list(Some(""), Some("")).await?.try_collect::<Vec<Name>>().await };
+        let root = async { session.list(Some(""), Some("\"\"")).await?.try_collect::<Vec<Name>>().await };
         let root = timed(|| format!("{host} LIST delimiter"), root).await.map_err(lost)?;
         let delimiter = root.first().and_then(|name| name.delimiter()).unwrap_or("/").to_string();
         let named = |name: &str| match name.contains(delimiter.as_str()) || name.trim().is_empty() {
@@ -763,7 +792,8 @@ impl ImapBackend {
             }
             FolderChange::Delete { id } => {
                 let pattern = format!("{id}{delimiter}*");
-                let inside = async { session.list(Some(""), Some(&pattern)).await?.try_collect::<Vec<Name>>().await };
+                let inside =
+                    async { session.list(Some(""), Some(&quote(&pattern))).await?.try_collect::<Vec<Name>>().await };
                 let inside = timed(|| format!("{host} LIST {pattern}"), inside).await.map_err(lost)?;
                 let mut ids: Vec<String> = inside.iter().map(|name| name.name().to_string()).collect();
                 // Deepest first; servers refuse a folder that still has folders.
@@ -885,13 +915,8 @@ impl ImapBackend {
         decoded(header, data).ok_or_else(|| other("the attachment could not be decoded"))
     }
 
-    async fn drafts(&mut self) -> Result<String> {
-        let folders = self.list().await?;
-        Ok(with_role(&folders, FolderRole::Drafts).ok_or_else(|| other("there is no Drafts folder"))?.id.clone())
-    }
-
     async fn keep_draft(&mut self, message: &Outgoing, files: &[NewAttachment]) -> Result<String> {
-        let (drafts, host) = (self.drafts().await?, self.settings.host.clone());
+        let (drafts, host) = (self.with_role(FolderRole::Drafts).await?, self.settings.host.clone());
         let (mime, id) = sm_smtp::compose(message, files);
         let session = self.open_folder(&drafts, false).await?;
         let appending = session.append(&drafts, Some("(\\Seen \\Draft)"), None, &mime);
@@ -909,8 +934,7 @@ impl ImapBackend {
     }
 
     async fn keep_sent(&mut self, mime: &[u8], id: &str) -> Result<()> {
-        let folders = self.list().await?;
-        let sent = with_role(&folders, FolderRole::Sent).ok_or_else(|| other("there is no Sent folder"))?.id.clone();
+        let sent = self.with_role(FolderRole::Sent).await?;
         let host = self.settings.host.clone();
         let session = self.open_folder(&sent, false).await?;
         // Skip if the server already filed it (Gmail, maybe iCloud).
@@ -927,6 +951,7 @@ impl ImapBackend {
         if result.is_err() {
             self.session = None;
             self.open = None;
+            self.folders = None;
         }
         result
     }
@@ -969,8 +994,9 @@ impl MailBackend for ImapBackend {
     }
 
     async fn set_read(&mut self, folder: &str, id: &str, read: bool) -> Result<()> {
+        let change = if read { "+FLAGS.SILENT (\\Seen)" } else { "-FLAGS.SILENT (\\Seen)" };
         let result = match uid(id) {
-            Ok(uid) => self.flag(folder, uid, read).await,
+            Ok(uid) => self.store(folder, &uid.to_string(), change).await,
             Err(error) => Err(error),
         };
         self.after(result)
@@ -1023,7 +1049,7 @@ impl MailBackend for ImapBackend {
     }
 
     async fn delete_draft(&mut self, id: &str) -> Result<()> {
-        let result = match self.drafts().await {
+        let result = match self.with_role(FolderRole::Drafts).await {
             Ok(drafts) => self.erase(&drafts, &uid(id)?.to_string()).await,
             Err(error) => Err(error),
         };

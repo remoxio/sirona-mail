@@ -42,12 +42,8 @@ fn respond(tag: &str, command: &str) -> String {
             .concat()
                 + &ok
         }
-        list if list.starts_with("LIST \"\" ") && list.contains("Remoxio/") => {
-            format!("* LIST (\\HasNoChildren) \"/\" \"Remoxio/Info\"\r\n{ok}")
-        }
-        list if list.starts_with("LIST \"\" ") && !list.ends_with('*') => {
-            format!("* LIST (\\Noselect) \"/\" \"\"\r\n{ok}")
-        }
+        "LIST \"\" \"Remoxio/*\"" => format!("* LIST (\\HasNoChildren) \"/\" \"Remoxio/Info\"\r\n{ok}"),
+        "LIST \"\" \"\"" => format!("* LIST (\\Noselect) \"/\" \"\"\r\n{ok}"),
         change
             if ["CREATE ", "RENAME ", "DELETE ", "SUBSCRIBE ", "UNSUBSCRIBE "]
                 .iter()
@@ -70,9 +66,17 @@ fn respond(tag: &str, command: &str) -> String {
         "EXAMINE \"Sent Messages\"" => format!("* 1 EXISTS\r\n{tag} OK [READ-ONLY] done\r\n"),
         search if search.starts_with("UID SEARCH HEADER Message-ID \"<") => format!("* SEARCH\r\n{ok}"),
         "UID STORE 7 +FLAGS.SILENT (\\Seen)" | "UID STORE 7 -FLAGS.SILENT (\\Seen)" => ok,
+        store if store.starts_with("UID STORE ") && store.contains("(\\Deleted)") => ok,
+        // Another app's deleted mail, which must outlive ours.
+        search if search.starts_with("UID SEARCH DELETED NOT UID ") => format!("* SEARCH 3\r\n{ok}"),
+        change if ["UID COPY ", "UID MOVE ", "UID EXPUNGE ", "EXPUNGE"].iter().any(|verb| change.starts_with(verb)) => {
+            ok
+        }
+        "SELECT \"Drafts\"" | "EXAMINE \"Drafts\"" | "SELECT \"Junk\"" => format!("* 3 EXISTS\r\n{tag} OK done\r\n"),
         // Two came, one went.
         "NOOP" => format!("* 4 EXISTS\r\n* 1 EXPUNGE\r\n{ok}"),
         "CAPABILITY" => format!("* CAPABILITY IMAP4rev1 IDLE\r\n{ok}"),
+        "CAPABILITY mover" => format!("* CAPABILITY IMAP4rev1 IDLE MOVE UIDPLUS\r\n{ok}"),
         "FETCH 2:* (UID FLAGS INTERNALDATE BODY.PEEK[HEADER.FIELDS (FROM TO CC SUBJECT DATE CONTENT-TYPE)])" => {
             format!(
                 "* 2 FETCH (UID 7 FLAGS () INTERNALDATE \"01-Dec-2026 10:00:00 +0100\" BODY[HEADER.FIELDS (FROM TO CC SUBJECT DATE CONTENT-TYPE)] {})\r\n{ok}",
@@ -127,6 +131,7 @@ async fn serve(stream: TcpStream, log: Arc<Mutex<Vec<String>>>) {
     writer.write_all(b"* OK fake ready\r\n").await.unwrap();
     let (mut held, mut statuses, mut authenticating) = (String::new(), 0, None);
     let (mut idles, mut idling) = (0, String::new());
+    let (mut mover, mut selected) = (false, String::new());
     while let Ok(Some(mut line)) = lines.next_line().await {
         while line.ends_with("+}")
             && let Ok(Some(rest)) = lines.next_line().await
@@ -145,7 +150,7 @@ async fn serve(stream: TcpStream, log: Arc<Mutex<Vec<String>>>) {
         let (tag, command) = line.split_once(' ').unwrap_or_default();
         if let Some(size) = command
             .strip_prefix("APPEND \"")
-            .and_then(|rest| rest.split_once("\" (\\Seen) {"))
+            .and_then(|rest| rest.rsplit_once(" {"))
             .and_then(|(_, rest)| rest.strip_suffix('}'))
         {
             writer.write_all(b"+ go on\r\n").await.unwrap();
@@ -180,7 +185,17 @@ async fn serve(stream: TcpStream, log: Arc<Mutex<Vec<String>>>) {
             writer.write_all(b"+ \r\n").await.unwrap();
             continue;
         }
-        let reply = respond(tag, command);
+        mover |= command.starts_with("LOGIN \"mover\"");
+        if command.starts_with("SELECT ") || command.starts_with("EXAMINE ") {
+            selected = command.split_once(' ').map(|(_, mailbox)| mailbox.to_string()).unwrap_or_default();
+        }
+        let reply = match command {
+            "CAPABILITY" if mover => respond(tag, "CAPABILITY mover"),
+            search if search.starts_with("UID SEARCH HEADER") && selected == "\"Drafts\"" => {
+                format!("* SEARCH 12\r\n{tag} OK done\r\n")
+            }
+            _ => respond(tag, command),
+        };
         if command.starts_with("STATUS") {
             statuses += 1;
             held += &reply;
@@ -194,6 +209,10 @@ async fn serve(stream: TcpStream, log: Arc<Mutex<Vec<String>>>) {
 }
 
 async fn fake_server() -> (ImapBackend, Arc<Mutex<Vec<String>>>) {
+    fake_server_as("test").await
+}
+
+async fn fake_server_as(username: &str) -> (ImapBackend, Arc<Mutex<Vec<String>>>) {
     let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
     let port = listener.local_addr().unwrap().port();
     let log = Arc::new(Mutex::new(Vec::new()));
@@ -204,10 +223,68 @@ async fn fake_server() -> (ImapBackend, Arc<Mutex<Vec<String>>>) {
             tokio::spawn(serve(stream, server_log.clone()));
         }
     });
-    let settings = ImapSettings { host: "127.0.0.1".into(), port, tls: false, username: "test".into(), oauth: false };
+    let settings = ImapSettings { host: "127.0.0.1".into(), port, tls: false, username: username.into(), oauth: false };
     let mut backend = ImapBackend::new(settings);
     backend.set_secret("pass".into());
     (backend, log)
+}
+
+fn changes(log: &Mutex<Vec<String>>) -> Vec<String> {
+    let log = log.lock().unwrap();
+    log.iter()
+        .filter_map(|line| line.split_once(' ').map(|(_, command)| command))
+        .filter(|command| {
+            ["UID ", "EXPUNGE", "APPEND", "SELECT", "EXAMINE"].iter().any(|verb| command.starts_with(verb))
+        })
+        .map(|command| match command.starts_with("UID SEARCH HEADER") || command.starts_with("APPEND") {
+            true => command.split(" (").next().unwrap_or_default().split(" \"<").next().unwrap_or_default().to_string(),
+            false => command.to_string(),
+        })
+        .collect()
+}
+
+#[tokio::test]
+async fn without_uidplus_keeps_others_deleted_mail_out_of_expunge() {
+    let (mut backend, log) = fake_server().await;
+    backend.move_to("INBOX", &["7".into()], "Archive").await.unwrap();
+    let draft = Outgoing { subject: "Plan".into(), draft: Some("5".into()), ..Outgoing::default() };
+    assert_eq!(backend.save_draft(&draft, &[]).await.unwrap(), "12");
+    backend.change_folder(&FolderChange::Empty { id: "Junk".into() }).await.unwrap();
+    let erased = |set: &str| {
+        [
+            format!("UID STORE {set} +FLAGS.SILENT (\\Deleted)"),
+            format!("UID SEARCH DELETED NOT UID {set}"),
+            "UID STORE 3 -FLAGS.SILENT (\\Deleted)".into(),
+            "EXPUNGE".into(),
+            "UID STORE 3 +FLAGS.SILENT (\\Deleted)".into(),
+        ]
+    };
+    let mut expected = vec!["SELECT \"INBOX\"".to_string(), "UID COPY 7 \"Archive\"".into()];
+    expected.extend(erased("7"));
+    expected.extend(["EXAMINE \"Drafts\"".into(), "APPEND \"Drafts\"".into(), "EXAMINE \"Drafts\"".into()]);
+    expected.extend(["UID SEARCH HEADER Message-ID".into()]);
+    expected.extend(["SELECT \"Drafts\"".into()]);
+    expected.extend(erased("5"));
+    expected.extend(["SELECT \"Junk\"".into()]);
+    expected.extend(erased("1:*"));
+    assert_eq!(changes(&log), expected);
+}
+
+#[tokio::test]
+async fn moves_and_deletes_by_uid_where_the_server_can() {
+    let (mut backend, log) = fake_server_as("mover").await;
+    backend.move_to("INBOX", &["7".into()], "Archive").await.unwrap();
+    backend.delete("INBOX", &["7".into(), "8".into()]).await.unwrap();
+    assert_eq!(
+        changes(&log),
+        [
+            "SELECT \"INBOX\"",
+            "UID MOVE 7 \"Archive\"",
+            "SELECT \"INBOX\"",
+            "UID STORE 7,8 +FLAGS.SILENT (\\Deleted)",
+            "UID EXPUNGE 7,8",
+        ]
+    );
 }
 
 #[tokio::test]

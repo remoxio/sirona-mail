@@ -1,5 +1,4 @@
 use std::collections::HashMap;
-use std::fmt::Display;
 use std::future::Future;
 use std::pin::Pin;
 use std::time::Duration;
@@ -14,7 +13,7 @@ use serde_json::{Value, json};
 use sm_core::{
     Attendee, Calendar, CalendarBackend, CalendarEvent, Contact, ContactBackend, Error, Folder, FolderChange,
     FolderRole, Headers, MailBackend, Mailbox, MessageBody, MessageSummary, NewAttachment, Outgoing, Repeat, Reply,
-    Respond, Result, changed_elsewhere, ics_uid, meeting_link, timed,
+    Respond, Result, changed_elsewhere, ics_uid, meeting_link, other, timed,
 };
 
 pub const GRAPH: &str = "https://graph.microsoft.com/v1.0";
@@ -60,10 +59,6 @@ impl Default for GraphBackend {
     fn default() -> Self {
         Self::at(GRAPH)
     }
-}
-
-fn other(error: impl Display) -> Error {
-    Error::Other(error.to_string())
 }
 
 #[derive(Deserialize)]
@@ -880,24 +875,35 @@ impl GraphBackend {
     async fn attachments(&self, id: &str, html: &mut Option<String>) -> Result<Vec<sm_core::Attachment>> {
         let fields = [("$select", "id,name,contentType,size,isInline")];
         let listed = self.url(&["me", "messages", id, "attachments"], &fields)?;
-        let mut attachments = Vec::new();
-        for info in self.pages::<AttachmentInfo>(listed, None).await? {
-            // Cloud links have nothing to download.
-            if info.kind.ends_with("referenceAttachment") {
-                continue;
-            }
-            if let Some(page) = html.as_mut().filter(|page| info.is_inline && page.contains("cid:")) {
-                let attachment: Attachment =
-                    self.get(self.url(&["me", "messages", id, "attachments", &info.id], &[])?, None).await?;
-                if let (Some(content_id), Some(bytes)) = (attachment.content_id, attachment.content_bytes) {
-                    let cid = format!("cid:{}", content_id.trim_matches(['<', '>']));
-                    if page.contains(&cid) {
-                        let mime = attachment.content_type.unwrap_or_else(|| "application/octet-stream".into());
-                        *page = page.replace(&cid, &format!("data:{mime};base64,{bytes}"));
+        // Cloud links have nothing to download.
+        let mut infos = self.pages::<AttachmentInfo>(listed, None).await?;
+        infos.retain(|info| !info.kind.ends_with("referenceAttachment"));
+        let mut embedded = Vec::new();
+        if let Some(page) = html.as_mut().filter(|page| page.contains("cid:")) {
+            let inline: Vec<&AttachmentInfo> = infos.iter().filter(|info| info.is_inline).collect();
+            for chunk in inline.chunks(BATCH) {
+                let requests = chunk.iter().enumerate().map(|(at, info)| {
+                    json!({ "id": at.to_string(), "method": "GET", "url": relative(&["me", "messages", id, "attachments", &info.id]) })
+                });
+                for reply in self.batch(requests.collect()).await? {
+                    let info = reply.id.parse().ok().and_then(|at: usize| chunk.get(at));
+                    let attachment = serde_json::from_value::<Attachment>(reply.body).ok();
+                    let (Some(info), Some(attachment)) = (info, attachment.filter(|_| reply.status == 200)) else {
                         continue;
+                    };
+                    if let (Some(content_id), Some(bytes)) = (attachment.content_id, attachment.content_bytes) {
+                        let cid = format!("cid:{}", content_id.trim_matches(['<', '>']));
+                        if page.contains(&cid) {
+                            let mime = attachment.content_type.unwrap_or_else(|| "application/octet-stream".into());
+                            *page = page.replace(&cid, &format!("data:{mime};base64,{bytes}"));
+                            embedded.push(info.id.clone());
+                        }
                     }
                 }
             }
+        }
+        let mut attachments = Vec::new();
+        for info in infos.into_iter().filter(|info| !embedded.contains(&info.id)) {
             let item = info.kind.ends_with("itemAttachment");
             attachments.push(sm_core::Attachment {
                 id: info.id,
@@ -916,7 +922,7 @@ impl GraphBackend {
     // Graph gives meeting mail's iCalendar only in its MIME.
     async fn calendar_text(&self, id: &str) -> Result<Option<String>> {
         let url = self.url(&["me", "messages", id, "$value"], &[])?;
-        let response = self.call(|| self.request(Method::GET, url.clone())).await?;
+        let response = self.call(|| Ok(self.request(Method::GET, url.clone())?.timeout(UPLOAD_WAIT))).await?;
         let raw = response.bytes().await.map_err(other)?;
         let Some(message) = mail_parser::MessageParser::default().parse(&raw[..]) else { return Ok(None) };
         Ok(message.parts.iter().find_map(|part| {
@@ -1008,7 +1014,8 @@ impl MailBackend for GraphBackend {
 
     async fn attachment(&mut self, _: &str, id: &str, part: &str) -> Result<Vec<u8>> {
         let url = self.url(&["me", "messages", id, "attachments", part, "$value"], &[])?;
-        let response = self.call(|| self.request(Method::GET, url.clone())).await?;
+        // The client's 30 s covers the whole download; a big file needs longer.
+        let response = self.call(|| Ok(self.request(Method::GET, url.clone())?.timeout(UPLOAD_WAIT))).await?;
         Ok(response.bytes().await.map_err(other)?.to_vec())
     }
 
@@ -1083,7 +1090,7 @@ impl MailBackend for GraphBackend {
                 self.call(|| self.request(Method::DELETE, url.clone())).await.map(drop)
             }
             FolderChange::Empty { id } => {
-                let url = self.url(&["me", "mailFolders", id, "messages"], &[("$select", "id"), ("$top", "100")])?;
+                let url = self.url(&["me", "mailFolders", id, "messages"], &[("$select", "id"), ("$top", "1000")])?;
                 let ids: Vec<String> = self.pages::<Item>(url, None).await?.into_iter().map(|item| item.id).collect();
                 self.each(
                     &ids,

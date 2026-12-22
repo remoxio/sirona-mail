@@ -347,6 +347,10 @@ impl std::error::Error for Error {}
 
 pub type Result<T> = std::result::Result<T, Error>;
 
+pub fn other(error: impl fmt::Display) -> Error {
+    Error::Other(error.to_string())
+}
+
 // A send-as address.
 #[derive(Clone, Debug, PartialEq)]
 pub struct Identity {

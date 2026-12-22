@@ -1,4 +1,3 @@
-use std::fmt::Display;
 use std::time::Duration;
 
 use mail_parser::decoders::html::html_to_text;
@@ -7,7 +6,7 @@ use reqwest::{Client, Method, StatusCode};
 use serde::de::DeserializeOwned;
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
-use sm_core::{AutoReply, Error, Identity, Result, timed};
+use sm_core::{AutoReply, Error, Identity, Result, other, timed};
 
 pub const GMAIL: &str = "https://gmail.googleapis.com/gmail/v1/users/me/settings";
 
@@ -22,10 +21,6 @@ impl Default for GmailSettings {
     fn default() -> Self {
         Self::at(GMAIL)
     }
-}
-
-fn other(error: impl Display) -> Error {
-    Error::Other(error.to_string())
 }
 
 #[derive(Deserialize)]
