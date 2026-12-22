@@ -15,6 +15,8 @@ use tokio::net::TcpStream;
 
 pub const INBOX: &str = "INBOX";
 const WAIT: Duration = Duration::from_secs(30);
+// POP3 cannot tell of new mail; it is looked for this often.
+const POLL: Duration = Duration::from_secs(120);
 // Lines of the body TOP brings for a row's preview.
 const PREVIEW_LINES: u32 = 30;
 
@@ -47,6 +49,8 @@ pub struct Pop3Backend {
     // By UIDL: rows read with TOP, and whole messages once opened.
     heads: HashMap<String, MessageSummary>,
     whole: HashMap<String, Vec<u8>>,
+    // What the last look for new mail found.
+    known: Option<BTreeSet<String>>,
 }
 
 struct Session {
@@ -154,7 +158,16 @@ impl Pop3Backend {
             .and_then(|file| std::fs::read(file).ok())
             .and_then(|bytes| serde_json::from_slice(&bytes).ok())
             .unwrap_or_default();
-        Self { settings, smtp, password: None, marks_file, marks, heads: HashMap::new(), whole: HashMap::new() }
+        Self {
+            settings,
+            smtp,
+            password: None,
+            marks_file,
+            marks,
+            heads: HashMap::new(),
+            whole: HashMap::new(),
+            known: None,
+        }
     }
 
     async fn session(&self) -> Result<Session> {
@@ -318,5 +331,17 @@ impl MailBackend for Pop3Backend {
         let mut rows: Vec<MessageSummary> = rows.collect();
         rows.sort_unstable_by_key(|row| std::cmp::Reverse(row.date));
         Ok(rows)
+    }
+
+    async fn changes(&mut self, most: Duration) -> Result<bool> {
+        if self.known.is_some() {
+            tokio::time::sleep(POLL.min(most)).await;
+        }
+        let mut session = self.session().await?;
+        let now: BTreeSet<String> = session.numbers().await?.into_iter().map(|(_, uid)| uid).collect();
+        session.quit().await?;
+        let changed = self.known.as_ref().is_some_and(|known| *known != now);
+        self.known = Some(now);
+        Ok(changed)
     }
 }

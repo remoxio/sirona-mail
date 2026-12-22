@@ -29,6 +29,8 @@ pub use sm_gmail::GmailSettings;
 use sm_graph::GraphBackend;
 use sm_imap::ImapBackend;
 pub use sm_imap::ImapSettings;
+use sm_jmap::JmapBackend;
+pub use sm_jmap::JmapSettings;
 use sm_pop3::Pop3Backend;
 pub use sm_pop3::Pop3Settings;
 pub use sm_smtp::{Security, SmtpSettings};
@@ -58,6 +60,8 @@ pub struct AccountConfig {
     // Instead of IMAP: only the Inbox, marks kept on this computer.
     #[serde(default)]
     pub pop3: Option<Pop3Settings>,
+    #[serde(default)]
+    pub jmap: Option<JmapSettings>,
     pub caldav: Option<DavSettings>,
     pub carddav: Option<DavSettings>,
     pub oauth: Option<OAuthSettings>,
@@ -449,26 +453,10 @@ impl Engine {
             // Beside attachments/, in the profile.
             let marks = self.files.as_deref().and_then(Path::parent);
             let marks = marks.map(|dir| dir.join(format!("pop3-{}.json", files::safe_name(&account.address))));
-            let backend = || Pop3Backend::new(pop3.clone(), smtp.clone(), marks.clone());
-            let dav = |settings: &Option<DavSettings>, on: bool| settings.clone().filter(|_| on).map(DavBackend::new);
-            let backends = Backends {
-                folders: backend(),
-                messages: backend(),
-                outbox: backend(),
-                calendar: dav(&account.caldav, account.calendar),
-                contacts: dav(&account.carddav, account.contacts),
-                watch: None,
-                settings: None,
-                subscriptions: account.subscriptions.clone(),
-            };
-            return self.start(
-                backends,
-                Some(account.address.clone()),
-                account.sender.clone(),
-                true,
-                login,
-                account.mail,
-            );
+            return self.start_plain(account, login, || Pop3Backend::new(pop3.clone(), smtp.clone(), marks.clone()));
+        }
+        if let Some(jmap) = &account.jmap {
+            return self.start_plain(account, login, || JmapBackend::new(jmap.clone()));
         }
         let imap = match &account.imap {
             Some(imap) if !microsoft(account) => imap.clone(),
@@ -502,6 +490,27 @@ impl Engine {
             contacts: dav(&account.carddav, account.contacts),
             watch: account.mail.then(|| ImapBackend::new(imap)),
             settings: google.then(GmailSettings::default),
+            subscriptions: account.subscriptions.clone(),
+        };
+        self.start(backends, Some(account.address.clone()), account.sender.clone(), true, login, account.mail)
+    }
+
+    // A mail backend signed in with the account's password, beside its own CalDAV and CardDAV.
+    fn start_plain<M: MailBackend + 'static>(
+        &mut self,
+        account: &AccountConfig,
+        login: Option<Login>,
+        backend: impl Fn() -> M,
+    ) -> usize {
+        let dav = |settings: &Option<DavSettings>, on: bool| settings.clone().filter(|_| on).map(DavBackend::new);
+        let backends = Backends {
+            folders: backend(),
+            messages: backend(),
+            outbox: backend(),
+            calendar: dav(&account.caldav, account.calendar),
+            contacts: dav(&account.carddav, account.contacts),
+            watch: account.mail.then(&backend),
+            settings: None,
             subscriptions: account.subscriptions.clone(),
         };
         self.start(backends, Some(account.address.clone()), account.sender.clone(), true, login, account.mail)

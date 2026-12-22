@@ -136,6 +136,11 @@ fn fill(table: &mut Table, account: &AccountConfig) {
         ])
     });
     set(table, "pop3", pop3);
+    let jmap = account.jmap.as_ref().map(|jmap| {
+        let username = Some(jmap.username.as_str()).filter(|name| !name.is_empty()).and_then(text);
+        inline([("url", text(&jmap.url)), ("username", username)])
+    });
+    set(table, "jmap", jmap);
     let dav = |dav: &sm_dav::DavSettings| inline([("url", text(&dav.url)), ("username", text(&dav.username))]);
     set(table, "caldav", account.caldav.as_ref().map(dav));
     set(table, "carddav", account.carddav.as_ref().map(dav));

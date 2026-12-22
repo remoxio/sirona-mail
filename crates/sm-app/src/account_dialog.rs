@@ -3,14 +3,15 @@ use gpui_kit::component::button::{Button, ButtonVariants};
 use gpui_kit::component::checkbox::Checkbox;
 use gpui_kit::component::input::{Input, InputEvent, InputState, Textarea, TextareaState};
 use gpui_kit::component::notification::Notification;
-use gpui_kit::component::radio::Radio;
+use gpui_kit::component::radio::{Radio, RadioGroup};
 use gpui_kit::component::{ActiveTheme, Disableable, Icon, Sizable, StyledExt, WindowExt, h_flex, v_flex};
 use gpui_kit::prelude::FluentBuilder;
 use gpui_kit::*;
 use gpui_look::dialogs::window::{self as dialog_window, Main};
 use gpui_look::dialogs::{Role, responses};
 use sm_engine::{
-    AccountConfig, DavSettings, Found, ImapSettings, OAuthSettings, Pop3Settings, Provider, Security, SmtpSettings,
+    AccountConfig, DavSettings, Found, ImapSettings, JmapSettings, OAuthSettings, Pop3Settings, Provider, Security,
+    SmtpSettings,
 };
 
 use crate::{MailWindow, VIEWS, View, account_icon};
@@ -43,6 +44,15 @@ const PROVIDER: usize = 0;
 const CONNECT: usize = 1;
 const SERVICES: usize = 2;
 const FINISH: usize = 3;
+
+#[derive(Clone, Copy, PartialEq)]
+enum Incoming {
+    Imap,
+    Pop3,
+    Jmap,
+}
+
+const INCOMING: [(Incoming, &str); 3] = [(Incoming::Imap, "IMAP"), (Incoming::Pop3, "POP3"), (Incoming::Jmap, "JMAP")];
 const WIZARD_HEIGHT: f32 = 470.;
 
 pub const LOGOS: [(&str, &[u8]); 6] = [
@@ -327,8 +337,8 @@ pub struct AccountDialog {
     looked: Option<String>,
     looking: bool,
     smtp_user: Option<String>,
-    // Other's mail over POP3 instead of IMAP.
-    pop3: bool,
+    // How Other's mail is read.
+    incoming: Incoming,
     // Keeps Enter working on pages without inputs.
     focus: FocusHandle,
     signature: Entity<TextareaState>,
@@ -363,9 +373,15 @@ impl AccountDialog {
         let account = editing.as_ref();
         let imap = account.and_then(|account| account.imap.as_ref());
         let pop3 = account.and_then(|account| account.pop3.as_ref());
-        let pop3_on = pop3.is_some();
+        let jmap = account.and_then(|account| account.jmap.as_ref());
+        let protocol = match (pop3, jmap) {
+            (Some(_), _) => Incoming::Pop3,
+            (_, Some(_)) => Incoming::Jmap,
+            _ => Incoming::Imap,
+        };
         let incoming = imap.map(|imap| (&imap.host, imap.port, &imap.username));
         let incoming = incoming.or(pop3.map(|pop3| (&pop3.host, pop3.port, &pop3.username)));
+        let incoming = incoming.or(jmap.map(|jmap| (&jmap.url, 0, &jmap.username)));
         let smtp = account.and_then(|account| account.smtp.as_ref());
         let url = |dav: Option<&DavSettings>| dav.map(|dav| dav.url.clone());
         let caldav = account.and_then(|account| account.caldav.as_ref());
@@ -390,7 +406,9 @@ impl AccountDialog {
                     (caldav.map(|dav| dav.username.clone()), "The email address you sign in to Apple with".into())
                 }
                 Field::Imap => (incoming.map(|(host, ..)| host.clone()), "imap.example.com".into()),
-                Field::ImapPort => (incoming.map(|(_, port, _)| port.to_string()), "993".into()),
+                Field::ImapPort => {
+                    (incoming.filter(|(_, port, _)| *port > 0).map(|(_, port, _)| port.to_string()), "993".into())
+                }
                 Field::Smtp => (smtp.map(|smtp| smtp.host.clone()), "smtp.example.com".into()),
                 Field::SmtpPort => (smtp.map(|smtp| smtp.port.to_string()), "465".into()),
                 Field::Username => (incoming.map(|(.., user)| user.clone()), "The email address".into()),
@@ -458,7 +476,7 @@ impl AccountDialog {
             looked: None,
             looking: false,
             smtp_user: None,
-            pop3: pop3_on,
+            incoming: protocol,
             focus,
             signature,
             letters,
@@ -504,6 +522,7 @@ impl AccountDialog {
             icon: self.icon.clone(),
             imap: None,
             pop3: None,
+            jmap: None,
             caldav: None,
             carddav: None,
             oauth: None,
@@ -576,22 +595,32 @@ impl AccountDialog {
                     text => text.parse::<u16>().map_err(|_| (CONNECT, format!("{text} is not a port number."))),
                 };
                 let Some(host) = some(self.text(Field::Imap, cx)) else {
-                    return connect(if self.pop3 { "Enter the POP3 server." } else { "Enter the IMAP server." });
+                    return connect(match self.incoming {
+                        Incoming::Imap => "Enter the IMAP server.",
+                        Incoming::Pop3 => "Enter the POP3 server.",
+                        Incoming::Jmap => "Enter the JMAP session address.",
+                    });
                 };
                 if adding && password.is_empty() {
                     return connect("Enter the password.");
                 }
-                let username = some(self.text(Field::Username, cx)).unwrap_or_else(|| address.clone());
-                match self.pop3 {
-                    true => {
+                let given = some(self.text(Field::Username, cx));
+                let username = given.clone().unwrap_or_else(|| address.clone());
+                let kept = match self.incoming {
+                    Incoming::Imap => imap(&host, port(Field::ImapPort, 993)?, &username),
+                    _ => None,
+                };
+                (account.imap, account.pop3, account.jmap) = (kept, None, None);
+                match self.incoming {
+                    Incoming::Imap => {}
+                    Incoming::Pop3 => {
                         let port = port(Field::ImapPort, 995)?;
                         // 110 is the plain port.
                         account.pop3 = Some(Pop3Settings { host, port, tls: port != 110, username: username.clone() });
-                        account.imap = None;
                     }
-                    false => {
-                        account.imap = imap(&host, port(Field::ImapPort, 993)?, &username);
-                        account.pop3 = None;
+                    Incoming::Jmap => {
+                        let url = JmapSettings::session_url(&host);
+                        account.jmap = Some(JmapSettings { url, username: given.unwrap_or_default() });
                     }
                 }
                 let smtp_port = port(Field::SmtpPort, 465)?;
@@ -1054,18 +1083,41 @@ impl AccountDialog {
             Kind::Other => v_flex().gap_2().child(self.field(password, Field::Password)).when(
                 self.editing.is_some() || self.looked.is_some(),
                 |page| {
-                    let pop3 = Checkbox::new("pop3")
-                        .label("POP3 instead of IMAP: Inbox only, kept on the server")
-                        .checked(self.pop3)
-                        .on_click(cx.listener(|this, on: &bool, _, cx| {
-                            (this.pop3, this.problem) = (*on, None);
+                    let choice = RadioGroup::horizontal("incoming")
+                        .children(INCOMING.map(|(_, label)| label))
+                        .selected_index(INCOMING.iter().position(|(incoming, _)| *incoming == self.incoming))
+                        .on_click(cx.listener(|this, at: &usize, window, cx| {
+                            (this.incoming, this.problem) = (INCOMING[*at].0, None);
+                            let (host, port) = match this.incoming {
+                                Incoming::Imap => ("imap.example.com", "993"),
+                                Incoming::Pop3 => ("pop.example.com", "995"),
+                                Incoming::Jmap => ("api.fastmail.com", ""),
+                            };
+                            this.input(Field::Imap).update(cx, |input, cx| input.set_placeholder(host, window, cx));
+                            this.input(Field::ImapPort).update(cx, |input, cx| input.set_placeholder(port, window, cx));
                             cx.notify();
                         }));
-                    let incoming = if self.pop3 { "POP3 server" } else { "IMAP server" };
-                    page.child(row("", pop3))
-                        .child(server(incoming, Field::Imap, Field::ImapPort))
-                        .child(server("SMTP server", Field::Smtp, Field::SmtpPort))
-                        .child(self.field("User name", Field::Username))
+                    let page = page.child(row("Mail over", choice));
+                    match self.incoming {
+                        Incoming::Jmap => page
+                            .child(self.field("JMAP server", Field::Imap))
+                            .child(hint("Its address, e.g. api.fastmail.com; the session is looked up there."))
+                            .child(self.field("User name", Field::Username))
+                            .child(hint("Leave empty when the password is an API token.")),
+                        incoming => page
+                            .when(incoming == Incoming::Pop3, |page| {
+                                page.child(hint(
+                                    "Only the Inbox, left on the server; read marks stay on this computer.",
+                                ))
+                            })
+                            .child(server(
+                                if incoming == Incoming::Pop3 { "POP3 server" } else { "IMAP server" },
+                                Field::Imap,
+                                Field::ImapPort,
+                            ))
+                            .child(server("SMTP server", Field::Smtp, Field::SmtpPort))
+                            .child(self.field("User name", Field::Username)),
+                    }
                 },
             ),
         };

@@ -43,7 +43,7 @@ pub async fn timed<T>(what: impl FnOnce() -> String, work: impl Future<Output = 
     result
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub enum FolderRole {
     Inbox,
     Drafts,

@@ -127,7 +127,7 @@ What other mail, calendar and contacts apps do, and where Sirona Mail stands. Th
 | IMAP, SMTP, CalDAV, CardDAV | all | Done | — |
 | Microsoft 365 / Outlook.com through Graph | OL, TB | Outlook.com reads mail, calendar and contacts; writes and a Microsoft 365 work account untried | P1 |
 | Exchange on its own server and grommunio (EWS) | OL, TB, EM | — (Phase 6) | P2 |
-| JMAP (Fastmail, Stalwart) | few | — | P3 |
+| JMAP (Fastmail, Stalwart) | few | Yes (Other account › Mail over JMAP: folders, mail, search, import, sending through the server; new mail looked for every 2 minutes; untested on a real server) | P3 |
 | POP3 | OL, TB, AP, EM | Yes (Other account › POP3 instead of IMAP: the Inbox, kept on the server; read and flag marks on this computer; no drafts or Sent copies) | P3 |
 | Several addresses per IMAP account (aliases) | TB, AP, OL, SP, EM | — | P2 |
 | Shared mailboxes and acting for someone else | OL, EM | — | P3 |
