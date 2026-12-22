@@ -171,6 +171,8 @@ struct MailWindow {
     scope: wide_search::Scope,
     // A wider search's query and scope, and each account's folders and results as they come.
     found_wide: Option<((String, wide_search::Scope), wide_search::Results)>,
+    // All inboxes in one list.
+    unified: bool,
     typing: Option<Task<()>>,
     settings: Settings,
     marking: Option<Task<()>>,
@@ -459,6 +461,7 @@ impl MailWindow {
             found: None,
             scope: wide_search::Scope::Folder,
             found_wide: None,
+            unified: false,
             typing: None,
             settings,
             marking: None,
@@ -735,6 +738,7 @@ impl MailWindow {
     }
 
     fn select(&mut self, key: FolderKey, cx: &mut Context<Self>) {
+        self.unified = false;
         if let Some(folder) = folder_tree::folder(&self.accounts, &key) {
             self.engine.send(key.0, Command::Messages(folder.id.clone()));
             if let Some(sent) = self.sent_beside(key.0, &folder.id)
@@ -1210,7 +1214,7 @@ impl MailWindow {
 
     fn account_button(&self, index: usize, account: &Account, cx: &mut Context<Self>) -> impl IntoElement {
         let theme = cx.theme();
-        let selected = index == self.selected.0;
+        let selected = index == self.selected.0 && !self.unified;
         let unread = folder_tree::inbox_unread(account);
         let mut tip = format!("{}\n{}", account.name, account.address);
         if unread > 0 {
@@ -1289,6 +1293,16 @@ impl MailWindow {
             .bg(cx.theme().title_bar)
             .border_r_1()
             .border_color(cx.theme().border);
+        if (0..self.accounts.len()).filter(|at| self.offers(*at, View::Mail)).count() > 1 {
+            rail = rail.child(
+                Button::new("all-inboxes")
+                    .ghost()
+                    .icon(IconName::Inbox)
+                    .selected(self.unified)
+                    .tooltip("All inboxes")
+                    .on_click(cx.listener(|this, _, _, cx| this.show_unified(cx))),
+            );
+        }
         for (index, account) in self.accounts.iter().enumerate().filter(|(index, _)| self.on_rail(*index)) {
             rail = rail.child(self.account_button(index, account, cx));
         }
@@ -1522,7 +1536,7 @@ impl MailWindow {
         cx: &mut Context<Self>,
     ) -> impl IntoElement {
         let theme = cx.theme();
-        let selected = *key == self.selected;
+        let selected = *key == self.selected && !self.unified;
         let (active, accent, hover, muted) =
             (theme.sidebar_accent, theme.primary, theme.sidebar_accent.opacity(0.5), theme.muted_foreground);
         let drop = theme.drop_target;
@@ -1718,6 +1732,7 @@ impl MailWindow {
         let messages = self.listed();
         let query = &self.query[0];
         let title = match self.scope {
+            _ if self.unified => "All inboxes".to_string(),
             _ if query.is_empty() => name.clone(),
             wide_search::Scope::Folder => format!("“{query}” in {name}"),
             wide_search::Scope::Account => format!("“{query}” in all folders"),
@@ -1733,7 +1748,7 @@ impl MailWindow {
             .border_b_1()
             .border_color(border)
             .child(div().flex_1().min_w_0().text_base().font_semibold().truncate().child(title))
-            .when(!query.is_empty(), |header| {
+            .when(!query.is_empty() && !self.unified, |header| {
                 let (mail, scope) = (cx.weak_entity(), self.scope);
                 let name = wide_search::SCOPES.iter().find(|(of, _)| *of == scope).map_or("", |(_, name)| *name);
                 header.child(Button::new("scope").ghost().small().label(name).dropdown_menu(move |menu, _, _| {
@@ -1748,36 +1763,39 @@ impl MailWindow {
                     })
                 }))
             })
-            .child({
-                let (mail, sort, reversed) = (cx.weak_entity(), self.settings.sort, self.settings.sort_reversed);
-                let sorts = [(Sort::Date, "Date"), (Sort::From, "From"), (Sort::Subject, "Subject")];
-                let button = Button::new("sort").ghost().small().icon(IconName::ChevronsUpDown).tooltip("Sort");
-                let button = match (sort, reversed) {
-                    (Sort::Date, false) => button,
-                    _ => button.label(sorts.iter().find(|(of, _)| *of == sort).map_or("", |(_, name)| *name)),
-                };
-                button.dropdown_menu(move |menu, _, _| {
-                    let item = |label: &'static str, checked: bool, change: Box<dyn Fn(&mut Settings)>| {
-                        let mail = mail.clone();
-                        PopupMenuItem::new(label).checked(checked).on_click(move |_, window, cx| {
-                            let _ = mail
-                                .update(cx, |mail, cx| mail.change_settings(window, cx, |settings| change(settings)));
-                        })
+            .when(!self.unified, |header| {
+                header.child({
+                    let (mail, sort, reversed) = (cx.weak_entity(), self.settings.sort, self.settings.sort_reversed);
+                    let sorts = [(Sort::Date, "Date"), (Sort::From, "From"), (Sort::Subject, "Subject")];
+                    let button = Button::new("sort").ghost().small().icon(IconName::ChevronsUpDown).tooltip("Sort");
+                    let button = match (sort, reversed) {
+                        (Sort::Date, false) => button,
+                        _ => button.label(sorts.iter().find(|(of, _)| *of == sort).map_or("", |(_, name)| *name)),
                     };
-                    let menu = sorts.iter().fold(menu, |menu, &(of, name)| {
-                        menu.item(item(
-                            name,
-                            of == sort,
-                            Box::new(move |settings| (settings.sort, settings.sort_reversed) = (of, false)),
-                        ))
-                    });
-                    let (top, bottom) = match sort {
-                        Sort::Date => ("Newest on top", "Oldest on top"),
-                        _ => ("A on top", "Z on top"),
-                    };
-                    menu.separator()
-                        .item(item(top, !reversed, Box::new(|settings| settings.sort_reversed = false)))
-                        .item(item(bottom, reversed, Box::new(|settings| settings.sort_reversed = true)))
+                    button.dropdown_menu(move |menu, _, _| {
+                        let item = |label: &'static str, checked: bool, change: Box<dyn Fn(&mut Settings)>| {
+                            let mail = mail.clone();
+                            PopupMenuItem::new(label).checked(checked).on_click(move |_, window, cx| {
+                                let _ = mail.update(cx, |mail, cx| {
+                                    mail.change_settings(window, cx, |settings| change(settings))
+                                });
+                            })
+                        };
+                        let menu = sorts.iter().fold(menu, |menu, &(of, name)| {
+                            menu.item(item(
+                                name,
+                                of == sort,
+                                Box::new(move |settings| (settings.sort, settings.sort_reversed) = (of, false)),
+                            ))
+                        });
+                        let (top, bottom) = match sort {
+                            Sort::Date => ("Newest on top", "Oldest on top"),
+                            _ => ("A on top", "Z on top"),
+                        };
+                        menu.separator()
+                            .item(item(top, !reversed, Box::new(|settings| settings.sort_reversed = false)))
+                            .item(item(bottom, reversed, Box::new(|settings| settings.sort_reversed = true)))
+                    })
                 })
             })
             .child({
@@ -1807,6 +1825,13 @@ impl MailWindow {
                 })
             });
         let pane = v_flex().size_full().track_focus(&self.list_focus).key_context("MessageList").child(header);
+        if self.unified {
+            let rows = self.unified_rows();
+            if rows.is_empty() {
+                return pane.child(placeholder(IconName::Inbox, "Nothing in the inboxes", muted));
+            }
+            return pane.child(self.elsewhere_list(&rows, cx));
+        }
         if self.wide() {
             return pane.child(self.wide_results(cx));
         }
@@ -1979,7 +2004,7 @@ impl MailWindow {
 
     // Every account's results, newest first, each opening in a tab.
     fn wide_results(&self, cx: &mut Context<Self>) -> AnyElement {
-        let (muted, border) = (cx.theme().muted_foreground, cx.theme().border);
+        let muted = cx.theme().muted_foreground;
         let wanted = (self.query[0].clone(), self.scope);
         let by = self.found_wide.as_ref().filter(|(searched, by)| *searched == wanted && !by.is_empty());
         let Some((_, by)) = by else {
@@ -1993,6 +2018,43 @@ impl MailWindow {
             return placeholder(IconName::Search, "No results", muted).into_any_element();
         }
         rows.sort_by_key(|(_, _, message)| std::cmp::Reverse(message.date));
+        self.elsewhere_list(&rows, cx)
+    }
+
+    fn show_unified(&mut self, cx: &mut Context<Self>) {
+        for (at, account) in self.accounts.iter().enumerate().filter(|(at, _)| self.offers(*at, View::Mail)) {
+            if let Some(inbox) = folder_tree::with_role(&account.folders, FolderRole::Inbox)
+                && !self.messages.contains_key(&(at, inbox.id.clone()))
+            {
+                self.engine.send(at, Command::Messages(inbox.id.clone()));
+            }
+        }
+        (self.unified, self.view) = (true, View::Mail);
+        cx.notify();
+    }
+
+    // Every mail account's Inbox, narrowed by the search box and the filter.
+    fn unified_rows(&self) -> Vec<(usize, &str, &MessageSummary)> {
+        let own: Vec<String> = self.accounts.iter().map(|account| account.address.to_lowercase()).collect();
+        let query = self.query[0].to_lowercase();
+        let mut rows = Vec::new();
+        for (at, account) in self.accounts.iter().enumerate().filter(|(at, _)| self.offers(*at, View::Mail)) {
+            let Some(inbox) = folder_tree::with_role(&account.folders, FolderRole::Inbox) else { continue };
+            for message in self.messages.get(&(at, inbox.id.clone())).into_iter().flatten() {
+                let texts = [&message.from, &message.subject, &message.preview];
+                let found = query.is_empty() || texts.iter().any(|text| text.to_lowercase().contains(&query));
+                if found && list_filter::keeps(self.filter, message, &own) {
+                    rows.push((at, inbox.id.as_str(), message));
+                }
+            }
+        }
+        rows.sort_by_key(|(_, _, message)| std::cmp::Reverse(message.date));
+        rows
+    }
+
+    // Rows of other folders or accounts under date headings, each opening in a tab.
+    fn elsewhere_list(&self, rows: &[(usize, &str, &MessageSummary)], cx: &mut Context<Self>) -> AnyElement {
+        let (muted, border) = (cx.theme().muted_foreground, cx.theme().border);
         let now = chrono::Local::now();
         let group = |message: &MessageSummary| dates::group_and_time(message.date, now).0;
         let mut list = v_flex();
@@ -2005,7 +2067,7 @@ impl MailWindow {
                 list = list.child(self.message_row(message, time, false, kind, cx));
             }
         }
-        div().flex_1().min_h_0().child(list.id("wide-results").size_full().overflow_y_scroll()).into_any_element()
+        div().flex_1().min_h_0().child(list.id("elsewhere").size_full().overflow_y_scroll()).into_any_element()
     }
 
     // Gone rows are inert.
@@ -2113,7 +2175,9 @@ impl MailWindow {
         if let Some(account) = elsewhere {
             let message = message.clone();
             let open = cx.listener(move |this, _: &ClickEvent, _, cx| {
+                let unified = this.unified;
                 this.switch(account, cx);
+                this.unified = unified;
                 this.open_tab(folder.clone(), &message, true, cx)
             });
             return row.on_click(open).into_any_element();

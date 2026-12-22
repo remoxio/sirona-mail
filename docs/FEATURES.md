@@ -27,7 +27,7 @@ What other mail, calendar and contacts apps do, and where Sirona Mail stands. Th
 | Search fields (from:, to:, has:attachment, dates) | all | Partly (Gmail's own words) | P2 |
 | Offline search (local index) | TB, AP, EM, OL | — (`tantivy` planned) | P2 |
 | Saved searches / smart folders | TB, AP, OL, EM | — | P3 |
-| Unified inbox (all accounts) | TB, AP, SP, EM | — | P2 |
+| Unified inbox (all accounts) | TB, AP, SP, EM | Done (All inboxes on the rail with two or more mail accounts; search box and filter narrow it; opens in tabs; no conversations or sorting there yet) | — |
 | Folder create, rename, move, delete; empty Trash and Junk | all | Done (right-click and drag; delete goes to Trash first) | — |
 | Read, flag, move, delete, archive, junk with undo | all | Done | — |
 | Offline changes queued | all | Done | — |
