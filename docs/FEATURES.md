@@ -126,7 +126,7 @@ What other mail, calendar and contacts apps do, and where Sirona Mail stands. Th
 |---|---|---|---|
 | IMAP, SMTP, CalDAV, CardDAV | all | Done | — |
 | Microsoft 365 / Outlook.com through Graph | OL, TB | Outlook.com reads mail, calendar and contacts; writes and a Microsoft 365 work account untried | P1 |
-| Exchange on its own server and grommunio (EWS) | OL, TB, EM | — (Phase 6) | P2 |
+| Exchange on its own server and grommunio (EWS) | OL, TB, EM | Partly (Other account › Exchange: mail, folders, send, drafts and search; calendars and simple events; contacts read-only; Basic sign-in only, no NTLM; no repeating events written, no answering invitations on the server; only tried against a fake server) | P2 |
 | JMAP (Fastmail, Stalwart) | few | Yes (Other account › Mail over JMAP: folders, mail, search, import, sending through the server; new mail looked for every 2 minutes; untested on a real server) | P3 |
 | POP3 | OL, TB, AP, EM | Yes (Other account › POP3 instead of IMAP: the Inbox, kept on the server; read and flag marks on this computer; no drafts or Sent copies) | P3 |
 | Several addresses per IMAP account (aliases) | TB, AP, OL, SP, EM | Done (account › More addresses to send from; picked in the composer's From) | P2 |
@@ -156,7 +156,7 @@ What other mail, calendar and contacts apps do, and where Sirona Mail stands. Th
 
 1. The calendar plan already proposed: details, create/edit/delete, repeats, managing calendars, subscriptions; then reminders and invitations.
 2. ~~A Notes tab for Apple Notes kept in an IMAP `Notes` folder.~~ Built, then dropped (not needed).
-3. EWS, which brings on-prem Exchange and grommunio, then tasks and notes.
+3. EWS, which brings on-prem Exchange and grommunio (started: mail, calendar, read-only contacts), then tasks and notes.
 4. Composer: drafts, signatures, recipient suggestions, From choice, spell check; rich text once §11 is decided.
 5. Desktop presence: notifications, unread badge, `mailto:`.
 6. Mail list: conversations, filters and sorting, search everywhere, folder management.
