@@ -64,6 +64,35 @@ pub enum FolderRole {
     Important,
 }
 
+impl FolderRole {
+    fn key(self) -> &'static str {
+        match self {
+            FolderRole::Inbox => "folder.role.inbox",
+            FolderRole::Drafts => "folder.role.drafts",
+            FolderRole::Sent => "folder.role.sent",
+            FolderRole::Archive => "folder.role.archive",
+            FolderRole::Junk => "folder.role.junk",
+            FolderRole::Trash => "folder.role.trash",
+            FolderRole::All => "folder.role.all",
+            FolderRole::Flagged => "folder.role.flagged",
+            FolderRole::Important => "folder.role.important",
+        }
+    }
+}
+
+// Well-known folders named in the app's language; in English the server's names stay.
+pub fn name_folders(folders: &mut [Folder]) {
+    if l10n::language() == "en" {
+        return;
+    }
+    for folder in folders {
+        if let Some(role) = folder.role {
+            folder.name = l10n::tr(role.key());
+        }
+        name_folders(&mut folder.children);
+    }
+}
+
 #[derive(Clone, Debug, PartialEq)]
 pub struct Folder {
     pub id: String,

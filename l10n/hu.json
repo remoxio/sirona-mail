@@ -1436,6 +1436,33 @@
   "folder.retry": {
     "message": "Újra"
   },
+  "folder.role.all": {
+    "message": "Összes levél"
+  },
+  "folder.role.archive": {
+    "message": "Archívum"
+  },
+  "folder.role.drafts": {
+    "message": "Piszkozatok"
+  },
+  "folder.role.flagged": {
+    "message": "Megjelöltek"
+  },
+  "folder.role.important": {
+    "message": "Fontos"
+  },
+  "folder.role.inbox": {
+    "message": "Beérkezett üzenetek"
+  },
+  "folder.role.junk": {
+    "message": "Levélszemét"
+  },
+  "folder.role.sent": {
+    "message": "Elküldött elemek"
+  },
+  "folder.role.trash": {
+    "message": "Törölt elemek"
+  },
   "folder.save": {
     "message": "Mentés"
   },

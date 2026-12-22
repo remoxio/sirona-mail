@@ -9,7 +9,8 @@ impl MailWindow {
         }
         let Some(status) = self.status.get_mut(account) else { return };
         match event {
-            Event::Folders(folders) => {
+            Event::Folders(mut folders) => {
+                sm_core::name_folders(&mut folders);
                 *status = Status::Ready;
                 let selected = self.current().map(|folder| folder.id.clone());
                 self.accounts[account].folders = folders;

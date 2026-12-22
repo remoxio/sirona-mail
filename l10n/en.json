@@ -1915,6 +1915,42 @@
     "message": "Retry",
     "description": "Button after a connection error"
   },
+  "folder.role.all": {
+    "message": "All Mail",
+    "description": "A well-known folder's name"
+  },
+  "folder.role.archive": {
+    "message": "Archive",
+    "description": "A well-known folder's name"
+  },
+  "folder.role.drafts": {
+    "message": "Drafts",
+    "description": "A well-known folder's name"
+  },
+  "folder.role.flagged": {
+    "message": "Flagged",
+    "description": "A well-known folder's name"
+  },
+  "folder.role.important": {
+    "message": "Important",
+    "description": "A well-known folder's name"
+  },
+  "folder.role.inbox": {
+    "message": "Inbox",
+    "description": "A well-known folder's name"
+  },
+  "folder.role.junk": {
+    "message": "Junk Email",
+    "description": "A well-known folder's name"
+  },
+  "folder.role.sent": {
+    "message": "Sent Items",
+    "description": "A well-known folder's name"
+  },
+  "folder.role.trash": {
+    "message": "Deleted Items",
+    "description": "A well-known folder's name"
+  },
   "folder.save": {
     "message": "Save",
     "description": "Button"
