@@ -1,3 +1,4 @@
+use crate::respond::shown;
 use std::path::PathBuf;
 
 use gpui_kit::assets::IconName;
@@ -28,13 +29,6 @@ type Choice = Entity<SelectState<Vec<SharedString>>>;
 fn fits(name: &str, address: &str, typed: &str) -> bool {
     let words = name.split_whitespace().chain(address.split(['@', '.', '_', '-']));
     name.starts_with(typed) || address.starts_with(typed) || words.into_iter().any(|word| word.starts_with(typed))
-}
-
-pub fn shown(mailbox: &Mailbox) -> String {
-    match mailbox.name.is_empty() {
-        true => mailbox.address.clone(),
-        false => format!("{} <{}>", mailbox.name, mailbox.address),
-    }
 }
 
 fn mailbox(identity: &Identity) -> Mailbox {

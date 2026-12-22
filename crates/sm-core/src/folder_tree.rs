@@ -1,6 +1,6 @@
 use std::collections::HashSet;
 
-use sm_core::{Account, Folder, FolderRole};
+use crate::{Account, Folder, FolderRole};
 
 pub type FolderKey = (usize, Vec<usize>);
 

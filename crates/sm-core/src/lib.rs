@@ -7,6 +7,22 @@ use std::time::{Duration, Instant};
 use serde::{Deserialize, Serialize};
 
 pub mod about;
+pub mod conversations;
+pub mod dates;
+pub mod folder_tree;
+pub mod list_filter;
+pub mod respond;
+pub mod rules;
+pub mod wide_search;
+
+#[derive(Clone, Copy, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "lowercase")]
+pub enum Sort {
+    #[default]
+    Date,
+    From,
+    Subject,
+}
 
 // Step timings on stderr when SIRONAMAIL_TIMING is set.
 pub async fn timed<T>(what: impl FnOnce() -> String, work: impl Future<Output = T>) -> T {

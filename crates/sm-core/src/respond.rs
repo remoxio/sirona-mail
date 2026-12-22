@@ -1,8 +1,14 @@
+use crate::{Mailbox, MessageBody, MessageSummary, Original, Respond};
 use chrono::{DateTime, Local};
 use mail_parser::decoders::html::html_to_text;
-use sm_core::{Mailbox, MessageBody, MessageSummary, Original, Respond};
 
-use crate::composer::shown;
+// "Name <address>", or the address alone.
+pub fn shown(mailbox: &Mailbox) -> String {
+    match mailbox.name.is_empty() {
+        true => mailbox.address.clone(),
+        false => format!("{} <{}>", mailbox.name, mailbox.address),
+    }
+}
 
 pub struct Draft {
     pub to: Vec<Mailbox>,
@@ -105,9 +111,64 @@ pub fn draft(respond: Respond, folder: &str, message: &MessageSummary, body: &Me
     Draft { to, cc, subject, text: String::new(), quote, original: Some(original), came_to, draft: None }
 }
 
+// "%C3%A1" → "á"; a malformed escape stays as written.
+fn decoded(text: &str) -> String {
+    let bytes = text.as_bytes();
+    let mut out = Vec::with_capacity(bytes.len());
+    let mut at = 0;
+    while at < bytes.len() {
+        let hex = bytes.get(at + 1..at + 3).and_then(|hex| u8::from_str_radix(std::str::from_utf8(hex).ok()?, 16).ok());
+        match (bytes[at], hex) {
+            (b'%', Some(byte)) => {
+                out.push(byte);
+                at += 3;
+            }
+            (byte, _) => {
+                out.push(byte);
+                at += 1;
+            }
+        }
+    }
+    String::from_utf8_lossy(&out).into_owned()
+}
+
+fn people(list: &str) -> Vec<Mailbox> {
+    let list = decoded(list);
+    let found = list.split(',').map(str::trim).filter(|address| !address.is_empty());
+    found.map(|address| Mailbox { name: String::new(), address: address.to_string() }).collect()
+}
+
+// A mailto: link (RFC 6068) as a new mail.
+pub fn mailto(link: &str) -> Option<Draft> {
+    let rest = link.get(..7).filter(|scheme| scheme.eq_ignore_ascii_case("mailto:")).map(|_| &link[7..])?;
+    let (to, query) = rest.split_once('?').unwrap_or((rest, ""));
+    let mut draft = Draft {
+        to: people(to),
+        cc: Vec::new(),
+        subject: String::new(),
+        text: String::new(),
+        quote: String::new(),
+        original: None,
+        came_to: None,
+        draft: None,
+    };
+    for pair in query.split('&') {
+        let (name, value) = pair.split_once('=').unwrap_or((pair, ""));
+        match name.to_ascii_lowercase().as_str() {
+            "to" => draft.to.extend(people(value)),
+            "cc" => draft.cc.extend(people(value)),
+            "subject" => draft.subject = decoded(value),
+            "body" => draft.text = decoded(value).replace("\r\n", "\n") + "\n",
+            // Bcc and other headers are left out: a link should not send copies unseen.
+            _ => {}
+        }
+    }
+    Some(draft)
+}
+
 #[cfg(test)]
 mod tests {
-    use sm_core::{Attachment, Headers, Mailbox, MessageBody, MessageSummary, Respond};
+    use crate::{Attachment, Headers, Mailbox, MessageBody, MessageSummary, Respond};
 
     use super::draft;
 
@@ -174,5 +235,17 @@ mod tests {
         assert_eq!(forward.original.as_ref().unwrap().attachments, body.attachments);
         let again = MessageSummary { subject: "FW: Plans".into(), ..message };
         assert_eq!(draft(Respond::Forward, "INBOX", &again, &body, &own).subject, "FW: Plans");
+    }
+
+    #[test]
+    fn reads_a_mailto_link() {
+        let link = "MAILTO:ada@example.com,bob%40example.com?cc=cy@example.com&subject=Hello%20%C3%A1&body=Line%0D%0Atwo&bcc=x@y";
+        let written = super::mailto(link).unwrap();
+        let to: Vec<&str> = written.to.iter().map(|m| m.address.as_str()).collect();
+        assert_eq!(to, ["ada@example.com", "bob@example.com"]);
+        assert_eq!(written.cc[0].address, "cy@example.com");
+        assert_eq!((written.subject.as_str(), written.text.as_str()), ("Hello á", "Line\ntwo\n"));
+        assert!(super::mailto("https://example.com").is_none());
+        assert!(super::mailto("mailto:").unwrap().to.is_empty());
     }
 }

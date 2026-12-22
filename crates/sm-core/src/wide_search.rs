@@ -1,5 +1,5 @@
 // Searching more than the open folder.
-use sm_core::{Folder, FolderRole, MessageSummary};
+use crate::{Folder, FolderRole, MessageSummary};
 
 #[derive(Clone, Copy, Debug, Default, PartialEq)]
 pub enum Scope {

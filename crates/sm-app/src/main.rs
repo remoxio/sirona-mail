@@ -6,6 +6,7 @@ macro_rules! secondary {
 }
 
 mod about_dialog;
+use sm_core::{conversations, dates, folder_tree, list_filter, respond, wide_search};
 mod account_dialog;
 mod account_icon;
 mod account_manager;
@@ -16,15 +17,11 @@ mod calendar_dialog;
 mod calendar_view;
 mod composer;
 mod contact_dialog;
-mod conversations;
-mod dates;
 mod event_dialog;
 mod folder_actions;
-mod folder_tree;
 mod html_view;
 mod invitation;
 mod list_changes;
-mod list_filter;
 mod mail_actions;
 mod mailto;
 mod message_tabs;
@@ -33,12 +30,10 @@ mod new_mail;
 mod people_view;
 mod profile_view;
 mod reminders;
-mod respond;
 mod rules;
 mod session;
 mod settings_dialog;
 mod spelling;
-mod wide_search;
 mod window_place;
 
 use std::borrow::Cow;
@@ -2584,7 +2579,7 @@ fn main() {
         Err(_) if sm_engine::knock(&args) => return,
         Err(problem) => return notice(problem),
     };
-    let (door, link) = (profile.listen(), args.iter().find(|arg| mailto::draft(arg).is_some()).cloned());
+    let (door, link) = (profile.listen(), args.iter().find(|arg| respond::mailto(arg).is_some()).cloned());
     let (vault, opened) = Vault::open(profile.file("secrets.toml"), profile.id(), Box::new(SystemKeys));
     let vault = Arc::new(vault);
     let settings = sm_engine::load_settings(&profile);

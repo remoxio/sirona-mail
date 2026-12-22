@@ -1,7 +1,7 @@
 use std::cmp::Reverse;
 use std::collections::HashMap;
 
-use sm_core::MessageSummary;
+use crate::MessageSummary;
 
 pub fn key(message: &MessageSummary) -> &str {
     if message.thread.is_empty() { &message.id } else { &message.thread }
@@ -12,7 +12,7 @@ fn by_subject(list: &mut [MessageSummary]) {
     let mut topics = HashMap::new();
     for message in list.iter().rev().filter(|message| !message.thread.starts_with("subject:")) {
         topics
-            .entry(format!("subject:{}", sm_core::topic(&message.subject).to_lowercase()))
+            .entry(format!("subject:{}", crate::topic(&message.subject).to_lowercase()))
             .or_insert(key(message).to_string());
     }
     for message in list.iter_mut() {

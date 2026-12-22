@@ -7671,6 +7671,8 @@ dependencies = [
 name = "sm-core"
 version = "0.1.0"
 dependencies = [
+ "chrono",
+ "mail-parser",
  "serde",
 ]
 

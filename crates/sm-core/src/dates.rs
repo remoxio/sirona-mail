@@ -41,6 +41,14 @@ pub fn lanes(spans: &[(i64, i64)]) -> Vec<(usize, usize)> {
     placed
 }
 
+// "At the start" still fires for a few minutes after it.
+const LATE: i64 = 5 * 60;
+
+// Due from its reminder until shortly after the start.
+pub fn due(event: &crate::CalendarEvent, now: i64) -> bool {
+    event.reminder.is_some_and(|minutes| event.start - minutes * 60 <= now) && now < event.start + LATE
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -70,5 +78,15 @@ mod tests {
         assert_eq!(lanes(&[(0, 10), (5, 15), (12, 20)]), [(0, 2), (1, 2), (0, 2)]);
         assert_eq!(lanes(&[(0, 10), (10, 20)]), [(0, 1), (0, 1)]);
         assert!(lanes(&[]).is_empty());
+    }
+
+    #[test]
+    fn is_due_from_its_reminder_until_just_after_the_start() {
+        let event = crate::CalendarEvent { start: 10_000, reminder: Some(15), ..crate::CalendarEvent::default() };
+        assert!(!super::due(&event, 10_000 - 15 * 60 - 1));
+        assert!(super::due(&event, 10_000 - 15 * 60));
+        assert!(super::due(&event, 10_000 + super::LATE - 1));
+        assert!(!super::due(&event, 10_000 + super::LATE));
+        assert!(!super::due(&crate::CalendarEvent { reminder: None, ..event }, 10_000));
     }
 }

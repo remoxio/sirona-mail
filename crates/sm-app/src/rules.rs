@@ -21,54 +21,6 @@ const LABEL: f32 = 110.;
 // Answer number, and the rules or why not.
 pub type Asked = (u64, Result<Option<Vec<Rule>>, String>);
 
-// The first matching rule's reads and moves; deleting goes to Trash.
-pub fn planned(
-    rules: &[Rule],
-    messages: &[&MessageSummary],
-    trash: Option<&str>,
-) -> (Vec<String>, Vec<(String, Vec<String>)>) {
-    let (mut read, mut moves) = (Vec::new(), Vec::<(String, Vec<String>)>::new());
-    for message in messages {
-        let Some(rule) = rules.iter().find(|rule| rule.matches(message)) else { continue };
-        if rule.read && message.unread {
-            read.push(message.id.clone());
-        }
-        let to = match rule.delete {
-            true => trash.unwrap_or_default(),
-            false => &rule.move_to,
-        };
-        if to.is_empty() {
-            continue;
-        }
-        match moves.iter_mut().find(|(target, _)| target == to) {
-            Some((_, ids)) => ids.push(message.id.clone()),
-            None => moves.push((to.to_string(), vec![message.id.clone()])),
-        }
-    }
-    (read, moves)
-}
-
-fn summary(rule: &Rule, folder_name: impl Fn(&str) -> String) -> String {
-    let mut when: Vec<String> = [("From", &rule.from), ("To", &rule.to), ("Subject", &rule.subject)]
-        .iter()
-        .filter(|(_, text)| !text.trim().is_empty())
-        .map(|(what, text)| format!("{what} contains “{}”", text.trim()))
-        .collect();
-    if when.is_empty() {
-        when.push("Every message".into());
-    }
-    let mut then = Vec::new();
-    if rule.read {
-        then.push("mark as read".to_string());
-    }
-    if rule.delete {
-        then.push("delete".into());
-    } else if !rule.move_to.is_empty() {
-        then.push(format!("move to {}", folder_name(&rule.move_to)));
-    }
-    format!("{} → {}", when.join(", "), then.join(", "))
-}
-
 impl MailWindow {
     // The account's own rules, numbered by place.
     fn app_rules(&self, account: usize) -> Option<Vec<Rule>> {
@@ -214,7 +166,7 @@ impl MailWindow {
             .filter(|message| all || old.is_some_and(|old| !old.iter().any(|seen| seen.id == message.id)))
             .collect();
         let trash = folder_tree::with_role(folders, FolderRole::Trash).map(|trash| trash.id.as_str());
-        let (read, moves) = planned(&rules, &arrived, trash);
+        let (read, moves) = sm_core::rules::planned(&rules, &arrived, trash);
         for id in &read {
             self.engine.send(account, Command::SetRead(folder.to_string(), id.clone(), true));
         }
@@ -262,7 +214,7 @@ impl Render for RulesDialog {
             }
         };
         let rows = rules.iter().enumerate().map(|(at, rule)| {
-            let text = summary(rule, |id| mail.rule_folder(account, id));
+            let text = sm_core::rules::summary(rule, |id| mail.rule_folder(account, id));
             let title = if rule.name.trim().is_empty() { text.clone() } else { rule.name.clone() };
             let (edited, deleted) = (rule.clone(), rule.clone());
             let locked = rule.locked;
@@ -525,42 +477,5 @@ impl Render for RuleDialog {
                     ),
                 ],
             ))
-    }
-}
-
-#[cfg(test)]
-mod tests {
-    use super::planned;
-    use sm_core::{MessageSummary, Rule};
-
-    #[test]
-    fn the_first_matching_rule_reads_and_moves() {
-        let message = |id: &str, from: &str, subject: &str| MessageSummary {
-            id: id.into(),
-            from: from.into(),
-            from_address: format!("{}@x.com", from.to_lowercase()),
-            subject: subject.into(),
-            unread: true,
-            ..MessageSummary::default()
-        };
-        let rules = [
-            Rule { from: "NEWS@x.com".into(), move_to: "Feeds".into(), read: true, ..Rule::default() },
-            Rule { subject: "win".into(), delete: true, ..Rule::default() },
-            Rule { subject: "Weekly".into(), move_to: "Other".into(), ..Rule::default() },
-        ];
-        let list = [
-            message("1", "News", "Weekly"),
-            message("2", "Ann", "You WIN"),
-            message("3", "Bob", "Lunch"),
-            message("4", "News", "Today"),
-        ];
-        let listed: Vec<&MessageSummary> = list.iter().collect();
-        let (read, moves) = planned(&rules, &listed, Some("Trash"));
-        assert_eq!(read, ["1", "4"]);
-        assert_eq!(
-            moves,
-            [("Feeds".to_string(), vec!["1".to_string(), "4".into()]), ("Trash".into(), vec!["2".into()])]
-        );
-        assert!(planned(&rules[1..2], &listed, None).1.is_empty());
     }
 }

@@ -609,7 +609,7 @@ impl AccountDialog {
         }
         account.signature = self.signature.read(cx).value().trim_end().to_string();
         account.aliases = match sm_core::parse_addresses(&self.text(Field::Aliases, cx)) {
-            Ok(list) => list.iter().map(crate::composer::shown).collect(),
+            Ok(list) => list.iter().map(crate::respond::shown).collect(),
             Err(problem) => return Err((FINISH, format!("Other addresses: {problem}"))),
         };
         if adding && !VIEWS.iter().any(|(view, ..)| self.usable(*view)) {

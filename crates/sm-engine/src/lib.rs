@@ -112,14 +112,7 @@ pub enum Appearance {
     Dark,
 }
 
-#[derive(Clone, Copy, Debug, Default, PartialEq, Serialize, Deserialize)]
-#[serde(rename_all = "lowercase")]
-pub enum Sort {
-    #[default]
-    Date,
-    From,
-    Subject,
-}
+pub use sm_core::Sort;
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(default)]

@@ -7,11 +7,6 @@ use crate::{MailWindow, View, folder_tree};
 // More at once are told as one.
 const MOST_SHOWN: usize = 3;
 
-// Unread and not in the list before.
-pub fn fresh<'a>(old: &[MessageSummary], new: &'a [MessageSummary]) -> Vec<&'a MessageSummary> {
-    new.iter().filter(|message| message.unread && !old.iter().any(|seen| seen.id == message.id)).collect()
-}
-
 impl MailWindow {
     // The first list of a folder only tells what was there.
     pub fn announce(&mut self, account: usize, folder: &str, new: &[MessageSummary], window: &Window, cx: &mut App) {
@@ -24,7 +19,7 @@ impl MailWindow {
         if watched && window.is_window_active() {
             return;
         }
-        let fresh = fresh(old, new);
+        let fresh = crate::list_filter::fresh(old, new);
         let name = self.accounts[account].name.clone();
         if fresh.len() > MOST_SHOWN {
             cx.show_system_notification(SystemNotification {
@@ -58,20 +53,5 @@ impl MailWindow {
             self.open(id.to_string(), cx);
         }
         cx.notify();
-    }
-}
-
-#[cfg(test)]
-mod tests {
-    use super::fresh;
-    use sm_core::MessageSummary;
-
-    #[test]
-    fn tells_only_unread_mail_not_seen_before() {
-        let message = |id: &str, unread| MessageSummary { id: id.into(), unread, ..MessageSummary::default() };
-        let old = [message("1", true)];
-        let new = [message("1", true), message("2", false), message("3", true)];
-        let ids: Vec<&str> = fresh(&old, &new).iter().map(|m| m.id.as_str()).collect();
-        assert_eq!(ids, ["3"]);
     }
 }

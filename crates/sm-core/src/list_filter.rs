@@ -1,6 +1,6 @@
 // Narrowing and ordering the message list.
-use sm_core::MessageSummary;
-use sm_engine::Sort;
+use crate::MessageSummary;
+use crate::Sort;
 
 #[derive(Clone, Copy, Debug, Default, PartialEq)]
 pub enum Filter {
@@ -40,7 +40,7 @@ pub fn sorted(mut list: Vec<MessageSummary>, sort: Sort, reversed: bool) -> Vec<
     let name = |message: &MessageSummary| match sort {
         Sort::Date => String::new(),
         Sort::From => message.from.to_lowercase(),
-        Sort::Subject => sm_core::topic(&message.subject).to_lowercase(),
+        Sort::Subject => crate::topic(&message.subject).to_lowercase(),
     };
     list.sort_by_cached_key(|message| (name(message), std::cmp::Reverse(message.date)));
     if reversed {
@@ -52,11 +52,16 @@ pub fn sorted(mut list: Vec<MessageSummary>, sort: Sort, reversed: bool) -> Vec<
     list
 }
 
+// Unread and not in the list before.
+pub fn fresh<'a>(old: &[MessageSummary], new: &'a [MessageSummary]) -> Vec<&'a MessageSummary> {
+    new.iter().filter(|message| message.unread && !old.iter().any(|seen| seen.id == message.id)).collect()
+}
+
 #[cfg(test)]
 mod tests {
     use super::{Filter, keeps, sorted};
-    use sm_core::MessageSummary;
-    use sm_engine::Sort;
+    use crate::MessageSummary;
+    use crate::Sort;
 
     #[test]
     fn sorts_by_name_with_the_newest_first_under_each() {
@@ -87,5 +92,14 @@ mod tests {
         assert!(!keeps(Filter::ToMe, &message, &own));
         let mine = MessageSummary { to: vec!["me@x.org".into()], ..message };
         assert!(keeps(Filter::ToMe, &mine, &own));
+    }
+
+    #[test]
+    fn tells_only_unread_mail_not_seen_before() {
+        let message = |id: &str, unread| MessageSummary { id: id.into(), unread, ..MessageSummary::default() };
+        let old = [message("1", true)];
+        let new = [message("1", true), message("2", false), message("3", true)];
+        let ids: Vec<&str> = super::fresh(&old, &new).iter().map(|m| m.id.as_str()).collect();
+        assert_eq!(ids, ["3"]);
     }
 }

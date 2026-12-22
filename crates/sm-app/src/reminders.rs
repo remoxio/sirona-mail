@@ -12,13 +12,6 @@ const AHEAD: i64 = 2 * 86_400;
 const TICK: u64 = 30;
 // Every quarter of an hour.
 const FETCH_EVERY: u64 = 30;
-// "At the start" still fires for a few minutes after it.
-const LATE: i64 = 5 * 60;
-
-// Due from its reminder until shortly after the start.
-pub fn due(event: &CalendarEvent, now: i64) -> bool {
-    event.reminder.is_some_and(|minutes| event.start - minutes * 60 <= now) && now < event.start + LATE
-}
 
 fn tag(account: usize, event: &CalendarEvent) -> String {
     format!("reminder:{account}:{}:{}", event.start, event.id)
@@ -68,7 +61,7 @@ impl MailWindow {
             .events
             .iter()
             .flat_map(|((account, ..), events)| events.iter().map(move |event| (*account, event)))
-            .filter(|(account, event)| due(event, now) && !self.reminded.contains(&tag(*account, event)))
+            .filter(|(account, event)| crate::dates::due(event, now) && !self.reminded.contains(&tag(*account, event)))
             .map(|(account, event)| (account, event.clone()))
             .collect();
         for (account, event) in due {
@@ -84,21 +77,5 @@ impl MailWindow {
                 actions: Vec::new(),
             });
         }
-    }
-}
-
-#[cfg(test)]
-mod tests {
-    use super::{LATE, due};
-    use sm_core::CalendarEvent;
-
-    #[test]
-    fn is_due_from_its_reminder_until_just_after_the_start() {
-        let event = CalendarEvent { start: 10_000, reminder: Some(15), ..CalendarEvent::default() };
-        assert!(!due(&event, 10_000 - 15 * 60 - 1));
-        assert!(due(&event, 10_000 - 15 * 60));
-        assert!(due(&event, 10_000 + LATE - 1));
-        assert!(!due(&event, 10_000 + LATE));
-        assert!(!due(&CalendarEvent { reminder: None, ..event }, 10_000));
     }
 }
