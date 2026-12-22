@@ -2063,6 +2063,82 @@
     "message": "{answer, select, accepted {You accepted.} tentative {You tentatively accepted.} declined {You declined.} other {You answered.}}",
     "description": "On an invitation card, after the user's answer"
   },
+  "keys.archive": {
+    "message": "Archive the picked mail",
+    "description": "Keyboard shortcuts list"
+  },
+  "keys.close_tab": {
+    "message": "Close the mail tab",
+    "description": "Keyboard shortcuts list"
+  },
+  "keys.delete": {
+    "message": "Delete the picked mail",
+    "description": "Keyboard shortcuts list"
+  },
+  "keys.forward": {
+    "message": "Forward",
+    "description": "Keyboard shortcuts list"
+  },
+  "keys.move": {
+    "message": "Move in the mail list",
+    "description": "Keyboard shortcuts list"
+  },
+  "keys.new_mail": {
+    "message": "New mail",
+    "description": "Keyboard shortcuts list"
+  },
+  "keys.reply": {
+    "message": "Reply",
+    "description": "Keyboard shortcuts list"
+  },
+  "keys.reply_all": {
+    "message": "Reply all",
+    "description": "Keyboard shortcuts list"
+  },
+  "keys.search": {
+    "message": "Search",
+    "description": "Keyboard shortcuts list"
+  },
+  "keys.select_all": {
+    "message": "Pick all mail in the list",
+    "description": "Keyboard shortcuts list"
+  },
+  "keys.select_more": {
+    "message": "Pick more mail",
+    "description": "Keyboard shortcuts list"
+  },
+  "keys.send": {
+    "message": "Send, in the composer",
+    "description": "Keyboard shortcuts list"
+  },
+  "keys.settings": {
+    "message": "Settings",
+    "description": "Keyboard shortcuts list"
+  },
+  "keys.spans": {
+    "message": "Day, work week, week, month, year, agenda",
+    "description": "Keyboard shortcuts list"
+  },
+  "keys.step": {
+    "message": "Calendar back and forward",
+    "description": "Keyboard shortcuts list"
+  },
+  "keys.tabs": {
+    "message": "Next mail tab (Shift: previous)",
+    "description": "Keyboard shortcuts list"
+  },
+  "keys.title": {
+    "message": "Keyboard shortcuts",
+    "description": "Keyboard shortcuts list"
+  },
+  "keys.today": {
+    "message": "Calendar to today",
+    "description": "Keyboard shortcuts list"
+  },
+  "keys.views": {
+    "message": "Mail, calendar, contacts",
+    "description": "Keyboard shortcuts list"
+  },
   "mail.code.copied": {
     "message": "Copied {code}.",
     "description": "Notification after copying a one-time code"
@@ -2602,6 +2678,10 @@
   "rail.menu.settings": {
     "message": "Settings…",
     "description": "Settings menu"
+  },
+  "rail.menu.shortcuts": {
+    "message": "Keyboard shortcuts",
+    "description": "Keyboard shortcuts list"
   },
   "reading.add_contact": {
     "message": "Add to contacts",

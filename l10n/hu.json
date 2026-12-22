@@ -1547,6 +1547,63 @@
   "invitation.you_answered": {
     "message": "{answer, select, accepted {Elfogadtad.} tentative {Feltételesen elfogadtad.} declined {Elutasítottad.} other {Válaszoltál.}}"
   },
+  "keys.archive": {
+    "message": "A kijelölt levelek archiválása"
+  },
+  "keys.close_tab": {
+    "message": "A levélfül bezárása"
+  },
+  "keys.delete": {
+    "message": "A kijelölt levelek törlése"
+  },
+  "keys.forward": {
+    "message": "Továbbítás"
+  },
+  "keys.move": {
+    "message": "Mozgás a levéllistában"
+  },
+  "keys.new_mail": {
+    "message": "Új e-mail"
+  },
+  "keys.reply": {
+    "message": "Válasz"
+  },
+  "keys.reply_all": {
+    "message": "Válasz mindenkinek"
+  },
+  "keys.search": {
+    "message": "Keresés"
+  },
+  "keys.select_all": {
+    "message": "A lista összes levelének kijelölése"
+  },
+  "keys.select_more": {
+    "message": "Több levél kijelölése"
+  },
+  "keys.send": {
+    "message": "Küldés a levélíróban"
+  },
+  "keys.settings": {
+    "message": "Beállítások"
+  },
+  "keys.spans": {
+    "message": "Nap, munkahét, hét, hónap, év, napirend"
+  },
+  "keys.step": {
+    "message": "Naptár vissza és előre"
+  },
+  "keys.tabs": {
+    "message": "Következő levélfül (Shift: előző)"
+  },
+  "keys.title": {
+    "message": "Billentyűparancsok"
+  },
+  "keys.today": {
+    "message": "Naptár a mai napra"
+  },
+  "keys.views": {
+    "message": "Levelek, naptár, névjegyek"
+  },
   "mail.code.copied": {
     "message": "{code} kimásolva."
   },
@@ -1951,6 +2008,9 @@
   },
   "rail.menu.settings": {
     "message": "Beállítások…"
+  },
+  "rail.menu.shortcuts": {
+    "message": "Billentyűparancsok"
   },
   "reading.add_contact": {
     "message": "Hozzáadás a névjegyekhez"

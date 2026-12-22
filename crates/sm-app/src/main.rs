@@ -24,6 +24,7 @@ mod calendar_view;
 mod composer;
 mod contact_dialog;
 mod directory;
+mod shortcuts_dialog;
 mod event_dialog;
 mod folder_actions;
 mod html_view;
@@ -320,6 +321,7 @@ actions!(
         AddAccount,
         EditRules,
         AboutApp,
+        ShowShortcuts,
         ShowMail,
         ShowCalendar,
         ShowContacts,
@@ -1131,6 +1133,7 @@ impl Render for MailWindow {
             .on_action(cx.listener(|this, _: &AddAccount, window, cx| this.edit_account(None, window, cx)))
             .on_action(cx.listener(|this, _: &EditRules, window, cx| this.edit_rules(this.selected.0, window, cx)))
             .on_action(cx.listener(|_, _: &AboutApp, window, cx| about_dialog::open(window, cx)))
+            .on_action(cx.listener(|_, _: &ShowShortcuts, window, cx| shortcuts_dialog::open(window, cx)))
             .when(self.view == View::Mail, |this| {
                 this.on_action(cx.listener(|this, _: &DeleteMail, window, cx| this.act(Act::Delete, window, cx)))
                     .on_action(cx.listener(|this, _: &ArchiveMail, window, cx| this.act(Act::Archive, window, cx)))

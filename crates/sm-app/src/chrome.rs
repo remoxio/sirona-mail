@@ -199,6 +199,7 @@ impl MailWindow {
                     .menu(sm_core::t!("rail.menu.rules"), Box::new(EditRules))
                     .menu(sm_core::t!("rail.menu.settings"), Box::new(OpenSettings))
                     .separator()
+                    .menu(sm_core::t!("rail.menu.shortcuts"), Box::new(ShowShortcuts))
                     .menu(sm_core::t!("rail.menu.about"), Box::new(AboutApp))
             },
         ))
