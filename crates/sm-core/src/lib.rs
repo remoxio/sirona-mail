@@ -11,6 +11,7 @@ pub mod checks;
 pub mod conversations;
 pub mod dates;
 pub mod folder_tree;
+pub mod links;
 pub mod list_filter;
 pub mod respond;
 pub mod rules;

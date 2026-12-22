@@ -42,6 +42,7 @@ pub struct Link {
     pub width: f32,
     pub height: f32,
     pub url: String,
+    pub text: String,
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -371,6 +372,7 @@ fn links(document: &BaseDocument, zoom: f32) -> Vec<Link> {
                 width: rect.width as f32 * zoom,
                 height: rect.height as f32 * zoom,
                 url: url.to_string(),
+                text: node.text_content(),
             })
         })
         .collect()
@@ -627,7 +629,14 @@ mod tests {
         assert!(page.blocked);
         assert_eq!(
             page.links,
-            [Link { x: 10., y: 10., width: 120., height: 30., url: "https://example.com/offer".into() }]
+            [Link {
+                x: 10.,
+                y: 10.,
+                width: 120.,
+                height: 30.,
+                url: "https://example.com/offer".into(),
+                text: "Offer".into()
+            }]
         );
         assert_eq!(pixel(&page, 2, 2), [255, 255, 255, 255]);
         assert_eq!(pixel(&page, 60, 60), [0, 0, 255, 255]);
@@ -640,7 +649,10 @@ mod tests {
         let page = render(html, &Options { width: 400., scale: 2., dark: false, remote: false });
         assert_eq!(page.width, 800);
         assert_eq!(page.height, 440);
-        assert_eq!(page.links[0], Link { x: 0., y: 0., width: 400., height: 20., url: "https://example.com".into() });
+        assert_eq!(
+            page.links[0],
+            Link { x: 0., y: 0., width: 400., height: 20., url: "https://example.com".into(), text: "x".into() }
+        );
         assert_eq!(pixel(&page, 790, 30), [0, 0, 255, 255]);
         let glyph = &page.text.glyphs[0];
         assert_eq!(page.text.selected(0, 1), "x");

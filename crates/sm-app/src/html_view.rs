@@ -11,6 +11,7 @@ use gpui_kit::component::tooltip::Tooltip;
 use gpui_kit::component::{ActiveTheme, Icon, Sizable, h_flex, v_flex};
 use gpui_kit::prelude::FluentBuilder;
 use gpui_kit::*;
+use gpui_look::dialogs::window::question;
 use image::{Frame, RgbaImage};
 use sm_html::{Link, Options};
 
@@ -270,7 +271,9 @@ impl MailWindow {
         });
         let origin = self.html.origin.clone();
         let links = page.links.iter().enumerate().map(|(index, link)| {
-            let (url, tip) = (link.url.clone(), SharedString::from(link.url.clone()));
+            let url = sm_core::links::cleaned(&link.url);
+            let misleading = sm_core::links::misleading(&link.text, &url);
+            let tip = SharedString::from(url.clone());
             div()
                 .id(("link", index))
                 .absolute()
@@ -280,10 +283,14 @@ impl MailWindow {
                 .h(px(link.height))
                 .cursor_pointer()
                 .tooltip(move |window, cx| Tooltip::new(tip.clone()).build(window, cx))
-                .on_click(cx.listener(move |this, _, _, cx| {
-                    if this.html.selection.is_none_or(|(from, to)| from == to) {
-                        cx.open_url(&url);
+                .on_click(cx.listener(move |this, _, window, cx| {
+                    if this.html.selection.is_some_and(|(from, to)| from != to) {
+                        return;
                     }
+                    let Some((named, real)) = misleading.clone() else { return cx.open_url(&url) };
+                    let (title, url) = (format!("This link opens {real}"), url.clone());
+                    let text = format!("Its text says {named}, but it goes to {real}. Mail that hides where a link goes is often a scam.");
+                    question(title, text, "Open anyway".into(), true, window, cx, move |_, cx| cx.open_url(&url));
                 }))
         });
         div()
