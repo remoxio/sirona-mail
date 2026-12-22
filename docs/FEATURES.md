@@ -103,7 +103,7 @@ What other mail, calendar and contacts apps do, and where Sirona Mail stands. Th
 | Create, edit, delete contacts | all | Done (name, organization, addresses, phones; CardDAV rewrites only the changed lines, into the first address book when new; Graph writes changed phones as business phones; untested on real servers) | — |
 | Add the sender to contacts from a mail | all | Done (button beside Reply when the sender is no contact yet) | — |
 | Groups and mailing lists | all | Partly (CardDAV and iCloud groups shown with their people; Write to all; the composer suggests a group and writes its people; groups are not made or changed here; Outlook contact lists not read) | P2 |
-| Photos | all | Partly (CardDAV pictures in the contacts list, the card and beside the sender's mail; Outlook contact photos not fetched; no setting a picture) | P2 |
+| Photos | all | Partly (CardDAV pictures in the contacts list, the card and beside the sender's mail; Outlook's fetched with each listing, 20 to a request, untried on a real account; no setting a picture) | P2 |
 | Several address books, shown or hidden | all | Partly (CardDAV books listed under Contacts; picking one shows only it and new contacts go there; Outlook's other contact folders not read) | P2 |
 | Directory search (company address list, LDAP) | OL, TB, EM, AP | Partly (the composer suggests people from an LDAP directory set in Settings › Mail, and from Outlook's People search; not in the Contacts view; Outlook needs a new sign-in for People.Read; LDAP tried on a public test server, Outlook untested) | P2 |
 | Collected addresses (people written to) | TB, GM, AP | Done (everyone sent to is kept in the profile, most written to first, and suggested after the contacts) | P2 |

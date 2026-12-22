@@ -592,7 +592,7 @@ fn contact(contact: GraphContact) -> Contact {
         emails,
         phones: phones.filter(|phone| !phone.trim().is_empty()).collect(),
         version: contact.etag,
-        // shortcut: Outlook's contact photos need a request each, not fetched yet.
+        // Fetched apart, by `photos`.
         photo: Vec::new(),
         members: Vec::new(),
         book: String::new(),
@@ -998,6 +998,23 @@ impl GraphBackend {
             next = page.next.map(|link| Url::parse(&link).map_err(other)).transpose()?;
         }
         Ok(all)
+    }
+
+    // shortcut: every contact's photo on each listing, 20 to a batch; ask by change key if address books grow large.
+    async fn photos(&self, contacts: &mut [Contact]) {
+        for chunk in contacts.chunks_mut(20) {
+            let requests = chunk
+                .iter()
+                .enumerate()
+                .map(|(at, contact)| json!({ "id": at.to_string(), "method": "GET", "url": format!("/me/contacts/{}/photo/$value", contact.id) }))
+                .collect();
+            let Ok(replies) = self.batch(requests).await else { return };
+            for reply in replies.into_iter().filter(|reply| reply.status == 200) {
+                if let (Ok(at), Some(bytes)) = (reply.id.parse::<usize>(), photo_bytes(&reply.body)) {
+                    chunk[at].photo = bytes;
+                }
+            }
+        }
     }
 
     async fn well_known(&self) -> Result<HashMap<String, Option<FolderRole>>> {
@@ -1566,6 +1583,11 @@ fn person(found: &Value) -> Option<Contact> {
     .filter(|contact| !contact.emails.is_empty())
 }
 
+// A batch gives a binary body as base64.
+fn photo_bytes(body: &Value) -> Option<Vec<u8>> {
+    base64::engine::general_purpose::STANDARD.decode(body.as_str()?).ok().filter(|bytes| !bytes.is_empty())
+}
+
 fn todo_task(list: &str, found: &Value) -> Option<Task> {
     let due = found["dueDateTime"]["dateTime"].as_str().and_then(|at| at.get(..10)).map(str::to_string);
     Some(Task {
@@ -1613,6 +1635,7 @@ impl ContactBackend for GraphBackend {
         let found: Vec<GraphContact> = self.pages(url, None).await?;
         let mut contacts: Vec<Contact> = found.into_iter().map(contact).collect();
         contacts.sort_by_key(|contact| contact.name.to_lowercase());
+        self.photos(&mut contacts).await;
         Ok(contacts)
     }
 
@@ -1693,6 +1716,12 @@ fn replies_setting(reply: &AutoReply) -> Value {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn reads_a_batched_photo() {
+        assert_eq!(photo_bytes(&json!("iVBORw0KGgo=")), Some(b"\x89PNG\r\n\x1a\n".to_vec()));
+        assert_eq!(photo_bytes(&json!({ "error": {} })), None);
+    }
 
     #[test]
     fn reads_people() {
