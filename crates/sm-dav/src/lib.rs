@@ -949,6 +949,7 @@ fn contact(id: String, version: String, text: &str) -> Option<Contact> {
         version,
         photo: photo.unwrap_or_default(),
         members: Vec::new(),
+        book: String::new(),
     })
 }
 
@@ -1377,21 +1378,27 @@ impl DavBackend {
         }
     }
 
-    async fn address_books(&mut self) -> Result<Vec<Url>> {
+    // Each address book and its name.
+    async fn address_books(&mut self) -> Result<Vec<(Url, String)>> {
         let home = self.home(CARDDAV, "addressbook-home-set").await?;
-        let props = xml("d:propfind", "<d:prop><d:resourcetype/></d:prop>");
+        let props = xml("d:propfind", "<d:prop><d:resourcetype/><d:displayname/></d:prop>");
         let (url, text) = self.dav("PROPFIND", home, "1", props).await?;
         let document = Document::parse(&text).map_err(other)?;
         Ok(responses(&document)
             .filter(|(_, response)| is_collection(*response, CARDDAV, "addressbook"))
-            .filter_map(|(href, _)| url.join(href).ok())
+            .filter_map(|(href, response)| {
+                let name = prop(response, DAV, "displayname").and_then(|node| node.text()).unwrap_or(href);
+                Some((url.join(href).ok()?, name.trim().to_string()))
+            })
             .collect())
     }
 
-    // A new contact goes into the first address book.
+    // A new contact goes into its book, else the first.
     async fn write_contact(&mut self, before: Option<&Contact>, contact: &Contact) -> Result<()> {
         let Some(before) = before.filter(|before| !before.id.is_empty()) else {
-            let book = self.address_books().await?.into_iter().next();
+            let books = self.address_books().await?;
+            let named = books.iter().find(|(_, name)| !contact.book.is_empty() && *name == contact.book);
+            let book = named.or(books.first()).map(|(url, _)| url.clone());
             let book = book.ok_or_else(|| other("there is no address book to add the contact to"))?;
             let uid = format!("{:016x}{:016x}", getrandom::u64().map_err(other)?, getrandom::u64().map_err(other)?);
             let url = in_calendar(book.as_str(), &format!("{uid}.vcf"))?;
@@ -1406,8 +1413,11 @@ impl DavBackend {
     }
 
     async fn list_contacts(&mut self) -> Result<Vec<Contact>> {
-        let mut cards = Vec::new();
-        for book in self.address_books().await? {
+        let books = self.address_books().await?;
+        let named = books.len() > 1;
+        let mut contacts = Vec::new();
+        for (book, name) in books {
+            let mut cards = Vec::new();
             let props = xml("d:propfind", "<d:prop><d:getetag/></d:prop>");
             let (url, text) = self.dav("PROPFIND", book, "1", props).await?;
             for batch in members(&text)?.chunks(BATCH) {
@@ -1418,8 +1428,9 @@ impl DavBackend {
                         .map(|(href, etag, card)| (url.join(&href).map_or(href, |url| url.to_string()), etag, card)),
                 );
             }
+            let book = if named { name } else { String::new() };
+            contacts.extend(cards_contacts(cards).into_iter().map(|contact| Contact { book: book.clone(), ..contact }));
         }
-        let mut contacts = cards_contacts(cards);
         contacts.sort_by_key(|contact| contact.name.to_lowercase());
         Ok(contacts)
     }
@@ -2073,6 +2084,7 @@ EMAIL;TYPE=INTERNET:nina@example.com\r\nTEL;TYPE=CELL:+36 30 123 4567\r\nEND:VCA
                 version: "e1".into(),
                 photo: Vec::new(),
                 members: Vec::new(),
+                book: String::new(),
             })
         );
         assert_eq!(contact("b".into(), String::new(), group), None);

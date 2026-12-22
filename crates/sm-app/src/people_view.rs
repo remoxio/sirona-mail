@@ -19,23 +19,33 @@ impl MailWindow {
         let theme = cx.theme();
         let (active, accent, muted, radius) =
             (theme.sidebar_accent, theme.primary, theme.muted_foreground, theme.radius);
+        let hover = theme.list_hover;
         let content = self.contacts.get(&self.selected.0).map(|contacts| {
-            v_flex()
-                .flex_1()
-                .p_2()
-                .child(
+            let books = sm_core::books(contacts);
+            let all = (None, "Contacts".to_string(), contacts.len());
+            let rows = std::iter::once(all)
+                .chain(books.into_iter().map(|(name, count)| (Some(name.clone()), name, count)))
+                .enumerate()
+                .map(|(at, (book, name, count))| {
+                    let chosen = self.book == book;
                     h_flex()
+                        .id(("address-book", at))
                         .h(px(30.))
                         .px_2()
                         .gap_1p5()
                         .rounded(radius)
-                        .bg(active)
-                        .font_semibold()
+                        .cursor_pointer()
+                        .map(|row| if chosen { row.bg(active).font_semibold() } else { row.hover(|row| row.bg(hover)) })
+                        .when(at > 0, |row| row.pl_6())
                         .child(Icon::new(IconName::BookUser).small().text_color(accent))
-                        .child(div().flex_1().child("Contacts"))
-                        .child(div().text_xs().text_color(muted).child(contacts.len().to_string())),
-                )
-                .into_any_element()
+                        .child(div().flex_1().truncate().child(name))
+                        .child(div().text_xs().text_color(muted).child(count.to_string()))
+                        .on_click(cx.listener(move |this, _, _, cx| {
+                            this.book = book.clone();
+                            cx.notify();
+                        }))
+                });
+            v_flex().flex_1().p_2().gap_0p5().children(rows).into_any_element()
         });
         self.account_pane(content, IconName::Users, cx)
     }
@@ -51,7 +61,7 @@ impl MailWindow {
             .justify_center()
             .border_b_1()
             .border_color(border)
-            .child(div().text_base().font_semibold().child("Contacts"));
+            .child(div().text_base().font_semibold().child(self.book.clone().unwrap_or("Contacts".into())));
         let pane = v_flex().size_full().child(header);
         let Some(contacts) = self.contacts.get(&account) else {
             let text = if matches!(self.status[account], Status::Failed(_) | Status::SignIn(_) | Status::Browser) {
@@ -66,7 +76,8 @@ impl MailWindow {
         }
         let mut lines = Vec::new();
         let mut last_letter = None;
-        for (index, contact) in contacts.iter().enumerate() {
+        let in_book = |contact: &&Contact| self.book.as_ref().is_none_or(|book| contact.book == *book);
+        for (index, contact) in contacts.iter().enumerate().filter(|(_, contact)| in_book(contact)) {
             let (emails, phones) = (contact.emails.join(" "), contact.phones.join(" "));
             if !crate::matches(&self.query[2], &[&contact.name, &contact.organization, &emails, &phones]) {
                 continue;

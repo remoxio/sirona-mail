@@ -104,7 +104,7 @@ What other mail, calendar and contacts apps do, and where Sirona Mail stands. Th
 | Add the sender to contacts from a mail | all | Done (button beside Reply when the sender is no contact yet) | — |
 | Groups and mailing lists | all | Partly (CardDAV and iCloud groups shown with their people; Write to all; the composer suggests a group and writes its people; groups are not made or changed here; Outlook contact lists not read) | P2 |
 | Photos | all | Partly (CardDAV pictures in the contacts list, the card and beside the sender's mail; Outlook contact photos not fetched; no setting a picture) | P2 |
-| Several address books, shown or hidden | all | — | P2 |
+| Several address books, shown or hidden | all | Partly (CardDAV books listed under Contacts; picking one shows only it and new contacts go there; Outlook's other contact folders not read) | P2 |
 | Directory search (company address list, LDAP) | OL, TB, EM, AP | — | P2 |
 | Collected addresses (people written to) | TB, GM, AP | Done (everyone sent to is kept in the profile, most written to first, and suggested after the contacts) | P2 |
 | Import and export vCard and CSV | all | Done (Contacts › Import… reads .vcf and Outlook's or Google's .csv; Export… writes .vcf) | P2 |

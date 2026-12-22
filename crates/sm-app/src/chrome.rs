@@ -337,7 +337,8 @@ impl MailWindow {
                         .icon(IconName::UserPlus)
                         .label("New contact")
                         .on_click(cx.listener(move |this, _, window, cx| {
-                            this.edit_contact(account, None, Contact::default(), window, cx)
+                            let book = this.book.clone().unwrap_or_default();
+                            this.edit_contact(account, None, Contact { book, ..Contact::default() }, window, cx)
                         })),
                 )
                 .child(divider())

@@ -426,6 +426,20 @@ pub struct Contact {
     pub photo: Vec<u8>,
     // A group's people; a group has no addresses of its own.
     pub members: Vec<Mailbox>,
+    // Its address book's name; empty when the account has one book.
+    pub book: String,
+}
+
+// The address books among `contacts`, in the order met, with how many each holds.
+pub fn books(contacts: &[Contact]) -> Vec<(String, usize)> {
+    let mut books: Vec<(String, usize)> = Vec::new();
+    for contact in contacts.iter().filter(|contact| !contact.book.is_empty()) {
+        match books.iter_mut().find(|(name, _)| *name == contact.book) {
+            Some((_, count)) => *count += 1,
+            None => books.push((contact.book.clone(), 1)),
+        }
+    }
+    books
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -651,6 +665,13 @@ pub trait ContactBackend: Send {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn counts_the_address_books() {
+        let in_book = |book: &str| Contact { book: book.into(), ..Contact::default() };
+        let contacts = [in_book("Work"), in_book("Home"), in_book("Work"), in_book("")];
+        assert_eq!(books(&contacts), [("Work".to_string(), 2), ("Home".to_string(), 1)]);
+    }
 
     #[test]
     fn names_the_keywords_people_set() {

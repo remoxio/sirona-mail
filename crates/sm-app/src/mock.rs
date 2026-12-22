@@ -681,10 +681,12 @@ fn people() -> Vec<Contact> {
                 _ => Vec::new(),
             },
             members: Vec::new(),
+            book: if name == "Ada Weber" || name == "Marco Rossi" { "Work" } else { "Personal" }.into(),
         })
         .chain(std::iter::once(Contact {
             id: "team".into(),
             name: "Roadmap team".into(),
+            book: "Work".into(),
             members: [0, 2].map(|at| Mailbox { name: PEOPLE[at].0.into(), address: PEOPLE[at].2.into() }).to_vec(),
             ..Contact::default()
         }))

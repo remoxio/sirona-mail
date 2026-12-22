@@ -183,6 +183,8 @@ struct MailWindow {
     calendars: HashMap<usize, Vec<Calendar>>,
     events: HashMap<(usize, i64, i64), Vec<CalendarEvent>>,
     contacts: HashMap<usize, Vec<Contact>>,
+    // The address book shown; all when none.
+    book: Option<String>,
     // Contact pictures by card id and by address, lowercase.
     photos: HashMap<String, Arc<Image>>,
     contact: Option<String>,
@@ -506,6 +508,7 @@ impl MailWindow {
             events: HashMap::new(),
             contacts: HashMap::new(),
             photos: HashMap::new(),
+            book: None,
             contact_scroll: VirtualListScrollHandle::new(),
             folder_pane: true,
             banner: banner.map(Into::into),
@@ -768,6 +771,7 @@ impl MailWindow {
         }
         self.slide_from(0., if account > self.selected.0 { -32. } else { 32. });
         self.resume = None;
+        self.book = None;
         self.places.insert(self.selected.0, self.place_here());
         let place = self.places.get(&account).cloned().unwrap_or_default();
         self.enter(account, place, cx);
