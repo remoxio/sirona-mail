@@ -317,9 +317,22 @@ actions!(
         ManageAccounts,
         AddAccount,
         EditRules,
-        AboutApp
+        AboutApp,
+        ShowMail,
+        ShowCalendar,
+        ShowContacts,
+        ReplyMail,
+        ReplyAllMail,
+        ForwardMail,
+        CalendarBack,
+        CalendarForward,
+        CalendarToday
     ]
 );
+
+#[derive(Clone, PartialEq, Action)]
+#[action(namespace = sironamail, no_json)]
+pub struct ShowSpan(usize);
 
 fn compact(count: u32) -> String {
     match count {
@@ -904,6 +917,30 @@ impl MailWindow {
         }
     }
 
+    fn show_offered(&mut self, view: View, cx: &mut Context<Self>) {
+        if self.offers(self.selected.0, view) || self.accounts.is_empty() {
+            self.show(view, cx);
+        }
+    }
+
+    fn respond_key(&mut self, respond: Respond, window: &mut Window, cx: &mut Context<Self>) {
+        if self.view == View::Mail {
+            self.respond(respond, window, cx);
+        }
+    }
+
+    // Back, forward, or today when none.
+    fn step_calendar(&mut self, forward: Option<bool>, cx: &mut Context<Self>) {
+        if self.view != View::Calendar {
+            return;
+        }
+        let day = match forward {
+            Some(forward) => self.span.step(self.week, forward),
+            None => chrono::Local::now().date_naive(),
+        };
+        self.move_week(day, cx);
+    }
+
     fn show(&mut self, view: View, cx: &mut Context<Self>) {
         if view != self.view {
             self.slide_from(if view as usize > self.view as usize { 48. } else { -48. }, 0.);
@@ -1070,6 +1107,22 @@ impl Render for MailWindow {
                 this.search[this.view as usize].update(cx, |input, cx| input.focus(window, cx))
             }))
             .on_action(cx.listener(|this, _: &NewMail, window, cx| this.compose(None, window, cx)))
+            .on_action(cx.listener(|this, _: &ShowMail, _, cx| this.show_offered(View::Mail, cx)))
+            .on_action(cx.listener(|this, _: &ShowCalendar, _, cx| this.show_offered(View::Calendar, cx)))
+            .on_action(cx.listener(|this, _: &ShowContacts, _, cx| this.show_offered(View::People, cx)))
+            .on_action(cx.listener(|this, _: &ReplyMail, window, cx| this.respond_key(Respond::Reply, window, cx)))
+            .on_action(
+                cx.listener(|this, _: &ReplyAllMail, window, cx| this.respond_key(Respond::ReplyAll, window, cx)),
+            )
+            .on_action(cx.listener(|this, _: &ForwardMail, window, cx| this.respond_key(Respond::Forward, window, cx)))
+            .on_action(cx.listener(|this, _: &CalendarBack, _, cx| this.step_calendar(Some(false), cx)))
+            .on_action(cx.listener(|this, _: &CalendarForward, _, cx| this.step_calendar(Some(true), cx)))
+            .on_action(cx.listener(|this, _: &CalendarToday, _, cx| this.step_calendar(None, cx)))
+            .on_action(cx.listener(|this, span: &ShowSpan, _, cx| {
+                if let (View::Calendar, Some(span)) = (this.view, dates::Span::ALL.get(span.0)) {
+                    this.set_span(*span, cx);
+                }
+            }))
             .on_action(cx.listener(|this, _: &OpenSettings, window, cx| this.open_settings(window, cx)))
             .on_action(cx.listener(|this, _: &ManageAccounts, window, cx| this.manage_accounts(window, cx)))
             .on_action(cx.listener(|this, _: &AddAccount, window, cx| this.edit_account(None, window, cx)))
@@ -1272,6 +1325,21 @@ fn main() {
             KeyBinding::new(secondary!("c"), html_view::Copy, Some("Message")),
             KeyBinding::new(secondary!("a"), html_view::SelectAll, Some("Message")),
             KeyBinding::new(secondary!("k"), FocusSearch, None),
+            KeyBinding::new(secondary!("1"), ShowMail, None),
+            KeyBinding::new(secondary!("2"), ShowCalendar, None),
+            KeyBinding::new(secondary!("3"), ShowContacts, None),
+            KeyBinding::new(secondary!("r"), ReplyMail, None),
+            KeyBinding::new(secondary!("shift-r"), ReplyAllMail, None),
+            KeyBinding::new(secondary!("shift-f"), ForwardMail, None),
+            KeyBinding::new("alt-left", CalendarBack, None),
+            KeyBinding::new("alt-right", CalendarForward, None),
+            KeyBinding::new("alt-home", CalendarToday, None),
+            KeyBinding::new(secondary!("alt-1"), ShowSpan(0), None),
+            KeyBinding::new(secondary!("alt-2"), ShowSpan(1), None),
+            KeyBinding::new(secondary!("alt-3"), ShowSpan(2), None),
+            KeyBinding::new(secondary!("alt-4"), ShowSpan(3), None),
+            KeyBinding::new(secondary!("alt-5"), ShowSpan(4), None),
+            KeyBinding::new(secondary!("alt-6"), ShowSpan(5), None),
             KeyBinding::new(secondary!("n"), NewMail, None),
             KeyBinding::new(secondary!(","), OpenSettings, None),
             KeyBinding::new(secondary!("w"), CloseTab, None),

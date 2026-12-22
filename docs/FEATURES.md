@@ -144,7 +144,7 @@ What other mail, calendar and contacts apps do, and where Sirona Mail stands. Th
 | Light, dark, system theme; desktop look | all | Done | — |
 | Profile backup, master password | TB | Done | — |
 | Translations (Hungarian first) | all | Partly (English and Hungarian, Settings › Appearance › Language or the system's; dates in the language; the mail toolbar drops its labels when they don't fit; well-known folders named in the language, other folders and the servers' own errors stay as sent; some placeholders change only after a restart) | P2 |
-| Screen readers, keyboard-only use | OL, TB, AP | Partly (keyboard in mail) | P2 |
+| Screen readers, keyboard-only use | OL, TB, AP | Partly (keyboard in mail; Ctrl+1/2/3 switch views; Ctrl+R, Ctrl+Shift+R, Ctrl+Shift+F answer; in the calendar Ctrl+Alt+1–6 pick the span, Alt+←/→ step, Alt+Home goes to today; buttons and checkboxes carry their roles from the kit, but icon-only buttons have no spoken name until gpui-helper's Button takes it from the tooltip; not tried with a screen reader) | P2 |
 | Text size and density (compact, roomy) | OL, GM, TB | Partly (Settings › Appearance › Text size: 90–130 % of the desktop's; no density choice; at Largest a narrow window squeezes the toolbar's search box) | P2 |
 | Keyboard shortcuts list; Gmail-style keys | GM, SH, SP, OL | — | P3 |
 | Command palette | SH | — | P3 |

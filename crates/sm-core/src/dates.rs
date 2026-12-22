@@ -130,10 +130,10 @@ impl Span {
             Span::WorkWeek | Span::Week => by(7),
             Span::Year if forward => first + Months::new(12),
             Span::Year => first - Months::new(12),
+            // The month's first day; its grid starts in the month before, which `first` would read back.
             Span::Month => {
                 let month = Self::month(first);
-                let moved = if forward { month + Months::new(1) } else { month - Months::new(1) };
-                self.first(moved)
+                if forward { month + Months::new(1) } else { month - Months::new(1) }
             }
         }
     }
@@ -300,8 +300,9 @@ mod tests {
         assert_eq!(first, day(11, 30));
         assert_eq!(Span::Month.days(first).len(), 42);
         assert_eq!(Span::Month.label(first), "December 2026");
-        assert_eq!(Span::Month.step(first, true), NaiveDate::from_ymd_opt(2026, 12, 28).unwrap());
-        assert_eq!(Span::Month.step(first, false), day(10, 26));
+        let next = Span::Month.step(first, true);
+        assert_eq!((next, Span::Month.first(next)), (NaiveDate::from_ymd_opt(2027, 1, 1).unwrap(), day(12, 28)));
+        assert_eq!(Span::Month.step(first, false), day(11, 1));
         assert!(Span::Month.in_month(first, day(12, 1)) && !Span::Month.in_month(first, day(11, 30)));
         assert_eq!(Span::WorkWeek.label(Span::WorkWeek.first(day(12, 22))), "December 21 – 25, 2026");
         assert_eq!(Span::Week.label(day(11, 30)), "November 30 – December 6, 2026");
