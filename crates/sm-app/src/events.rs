@@ -94,6 +94,11 @@ impl MailWindow {
             }
             Event::Invite(text) => self.invite(account, text, window, cx),
             Event::Tasks(loaded) => self.tasks_loaded(account, loaded),
+            Event::FreeBusy(found) => {
+                if let Some(dialog) = self.free_busy_for.take().and_then(|dialog| dialog.upgrade()) {
+                    dialog.update(cx, |dialog, cx| dialog.show_busy(found, cx));
+                }
+            }
             Event::TaskChanged(result) => self.task_changed(account, result, window, cx),
             Event::FeedChecked(link, result) => self.feed_checked(link, result, cx),
             Event::Answered(text, answer, result) => self.answered(account, text, answer, result, window, cx),

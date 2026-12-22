@@ -656,6 +656,19 @@ impl CalendarBackend for SampleBackend {
         Ok(answer.is_some())
     }
 
+    // Known people are busy at 9 and from 13:30 to 15:00; others are unknown.
+    async fn free_busy(&mut self, _: &Mailbox, addresses: &[String], start: i64, _: i64) -> Result<Vec<sm_core::Busy>> {
+        let seven = start;
+        Ok(addresses
+            .iter()
+            .map(|address| {
+                let known = PEOPLE.iter().any(|person| person.2 == address);
+                let spans = vec![(seven + 2 * 3600, seven + 3 * 3600), (seven + 6 * 3600 + 1800, seven + 8 * 3600)];
+                (address.clone(), known.then_some(spans))
+            })
+            .collect())
+    }
+
     async fn tasks(&mut self) -> Result<sm_core::Tasks> {
         let lists =
             [("work", "Work"), ("home", "Home")].map(|(id, name)| TaskList { id: id.into(), name: name.into() });

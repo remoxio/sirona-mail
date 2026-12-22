@@ -658,7 +658,21 @@ pub trait CalendarBackend: Send {
         let _ = task;
         async { Err(Error::Other("this account keeps no tasks".into())) }
     }
+    // Each address's busy times from `start` to `end` (seconds); None where the server won't tell.
+    fn free_busy(
+        &mut self,
+        me: &Mailbox,
+        addresses: &[String],
+        start: i64,
+        end: i64,
+    ) -> impl Future<Output = Result<Vec<Busy>>> + Send {
+        let _ = (me, addresses, start, end);
+        async { Err(Error::Other("this account's server does not tell when others are free".into())) }
+    }
 }
+
+// Someone's busy times, or None when unknown.
+pub type Busy = (String, Option<Vec<(i64, i64)>>);
 
 // An account's task lists and the tasks in them.
 pub type Tasks = (Vec<TaskList>, Vec<Task>);

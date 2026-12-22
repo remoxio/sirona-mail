@@ -61,6 +61,91 @@ fn instant(time: NaiveDateTime) -> Option<i64> {
     Local.from_local_datetime(&time).earliest().map(|time| time.timestamp())
 }
 
+// The part of the start day the availability bars show.
+const BUSY_HOURS: (u32, u32) = (7, 21);
+
+impl EventDialog {
+    fn ask_free_busy(&mut self, cx: &mut Context<Self>) {
+        let typed = self.invite.as_ref().map(|input| input.read(cx).value().to_string()).unwrap_or_default();
+        let addresses: Vec<String> =
+            sm_core::parse_addresses(&typed).unwrap_or_default().into_iter().map(|mailbox| mailbox.address).collect();
+        let Some(day) = picked(&self.start_day, cx) else { return };
+        if addresses.is_empty() {
+            self.problem = Some("Write who to invite first.".into());
+            return cx.notify();
+        }
+        let range = |hour| instant(day.and_time(NaiveTime::from_hms_opt(hour, 0, 0).unwrap_or_default()));
+        let (Some(start), Some(end)) = (range(BUSY_HOURS.0), range(BUSY_HOURS.1)) else { return };
+        let (address, dialog) = (self.address.clone(), cx.weak_entity());
+        let asked = self.mail.update(cx, |mail, _| {
+            mail.free_busy_for = Some(dialog);
+            let me = sm_core::Mailbox { name: String::new(), address: address.clone() };
+            mail.send_to(&address, Command::FreeBusy(me, addresses, start, end));
+        });
+        if asked.is_ok() {
+            (self.busy, self.problem) = (Some(Ok(Vec::new())), None);
+            cx.notify();
+        }
+    }
+
+    pub fn show_busy(&mut self, found: Result<Vec<sm_core::Busy>, String>, cx: &mut Context<Self>) {
+        self.busy = Some(found);
+        cx.notify();
+    }
+
+    // A bar a person from 7 to 21, busy times filled and the event outlined.
+    fn busy_rows(&self, cx: &Context<Self>) -> Option<Div> {
+        let found = self.busy.as_ref()?;
+        let theme = cx.theme();
+        let (muted, busy_color, own) = (theme.muted_foreground, theme.danger.opacity(0.55), theme.primary);
+        let people = match found {
+            Err(reason) => return Some(row("", div().text_xs().text_color(muted).child(reason.clone()))),
+            Ok(people) if people.is_empty() => {
+                return Some(row("", div().text_xs().text_color(muted).child("Asking…")));
+            }
+            Ok(people) => people,
+        };
+        let day = picked(&self.start_day, cx)?;
+        let at = |hour| instant(day.and_time(NaiveTime::from_hms_opt(hour, 0, 0).unwrap_or_default()));
+        let (from, to) = (at(BUSY_HOURS.0)?, at(BUSY_HOURS.1)?);
+        let place = |start: i64, end: i64| {
+            let width = (to - from) as f32;
+            let left = ((start.max(from) - from) as f32 / width).clamp(0., 1.);
+            let right = ((end.min(to) - from) as f32 / width).clamp(0., 1.);
+            (left, (right - left).max(0.))
+        };
+        let mine = self.start(cx).and_then(instant).zip(self.end(cx).and_then(instant));
+        let bars = people.iter().map(|(address, spans)| {
+            let bar = div().relative().flex_1().h(px(14.)).rounded(px(3.)).bg(theme.muted);
+            let bar = match spans {
+                None => bar.child(div().absolute().left_1().text_xs().text_color(muted).child("not known")),
+                Some(spans) => bar.children(spans.iter().map(|(start, end)| {
+                    let (left, width) = place(*start, *end);
+                    div()
+                        .absolute()
+                        .top_0()
+                        .h_full()
+                        .left(relative(left))
+                        .w(relative(width))
+                        .rounded(px(2.))
+                        .bg(busy_color)
+                })),
+            };
+            let bar = bar.children(mine.map(|(start, end)| {
+                let (left, width) = place(start, end);
+                div().absolute().top_0().h_full().left(relative(left)).w(relative(width)).border_1().border_color(own)
+            }));
+            h_flex().gap_2().child(div().w(px(150.)).flex_none().text_xs().truncate().child(address.clone())).child(bar)
+        });
+        let hours = h_flex().gap_2().child(div().w(px(150.)).flex_none()).child(
+            h_flex().flex_1().justify_between().text_xs().text_color(muted).children(
+                [BUSY_HOURS.0, (BUSY_HOURS.0 + BUSY_HOURS.1) / 2, BUSY_HOURS.1].map(|hour| format!("{hour:02}:00")),
+            ),
+        );
+        Some(row("", v_flex().gap_1().children(bars).child(hours)))
+    }
+}
+
 impl MailWindow {
     // For an event of a series: this one or all of them, then edited or deleted.
     pub fn change_event(&mut self, event: CalendarEvent, delete: bool, parent: &mut Window, cx: &mut Context<Self>) {
@@ -220,6 +305,8 @@ pub struct EventDialog {
     location: Entity<InputState>,
     // Only for a new event; changing who comes later is not offered.
     invite: Option<Entity<InputState>>,
+    // The invited people's busy times on the start day, once asked.
+    busy: Option<Result<Vec<sm_core::Busy>, String>>,
     notes: Entity<TextareaState>,
     problem: Option<SharedString>,
     _subscriptions: Vec<Subscription>,
@@ -346,6 +433,7 @@ impl EventDialog {
             length: TimeDelta::zero(),
             location,
             invite,
+            busy: None,
             notes,
             problem: None,
             _subscriptions,
@@ -535,7 +623,20 @@ impl Render for EventDialog {
                         .on_click(cx.listener(|this, _, window, cx| this.add_meeting_link(window, cx))),
                 ),
             ))
-            .children(self.invite.as_ref().map(|invite| row("Invite", Input::new(invite))))
+            .children(self.invite.as_ref().map(|invite| {
+                row(
+                    "Invite",
+                    h_flex().gap_2().child(div().flex_1().min_w_0().child(Input::new(invite))).child(
+                        Button::new("free-busy")
+                            .outline()
+                            .small()
+                            .icon(IconName::CalendarSearch)
+                            .label("Check availability")
+                            .on_click(cx.listener(|this, _, _, cx| this.ask_free_busy(cx))),
+                    ),
+                )
+            }))
+            .children(self.busy_rows(cx))
             .child(
                 h_flex()
                     .items_start()

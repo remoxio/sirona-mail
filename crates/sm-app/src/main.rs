@@ -187,6 +187,8 @@ struct MailWindow {
     // The address book shown; all when none.
     book: Option<String>,
     tasks_shown: bool,
+    // The event dialog waiting for free/busy times.
+    free_busy_for: Option<WeakEntity<event_dialog::EventDialog>>,
     tasks: HashMap<usize, Result<sm_core::Tasks, String>>,
     // The task list shown; the first when none.
     task_list: Option<String>,
@@ -522,6 +524,7 @@ impl MailWindow {
             photos: HashMap::new(),
             book: None,
             tasks_shown: false,
+            free_busy_for: None,
             tasks: HashMap::new(),
             task_list: None,
             new_task,

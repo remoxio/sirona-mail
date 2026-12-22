@@ -73,6 +73,8 @@ pub enum Command {
     // An `.ics` link tried before subscribing to it.
     CheckFeed(String),
     Tasks,
+    // Who asks, about whom, from, to.
+    FreeBusy(Mailbox, Vec<String>, i64, i64),
     // Before, after.
     SaveTask(Option<Task>, Task),
     DeleteTask(Task),
@@ -160,6 +162,7 @@ pub enum Event {
     Invite(String),
     Tasks(Result<sm_core::Tasks, String>),
     TaskChanged(Result<(), String>),
+    FreeBusy(Result<Vec<sm_core::Busy>, String>),
     Rules(Result<Option<Vec<Rule>>, String>),
     RuleChanged(Result<(), String>),
     SecretNeeded(Option<String>),
@@ -232,6 +235,7 @@ impl Handle {
             | Command::ImportEvents(..)
             | Command::ExportEvents(..)
             | Command::Tasks
+            | Command::FreeBusy(..)
             | Command::SaveTask(..)
             | Command::DeleteTask(_)
             | Command::AnswerInvitation(..) => self.calendar.as_ref(),
@@ -554,6 +558,7 @@ impl Engine {
                 | Command::ImportEvents(..)
                 | Command::ExportEvents(..)
                 | Command::Tasks
+                | Command::FreeBusy(..)
                 | Command::SaveTask(..)
                 | Command::DeleteTask(_)
                 | Command::AnswerInvitation(..)
@@ -613,6 +618,7 @@ impl Engine {
                     | Command::ImportEvents(..)
                     | Command::ExportEvents(..)
                     | Command::Tasks
+                    | Command::FreeBusy(..)
                     | Command::SaveTask(..)
                     | Command::DeleteTask(_) => "this account's calendars are turned off.",
                     Command::SaveContact(..)
@@ -1060,6 +1066,10 @@ impl<B: CalendarBackend + 'static> Worker for Calendars<B> {
                 sm_core::task_order(&mut tasks);
                 Ok(Event::Tasks(Ok((lists, tasks))))
             }
+            Command::FreeBusy(me, addresses, start, end) => {
+                let found = self.0.free_busy(&me, &addresses, start, end).await?;
+                Ok(Event::FreeBusy(Ok(found)))
+            }
             Command::SaveTask(before, task) => {
                 self.0.save_task(before.as_ref(), &task).await?;
                 Ok(Event::TaskChanged(Ok(())))
@@ -1197,6 +1207,7 @@ fn answer(command: &Command, reason: String) -> Option<Event> {
         }
         Command::CheckFeed(url) => Some(Event::FeedChecked(url.clone(), Err(reason))),
         Command::Tasks => Some(Event::Tasks(Err(reason))),
+        Command::FreeBusy(..) => Some(Event::FreeBusy(Err(reason))),
         Command::SaveTask(..) | Command::DeleteTask(_) => Some(Event::TaskChanged(Err(reason))),
         Command::SaveContact(..) | Command::DeleteContact(_) => Some(Event::ContactChanged(Err(reason))),
         Command::AnswerInvitation(text, answer, _) => Some(Event::Answered(text.clone(), *answer, Err(reason))),
@@ -1241,6 +1252,7 @@ fn stored(store: &Store, address: &str, command: &Command) -> sm_store::Result<O
         | Command::DeleteCalendar(..)
         | Command::CheckFeed(..)
         | Command::Tasks
+        | Command::FreeBusy(..)
         | Command::SaveTask(..)
         | Command::DeleteTask(_)
         | Command::ImportEvents(..)

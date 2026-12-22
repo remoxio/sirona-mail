@@ -17,8 +17,8 @@ use reqwest::{Client, Method, StatusCode, Url};
 use roxmltree::{Document, Node};
 use serde::Deserialize;
 use sm_core::{
-    Attendee, Calendar, CalendarBackend, CalendarEvent, Contact, ContactBackend, Error, Mailbox, Repeat, Reply, Result,
-    ShowAs, Task, TaskList, changed_elsewhere, meeting_link, other,
+    Attendee, Busy, Calendar, CalendarBackend, CalendarEvent, Contact, ContactBackend, Error, Mailbox, Repeat, Reply,
+    Result, ShowAs, Task, TaskList, changed_elsewhere, meeting_link, other,
 };
 
 const DAV: &str = "DAV:";
@@ -908,6 +908,78 @@ fn new_calendar(uid: &str) -> Result<ICalendar> {
     ICalendar::parse(&text).map_err(|_| other("the new event could not be written"))
 }
 
+// RFC 6638: one VFREEBUSY request for everyone.
+fn free_busy_request(me: &Mailbox, addresses: &[String], start: i64, end: i64) -> String {
+    let attendees: String = addresses.iter().map(|address| format!("ATTENDEE:mailto:{address}\r\n")).collect();
+    let uid = format!("{:016x}", getrandom::u64().unwrap_or_default());
+    format!(
+        "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Sirona Mail//EN\r\nMETHOD:REQUEST\r\nBEGIN:VFREEBUSY\r\nUID:{uid}\r\n\
+         DTSTAMP:{}\r\nDTSTART:{}\r\nDTEND:{}\r\nORGANIZER:mailto:{}\r\n{attendees}END:VFREEBUSY\r\nEND:VCALENDAR\r\n",
+        stamp(chrono::Utc::now().timestamp()),
+        stamp(start),
+        stamp(end),
+        me.address
+    )
+}
+
+// An iCalendar UTC time or a duration after `from`, in seconds.
+fn period_end(from: i64, text: &str) -> Option<i64> {
+    if let Some(duration) = text.strip_prefix('P') {
+        let (mut seconds, mut number) = (0i64, 0i64);
+        for c in duration.chars() {
+            match c {
+                '0'..='9' => number = number * 10 + i64::from(c as u8 - b'0'),
+                'W' => (seconds, number) = (seconds + number * 604_800, 0),
+                'D' => (seconds, number) = (seconds + number * 86_400, 0),
+                'H' => (seconds, number) = (seconds + number * 3600, 0),
+                'M' => (seconds, number) = (seconds + number * 60, 0),
+                'S' => (seconds, number) = (seconds + number, 0),
+                _ => {}
+            }
+        }
+        return Some(from + seconds);
+    }
+    utc_stamp(text)
+}
+
+fn utc_stamp(text: &str) -> Option<i64> {
+    NaiveDateTime::parse_from_str(text.trim_end_matches('Z'), "%Y%m%dT%H%M%S").ok().map(|at| at.and_utc().timestamp())
+}
+
+fn free_busy_response(text: &str, start: i64, end: i64) -> Vec<Busy> {
+    let Ok(document) = Document::parse(text) else { return Vec::new() };
+    let answers = document.descendants().filter(|node| node.has_tag_name((CALDAV, "response")));
+    answers
+        .filter_map(|answer| {
+            let child = |name: &str| answer.descendants().find(|node| node.has_tag_name((CALDAV, name)));
+            let recipient = child("recipient")?
+                .descendants()
+                .find_map(|node| node.text().filter(|text| !text.trim().is_empty()))?;
+            let address = recipient.trim().trim_start_matches("mailto:").trim_start_matches("MAILTO:").to_string();
+            let ok = child("request-status")
+                .and_then(|node| node.text())
+                .is_some_and(|status| status.trim().starts_with('2'));
+            let data = child("calendar-data").and_then(|node| node.text()).filter(|_| ok);
+            let spans = data.map(|data| {
+                let unfolded = data.replace("\r\n ", "").replace("\n ", "");
+                let lines =
+                    unfolded.lines().filter(|line| line.starts_with("FREEBUSY") && !line.contains("FBTYPE=FREE"));
+                lines
+                    .filter_map(|line| line.split_once(':').map(|(_, value)| value.trim().to_string()))
+                    .flat_map(|value| value.split(',').map(str::to_string).collect::<Vec<_>>())
+                    .filter_map(|period| {
+                        let (from, to) = period.split_once('/')?;
+                        let from = utc_stamp(from)?;
+                        Some((from.max(start), period_end(from, to)?.min(end)))
+                    })
+                    .filter(|(from, to)| from < to)
+                    .collect()
+            });
+            Some((address, spans))
+        })
+        .collect()
+}
+
 fn task(list: &str, id: String, version: String, text: &str) -> Option<Task> {
     let ical = ICalendar::parse(text).ok()?;
     let todo = ical.components.iter().find(|component| component.component_type == ICalendarComponentType::VTodo)?;
@@ -1240,6 +1312,13 @@ impl DavBackend {
         if let Some(home) = &self.home {
             return Ok(home.clone());
         }
+        let home = self.principal_href(namespace, name).await?;
+        self.home = Some(home.clone());
+        Ok(home)
+    }
+
+    // A property of the user's principal that names a collection.
+    async fn principal_href(&self, namespace: &str, name: &str) -> Result<Url> {
         let mut next = Some(Url::parse(&self.settings.url).map_err(other)?);
         let props = format!(r#"<d:prop><d:current-user-principal/><x:{name} xmlns:x="{namespace}"/></d:prop>"#);
         let mut asked = Vec::new();
@@ -1251,7 +1330,6 @@ impl DavBackend {
                 href.map(|href| url.join(href).map_err(other)).transpose()
             };
             if let Some(home) = find(namespace, name)? {
-                self.home = Some(home.clone());
                 return Ok(home);
             }
             next = find(DAV, "current-user-principal")?;
@@ -1277,6 +1355,14 @@ impl DavBackend {
         let props = "<d:prop><d:resourcetype/><d:displayname/><a:calendar-color/><c:supported-calendar-component-set/><d:current-user-privilege-set/></d:prop>";
         let (url, text) = self.dav("PROPFIND", home, "1", xml("d:propfind", props)).await?;
         calendars(&url, &text)
+    }
+
+    async fn ask_free_busy(&mut self, me: &Mailbox, addresses: &[String], start: i64, end: i64) -> Result<Vec<Busy>> {
+        let outbox = self.principal_href(CALDAV, "schedule-outbox-URL").await?;
+        let body = free_busy_request(me, addresses, start, end);
+        let headers = [(CONTENT_TYPE, ICS)];
+        let (_, text) = self.send("POST", outbox, &headers, body).await?;
+        Ok(free_busy_response(&text, start, end))
     }
 
     async fn list_tasks(&mut self) -> Result<sm_core::Tasks> {
@@ -1630,6 +1716,11 @@ impl CalendarBackend for DavBackend {
         self.invitation.take()
     }
 
+    async fn free_busy(&mut self, me: &Mailbox, addresses: &[String], start: i64, end: i64) -> Result<Vec<Busy>> {
+        let result = self.ask_free_busy(me, addresses, start, end).await;
+        self.after(result)
+    }
+
     async fn tasks(&mut self) -> Result<sm_core::Tasks> {
         let result = self.list_tasks().await;
         self.after(result)
@@ -1720,6 +1811,32 @@ mod tests {
     <propstat><prop><calendar-color xmlns="http://apple.com/ns/ical/"/><supported-calendar-component-set xmlns="urn:ietf:params:xml:ns:caldav"/></prop><status>HTTP/1.1 404 Not Found</status></propstat>
   </response>
 </multistatus>"##;
+
+    #[test]
+    fn reads_who_is_busy() {
+        let me = Mailbox { name: String::new(), address: "me@x.com".into() };
+        let request = free_busy_request(&me, &["ada@x.com".into()], 1_800_000_000, 1_800_086_400);
+        assert!(request.contains("ATTENDEE:mailto:ada@x.com") && request.contains("METHOD:REQUEST"), "{request}");
+        let answer = r#"<C:schedule-response xmlns:D="DAV:" xmlns:C="urn:ietf:params:xml:ns:caldav">
+<C:response><C:recipient><D:href>mailto:ada@x.com</D:href></C:recipient><C:request-status>2.0;Success</C:request-status>
+<C:calendar-data>BEGIN:VCALENDAR
+BEGIN:VFREEBUSY
+FREEBUSY;FBTYPE=BUSY:20270115T080000Z/20270115T090000Z,20270115T120000Z/PT30M
+FREEBUSY;FBTYPE=FREE:20270115T100000Z/20270115T110000Z
+END:VFREEBUSY
+END:VCALENDAR
+</C:calendar-data></C:response>
+<C:response><C:recipient><D:href>mailto:bob@y.com</D:href></C:recipient><C:request-status>3.7;Invalid user</C:request-status></C:response>
+</C:schedule-response>"#;
+        let day = utc_stamp("20270115T000000Z").unwrap();
+        let found = free_busy_response(answer, day, day + 86_400);
+        let eight = day + 8 * 3600;
+        assert_eq!(
+            found[0],
+            ("ada@x.com".into(), Some(vec![(eight, eight + 3600), (eight + 4 * 3600, eight + 4 * 3600 + 1800)]))
+        );
+        assert_eq!(found[1], ("bob@y.com".into(), None));
+    }
 
     #[test]
     fn reads_and_changes_a_task() {

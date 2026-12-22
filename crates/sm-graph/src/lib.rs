@@ -11,7 +11,7 @@ use serde::Deserialize;
 use serde::de::DeserializeOwned;
 use serde_json::{Value, json};
 use sm_core::{
-    Attendee, AutoReply, Calendar, CalendarBackend, CalendarEvent, Contact, ContactBackend, Error, Folder,
+    Attendee, AutoReply, Busy, Calendar, CalendarBackend, CalendarEvent, Contact, ContactBackend, Error, Folder,
     FolderChange, FolderRole, Headers, MailBackend, Mailbox, MessageBody, MessageSummary, NewAttachment, Outgoing,
     Repeat, Reply, Respond, Result, Rule, ShowAs, Task, TaskList, changed_elsewhere, ics_uid, meeting_link, other,
     timed,
@@ -1466,6 +1466,17 @@ impl CalendarBackend for GraphBackend {
         self.answer(invitation, answer).await
     }
 
+    // Work and school accounts only; Outlook.com answers that it can't.
+    async fn free_busy(&mut self, _: &Mailbox, addresses: &[String], start: i64, end: i64) -> Result<Vec<Busy>> {
+        let at = |time: i64| {
+            let time = DateTime::from_timestamp(time, 0).unwrap_or_default();
+            json!({ "dateTime": time.format("%Y-%m-%dT%H:%M:%S").to_string(), "timeZone": "UTC" })
+        };
+        let body = json!({ "schedules": addresses, "startTime": at(start), "endTime": at(end), "availabilityViewInterval": 30 });
+        let found = self.post(&["me", "calendar", "getSchedule"], body.to_string()).await?;
+        Ok(schedules(&found, start, end))
+    }
+
     // shortcut: every task, done ones too; filter on status if lists grow long.
     async fn tasks(&mut self) -> Result<sm_core::Tasks> {
         let url = self.url(&["me", "todo", "lists"], &[("$select", "id,displayName")])?;
@@ -1503,6 +1514,30 @@ impl CalendarBackend for GraphBackend {
         let url = self.url(&["me", "todo", "lists", &task.list, "tasks", &task.id], &[])?;
         self.call(|| self.request(Method::DELETE, url.clone())).await.map(drop)
     }
+}
+
+fn schedules(found: &Value, start: i64, end: i64) -> Vec<Busy> {
+    let time = |at: &Value| {
+        let at = at["dateTime"].as_str()?;
+        NaiveDateTime::parse_from_str(at.get(..19)?, "%Y-%m-%dT%H:%M:%S").ok().map(|at| at.and_utc().timestamp())
+    };
+    let empty = Vec::new();
+    let all = found["value"].as_array().unwrap_or(&empty);
+    all.iter()
+        .filter_map(|schedule| {
+            let address = schedule["scheduleId"].as_str()?.to_string();
+            let items = schedule["scheduleItems"].as_array().filter(|_| schedule["error"].is_null());
+            let spans = items.map(|items| {
+                items
+                    .iter()
+                    .filter(|item| item["status"] != "free")
+                    .filter_map(|item| Some((time(&item["start"])?.max(start), time(&item["end"])?.min(end))))
+                    .filter(|(from, to)| from < to)
+                    .collect()
+            });
+            Some((address, spans))
+        })
+        .collect()
 }
 
 fn todo_task(list: &str, found: &Value) -> Option<Task> {
@@ -1620,6 +1655,20 @@ fn replies_setting(reply: &AutoReply) -> Value {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn reads_schedules() {
+        let found = json!({ "value": [
+            { "scheduleId": "ada@x.com", "scheduleItems": [
+                { "status": "busy", "start": { "dateTime": "2027-01-15T08:00:00.0000000" }, "end": { "dateTime": "2027-01-15T09:00:00.0000000" } },
+                { "status": "free", "start": { "dateTime": "2027-01-15T10:00:00.0000000" }, "end": { "dateTime": "2027-01-15T11:00:00.0000000" } } ] },
+            { "scheduleId": "bob@y.com", "error": { "message": "not found" } } ] });
+        let day =
+            NaiveDateTime::parse_from_str("2027-01-15T00:00:00", "%Y-%m-%dT%H:%M:%S").unwrap().and_utc().timestamp();
+        let busy = schedules(&found, day, day + 86_400);
+        assert_eq!(busy[0], ("ada@x.com".into(), Some(vec![(day + 8 * 3600, day + 9 * 3600)])));
+        assert_eq!(busy[1], ("bob@y.com".into(), None));
+    }
 
     #[test]
     fn reads_and_writes_to_do_tasks() {
