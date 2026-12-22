@@ -1,7 +1,7 @@
 use std::cell::Cell;
 use std::rc::Rc;
 
-use chrono::{Datelike, Days, Local, NaiveDate, NaiveTime, TimeZone, Timelike};
+use chrono::{Datelike, Days, Local, Months, NaiveDate, NaiveTime, TimeZone, Timelike};
 use gpui_kit::assets::IconName;
 use gpui_kit::component::button::{Button, ButtonVariants};
 use gpui_kit::component::menu::{ContextMenuExt, DropdownMenu, PopupMenuItem};
@@ -365,7 +365,7 @@ impl MailWindow {
                             }
                         }),
                 );
-            let mut list = v_flex().flex_1().min_h_0().p_2().child(heading);
+            let mut list = v_flex().flex_1().min_h_0().p_2().child(self.mini_month(cx)).child(heading);
             if calendars.is_empty() {
                 list = list.child(div().px_2().text_xs().text_color(muted).child("No calendars for this account."));
             }
@@ -728,6 +728,58 @@ impl MailWindow {
         }
         let grid = div().id("week-grid").size_full().overflow_y_scroll().track_scroll(&self.grid).child(columns);
         view.child(all_day).child(div().relative().flex_1().min_h_0().child(grid).vertical_scrollbar(&self.grid))
+    }
+
+    fn mini_month(&self, cx: &mut Context<Self>) -> impl IntoElement {
+        let theme = cx.theme();
+        let (muted, accent, on_accent, hover, chosen) =
+            (theme.muted_foreground, theme.primary, theme.primary_foreground, theme.list_hover, theme.list_active);
+        let month = self.mini.unwrap_or_else(|| dates::Span::month(self.week));
+        let (today, shown) = (Local::now().date_naive(), self.span.days(self.week));
+        let days = dates::Span::Month.days(dates::Span::Month.first(month));
+        let turn = |id: &'static str, icon: IconName, to: NaiveDate| {
+            Button::new(id).ghost().xsmall().icon(icon).on_click(cx.listener(move |this, _, _, cx| {
+                this.mini = Some(to);
+                cx.notify();
+            }))
+        };
+        let heading =
+            h_flex().pl_2().justify_between().text_sm().font_semibold().child(month.format("%B %Y").to_string()).child(
+                h_flex().child(turn("mini-back", IconName::ChevronLeft, month - Months::new(1))).child(turn(
+                    "mini-forward",
+                    IconName::ChevronRight,
+                    month + Months::new(1),
+                )),
+            );
+        let names = h_flex().children(days[..7].iter().map(|day| {
+            div()
+                .flex_1()
+                .text_center()
+                .text_xs()
+                .text_color(muted)
+                .child(day.format("%a").to_string()[..2].to_string())
+        }));
+        let weeks = days.chunks(7).enumerate().map(|(row, week)| {
+            h_flex().children(week.iter().enumerate().map(|(column, &day)| {
+                div()
+                    .id(("mini-day", row * 7 + column))
+                    .flex_1()
+                    .h(px(26.))
+                    .flex()
+                    .items_center()
+                    .justify_center()
+                    .rounded(px(4.))
+                    .cursor_pointer()
+                    .text_xs()
+                    .hover(|cell| cell.bg(hover))
+                    .when(day.month() != month.month(), |cell| cell.text_color(muted))
+                    .when(shown.contains(&day), |cell| cell.bg(chosen))
+                    .when(day == today, |cell| cell.bg(accent).text_color(on_accent).font_semibold())
+                    .child(day.day().to_string())
+                    .on_click(cx.listener(move |this, _, _, cx| this.move_week(day, cx)))
+            }))
+        });
+        v_flex().pb_3().gap_1().child(heading).child(names).children(weeks)
     }
 
     fn month_grid(&self, cx: &mut Context<Self>) -> impl IntoElement {

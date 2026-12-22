@@ -56,8 +56,8 @@ impl Span {
         (0..count).map(|offset| first + Days::new(offset)).collect()
     }
 
-    // The month a month view shows: its first week can start in the month before.
-    fn month(first: NaiveDate) -> NaiveDate {
+    // The month a view mostly shows: a month view's first week can start in the month before.
+    pub fn month(first: NaiveDate) -> NaiveDate {
         let inside = first + Days::new(6);
         inside.with_day(1).unwrap_or(inside)
     }

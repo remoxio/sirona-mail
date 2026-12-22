@@ -171,6 +171,8 @@ struct MailWindow {
     view: View,
     week: NaiveDate,
     span: dates::Span,
+    // The side pane's month when moved away from the shown one.
+    mini: Option<NaiveDate>,
     hidden: Vec<String>,
     grid: ScrollHandle,
     // Where an event dragged on the week grid would go.
@@ -429,6 +431,7 @@ impl MailWindow {
                 .and_then(|place| place.week)
                 .unwrap_or_else(|| dates::week_start(chrono::Local::now().date_naive())),
             span: resume.as_ref().map(|place| place.span).unwrap_or_default(),
+            mini: None,
             contact: resume.as_ref().and_then(|place| place.contact.clone()),
             hidden: resume.as_ref().map(|place| place.hidden.clone()).unwrap_or_default(),
             places,
@@ -874,6 +877,7 @@ impl MailWindow {
 
     fn move_week(&mut self, week: NaiveDate, cx: &mut Context<Self>) {
         self.week = self.span.first(week);
+        self.mini = None;
         self.load(false);
         cx.notify();
     }

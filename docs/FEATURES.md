@@ -75,7 +75,7 @@ What other mail, calendar and contacts apps do, and where Sirona Mail stands. Th
 | Drag to create, move and resize | all | Yes, on the week grid in quarter hours (all-day events not yet) | P1 |
 | Day, work week, month views | all | Done (Day, Work week, Week, Month in the toolbar; a day number in Month opens that day; kept per account) | P1 |
 | Agenda / list and year views | OL, GM, TB, FX | — | P2 |
-| Mini month in the side pane | OL, TB, AP | — | P2 |
+| Mini month in the side pane | OL, TB, AP | Done (above the calendars; shows what the view shows; a click goes to that day) | P2 |
 | Show and hide calendars, remembered | all | Done | — |
 | Create, rename, recolour, delete calendars | all | Done (untested on real servers) | — |
 | Subscriptions (`.ics` links, holidays) | all | Done (kept on this computer, not on the server) | — |
