@@ -1,0 +1,150 @@
+// What the engine tells, applied to the window.
+use crate::*;
+
+impl MailWindow {
+    pub(crate) fn apply(&mut self, account: usize, event: Event, window: &mut Window, cx: &mut Context<Self>) {
+        if event == Event::SignedIn {
+            return self.retry(account, cx);
+        }
+        let Some(status) = self.status.get_mut(account) else { return };
+        match event {
+            Event::Folders(folders) => {
+                *status = Status::Ready;
+                let selected = self.current().map(|folder| folder.id.clone());
+                self.accounts[account].folders = folders;
+                cx.global::<badge::Badge>().show(badge::unread(&self.accounts));
+                self.snooze_waiting(account, window, cx);
+                if self.selected.0 == account {
+                    match selected.and_then(|id| folder_tree::path(&self.accounts[account].folders, &id)) {
+                        Some(path) => self.selected.1 = path,
+                        None => match self.resume.take() {
+                            Some(place) => {
+                                self.resume_list = Some(place.list);
+                                self.enter(account, place, cx);
+                            }
+                            None => self.select((account, vec![folder_tree::inbox(&self.accounts[account])]), cx),
+                        },
+                    }
+                }
+            }
+            Event::Messages(folder, messages) => {
+                let messages = self.without_pending(account, &folder, messages);
+                self.announce(account, &folder, &messages, window, cx);
+                self.run_rules(account, &folder, &messages, false);
+                self.clean_up(account, &folder, &messages);
+                let open = account == self.selected.0 && self.current().is_some_and(|open| open.id == folder);
+                // Restore list scroll once there's a list.
+                if open && let Some(y) = self.resume_list.take() {
+                    self.list_scroll.set_offset(point(px(0.), px(y)));
+                }
+                let key = (account, folder);
+                if open
+                    && self.query[0].is_empty()
+                    && !cx.reduce_motion()
+                    && let Some(old) = self.messages.get(&key)
+                    && let Some(changes) =
+                        list_changes::Changes::between(key.clone(), old, &messages, &self.heights.borrow())
+                {
+                    self.changes = Some(changes);
+                }
+                self.close_gone_tabs(account, &key.1, &messages, cx);
+                self.messages.insert(key, messages);
+            }
+            Event::Body(folder, id, body) => {
+                // The local store answers again quickly; past a few dozen keep only what is open.
+                if self.bodies.len() >= 48 {
+                    let (selected, open, tabs) = (self.selected.0, self.message.as_deref(), &self.tabs);
+                    self.bodies.retain(|(at, folder, id), _| {
+                        *at == selected
+                            && (open == Some(id.as_str())
+                                || tabs.iter().any(|tab| tab.folder == *folder && tab.id == *id))
+                    });
+                }
+                self.bodies.insert((account, folder, id), *body);
+            }
+            Event::Calendar(start, end, calendars, events) => {
+                // Calendars and contacts work apart from mail: they may not clear a mail failure.
+                if matches!(status, Status::Connecting) {
+                    *status = Status::Ready;
+                }
+                self.calendars.insert(account, calendars);
+                self.events.insert((account, start, end), events);
+            }
+            Event::EventChanged(result) => {
+                if let Err(reason) = result {
+                    window
+                        .push_notification(Notification::error(format!("The calendar was not changed: {reason}")), cx);
+                }
+                // Other weeks are fetched again when shown.
+                self.events.retain(|(at, ..), _| *at != account);
+                if account == self.selected.0 {
+                    self.load(true);
+                }
+            }
+            Event::FeedChecked(link, result) => self.feed_checked(link, result, cx),
+            Event::Answered(text, answer, result) => self.answered(account, text, answer, result, window, cx),
+            Event::DraftSaved(number, result) => self.draft_saved(account, number, result, window, cx),
+            Event::FolderChanged(change, result) => self.folder_changed(account, change, result, window, cx),
+            Event::Imported(folder, result) => self.imported(account, folder, result, window, cx),
+            Event::Found(folder, query, messages) => self.found = Some(((account, folder, query), messages)),
+            Event::FoundIn(query, found) => {
+                if let Some((_, by)) = self.found_wide.as_mut().filter(|((wanted, _), _)| *wanted == query) {
+                    by.insert(account, found);
+                }
+            }
+            Event::Read(..) | Event::Flagged(..) => {}
+            Event::Moved(folder, ids, result) => self.moved(account, folder, ids, result, window, cx),
+            Event::Attachment(folder, id, part, file) => {
+                self.attachment_ready((account, folder, id, part), file, window, cx)
+            }
+            Event::Sent(number, result) => self.sent(account, number, result, window, cx),
+            Event::ContactChanged(result) => {
+                if let Err(reason) = result {
+                    window.push_notification(Notification::error(format!("The contact was not changed: {reason}")), cx);
+                }
+                self.engine.send(account, Command::Contacts);
+            }
+            Event::Contacts(contacts) => {
+                if matches!(status, Status::Connecting) {
+                    *status = Status::Ready;
+                }
+                self.contacts.insert(account, contacts);
+            }
+            Event::SecretNeeded(reason) => *status = Status::SignIn(reason),
+            Event::Browse(url) => {
+                *status = Status::Browser;
+                cx.open_url(&url);
+            }
+            Event::SignedIn => {}
+            Event::Labelled(_, _, Err(reason)) => {
+                window.push_notification(Notification::error(format!("Labels not changed: {reason}")), cx);
+            }
+            Event::Changed | Event::Labelled(_, _, Ok(())) => {
+                self.engine.send(account, Command::Refresh);
+                let inbox = self.accounts[account].folders.iter().find(|folder| folder.role == Some(FolderRole::Inbox));
+                if let Some(inbox) = inbox.map(|inbox| inbox.id.clone()) {
+                    self.engine.send(account, Command::Messages(inbox));
+                }
+            }
+            Event::Failed(reason) => *status = Status::Failed(reason),
+            Event::Identities(found) => {
+                self.identities.insert(account, found);
+            }
+            Event::AutoReply(result) => {
+                let number = self.auto_replies.get(&account).map_or(1, |(number, _)| number + 1);
+                self.auto_replies.insert(account, (number, result));
+            }
+            Event::Rules(result) => {
+                let number = self.rules.get(&account).map_or(1, |(number, _)| number + 1);
+                self.rules.insert(account, (number, result));
+            }
+            Event::RuleChanged(result) => {
+                if let Err(reason) = result {
+                    window.push_notification(Notification::error(format!("The rule was not saved: {reason}")), cx);
+                }
+                self.engine.send(account, Command::Rules);
+            }
+        }
+        cx.notify();
+    }
+}

@@ -1,0 +1,393 @@
+// Around the panes: the account rail, the view tabs and the toolbar.
+use crate::*;
+
+impl MailWindow {
+    pub(crate) fn act_button(&self, button: Button, act: Act, cx: &mut Context<Self>) -> Button {
+        let disabled = self.targets().is_none();
+        button.disabled(disabled).on_click(cx.listener(move |this, _, window, cx| this.act(act.clone(), window, cx)))
+    }
+
+    pub(crate) fn move_button(&self, cx: &mut Context<Self>) -> impl IntoElement {
+        let account = self.selected.0;
+        let here = self.targets().map(|(folder, _)| folder);
+        let rows: Vec<(String, String, usize)> =
+            folder_tree::rows(account, &self.accounts[account].folders, &HashSet::new())
+                .into_iter()
+                .filter(|row| Some(&row.folder.id) != here.as_ref())
+                .map(|row| (row.folder.id.clone(), row.folder.name.clone(), row.depth))
+                .collect();
+        let mail = cx.weak_entity();
+        Button::new("move")
+            .ghost()
+            .small()
+            .icon(Icon::default().path("icons/folder-input.svg"))
+            .label("Move")
+            .disabled(here.is_none())
+            .dropdown_menu(move |mut menu, _, _| {
+                menu = menu.scrollable(true).max_h(px(420.));
+                for (id, name, depth) in &rows {
+                    let (mail, id) = (mail.clone(), id.clone());
+                    let label = format!("{}{name}", "    ".repeat(*depth));
+                    menu = menu.item(PopupMenuItem::new(label).on_click(move |_, window, cx| {
+                        let _ = mail.update(cx, |this, cx| this.act(Act::Move(id.clone()), window, cx));
+                    }));
+                }
+                menu
+            })
+    }
+
+    // Gmail: labels to add, and the one shown to take away.
+    pub(crate) fn label_button(&self, cx: &mut Context<Self>) -> impl IntoElement {
+        let account = self.selected.0;
+        let here = self.targets().map(|(folder, _)| folder);
+        let rows: Vec<(String, String, usize)> =
+            folder_tree::rows(account, &self.accounts[account].folders, &HashSet::new())
+                .into_iter()
+                .filter(|row| row.folder.role.is_none() && Some(&row.folder.id) != here.as_ref())
+                .map(|row| (row.folder.id.clone(), row.folder.name.clone(), row.depth))
+                .collect();
+        let labelled = here.as_ref().filter(|here| self.role_of(here).is_none()).map(|here| self.folder_name(here));
+        let mail = cx.weak_entity();
+        Button::new("label")
+            .ghost()
+            .small()
+            .icon(Icon::default().path("icons/tag.svg"))
+            .label("Label")
+            .disabled(here.is_none())
+            .dropdown_menu(move |mut menu, _, _| {
+                menu = menu.scrollable(true).max_h(px(420.));
+                if let Some(name) = &labelled {
+                    let mail = mail.clone();
+                    let remove =
+                        PopupMenuItem::new(format!("Remove “{name}”")).icon(Icon::default().path("icons/tag-x.svg"));
+                    menu = menu.item(remove.on_click(move |_, window, cx| {
+                        let _ = mail.update(cx, |this, cx| this.act(Act::Unlabel, window, cx));
+                    }));
+                    menu = menu.separator();
+                }
+                for (id, name, depth) in &rows {
+                    let (mail, id) = (mail.clone(), id.clone());
+                    let label = format!("{}{name}", "    ".repeat(*depth));
+                    menu = menu.item(PopupMenuItem::new(label).on_click(move |_, window, cx| {
+                        let _ = mail.update(cx, |this, cx| this.act(Act::Label(id.clone()), window, cx));
+                    }));
+                }
+                menu
+            })
+    }
+
+    // Waits for the body, which holds the headers and text it needs.
+    pub(crate) fn respond_button(&self, button: Button, respond: Respond, cx: &mut Context<Self>) -> Button {
+        let account = self.selected.0;
+        let ready =
+            self.shown().is_some_and(|(folder, message)| self.bodies.contains_key(&(account, folder, message.id)));
+        button.disabled(!ready).on_click(cx.listener(move |this, _, window, cx| this.respond(respond, window, cx)))
+    }
+
+    pub(crate) fn account_button(&self, index: usize, account: &Account, cx: &mut Context<Self>) -> impl IntoElement {
+        let theme = cx.theme();
+        let selected = index == self.selected.0 && !self.unified;
+        let unread = folder_tree::inbox_unread(account);
+        let mut tip = format!("{}\n{}", account.name, account.address);
+        if unread > 0 {
+            tip += &format!("\n{unread} unread");
+        }
+        let tip = SharedString::from(tip);
+        h_flex()
+            .relative()
+            .w_full()
+            .h(px(44.))
+            .justify_center()
+            .when(selected, |slot| {
+                let mark = div().absolute().left_0().top(px(8.)).bottom(px(8.)).w(px(3.)).bg(theme.foreground);
+                if self.entering.2 == 0. {
+                    return slot.child(mark);
+                }
+                slot.child(self.animated("rail-mark", mark, cx, |mark, delta| {
+                    mark.top(px(22. - 14. * delta)).bottom(px(22. - 14. * delta))
+                }))
+            })
+            .child(
+                div()
+                    .id(("account", index))
+                    .relative()
+                    .size(px(36.))
+                    .flex()
+                    .items_center()
+                    .justify_center()
+                    .rounded(px(8.))
+                    // A picture on a light tile: a red icon on a red one would vanish.
+                    .bg(if account_icon::picture(&account.icon).is_some() {
+                        white()
+                    } else {
+                        rgb(account.color).into()
+                    })
+                    .text_color(white())
+                    .cursor_pointer()
+                    .child(account_icon::draw(
+                        &account.icon,
+                        px(if account_icon::picture(&account.icon).is_some() { 26. } else { 16. }),
+                    ))
+                    .when(unread > 0, |button| {
+                        button.child(
+                            div()
+                                .absolute()
+                                .right(px(-6.))
+                                .bottom(px(-4.))
+                                .h(px(18.))
+                                .min_w(px(18.))
+                                .px_1()
+                                .flex()
+                                .items_center()
+                                .justify_center()
+                                .rounded_full()
+                                .border_2()
+                                .border_color(theme.title_bar)
+                                .bg(theme.foreground)
+                                .text_color(theme.background)
+                                .text_size(px(10.))
+                                .font_semibold()
+                                .child(compact(unread)),
+                        )
+                    })
+                    .tooltip(move |window, cx| Tooltip::new(tip.clone()).build(window, cx))
+                    .on_click(cx.listener(move |this, _, _, cx| this.switch(index, cx))),
+            )
+    }
+
+    pub(crate) fn app_rail(&self, cx: &mut Context<Self>) -> impl IntoElement {
+        let mut rail = v_flex()
+            .w(px(52.))
+            .h_full()
+            .py_1()
+            .gap_1()
+            .items_center()
+            .bg(cx.theme().title_bar)
+            .border_r_1()
+            .border_color(cx.theme().border);
+        if (0..self.accounts.len()).filter(|at| self.offers(*at, View::Mail)).count() > 1 {
+            rail = rail.child(
+                Button::new("all-inboxes")
+                    .ghost()
+                    .icon(IconName::Inbox)
+                    .selected(self.unified)
+                    .tooltip("All inboxes")
+                    .on_click(cx.listener(|this, _, _, cx| this.show_unified(cx))),
+            );
+        }
+        for (index, account) in self.accounts.iter().enumerate().filter(|(index, _)| self.on_rail(*index)) {
+            rail = rail.child(self.account_button(index, account, cx));
+        }
+        let focus = self.focus.clone();
+        rail.child(
+            Button::new("add-account")
+                .ghost()
+                .icon(IconName::Plus)
+                .tooltip("Add account")
+                .on_click(cx.listener(|this, _, window, cx| this.edit_account(None, window, cx))),
+        )
+        .child(div().flex_1())
+        .child(Button::new("rail-settings").ghost().icon(IconName::Settings).dropdown_menu_with_anchor(
+            Anchor::BottomLeft,
+            move |menu, _, _| {
+                menu.action_context(focus.clone())
+                    .menu("Accounts…", Box::new(ManageAccounts))
+                    .menu("Add account…", Box::new(AddAccount))
+                    .separator()
+                    .menu("Rules…", Box::new(EditRules))
+                    .menu("Settings…", Box::new(OpenSettings))
+                    .separator()
+                    .menu("About Sirona Mail", Box::new(AboutApp))
+            },
+        ))
+    }
+
+    // Only the views the open account has, as the desktop's own view switcher looks.
+    pub(crate) fn view_tabs(&self, cx: &mut Context<Self>) -> impl IntoElement {
+        use desktop_look::theme::ControlStyle;
+        let views: Vec<_> = VIEWS.into_iter().filter(|(view, ..)| self.offers(self.selected.0, *view)).collect();
+        let theme = cx.theme();
+        let (accent, fill, text) = (theme.primary, theme.title_bar, theme.foreground);
+        let style = desktop_look::theme::control_style().filter(|_| gpui_look::mac_tabs(cx).is_none());
+        let bar = h_flex().py_1p5().px_2().bg(fill).border_b_1().border_color(theme.border);
+        let selected = views.iter().position(|(view, ..)| *view == self.view).unwrap_or_default();
+        let shown: Vec<View> = views.iter().map(|(view, ..)| *view).collect();
+        let kit_tabs = |bar: TabBar| {
+            bar.selected_index(selected)
+                .on_click(cx.listener(move |this, index: &usize, _, cx| this.show(shown[*index], cx)))
+                .children(views.iter().map(|(_, icon, title)| {
+                    Tab::new()
+                        .aria_label(*title)
+                        .child(h_flex().px_1().gap_1p5().child(Icon::new(*icon).small()).child(*title))
+                }))
+        };
+        // KDE: the kit's tabs, which the user's Qt style draws (gpui-helper's desktop-look-qt).
+        if style == Some(ControlStyle::Breeze) {
+            return bar.py_0().pt_1().justify_center().child(kit_tabs(TabBar::new("views").large()));
+        }
+        let Some(style) = style else {
+            // macOS and the rest: a compact segmented control.
+            return bar.justify_center().child(kit_tabs(TabBar::new("views").segmented()));
+        };
+        let items = views.into_iter().map(|(view, icon, title)| {
+            let on = view == self.view;
+            let label = h_flex().gap_1p5().child(Icon::new(icon).small()).child(title);
+            let item = div()
+                .id(("view", view as usize))
+                .relative()
+                .h(px(34.))
+                .px_3()
+                .flex()
+                .items_center()
+                .text_color(text)
+                .cursor_pointer()
+                .on_click(cx.listener(move |this, _, _, cx| this.show(view, cx)));
+            match style {
+                // Windows 11: a recessed fill and a short accent bar under the label.
+                ControlStyle::Fluent => item
+                    .rounded(px(4.))
+                    .when(on, |item| {
+                        item.bg(text.opacity(0.06)).font_semibold().child(
+                            div()
+                                .absolute()
+                                .bottom(px(2.))
+                                .left_0()
+                                .right_0()
+                                .flex()
+                                .justify_center()
+                                .child(div().w(px(16.)).h(px(3.)).rounded(px(1.5)).bg(accent)),
+                        )
+                    })
+                    .when(!on, |item| item.hover(|item| item.bg(text.opacity(0.04))))
+                    .child(label),
+                // libadwaita's view switcher: rounded, the open one shaded.
+                _ => item
+                    .rounded(px(8.))
+                    .when(on, |item| item.bg(text.opacity(0.1)).font_semibold())
+                    .when(!on, |item| item.hover(|item| item.bg(text.opacity(0.05))))
+                    .child(label),
+            }
+        });
+        let bar = if style == ControlStyle::Fluent { bar.justify_start() } else { bar.justify_center() };
+        bar.gap_1().children(items)
+    }
+
+    pub(crate) fn toolbar(&self, window: &Window, cx: &mut Context<Self>) -> impl IntoElement {
+        let action = |id: &'static str, icon: IconName, label: &'static str| {
+            Button::new(id).ghost().small().icon(icon).label(label)
+        };
+        let (border, fill) = (cx.theme().border, cx.theme().title_bar);
+        let divider = || div().w_px().h(px(20.)).mx_1().bg(border);
+        let junk = self.targets().and_then(|(folder, _)| self.role_of(&folder)) == Some(FolderRole::Junk);
+        let bar = h_flex().h(px(44.)).px_2().gap_1().bg(fill).border_b_1().border_color(border).child(
+            Button::new("folder-pane")
+                .ghost()
+                .small()
+                .icon(IconName::Menu)
+                .tooltip("Show or hide the side pane")
+                .on_click(cx.listener(|this, _, _, cx| {
+                    this.folder_pane = !this.folder_pane;
+                    cx.notify();
+                })),
+        );
+        let week = self.week;
+        let step = |id: &'static str, icon: IconName, tip: &'static str, target: NaiveDate| {
+            Button::new(id)
+                .ghost()
+                .small()
+                .icon(icon)
+                .tooltip(tip)
+                .on_click(cx.listener(move |this, _, _, cx| this.move_week(target, cx)))
+        };
+        let bar = match self.view {
+            View::Calendar => bar
+                .child(
+                    Button::new("new-event")
+                        .primary()
+                        .small()
+                        .icon(IconName::CalendarPlus)
+                        .label("New event")
+                        .on_click(cx.listener(|this, _, window, cx| this.new_event(window, cx))),
+                )
+                .child(divider())
+                .child(
+                    Button::new("today")
+                        .small()
+                        .label("Today")
+                        .on_click(cx.listener(|this, _, _, cx| this.move_week(chrono::Local::now().date_naive(), cx))),
+                )
+                .child(step("previous-week", IconName::ChevronLeft, "Previous week", week - Days::new(7)))
+                .child(step("next-week", IconName::ChevronRight, "Next week", week + Days::new(7)))
+                .child(div().ml_2().text_sm().font_semibold().child(self.week_label())),
+            View::People => {
+                let account = self.selected.0;
+                bar.child(
+                    Button::new("new-contact")
+                        .primary()
+                        .small()
+                        .icon(IconName::UserPlus)
+                        .label("New contact")
+                        .on_click(cx.listener(move |this, _, window, cx| {
+                            this.edit_contact(account, None, Contact::default(), window, cx)
+                        })),
+                )
+            }
+            View::Mail => bar
+                .child(
+                    Button::new("new-mail")
+                        .primary()
+                        .small()
+                        .icon(IconName::SquarePen)
+                        .label("New mail")
+                        .tooltip_with_action("New mail", &NewMail, None)
+                        .on_click(cx.listener(|this, _, window, cx| this.compose(None, window, cx))),
+                )
+                .child(divider())
+                .child(self.act_button(action("delete", IconName::Trash, "Delete"), Act::Delete, cx))
+                .child(self.act_button(action("archive", IconName::Archive, "Archive"), Act::Archive, cx))
+                .child(self.move_button(cx))
+                .child(self.snooze_button(cx))
+                .when(self.labels(), |bar| bar.child(self.label_button(cx)))
+                .child(self.act_button(
+                    match junk {
+                        true => action("report", IconName::ShieldCheck, "Not junk"),
+                        false => action("report", IconName::ShieldAlert, "Report"),
+                    },
+                    Act::Junk,
+                    cx,
+                ))
+                .child(divider())
+                .child(self.respond_button(action("reply", IconName::Reply, "Reply"), Respond::Reply, cx))
+                .child(self.respond_button(action("reply-all", IconName::ReplyAll, "Reply all"), Respond::ReplyAll, cx))
+                .child(self.respond_button(action("forward", IconName::Forward, "Forward"), Respond::Forward, cx))
+                .child(divider())
+                .child(
+                    action("read", IconName::MailOpen, "Read / Unread")
+                        .disabled(self.shown().is_none())
+                        .on_click(cx.listener(|this, _, _, cx| this.toggle_read(cx))),
+                )
+                .child(
+                    action("flag", IconName::Flag, "Flag")
+                        .selected(self.all_flagged())
+                        .disabled(self.targets().is_none())
+                        .on_click(cx.listener(|this, _, _, cx| this.flag(cx))),
+                )
+                .when(cx.theme().is_dark(), |bar| {
+                    let light = self.settings.light_mail;
+                    bar.child(divider()).child(
+                        action("light-mail", IconName::Sun, "Light mail")
+                            .selected(light)
+                            .tooltip(if light { "Show mail in dark mode" } else { "Show mail in light mode" })
+                            .on_click(cx.listener(move |this, _, window, cx| {
+                                this.change_settings(window, cx, |settings| settings.light_mail = !light)
+                            })),
+                    )
+                }),
+        };
+        let search = Input::new(&self.search[self.view as usize])
+            .small()
+            .prefix(Icon::new(IconName::Search).small())
+            .when_some(Kbd::global_binding_for_action(&FocusSearch, window), Input::suffix);
+        bar.child(div().flex_1()).child(div().w(px(280.)).min_w(px(140.)).child(search))
+    }
+}
