@@ -92,6 +92,8 @@ pub enum Command {
     ImportContacts(PathBuf),
     ExportContacts(PathBuf),
     DeleteContact(Contact),
+    // People in the organization's directory.
+    Directory(String),
     Search(String, String),
     // The query in each of these folders.
     SearchFolders(Vec<String>, String),
@@ -134,6 +136,8 @@ pub enum Event {
     Answered(String, Option<Reply>, Result<bool, String>),
     Contacts(Vec<Contact>),
     ContactChanged(Result<(), String>),
+    // The query, the people found.
+    Directory(String, Result<Vec<Contact>, String>),
     Found(String, String, Vec<MessageSummary>),
     // The query and what each folder had.
     FoundIn(String, Vec<(String, MessageSummary)>),
@@ -244,6 +248,7 @@ impl Handle {
             Command::Contacts
             | Command::SaveContact(..)
             | Command::DeleteContact(_)
+            | Command::Directory(_)
             | Command::ImportContacts(_)
             | Command::ExportContacts(_) => self.contacts.as_ref(),
             Command::Identities => self.settings.as_ref(),
@@ -583,6 +588,7 @@ impl Engine {
             Command::Contacts
                 | Command::SaveContact(..)
                 | Command::DeleteContact(_)
+                | Command::Directory(_)
                 | Command::ImportContacts(_)
                 | Command::ExportContacts(_)
         );
@@ -638,6 +644,7 @@ impl Engine {
                     | Command::DeleteTask(_) => "this account's calendars are turned off.",
                     Command::SaveContact(..)
                     | Command::DeleteContact(_)
+                    | Command::Directory(_)
                     | Command::ImportContacts(_)
                     | Command::ExportContacts(_) => "this account's contacts are turned off.",
                     _ => "Automatic replies are set here only for Gmail.",
@@ -1129,6 +1136,10 @@ impl<B: ContactBackend + 'static> Worker for Contacts<B> {
                 self.0.save_contact(before.as_ref(), &contact).await?;
                 Ok(Event::ContactChanged(Ok(())))
             }
+            Command::Directory(query) => {
+                let found = self.0.directory(&query).await?;
+                Ok(Event::Directory(query, Ok(found)))
+            }
             Command::DeleteContact(contact) => {
                 self.0.delete_contact(&contact).await?;
                 Ok(Event::ContactChanged(Ok(())))
@@ -1225,6 +1236,7 @@ fn answer(command: &Command, reason: String) -> Option<Event> {
         Command::FreeBusy(..) => Some(Event::FreeBusy(Err(reason))),
         Command::SaveTask(..) | Command::DeleteTask(_) => Some(Event::TaskChanged(Err(reason))),
         Command::SaveContact(..) | Command::DeleteContact(_) => Some(Event::ContactChanged(Err(reason))),
+        Command::Directory(query) => Some(Event::Directory(query.clone(), Err(reason))),
         Command::AnswerInvitation(text, answer, _) => Some(Event::Answered(text.clone(), *answer, Err(reason))),
         // The composer falls back to the account's address.
         Command::Identities => Some(Event::Identities(Vec::new())),
@@ -1268,6 +1280,7 @@ fn stored(store: &Store, address: &str, command: &Command) -> sm_store::Result<O
         | Command::CheckFeed(..)
         | Command::Tasks
         | Command::FreeBusy(..)
+        | Command::Directory(_)
         | Command::SaveTask(..)
         | Command::DeleteTask(_)
         | Command::ImportEvents(..)

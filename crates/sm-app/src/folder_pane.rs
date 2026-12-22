@@ -89,17 +89,18 @@ impl MailWindow {
         let waiting = matches!(self.status[index], Status::Browser);
         let provider = self.engine.signs_in_with(index);
         let hint = match provider {
-            Some(provider) if waiting => format!("Finish signing in on the {provider} page in your browser."),
-            Some(provider) => format!(
-                "Sirona Mail opens {provider} in your browser. Sign in there and allow access to mail, calendar and contacts."
-            ),
-            None => "Enter the account's password. Some providers, like iCloud, need an app-specific password from the account's security settings.".into(),
+            Some(provider) if waiting => sm_core::t!("folder.sign_in.waiting", provider = provider),
+            Some(provider) => sm_core::t!("folder.sign_in.browser", provider = provider),
+            None => sm_core::t!("folder.sign_in.password"),
         };
         let button = match provider {
             Some(provider) => Button::new("sign-in")
                 .primary()
                 .small()
-                .label(if waiting { format!("Open {provider} again") } else { format!("Sign in with {provider}") })
+                .label(match waiting {
+                    true => sm_core::t!("folder.sign_in.open_again", provider = provider),
+                    false => sm_core::t!("folder.sign_in.with", provider = provider),
+                })
                 .on_click(cx.listener(move |this, _, _, cx| {
                     this.engine.authorize(index);
                     cx.notify();
@@ -107,13 +108,17 @@ impl MailWindow {
             None => Button::new("sign-in")
                 .primary()
                 .small()
-                .label("Sign in")
+                .label(sm_core::t!("folder.sign_in.button"))
                 .on_click(cx.listener(|this, _, window, cx| this.sign_in(window, cx))),
         };
         v_flex()
             .p_3()
             .gap_2()
-            .child(div().font_semibold().child(format!("Sign in to {}", self.accounts[index].address)))
+            .child(
+                div()
+                    .font_semibold()
+                    .child(sm_core::t!("folder.sign_in.title", address = self.accounts[index].address)),
+            )
             .child(div().text_xs().text_color(cx.theme().muted_foreground).child(hint))
             .children(reason.map(|reason| div().text_xs().text_color(cx.theme().danger).child(reason.to_string())))
             .when(provider.is_none(), |form| form.child(Input::new(&self.password).small()))
@@ -159,20 +164,20 @@ impl MailWindow {
                         Button::new("retry")
                             .small()
                             .icon(IconName::RefreshCw)
-                            .label("Retry")
+                            .label(sm_core::t!("folder.retry"))
                             .on_click(cx.listener(move |this, _, _, cx| this.retry(index, cx))),
                     ),
             ),
             Status::Connecting if content.is_some() => {
-                Some(v_flex().p_3().text_xs().text_color(muted).child("Connecting…"))
+                Some(v_flex().p_3().text_xs().text_color(muted).child(sm_core::t!("folder.connecting")))
             }
             _ => None,
         };
         let Some(content) = content else {
             let text = match self.status[index] {
-                Status::Failed(_) => "",
-                Status::Ready => "Loading…",
-                _ => "Connecting…",
+                Status::Failed(_) => String::new(),
+                Status::Ready => sm_core::t!("folder.loading"),
+                _ => sm_core::t!("folder.connecting"),
             };
             return pane.child(placeholder(icon, text, muted)).children(footer);
         };
@@ -199,13 +204,13 @@ impl MailWindow {
                         .font_semibold()
                         .text_color(muted)
                         .rounded(cx.theme().radius)
-                        .child("FOLDERS")
+                        .child(sm_core::t!("folder.heading"))
                         .child(
                             Button::new("new-folder")
                                 .ghost()
                                 .xsmall()
                                 .icon(IconName::Plus)
-                                .tooltip("New folder")
+                                .tooltip(sm_core::t!("folder.new.tip"))
                                 .on_click(cx.listener(|this, _, window, cx| this.new_top_folder(window, cx))),
                         )
                         .drag_over::<folder_actions::DraggedFolder>(move |style, _, _, _| style.bg(drop))

@@ -10,6 +10,7 @@ use gpui_kit::component::{ActiveTheme, Disableable, Sizable, WindowExt, h_flex, 
 use gpui_kit::prelude::FluentBuilder;
 use gpui_kit::*;
 use gpui_look::dialogs::window::{self as dialog_window, Main};
+use sm_core::t;
 use sm_engine::AccountConfig;
 
 use crate::MailWindow;
@@ -21,7 +22,7 @@ impl MailWindow {
             let chosen = vec![true; configs.len()];
             cx.new(|_| ShareDialog { configs, vault, chosen, passwords: true, shared: None, working: false })
         };
-        dialog_window::show("Share accounts".into(), size(px(560.), px(620.)), window, cx, build, |_, _, _| true);
+        dialog_window::show(t!("share.title"), size(px(560.), px(620.)), window, cx, build, |_, _, _| true);
     }
 
     pub fn receive_accounts(&mut self, window: &mut Window, cx: &mut Context<Self>) {
@@ -36,14 +37,7 @@ impl MailWindow {
                 working: false,
             })
         };
-        dialog_window::show(
-            "Add from another device".into(),
-            size(px(520.), px(420.)),
-            window,
-            cx,
-            build,
-            |_, _, _| true,
-        );
+        dialog_window::show(t!("share.receive.title"), size(px(520.), px(420.)), window, cx, build, |_, _, _| true);
     }
 
     // What came from another device, put beside the accounts here.
@@ -55,7 +49,7 @@ impl MailWindow {
     ) -> String {
         for account in &accounts {
             if let Err(reason) = sm_engine::put_account(&self.profile, account) {
-                return format!("{} was not added: {reason}", account.address);
+                return t!("share.receive.not_added", address = account.address, reason = reason);
             }
             if let Some(password) = passwords.get(&account.address) {
                 self.vault.set(&account.address, password);
@@ -64,11 +58,7 @@ impl MailWindow {
         if !accounts.is_empty() {
             self.reload(None, window, cx);
         }
-        match accounts.len() {
-            0 => "All of these accounts are here already.".into(),
-            1 => "1 account was added.".into(),
-            count => format!("{count} accounts were added."),
-        }
+        t!("share.receive.added", count = accounts.len())
     }
 }
 
@@ -123,8 +113,8 @@ impl ShareDialog {
         cx.spawn(async move |this, cx| {
             let Ok(Ok(Some(path))) = picked.await else { return };
             let note = match std::fs::write(&path, line + "\n") {
-                Ok(()) => format!("Saved as {}.", path.display()),
-                Err(error) => format!("Not saved: {error}"),
+                Ok(()) => t!("share.saved", path = path.display()),
+                Err(error) => t!("share.not_saved", reason = error),
             };
             let _ = this.update(cx, |this, cx| {
                 if let Some(shared) = &mut this.shared {
@@ -140,7 +130,7 @@ impl ShareDialog {
 impl Render for ShareDialog {
     fn render(&mut self, _: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
         let muted = cx.theme().muted_foreground;
-        let note = |text: &'static str| div().text_xs().text_color(muted).whitespace_normal().child(text);
+        let note = |text: String| div().text_xs().text_color(muted).whitespace_normal().child(text);
         let Some(shared) = &self.shared else {
             let rows = self.configs.iter().enumerate().map(|(at, config)| {
                 Checkbox::new(("share", at))
@@ -157,21 +147,21 @@ impl Render for ShareDialog {
                 .p_4()
                 .gap_3()
                 .text_sm()
-                .child("Choose the accounts to pass on.")
+                .child(t!("share.choose"))
                 .child(v_flex().gap_2().children(rows))
-                .child(Checkbox::new("share-passwords").label("With their passwords").checked(self.passwords).on_click(
+                .child(Checkbox::new("share-passwords").label(t!("share.passwords")).checked(self.passwords).on_click(
                     cx.listener(|this, on: &bool, _, cx| {
                         this.passwords = *on;
                         cx.notify();
                     }),
                 ))
-                .child(note("Google and Microsoft sign-ins are not passed on: the other device signs in itself."))
+                .child(note(t!("share.no_oauth")))
                 .child(div().flex_1())
                 .child(
                     h_flex().justify_end().child(
                         Button::new("share-make")
                             .primary()
-                            .label(if self.working { "Making…" } else { "Make the code" })
+                            .label(if self.working { t!("share.making") } else { t!("share.make") })
                             .disabled(none || self.working)
                             .on_click(cx.listener(|this, _, _, cx| this.make(cx))),
                     ),
@@ -183,24 +173,24 @@ impl Render for ShareDialog {
             .p_4()
             .gap_3()
             .text_sm()
-            .child("On the other device: Accounts › Add from another device, then this code.")
+            .child(t!("share.how"))
             .child(div().text_2xl().font_family("monospace").child(shared.code.clone()))
             .children(shared.qr.clone().map(|qr| h_flex().justify_center().child(img(qr).size(px(300.)))))
-            .when(shared.qr.is_none(), |page| page.child(note("Too long for a QR code; pass the text or the file.")))
-            .child(note("Give the code apart from the text, e.g. say it; the text alone opens nothing."))
+            .when(shared.qr.is_none(), |page| page.child(note(t!("share.no_qr"))))
+            .child(note(t!("share.code_apart")))
             .children(shared.note.clone().map(|text| div().text_xs().child(text)))
             .child(div().flex_1())
             .child(
                 h_flex()
                     .gap_2()
                     .justify_end()
-                    .child(Button::new("share-copy").outline().label("Copy the text").on_click(move |_, _, cx| {
+                    .child(Button::new("share-copy").outline().label(t!("share.copy")).on_click(move |_, _, cx| {
                         cx.write_to_clipboard(ClipboardItem::new_string(line.clone()));
                     }))
                     .child(
                         Button::new("share-save")
                             .outline()
-                            .label("Save to a file…")
+                            .label(t!("share.save"))
                             .on_click(cx.listener(|this, _, _, cx| this.save(cx))),
                     ),
             )
@@ -228,7 +218,7 @@ impl ReceiveDialog {
                     this.text.update(cx, |input, cx| input.set_value(text.trim().to_string(), window, cx))
                 }
                 Some(Err(error)) => {
-                    this.problem = Some(format!("The file could not be read: {error}").into());
+                    this.problem = Some(t!("share.receive.unreadable", reason = error).into());
                     cx.notify();
                 }
                 None => {}
@@ -274,25 +264,27 @@ impl Render for ReceiveDialog {
             .p_4()
             .gap_3()
             .text_sm()
-            .child("Paste the text shared from the other device, or open its file.")
+            .child(t!("share.receive.about"))
             .child(div().h(px(140.)).child(Textarea::new(&self.text).h_full()))
             .child(
                 h_flex().child(
                     Button::new("receive-file")
                         .outline()
                         .small()
-                        .label("Open a file…")
+                        .label(t!("share.receive.open"))
                         .on_click(cx.listener(|this, _, window, cx| this.open_file(window, cx))),
                 ),
             )
-            .child(h_flex().gap_2().child("Code").child(div().w(px(160.)).child(Input::new(&self.code))))
+            .child(
+                h_flex().gap_2().child(t!("share.receive.code")).child(div().w(px(160.)).child(Input::new(&self.code))),
+            )
             .children(self.problem.clone().map(|problem| div().text_color(cx.theme().danger).child(problem)))
             .child(div().flex_1())
             .child(
                 h_flex().justify_end().child(
                     Button::new("receive-add")
                         .primary()
-                        .label(if self.working { "Opening…" } else { "Add the accounts" })
+                        .label(if self.working { t!("share.receive.opening") } else { t!("share.receive.add") })
                         .disabled(self.working)
                         .on_click(cx.listener(|this, _, window, cx| this.add(window, cx))),
                 ),

@@ -12,45 +12,45 @@ use sm_engine::{Command, SUBSCRIBED, Subscription};
 
 use crate::MailWindow;
 
-// Google's public holiday calendars, by the names in their links (those that answer).
+// Google's public holiday calendars: the country's key and the name in their links (those that answer).
 const HOLIDAYS: [(&str, &str); 37] = [
-    ("Australia", "australian"),
-    ("Austria", "austrian"),
-    ("Brazil", "brazilian"),
-    ("Bulgaria", "bulgarian"),
-    ("Canada", "canadian"),
-    ("China", "china"),
-    ("Croatia", "croatian"),
-    ("Czechia", "czech"),
-    ("Denmark", "danish"),
-    ("Finland", "finnish"),
-    ("France", "french"),
-    ("Germany", "german"),
-    ("Greece", "greek"),
-    ("Hungary", "hungarian"),
-    ("India", "indian"),
-    ("Ireland", "irish"),
-    ("Italy", "italian"),
-    ("Japan", "japanese"),
-    ("Latvia", "latvian"),
-    ("Lithuania", "lithuanian"),
-    ("Mexico", "mexican"),
-    ("Netherlands", "dutch"),
-    ("New Zealand", "new_zealand"),
-    ("Norway", "norwegian"),
-    ("Poland", "polish"),
-    ("Portugal", "portuguese"),
-    ("Romania", "romanian"),
-    ("Russia", "russian"),
-    ("Slovakia", "slovak"),
-    ("Slovenia", "slovenian"),
-    ("Spain", "spain"),
-    ("Sweden", "swedish"),
-    ("Switzerland", "ch"),
-    ("Turkey", "turkish"),
-    ("Ukraine", "ukrainian"),
-    ("United Kingdom", "uk"),
-    ("United States", "usa"),
+    ("calendar.country.australia", "australian"),
+    ("calendar.country.austria", "austrian"),
+    ("calendar.country.brazil", "brazilian"),
+    ("calendar.country.bulgaria", "bulgarian"),
+    ("calendar.country.canada", "canadian"),
+    ("calendar.country.china", "china"),
+    ("calendar.country.croatia", "croatian"),
+    ("calendar.country.czechia", "czech"),
+    ("calendar.country.denmark", "danish"),
+    ("calendar.country.finland", "finnish"),
+    ("calendar.country.france", "french"),
+    ("calendar.country.germany", "german"),
+    ("calendar.country.greece", "greek"),
+    ("calendar.country.hungary", "hungarian"),
+    ("calendar.country.india", "indian"),
+    ("calendar.country.ireland", "irish"),
+    ("calendar.country.italy", "italian"),
+    ("calendar.country.japan", "japanese"),
+    ("calendar.country.latvia", "latvian"),
+    ("calendar.country.lithuania", "lithuanian"),
+    ("calendar.country.mexico", "mexican"),
+    ("calendar.country.netherlands", "dutch"),
+    ("calendar.country.new_zealand", "new_zealand"),
+    ("calendar.country.norway", "norwegian"),
+    ("calendar.country.poland", "polish"),
+    ("calendar.country.portugal", "portuguese"),
+    ("calendar.country.romania", "romanian"),
+    ("calendar.country.russia", "russian"),
+    ("calendar.country.slovakia", "slovak"),
+    ("calendar.country.slovenia", "slovenian"),
+    ("calendar.country.spain", "spain"),
+    ("calendar.country.sweden", "swedish"),
+    ("calendar.country.switzerland", "ch"),
+    ("calendar.country.turkey", "turkish"),
+    ("calendar.country.ukraine", "ukrainian"),
+    ("calendar.country.united_kingdom", "uk"),
+    ("calendar.country.united_states", "usa"),
 ];
 
 fn holidays() -> impl Iterator<Item = (&'static str, &'static str)> {
@@ -85,10 +85,10 @@ impl MailWindow {
     ) {
         let (account, mail, home) = (self.address(self.selected.0), cx.weak_entity(), Main::of(parent));
         let title = match (adding, &before) {
-            (_, Some(_)) => "Edit calendar",
-            (Adding::Calendar, None) => "New calendar",
-            (Adding::Link, None) => "Subscribe to a calendar",
-            (Adding::Holidays, None) => "Add holidays",
+            (_, Some(_)) => sm_core::t!("calendar.dialog.edit"),
+            (Adding::Calendar, None) => sm_core::t!("calendar.dialog.new"),
+            (Adding::Link, None) => sm_core::t!("calendar.dialog.subscribe"),
+            (Adding::Holidays, None) => sm_core::t!("calendar.dialog.holidays"),
         };
         let height = if adding == Adding::Calendar || before.is_some() { 220. } else { 270. };
         let build = move |_, window: &mut Window, cx: &mut App| {
@@ -98,22 +98,30 @@ impl MailWindow {
             view.update(cx, |this, cx| this.save(window, cx));
             false
         };
-        dialog_window::show(title.into(), size(px(460.), px(height)), parent, cx, build, save);
+        dialog_window::show(title, size(px(460.), px(height)), parent, cx, build, save);
     }
 
     pub fn ask_delete_calendar(&mut self, calendar: Calendar, parent: &mut Window, cx: &mut Context<Self>) {
         let (account, mail) = (self.address(self.selected.0), cx.weak_entity());
         if let Some(link) = subscribed_link(&calendar).map(str::to_string) {
-            let title = format!("Unsubscribe from {}?", calendar.name);
-            let text = "Its events leave this account's calendar. Nothing changes where it comes from.".to_string();
-            return dialog_window::question(title, text, "Unsubscribe".into(), true, parent, cx, move |window, cx| {
-                let link = link.clone();
-                let _ = mail.update(cx, |mail, cx| mail.change_subscription(&account, &link, None, window, cx));
-            });
+            let title = sm_core::t!("calendar.unsubscribe.title", name = calendar.name);
+            let text = sm_core::t!("calendar.unsubscribe.text");
+            return dialog_window::question(
+                title,
+                text,
+                sm_core::t!("calendar.unsubscribe.button"),
+                true,
+                parent,
+                cx,
+                move |window, cx| {
+                    let link = link.clone();
+                    let _ = mail.update(cx, |mail, cx| mail.change_subscription(&account, &link, None, window, cx));
+                },
+            );
         }
-        let title = format!("Delete {}?", calendar.name);
-        let text = "The calendar and all its events are deleted on the server.".to_string();
-        dialog_window::question(title, text, "Delete".into(), true, parent, cx, move |_, cx| {
+        let title = sm_core::t!("calendar.delete.title", name = calendar.name);
+        let text = sm_core::t!("calendar.delete.text");
+        dialog_window::question(title, text, sm_core::t!("calendar.delete.button"), true, parent, cx, move |_, cx| {
             let calendar = calendar.clone();
             let _ = mail.update(cx, |mail, _| mail.send_to(&account, Command::DeleteCalendar(calendar)));
         });
@@ -129,7 +137,7 @@ impl MailWindow {
         cx: &mut Context<Self>,
     ) {
         let Some(at) = self.configs.iter().position(|config| config.address == address) else {
-            let note = Notification::warning("The sample accounts keep no subscriptions. Add your own account first.");
+            let note = Notification::warning(sm_core::t!("calendar.subscribe.sample_account"));
             return window.push_notification(note, cx);
         };
         let mut config = self.configs[at].clone();
@@ -179,15 +187,19 @@ impl CalendarDialog {
         cx: &mut Context<Self>,
     ) -> Self {
         let name = cx.new(|cx| {
-            let placeholder = if adding == Adding::Calendar { "Name" } else { "Name (the calendar's own if empty)" };
+            let placeholder = match adding == Adding::Calendar {
+                true => sm_core::t!("calendar.dialog.name"),
+                false => sm_core::t!("calendar.dialog.name_or_own"),
+            };
             let mut input = InputState::new(window, cx).placeholder(placeholder);
             if let Some(before) = &before {
                 input.set_value(before.name.clone(), window, cx);
             }
             input
         });
-        let link = cx.new(|cx| InputState::new(window, cx).placeholder("https://… or webcal://…"));
-        let countries: Vec<SharedString> = holidays().map(|(country, _)| country.into()).collect();
+        let link =
+            cx.new(|cx| InputState::new(window, cx).placeholder(sm_core::t!("calendar.dialog.link_placeholder")));
+        let countries: Vec<SharedString> = holidays().map(|(country, _)| sm_core::l10n::tr(country).into()).collect();
         let country = cx.new(|cx| SelectState::new(countries, Some(IndexPath::new(0)), window, cx));
         let first = if adding == Adding::Link && before.is_none() { &link } else { &name };
         first.update(cx, |input, cx| input.focus(window, cx));
@@ -233,7 +245,7 @@ impl CalendarDialog {
             };
         };
         if name.is_empty() {
-            self.problem = Some("Give it a name.".into());
+            self.problem = Some(sm_core::t!("calendar.dialog.no_name").into());
             return cx.notify();
         }
         let (account, color) = (self.address.clone(), self.color);
@@ -259,7 +271,7 @@ impl CalendarDialog {
 
     fn add_calendar(&mut self, name: String, window: &mut Window, cx: &mut Context<Self>) {
         if name.is_empty() {
-            self.problem = Some("Give it a name.".into());
+            self.problem = Some(sm_core::t!("calendar.dialog.no_name").into());
             return cx.notify();
         }
         let calendar = Calendar { id: String::new(), name, color: self.color, writable: true };
@@ -278,7 +290,7 @@ impl CalendarDialog {
             _ => self.link.read(cx).value().trim().to_string(),
         };
         if link.is_empty() {
-            self.problem = Some("Paste the calendar's link.".into());
+            self.problem = Some(sm_core::t!("calendar.dialog.no_link").into());
             return cx.notify();
         }
         let (account, me) = (self.address.clone(), cx.weak_entity());
@@ -290,7 +302,7 @@ impl CalendarDialog {
             return;
         }
         self.checking = Some(link);
-        self.problem = Some("Checking the link…".into());
+        self.problem = Some(sm_core::t!("calendar.dialog.checking").into());
         cx.notify();
     }
 
@@ -302,17 +314,22 @@ impl CalendarDialog {
         let own_name = match result {
             Ok(own_name) => own_name,
             Err(problem) => {
-                self.problem = Some(format!("The link didn't give a calendar: {problem}").into());
+                self.problem = Some(sm_core::t!("calendar.dialog.not_a_calendar", reason = problem).into());
                 return cx.notify();
             }
         };
         let typed = self.name.read(cx).value().trim().to_string();
         let chosen = self.country.read(cx).selected_index(cx).map_or(0, |index| index.row);
         let fallback = match self.adding {
-            Adding::Holidays => holidays().nth(chosen).map(|(country, _)| format!("Holidays in {country}")),
+            Adding::Holidays => holidays()
+                .nth(chosen)
+                .map(|(country, _)| sm_core::t!("calendar.holidays.name", country = sm_core::l10n::tr(country))),
             _ => own_name.or_else(|| link.split("//").nth(1)?.split('/').next().map(str::to_string)),
         };
-        let name = Some(typed).filter(|typed| !typed.is_empty()).or(fallback).unwrap_or_else(|| "Subscribed".into());
+        let name = Some(typed)
+            .filter(|typed| !typed.is_empty())
+            .or(fallback)
+            .unwrap_or_else(|| sm_core::t!("calendar.subscribed"));
         let (mail, account, color) = (self.mail.clone(), self.address.clone(), self.color);
         self.home.run(cx, move |window, cx| {
             let change = Subscription { name, url: link.clone(), color };
@@ -341,17 +358,20 @@ impl CalendarDialog {
     }
 }
 
-fn row(label: &'static str, content: impl IntoElement) -> Div {
-    h_flex().gap_3().child(div().w(px(60.)).flex_none().child(label)).child(div().flex_1().min_w_0().child(content))
+fn row(label: impl Into<SharedString>, content: impl IntoElement) -> Div {
+    h_flex()
+        .gap_3()
+        .child(div().w(px(60.)).flex_none().child(label.into()))
+        .child(div().flex_1().min_w_0().child(content))
 }
 
 impl Render for CalendarDialog {
     fn render(&mut self, _: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
         let new = self.before.is_none();
         let label = match self.adding {
-            _ if !new => "Save",
-            Adding::Calendar => "Save",
-            Adding::Link | Adding::Holidays => "Subscribe",
+            _ if !new => sm_core::t!("calendar.dialog.save"),
+            Adding::Calendar => sm_core::t!("calendar.dialog.save"),
+            Adding::Link | Adding::Holidays => sm_core::t!("calendar.dialog.subscribe_button"),
         };
         let muted = cx.theme().muted_foreground;
         let problem_color = if self.checking.is_some() { muted } else { cx.theme().danger };
@@ -360,10 +380,16 @@ impl Render for CalendarDialog {
             .p_4()
             .gap_3()
             .text_sm()
-            .children((new && self.adding == Adding::Link).then(|| row("Link", Input::new(&self.link))))
-            .children((new && self.adding == Adding::Holidays).then(|| row("Country", Select::new(&self.country))))
-            .child(row("Name", Input::new(&self.name)))
-            .child(row("Colour", self.swatches(cx)))
+            .children(
+                (new && self.adding == Adding::Link)
+                    .then(|| row(sm_core::t!("calendar.dialog.link"), Input::new(&self.link))),
+            )
+            .children(
+                (new && self.adding == Adding::Holidays)
+                    .then(|| row(sm_core::t!("calendar.dialog.country"), Select::new(&self.country))),
+            )
+            .child(row(sm_core::t!("calendar.dialog.name"), Input::new(&self.name)))
+            .child(row(sm_core::t!("calendar.dialog.colour"), self.swatches(cx)))
             .children(
                 self.problem
                     .clone()
@@ -386,7 +412,7 @@ impl Render for CalendarDialog {
                         Role::Dismiss,
                         Button::new("calendar-cancel")
                             .outline()
-                            .label("Cancel")
+                            .label(sm_core::t!("calendar.dialog.cancel"))
                             .min_w(px(80.))
                             .on_click(|_, window, cx| dialog_window::close(window, cx)),
                     ),

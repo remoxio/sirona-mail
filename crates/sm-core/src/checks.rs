@@ -7,13 +7,17 @@ pub fn own_words(text: &str) -> &str {
         end = end.min(text.find(mark).unwrap_or(end));
     }
     let text = &text[..end];
-    // "On …, … wrote:" starts a quote.
-    let mut at = 0;
+    // "On …, … wrote:" starts a quote, in any language: the line ending in ':' just before it.
+    let (mut at, mut before) = (0, None);
     for line in text.split_inclusive('\n') {
         let trimmed = line.trim_end();
-        if trimmed.starts_with('>') || (trimmed.starts_with("On ") && trimmed.ends_with("wrote:")) {
+        if trimmed.starts_with('>') {
+            return &text[..before.unwrap_or(at)];
+        }
+        if trimmed.starts_with("On ") && trimmed.ends_with("wrote:") {
             return &text[..at];
         }
+        before = (trimmed.ends_with(':')).then_some(at).or(before.filter(|_| trimmed.is_empty()));
         at += line.len();
     }
     text
@@ -141,6 +145,12 @@ pub fn listed(list: &[String], address: &str) -> bool {
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn a_quote_header_in_any_language_is_not_own_words() {
+        assert_eq!(own_words("Szia!\n\n2026. dec. 21. 10:00, Ada írta:\n> kérdés\n"), "Szia!\n\n");
+        assert_eq!(own_words("See:\nthe file\n> old\n"), "See:\nthe file\n");
+    }
+
     use super::*;
 
     #[test]

@@ -28,7 +28,7 @@ impl MailWindow {
 
     pub fn task_changed(&mut self, account: usize, result: Result<(), String>, window: &mut Window, cx: &mut App) {
         if let Err(reason) = result {
-            window.push_notification(Notification::error(format!("The task was not changed: {reason}")), cx);
+            window.push_notification(Notification::error(sm_core::t!("tasks.change_failed", reason = reason)), cx);
         }
         self.engine.send(account, Command::Tasks);
     }
@@ -74,13 +74,13 @@ impl MailWindow {
             .px_3()
             .border_b_1()
             .border_color(border)
-            .child(div().flex_1().text_base().font_semibold().child("Tasks"));
+            .child(div().flex_1().text_base().font_semibold().child(sm_core::t!("tasks.title")));
         let pane = v_flex().size_full().border_l_1().border_color(border).child(header);
         let (lists, tasks) = match self.tasks.get(&self.selected.0) {
-            None => return pane.child(placeholder(IconName::ListTodo, "Loading…", muted)),
+            None => return pane.child(placeholder(IconName::ListTodo, sm_core::t!("tasks.loading"), muted)),
             Some(Err(reason)) => return pane.child(placeholder(IconName::ListTodo, reason, muted)),
             Some(Ok((lists, _))) if lists.is_empty() => {
-                return pane.child(placeholder(IconName::ListTodo, "This account has no task lists.", muted));
+                return pane.child(placeholder(IconName::ListTodo, sm_core::t!("tasks.no_lists"), muted));
             }
             Some(Ok(found)) => found,
         };
@@ -131,7 +131,7 @@ impl MailWindow {
                         )
                         .children(task.due.as_ref().map(|due| {
                             let color = if overdue { cx.theme().danger } else { muted };
-                            div().text_xs().text_color(color).child(format!("Due {due}"))
+                            div().text_xs().text_color(color).child(sm_core::t!("tasks.due", due = due))
                         })),
                 )
                 .child(
@@ -139,7 +139,7 @@ impl MailWindow {
                         .ghost()
                         .xsmall()
                         .icon(IconName::Trash)
-                        .tooltip("Delete")
+                        .tooltip(sm_core::t!("tasks.delete"))
                         .on_click(cx.listener(move |this, _, _, cx| this.change_task(deleted.clone(), None, cx))),
                 )
         });

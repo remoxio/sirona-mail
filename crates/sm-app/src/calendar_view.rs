@@ -1,7 +1,7 @@
 use std::cell::Cell;
 use std::rc::Rc;
 
-use chrono::{Datelike, Days, Local, Months, NaiveDate, NaiveTime, TimeZone, Timelike};
+use chrono::{DateTime, Datelike, Days, Local, Months, NaiveDate, NaiveTime, TimeZone, Timelike};
 use gpui_kit::assets::IconName;
 use gpui_kit::component::button::{Button, ButtonVariants};
 use gpui_kit::component::menu::{ContextMenuExt, DropdownMenu, PopupMenuItem};
@@ -99,15 +99,24 @@ pub fn when(event: &CalendarEvent) -> String {
         return String::new();
     };
     let one_day = start.date_naive() == last.date_naive();
+    let day = |time: DateTime<Local>, pattern: String| dates::day(time.date_naive(), &pattern);
+    let moment = |time: DateTime<Local>| dates::at(time.naive_local(), &sm_core::t!("calendar.date.short_time"));
     match (event.all_day, one_day) {
-        (true, true) => format!("{} · All day", start.format("%A, %B %-d, %Y")),
-        (true, false) => format!("{} – {} · All day", start.format("%a, %b %-d"), last.format("%a, %b %-d, %Y")),
-        (false, true) => format!("{} · {} – {}", start.format("%A, %B %-d, %Y"), clock(event.start), clock(event.end)),
-        (false, false) => format!(
-            "{} – {}",
-            start.format("%a, %b %-d, %H:%M"),
-            at(event.end).map_or(String::new(), |end| end.format("%a, %b %-d, %H:%M").to_string())
+        (true, true) => sm_core::t!("calendar.when.all_day", day = day(start, sm_core::t!("dates.full"))),
+        (true, false) => sm_core::t!(
+            "calendar.when.all_days",
+            first = day(start, sm_core::t!("calendar.date.short")),
+            last = day(last, sm_core::t!("calendar.date.short_year"))
         ),
+        (false, true) => sm_core::t!(
+            "calendar.when.times",
+            day = day(start, sm_core::t!("dates.full")),
+            from = clock(event.start),
+            to = clock(event.end)
+        ),
+        (false, false) => {
+            sm_core::t!("calendar.when.range", from = moment(start), to = at(event.end).map_or(String::new(), moment))
+        }
     }
 }
 
@@ -147,7 +156,7 @@ fn detail_row(icon: IconName, muted: Hsla, content: impl IntoElement) -> Div {
 
 // Edit and Delete on the card; they close it first.
 fn card_actions(event: &CalendarEvent, mail: WeakEntity<MailWindow>, card: Entity<PopoverState>) -> Div {
-    let button = |id: &'static str, icon: IconName, label: &'static str, delete: bool| {
+    let button = |id: &'static str, icon: IconName, label: String, delete: bool| {
         let (event, mail, card) = (event.clone(), mail.clone(), card.clone());
         Button::new(id).small().ghost().icon(icon).label(label).on_click(move |_, window, cx| {
             card.update(cx, |card, cx| card.dismiss(window, cx));
@@ -155,12 +164,10 @@ fn card_actions(event: &CalendarEvent, mail: WeakEntity<MailWindow>, card: Entit
             let _ = mail.update(cx, |mail, cx| mail.change_event(event, delete, window, cx));
         })
     };
-    h_flex().gap_1().child(button("edit-event", IconName::Pencil, "Edit", false)).child(button(
-        "delete-event",
-        IconName::Trash,
-        "Delete",
-        true,
-    ))
+    h_flex()
+        .gap_1()
+        .child(button("edit-event", IconName::Pencil, sm_core::t!("calendar.card.edit"), false))
+        .child(button("delete-event", IconName::Trash, sm_core::t!("calendar.card.delete"), true))
 }
 
 // Outlook's peek: what, when, where, who and the notes.
@@ -196,7 +203,7 @@ fn event_card(
                         .primary()
                         .small()
                         .icon(IconName::Video)
-                        .label("Join")
+                        .label(sm_core::t!("calendar.card.join"))
                         .on_click(move |_, _, cx| cx.open_url(&link)),
                 )
                 .child(div().text_xs().text_color(muted).truncate().child(host)),
@@ -222,7 +229,7 @@ fn event_card(
         .collect();
     if organizer.is_some() || !invited.is_empty() {
         let shown = |name: &str, address: &str| if name.is_empty() { address.to_string() } else { name.to_string() };
-        let person = |icon: IconName, tint: Hsla, name: String, role: &'static str| {
+        let person = |icon: IconName, tint: Hsla, name: String, role: String| {
             h_flex()
                 .gap_2()
                 .child(Icon::new(icon).xsmall().text_color(tint))
@@ -231,21 +238,29 @@ fn event_card(
         };
         let mut people = v_flex().min_w_0().flex_1().gap_1();
         if let Some(organizer) = organizer {
-            people =
-                people.child(person(IconName::User, muted, shown(&organizer.name, &organizer.address), "Organizer"));
+            people = people.child(person(
+                IconName::User,
+                muted,
+                shown(&organizer.name, &organizer.address),
+                sm_core::t!("calendar.card.organizer"),
+            ));
         }
         for attendee in invited.iter().take(PEOPLE) {
             let (icon, tint, role) = match attendee.reply {
-                Reply::Accepted => (IconName::CircleCheck, success, "Accepted"),
-                Reply::Tentative => (IconName::CircleQuestionMark, warning, "Tentative"),
-                Reply::Declined => (IconName::CircleX, danger, "Declined"),
-                Reply::Waiting => (IconName::CircleDashed, muted, "No reply"),
+                Reply::Accepted => (IconName::CircleCheck, success, sm_core::t!("calendar.card.accepted")),
+                Reply::Tentative => (IconName::CircleQuestionMark, warning, sm_core::t!("calendar.card.tentative")),
+                Reply::Declined => (IconName::CircleX, danger, sm_core::t!("calendar.card.declined")),
+                Reply::Waiting => (IconName::CircleDashed, muted, sm_core::t!("calendar.card.no_reply")),
             };
             people = people.child(person(icon, tint, shown(&attendee.mailbox.name, &attendee.mailbox.address), role));
         }
         if invited.len() > PEOPLE {
-            people =
-                people.child(div().text_xs().text_color(muted).child(format!("and {} more", invited.len() - PEOPLE)));
+            people = people.child(
+                div()
+                    .text_xs()
+                    .text_color(muted)
+                    .child(sm_core::t!("calendar.card.more_people", count = invited.len() - PEOPLE)),
+            );
         }
         card = card.child(detail_row(IconName::Users, muted, people).text_sm());
     }
@@ -342,32 +357,32 @@ impl MailWindow {
                 .text_xs()
                 .font_semibold()
                 .text_color(muted)
-                .child("MY CALENDARS")
+                .child(sm_core::t!("calendar.list.heading"))
                 .child(
                     Button::new("new-calendar")
                         .ghost()
                         .xsmall()
                         .icon(IconName::Plus)
-                        .tooltip("Add a calendar")
+                        .tooltip(sm_core::t!("calendar.list.add"))
                         .dropdown_menu({
                             let mail = cx.weak_entity();
                             move |menu, _, _| {
-                                let item = |label: &'static str, adding: Adding| {
+                                let item = |label: String, adding: Adding| {
                                     let mail = mail.clone();
                                     PopupMenuItem::new(label).on_click(move |_, window, cx| {
                                         let _ =
                                             mail.update(cx, |this, cx| this.edit_calendar(adding, None, window, cx));
                                     })
                                 };
-                                menu.item(item("New calendar…", Adding::Calendar))
-                                    .item(item("Subscribe to a calendar…", Adding::Link))
-                                    .item(item("Add holidays…", Adding::Holidays))
+                                menu.item(item(sm_core::t!("calendar.list.new"), Adding::Calendar))
+                                    .item(item(sm_core::t!("calendar.list.subscribe"), Adding::Link))
+                                    .item(item(sm_core::t!("calendar.list.holidays"), Adding::Holidays))
                             }
                         }),
                 );
             let mut list = v_flex().flex_1().min_h_0().p_2().child(self.mini_month(cx)).child(heading);
             if calendars.is_empty() {
-                list = list.child(div().px_2().text_xs().text_color(muted).child("No calendars for this account."));
+                list = list.child(div().px_2().text_xs().text_color(muted).child(sm_core::t!("calendar.list.empty")));
             }
             for (at, calendar) in calendars.iter().enumerate() {
                 let (color, shown) =
@@ -403,7 +418,7 @@ impl MailWindow {
                 let (mail, calendar) = (cx.weak_entity(), calendar.clone());
                 list = list.child(row.context_menu(move |menu, _, _| {
                     let (edit, delete) = ((mail.clone(), calendar.clone()), (mail.clone(), calendar.clone()));
-                    let file = |label: &'static str, icon: IconName, export: bool| {
+                    let file = |label: String, icon: IconName, export: bool| {
                         let (mail, calendar) = (mail.clone(), calendar.clone());
                         PopupMenuItem::new(label).icon(icon).on_click(move |_, window, cx| {
                             let _ = mail.update(cx, |this, cx| this.calendar_file(&calendar, export, window, cx));
@@ -412,23 +427,28 @@ impl MailWindow {
                     let menu = match subscribed {
                         true => menu,
                         false => menu
-                            .item(file("Import events…", IconName::FolderOpen, false))
-                            .item(file("Export…", IconName::Download, true))
+                            .item(file(sm_core::t!("calendar.list.import"), IconName::FolderOpen, false))
+                            .item(file(sm_core::t!("calendar.list.export"), IconName::Download, true))
                             .separator(),
                     };
-                    menu.item(PopupMenuItem::new("Edit…").icon(IconName::Pencil).on_click(move |_, window, cx| {
-                        let calendar = edit.1.clone();
-                        let _ = edit
-                            .0
-                            .update(cx, |this, cx| this.edit_calendar(Adding::Calendar, Some(calendar), window, cx));
-                    }))
+                    menu.item(PopupMenuItem::new(sm_core::t!("calendar.list.edit")).icon(IconName::Pencil).on_click(
+                        move |_, window, cx| {
+                            let calendar = edit.1.clone();
+                            let _ = edit.0.update(cx, |this, cx| {
+                                this.edit_calendar(Adding::Calendar, Some(calendar), window, cx)
+                            });
+                        },
+                    ))
                     .item(
-                        PopupMenuItem::new(if subscribed { "Unsubscribe…" } else { "Delete…" })
-                            .icon(IconName::Delete)
-                            .on_click(move |_, window, cx| {
-                                let calendar = delete.1.clone();
-                                let _ = delete.0.update(cx, |this, cx| this.ask_delete_calendar(calendar, window, cx));
-                            }),
+                        PopupMenuItem::new(match subscribed {
+                            true => sm_core::t!("calendar.list.unsubscribe"),
+                            false => sm_core::t!("calendar.list.delete"),
+                        })
+                        .icon(IconName::Delete)
+                        .on_click(move |_, window, cx| {
+                            let calendar = delete.1.clone();
+                            let _ = delete.0.update(cx, |this, cx| this.ask_delete_calendar(calendar, window, cx));
+                        }),
                     )
                 }));
             }
@@ -448,7 +468,7 @@ impl MailWindow {
         let color = self.event_color(event);
         let muted = cx.theme().muted_foreground;
         let time = if event.all_day {
-            "All day".to_string()
+            sm_core::t!("calendar.all_day")
         } else {
             format!("{} – {}", clock(event.start), clock(event.end))
         };
@@ -538,10 +558,10 @@ impl MailWindow {
         }
     }
 
-    fn waiting(&self) -> &'static str {
+    fn waiting(&self) -> String {
         match self.status[self.selected.0] {
-            Status::Failed(_) | Status::SignIn(_) | Status::Browser => "",
-            _ => "Loading…",
+            Status::Failed(_) | Status::SignIn(_) | Status::Browser => String::new(),
+            _ => sm_core::t!("calendar.loading"),
         }
     }
 
@@ -565,7 +585,11 @@ impl MailWindow {
             })
             .collect();
         if found.is_empty() {
-            return div().size_full().child(placeholder(IconName::Calendar, "No events match", muted));
+            return div().size_full().child(placeholder(
+                IconName::Calendar,
+                sm_core::t!("calendar.search.none"),
+                muted,
+            ));
         }
         found.sort_by_key(|event| event.start);
         let rows: Vec<Stateful<Div>> = found
@@ -589,9 +613,12 @@ impl MailWindow {
     ) -> Stateful<Div> {
         let when = Local.timestamp_opt(event.start, 0).single();
         let day = when.map_or(self.week, |time| time.date_naive());
-        let date = when.filter(|_| dated).map(|time| time.format("%a, %b %-d, %Y").to_string()).unwrap_or_default();
+        let date = when
+            .filter(|_| dated)
+            .map(|time| dates::day(time.date_naive(), &sm_core::t!("calendar.date.short_year")))
+            .unwrap_or_default();
         let time = if event.all_day {
-            "All day".to_string()
+            sm_core::t!("calendar.all_day")
         } else {
             format!("{}–{}", clock(event.start), clock(event.end))
         };
@@ -644,11 +671,8 @@ impl MailWindow {
                 continue;
             }
             on_day.sort_by_key(|event| (!event.all_day, event.start));
-            let heading = if day == today {
-                day.format("Today, %A, %B %-d").to_string()
-            } else {
-                day.format("%A, %B %-d").to_string()
-            };
+            let heading = dates::day(day, &sm_core::t!("calendar.date.agenda"));
+            let heading = if day == today { sm_core::t!("calendar.agenda.today", day = heading) } else { heading };
             list = list.child(
                 div()
                     .px_3()
@@ -665,7 +689,11 @@ impl MailWindow {
             }
         }
         if index == 0 {
-            return div().size_full().child(placeholder(IconName::Calendar, "Nothing planned", muted));
+            return div().size_full().child(placeholder(
+                IconName::Calendar,
+                sm_core::t!("calendar.agenda.empty"),
+                muted,
+            ));
         }
         div().size_full().child(list)
     }
@@ -676,7 +704,7 @@ impl MailWindow {
             (theme.border, theme.muted_foreground, theme.primary, theme.primary_foreground, theme.danger);
         let today = Local::now().date_naive();
         let days = self.span.days(self.week);
-        let week_number = format!("W{}", days[days.len() / 2].iso_week().week());
+        let week_number = sm_core::t!("calendar.week_number", week = days[days.len() / 2].iso_week().week());
         let elsewhere = self.settings.second_zone.as_deref().and_then(|zone| dates::zone_hours(zone, days[0]));
         let corner = div().w(px(GUTTER)).flex_none().px_2().text_xs().text_color(muted).child(week_number);
         let corner = h_flex()
@@ -699,7 +727,9 @@ impl MailWindow {
                     .items_center()
                     .border_l_1()
                     .border_color(border)
-                    .child(div().text_xs().text_color(muted).child(day.format("%a").to_string()))
+                    .child(
+                        div().text_xs().text_color(muted).child(dates::day(day, &sm_core::t!("calendar.date.weekday"))),
+                    )
                     .child(
                         div()
                             .size(px(28.))
@@ -724,7 +754,16 @@ impl MailWindow {
             .border_b_1()
             .border_color(border)
             .when(elsewhere.is_some(), |row| row.child(div().w(px(GUTTER)).flex_none()))
-            .child(div().w(px(GUTTER)).flex_none().px_2().py_1().text_xs().text_color(muted).child("All day"));
+            .child(
+                div()
+                    .w(px(GUTTER))
+                    .flex_none()
+                    .px_2()
+                    .py_1()
+                    .text_xs()
+                    .text_color(muted)
+                    .child(sm_core::t!("calendar.all_day")),
+            );
         let gutter = v_flex().w(px(GUTTER)).flex_none().children((0..24).map(|hour| {
             let label = if hour == 0 { String::new() } else { format!("{hour:02}:00") };
             div().h(px(HOUR)).px_2().text_xs().text_color(muted).child(label)
@@ -858,8 +897,12 @@ impl MailWindow {
             .detach();
             return;
         }
-        let options =
-            PathPromptOptions { files: true, directories: false, multiple: false, prompt: Some("Import".into()) };
+        let options = PathPromptOptions {
+            files: true,
+            directories: false,
+            multiple: false,
+            prompt: Some(sm_core::t!("calendar.import.button").into()),
+        };
         let picked = cx.prompt_for_paths(options);
         cx.spawn_in(window, async move |this, cx| {
             let Ok(Ok(Some(mut files))) = picked.await else { return };
@@ -877,14 +920,17 @@ impl MailWindow {
                 cx.notify();
             }))
         };
-        let heading =
-            h_flex().pl_2().justify_between().text_sm().font_semibold().child(month.format("%B %Y").to_string()).child(
-                h_flex().child(turn("mini-back", IconName::ChevronLeft, month - Months::new(1))).child(turn(
-                    "mini-forward",
-                    IconName::ChevronRight,
-                    month + Months::new(1),
-                )),
-            );
+        let heading = h_flex()
+            .pl_2()
+            .justify_between()
+            .text_sm()
+            .font_semibold()
+            .child(dates::day(month, &sm_core::t!("dates.month_year")))
+            .child(h_flex().child(turn("mini-back", IconName::ChevronLeft, month - Months::new(1))).child(turn(
+                "mini-forward",
+                IconName::ChevronRight,
+                month + Months::new(1),
+            )));
         v_flex().pb_3().gap_1().child(heading).children(self.month_days(month, 0, None, cx))
     }
 
@@ -901,13 +947,12 @@ impl MailWindow {
             (theme.muted_foreground, theme.primary, theme.primary_foreground, theme.list_hover, theme.list_active);
         let (today, shown) = (Local::now().date_naive(), self.span.days(self.week));
         let days = dates::Span::Month.days(dates::Span::Month.first(month));
+        // Monday first; a translated list, as two-letter cuts of names can clash (Hungarian sz).
+        let short = sm_core::t!("calendar.mini.weekdays");
+        let short: Vec<&str> = short.split_whitespace().collect();
         let names = h_flex().children(days[..7].iter().map(|day| {
-            div()
-                .flex_1()
-                .text_center()
-                .text_xs()
-                .text_color(muted)
-                .child(day.format("%a").to_string()[..2].to_string())
+            let name = short.get(day.weekday().num_days_from_monday() as usize).copied().unwrap_or_default();
+            div().flex_1().text_center().text_xs().text_color(muted).child(name.to_string())
         }));
         let year = busy.is_some();
         let weeks = days.chunks(7).enumerate().map(|(row, week)| {
@@ -953,7 +998,11 @@ impl MailWindow {
         let blocks: Vec<Div> = months
             .enumerate()
             .map(|(at, month)| {
-                let heading = div().pl_2().text_sm().font_semibold().child(month.format("%B").to_string());
+                let heading = div()
+                    .pl_2()
+                    .text_sm()
+                    .font_semibold()
+                    .child(dates::day(month, &sm_core::t!("calendar.date.month")));
                 v_flex().w(px(230.)).gap_1().child(heading).children(self.month_days(
                     month,
                     100 + at * 42,
@@ -971,11 +1020,15 @@ impl MailWindow {
         let (border, muted, accent, on_accent) =
             (theme.border, theme.muted_foreground, theme.primary, theme.primary_foreground);
         let (today, days) = (Local::now().date_naive(), self.span.days(self.week));
-        let header = h_flex().h(px(28.)).flex_none().border_b_1().border_color(border).children(
-            days[..7]
-                .iter()
-                .map(|day| div().flex_1().px_2().text_xs().text_color(muted).child(day.format("%a").to_string())),
-        );
+        let header =
+            h_flex().h(px(28.)).flex_none().border_b_1().border_color(border).children(days[..7].iter().map(|day| {
+                div()
+                    .flex_1()
+                    .px_2()
+                    .text_xs()
+                    .text_color(muted)
+                    .child(dates::day(*day, &sm_core::t!("calendar.date.weekday")))
+            }));
         let view = v_flex().size_full().child(header);
         let (start, end) = self.week_bounds();
         let Some(events) = self.events.get(&(self.selected.0, start, end)) else {
@@ -1031,7 +1084,13 @@ impl MailWindow {
                         cell.child(div().h(px(18.)).flex_none().child(self.event_chip(chips, event, 18., beside, cx)));
                 }
                 if more > 0 {
-                    cell = cell.child(div().px_1().text_xs().text_color(muted).child(format!("{more} more")));
+                    cell = cell.child(
+                        div()
+                            .px_1()
+                            .text_xs()
+                            .text_color(muted)
+                            .child(sm_core::t!("calendar.month.more", count = more)),
+                    );
                 }
                 cells = cells.child(cell);
             }

@@ -1,5 +1,2525 @@
 {
+  "about.close": {
+    "message": "Bezárás"
+  },
+  "about.libraries": {
+    "message": "Könyvtárak"
+  },
+  "about.licence.lead": {
+    "message": "Szabad szoftver, licenc:"
+  },
+  "about.made_with": {
+    "message": "Felhasznált projektek"
+  },
+  "about.part.async_imap": {
+    "message": "Kommunikál az IMAP-kiszolgálókkal."
+  },
+  "about.part.blitz": {
+    "message": "Megjeleníti a HTML-leveleket."
+  },
+  "about.part.calcard": {
+    "message": "Beolvassa és megírja a naptárakat és a névjegykártyákat."
+  },
+  "about.part.chrono": {
+    "message": "Dátumok és időzónák."
+  },
+  "about.part.gpui": {
+    "message": "Megrajzolja az ablakokat."
+  },
+  "about.part.gpui_kit": {
+    "message": "Gombok, listák, menük és párbeszédablakok."
+  },
+  "about.part.hickory": {
+    "message": "Megkeresi egy cím levelezőkiszolgálóit."
+  },
+  "about.part.keyring": {
+    "message": "A rendszer kulcstartójában őrzi a jelszavakat."
+  },
+  "about.part.lettre": {
+    "message": "Elküldi a leveleket SMTP-n."
+  },
+  "about.part.lucide": {
+    "message": "Az ikonok."
+  },
+  "about.part.mail_parser": {
+    "message": "Beolvassa és megírja az üzeneteket."
+  },
+  "about.part.reqwest": {
+    "message": "Kommunikál a Microsoft Graph-fal, a Gmaillel és a webes naptárakkal."
+  },
+  "about.part.roxmltree": {
+    "message": "Beolvassa a CalDAV- és CardDAV-válaszokat."
+  },
+  "about.part.rusqlite": {
+    "message": "Megőrzi a leveleket offline olvasáshoz."
+  },
+  "about.part.rustcrypto": {
+    "message": "Mesterjelszóval zárolja a profilt."
+  },
+  "about.part.rustls": {
+    "message": "Titkosít minden kapcsolatot."
+  },
+  "about.part.serde": {
+    "message": "Beolvassa és megírja a beállításokat."
+  },
+  "about.part.simple_icons": {
+    "message": "Az Apple-logó a fióklistán."
+  },
+  "about.part.spellbook": {
+    "message": "Ellenőrzi a helyesírást Hunspell-szótárakkal."
+  },
+  "about.part.tokio": {
+    "message": "Futtatja a hálózati munkát."
+  },
+  "about.part.vello": {
+    "message": "Kirajzolja a HTML-leveleket, és tördeli a szövegüket."
+  },
+  "about.part.zbus": {
+    "message": "Kommunikál a Linux asztali környezettel."
+  },
+  "about.shipped": {
+    "message": "Mellékelve"
+  },
+  "about.tagline": {
+    "message": "Levelek, naptár és névjegyek a fiókjaidhoz, az asztalodon."
+  },
+  "about.title": {
+    "message": "A(z) {name} névjegye"
+  },
+  "about.trademarks": {
+    "message": "A Google és a Gmail a Google LLC védjegye. A Microsoft és az Outlook a Microsoft vállalatcsoport védjegye. Az Apple és az iCloud az Apple Inc. védjegye, amely az Egyesült Államokban és más országokban be van jegyezve. A Yahoo, az AOL és a Fastmail a tulajdonosaik védjegye. Nevük és logójuk csak azt mutatja, melyik szolgáltatásnál van egy fiók; a Sirona Mail nem áll kapcsolatban velük, és nem ők támogatják."
+  },
+  "about.trademarks.title": {
+    "message": "Védjegyek"
+  },
+  "about.version": {
+    "message": "Verzió: {version}"
+  },
+  "account.add.title": {
+    "message": "Új fiók hozzáadása"
+  },
+  "account.button.back": {
+    "message": "Vissza"
+  },
+  "account.button.cancel": {
+    "message": "Mégse"
+  },
+  "account.button.finish": {
+    "message": "Befejezés"
+  },
+  "account.button.next": {
+    "message": "Tovább"
+  },
+  "account.button.save": {
+    "message": "Mentés"
+  },
+  "account.check.checking": {
+    "message": "Kiszolgálók ellenőrzése…"
+  },
+  "account.check.failed": {
+    "message": "{reason} Javítsd, vagy a Mentéssel tartsd meg így."
+  },
+  "account.edit.title": {
+    "message": "Fiók szerkesztése"
+  },
+  "account.field.address": {
+    "message": "E-mail-cím"
+  },
+  "account.field.aliases": {
+    "message": "További címek"
+  },
+  "account.field.aliases.placeholder": {
+    "message": "További feladócímek, ha vannak"
+  },
+  "account.field.apple": {
+    "message": "Apple-fiók"
+  },
+  "account.field.apple.placeholder": {
+    "message": "Az e-mail-cím, amellyel az Apple-be bejelentkezel"
+  },
+  "account.field.caldav.placeholder": {
+    "message": "A CalDAV-kiszolgáló: https://…"
+  },
+  "account.field.carddav.placeholder": {
+    "message": "A CardDAV-kiszolgáló: https://…"
+  },
+  "account.field.client_id": {
+    "message": "Ügyfél-azonosító"
+  },
+  "account.field.client_secret": {
+    "message": "Titkos ügyfélkulcs"
+  },
+  "account.field.colour": {
+    "message": "Szín"
+  },
+  "account.field.icon": {
+    "message": "Ikon"
+  },
+  "account.field.imap": {
+    "message": "IMAP-kiszolgáló"
+  },
+  "account.field.incoming": {
+    "message": "Levelezés ezen át"
+  },
+  "account.field.jmap": {
+    "message": "JMAP-kiszolgáló"
+  },
+  "account.field.name": {
+    "message": "Fiók neve"
+  },
+  "account.field.name.placeholder": {
+    "message": "A cím domainje"
+  },
+  "account.field.password": {
+    "message": "Jelszó"
+  },
+  "account.field.password.new": {
+    "message": "Új jelszó"
+  },
+  "account.field.password.unchanged": {
+    "message": "Változatlan"
+  },
+  "account.field.pop3": {
+    "message": "POP3-kiszolgáló"
+  },
+  "account.field.sender": {
+    "message": "A neved"
+  },
+  "account.field.sender.placeholder": {
+    "message": "A neved"
+  },
+  "account.field.signature": {
+    "message": "Aláírás"
+  },
+  "account.field.smtp": {
+    "message": "SMTP-kiszolgáló"
+  },
+  "account.field.username": {
+    "message": "Felhasználónév"
+  },
+  "account.field.username.placeholder": {
+    "message": "Az e-mail-cím"
+  },
+  "account.finish.note": {
+    "message": "A Befejezés megnyitja a fiókot. Előbb a mappái és a legújabb levelei jönnek, aztán a naptárai és névjegyei."
+  },
+  "account.finish.note.google": {
+    "message": "A Befejezés megnyitja a böngészőt a Google-bejelentkezéshez, aztán a fiókot. Előbb a mappái és a legújabb levelei jönnek, aztán a naptárai és névjegyei."
+  },
+  "account.finish.note.microsoft": {
+    "message": "A Befejezés megnyitja a böngészőt a Microsoft-bejelentkezéshez, aztán a fiókot. Előbb a mappái és a legújabb levelei jönnek, aztán a naptárai és névjegyei."
+  },
+  "account.hint.apple": {
+    "message": "A naptárakhoz és névjegyekhez, ha eltér az iCloud Mail-címtől."
+  },
+  "account.hint.google": {
+    "message": "A saját Google-alkalmazásodé, ahogy a README › Google sign-in leírja. A böngészőben jelentkezel be."
+  },
+  "account.hint.jmap": {
+    "message": "A címe, pl. api.fastmail.com; a munkamenetet ott keressük meg."
+  },
+  "account.hint.microsoft": {
+    "message": "A saját Microsoft Entra-alkalmazásodé. A böngészőben jelentkezel be."
+  },
+  "account.hint.pop3": {
+    "message": "Csak a Beérkezett üzenetek, a kiszolgálón hagyva; az olvasottság csak ezen a gépen marad."
+  },
+  "account.hint.token": {
+    "message": "Hagyd üresen, ha a jelszó API-token."
+  },
+  "account.icon.address_first": {
+    "message": "Előbb add meg a címet; az ikon a domainje webhelyéről jön."
+  },
+  "account.icon.looking": {
+    "message": "A(z) {domain} ikonjának keresése…"
+  },
+  "account.icon.none": {
+    "message": "A(z) {domain} webhelynek nincs használható ikonja."
+  },
+  "account.icon.not_picture": {
+    "message": "Ezt a fájlt az alkalmazás nem tudja képként beolvasni."
+  },
+  "account.icon.picture": {
+    "message": "Kép…"
+  },
+  "account.icon.site": {
+    "message": "Webhely ikonja"
+  },
+  "account.icon.site.tooltip": {
+    "message": "Az e-mail-cím domainjén lévő webhely ikonja"
+  },
+  "account.icon.use": {
+    "message": "Használat"
+  },
+  "account.lookup.found": {
+    "message": "Forrás: {source}. Ellenőrizd őket, aztán Tovább."
+  },
+  "account.lookup.google": {
+    "message": "A(z) {domain} levelei a Google-nél vannak ({source}), ezért Google-lel jelentkezik be."
+  },
+  "account.lookup.looking": {
+    "message": "A(z) {domain} kiszolgálóinak keresése…"
+  },
+  "account.lookup.microsoft": {
+    "message": "A(z) {domain} levelei a Microsoftnál vannak ({source}), ezért Microsofttal jelentkezik be."
+  },
+  "account.lookup.none": {
+    "message": "Nem található beállítás ehhez: {domain}. Add meg a kiszolgálóit."
+  },
+  "account.manager.about": {
+    "message": "Kapcsold be vagy ki a fiókok lapjait. Az oldalsáv ebben a sorrendben mutatja a fiókokat."
+  },
+  "account.manager.add": {
+    "message": "Fiók hozzáadása…"
+  },
+  "account.manager.auto_reply": {
+    "message": "Automatikus válaszok…"
+  },
+  "account.manager.close": {
+    "message": "Bezárás"
+  },
+  "account.manager.column.account": {
+    "message": "Fiók"
+  },
+  "account.manager.column.status": {
+    "message": "Állapot"
+  },
+  "account.manager.edit": {
+    "message": "Szerkesztés…"
+  },
+  "account.manager.move_down": {
+    "message": "Lejjebb"
+  },
+  "account.manager.move_up": {
+    "message": "Feljebb"
+  },
+  "account.manager.receive": {
+    "message": "Másik eszközről…"
+  },
+  "account.manager.remove": {
+    "message": "Eltávolítás…"
+  },
+  "account.manager.rules": {
+    "message": "Szabályok…"
+  },
+  "account.manager.samples": {
+    "message": "Amíg nem adsz hozzá sajátot, mintafiókok látszanak."
+  },
+  "account.manager.share": {
+    "message": "Megosztás…"
+  },
+  "account.manager.title": {
+    "message": "Fiókok"
+  },
+  "account.password.aol": {
+    "message": "Alkalmazásjelszó: az AOL Fiókbiztonság › Alkalmazásjelszó létrehozása menüjében."
+  },
+  "account.password.fastmail": {
+    "message": "Alkalmazásjelszó: a Fastmail Beállítások › Adatvédelem és biztonság › Alkalmazásjelszavak menüjében."
+  },
+  "account.password.icloud": {
+    "message": "Alkalmazásspecifikus jelszó: account.apple.com › Bejelentkezés és biztonság."
+  },
+  "account.password.yahoo": {
+    "message": "Alkalmazásjelszó: a Yahoo Fiókbiztonság › Alkalmazásjelszó létrehozása menüjében."
+  },
+  "account.problem.address": {
+    "message": "Add meg a fiók e-mail-címét."
+  },
+  "account.problem.aliases": {
+    "message": "További címek: {reason}"
+  },
+  "account.problem.caldav": {
+    "message": "Add meg a naptárkiszolgáló címét, vagy hagyd kikapcsolva a Naptárat."
+  },
+  "account.problem.carddav": {
+    "message": "Add meg a névjegykiszolgáló címét, vagy hagyd kikapcsolva a Névjegyeket."
+  },
+  "account.problem.google_app": {
+    "message": "A Google-bejelentkezéshez kell az alkalmazásod ügyfél-azonosítója és titkos kulcsa (README › Google sign-in)."
+  },
+  "account.problem.imap_server": {
+    "message": "Add meg az IMAP-kiszolgálót."
+  },
+  "account.problem.jmap_server": {
+    "message": "Add meg a JMAP-munkamenet címét."
+  },
+  "account.problem.locked": {
+    "message": "A mentett bejelentkezések zárolva vannak. Előbb oldd fel őket a Beállítások › Profil részen."
+  },
+  "account.problem.microsoft_app": {
+    "message": "A Microsoft-bejelentkezéshez kell az alkalmazásod ügyfél-azonosítója."
+  },
+  "account.problem.no_service": {
+    "message": "Legalább egyet kapcsolj be."
+  },
+  "account.problem.password": {
+    "message": "Add meg a jelszót."
+  },
+  "account.problem.password_not_saved": {
+    "message": "A jelszót nem sikerült a profilba menteni."
+  },
+  "account.problem.pop3_server": {
+    "message": "Add meg a POP3-kiszolgálót."
+  },
+  "account.problem.port": {
+    "message": "A(z) {text} nem portszám."
+  },
+  "account.problem.sending_remove": {
+    "message": "Épp üzenet megy ki. Ha elment, távolítsd el a fiókot."
+  },
+  "account.problem.sending_save": {
+    "message": "Épp üzenet megy ki. Ha elment, mentsd újra."
+  },
+  "account.problem.window_closed": {
+    "message": "A főablak be van zárva."
+  },
+  "account.provider.fastmail.about": {
+    "message": "Fastmail levelek, naptárak és névjegyek"
+  },
+  "account.provider.google.about": {
+    "message": "Gmail vagy Google Workspace"
+  },
+  "account.provider.icloud.about": {
+    "message": "iCloud Mail, Naptár és Névjegyek"
+  },
+  "account.provider.microsoft.about": {
+    "message": "Outlook.com, Microsoft 365 (munkahelyi vagy iskolai)"
+  },
+  "account.provider.other": {
+    "message": "Egyéb e-mail-fiók"
+  },
+  "account.provider.other.about": {
+    "message": "Bármely szolgáltató; a kiszolgálóit megkeressük"
+  },
+  "account.provider.yahoo.about": {
+    "message": "Yahoo Mail és Naptár"
+  },
+  "account.remove.confirm": {
+    "message": "Eltávolítás"
+  },
+  "account.remove.text": {
+    "message": "A(z) {address} kikerül a Sirona Mailből a mentett bejelentkezésével és a gépen tárolt leveleivel, naptáraival és névjegyeivel együtt. A kiszolgálón megmaradnak."
+  },
+  "account.remove.title": {
+    "message": "Eltávolítod: {name}?"
+  },
+  "account.service.calendar.about": {
+    "message": "A naptárai eseményei, a Naptár lapon."
+  },
+  "account.service.contacts.about": {
+    "message": "A címjegyzékei, a Névjegyek lapon."
+  },
+  "account.service.mail.about": {
+    "message": "A mappái és üzenetei, a Levelek lapon."
+  },
+  "account.service.no_server": {
+    "message": "Nincs hozzá kiszolgáló megadva. Add meg a Szerkesztés… menüpontban."
+  },
+  "account.service.not_offered": {
+    "message": "Ez a szolgáltató nem adja ki más alkalmazásoknak."
+  },
+  "account.status.connected": {
+    "message": "Kapcsolódva"
+  },
+  "account.status.connecting": {
+    "message": "Kapcsolódás…"
+  },
+  "account.status.failed": {
+    "message": "Sikertelen"
+  },
+  "account.status.not_opened": {
+    "message": "Még nincs megnyitva"
+  },
+  "account.status.off": {
+    "message": "Kikapcsolva"
+  },
+  "account.status.sign_in": {
+    "message": "Bejelentkezés szükséges"
+  },
+  "account.status.signing_in": {
+    "message": "Bejelentkezés…"
+  },
+  "account.step.connect.about": {
+    "message": "Jelentkezz be, és add meg, hol vannak a leveleid."
+  },
+  "account.step.connect.title": {
+    "message": "Kapcsolódás"
+  },
+  "account.step.finish.about": {
+    "message": "Nevezd el a fiókot, és válaszd ki, hogyan jelenjen meg."
+  },
+  "account.step.finish.title": {
+    "message": "Befejezés"
+  },
+  "account.step.provider.about": {
+    "message": "A folytatáshoz válaszd ki az e-mail-szolgáltatódat."
+  },
+  "account.step.provider.title": {
+    "message": "Szolgáltató"
+  },
+  "account.step.services.about": {
+    "message": "Válaszd ki, mit hozzon a fiók."
+  },
+  "account.step.services.title": {
+    "message": "Szolgáltatások"
+  },
+  "app.no_tabs": {
+    "message": "Egyik fióknak sincs bekapcsolt lapja. Kapcsold be őket a Fiókok részen, a fogaskerék menüjében."
+  },
+  "app.password.placeholder": {
+    "message": "Jelszó"
+  },
+  "app.quit": {
+    "message": "Kilépés"
+  },
+  "app.samples.banner": {
+    "message": "Mintafiókok. A sajátodat az oldalsáv + gombjával adhatod hozzá."
+  },
+  "app.samples.failed": {
+    "message": "Mintafiókok: {reason}"
+  },
+  "app.search.calendar": {
+    "message": "Keresés a naptárban"
+  },
+  "app.search.contacts": {
+    "message": "Keresés a névjegyekben"
+  },
+  "app.search.mail": {
+    "message": "Keresés a levelekben"
+  },
+  "app.signins_reset": {
+    "message": "A mentett bejelentkezéseket nem sikerült megnyitni ezen a gépen. Jelentkezz be újra a fiókjaidba. Hogy legközelebb ne így legyen, állíts be mesterjelszót a Beállítások › Profil részen."
+  },
+  "app.task.add.placeholder": {
+    "message": "Feladat hozzáadása"
+  },
+  "app.update.available": {
+    "message": "Megjelent a(z) {name} {version}."
+  },
+  "app.update.whats_new": {
+    "message": "Újdonságok"
+  },
+  "app.view.calendar": {
+    "message": "Naptár"
+  },
+  "app.view.contacts": {
+    "message": "Névjegyek"
+  },
+  "app.view.mail": {
+    "message": "Levelek"
+  },
+  "attachments.message_file": {
+    "message": "üzenet"
+  },
+  "attachments.preview.close": {
+    "message": "Bezárás"
+  },
+  "attachments.preview.open": {
+    "message": "Megnyitás más alkalmazásban"
+  },
+  "attachments.save": {
+    "message": "Mentés…"
+  },
+  "attachments.save_all": {
+    "message": "Összes mentése…"
+  },
+  "attachments.save_dialog_failed": {
+    "message": "A mentési ablak nem nyitható meg: {reason}"
+  },
+  "attachments.save_failed": {
+    "message": "A(z) {file} nem menthető: {reason}"
+  },
+  "attachments.save_here": {
+    "message": "Mentés ide"
+  },
+  "attachments.source_file": {
+    "message": "üzenet forrása"
+  },
+  "attachments.winmail_unreadable": {
+    "message": "Ez a winmail.dat nem olvasható."
+  },
+  "auto_reply.cancel": {
+    "message": "Mégse"
+  },
+  "auto_reply.contacts_only": {
+    "message": "Csak a névjegyeim között szereplőknek válaszoljon"
+  },
+  "auto_reply.first_day": {
+    "message": "Első nap"
+  },
+  "auto_reply.first_day.none": {
+    "message": "Mostantól"
+  },
+  "auto_reply.last_before_first": {
+    "message": "Az utolsó nap korábbi, mint az első."
+  },
+  "auto_reply.last_day": {
+    "message": "Utolsó nap"
+  },
+  "auto_reply.last_day.none": {
+    "message": "Kikapcsolásig"
+  },
+  "auto_reply.main_closed": {
+    "message": "A főablak be van zárva."
+  },
+  "auto_reply.message": {
+    "message": "Üzenet"
+  },
+  "auto_reply.no_text": {
+    "message": "Írd meg a küldendő választ."
+  },
+  "auto_reply.on": {
+    "message": "Automatikus válaszok küldése"
+  },
+  "auto_reply.read_failed": {
+    "message": "Nem sikerült beolvasni a beállításokat: {reason}"
+  },
+  "auto_reply.reading": {
+    "message": "Beállítások beolvasása…"
+  },
+  "auto_reply.save": {
+    "message": "Mentés"
+  },
+  "auto_reply.save_failed": {
+    "message": "Nem lett mentve: {reason}"
+  },
+  "auto_reply.saving": {
+    "message": "Mentés…"
+  },
+  "auto_reply.subject": {
+    "message": "Tárgy"
+  },
+  "auto_reply.title": {
+    "message": "Automatikus válaszok"
+  },
+  "calendar.agenda.empty": {
+    "message": "Nincs tervezett esemény"
+  },
+  "calendar.agenda.today": {
+    "message": "Ma, {day}"
+  },
+  "calendar.all_day": {
+    "message": "Egész napos"
+  },
+  "calendar.card.accepted": {
+    "message": "Elfogadta"
+  },
+  "calendar.card.declined": {
+    "message": "Elutasította"
+  },
+  "calendar.card.delete": {
+    "message": "Törlés"
+  },
+  "calendar.card.edit": {
+    "message": "Szerkesztés"
+  },
+  "calendar.card.join": {
+    "message": "Csatlakozás"
+  },
+  "calendar.card.more_people": {
+    "message": "és még {count}"
+  },
+  "calendar.card.no_reply": {
+    "message": "Nem válaszolt"
+  },
+  "calendar.card.organizer": {
+    "message": "Szervező"
+  },
+  "calendar.card.tentative": {
+    "message": "Feltételesen"
+  },
+  "calendar.changed_elsewhere": {
+    "message": "időközben máshol módosították vagy törölték. A naptár most a jelenlegi állapotát mutatja."
+  },
+  "calendar.country.australia": {
+    "message": "Ausztrália"
+  },
+  "calendar.country.austria": {
+    "message": "Ausztria"
+  },
+  "calendar.country.brazil": {
+    "message": "Brazília"
+  },
+  "calendar.country.bulgaria": {
+    "message": "Bulgária"
+  },
+  "calendar.country.canada": {
+    "message": "Kanada"
+  },
+  "calendar.country.china": {
+    "message": "Kína"
+  },
+  "calendar.country.croatia": {
+    "message": "Horvátország"
+  },
+  "calendar.country.czechia": {
+    "message": "Csehország"
+  },
+  "calendar.country.denmark": {
+    "message": "Dánia"
+  },
+  "calendar.country.finland": {
+    "message": "Finnország"
+  },
+  "calendar.country.france": {
+    "message": "Franciaország"
+  },
+  "calendar.country.germany": {
+    "message": "Németország"
+  },
+  "calendar.country.greece": {
+    "message": "Görögország"
+  },
+  "calendar.country.hungary": {
+    "message": "Magyarország"
+  },
+  "calendar.country.india": {
+    "message": "India"
+  },
+  "calendar.country.ireland": {
+    "message": "Írország"
+  },
+  "calendar.country.italy": {
+    "message": "Olaszország"
+  },
+  "calendar.country.japan": {
+    "message": "Japán"
+  },
+  "calendar.country.latvia": {
+    "message": "Lettország"
+  },
+  "calendar.country.lithuania": {
+    "message": "Litvánia"
+  },
+  "calendar.country.mexico": {
+    "message": "Mexikó"
+  },
+  "calendar.country.netherlands": {
+    "message": "Hollandia"
+  },
+  "calendar.country.new_zealand": {
+    "message": "Új-Zéland"
+  },
+  "calendar.country.norway": {
+    "message": "Norvégia"
+  },
+  "calendar.country.poland": {
+    "message": "Lengyelország"
+  },
+  "calendar.country.portugal": {
+    "message": "Portugália"
+  },
+  "calendar.country.romania": {
+    "message": "Románia"
+  },
+  "calendar.country.russia": {
+    "message": "Oroszország"
+  },
+  "calendar.country.slovakia": {
+    "message": "Szlovákia"
+  },
+  "calendar.country.slovenia": {
+    "message": "Szlovénia"
+  },
+  "calendar.country.spain": {
+    "message": "Spanyolország"
+  },
+  "calendar.country.sweden": {
+    "message": "Svédország"
+  },
+  "calendar.country.switzerland": {
+    "message": "Svájc"
+  },
+  "calendar.country.turkey": {
+    "message": "Törökország"
+  },
+  "calendar.country.ukraine": {
+    "message": "Ukrajna"
+  },
+  "calendar.country.united_kingdom": {
+    "message": "Egyesült Királyság"
+  },
+  "calendar.country.united_states": {
+    "message": "Egyesült Államok"
+  },
+  "calendar.date.agenda": {
+    "message": "%B %-d., %A"
+  },
+  "calendar.date.month": {
+    "message": "%B"
+  },
+  "calendar.date.short": {
+    "message": "%b. %-d."
+  },
+  "calendar.date.short_time": {
+    "message": "%b. %-d. %H:%M"
+  },
+  "calendar.date.short_year": {
+    "message": "%Y. %b. %-d."
+  },
+  "calendar.date.weekday": {
+    "message": "%A"
+  },
+  "calendar.delete.button": {
+    "message": "Törlés"
+  },
+  "calendar.delete.text": {
+    "message": "A naptár és minden eseménye törlődik a kiszolgálón."
+  },
+  "calendar.delete.title": {
+    "message": "Törlöd ezt: {name}?"
+  },
+  "calendar.dialog.cancel": {
+    "message": "Mégse"
+  },
+  "calendar.dialog.checking": {
+    "message": "Hivatkozás ellenőrzése…"
+  },
+  "calendar.dialog.colour": {
+    "message": "Szín"
+  },
+  "calendar.dialog.country": {
+    "message": "Ország"
+  },
+  "calendar.dialog.edit": {
+    "message": "Naptár szerkesztése"
+  },
+  "calendar.dialog.holidays": {
+    "message": "Ünnepnapok hozzáadása"
+  },
+  "calendar.dialog.link": {
+    "message": "Hivatkozás"
+  },
+  "calendar.dialog.link_placeholder": {
+    "message": "https://… vagy webcal://…"
+  },
+  "calendar.dialog.name": {
+    "message": "Név"
+  },
+  "calendar.dialog.name_or_own": {
+    "message": "Név (üresen a naptár saját neve)"
+  },
+  "calendar.dialog.new": {
+    "message": "Új naptár"
+  },
+  "calendar.dialog.no_link": {
+    "message": "Illeszd be a naptár hivatkozását."
+  },
+  "calendar.dialog.no_name": {
+    "message": "Adj neki nevet."
+  },
+  "calendar.dialog.not_a_calendar": {
+    "message": "A hivatkozás nem naptárra mutat: {reason}"
+  },
+  "calendar.dialog.save": {
+    "message": "Mentés"
+  },
+  "calendar.dialog.subscribe": {
+    "message": "Feliratkozás naptárra"
+  },
+  "calendar.dialog.subscribe_button": {
+    "message": "Feliratkozás"
+  },
+  "calendar.holidays.name": {
+    "message": "Ünnepnapok – {country}"
+  },
+  "calendar.import.button": {
+    "message": "Importálás"
+  },
+  "calendar.list.add": {
+    "message": "Naptár hozzáadása"
+  },
+  "calendar.list.delete": {
+    "message": "Törlés…"
+  },
+  "calendar.list.edit": {
+    "message": "Szerkesztés…"
+  },
+  "calendar.list.empty": {
+    "message": "Ehhez a fiókhoz nincs naptár."
+  },
+  "calendar.list.export": {
+    "message": "Exportálás…"
+  },
+  "calendar.list.heading": {
+    "message": "SAJÁT NAPTÁRAK"
+  },
+  "calendar.list.holidays": {
+    "message": "Ünnepnapok hozzáadása…"
+  },
+  "calendar.list.import": {
+    "message": "Események importálása…"
+  },
+  "calendar.list.new": {
+    "message": "Új naptár…"
+  },
+  "calendar.list.subscribe": {
+    "message": "Feliratkozás naptárra…"
+  },
+  "calendar.list.unsubscribe": {
+    "message": "Leiratkozás…"
+  },
+  "calendar.loading": {
+    "message": "Betöltés…"
+  },
+  "calendar.mini.weekdays": {
+    "message": "H K Sze Cs P Szo V"
+  },
+  "calendar.month.more": {
+    "message": "még {count}"
+  },
+  "calendar.search.none": {
+    "message": "Nincs találat az események között"
+  },
+  "calendar.span.agenda": {
+    "message": "Napirend"
+  },
+  "calendar.span.day": {
+    "message": "Nap"
+  },
+  "calendar.span.month": {
+    "message": "Hónap"
+  },
+  "calendar.span.week": {
+    "message": "Hét"
+  },
+  "calendar.span.work_week": {
+    "message": "Munkahét"
+  },
+  "calendar.span.year": {
+    "message": "Év"
+  },
+  "calendar.subscribe.sample_account": {
+    "message": "A mintafiókok nem őriznek meg feliratkozásokat. Előbb add hozzá a saját fiókodat."
+  },
+  "calendar.subscribed": {
+    "message": "Feliratkozott naptár"
+  },
+  "calendar.unsubscribe.button": {
+    "message": "Leiratkozás"
+  },
+  "calendar.unsubscribe.text": {
+    "message": "Az eseményei eltűnnek ennek a fióknak a naptárából. A forrásnál semmi sem változik."
+  },
+  "calendar.unsubscribe.title": {
+    "message": "Leiratkozol erről: {name}?"
+  },
+  "calendar.week_number": {
+    "message": "{week}. hét"
+  },
+  "calendar.when.all_day": {
+    "message": "{day} · Egész napos"
+  },
+  "calendar.when.all_days": {
+    "message": "{first} – {last} · Egész napos"
+  },
+  "calendar.when.range": {
+    "message": "{from} – {to}"
+  },
+  "calendar.when.times": {
+    "message": "{day} · {from} – {to}"
+  },
+  "composer.account_gone": {
+    "message": "A(z) {address} fiókot eltávolították, így nem tud küldeni."
+  },
+  "composer.attach": {
+    "message": "Fájl csatolása"
+  },
+  "composer.attach.chooser_failed": {
+    "message": "Nem sikerült megnyitni a fájlválasztót: {reason}"
+  },
+  "composer.attach.failed": {
+    "message": "„{name}” nem csatolható: {reason}"
+  },
+  "composer.attach.folder": {
+    "message": "„{name}” egy mappa; csak fájlokat lehet csatolni."
+  },
+  "composer.attach.prompt": {
+    "message": "Csatolás"
+  },
+  "composer.attachment.remove": {
+    "message": "Eltávolítás"
+  },
+  "composer.bad_address": {
+    "message": "{field}: „{wrong}” nem e-mail-cím."
+  },
+  "composer.cannot_save": {
+    "message": "A piszkozat nem menthető, mert a fiókja vagy a főablak már nincs meg. Másold ki a szöveget, vagy dobd el."
+  },
+  "composer.check.no_subject": {
+    "message": "Nincs tárgya."
+  },
+  "composer.check.promised_file": {
+    "message": "Azt írja: „{word}”, de nincs melléklet."
+  },
+  "composer.check.send_anyway": {
+    "message": "Mégis elküldöd?"
+  },
+  "composer.check.send_untitled": {
+    "message": "Elküldöd tárgy nélkül?"
+  },
+  "composer.discard": {
+    "message": "Elvetés"
+  },
+  "composer.discard.text": {
+    "message": "Nem lesz elküldve, és a piszkozata törlődik."
+  },
+  "composer.discard.title": {
+    "message": "Elveted ezt az e-mailt?"
+  },
+  "composer.draft_failed": {
+    "message": "A piszkozat nem lett mentve: {reason}"
+  },
+  "composer.field.bcc": {
+    "message": "Titkos másolat"
+  },
+  "composer.field.cc": {
+    "message": "Másolat"
+  },
+  "composer.field.from": {
+    "message": "Feladó"
+  },
+  "composer.field.subject": {
+    "message": "Tárgy"
+  },
+  "composer.field.to": {
+    "message": "Címzett"
+  },
+  "composer.later": {
+    "message": "Küldés később"
+  },
+  "composer.later.pick": {
+    "message": "Dátum és idő választása…"
+  },
+  "composer.later.title": {
+    "message": "Küldés ekkor"
+  },
+  "composer.main_closed": {
+    "message": "A főablak be van zárva, így az e-mail nem küldhető el."
+  },
+  "composer.message_not_sent": {
+    "message": "Egy e-mail nem lett elküldve: {reason}"
+  },
+  "composer.new": {
+    "message": "Új e-mail"
+  },
+  "composer.no_recipient": {
+    "message": "Adj meg legalább egy címzettet."
+  },
+  "composer.no_sender": {
+    "message": "Egyik fiók sem küld itt e-mailt. Kapcsold be a Leveleket valamelyiknél a Fiókoknál."
+  },
+  "composer.not_sent": {
+    "message": "Nem lett elküldve: {reason}"
+  },
+  "composer.open_failed": {
+    "message": "Nem sikerült megnyitni az új e-mail ablakát: {reason}"
+  },
+  "composer.receipt": {
+    "message": "Olvasási visszaigazolás"
+  },
+  "composer.receipt.tooltip": {
+    "message": "Kérd, hogy szóljanak, ha elolvasták; sok levelezőprogram figyelmen kívül hagyja"
+  },
+  "composer.send": {
+    "message": "Küldés"
+  },
+  "composer.sending": {
+    "message": "Küldés…"
+  },
+  "composer.suggestion.group": {
+    "message": "csoport · {count} fő"
+  },
+  "composer.templates": {
+    "message": "Sablonok"
+  },
+  "composer.templates.save": {
+    "message": "Mentés sablonként"
+  },
+  "composer.templates.saved": {
+    "message": "Mentve „{name}” sablonként."
+  },
+  "contacts.all": {
+    "message": "Névjegyek"
+  },
+  "contacts.bad_address": {
+    "message": "A(z) „{address}” nem e-mail-cím."
+  },
+  "contacts.cancel": {
+    "message": "Mégse"
+  },
+  "contacts.card.email": {
+    "message": "E-MAIL"
+  },
+  "contacts.card.people": {
+    "message": "TAGOK"
+  },
+  "contacts.card.phone": {
+    "message": "TELEFON"
+  },
+  "contacts.delete": {
+    "message": "Törlés"
+  },
+  "contacts.delete.button": {
+    "message": "Törlés"
+  },
+  "contacts.delete.text": {
+    "message": "A névjegy törlődik a fiók címjegyzékéből."
+  },
+  "contacts.delete.title": {
+    "message": "Törlöd ezt a névjegyet: {name}?"
+  },
+  "contacts.edit": {
+    "message": "Szerkesztés"
+  },
+  "contacts.edit.title": {
+    "message": "Névjegy szerkesztése"
+  },
+  "contacts.export.file": {
+    "message": "névjegyek"
+  },
+  "contacts.field.email": {
+    "message": "E-mail"
+  },
+  "contacts.field.name": {
+    "message": "Név"
+  },
+  "contacts.field.one_per_line": {
+    "message": "soronként egy"
+  },
+  "contacts.field.organization": {
+    "message": "Szervezet"
+  },
+  "contacts.field.phone": {
+    "message": "Telefon"
+  },
+  "contacts.group.people": {
+    "message": "{count, plural, one {# személy} other {# személy}}"
+  },
+  "contacts.import.button": {
+    "message": "Importálás"
+  },
+  "contacts.loading": {
+    "message": "Betöltés…"
+  },
+  "contacts.missing_name": {
+    "message": "Adj meg egy nevet vagy egy címet."
+  },
+  "contacts.new.title": {
+    "message": "Új névjegy"
+  },
+  "contacts.none": {
+    "message": "Nincsenek névjegyek"
+  },
+  "contacts.none_match": {
+    "message": "Nincs egyező névjegy"
+  },
+  "contacts.save": {
+    "message": "Mentés"
+  },
+  "contacts.select": {
+    "message": "Válassz egy névjegyet"
+  },
+  "contacts.window_closed": {
+    "message": "A főablak be van zárva."
+  },
+  "contacts.write_to_all": {
+    "message": "E-mail mindenkinek"
+  },
+  "dates.full": {
+    "message": "%Y. %B %-d., %A"
+  },
+  "dates.month_year": {
+    "message": "%Y. %B"
+  },
+  "dates.range": {
+    "message": "{first} – {last}"
+  },
+  "dates.range.date": {
+    "message": "%Y. %B %-d."
+  },
+  "dates.range.day_year": {
+    "message": "%-d."
+  },
+  "dates.range.month_day": {
+    "message": "%Y. %B %-d."
+  },
+  "dates.range.month_day_year": {
+    "message": "%B %-d."
+  },
+  "dates.weekday_time": {
+    "message": "%A %H:%M"
+  },
+  "event.add_meeting_link": {
+    "message": "Értekezlet-hivatkozás hozzáadása"
+  },
+  "event.availability.asking": {
+    "message": "Lekérdezés…"
+  },
+  "event.availability.unknown": {
+    "message": "nem ismert"
+  },
+  "event.calendars_loading": {
+    "message": "A naptárak még töltődnek."
+  },
+  "event.cancel": {
+    "message": "Mégse"
+  },
+  "event.check_availability": {
+    "message": "Elérhetőség ellenőrzése"
+  },
+  "event.delete.button": {
+    "message": "Törlés"
+  },
+  "event.delete.text": {
+    "message": "A kiszolgálón lévő naptárból törlődik."
+  },
+  "event.delete.title": {
+    "message": "Törlöd ezt: {title}?"
+  },
+  "event.delete.title_untitled": {
+    "message": "Törlöd ezt az eseményt?"
+  },
+  "event.dialog.edit": {
+    "message": "Esemény szerkesztése"
+  },
+  "event.dialog.edit_all": {
+    "message": "Összes esemény szerkesztése"
+  },
+  "event.dialog.edit_one": {
+    "message": "Ennek az eseménynek a szerkesztése"
+  },
+  "event.dialog.new": {
+    "message": "Új esemény"
+  },
+  "event.end_before_start": {
+    "message": "A vége a kezdete előtt van."
+  },
+  "event.field.all_day": {
+    "message": "Egész napos"
+  },
+  "event.field.calendar": {
+    "message": "Naptár"
+  },
+  "event.field.end": {
+    "message": "Befejezés"
+  },
+  "event.field.invite": {
+    "message": "Meghívás"
+  },
+  "event.field.notes": {
+    "message": "Jegyzetek"
+  },
+  "event.field.place": {
+    "message": "Helyszín"
+  },
+  "event.field.private": {
+    "message": "Magánjellegű"
+  },
+  "event.field.reminder": {
+    "message": "Emlékeztető"
+  },
+  "event.field.repeat": {
+    "message": "Ismétlődés"
+  },
+  "event.field.show_as": {
+    "message": "Megjelenítés"
+  },
+  "event.field.start": {
+    "message": "Kezdés"
+  },
+  "event.field.title": {
+    "message": "Cím"
+  },
+  "event.invite.bad_addresses": {
+    "message": "A meghívottak címei közül néhány hibás."
+  },
+  "event.invite.none_yet": {
+    "message": "Előbb írd be, kiket hívsz meg."
+  },
+  "event.invite.placeholder": {
+    "message": "Meghívottak címei, ha vannak"
+  },
+  "event.main_window_closed": {
+    "message": "A főablak be van zárva."
+  },
+  "event.no_days": {
+    "message": "Válaszd ki a napokat."
+  },
+  "event.no_title": {
+    "message": "(Nincs cím)"
+  },
+  "event.no_writable_calendar": {
+    "message": "Ennek a fióknak nincs olyan naptára, amelyhez eseményt lehet hozzáadni."
+  },
+  "event.reminder.at_start": {
+    "message": "A kezdéskor"
+  },
+  "event.reminder.days": {
+    "message": "{count} nappal előtte"
+  },
+  "event.reminder.hours": {
+    "message": "{count} órával előtte"
+  },
+  "event.reminder.minutes": {
+    "message": "{count} perccel előtte"
+  },
+  "event.reminder.none": {
+    "message": "Nincs"
+  },
+  "event.reminder.weeks": {
+    "message": "{count} héttel előtte"
+  },
+  "event.repeat.as_it_is": {
+    "message": "Változatlanul"
+  },
+  "event.repeat.daily": {
+    "message": "Naponta"
+  },
+  "event.repeat.monthly": {
+    "message": "Havonta"
+  },
+  "event.repeat.never": {
+    "message": "Soha"
+  },
+  "event.repeat.repeats": {
+    "message": "Ismétlődik"
+  },
+  "event.repeat.weekdays": {
+    "message": "Minden hétköznap"
+  },
+  "event.repeat.weekly": {
+    "message": "Hetente"
+  },
+  "event.repeat.yearly": {
+    "message": "Évente"
+  },
+  "event.save": {
+    "message": "Mentés"
+  },
+  "event.series.all": {
+    "message": "Az összeset"
+  },
+  "event.series.cancel": {
+    "message": "Mégse"
+  },
+  "event.series.delete.text": {
+    "message": "Csak ezt az eseményt törlöd, vagy a sorozat összes eseményét?"
+  },
+  "event.series.delete.title": {
+    "message": "Ismétlődő esemény törlése"
+  },
+  "event.series.edit.text": {
+    "message": "Csak ezt az eseményt módosítod, vagy a sorozat összes eseményét?"
+  },
+  "event.series.edit.title": {
+    "message": "Ismétlődő esemény szerkesztése"
+  },
+  "event.series.move.text": {
+    "message": "Csak ezt az eseményt helyezed át, vagy a sorozat összes eseményét?"
+  },
+  "event.series.move.title": {
+    "message": "Ismétlődő esemény áthelyezése"
+  },
+  "event.series.this": {
+    "message": "Ezt az eseményt"
+  },
+  "event.show_as.away": {
+    "message": "Házon kívül"
+  },
+  "event.show_as.busy": {
+    "message": "Foglalt"
+  },
+  "event.show_as.free": {
+    "message": "Szabad"
+  },
+  "event.show_as.tentative": {
+    "message": "Feltételes"
+  },
+  "folder.cancel": {
+    "message": "Mégse"
+  },
+  "folder.connecting": {
+    "message": "Kapcsolódás…"
+  },
+  "folder.delete.button": {
+    "message": "Törlés"
+  },
+  "folder.delete.label.text": {
+    "message": "Az e-mailjei megmaradnak az Összes levél mappában."
+  },
+  "folder.delete.label.title": {
+    "message": "Törlöd a(z) {label} címkét?"
+  },
+  "folder.delete.text": {
+    "message": "A mappa, az almappái és az összes e-mailjük törlődik a kiszolgálón."
+  },
+  "folder.delete.title": {
+    "message": "Véglegesen törlöd a(z) {folder} mappát?"
+  },
+  "folder.delete.to_trash.text": {
+    "message": "A mappa és a benne lévő e-mailek ide kerülnek: {trash}, ahonnan visszaállíthatók."
+  },
+  "folder.delete.to_trash.title": {
+    "message": "Áthelyezed a(z) {folder} mappát ide: {trash}?"
+  },
+  "folder.empty.button": {
+    "message": "Ürítés"
+  },
+  "folder.empty.text": {
+    "message": "A benne lévő összes e-mail véglegesen törlődik."
+  },
+  "folder.empty.title": {
+    "message": "Kiüríted a(z) {folder} mappát?"
+  },
+  "folder.failed.create": {
+    "message": "A mappa létrehozása nem sikerült: {reason}"
+  },
+  "folder.failed.delete": {
+    "message": "A mappa törlése nem sikerült: {reason}"
+  },
+  "folder.failed.empty": {
+    "message": "A mappa ürítése nem sikerült: {reason}"
+  },
+  "folder.failed.move": {
+    "message": "A mappa áthelyezése nem sikerült: {reason}"
+  },
+  "folder.failed.rename": {
+    "message": "A mappa átnevezése nem sikerült: {reason}"
+  },
+  "folder.heading": {
+    "message": "MAPPÁK"
+  },
+  "folder.import.button": {
+    "message": "Importálás"
+  },
+  "folder.import.done": {
+    "message": "{count, plural, one {# üzenet importálva.} other {# üzenet importálva.}}"
+  },
+  "folder.import.failed": {
+    "message": "Az e-mailek importálása nem sikerült: {reason}"
+  },
+  "folder.loading": {
+    "message": "Betöltés…"
+  },
+  "folder.menu.delete": {
+    "message": "Mappa törlése"
+  },
+  "folder.menu.empty": {
+    "message": "Mappa ürítése"
+  },
+  "folder.menu.import": {
+    "message": "E-mailek importálása…"
+  },
+  "folder.menu.new": {
+    "message": "Új mappa…"
+  },
+  "folder.menu.rename": {
+    "message": "Átnevezés…"
+  },
+  "folder.name.missing": {
+    "message": "Adj meg egy nevet."
+  },
+  "folder.name.placeholder": {
+    "message": "Név"
+  },
+  "folder.new.tip": {
+    "message": "Új mappa"
+  },
+  "folder.new.title": {
+    "message": "Új mappa"
+  },
+  "folder.rename.title": {
+    "message": "Mappa átnevezése"
+  },
+  "folder.retry": {
+    "message": "Újra"
+  },
+  "folder.save": {
+    "message": "Mentés"
+  },
+  "folder.sign_in.browser": {
+    "message": "A Sirona Mail megnyitja a(z) {provider} oldalát a böngésződben. Jelentkezz be ott, és engedélyezd a hozzáférést az e-mailekhez, a naptárhoz és a névjegyekhez."
+  },
+  "folder.sign_in.button": {
+    "message": "Bejelentkezés"
+  },
+  "folder.sign_in.open_again": {
+    "message": "{provider} megnyitása újra"
+  },
+  "folder.sign_in.password": {
+    "message": "Add meg a fiók jelszavát. Egyes szolgáltatók, például az iCloud, alkalmazásjelszót kérnek, amelyet a fiók biztonsági beállításaiban hozhatsz létre."
+  },
+  "folder.sign_in.title": {
+    "message": "Bejelentkezés ide: {address}"
+  },
+  "folder.sign_in.waiting": {
+    "message": "Fejezd be a bejelentkezést a(z) {provider} oldalán a böngésződben."
+  },
+  "folder.sign_in.with": {
+    "message": "Bejelentkezés ezzel: {provider}"
+  },
+  "invitation.accept": {
+    "message": "Elfogadás"
+  },
+  "invitation.answer_failed": {
+    "message": "Nem sikerült válaszolni a meghívásra: {reason}"
+  },
+  "invitation.answering": {
+    "message": "Válasz küldése…"
+  },
+  "invitation.cancelled": {
+    "message": "Ezt az eseményt lemondták."
+  },
+  "invitation.decline": {
+    "message": "Elutasítás"
+  },
+  "invitation.mail.subject": {
+    "message": "Meghívás: {title}"
+  },
+  "invitation.mail.text": {
+    "message": "{who} meghív: {title}, {when}."
+  },
+  "invitation.organizer": {
+    "message": "Szervező: {who}"
+  },
+  "invitation.remove": {
+    "message": "Eltávolítás a naptárból"
+  },
+  "invitation.removed": {
+    "message": "Eltávolítva a naptáradból."
+  },
+  "invitation.reply.subject": {
+    "message": "{answer, select, accepted {Elfogadva} tentative {Feltételesen elfogadva} other {Elutasítva}}: {title}"
+  },
+  "invitation.reply.text": {
+    "message": "{answer, select, accepted {{who} elfogadta a meghívást.} tentative {{who} feltételesen elfogadta a meghívást.} other {{who} elutasította a meghívást.}}"
+  },
+  "invitation.sent": {
+    "message": "A meghívások úton vannak."
+  },
+  "invitation.tentative": {
+    "message": "Feltételes"
+  },
+  "invitation.they_answered": {
+    "message": "{answer, select, accepted {{who} elfogadta.} tentative {{who} feltételesen elfogadta.} declined {{who} elutasította.} other {{who} válaszolt.}}"
+  },
+  "invitation.you_answered": {
+    "message": "{answer, select, accepted {Elfogadtad.} tentative {Feltételesen elfogadtad.} declined {Elutasítottad.} other {Válaszoltál.}}"
+  },
+  "mail.code.copied": {
+    "message": "{code} kimásolva."
+  },
+  "mail.code.copy": {
+    "message": "Kód másolása"
+  },
+  "mail.delete_for_good.button": {
+    "message": "Törlés"
+  },
+  "mail.delete_for_good.text": {
+    "message": "Nem lehet visszaállítani őket."
+  },
+  "mail.delete_for_good.title": {
+    "message": "{count, plural, =1 {Véglegesen törlöd ezt az üzenetet?} other {Véglegesen törölsz # üzenetet?}}"
+  },
+  "mail.done.archived": {
+    "message": "Archiválva."
+  },
+  "mail.done.deleted": {
+    "message": "Törölve."
+  },
+  "mail.done.labelled": {
+    "message": "Címke hozzáadva: {label}."
+  },
+  "mail.done.moved": {
+    "message": "Áthelyezve ide: {folder}."
+  },
+  "mail.done.to_junk": {
+    "message": "Áthelyezve a Levélszemét mappába."
+  },
+  "mail.done.to_trash": {
+    "message": "Áthelyezve a Törölt elemek közé."
+  },
+  "mail.done.unlabelled": {
+    "message": "Címke eltávolítva: {label}."
+  },
+  "mail.filter": {
+    "message": "Szűrés"
+  },
+  "mail.filter.all": {
+    "message": "Összes"
+  },
+  "mail.filter.attachments": {
+    "message": "Van melléklete"
+  },
+  "mail.filter.flagged": {
+    "message": "Megjelölt"
+  },
+  "mail.filter.to_me": {
+    "message": "Nekem címzett"
+  },
+  "mail.filter.unread": {
+    "message": "Olvasatlan"
+  },
+  "mail.folder.unknown": {
+    "message": "a mappa"
+  },
+  "mail.group.last_week": {
+    "message": "Elmúlt 7 nap"
+  },
+  "mail.group.older": {
+    "message": "Régebbi"
+  },
+  "mail.group.today": {
+    "message": "Ma"
+  },
+  "mail.group.yesterday": {
+    "message": "Tegnap"
+  },
+  "mail.labels_gmail_only": {
+    "message": "címkék csak a Gmailben vannak"
+  },
+  "mail.list.all_inboxes": {
+    "message": "Összes beérkezett üzenet"
+  },
+  "mail.list.conversations": {
+    "message": "Megjelenítés beszélgetésekként"
+  },
+  "mail.list.empty": {
+    "message": "A(z) {folder} mappa üres"
+  },
+  "mail.list.empty.attachments": {
+    "message": "Nincs mellékletes e-mail itt: {folder}"
+  },
+  "mail.list.empty.flagged": {
+    "message": "Nincs megjelölt e-mail itt: {folder}"
+  },
+  "mail.list.empty.to_me": {
+    "message": "Nincs neked címzett e-mail itt: {folder}"
+  },
+  "mail.list.empty.unread": {
+    "message": "Nincs olvasatlan e-mail itt: {folder}"
+  },
+  "mail.list.inboxes_empty": {
+    "message": "A beérkezett üzenetek mappái üresek"
+  },
+  "mail.list.loading": {
+    "message": "Betöltés…"
+  },
+  "mail.list.no_results": {
+    "message": "Nincs találat"
+  },
+  "mail.list.no_results_in": {
+    "message": "Nincs találat itt: {folder}"
+  },
+  "mail.list.searching": {
+    "message": "Keresés…"
+  },
+  "mail.menu.archive": {
+    "message": "Archiválás"
+  },
+  "mail.menu.block_sender": {
+    "message": "Feladó letiltása"
+  },
+  "mail.menu.create_rule": {
+    "message": "Szabály létrehozása…"
+  },
+  "mail.menu.delete": {
+    "message": "Törlés"
+  },
+  "mail.menu.flag": {
+    "message": "Megjelölés"
+  },
+  "mail.menu.open_tab": {
+    "message": "Megnyitás új lapon"
+  },
+  "mail.menu.print": {
+    "message": "Nyomtatás…"
+  },
+  "mail.menu.save_eml": {
+    "message": "Mentés .eml fájlként…"
+  },
+  "mail.menu.unflag": {
+    "message": "Megjelölés törlése"
+  },
+  "mail.menu.view_source": {
+    "message": "Forrás megtekintése"
+  },
+  "mail.missing.all_mail": {
+    "message": "Ennek a fióknak nincs Összes levél mappája."
+  },
+  "mail.missing.archive": {
+    "message": "Ennek a fióknak nincs Archívum mappája."
+  },
+  "mail.missing.inbox": {
+    "message": "Ennek a fióknak nincs Beérkezett üzenetek mappája."
+  },
+  "mail.missing.junk": {
+    "message": "Ennek a fióknak nincs Levélszemét mappája."
+  },
+  "mail.missing.trash": {
+    "message": "Ennek a fióknak nincs Törölt elemek mappája."
+  },
+  "mail.move_failed": {
+    "message": "Az áthelyezés nem sikerült: {reason}"
+  },
+  "mail.new.count": {
+    "message": "{count, plural, one {# új üzenet} other {# új üzenet}}"
+  },
+  "mail.no_subject": {
+    "message": "(Nincs tárgy)"
+  },
+  "mail.search.in_all_accounts": {
+    "message": "„{query}” az összes fiókban"
+  },
+  "mail.search.in_all_folders": {
+    "message": "„{query}” az összes mappában"
+  },
+  "mail.search.in_folder": {
+    "message": "„{query}” itt: {folder}"
+  },
+  "mail.search.scope.account": {
+    "message": "Összes mappa"
+  },
+  "mail.search.scope.all": {
+    "message": "Összes fiók"
+  },
+  "mail.search.scope.folder": {
+    "message": "Ez a mappa"
+  },
+  "mail.sort": {
+    "message": "Rendezés"
+  },
+  "mail.sort.a_first": {
+    "message": "A felül"
+  },
+  "mail.sort.date": {
+    "message": "Dátum"
+  },
+  "mail.sort.from": {
+    "message": "Feladó"
+  },
+  "mail.sort.newest_first": {
+    "message": "Legújabb felül"
+  },
+  "mail.sort.oldest_first": {
+    "message": "Legrégebbi felül"
+  },
+  "mail.sort.subject": {
+    "message": "Tárgy"
+  },
+  "mail.sort.z_first": {
+    "message": "Z felül"
+  },
+  "mail.tab.drop_here": {
+    "message": "Engedd el itt az új lapon való megnyitáshoz"
+  },
+  "mail.tab.messages": {
+    "message": "{count, plural, one {# üzenet} other {# üzenet}}"
+  },
+  "mail.tab.no_message": {
+    "message": "Nincs üzenet"
+  },
+  "mail.undo": {
+    "message": "Visszavonás"
+  },
+  "notify.calendar.not_changed": {
+    "message": "A naptár nem változott: {reason}"
+  },
+  "notify.calendar_file.failed": {
+    "message": "A naptárfájl feldolgozása nem sikerült: {reason}"
+  },
+  "notify.contact.not_changed": {
+    "message": "A névjegy nem változott: {reason}"
+  },
+  "notify.contacts_file.failed": {
+    "message": "A névjegyfájl feldolgozása nem sikerült: {reason}"
+  },
+  "notify.labels.not_changed": {
+    "message": "A címkék nem változtak: {reason}"
+  },
+  "notify.reminder.no_title": {
+    "message": "(Nincs cím)"
+  },
+  "notify.reminder.snooze": {
+    "message": "Szundi {minutes} percre"
+  },
+  "notify.rule.not_saved": {
+    "message": "A szabály nem lett mentve: {reason}"
+  },
+  "outbox.account_gone": {
+    "message": "A(z) {account} fiók már nincs meg, így nem küldhető el; újra megnyitottuk."
+  },
+  "outbox.failed": {
+    "message": "„{subject}” nem lett elküldve: {reason}. Újra megnyitottuk."
+  },
+  "outbox.later": {
+    "message": "Elküldjük ekkor: {when}, ha az alkalmazás fut. A leállításhoz nyisd meg a piszkozatát."
+  },
+  "outbox.save_failed": {
+    "message": "A postázandó üzenetek nem lettek mentve: {reason}"
+  },
+  "outbox.sending": {
+    "message": "Küldés…"
+  },
+  "outbox.undo": {
+    "message": "Visszavonás"
+  },
+  "outbox.unscheduled": {
+    "message": "Nem lesz később elküldve."
+  },
+  "print.cc": {
+    "message": "Másolat"
+  },
+  "print.date": {
+    "message": "%Y. %B %-d., %A %H:%M"
+  },
+  "print.date_label": {
+    "message": "Dátum"
+  },
+  "print.from": {
+    "message": "Feladó"
+  },
+  "print.open_first": {
+    "message": "Nyisd meg az üzenetet, majd nyomtasd ki."
+  },
+  "print.to": {
+    "message": "Címzett"
+  },
+  "print.write_failed": {
+    "message": "A nyomtatandó oldal nem írható ki: {reason}"
+  },
+  "profile.backup.done": {
+    "message": "Profil elmentve ide: {path}"
+  },
+  "profile.backup.failed": {
+    "message": "A biztonsági mentés nem sikerült: {reason}"
+  },
+  "profile.backup.here": {
+    "message": "Mentés ide"
+  },
+  "profile.backup.picker_failed": {
+    "message": "A mappaválasztót nem sikerült megnyitni: {reason}"
+  },
+  "profile.cancel": {
+    "message": "Mégse"
+  },
+  "profile.change.button": {
+    "message": "Módosítás"
+  },
+  "profile.change.done": {
+    "message": "Mesterjelszó módosítva."
+  },
+  "profile.change.title": {
+    "message": "Mesterjelszó módosítása"
+  },
+  "profile.field.current": {
+    "message": "Jelenlegi jelszó"
+  },
+  "profile.field.master": {
+    "message": "Mesterjelszó"
+  },
+  "profile.field.new": {
+    "message": "Új jelszó"
+  },
+  "profile.field.repeat": {
+    "message": "Még egyszer"
+  },
+  "profile.forget.button": {
+    "message": "Bejelentkezések elfelejtése"
+  },
+  "profile.forget.text": {
+    "message": "A fiókjaid, leveleid és beállításaid megmaradnak; minden fiókba újra bejelentkezel."
+  },
+  "profile.forget.title": {
+    "message": "Elfelejted a mentett bejelentkezéseket?"
+  },
+  "profile.forgot": {
+    "message": "Elfelejtettem"
+  },
+  "profile.problem.differ": {
+    "message": "A két jelszó eltér."
+  },
+  "profile.problem.not_saved": {
+    "message": "A profilt nem sikerült menteni."
+  },
+  "profile.problem.too_short": {
+    "message": "Legalább 8 karakter."
+  },
+  "profile.problem.wrong": {
+    "message": "Ez nem a mesterjelszó."
+  },
+  "profile.remove.about": {
+    "message": "A mentett bejelentkezések ezután csak ezen a gépen működnek."
+  },
+  "profile.remove.button": {
+    "message": "Eltávolítás"
+  },
+  "profile.remove.done": {
+    "message": "Mesterjelszó eltávolítva."
+  },
+  "profile.remove.title": {
+    "message": "Mesterjelszó eltávolítása"
+  },
+  "profile.set.about": {
+    "message": "Zárolja a mentett bejelentkezéseidet. Ha új rendszeren állítod vissza a profilt, egyszer megadod, és ott folytatod, ahol abbahagytad. Ha elfelejted, nem lehet visszaállítani."
+  },
+  "profile.set.button": {
+    "message": "Beállítás"
+  },
+  "profile.set.done": {
+    "message": "Mesterjelszó beállítva."
+  },
+  "profile.set.title": {
+    "message": "Mesterjelszó beállítása"
+  },
+  "profile.unlock.about": {
+    "message": "A profil mentett bejelentkezéseihez add meg a mesterjelszavát."
+  },
+  "profile.unlock.button": {
+    "message": "Feloldás"
+  },
+  "profile.unlock.done": {
+    "message": "Mentett bejelentkezések feloldva."
+  },
+  "profile.unlock.title": {
+    "message": "Profil feloldása"
+  },
+  "profile.working": {
+    "message": "Folyamatban…"
+  },
+  "rail.account.unread": {
+    "message": "{count, plural, one {# olvasatlan} other {# olvasatlan}}"
+  },
+  "rail.add_account": {
+    "message": "Fiók hozzáadása"
+  },
+  "rail.all_inboxes": {
+    "message": "Összes beérkezett üzenet"
+  },
+  "rail.menu.about": {
+    "message": "A Sirona Mail névjegye"
+  },
+  "rail.menu.accounts": {
+    "message": "Fiókok…"
+  },
+  "rail.menu.add_account": {
+    "message": "Fiók hozzáadása…"
+  },
+  "rail.menu.rules": {
+    "message": "Szabályok…"
+  },
+  "rail.menu.settings": {
+    "message": "Beállítások…"
+  },
+  "reading.add_contact": {
+    "message": "Hozzáadás a névjegyekhez"
+  },
+  "reading.copy": {
+    "message": "Másolás"
+  },
+  "reading.date": {
+    "message": "%Y. %m. %d., %a %H:%M"
+  },
+  "reading.edit_draft": {
+    "message": "Piszkozat szerkesztése"
+  },
+  "reading.forward": {
+    "message": "Továbbítás"
+  },
+  "reading.link.open": {
+    "message": "Megnyitás mégis"
+  },
+  "reading.link.text": {
+    "message": "A szövege szerint {named}, de valójában ide visz: {url}. Az olyan e-mail, amely elrejti, hová mutat egy hivatkozás, gyakran csalás."
+  },
+  "reading.link.title": {
+    "message": "Ez a hivatkozás ezt nyitja meg: {url}"
+  },
+  "reading.loading": {
+    "message": "Betöltés…"
+  },
+  "reading.none": {
+    "message": "Válassz ki egy elemet az olvasáshoz"
+  },
+  "reading.pictures.always": {
+    "message": "Mindig ettől a feladótól"
+  },
+  "reading.pictures.hidden": {
+    "message": "Az internetről betöltött képek a magánszféra védelmében rejtve vannak."
+  },
+  "reading.pictures.show": {
+    "message": "Képek megjelenítése"
+  },
+  "reading.reply": {
+    "message": "Válasz"
+  },
+  "reading.reply_all": {
+    "message": "Válasz mindenkinek"
+  },
+  "reading.selected": {
+    "message": "{count, plural, one {# üzenet kijelölve} other {# üzenet kijelölve}}"
+  },
+  "reading.to": {
+    "message": "Címzett: {address}"
+  },
+  "receipts.asked": {
+    "message": "A feladó kérte, hogy szóljanak neki, ha elolvasod."
+  },
+  "receipts.ignore": {
+    "message": "Figyelmen kívül hagyás"
+  },
+  "receipts.send": {
+    "message": "Visszaigazolás küldése"
+  },
+  "respond.quote.date": {
+    "message": "%Y. %m. %d., %a %H:%M"
+  },
+  "respond.quote.header": {
+    "message": "{from} ezt írta (időpont: {date}):"
+  },
+  "rules.account_read_failed": {
+    "message": "Nem sikerült beolvasni a fiók szabályait: {reason}"
+  },
+  "rules.cancel": {
+    "message": "Mégse"
+  },
+  "rules.close": {
+    "message": "Bezárás"
+  },
+  "rules.delete": {
+    "message": "Törlés"
+  },
+  "rules.delete.title": {
+    "message": "Törlöd ezt a szabályt?"
+  },
+  "rules.dont_move": {
+    "message": "Ne helyezze át"
+  },
+  "rules.edit": {
+    "message": "Szabály szerkesztése"
+  },
+  "rules.empty": {
+    "message": "Még nincsenek szabályok."
+  },
+  "rules.field.from": {
+    "message": "Feladó tartalmazza"
+  },
+  "rules.field.move_to": {
+    "message": "Áthelyezés ide"
+  },
+  "rules.field.name": {
+    "message": "Név"
+  },
+  "rules.field.subject": {
+    "message": "Tárgy tartalmazza"
+  },
+  "rules.field.to": {
+    "message": "Címzett tartalmazza"
+  },
+  "rules.heading.then": {
+    "message": "EZT TEDD"
+  },
+  "rules.heading.when": {
+    "message": "HA ÚJ E-MAIL ÉRKEZIK"
+  },
+  "rules.local": {
+    "message": "Ez a kiszolgáló nem tárol szabályokat, ezért a Sirona Mail futtatja őket az új beérkezett üzeneteken, amíg nyitva van."
+  },
+  "rules.locked": {
+    "message": "Többet tesz, mint ami itt látszik; a weben módosíthatod."
+  },
+  "rules.main_closed": {
+    "message": "A főablak be van zárva."
+  },
+  "rules.mark_read": {
+    "message": "Megjelölés olvasottként"
+  },
+  "rules.need_then": {
+    "message": "Add meg, mi történjen: áthelyezés, megjelölés olvasottként vagy törlés."
+  },
+  "rules.need_when": {
+    "message": "Add meg, mely levelekre vonatkozik: töltsd ki a Feladót, a Címzettet vagy a Tárgyat."
+  },
+  "rules.new": {
+    "message": "Új szabály"
+  },
+  "rules.off": {
+    "message": "Kikapcsolva"
+  },
+  "rules.read_failed": {
+    "message": "Nem sikerült beolvasni a szabályokat: {reason}"
+  },
+  "rules.reading": {
+    "message": "Szabályok beolvasása…"
+  },
+  "rules.run": {
+    "message": "Futtatás most a Beérkezett üzeneteken"
+  },
+  "rules.sample": {
+    "message": "A mintafiókok nem tárolnak szabályokat. Előbb add hozzá a saját fiókodat."
+  },
+  "rules.save": {
+    "message": "Mentés"
+  },
+  "rules.still_reading": {
+    "message": "Még olvasom a fiók szabályait; próbáld újra egy pillanat múlva."
+  },
+  "rules.summary.delete": {
+    "message": "törlés"
+  },
+  "rules.summary.every": {
+    "message": "Minden e-mail"
+  },
+  "rules.summary.from": {
+    "message": "Feladó tartalmazza: „{text}”"
+  },
+  "rules.summary.mark_read": {
+    "message": "megjelölés olvasottként"
+  },
+  "rules.summary.move_to": {
+    "message": "áthelyezés ide: {folder}"
+  },
+  "rules.summary.subject": {
+    "message": "Tárgy tartalmazza: „{text}”"
+  },
+  "rules.summary.to": {
+    "message": "Címzett tartalmazza: „{text}”"
+  },
+  "rules.title": {
+    "message": "Szabályok – {account}"
+  },
+  "settings.apply": {
+    "message": "Alkalmaz"
+  },
+  "settings.blocked": {
+    "message": "Letiltott feladók"
+  },
+  "settings.blocked.list": {
+    "message": "Letiltva"
+  },
+  "settings.cancel": {
+    "message": "Mégse"
+  },
+  "settings.directory": {
+    "message": "Céges címtár (LDAP)"
+  },
+  "settings.directory.address": {
+    "message": "Kiszolgáló"
+  },
+  "settings.directory.base": {
+    "message": "Keresési alap"
+  },
+  "settings.directory.hint": {
+    "message": "Az ott talált embereket címzés írásakor javasoljuk."
+  },
+  "settings.directory.password": {
+    "message": "Jelszó"
+  },
+  "settings.directory.user": {
+    "message": "Felhasználó"
+  },
+  "settings.empty": {
+    "message": "Törölt elemek és Levélszemét"
+  },
+  "settings.empty.after": {
+    "message": "Végleges törlés ennyi idő után:"
+  },
+  "settings.empty.days": {
+    "message": "nap"
+  },
+  "settings.empty.hint": {
+    "message": "Attól számítva, hogy az alkalmazás először ott látta, amíg az alkalmazás fut."
+  },
+  "settings.first_day": {
+    "message": "A hét első napja"
+  },
+  "settings.first_day.monday": {
+    "message": "Hétfő"
+  },
+  "settings.first_day.saturday": {
+    "message": "Szombat"
+  },
+  "settings.first_day.sunday": {
+    "message": "Vasárnap"
+  },
+  "settings.forget": {
+    "message": "Elfelejtés"
+  },
+  "settings.language": {
+    "message": "Nyelv"
+  },
   "settings.language.system": {
     "message": "A rendszeré"
+  },
+  "settings.mark_read": {
+    "message": "Megjelölés olvasottként"
+  },
+  "settings.mark_read.after": {
+    "message": "Megjelölés olvasottként ennyi idő után:"
+  },
+  "settings.mark_read.seconds": {
+    "message": "másodperc"
+  },
+  "settings.master": {
+    "message": "Mesterjelszó"
+  },
+  "settings.master.change": {
+    "message": "Módosítás…"
+  },
+  "settings.master.forget_here": {
+    "message": "Elfelejtés ezen a számítógépen"
+  },
+  "settings.master.forgotten": {
+    "message": "A következő indításkor a program kérni fogja a mesterjelszót."
+  },
+  "settings.master.locked": {
+    "message": "A mentett bejelentkezések zárolva vannak. Add meg a mesterjelszót, hogy ezen a számítógépen használhasd őket."
+  },
+  "settings.master.none": {
+    "message": "Mesterjelszó nélkül a mentett bejelentkezések csak ezen a számítógépen működnek. Új rendszertelepítés után minden fiókba újra be kell jelentkezned."
+  },
+  "settings.master.remove": {
+    "message": "Eltávolítás…"
+  },
+  "settings.master.set": {
+    "message": "A mentett bejelentkezéseket a mesterjelszavad védi. A profil visszaállítása után egyszer add meg a folytatáshoz."
+  },
+  "settings.master.set_button": {
+    "message": "Mesterjelszó beállítása…"
+  },
+  "settings.master.unlock": {
+    "message": "Feloldás…"
+  },
+  "settings.ok": {
+    "message": "OK"
+  },
+  "settings.page.appearance": {
+    "message": "Megjelenés"
+  },
+  "settings.page.calendar": {
+    "message": "Naptár"
+  },
+  "settings.page.mail": {
+    "message": "Levelek"
+  },
+  "settings.page.profile": {
+    "message": "Profil"
+  },
+  "settings.pictures": {
+    "message": "Képek"
+  },
+  "settings.pictures.always": {
+    "message": "Képek megjelenítése mindig"
+  },
+  "settings.pictures.hint": {
+    "message": "Az internetről betöltött képekből a feladó megtudhatja, hogy megnyitottad az e-mailt."
+  },
+  "settings.pictures.trusted": {
+    "message": "Mindig megjelenítve tőlük"
+  },
+  "settings.profile.back_up": {
+    "message": "Profil mentése…"
+  },
+  "settings.profile.folder": {
+    "message": "Profilmappa"
+  },
+  "settings.profile.move_hint": {
+    "message": "Új számítógépre költözéshez állítsd vissza a mentést az ottani profilmappába."
+  },
+  "settings.templates": {
+    "message": "Sablonok"
+  },
+  "settings.templates.remove": {
+    "message": "Eltávolítás"
+  },
+  "settings.text_size": {
+    "message": "Betűméret"
+  },
+  "settings.text_size.larger": {
+    "message": "Nagyobb"
+  },
+  "settings.text_size.largest": {
+    "message": "Legnagyobb"
+  },
+  "settings.text_size.normal": {
+    "message": "Normál"
+  },
+  "settings.text_size.smaller": {
+    "message": "Kisebb"
+  },
+  "settings.theme": {
+    "message": "Téma"
+  },
+  "settings.theme.dark": {
+    "message": "Sötét"
+  },
+  "settings.theme.light": {
+    "message": "Világos"
+  },
+  "settings.theme.system": {
+    "message": "Rendszer"
+  },
+  "settings.title": {
+    "message": "Beállítások"
+  },
+  "settings.undo_send": {
+    "message": "Küldés visszavonása"
+  },
+  "settings.undo_send.off": {
+    "message": "Ki"
+  },
+  "settings.undo_send.seconds": {
+    "message": "{seconds} mp"
+  },
+  "settings.updates": {
+    "message": "Frissítések"
+  },
+  "settings.updates.check": {
+    "message": "Szólj, ha új verzió jelenik meg"
+  },
+  "settings.work_hours": {
+    "message": "Munkaidő"
+  },
+  "settings.zone": {
+    "message": "Második időzóna"
+  },
+  "settings.zone.find": {
+    "message": "Város keresése"
+  },
+  "settings.zone.none": {
+    "message": "Nincs"
+  },
+  "share.choose": {
+    "message": "Válaszd ki, mely fiókokat adod át."
+  },
+  "share.code_apart": {
+    "message": "A kódot a szövegtől külön add át, pl. mondd meg; a szöveg magában semmit sem nyit meg."
+  },
+  "share.copy": {
+    "message": "Szöveg másolása"
+  },
+  "share.how": {
+    "message": "A másik eszközön: Fiókok › Hozzáadás másik eszközről, aztán ez a kód."
+  },
+  "share.make": {
+    "message": "Kód készítése"
+  },
+  "share.making": {
+    "message": "Készül…"
+  },
+  "share.no_oauth": {
+    "message": "A Google- és Microsoft-bejelentkezések nem kerülnek át: a másik eszköz maga jelentkezik be."
+  },
+  "share.no_qr": {
+    "message": "Túl hosszú QR-kódnak; add át a szöveget vagy a fájlt."
+  },
+  "share.not_saved": {
+    "message": "Nincs mentve: {reason}"
+  },
+  "share.passwords": {
+    "message": "A jelszavaikkal együtt"
+  },
+  "share.receive.about": {
+    "message": "Illeszd be a másik eszközről megosztott szöveget, vagy nyisd meg a fájlját."
+  },
+  "share.receive.add": {
+    "message": "Fiókok hozzáadása"
+  },
+  "share.receive.added": {
+    "message": "{count, plural, =0 {Ezek a fiókok mind megvannak már.} other {# fiók hozzáadva.}}"
+  },
+  "share.receive.code": {
+    "message": "Kód"
+  },
+  "share.receive.not_added": {
+    "message": "A(z) {address} nem lett hozzáadva: {reason}"
+  },
+  "share.receive.open": {
+    "message": "Fájl megnyitása…"
+  },
+  "share.receive.opening": {
+    "message": "Megnyitás…"
+  },
+  "share.receive.title": {
+    "message": "Hozzáadás másik eszközről"
+  },
+  "share.receive.unreadable": {
+    "message": "A fájlt nem sikerült beolvasni: {reason}"
+  },
+  "share.save": {
+    "message": "Mentés fájlba…"
+  },
+  "share.saved": {
+    "message": "Mentve ide: {path}."
+  },
+  "share.title": {
+    "message": "Fiókok megosztása"
+  },
+  "snooze.button": {
+    "message": "Szundi"
+  },
+  "snooze.done": {
+    "message": "Szundi eddig: {when}."
+  },
+  "snooze.folder_failed": {
+    "message": "Nem sikerült létrehozni a(z) {folder} mappát."
+  },
+  "snooze.later_today": {
+    "message": "Később ma"
+  },
+  "snooze.next_week": {
+    "message": "Jövő héten"
+  },
+  "snooze.pick": {
+    "message": "Dátum és idő választása…"
+  },
+  "snooze.pick.action": {
+    "message": "Szundi"
+  },
+  "snooze.pick.title": {
+    "message": "Szundi eddig"
+  },
+  "snooze.save_failed": {
+    "message": "A szundik nem lettek mentve: {reason}"
+  },
+  "snooze.this_weekend": {
+    "message": "Hétvégén"
+  },
+  "snooze.tomorrow": {
+    "message": "Holnap"
+  },
+  "snooze.when": {
+    "message": "%b %-d., %a %H:%M"
+  },
+  "tasks.change_failed": {
+    "message": "Nem sikerült módosítani a feladatot: {reason}"
+  },
+  "tasks.delete": {
+    "message": "Törlés"
+  },
+  "tasks.due": {
+    "message": "Határidő: {due}"
+  },
+  "tasks.loading": {
+    "message": "Betöltés…"
+  },
+  "tasks.no_lists": {
+    "message": "Ennek a fióknak nincs feladatlistája."
+  },
+  "tasks.title": {
+    "message": "Feladatok"
+  },
+  "templates.no_subject": {
+    "message": "(Nincs tárgy)"
+  },
+  "time.at": {
+    "message": "Időpont:"
+  },
+  "time.cancel": {
+    "message": "Mégse"
+  },
+  "time.in_past": {
+    "message": "Válassz egy még el nem múlt időpontot."
+  },
+  "toolbar.archive": {
+    "message": "Archiválás"
+  },
+  "toolbar.back": {
+    "message": "Vissza"
+  },
+  "toolbar.delete": {
+    "message": "Törlés"
+  },
+  "toolbar.export_contacts": {
+    "message": "Exportálás…"
+  },
+  "toolbar.export_contacts.tip": {
+    "message": "Mindenki mentése egy .vcf fájlba"
+  },
+  "toolbar.flag": {
+    "message": "Megjelölés"
+  },
+  "toolbar.forward": {
+    "message": "Előre"
+  },
+  "toolbar.forward_mail": {
+    "message": "Továbbítás"
+  },
+  "toolbar.import_contacts": {
+    "message": "Importálás…"
+  },
+  "toolbar.import_contacts.tip": {
+    "message": "Egy .vcf fájlban lévő személyek hozzáadása"
+  },
+  "toolbar.label": {
+    "message": "Címke"
+  },
+  "toolbar.label.remove": {
+    "message": "„{name}” eltávolítása"
+  },
+  "toolbar.light_mail": {
+    "message": "Világos levél"
+  },
+  "toolbar.light_mail.off": {
+    "message": "Levelek megjelenítése sötét módban"
+  },
+  "toolbar.light_mail.on": {
+    "message": "Levelek megjelenítése világos módban"
+  },
+  "toolbar.move": {
+    "message": "Áthelyezés"
+  },
+  "toolbar.new_contact": {
+    "message": "Új névjegy"
+  },
+  "toolbar.new_event": {
+    "message": "Új esemény"
+  },
+  "toolbar.new_mail": {
+    "message": "Új e-mail"
+  },
+  "toolbar.not_junk": {
+    "message": "Nem levélszemét"
+  },
+  "toolbar.read_unread": {
+    "message": "Olvasott / olvasatlan"
+  },
+  "toolbar.reply": {
+    "message": "Válasz"
+  },
+  "toolbar.reply_all": {
+    "message": "Válasz mindenkinek"
+  },
+  "toolbar.report_junk": {
+    "message": "Jelentés"
+  },
+  "toolbar.side_pane": {
+    "message": "Oldalsáv megjelenítése vagy elrejtése"
+  },
+  "toolbar.tasks": {
+    "message": "Feladatok"
+  },
+  "toolbar.today": {
+    "message": "Ma"
+  },
+  "unsubscribe.button": {
+    "message": "Leiratkozás"
+  },
+  "unsubscribe.done": {
+    "message": "Leiratkoztál. A listának ez néhány napig tarthat."
+  },
+  "unsubscribe.failed": {
+    "message": "A leiratkozás nem sikerült: {reason}"
+  },
+  "unsubscribe.list": {
+    "message": "Ez az e-mail egy levelezőlistáról jött."
+  },
+  "unsubscribe.text": {
+    "message": "A listát azonnal értesítjük; nem nyílik meg oldal."
+  },
+  "unsubscribe.title": {
+    "message": "Leiratkozol innen: {sender}?"
   }
 }

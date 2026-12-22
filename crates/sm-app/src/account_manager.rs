@@ -7,9 +7,10 @@ use gpui_kit::component::{ActiveTheme, Disableable, Sizable, StyledExt, h_flex, 
 use gpui_kit::prelude::FluentBuilder;
 use gpui_kit::*;
 use gpui_look::dialogs::window::{self as dialog_window, Main};
+use sm_core::t;
 
 use crate::session::View;
-use crate::{MailWindow, Status, VIEWS, account_dialog};
+use crate::{MailWindow, Status, VIEWS, account_dialog, view_title};
 
 const WIDTH: f32 = 900.;
 const NAME: f32 = 180.;
@@ -25,7 +26,7 @@ impl MailWindow {
         let picked = self.accounts.get(self.selected.0).map(|account| account.address.clone());
         let build =
             move |owner, _: &mut Window, cx: &mut App| cx.new(|cx| AccountManager::new(mail, owner, picked, cx));
-        dialog_window::show("Accounts".into(), size(px(WIDTH), px(380.)), window, cx, build, |_, _, _| true);
+        dialog_window::show(t!("account.manager.title"), size(px(WIDTH), px(380.)), window, cx, build, |_, _, _| true);
     }
 }
 
@@ -93,18 +94,24 @@ impl AccountManager {
         let on = index.is_some_and(|index| mail.on_rail(index));
         let opened = index.is_some_and(|index| mail.offers(index, View::Mail));
         match (index.and_then(|index| mail.status.get(index)), on) {
-            (_, false) => ("Off".into(), theme.muted_foreground, None),
-            (Some(Status::Ready), _) => ("Connected".into(), theme.success, None),
-            (Some(Status::Connecting) | None, _) if !opened => ("Not opened yet".into(), theme.muted_foreground, None),
-            (Some(Status::Connecting) | None, _) => ("Connecting…".into(), theme.muted_foreground, None),
-            (Some(Status::SignIn(_)), _) => ("Sign-in needed".into(), theme.warning, None),
-            (Some(Status::Browser), _) => ("Signing in…".into(), theme.warning, None),
-            (Some(Status::Failed(reason)), _) => ("Failed".into(), theme.danger, Some(reason.clone().into())),
+            (_, false) => (t!("account.status.off").into(), theme.muted_foreground, None),
+            (Some(Status::Ready), _) => (t!("account.status.connected").into(), theme.success, None),
+            (Some(Status::Connecting) | None, _) if !opened => {
+                (t!("account.status.not_opened").into(), theme.muted_foreground, None)
+            }
+            (Some(Status::Connecting) | None, _) => {
+                (t!("account.status.connecting").into(), theme.muted_foreground, None)
+            }
+            (Some(Status::SignIn(_)), _) => (t!("account.status.sign_in").into(), theme.warning, None),
+            (Some(Status::Browser), _) => (t!("account.status.signing_in").into(), theme.warning, None),
+            (Some(Status::Failed(reason)), _) => {
+                (t!("account.status.failed").into(), theme.danger, Some(reason.clone().into()))
+            }
         }
     }
 
     fn header(&self, cx: &Context<Self>) -> Div {
-        let cell = |title: &'static str| h_flex().w(px(CHECK)).flex_none().justify_center().child(title);
+        let cell = |title: String| h_flex().w(px(CHECK)).flex_none().justify_center().child(title);
         h_flex()
             .h(px(32.))
             .px_3()
@@ -113,10 +120,10 @@ impl AccountManager {
             .text_color(cx.theme().muted_foreground)
             .border_b_1()
             .border_color(cx.theme().border)
-            .child(div().w(px(NAME)).flex_none().child("Account"))
-            .child(div().flex_1().min_w_0().child("Email address"))
-            .children(VIEWS.map(|(_, _, title)| cell(title)))
-            .child(div().w(px(STATUS)).flex_none().child("Status"))
+            .child(div().w(px(NAME)).flex_none().child(t!("account.manager.column.account")))
+            .child(div().flex_1().min_w_0().child(t!("account.field.address")))
+            .children(VIEWS.map(|(view, ..)| cell(view_title(view))))
+            .child(div().w(px(STATUS)).flex_none().child(t!("account.manager.column.status")))
             .child(div().w(px(MORE)).flex_none())
     }
 
@@ -129,7 +136,8 @@ impl AccountManager {
         for (at, config) in shown.configs.iter().enumerate() {
             let address = config.address.clone();
             let switches = account_dialog::switches(config);
-            let checks = VIEWS.into_iter().map(|(view, _, title)| {
+            let checks = VIEWS.into_iter().map(|(view, ..)| {
+                let title = view_title(view);
                 let (this, address) = (cx.weak_entity(), address.clone());
                 let reason = account_dialog::lacks(config, view);
                 let (k, offered) = (at * VIEWS.len() + view as usize, reason.is_none());
@@ -168,15 +176,15 @@ impl AccountManager {
                 .small()
                 .icon(IconName::EllipsisVertical)
                 .dropdown_menu_with_anchor(Anchor::TopRight, move |menu, _, _| {
-                    let item = |label: &'static str, run: fn(&WeakEntity<MailWindow>, &str, &mut Window, &mut App)| {
+                    let item = |label: String, run: fn(&WeakEntity<MailWindow>, &str, &mut Window, &mut App)| {
                         let (mail, address) = (owner.clone(), menu_address.clone());
                         PopupMenuItem::new(label).on_click(move |_, window, cx| run(&mail, &address, window, cx))
                     };
-                    menu.item(item("Edit…", edit))
-                        .item(item("Rules…", rules))
-                        .item(item("Automatic replies…", auto_reply))
+                    menu.item(item(t!("account.manager.edit"), edit))
+                        .item(item(t!("account.manager.rules"), rules))
+                        .item(item(t!("account.manager.auto_reply"), auto_reply))
                         .separator()
-                        .item(item("Remove…", remove))
+                        .item(item(t!("account.manager.remove"), remove))
                 });
             let picked_here = picked == Some(address.as_str());
             let row = h_flex()
@@ -236,11 +244,7 @@ impl Render for AccountManager {
         let theme = cx.theme();
         let (muted, line) = (theme.muted_foreground, theme.border);
         let body = match samples {
-            true => div()
-                .p_3()
-                .text_color(muted)
-                .child("Sample accounts are shown until you add your own.")
-                .into_any_element(),
+            true => div().p_3().text_color(muted).child(t!("account.manager.samples")).into_any_element(),
             false => v_flex()
                 .id("account-rows")
                 .min_h(px(4. * ROW))
@@ -251,12 +255,12 @@ impl Render for AccountManager {
         };
         let table =
             v_flex().border_1().border_color(line).rounded(px(6.)).overflow_hidden().child(self.header(cx)).child(body);
-        let button = |id: &'static str, icon: IconName, label: &'static str| {
+        let button = |id: &'static str, icon: IconName, label: String| {
             Button::new(id).outline().icon(icon).label(label).disabled(at.is_none())
         };
         let (picked_edit, picked_remove) = (picked.clone(), picked.clone());
         let (up, down) = (picked.clone(), picked.clone());
-        let step = |id, icon, label: &'static str, address: Option<String>, down: bool, allowed: bool| {
+        let step = |id, icon, label: String, address: Option<String>, down: bool, allowed: bool| {
             Button::new(id).outline().icon(icon).tooltip(label).disabled(!allowed).on_click(cx.listener(
                 move |this, _, window, cx| {
                     let Some(address) = address.clone() else { return };
@@ -266,19 +270,19 @@ impl Render for AccountManager {
         };
         let buttons = h_flex()
             .gap_2()
-            .child(Button::new("add-account").primary().icon(IconName::Plus).label("Add account…").on_click(
+            .child(Button::new("add-account").primary().icon(IconName::Plus).label(t!("account.manager.add")).on_click(
                 cx.listener(|this, _, window, cx| {
                     let _ = this.mail.update(cx, |mail, cx| mail.edit_account(None, window, cx));
                 }),
             ))
-            .child(button("edit-account", IconName::Pencil, "Edit…").on_click(cx.listener(
+            .child(button("edit-account", IconName::Pencil, t!("account.manager.edit")).on_click(cx.listener(
                 move |this, _, window, cx| {
                     if let Some(address) = &picked_edit {
                         edit(&this.mail, address, window, cx);
                     }
                 },
             )))
-            .child(button("remove-account", IconName::Trash, "Remove…").on_click(cx.listener(
+            .child(button("remove-account", IconName::Trash, t!("account.manager.remove")).on_click(cx.listener(
                 move |this, _, window, cx| {
                     if let Some(address) = &picked_remove {
                         remove(&this.mail, address, window, cx);
@@ -286,31 +290,40 @@ impl Render for AccountManager {
                 },
             )))
             .child(div().w_px().h(px(20.)).mx_1().bg(line))
-            .child(step("move-up", IconName::ArrowUp, "Move up", up, false, at.is_some_and(|at| at > 0)))
+            .child(step(
+                "move-up",
+                IconName::ArrowUp,
+                t!("account.manager.move_up"),
+                up,
+                false,
+                at.is_some_and(|at| at > 0),
+            ))
             .child(step(
                 "move-down",
                 IconName::ArrowDown,
-                "Move down",
+                t!("account.manager.move_down"),
                 down,
                 true,
                 at.is_some_and(|at| at + 1 < addresses.len()),
             ))
             .child(div().w_px().h(px(20.)).mx_1().bg(line))
-            .child(Button::new("share-accounts").outline().label("Share…").disabled(samples).on_click(cx.listener(
-                |this, _, window, cx| {
-                    let _ = this.mail.update(cx, |mail, cx| mail.share_accounts(window, cx));
-                },
-            )))
-            .child(Button::new("receive-accounts").outline().label("From another device…").on_click(cx.listener(
-                |this, _, window, cx| {
+            .child(
+                Button::new("share-accounts").outline().label(t!("account.manager.share")).disabled(samples).on_click(
+                    cx.listener(|this, _, window, cx| {
+                        let _ = this.mail.update(cx, |mail, cx| mail.share_accounts(window, cx));
+                    }),
+                ),
+            )
+            .child(Button::new("receive-accounts").outline().label(t!("account.manager.receive")).on_click(
+                cx.listener(|this, _, window, cx| {
                     let _ = this.mail.update(cx, |mail, cx| mail.receive_accounts(window, cx));
-                },
-            )))
+                }),
+            ))
             .child(div().flex_1())
             .child(
                 Button::new("accounts-close")
                     .outline()
-                    .label("Close")
+                    .label(t!("account.manager.close"))
                     .min_w(px(80.))
                     .on_click(|_, window, cx| dialog_window::close(window, cx)),
             );
@@ -318,11 +331,7 @@ impl Render for AccountManager {
             .w_full()
             .gap_3()
             .text_sm()
-            .child(
-                div()
-                    .text_color(muted)
-                    .child("Turn each account's tabs on or off. The side bar shows the accounts in this order."),
-            )
+            .child(div().text_color(muted).child(t!("account.manager.about")))
             .child(table)
             .child(buttons)
             .into_any_element()

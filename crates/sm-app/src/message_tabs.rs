@@ -48,13 +48,13 @@ impl Render for DraggedMessage {
             .child(Icon::new(IconName::Mail).small())
             .child(div().truncate().child(match self.ids.len() {
                 1 => subject(&self.message.subject),
-                count => format!("{count} messages").into(),
+                count => sm_core::t!("mail.tab.messages", count = count).into(),
             }))
     }
 }
 
 fn subject(text: &str) -> SharedString {
-    if text.is_empty() { "(No subject)".into() } else { text.to_string().into() }
+    if text.is_empty() { sm_core::t!("mail.no_subject").into() } else { text.to_string().into() }
 }
 
 // Tab to show after closing `closed`; `left` tabs remain.
@@ -240,7 +240,7 @@ impl MailWindow {
         });
         let close_width = drawn.as_ref().map_or(px(20.), |((width, _), _)| *width);
         let first = self.message.as_deref().and_then(|id| self.summary(id));
-        let first = first.map_or("No message".into(), |message| subject(&message.subject));
+        let first = first.map_or(sm_core::t!("mail.tab.no_message").into(), |message| subject(&message.subject));
         let names = std::iter::once(first).chain(self.tabs.iter().map(|tab| subject(&tab.subject)));
         let tabs = names.enumerate().map(|(at, name)| {
             let clicked = cx.listener(move |this, _, _, cx| this.close_tab(at, cx));
@@ -351,7 +351,7 @@ impl MailWindow {
                 .text_sm()
                 .text_color(primary)
                 .child(Icon::new(IconName::Plus).small())
-                .child("Drop here to open in a new tab")
+                .child(sm_core::t!("mail.tab.drop_here"))
         });
         v_flex()
             .id("reading-pane")

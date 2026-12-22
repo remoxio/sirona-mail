@@ -8,18 +8,18 @@ use chrono::{DateTime, Local};
 pub fn page(message: &MessageSummary, body: &MessageBody, nonce: u64) -> String {
     let people = |list: &[crate::Mailbox]| html_of_text(&list.iter().map(shown).collect::<Vec<_>>().join(", "));
     let date = DateTime::from_timestamp(message.date, 0)
-        .map(|date| date.with_timezone(&Local).format("%A, %B %-d, %Y %H:%M").to_string())
+        .map(|date| crate::dates::at(date.with_timezone(&Local).naive_local(), &crate::t!("print.date")))
         .unwrap_or_default();
     let rows = [
-        ("From", people(&body.headers.from)),
-        ("To", people(&body.headers.to)),
-        ("Cc", people(&body.headers.cc)),
-        ("Date", html_of_text(&date)),
+        (crate::t!("print.from"), people(&body.headers.from)),
+        (crate::t!("print.to"), people(&body.headers.to)),
+        (crate::t!("print.cc"), people(&body.headers.cc)),
+        (crate::t!("print.date_label"), html_of_text(&date)),
     ];
     let rows: String = rows
         .iter()
         .filter(|(_, value)| !value.is_empty())
-        .map(|(label, value)| format!("<tr><th>{label}</th><td>{value}</td></tr>"))
+        .map(|(label, value)| format!("<tr><th>{}</th><td>{value}</td></tr>", html_of_text(label)))
         .collect();
     let content = match &body.html {
         Some(html) => without_meta(html),

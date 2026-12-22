@@ -49,13 +49,15 @@ impl Render for PreviewDialog {
             ),
         };
         let file = self.file.clone();
-        let open = Button::new("preview-open").outline().label("Open in another app").on_click(move |_, window, cx| {
-            cx.open_with_system(&file);
-            dialog_window::close(window, cx);
-        });
+        let open = Button::new("preview-open").outline().label(sm_core::t!("attachments.preview.open")).on_click(
+            move |_, window, cx| {
+                cx.open_with_system(&file);
+                dialog_window::close(window, cx);
+            },
+        );
         let close = Button::new("preview-close")
             .primary()
-            .label("Close")
+            .label(sm_core::t!("attachments.preview.close"))
             .min_w(px(80.))
             .on_click(|_, window, cx| dialog_window::close(window, cx));
         v_flex()

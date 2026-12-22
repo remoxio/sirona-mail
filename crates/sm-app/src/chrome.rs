@@ -7,7 +7,7 @@ impl MailWindow {
         button.disabled(disabled).on_click(cx.listener(move |this, _, window, cx| this.act(act.clone(), window, cx)))
     }
 
-    pub(crate) fn move_button(&self, cx: &mut Context<Self>) -> impl IntoElement {
+    pub(crate) fn move_button(&self, roomy: bool, cx: &mut Context<Self>) -> impl IntoElement {
         let account = self.selected.0;
         let here = self.targets().map(|(folder, _)| folder);
         let rows: Vec<(String, String, usize)> =
@@ -21,7 +21,8 @@ impl MailWindow {
             .ghost()
             .small()
             .icon(Icon::default().path("icons/folder-input.svg"))
-            .label("Move")
+            .when(roomy, |button| button.label(sm_core::t!("toolbar.move")))
+            .tooltip(sm_core::t!("toolbar.move"))
             .disabled(here.is_none())
             .dropdown_menu(move |mut menu, _, _| {
                 menu = menu.scrollable(true).max_h(px(420.));
@@ -37,7 +38,7 @@ impl MailWindow {
     }
 
     // Gmail: labels to add, and the one shown to take away.
-    pub(crate) fn label_button(&self, cx: &mut Context<Self>) -> impl IntoElement {
+    pub(crate) fn label_button(&self, roomy: bool, cx: &mut Context<Self>) -> impl IntoElement {
         let account = self.selected.0;
         let here = self.targets().map(|(folder, _)| folder);
         let rows: Vec<(String, String, usize)> =
@@ -52,14 +53,15 @@ impl MailWindow {
             .ghost()
             .small()
             .icon(Icon::default().path("icons/tag.svg"))
-            .label("Label")
+            .when(roomy, |button| button.label(sm_core::t!("toolbar.label")))
+            .tooltip(sm_core::t!("toolbar.label"))
             .disabled(here.is_none())
             .dropdown_menu(move |mut menu, _, _| {
                 menu = menu.scrollable(true).max_h(px(420.));
                 if let Some(name) = &labelled {
                     let mail = mail.clone();
-                    let remove =
-                        PopupMenuItem::new(format!("Remove “{name}”")).icon(Icon::default().path("icons/tag-x.svg"));
+                    let remove = PopupMenuItem::new(sm_core::t!("toolbar.label.remove", name = name))
+                        .icon(Icon::default().path("icons/tag-x.svg"));
                     menu = menu.item(remove.on_click(move |_, window, cx| {
                         let _ = mail.update(cx, |this, cx| this.act(Act::Unlabel, window, cx));
                     }));
@@ -90,7 +92,7 @@ impl MailWindow {
         let unread = folder_tree::inbox_unread(account);
         let mut tip = format!("{}\n{}", account.name, account.address);
         if unread > 0 {
-            tip += &format!("\n{unread} unread");
+            tip += &format!("\n{}", sm_core::t!("rail.account.unread", count = unread));
         }
         let tip = SharedString::from(tip);
         h_flex()
@@ -171,7 +173,7 @@ impl MailWindow {
                     .ghost()
                     .icon(IconName::Inbox)
                     .selected(self.unified)
-                    .tooltip("All inboxes")
+                    .tooltip(sm_core::t!("rail.all_inboxes"))
                     .on_click(cx.listener(|this, _, _, cx| this.show_unified(cx))),
             );
         }
@@ -183,7 +185,7 @@ impl MailWindow {
             Button::new("add-account")
                 .ghost()
                 .icon(IconName::Plus)
-                .tooltip("Add account")
+                .tooltip(sm_core::t!("rail.add_account"))
                 .on_click(cx.listener(|this, _, window, cx| this.edit_account(None, window, cx))),
         )
         .child(div().flex_1())
@@ -191,13 +193,13 @@ impl MailWindow {
             Anchor::BottomLeft,
             move |menu, _, _| {
                 menu.action_context(focus.clone())
-                    .menu("Accounts…", Box::new(ManageAccounts))
-                    .menu("Add account…", Box::new(AddAccount))
+                    .menu(sm_core::t!("rail.menu.accounts"), Box::new(ManageAccounts))
+                    .menu(sm_core::t!("rail.menu.add_account"), Box::new(AddAccount))
                     .separator()
-                    .menu("Rules…", Box::new(EditRules))
-                    .menu("Settings…", Box::new(OpenSettings))
+                    .menu(sm_core::t!("rail.menu.rules"), Box::new(EditRules))
+                    .menu(sm_core::t!("rail.menu.settings"), Box::new(OpenSettings))
                     .separator()
-                    .menu("About Sirona Mail", Box::new(AboutApp))
+                    .menu(sm_core::t!("rail.menu.about"), Box::new(AboutApp))
             },
         ))
     }
@@ -205,7 +207,11 @@ impl MailWindow {
     // Only the views the open account has, as the desktop's own view switcher looks.
     pub(crate) fn view_tabs(&self, cx: &mut Context<Self>) -> impl IntoElement {
         use desktop_look::theme::ControlStyle;
-        let views: Vec<_> = VIEWS.into_iter().filter(|(view, ..)| self.offers(self.selected.0, *view)).collect();
+        let views: Vec<_> = VIEWS
+            .into_iter()
+            .filter(|(view, ..)| self.offers(self.selected.0, *view))
+            .map(|(view, icon, _)| (view, icon, SharedString::from(crate::view_title(view))))
+            .collect();
         let theme = cx.theme();
         let (accent, fill, text) = (theme.primary, theme.title_bar, theme.foreground);
         let style = desktop_look::theme::control_style().filter(|_| gpui_look::mac_tabs(cx).is_none());
@@ -217,8 +223,8 @@ impl MailWindow {
                 .on_click(cx.listener(move |this, index: &usize, _, cx| this.show(shown[*index], cx)))
                 .children(views.iter().map(|(_, icon, title)| {
                     Tab::new()
-                        .aria_label(*title)
-                        .child(h_flex().px_1().gap_1p5().child(Icon::new(*icon).small()).child(*title))
+                        .aria_label(title.clone())
+                        .child(h_flex().px_1().gap_1p5().child(Icon::new(*icon).small()).child(title.clone()))
                 }))
         };
         // KDE: the kit's tabs, which the user's Qt style draws (gpui-helper's desktop-look-qt).
@@ -272,9 +278,26 @@ impl MailWindow {
         bar.gap_1().children(items)
     }
 
+    // Labels beside the mail buttons when the window has room for them in this language.
+    fn roomy(&self, window: &Window) -> bool {
+        let keys = ["toolbar.delete", "toolbar.archive", "toolbar.move", "snooze.button", "toolbar.report_junk"];
+        let keys = keys.iter().chain(&[
+            "toolbar.reply",
+            "toolbar.reply_all",
+            "toolbar.forward_mail",
+            "toolbar.read_unread",
+            "toolbar.flag",
+        ]);
+        let letters: usize = keys.map(|key| sm_core::l10n::tr(key).chars().count()).sum();
+        // shortcut: about 7 px a letter and 34 a button; the rest of the bar takes 360.
+        window.viewport_size().width >= px(letters as f32 * 7. + 10. * 34. + 360.)
+    }
+
     pub(crate) fn toolbar(&self, window: &Window, cx: &mut Context<Self>) -> impl IntoElement {
-        let action = |id: &'static str, icon: IconName, label: &'static str| {
-            Button::new(id).ghost().small().icon(icon).label(label)
+        let roomy = self.roomy(window);
+        let action = move |id: &'static str, icon: IconName, label: String| {
+            let button = Button::new(id).ghost().small().icon(icon).tooltip(label.clone());
+            if roomy { button.label(label) } else { button }
         };
         let (border, fill) = (cx.theme().border, cx.theme().title_bar);
         let divider = || div().w_px().h(px(20.)).mx_1().bg(border);
@@ -284,14 +307,14 @@ impl MailWindow {
                 .ghost()
                 .small()
                 .icon(IconName::Menu)
-                .tooltip("Show or hide the side pane")
+                .tooltip(sm_core::t!("toolbar.side_pane"))
                 .on_click(cx.listener(|this, _, _, cx| {
                     this.folder_pane = !this.folder_pane;
                     cx.notify();
                 })),
         );
         let week = self.week;
-        let step = |id: &'static str, icon: IconName, tip: &'static str, target: NaiveDate| {
+        let step = |id: &'static str, icon: IconName, tip: String, target: NaiveDate| {
             Button::new(id)
                 .ghost()
                 .small()
@@ -306,25 +329,35 @@ impl MailWindow {
                         .primary()
                         .small()
                         .icon(IconName::CalendarPlus)
-                        .label("New event")
+                        .label(sm_core::t!("toolbar.new_event"))
                         .on_click(cx.listener(|this, _, window, cx| this.new_event(window, cx))),
                 )
                 .child(divider())
                 .child(
                     Button::new("today")
                         .small()
-                        .label("Today")
+                        .label(sm_core::t!("toolbar.today"))
                         .on_click(cx.listener(|this, _, _, cx| this.move_week(chrono::Local::now().date_naive(), cx))),
                 )
-                .child(step("previous-week", IconName::ChevronLeft, "Back", self.span.step(week, false)))
-                .child(step("next-week", IconName::ChevronRight, "Forward", self.span.step(week, true)))
+                .child(step(
+                    "previous-week",
+                    IconName::ChevronLeft,
+                    sm_core::t!("toolbar.back"),
+                    self.span.step(week, false),
+                ))
+                .child(step(
+                    "next-week",
+                    IconName::ChevronRight,
+                    sm_core::t!("toolbar.forward"),
+                    self.span.step(week, true),
+                ))
                 .child(div().ml_2().text_sm().font_semibold().child(self.week_label()))
                 .child(div().flex_1())
                 .children(sm_core::dates::Span::ALL.into_iter().map(|span| {
                     Button::new(span.name())
                         .ghost()
                         .small()
-                        .label(span.name())
+                        .label(span.title())
                         .selected(self.span == span)
                         .on_click(cx.listener(move |this, _, _, cx| this.set_span(span, cx)))
                 }))
@@ -334,7 +367,7 @@ impl MailWindow {
                         .ghost()
                         .small()
                         .icon(IconName::ListTodo)
-                        .label("Tasks")
+                        .label(sm_core::t!("toolbar.tasks"))
                         .selected(self.tasks_shown)
                         .on_click(cx.listener(|this, _, _, cx| this.toggle_tasks(cx))),
                 ),
@@ -345,7 +378,7 @@ impl MailWindow {
                         .primary()
                         .small()
                         .icon(IconName::UserPlus)
-                        .label("New contact")
+                        .label(sm_core::t!("toolbar.new_contact"))
                         .on_click(cx.listener(move |this, _, window, cx| {
                             let book = this.book.clone().unwrap_or_default();
                             this.edit_contact(account, None, Contact { book, ..Contact::default() }, window, cx)
@@ -357,8 +390,8 @@ impl MailWindow {
                         .ghost()
                         .small()
                         .icon(IconName::FolderOpen)
-                        .label("Import…")
-                        .tooltip("Add the people in a .vcf file")
+                        .label(sm_core::t!("toolbar.import_contacts"))
+                        .tooltip(sm_core::t!("toolbar.import_contacts.tip"))
                         .on_click(cx.listener(|this, _, window, cx| this.contacts_file(false, window, cx))),
                 )
                 .child(
@@ -366,8 +399,8 @@ impl MailWindow {
                         .ghost()
                         .small()
                         .icon(IconName::Download)
-                        .label("Export…")
-                        .tooltip("Save everyone to a .vcf file")
+                        .label(sm_core::t!("toolbar.export_contacts"))
+                        .tooltip(sm_core::t!("toolbar.export_contacts.tip"))
                         .on_click(cx.listener(|this, _, window, cx| this.contacts_file(true, window, cx))),
                 )
             }
@@ -377,36 +410,56 @@ impl MailWindow {
                         .primary()
                         .small()
                         .icon(IconName::SquarePen)
-                        .label("New mail")
-                        .tooltip_with_action("New mail", &NewMail, None)
+                        .label(sm_core::t!("toolbar.new_mail"))
+                        .tooltip_with_action(sm_core::t!("toolbar.new_mail"), &NewMail, None)
                         .on_click(cx.listener(|this, _, window, cx| this.compose(None, window, cx))),
                 )
                 .child(divider())
-                .child(self.act_button(action("delete", IconName::Trash, "Delete"), Act::Delete, cx))
-                .child(self.act_button(action("archive", IconName::Archive, "Archive"), Act::Archive, cx))
-                .child(self.move_button(cx))
-                .child(self.snooze_button(cx))
-                .when(self.labels(), |bar| bar.child(self.label_button(cx)))
+                .child(self.act_button(
+                    action("delete", IconName::Trash, sm_core::t!("toolbar.delete")),
+                    Act::Delete,
+                    cx,
+                ))
+                .child(self.act_button(
+                    action("archive", IconName::Archive, sm_core::t!("toolbar.archive")),
+                    Act::Archive,
+                    cx,
+                ))
+                .child(self.move_button(roomy, cx))
+                .child(self.snooze_button(roomy, cx))
+                .when(self.labels(), |bar| bar.child(self.label_button(roomy, cx)))
                 .child(self.act_button(
                     match junk {
-                        true => action("report", IconName::ShieldCheck, "Not junk"),
-                        false => action("report", IconName::ShieldAlert, "Report"),
+                        true => action("report", IconName::ShieldCheck, sm_core::t!("toolbar.not_junk")),
+                        false => action("report", IconName::ShieldAlert, sm_core::t!("toolbar.report_junk")),
                     },
                     Act::Junk,
                     cx,
                 ))
                 .child(divider())
-                .child(self.respond_button(action("reply", IconName::Reply, "Reply"), Respond::Reply, cx))
-                .child(self.respond_button(action("reply-all", IconName::ReplyAll, "Reply all"), Respond::ReplyAll, cx))
-                .child(self.respond_button(action("forward", IconName::Forward, "Forward"), Respond::Forward, cx))
+                .child(self.respond_button(
+                    action("reply", IconName::Reply, sm_core::t!("toolbar.reply")),
+                    Respond::Reply,
+                    cx,
+                ))
+                .child(self.respond_button(
+                    action("reply-all", IconName::ReplyAll, sm_core::t!("toolbar.reply_all")),
+                    Respond::ReplyAll,
+                    cx,
+                ))
+                .child(self.respond_button(
+                    action("forward", IconName::Forward, sm_core::t!("toolbar.forward_mail")),
+                    Respond::Forward,
+                    cx,
+                ))
                 .child(divider())
                 .child(
-                    action("read", IconName::MailOpen, "Read / Unread")
+                    action("read", IconName::MailOpen, sm_core::t!("toolbar.read_unread"))
                         .disabled(self.shown().is_none())
                         .on_click(cx.listener(|this, _, _, cx| this.toggle_read(cx))),
                 )
                 .child(
-                    action("flag", IconName::Flag, "Flag")
+                    action("flag", IconName::Flag, sm_core::t!("toolbar.flag"))
                         .selected(self.all_flagged())
                         .disabled(self.targets().is_none())
                         .on_click(cx.listener(|this, _, _, cx| this.flag(cx))),
@@ -414,9 +467,13 @@ impl MailWindow {
                 .when(cx.theme().is_dark(), |bar| {
                     let light = self.settings.light_mail;
                     bar.child(divider()).child(
-                        action("light-mail", IconName::Sun, "Light mail")
+                        action("light-mail", IconName::Sun, sm_core::t!("toolbar.light_mail"))
                             .selected(light)
-                            .tooltip(if light { "Show mail in dark mode" } else { "Show mail in light mode" })
+                            .tooltip(if light {
+                                sm_core::t!("toolbar.light_mail.off")
+                            } else {
+                                sm_core::t!("toolbar.light_mail.on")
+                            })
                             .on_click(cx.listener(move |this, _, window, cx| {
                                 this.change_settings(window, cx, |settings| settings.light_mail = !light)
                             })),

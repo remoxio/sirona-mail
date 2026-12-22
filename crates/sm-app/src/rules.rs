@@ -11,7 +11,7 @@ use gpui_kit::prelude::FluentBuilder;
 use gpui_kit::*;
 use gpui_look::dialogs::window as dialog_window;
 use gpui_look::dialogs::{Role, responses};
-use sm_core::{FolderRole, MessageSummary, Rule};
+use sm_core::{FolderRole, MessageSummary, Rule, t};
 use sm_engine::Command;
 
 use crate::mail_actions::Act;
@@ -59,7 +59,7 @@ impl MailWindow {
                 account,
             })
         };
-        let title = format!("Rules for {}", self.accounts[account].name);
+        let title = t!("rules.title", account = self.accounts[account].name);
         dialog_window::show(title, size(px(620.), px(460.)), parent, cx, build, |_, _, _| true);
     }
 
@@ -74,11 +74,11 @@ impl MailWindow {
     ) {
         let gmail = self.engine.signs_in_with(account) == Some(sm_engine::Provider::Google.name())
             && self.on_server(account) == Some(Ok(true));
-        let mut folders = vec![(String::new(), SharedString::from("Don't move"))];
+        let mut folders = vec![(String::new(), SharedString::from(t!("rules.dont_move")))];
         for row in folder_tree::rows(account, &self.accounts[account].folders, &HashSet::new()) {
             folders.push((row.folder.id.clone(), format!("{}{}", "    ".repeat(row.depth), row.folder.name).into()));
         }
-        let title = if before.is_some() { "Edit rule" } else { "New rule" };
+        let title = if before.is_some() { t!("rules.edit") } else { t!("rules.new") };
         let mail = cx.weak_entity();
         let build = move |_, window: &mut Window, cx: &mut App| {
             cx.new(|cx| RuleDialog::new(mail, account, (before, start), folders, !gmail, window, cx))
@@ -87,7 +87,7 @@ impl MailWindow {
             view.update(cx, |this, cx| this.save(window, cx));
             false
         };
-        dialog_window::show(title.into(), size(px(500.), px(440.)), parent, cx, build, save);
+        dialog_window::show(title, size(px(500.), px(440.)), parent, cx, build, save);
     }
 
     // From a message: its sender, the rest to fill in.
@@ -139,7 +139,7 @@ impl MailWindow {
     ) {
         let address = &self.accounts[account].address;
         let Some(at) = self.configs.iter().position(|config| &config.address == address) else {
-            let note = Notification::warning("The sample accounts keep no rules. Add your own account first.");
+            let note = Notification::warning(t!("rules.sample"));
             return window.push_notification(note, cx);
         };
         let mut config = self.configs[at].clone();
@@ -236,12 +236,10 @@ impl Render for RulesDialog {
         let state = mail.on_server(account);
         let rules = mail.shown_rules(account);
         let note = match &state {
-            None => Some("Reading the rules…".to_string()),
-            Some(Err(reason)) => Some(format!("The rules could not be read: {reason}")),
+            None => Some(t!("rules.reading")),
+            Some(Err(reason)) => Some(t!("rules.read_failed", reason = reason)),
             Some(Ok(true)) => None,
-            Some(Ok(false)) => {
-                Some("This server keeps no rules, so Sirona Mail runs these on new Inbox mail while it is open.".into())
-            }
+            Some(Ok(false)) => Some(t!("rules.local")),
         };
         let rows = rules.iter().enumerate().map(|(at, rule)| {
             let text = sm_core::rules::summary(rule, |id| mail.rule_folder(account, id));
@@ -261,15 +259,8 @@ impl Render for RulesDialog {
                         .when(!rule.name.trim().is_empty(), |row| {
                             row.child(div().text_xs().text_color(muted).truncate().child(text))
                         })
-                        .when(!rule.on, |row| row.child(div().text_xs().text_color(muted).child("Off")))
-                        .when(locked, |row| {
-                            row.child(
-                                div()
-                                    .text_xs()
-                                    .text_color(muted)
-                                    .child("Does more than shown here; change it on the web."),
-                            )
-                        }),
+                        .when(!rule.on, |row| row.child(div().text_xs().text_color(muted).child(t!("rules.off"))))
+                        .when(locked, |row| row.child(div().text_xs().text_color(muted).child(t!("rules.locked")))),
                 )
                 .child(
                     Button::new(("edit-rule", at))
@@ -282,11 +273,11 @@ impl Render for RulesDialog {
                 .child(Button::new(("delete-rule", at)).ghost().small().icon(IconName::Trash).on_click(cx.listener(
                     move |this, _, window, cx| {
                         let (mail, account, rule) = (this.mail.clone(), this.account, deleted.clone());
-                        let title = "Delete this rule?".to_string();
+                        let title = t!("rules.delete.title");
                         dialog_window::question(
                             title,
                             String::new(),
-                            "Delete".into(),
+                            t!("rules.delete"),
                             true,
                             window,
                             cx,
@@ -313,7 +304,9 @@ impl Render for RulesDialog {
                     .h(px(260.))
                     .overflow_y_scroll()
                     .children(rows)
-                    .when(ready && rules.is_empty(), |list| list.child(div().text_color(muted).child("No rules yet."))),
+                    .when(ready && rules.is_empty(), |list| {
+                        list.child(div().text_color(muted).child(t!("rules.empty")))
+                    }),
             )
             .child(
                 h_flex()
@@ -322,12 +315,12 @@ impl Render for RulesDialog {
                         Button::new("new-rule")
                             .outline()
                             .icon(IconName::Plus)
-                            .label("New rule")
+                            .label(t!("rules.new"))
                             .disabled(!ready)
                             .on_click(cx.listener(|this, _, window, cx| this.edit(None, window, cx))),
                     )
                     .when(app_run, |row| {
-                        row.child(Button::new("run-rules").outline().label("Run on Inbox now").on_click(cx.listener(
+                        row.child(Button::new("run-rules").outline().label(t!("rules.run")).on_click(cx.listener(
                             |this, _, _, cx| {
                                 let account = this.account;
                                 let _ = this.mail.update(cx, |mail, _| {
@@ -347,7 +340,7 @@ impl Render for RulesDialog {
                     .child(
                         Button::new("rules-close")
                             .primary()
-                            .label("Close")
+                            .label(t!("rules.close"))
                             .min_w(px(80.))
                             .on_click(|_, window, cx| dialog_window::close(window, cx)),
                     ),
@@ -419,16 +412,16 @@ impl RuleDialog {
             ..self.before.clone().unwrap_or(Rule { on: true, ..Rule::default() })
         };
         self.problem = if rule.from.is_empty() && rule.to.is_empty() && rule.subject.is_empty() {
-            Some("Say which mail: fill in From, To or Subject.".into())
+            Some(t!("rules.need_when").into())
         } else if !rule.read && !rule.delete && rule.move_to.is_empty() {
-            Some("Say what to do: move, mark as read or delete.".into())
+            Some(t!("rules.need_then").into())
         } else {
             None
         };
         let known = self.mail.upgrade().map(|mail| mail.read(cx).on_server(self.account));
         self.problem = self.problem.take().or(match known.flatten() {
-            None => Some("Still reading this account's rules; try again in a moment.".into()),
-            Some(Err(reason)) => Some(format!("The account's rules could not be read: {reason}").into()),
+            None => Some(t!("rules.still_reading").into()),
+            Some(Err(reason)) => Some(t!("rules.account_read_failed", reason = reason).into()),
             Some(Ok(_)) => None,
         });
         if self.problem.is_some() {
@@ -437,15 +430,18 @@ impl RuleDialog {
         let (account, before) = (self.account, self.before.clone());
         let saved = self.mail.update(cx, |mail, cx| mail.save_rule(account, before, rule, window, cx));
         if saved.is_err() {
-            self.problem = Some("The main window is closed.".into());
+            self.problem = Some(t!("rules.main_closed").into());
             return cx.notify();
         }
         dialog_window::close(window, cx);
     }
 }
 
-fn row(label: &'static str, content: impl IntoElement) -> Div {
-    h_flex().gap_3().child(div().w(px(LABEL)).flex_none().child(label)).child(div().flex_1().min_w_0().child(content))
+fn row(label: impl Into<SharedString>, content: impl IntoElement) -> Div {
+    h_flex()
+        .gap_3()
+        .child(div().w(px(LABEL)).flex_none().child(label.into()))
+        .child(div().flex_1().min_w_0().child(content))
 }
 
 impl Render for RuleDialog {
@@ -456,29 +452,29 @@ impl Render for RuleDialog {
             .p_4()
             .gap_3()
             .text_sm()
-            .when(self.named, |dialog| dialog.child(row("Name", Input::new(&self.name))))
-            .child(div().text_xs().text_color(muted).child("WHEN A NEW MESSAGE ARRIVES"))
-            .child(row("From contains", Input::new(&self.from)))
-            .child(row("To contains", Input::new(&self.to)))
-            .child(row("Subject contains", Input::new(&self.subject)))
-            .child(div().text_xs().text_color(muted).child("DO THIS"))
-            .child(row("Move to", Select::new(&self.move_to).disabled(self.delete)))
+            .when(self.named, |dialog| dialog.child(row(t!("rules.field.name"), Input::new(&self.name))))
+            .child(div().text_xs().text_color(muted).child(t!("rules.heading.when")))
+            .child(row(t!("rules.field.from"), Input::new(&self.from)))
+            .child(row(t!("rules.field.to"), Input::new(&self.to)))
+            .child(row(t!("rules.field.subject"), Input::new(&self.subject)))
+            .child(div().text_xs().text_color(muted).child(t!("rules.heading.then")))
+            .child(row(t!("rules.field.move_to"), Select::new(&self.move_to).disabled(self.delete)))
             .child(row(
                 "",
                 h_flex()
                     .gap_4()
-                    .child(Checkbox::new("rule-read").label("Mark as read").checked(self.read).on_click(cx.listener(
-                        |this, checked: &bool, _, cx| {
+                    .child(Checkbox::new("rule-read").label(t!("rules.mark_read")).checked(self.read).on_click(
+                        cx.listener(|this, checked: &bool, _, cx| {
                             this.read = *checked;
                             cx.notify();
-                        },
-                    )))
-                    .child(Checkbox::new("rule-delete").label("Delete").checked(self.delete).on_click(cx.listener(
-                        |this, checked: &bool, _, cx| {
+                        }),
+                    ))
+                    .child(Checkbox::new("rule-delete").label(t!("rules.delete")).checked(self.delete).on_click(
+                        cx.listener(|this, checked: &bool, _, cx| {
                             this.delete = *checked;
                             cx.notify();
-                        },
-                    ))),
+                        }),
+                    )),
             ))
             .children(
                 self.problem
@@ -493,7 +489,7 @@ impl Render for RuleDialog {
                         Role::Main,
                         Button::new("rule-save")
                             .primary()
-                            .label("Save")
+                            .label(t!("rules.save"))
                             .min_w(px(80.))
                             .on_click(cx.listener(|this, _, window, cx| this.save(window, cx))),
                     ),
@@ -501,7 +497,7 @@ impl Render for RuleDialog {
                         Role::Dismiss,
                         Button::new("rule-cancel")
                             .outline()
-                            .label("Cancel")
+                            .label(t!("rules.cancel"))
                             .min_w(px(80.))
                             .on_click(|_, window, cx| dialog_window::close(window, cx)),
                     ),

@@ -1,5 +1,5 @@
 // Rules the app runs itself, and how one reads.
-use crate::{MessageSummary, Rule};
+use crate::{MessageSummary, Rule, t};
 
 // The first matching rule's reads and moves; deleting goes to Trash.
 pub fn planned(
@@ -29,22 +29,24 @@ pub fn planned(
 }
 
 pub fn summary(rule: &Rule, folder_name: impl Fn(&str) -> String) -> String {
-    let mut when: Vec<String> = [("From", &rule.from), ("To", &rule.to), ("Subject", &rule.subject)]
-        .iter()
-        .filter(|(_, text)| !text.trim().is_empty())
-        .map(|(what, text)| format!("{what} contains “{}”", text.trim()))
-        .collect();
+    let contains = |key: &str, text: &str| crate::l10n::tr_args(key, &[("text", &text.trim())]);
+    let mut when: Vec<String> =
+        [("rules.summary.from", &rule.from), ("rules.summary.to", &rule.to), ("rules.summary.subject", &rule.subject)]
+            .iter()
+            .filter(|(_, text)| !text.trim().is_empty())
+            .map(|(key, text)| contains(key, text))
+            .collect();
     if when.is_empty() {
-        when.push("Every message".into());
+        when.push(t!("rules.summary.every"));
     }
     let mut then = Vec::new();
     if rule.read {
-        then.push("mark as read".to_string());
+        then.push(t!("rules.summary.mark_read"));
     }
     if rule.delete {
-        then.push("delete".into());
+        then.push(t!("rules.summary.delete"));
     } else if !rule.move_to.is_empty() {
-        then.push(format!("move to {}", folder_name(&rule.move_to)));
+        then.push(t!("rules.summary.move_to", folder = folder_name(&rule.move_to)));
     }
     format!("{} → {}", when.join(", "), then.join(", "))
 }

@@ -99,7 +99,7 @@ impl MailWindow {
         let account = self.selected.0;
         let path = folder_tree::path(&self.accounts[account].folders, folder);
         let found = path.and_then(|path| folder_tree::folder(&self.accounts, &(account, path)));
-        found.map_or_else(|| "the folder".into(), |found| found.name.clone())
+        found.map_or_else(|| sm_core::t!("mail.folder.unknown"), |found| found.name.clone())
     }
 
     // Gmail: All Mail and labels, no Archive folder.
@@ -125,23 +125,28 @@ impl MailWindow {
             _ => None,
         };
         if let Some((label, add)) = label {
-            let note = if add { format!("Labelled {}.", self.folder_name(&label)) } else { "Archived.".into() };
+            let note = match add {
+                true => sm_core::t!("mail.done.labelled", label = self.folder_name(&label)),
+                false => sm_core::t!("mail.done.archived"),
+            };
             self.engine.send(self.selected.0, Command::Label(folder, ids, label, add));
             return window.push_notification(Notification::info(note), cx);
         }
         let unlabel = act == Act::Unlabel;
         let (to, missing) = match act {
-            Act::Delete if role == Some(FolderRole::Trash) => (None, ""),
-            Act::Delete => (found(FolderRole::Trash), "This account has no Trash folder."),
+            Act::Delete if role == Some(FolderRole::Trash) => (None, String::new()),
+            Act::Delete => (found(FolderRole::Trash), sm_core::t!("mail.missing.trash")),
             // Gmail archives into All Mail.
             Act::Archive => {
-                (found(FolderRole::Archive).or_else(|| found(FolderRole::All)), "This account has no Archive folder.")
+                (found(FolderRole::Archive).or_else(|| found(FolderRole::All)), sm_core::t!("mail.missing.archive"))
             }
-            Act::Junk if role == Some(FolderRole::Junk) => (found(FolderRole::Inbox), "This account has no Inbox."),
-            Act::Junk => (found(FolderRole::Junk), "This account has no Junk folder."),
-            Act::Move(to) => (Some(to), ""),
+            Act::Junk if role == Some(FolderRole::Junk) => {
+                (found(FolderRole::Inbox), sm_core::t!("mail.missing.inbox"))
+            }
+            Act::Junk => (found(FolderRole::Junk), sm_core::t!("mail.missing.junk")),
+            Act::Move(to) => (Some(to), String::new()),
             // Out of All Mail goes no label, out of this folder its own.
-            Act::Unlabel => (found(FolderRole::All), "This account has no All Mail folder."),
+            Act::Unlabel => (found(FolderRole::All), sm_core::t!("mail.missing.all_mail")),
             Act::Label(_) => return,
         };
         if to.is_none() && !missing.is_empty() {
@@ -155,25 +160,30 @@ impl MailWindow {
             return;
         }
         let note = match to.as_deref().map(|to| self.role_of(to)) {
-            _ if unlabel => format!("{} label removed.", self.folder_name(&folder)),
-            None => "Deleted.".to_string(),
-            Some(Some(FolderRole::Trash)) => "Moved to Trash.".into(),
-            Some(Some(FolderRole::Archive | FolderRole::All)) => "Archived.".into(),
-            Some(Some(FolderRole::Junk)) => "Moved to Junk.".into(),
-            Some(_) => format!("Moved to {}.", self.folder_name(to.as_deref().unwrap_or_default())),
+            _ if unlabel => sm_core::t!("mail.done.unlabelled", label = self.folder_name(&folder)),
+            None => sm_core::t!("mail.done.deleted"),
+            Some(Some(FolderRole::Trash)) => sm_core::t!("mail.done.to_trash"),
+            Some(Some(FolderRole::Archive | FolderRole::All)) => sm_core::t!("mail.done.archived"),
+            Some(Some(FolderRole::Junk)) => sm_core::t!("mail.done.to_junk"),
+            Some(_) => sm_core::t!("mail.done.moved", folder = self.folder_name(to.as_deref().unwrap_or_default())),
         };
         if to.is_some() {
             return self.take_away(folder, messages, to, note, window, cx);
         }
-        let title = match messages.len() {
-            1 => "Delete this message for good?".to_string(),
-            count => format!("Delete {count} messages for good?"),
-        };
+        let title = sm_core::t!("mail.delete_for_good.title", count = messages.len());
         let mail = cx.weak_entity();
-        question(title, "They cannot be brought back.".into(), "Delete".into(), true, window, cx, move |window, cx| {
-            let (folder, messages, note) = (folder.clone(), messages.clone(), note.clone());
-            let _ = mail.update(cx, |this, cx| this.take_away(folder, messages, None, note, window, cx));
-        });
+        question(
+            title,
+            sm_core::t!("mail.delete_for_good.text"),
+            sm_core::t!("mail.delete_for_good.button"),
+            true,
+            window,
+            cx,
+            move |window, cx| {
+                let (folder, messages, note) = (folder.clone(), messages.clone(), note.clone());
+                let _ = mail.update(cx, |this, cx| this.take_away(folder, messages, None, note, window, cx));
+            },
+        );
     }
 
     pub fn take_away(
@@ -222,7 +232,7 @@ impl MailWindow {
         let mail = cx.weak_entity();
         let toast = Notification::info(note).id1::<Pending>(number).action(move |_, _, _| {
             let mail = mail.clone();
-            Button::new("undo").ghost().small().label("Undo").on_click(move |_, window, cx| {
+            Button::new("undo").ghost().small().label(sm_core::t!("mail.undo")).on_click(move |_, window, cx| {
                 let _ = mail.update(cx, |this, cx| this.undo(number, cx));
                 window.remove_notification1::<Pending>(number, cx);
             })
@@ -319,7 +329,7 @@ impl MailWindow {
                     self.shift(account, &folder, &[], &pending.messages, cx);
                     self.count_unread(account, &folder, &pending.messages, true);
                 }
-                window.push_notification(Notification::error(format!("Not moved: {reason}")), cx);
+                window.push_notification(Notification::error(sm_core::t!("mail.move_failed", reason = reason)), cx);
             }
         }
         if self.quitting && self.pending.is_empty() {

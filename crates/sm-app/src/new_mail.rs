@@ -24,14 +24,15 @@ impl MailWindow {
         if fresh.len() > MOST_SHOWN {
             cx.show_system_notification(SystemNotification {
                 tag: format!("mail:{account}:").into(),
-                title: format!("{} new messages", fresh.len()).into(),
+                title: sm_core::t!("mail.new.count", count = fresh.len()).into(),
                 body: name.into(),
                 actions: Vec::new(),
             });
             return;
         }
         for message in fresh {
-            let subject = if message.subject.is_empty() { "(No subject)" } else { &message.subject };
+            let subject =
+                if message.subject.is_empty() { sm_core::t!("mail.no_subject") } else { message.subject.clone() };
             cx.show_system_notification(SystemNotification {
                 tag: format!("mail:{account}:{}", message.id).into(),
                 title: message.from.clone().into(),

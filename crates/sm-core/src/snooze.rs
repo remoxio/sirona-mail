@@ -27,21 +27,23 @@ fn at(day: chrono::NaiveDate, hour: u32) -> Option<DateTime<Local>> {
 }
 
 // Gmail's choices: three hours on while still today, tomorrow, the weekend, next week; mornings at 8.
-pub fn presets(now: DateTime<Local>) -> Vec<(&'static str, DateTime<Local>)> {
+pub fn presets(now: DateTime<Local>) -> Vec<(String, DateTime<Local>)> {
     let today = now.date_naive();
     let mut found = Vec::new();
     if let Some(later) = at(today, now.hour() + 3).filter(|_| now.hour() + 3 <= 21) {
-        found.push(("Later today", later));
+        found.push((crate::t!("snooze.later_today"), later));
     }
-    found.extend(today.checked_add_days(Days::new(1)).and_then(|day| at(day, 8)).map(|day| ("Tomorrow", day)));
+    found.extend(
+        today.checked_add_days(Days::new(1)).and_then(|day| at(day, 8)).map(|day| (crate::t!("snooze.tomorrow"), day)),
+    );
     let ahead = |weekday: Weekday| {
         let days = (7 + weekday.num_days_from_monday() - today.weekday().num_days_from_monday()) % 7;
         today.checked_add_days(Days::new(if days == 0 { 7 } else { days.into() }))
     };
     if !matches!(today.weekday(), Weekday::Fri | Weekday::Sat | Weekday::Sun) {
-        found.extend(ahead(Weekday::Sat).and_then(|day| at(day, 8)).map(|day| ("This weekend", day)));
+        found.extend(ahead(Weekday::Sat).and_then(|day| at(day, 8)).map(|day| (crate::t!("snooze.this_weekend"), day)));
     }
-    found.extend(ahead(Weekday::Mon).and_then(|day| at(day, 8)).map(|day| ("Next week", day)));
+    found.extend(ahead(Weekday::Mon).and_then(|day| at(day, 8)).map(|day| (crate::t!("snooze.next_week"), day)));
     found
 }
 
@@ -72,19 +74,19 @@ mod tests {
     fn offers_the_usual_times() {
         // A Wednesday afternoon.
         let now = Local.with_ymd_and_hms(2026, 12, 23, 14, 20, 0).unwrap();
-        let shown: Vec<(&str, String)> =
+        let shown: Vec<(String, String)> =
             presets(now).into_iter().map(|(name, at)| (name, at.format("%a %d %H:%M").to_string())).collect();
         assert_eq!(
             shown,
             [
-                ("Later today", "Wed 23 17:00".to_string()),
-                ("Tomorrow", "Thu 24 08:00".into()),
-                ("This weekend", "Sat 26 08:00".into()),
-                ("Next week", "Mon 28 08:00".into()),
+                ("Later today".to_string(), "Wed 23 17:00".to_string()),
+                ("Tomorrow".into(), "Thu 24 08:00".into()),
+                ("This weekend".into(), "Sat 26 08:00".into()),
+                ("Next week".into(), "Mon 28 08:00".into()),
             ]
         );
         let sunday_night = Local.with_ymd_and_hms(2026, 12, 27, 22, 0, 0).unwrap();
-        let names: Vec<&str> = presets(sunday_night).into_iter().map(|(name, _)| name).collect();
+        let names: Vec<String> = presets(sunday_night).into_iter().map(|(name, _)| name).collect();
         assert_eq!(names, ["Tomorrow", "Next week"]);
     }
 

@@ -11,17 +11,19 @@ impl MailWindow {
         let muted = cx.theme().muted_foreground;
         let account = self.selected.0;
         if self.tab == 0 && self.selection.len() > 1 {
-            let picked = format!("{} messages selected", self.selection.len());
+            let picked = sm_core::t!("reading.selected", count = self.selection.len());
             return placeholder(IconName::Mails, picked, muted).into_any_element();
         }
         let Some((folder, message)) = self.shown() else {
-            return placeholder(IconName::Mail, "Select an item to read", muted).into_any_element();
+            return placeholder(IconName::Mail, sm_core::t!("reading.none"), muted).into_any_element();
         };
         let key = (account, folder, message.id.clone());
         let body = self.bodies.get(&key);
-        let to = format!("To: {}", self.accounts[account].address);
+        let to = sm_core::t!("reading.to", address = self.accounts[account].address);
         let date = chrono::DateTime::from_timestamp(message.date, 0)
-            .map(|date| date.with_timezone(&chrono::Local).format("%a %Y-%m-%d %H:%M").to_string())
+            .map(|date| {
+                sm_core::dates::at(date.with_timezone(&chrono::Local).naive_local(), &sm_core::t!("reading.date"))
+            })
             .unwrap_or_default();
         v_flex()
             .size_full()
@@ -42,9 +44,9 @@ impl MailWindow {
                     .child(div().text_xs().text_color(muted).child(date))
                     .children(
                         [
-                            ("pane-reply", IconName::Reply, "Reply", Respond::Reply),
-                            ("pane-reply-all", IconName::ReplyAll, "Reply all", Respond::ReplyAll),
-                            ("pane-forward", IconName::Forward, "Forward", Respond::Forward),
+                            ("pane-reply", IconName::Reply, sm_core::t!("reading.reply"), Respond::Reply),
+                            ("pane-reply-all", IconName::ReplyAll, sm_core::t!("reading.reply_all"), Respond::ReplyAll),
+                            ("pane-forward", IconName::Forward, sm_core::t!("reading.forward"), Respond::Forward),
                         ]
                         .map(|(id, icon, tip, respond)| {
                             self.respond_button(Button::new(id).ghost().small().icon(icon).tooltip(tip), respond, cx)
@@ -56,7 +58,7 @@ impl MailWindow {
                             .ghost()
                             .small()
                             .icon(IconName::UserPlus)
-                            .tooltip("Add to contacts")
+                            .tooltip(sm_core::t!("reading.add_contact"))
                             .on_click(cx.listener(move |this, _, window, cx| {
                                 this.edit_contact(account, None, start.clone(), window, cx)
                             }))
@@ -68,11 +70,18 @@ impl MailWindow {
             )
             .when(self.current().is_some_and(|folder| folder.role == Some(FolderRole::Drafts)), |pane| {
                 let (folder, message) = (key.1.clone(), message.clone());
-                pane.child(div().child(
-                    Button::new("edit-draft").small().outline().icon(IconName::Pencil).label("Edit draft").on_click(
-                        cx.listener(move |this, _, window, cx| this.edit_draft(&folder, &message, window, cx)),
+                pane.child(
+                    div().child(
+                        Button::new("edit-draft")
+                            .small()
+                            .outline()
+                            .icon(IconName::Pencil)
+                            .label(sm_core::t!("reading.edit_draft"))
+                            .on_click(
+                                cx.listener(move |this, _, window, cx| this.edit_draft(&folder, &message, window, cx)),
+                            ),
                     ),
-                ))
+                )
             })
             .children(body.and_then(|body| self.unsubscribe_bar(&key.1, body, cx)))
             .children(body.and_then(|body| self.receipt_bar(&key.1, &message, body, cx)))
@@ -82,7 +91,7 @@ impl MailWindow {
             .child(div().h_px().flex_none().bg(cx.theme().border))
             .child(match body {
                 Some(_) => self.html_body(key.clone(), cx).into_any_element(),
-                None => div().text_sm().text_color(muted).child("Loading…").into_any_element(),
+                None => div().text_sm().text_color(muted).child(sm_core::t!("reading.loading")).into_any_element(),
             })
             .into_any_element()
     }

@@ -15,27 +15,28 @@ use crate::event_dialog::{field_time, kit_date, kit_time};
 type Picked = Rc<dyn Fn(i64, &mut Window, &mut App)>;
 
 pub fn pick(
-    title: &'static str,
-    action: &'static str,
+    title: impl Into<SharedString>,
+    action: impl Into<SharedString>,
     parent: &mut Window,
     cx: &mut App,
     picked: impl Fn(i64, &mut Window, &mut App) + 'static,
 ) {
+    let (title, action) = (title.into(), action.into());
     let picked: Picked = Rc::new(picked);
     let build = move |main, window: &mut Window, cx: &mut App| {
         let picked = picked.clone();
-        cx.new(|cx| TimeDialog::new(main, (action, picked), window, cx))
+        cx.new(|cx| TimeDialog::new(main, (action.clone(), picked), window, cx))
     };
     let done = |view: &Entity<TimeDialog>, window: &mut Window, cx: &mut App| {
         view.update(cx, |this, cx| this.pick(window, cx));
         false
     };
-    dialog_window::show(title.into(), size(px(320.), px(420.)), parent, cx, build, done);
+    dialog_window::show(title.to_string(), size(px(320.), px(420.)), parent, cx, build, done);
 }
 
 pub struct TimeDialog {
     main: Option<Main>,
-    action: &'static str,
+    action: SharedString,
     picked: Picked,
     day: Entity<CalendarState>,
     time: Entity<TimeFieldState>,
@@ -45,7 +46,7 @@ pub struct TimeDialog {
 impl TimeDialog {
     fn new(
         main: Option<Main>,
-        (action, picked): (&'static str, Picked),
+        (action, picked): (SharedString, Picked),
         window: &mut Window,
         cx: &mut Context<Self>,
     ) -> Self {
@@ -73,7 +74,7 @@ impl TimeDialog {
         let at = day.map(|day| day.and_time(field_time(&self.time, cx)));
         let until = at.and_then(|at| Local.from_local_datetime(&at).earliest()).map(|at| at.timestamp());
         let Some(until) = until.filter(|until| *until > Local::now().timestamp()) else {
-            self.problem = Some("Pick a time that is still ahead.".into());
+            self.problem = Some(sm_core::t!("time.in_past").into());
             return cx.notify();
         };
         let picked = self.picked.clone();
@@ -90,7 +91,12 @@ impl Render for TimeDialog {
             .gap_3()
             .text_sm()
             .child(Calendar::new(&self.day).first_day_of_week(jiff::civil::Weekday::Monday))
-            .child(h_flex().gap_2().child("At").child(div().w(px(90.)).child(TimeField::new(&self.time))))
+            .child(
+                h_flex()
+                    .gap_2()
+                    .child(sm_core::t!("time.at"))
+                    .child(div().w(px(90.)).child(TimeField::new(&self.time))),
+            )
             .children(self.problem.clone().map(|problem| div().text_color(cx.theme().danger).child(problem)))
             .child(div().flex_1())
             .child(responses(
@@ -100,7 +106,7 @@ impl Render for TimeDialog {
                         Role::Main,
                         Button::new("time-ok")
                             .primary()
-                            .label(self.action)
+                            .label(self.action.clone())
                             .min_w(px(80.))
                             .on_click(cx.listener(|this, _, window, cx| this.pick(window, cx))),
                     ),
@@ -108,7 +114,7 @@ impl Render for TimeDialog {
                         Role::Dismiss,
                         Button::new("time-cancel")
                             .outline()
-                            .label("Cancel")
+                            .label(sm_core::t!("time.cancel"))
                             .min_w(px(80.))
                             .on_click(|_, window, cx| dialog_window::close(window, cx)),
                     ),

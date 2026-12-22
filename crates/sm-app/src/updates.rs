@@ -4,7 +4,7 @@ use gpui_kit::component::button::{Button, ButtonVariants};
 use gpui_kit::component::notification::Notification;
 use gpui_kit::component::{Sizable, WindowExt};
 use gpui_kit::*;
-use sm_core::about;
+use sm_core::{about, t};
 
 use crate::MailWindow;
 
@@ -20,12 +20,15 @@ impl MailWindow {
         cx.spawn_in(window, async move |_, cx| {
             let Ok(Some((version, page))) = task.await else { return };
             let _ = cx.update(|window, cx| {
-                let note = Notification::info(format!("{} {version} is out.", about::NAME)).action(move |_, _, _| {
-                    let page = page.clone();
-                    Button::new("update-page").ghost().small().label("See what's new").on_click(move |_, _, cx| {
-                        cx.open_url(&page);
-                    })
-                });
+                let note = Notification::info(t!("app.update.available", name = about::NAME, version = version))
+                    .action(move |_, _, _| {
+                        let page = page.clone();
+                        Button::new("update-page").ghost().small().label(t!("app.update.whats_new")).on_click(
+                            move |_, _, cx| {
+                                cx.open_url(&page);
+                            },
+                        )
+                    });
                 window.push_notification(note, cx);
             });
         })

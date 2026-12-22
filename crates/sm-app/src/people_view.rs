@@ -22,7 +22,7 @@ impl MailWindow {
         let hover = theme.list_hover;
         let content = self.contacts.get(&self.selected.0).map(|contacts| {
             let books = sm_core::books(contacts);
-            let all = (None, "Contacts".to_string(), contacts.len());
+            let all = (None, sm_core::t!("contacts.all"), contacts.len());
             let rows = std::iter::once(all)
                 .chain(books.into_iter().map(|(name, count)| (Some(name.clone()), name, count)))
                 .enumerate()
@@ -54,25 +54,20 @@ impl MailWindow {
         let account = self.selected.0;
         let theme = cx.theme();
         let (border, muted) = (theme.border, theme.muted_foreground);
-        let header = v_flex()
-            .h(px(52.))
-            .flex_none()
-            .px_3()
-            .justify_center()
-            .border_b_1()
-            .border_color(border)
-            .child(div().text_base().font_semibold().child(self.book.clone().unwrap_or("Contacts".into())));
+        let header = v_flex().h(px(52.)).flex_none().px_3().justify_center().border_b_1().border_color(border).child(
+            div().text_base().font_semibold().child(self.book.clone().unwrap_or_else(|| sm_core::t!("contacts.all"))),
+        );
         let pane = v_flex().size_full().child(header);
         let Some(contacts) = self.contacts.get(&account) else {
             let text = if matches!(self.status[account], Status::Failed(_) | Status::SignIn(_) | Status::Browser) {
-                ""
+                String::new()
             } else {
-                "Loading…"
+                sm_core::t!("contacts.loading")
             };
             return pane.child(placeholder(IconName::Users, text, muted));
         };
         if contacts.is_empty() {
-            return pane.child(placeholder(IconName::Users, "No contacts", muted));
+            return pane.child(placeholder(IconName::Users, sm_core::t!("contacts.none"), muted));
         }
         let mut lines = Vec::new();
         let mut last_letter = None;
@@ -90,7 +85,7 @@ impl MailWindow {
             lines.push(Line::Contact(index));
         }
         if lines.is_empty() {
-            return pane.child(placeholder(IconName::Users, "No contacts match", muted));
+            return pane.child(placeholder(IconName::Users, sm_core::t!("contacts.none_match"), muted));
         }
         let rem = window.rem_size();
         let sizes = lines.iter().map(|line| size(px(0.), line.height().to_pixels(rem))).collect();
@@ -133,8 +128,7 @@ impl MailWindow {
         let id = contact.id.clone();
         let detail = match contact.members.len() {
             0 => contact.emails.first().or(contact.phones.first()).cloned().unwrap_or_default(),
-            1 => "1 person".into(),
-            count => format!("{count} people"),
+            count => sm_core::t!("contacts.group.people", count = count),
         };
         h_flex()
             .id(SharedString::from(format!("contact-{}", contact.id)))
@@ -165,7 +159,7 @@ impl MailWindow {
             .get(&self.selected.0)
             .and_then(|contacts| contacts.iter().find(|contact| self.contact.as_deref() == Some(contact.id.as_str())));
         let Some(contact) = found else {
-            return v_flex().size_full().child(placeholder(IconName::User, "Select a contact", muted));
+            return v_flex().size_full().child(placeholder(IconName::User, sm_core::t!("contacts.select"), muted));
         };
         let account = self.selected.0;
         let (edited, deleted, members) = (contact.clone(), contact.clone(), contact.members.clone());
@@ -174,27 +168,40 @@ impl MailWindow {
             .gap_1()
             .when(group, |actions| {
                 actions.child(
-                    Button::new("write-group").ghost().small().icon(IconName::Mail).label("Write to all").on_click(
-                        cx.listener(move |this, _, window, cx| {
+                    Button::new("write-group")
+                        .ghost()
+                        .small()
+                        .icon(IconName::Mail)
+                        .label(sm_core::t!("contacts.write_to_all"))
+                        .on_click(cx.listener(move |this, _, window, cx| {
                             let draft = sm_core::respond::Draft { to: members.clone(), ..Default::default() };
                             this.compose(Some(draft), window, cx)
-                        }),
-                    ),
+                        })),
                 )
             })
             .when(!group, |actions| {
                 actions.child(
-                    Button::new("edit-contact").ghost().small().icon(IconName::Pencil).tooltip("Edit").on_click(
-                        cx.listener(move |this, _, window, cx| {
+                    Button::new("edit-contact")
+                        .ghost()
+                        .small()
+                        .icon(IconName::Pencil)
+                        .tooltip(sm_core::t!("contacts.edit"))
+                        .on_click(cx.listener(move |this, _, window, cx| {
                             this.edit_contact(account, Some(edited.clone()), edited.clone(), window, cx)
-                        }),
-                    ),
+                        })),
                 )
             })
-            .child(Button::new("delete-contact").ghost().small().icon(IconName::Trash).tooltip("Delete").on_click(
-                cx.listener(move |this, _, window, cx| this.ask_delete_contact(account, deleted.clone(), window, cx)),
-            ));
-        let section = |title: &'static str, icon: IconName, values: &[String]| {
+            .child(
+                Button::new("delete-contact")
+                    .ghost()
+                    .small()
+                    .icon(IconName::Trash)
+                    .tooltip(sm_core::t!("contacts.delete"))
+                    .on_click(cx.listener(move |this, _, window, cx| {
+                        this.ask_delete_contact(account, deleted.clone(), window, cx)
+                    })),
+            );
+        let section = |title: String, icon: IconName, values: &[String]| {
             v_flex().gap_1().child(div().text_xs().font_semibold().text_color(muted).child(title)).children(
                 values.iter().map(|value| {
                     h_flex().gap_2().text_sm().child(Icon::new(icon).small().text_color(muted)).child(value.clone())
@@ -221,11 +228,15 @@ impl MailWindow {
                     .child(actions),
             )
             .child(div().h_px().flex_none().bg(cx.theme().border))
-            .when(!contact.emails.is_empty(), |card| card.child(section("EMAIL", IconName::Mail, &contact.emails)))
-            .when(!contact.phones.is_empty(), |card| card.child(section("PHONE", IconName::Phone, &contact.phones)))
+            .when(!contact.emails.is_empty(), |card| {
+                card.child(section(sm_core::t!("contacts.card.email"), IconName::Mail, &contact.emails))
+            })
+            .when(!contact.phones.is_empty(), |card| {
+                card.child(section(sm_core::t!("contacts.card.phone"), IconName::Phone, &contact.phones))
+            })
             .when(group, |card| {
                 let people: Vec<String> = contact.members.iter().map(sm_core::respond::shown).collect();
-                card.child(section("PEOPLE", IconName::User, &people))
+                card.child(section(sm_core::t!("contacts.card.people"), IconName::User, &people))
             })
     }
 }

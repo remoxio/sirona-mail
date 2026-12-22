@@ -381,7 +381,7 @@ pub fn ics_uid(text: &str) -> Option<String> {
 }
 
 pub fn changed_elsewhere() -> Error {
-    Error::Other("it was changed or deleted elsewhere in the meantime. The calendar now shows it as it is.".into())
+    Error::Other(crate::t!("calendar.changed_elsewhere"))
 }
 
 const MEETINGS: [&str; 8] = [
@@ -559,7 +559,7 @@ pub trait MailBackend: Send {
         _label: &str,
         _add: bool,
     ) -> impl Future<Output = Result<()>> + Send {
-        async { Err(Error::Other("only Gmail has labels".into())) }
+        async { Err(Error::Other(crate::t!("mail.labels_gmail_only"))) }
     }
     fn attachment(&mut self, folder: &str, id: &str, part: &str) -> impl Future<Output = Result<Vec<u8>>> + Send;
     // Keeps the message in Drafts in place of its `draft`; its id there.
@@ -717,6 +717,11 @@ pub trait ContactBackend: Send {
     fn delete_contact(&mut self, contact: &Contact) -> impl Future<Output = Result<()>> + Send {
         let _ = contact;
         async { Err(Error::Other("contacts can't be changed here".into())) }
+    }
+    // People of the organization's directory matching `query`; none where there is no directory.
+    fn directory(&mut self, query: &str) -> impl Future<Output = Result<Vec<Contact>>> + Send {
+        let _ = query;
+        async { Ok(Vec::new()) }
     }
 }
 

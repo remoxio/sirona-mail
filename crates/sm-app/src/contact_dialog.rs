@@ -16,7 +16,8 @@ impl MailWindow {
         let account = self.selected.0;
         if export {
             let directory = dirs::document_dir().or_else(dirs::home_dir).unwrap_or_default();
-            let picked = cx.prompt_for_new_path(&directory, Some("contacts.vcf"));
+            let picked =
+                cx.prompt_for_new_path(&directory, Some(&format!("{}.vcf", sm_core::t!("contacts.export.file"))));
             cx.spawn_in(window, async move |this, cx| {
                 let Ok(Ok(Some(file))) = picked.await else { return };
                 let _ = this.update(cx, |this, _| this.engine.send(account, Command::ExportContacts(file)));
@@ -24,8 +25,12 @@ impl MailWindow {
             .detach();
             return;
         }
-        let options =
-            PathPromptOptions { files: true, directories: false, multiple: false, prompt: Some("Import".into()) };
+        let options = PathPromptOptions {
+            files: true,
+            directories: false,
+            multiple: false,
+            prompt: Some(sm_core::t!("contacts.import.button").into()),
+        };
         let picked = cx.prompt_for_paths(options);
         cx.spawn_in(window, async move |this, cx| {
             let Ok(Ok(Some(mut files))) = picked.await else { return };
@@ -44,7 +49,8 @@ impl MailWindow {
         parent: &mut Window,
         cx: &mut Context<Self>,
     ) {
-        let title = if before.is_some() { "Edit contact" } else { "New contact" };
+        let title =
+            if before.is_some() { sm_core::t!("contacts.edit.title") } else { sm_core::t!("contacts.new.title") };
         let (mail, address) = (cx.weak_entity(), self.address(account));
         let build = move |_, window: &mut Window, cx: &mut App| {
             cx.new(|cx| ContactDialog::new(mail, address, before, start, window, cx))
@@ -53,7 +59,7 @@ impl MailWindow {
             view.update(cx, |this, cx| this.save(window, cx));
             false
         };
-        dialog_window::show(title.into(), size(px(460.), px(420.)), parent, cx, build, save);
+        dialog_window::show(title, size(px(460.), px(420.)), parent, cx, build, save);
     }
 
     pub fn ask_delete_contact(
@@ -64,9 +70,9 @@ impl MailWindow {
         cx: &mut Context<Self>,
     ) {
         let (mail, address) = (cx.weak_entity(), self.address(account));
-        let title = format!("Delete {}?", contact.name);
-        let text = "The contact is deleted from the account's address book.".to_string();
-        dialog_window::question(title, text, "Delete".into(), true, parent, cx, move |_, cx| {
+        let title = sm_core::t!("contacts.delete.title", name = contact.name);
+        let text = sm_core::t!("contacts.delete.text");
+        dialog_window::question(title, text, sm_core::t!("contacts.delete.button"), true, parent, cx, move |_, cx| {
             let contact = contact.clone();
             let _ = mail.update(cx, |mail, _| mail.send_to(&address, Command::DeleteContact(contact)));
         });
@@ -135,12 +141,14 @@ impl ContactDialog {
             ..contact
         };
         self.problem = match () {
-            _ if contact.name.is_empty() && contact.phones.is_empty() => Some("Write a name or an address.".into()),
+            _ if contact.name.is_empty() && contact.phones.is_empty() => {
+                Some(sm_core::t!("contacts.missing_name").into())
+            }
             _ => contact
                 .emails
                 .iter()
                 .find(|email| !email.contains('@'))
-                .map(|email| format!("“{email}” is not an address.").into()),
+                .map(|email| sm_core::t!("contacts.bad_address", address = email).into()),
         };
         if self.problem.is_some() {
             return cx.notify();
@@ -148,7 +156,7 @@ impl ContactDialog {
         if self.before.as_ref() != Some(&contact) {
             let command = Command::SaveContact(self.before.clone(), contact);
             if self.mail.update(cx, |mail, _| mail.send_to(&self.address, command)).is_err() {
-                self.problem = Some("The main window is closed.".into());
+                self.problem = Some(sm_core::t!("contacts.window_closed").into());
                 return cx.notify();
             }
         }
@@ -156,11 +164,14 @@ impl ContactDialog {
     }
 }
 
-fn row(label: &'static str, content: impl IntoElement) -> Div {
-    h_flex().gap_3().child(div().w(px(LABEL)).flex_none().child(label)).child(div().flex_1().min_w_0().child(content))
+fn row(label: impl Into<SharedString>, content: impl IntoElement) -> Div {
+    h_flex()
+        .gap_3()
+        .child(div().w(px(LABEL)).flex_none().child(label.into()))
+        .child(div().flex_1().min_w_0().child(content))
 }
 
-fn area_row(label: &'static str, hint: &'static str, area: &Entity<TextareaState>, muted: Hsla) -> Div {
+fn area_row(label: String, hint: String, area: &Entity<TextareaState>, muted: Hsla) -> Div {
     h_flex()
         .items_start()
         .gap_3()
@@ -178,10 +189,20 @@ impl Render for ContactDialog {
             .p_4()
             .gap_3()
             .text_sm()
-            .child(row("Name", Input::new(&self.name)))
-            .child(row("Organization", Input::new(&self.organization)))
-            .child(area_row("Email", "one per line", &self.emails, muted))
-            .child(area_row("Phone", "one per line", &self.phones, muted))
+            .child(row(sm_core::t!("contacts.field.name"), Input::new(&self.name)))
+            .child(row(sm_core::t!("contacts.field.organization"), Input::new(&self.organization)))
+            .child(area_row(
+                sm_core::t!("contacts.field.email"),
+                sm_core::t!("contacts.field.one_per_line"),
+                &self.emails,
+                muted,
+            ))
+            .child(area_row(
+                sm_core::t!("contacts.field.phone"),
+                sm_core::t!("contacts.field.one_per_line"),
+                &self.phones,
+                muted,
+            ))
             .children(
                 self.problem
                     .clone()
@@ -195,7 +216,7 @@ impl Render for ContactDialog {
                         Role::Main,
                         Button::new("contact-save")
                             .primary()
-                            .label("Save")
+                            .label(sm_core::t!("contacts.save"))
                             .min_w(px(80.))
                             .on_click(cx.listener(|this, _, window, cx| this.save(window, cx))),
                     ),
@@ -203,7 +224,7 @@ impl Render for ContactDialog {
                         Role::Dismiss,
                         Button::new("contact-cancel")
                             .outline()
-                            .label("Cancel")
+                            .label(sm_core::t!("contacts.cancel"))
                             .min_w(px(80.))
                             .on_click(|_, window, cx| dialog_window::close(window, cx)),
                     ),

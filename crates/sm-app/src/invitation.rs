@@ -10,14 +10,15 @@ use sm_engine::{Command, Invitation};
 
 use crate::{MailWindow, calendar_view};
 
-const ANSWERS: [(Reply, &str, &str); 3] = [
-    (Reply::Accepted, "Accept", "accepted"),
-    (Reply::Tentative, "Tentative", "tentatively accepted"),
-    (Reply::Declined, "Decline", "declined"),
+// The reply, its button's id and label key, and its word for the messages' selects.
+const ANSWERS: [(Reply, &str, &str, &str); 3] = [
+    (Reply::Accepted, "Accept", "invitation.accept", "accepted"),
+    (Reply::Tentative, "Tentative", "invitation.tentative", "tentative"),
+    (Reply::Declined, "Decline", "invitation.decline", "declined"),
 ];
 
 fn said(answer: Reply) -> &'static str {
-    ANSWERS.iter().find(|(known, ..)| *known == answer).map_or("answered", |(.., said)| said)
+    ANSWERS.iter().find(|(known, ..)| *known == answer).map_or("other", |(.., said)| said)
 }
 
 impl MailWindow {
@@ -34,14 +35,19 @@ impl MailWindow {
         let invitation = Outgoing {
             from: me,
             to: event.attendees.iter().map(|attendee| attendee.mailbox.clone()).collect(),
-            subject: format!("Invitation: {}", event.title),
-            text: format!("{who} invites you: {}, {}.", event.title, calendar_view::when(&event)),
+            subject: sm_core::t!("invitation.mail.subject", title = event.title),
+            text: sm_core::t!(
+                "invitation.mail.text",
+                who = who,
+                title = event.title,
+                when = calendar_view::when(&event)
+            ),
             calendar: Some(text),
             ..Outgoing::default()
         };
         self.composed += 1;
         self.engine.send(account, Command::Send(self.composed, invitation));
-        window.push_notification(Notification::info("The invitations are on their way."), cx);
+        window.push_notification(Notification::info(sm_core::t!("invitation.sent")), cx);
     }
 
     pub fn me(&self, account: usize) -> Mailbox {
@@ -65,18 +71,21 @@ impl MailWindow {
         let mut actions = h_flex().gap_2().flex_wrap();
         let note = match method.as_str() {
             "REQUEST" => {
-                for (answer, label, _) in ANSWERS {
+                for (answer, id, label, _) in ANSWERS {
                     let text = text.to_string();
                     let chosen = state.is_some_and(|(given, _)| given == Some(answer));
-                    let button = Button::new(label).small().label(label).disabled(state.is_some_and(|(_, done)| !done));
+                    let button = Button::new(id)
+                        .small()
+                        .label(sm_core::l10n::tr(label))
+                        .disabled(state.is_some_and(|(_, done)| !done));
                     let button = if chosen { button.primary() } else { button.outline() };
                     actions = actions.child(button.on_click(cx.listener(move |this, _, _, cx| {
                         this.answer_invitation(account, text.clone(), Some(answer), cx)
                     })));
                 }
                 match state {
-                    Some((Some(answer), true)) => Some(format!("You {}.", said(answer))),
-                    Some((_, false)) => Some("Answering…".into()),
+                    Some((Some(answer), true)) => Some(sm_core::t!("invitation.you_answered", answer = said(answer))),
+                    Some((_, false)) => Some(sm_core::t!("invitation.answering")),
                     _ => None,
                 }
             }
@@ -87,27 +96,24 @@ impl MailWindow {
                     Button::new("invitation-remove")
                         .small()
                         .outline()
-                        .label("Remove from calendar")
+                        .label(sm_core::t!("invitation.remove"))
                         .disabled(state.is_some())
                         .on_click(
                             cx.listener(move |this, _, _, cx| this.answer_invitation(account, text.clone(), None, cx)),
                         ),
                 );
-                Some(if done { "Removed from your calendar." } else { "This event was cancelled." }.into())
+                Some(if done { sm_core::t!("invitation.removed") } else { sm_core::t!("invitation.cancelled") })
             }
             "REPLY" => event.attendees.first().map(|attendee| {
                 let who = match attendee.mailbox.name.is_empty() {
                     true => attendee.mailbox.address.clone(),
                     false => attendee.mailbox.name.clone(),
                 };
-                match attendee.reply {
-                    Reply::Waiting => format!("{who} answered."),
-                    reply => format!("{who} {}.", said(reply)),
-                }
+                sm_core::t!("invitation.they_answered", who = who, answer = said(attendee.reply))
             }),
             _ => None,
         };
-        let title = if event.title.is_empty() { "(No title)".to_string() } else { event.title.clone() };
+        let title = if event.title.is_empty() { sm_core::t!("event.no_title") } else { event.title.clone() };
         Some(
             h_flex()
                 .items_start()
@@ -125,7 +131,11 @@ impl MailWindow {
                         .child(div().text_sm().font_semibold().child(title))
                         .child(line(calendar_view::when(&event)))
                         .children(place.map(line))
-                        .children(organizer.filter(|_| method != "REPLY").map(|who| line(format!("Organizer: {who}"))))
+                        .children(
+                            organizer
+                                .filter(|_| method != "REPLY")
+                                .map(|who| line(sm_core::t!("invitation.organizer", who = who))),
+                        )
                         .children(note.map(|note| div().pt_1().text_sm().child(note)))
                         .when(method == "REQUEST" || method == "CANCEL", |card| {
                             card.child(div().pt_1().child(actions))
@@ -157,7 +167,7 @@ impl MailWindow {
             Ok(mail) => mail,
             Err(reason) => {
                 self.answers.remove(&uid);
-                let note = Notification::error(format!("The invitation was not answered: {reason}"));
+                let note = Notification::error(sm_core::t!("invitation.answer_failed", reason = reason));
                 return window.push_notification(note, cx);
             }
         };
@@ -171,16 +181,11 @@ impl MailWindow {
         let Some(organizer) = invitation.event.organizer.clone() else { return };
         let me = self.me(account);
         let who = if me.name.is_empty() { me.address.clone() } else { me.name.clone() };
-        let subject = match answer {
-            Reply::Accepted => "Accepted",
-            Reply::Tentative => "Tentative",
-            _ => "Declined",
-        };
         let reply = Outgoing {
             from: me.clone(),
             to: vec![organizer],
-            subject: format!("{subject}: {}", invitation.event.title),
-            text: format!("{who} has {} the invitation.", said(answer)),
+            subject: sm_core::t!("invitation.reply.subject", answer = said(answer), title = invitation.event.title),
+            text: sm_core::t!("invitation.reply.text", who = who, answer = said(answer)),
             calendar: sm_engine::reply_text(&text, answer, &me),
             ..Outgoing::default()
         };

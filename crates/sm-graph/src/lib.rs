@@ -775,6 +775,9 @@ impl GraphBackend {
                 StatusCode::FORBIDDEN if path.contains("/messageRules") => {
                     Error::Auth(Some("Sign in with Microsoft again to let Sirona Mail change Outlook's rules".into()))
                 }
+                StatusCode::FORBIDDEN if path.ends_with("/me/people") => {
+                    Error::Auth(Some("Sign in with Microsoft again to let Sirona Mail search the directory".into()))
+                }
                 // Signed in before tasks needed Tasks.ReadWrite.
                 StatusCode::FORBIDDEN if path.contains("/todo/") => {
                     Error::Auth(Some("Sign in with Microsoft again to let Sirona Mail see your To Do tasks".into()))
@@ -1540,6 +1543,29 @@ fn schedules(found: &Value, start: i64, end: i64) -> Vec<Busy> {
         .collect()
 }
 
+// Someone the People API knows: the organization's directory and those written to.
+fn person(found: &Value) -> Option<Contact> {
+    let emails: Vec<String> = found["scoredEmailAddresses"]
+        .as_array()?
+        .iter()
+        .filter_map(|email| email["address"].as_str().map(str::to_string))
+        .collect();
+    let phones = found["phones"].as_array().into_iter().flatten();
+    Some(Contact {
+        id: found["id"].as_str().unwrap_or_default().into(),
+        name: found["displayName"]
+            .as_str()
+            .filter(|name| !name.is_empty())
+            .or(emails.first().map(String::as_str))?
+            .into(),
+        organization: found["companyName"].as_str().unwrap_or_default().into(),
+        phones: phones.filter_map(|phone| phone["number"].as_str().map(str::to_string)).collect(),
+        emails,
+        ..Contact::default()
+    })
+    .filter(|contact| !contact.emails.is_empty())
+}
+
 fn todo_task(list: &str, found: &Value) -> Option<Task> {
     let due = found["dueDateTime"]["dateTime"].as_str().and_then(|at| at.get(..10)).map(str::to_string);
     Some(Task {
@@ -1566,6 +1592,18 @@ fn todo_body(task: &Task) -> Value {
 impl ContactBackend for GraphBackend {
     fn set_secret(&mut self, secret: String) {
         self.token = Some(secret);
+    }
+
+    async fn directory(&mut self, query: &str) -> Result<Vec<Contact>> {
+        let search = format!("\"{}\"", query.replace('"', ""));
+        let fields = [
+            ("$search", search.as_str()),
+            ("$top", "25"),
+            ("$select", "id,displayName,scoredEmailAddresses,companyName,phones"),
+        ];
+        let url = self.url(&["me", "people"], &fields)?;
+        let found: Value = self.get(url, None).await?;
+        Ok(found["value"].as_array().into_iter().flatten().filter_map(person).collect())
     }
 
     // shortcut: default contacts folder only; walk contactFolders if needed.
@@ -1655,6 +1693,18 @@ fn replies_setting(reply: &AutoReply) -> Value {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn reads_people() {
+        let found = json!({ "id": "p", "displayName": "Ada Weber", "companyName": "Contoso",
+            "scoredEmailAddresses": [{ "address": "ada@contoso.com" }], "phones": [{ "number": "+49 30 1" }] });
+        let ada = person(&found).unwrap();
+        assert_eq!(
+            (ada.name.as_str(), ada.emails.as_slice(), ada.phones.len()),
+            ("Ada Weber", ["ada@contoso.com".to_string()].as_slice(), 1)
+        );
+        assert_eq!(person(&json!({ "displayName": "No address", "scoredEmailAddresses": [] })), None);
+    }
 
     #[test]
     fn reads_schedules() {

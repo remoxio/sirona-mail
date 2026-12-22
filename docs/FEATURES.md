@@ -105,7 +105,7 @@ What other mail, calendar and contacts apps do, and where Sirona Mail stands. Th
 | Groups and mailing lists | all | Partly (CardDAV and iCloud groups shown with their people; Write to all; the composer suggests a group and writes its people; groups are not made or changed here; Outlook contact lists not read) | P2 |
 | Photos | all | Partly (CardDAV pictures in the contacts list, the card and beside the sender's mail; Outlook contact photos not fetched; no setting a picture) | P2 |
 | Several address books, shown or hidden | all | Partly (CardDAV books listed under Contacts; picking one shows only it and new contacts go there; Outlook's other contact folders not read) | P2 |
-| Directory search (company address list, LDAP) | OL, TB, EM, AP | — | P2 |
+| Directory search (company address list, LDAP) | OL, TB, EM, AP | Partly (the composer suggests people from an LDAP directory set in Settings › Mail, and from Outlook's People search; not in the Contacts view; Outlook needs a new sign-in for People.Read; LDAP tried on a public test server, Outlook untested) | P2 |
 | Collected addresses (people written to) | TB, GM, AP | Done (everyone sent to is kept in the profile, most written to first, and suggested after the contacts) | P2 |
 | Import and export vCard and CSV | all | Done (Contacts › Import… reads .vcf and Outlook's or Google's .csv; Export… writes .vcf) | P2 |
 | Merge duplicates | GM, AP, OL | — | P3 |
@@ -143,7 +143,7 @@ What other mail, calendar and contacts apps do, and where Sirona Mail stands. Th
 |---|---|---|---|
 | Light, dark, system theme; desktop look | all | Done | — |
 | Profile backup, master password | TB | Done | — |
-| Translations (Hungarian first) | all | — | P2 |
+| Translations (Hungarian first) | all | Partly (English and Hungarian, Settings › Appearance › Language or the system's; dates in the language; the mail toolbar drops its labels when they don't fit; server folder names and the servers' own errors stay as sent; some placeholders change only after a restart) | P2 |
 | Screen readers, keyboard-only use | OL, TB, AP | Partly (keyboard in mail) | P2 |
 | Text size and density (compact, roomy) | OL, GM, TB | Partly (Settings › Appearance › Text size: 90–130 % of the desktop's; no density choice; at Largest a narrow window squeezes the toolbar's search box) | P2 |
 | Keyboard shortcuts list; Gmail-style keys | GM, SH, SP, OL | — | P3 |

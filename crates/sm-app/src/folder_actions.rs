@@ -59,14 +59,14 @@ enum Naming {
 
 impl MailWindow {
     pub fn folder_menu(account: usize, folder: &Folder, menu: PopupMenu, mail: WeakEntity<Self>) -> PopupMenu {
-        let item = |label: &'static str, icon: IconName, run: Run| {
+        let item = |label: String, icon: IconName, run: Run| {
             let mail = mail.clone();
             PopupMenuItem::new(label).icon(icon).on_click(move |_, window, cx| {
                 let _ = mail.update(cx, |mail, cx| run(mail, window, cx));
             })
         };
         let (id, name) = (folder.id.clone(), folder.name.clone());
-        let mut menu = menu.item(item("New folder…", IconName::FolderPlus, {
+        let mut menu = menu.item(item(sm_core::t!("folder.menu.new"), IconName::FolderPlus, {
             let id = id.clone();
             Box::new(move |mail, window, cx| {
                 mail.ask_folder_name(account, Naming::New(Some(id.clone())), String::new(), window, cx)
@@ -76,25 +76,25 @@ impl MailWindow {
             let (rename, delete) = ((id.clone(), name.clone()), (id.clone(), name.clone()));
             menu = menu
                 .item(item(
-                    "Rename…",
+                    sm_core::t!("folder.menu.rename"),
                     IconName::Pencil,
                     Box::new(move |mail, window, cx| {
                         mail.ask_folder_name(account, Naming::Rename(rename.0.clone()), rename.1.clone(), window, cx)
                     }),
                 ))
                 .item(item(
-                    "Delete folder",
+                    sm_core::t!("folder.menu.delete"),
                     IconName::Trash,
                     Box::new(move |mail, window, cx| mail.ask_delete_folder(account, &delete.0, &delete.1, window, cx)),
                 ));
         }
-        menu = menu.item(item("Import mail…", IconName::FileInput, {
+        menu = menu.item(item(sm_core::t!("folder.menu.import"), IconName::FileInput, {
             let id = id.clone();
             Box::new(move |mail, window, cx| mail.import_into(account, id.clone(), window, cx))
         }));
         if matches!(folder.role, Some(FolderRole::Trash | FolderRole::Junk)) {
             menu = menu.separator().item(item(
-                "Empty folder",
+                sm_core::t!("folder.menu.empty"),
                 IconName::Trash,
                 Box::new(move |mail, window, cx| mail.ask_empty_folder(account, &id, &name, window, cx)),
             ));
@@ -104,8 +104,12 @@ impl MailWindow {
 
     // .eml files or mbox files, put into the folder as read.
     fn import_into(&mut self, account: usize, folder: String, window: &mut Window, cx: &mut Context<Self>) {
-        let options =
-            PathPromptOptions { files: true, directories: false, multiple: true, prompt: Some("Import".into()) };
+        let options = PathPromptOptions {
+            files: true,
+            directories: false,
+            multiple: true,
+            prompt: Some(sm_core::t!("folder.import.button").into()),
+        };
         let picked = cx.prompt_for_paths(options);
         cx.spawn_in(window, async move |this, cx| {
             if let Ok(Ok(Some(files))) = picked.await {
@@ -124,9 +128,8 @@ impl MailWindow {
         cx: &mut Context<Self>,
     ) {
         let note = match result {
-            Ok(1) => Notification::info("1 message imported."),
-            Ok(count) => Notification::info(format!("{count} messages imported.")),
-            Err(reason) => Notification::error(format!("The mail was not imported: {reason}")),
+            Ok(count) => Notification::info(sm_core::t!("folder.import.done", count = count)),
+            Err(reason) => Notification::error(sm_core::t!("folder.import.failed", reason = reason)),
         };
         window.push_notification(note, cx);
         self.engine.send(account, Command::Messages(folder));
@@ -146,7 +149,11 @@ impl MailWindow {
         cx: &mut Context<Self>,
     ) {
         let (mail, address) = (cx.weak_entity(), self.address(account));
-        let title = if matches!(naming, Naming::New(_)) { "New folder" } else { "Rename folder" };
+        let title = if matches!(naming, Naming::New(_)) {
+            sm_core::t!("folder.new.title")
+        } else {
+            sm_core::t!("folder.rename.title")
+        };
         let build = move |_, window: &mut Window, cx: &mut App| {
             cx.new(|cx| FolderDialog::new(mail, address, naming, name, window, cx))
         };
@@ -154,7 +161,7 @@ impl MailWindow {
             view.update(cx, |this, cx| this.save(window, cx));
             false
         };
-        dialog_window::show(title.into(), size(px(400.), px(150.)), parent, cx, build, save);
+        dialog_window::show(title, size(px(400.), px(150.)), parent, cx, build, save);
     }
 
     // Into Trash, as Outlook and Thunderbird do; only from Trash, or on Gmail where mail stays in All Mail, for good.
@@ -164,23 +171,23 @@ impl MailWindow {
         let gmail = self.configs.get(account).is_some_and(account_dialog::gmail);
         let (title, text, change) = match trash.filter(|_| !gmail) {
             Some(trash) => (
-                format!("Move {name} to {}?", trash.name),
-                format!("The folder and the mail in it go to {}, from where they can come back.", trash.name),
+                sm_core::t!("folder.delete.to_trash.title", folder = name, trash = trash.name),
+                sm_core::t!("folder.delete.to_trash.text", trash = trash.name),
                 FolderChange::Move { id: id.into(), parent: Some(trash.id.clone()) },
             ),
             None if gmail => (
-                format!("Delete the {name} label?"),
-                "Its mail stays in All Mail.".to_string(),
+                sm_core::t!("folder.delete.label.title", label = name),
+                sm_core::t!("folder.delete.label.text"),
                 FolderChange::Delete { id: id.into() },
             ),
             None => (
-                format!("Delete {name} for good?"),
-                "The folder, the folders in it and all their mail are deleted on the server.".to_string(),
+                sm_core::t!("folder.delete.title", folder = name),
+                sm_core::t!("folder.delete.text"),
                 FolderChange::Delete { id: id.into() },
             ),
         };
         let (mail, address) = (cx.weak_entity(), self.address(account));
-        dialog_window::question(title, text, "Delete".into(), true, parent, cx, move |_, cx| {
+        dialog_window::question(title, text, sm_core::t!("folder.delete.button"), true, parent, cx, move |_, cx| {
             let change = change.clone();
             let _ = mail.update(cx, |mail, _| mail.send_to(&address, Command::ChangeFolder(change)));
         });
@@ -188,9 +195,9 @@ impl MailWindow {
 
     fn ask_empty_folder(&mut self, account: usize, id: &str, name: &str, parent: &mut Window, cx: &mut Context<Self>) {
         let (mail, id, address) = (cx.weak_entity(), id.to_string(), self.address(account));
-        let title = format!("Empty {name}?");
-        let text = "All mail in it is deleted for good.".to_string();
-        dialog_window::question(title, text, "Empty".into(), true, parent, cx, move |_, cx| {
+        let title = sm_core::t!("folder.empty.title", folder = name);
+        let text = sm_core::t!("folder.empty.text");
+        dialog_window::question(title, text, sm_core::t!("folder.empty.button"), true, parent, cx, move |_, cx| {
             let change = FolderChange::Empty { id: id.clone() };
             let _ = mail.update(cx, |mail, _| mail.send_to(&address, Command::ChangeFolder(change)));
         });
@@ -221,14 +228,14 @@ impl MailWindow {
         cx: &mut Context<Self>,
     ) {
         if let Err(reason) = result {
-            let what = match change {
-                FolderChange::Create { .. } => "made",
-                FolderChange::Rename { .. } => "renamed",
-                FolderChange::Move { .. } => "moved",
-                FolderChange::Delete { .. } => "deleted",
-                FolderChange::Empty { .. } => "emptied",
+            let text = match change {
+                FolderChange::Create { .. } => sm_core::t!("folder.failed.create", reason = reason),
+                FolderChange::Rename { .. } => sm_core::t!("folder.failed.rename", reason = reason),
+                FolderChange::Move { .. } => sm_core::t!("folder.failed.move", reason = reason),
+                FolderChange::Delete { .. } => sm_core::t!("folder.failed.delete", reason = reason),
+                FolderChange::Empty { .. } => sm_core::t!("folder.failed.empty", reason = reason),
             };
-            window.push_notification(Notification::error(format!("The folder was not {what}: {reason}")), cx);
+            window.push_notification(Notification::error(text), cx);
         }
         self.engine.send(account, Command::Refresh);
         if let FolderChange::Empty { id } = change {
@@ -255,7 +262,9 @@ impl FolderDialog {
         window: &mut Window,
         cx: &mut Context<Self>,
     ) -> Self {
-        let name = cx.new(|cx| InputState::new(window, cx).placeholder("Name").default_value(before));
+        let name = cx.new(|cx| {
+            InputState::new(window, cx).placeholder(sm_core::t!("folder.name.placeholder")).default_value(before)
+        });
         name.update(cx, |input, cx| input.focus(window, cx));
         let _enter = cx.subscribe_in(&name, window, |this, _, event: &InputEvent, window, cx| {
             if matches!(event, InputEvent::PressEnter { .. }) {
@@ -268,7 +277,7 @@ impl FolderDialog {
     fn save(&mut self, window: &mut Window, cx: &mut Context<Self>) {
         let name = self.name.read(cx).value().trim().to_string();
         if name.is_empty() {
-            self.problem = Some("Give it a name.".into());
+            self.problem = Some(sm_core::t!("folder.name.missing").into());
             return cx.notify();
         }
         let change = match self.naming.clone() {
@@ -298,7 +307,7 @@ impl Render for FolderDialog {
                         Role::Main,
                         Button::new("folder-save")
                             .primary()
-                            .label("Save")
+                            .label(sm_core::t!("folder.save"))
                             .min_w(px(80.))
                             .on_click(cx.listener(|this, _, window, cx| this.save(window, cx))),
                     ),
@@ -306,7 +315,7 @@ impl Render for FolderDialog {
                         Role::Dismiss,
                         Button::new("folder-cancel")
                             .outline()
-                            .label("Cancel")
+                            .label(sm_core::t!("folder.cancel"))
                             .min_w(px(80.))
                             .on_click(|_, window, cx| dialog_window::close(window, cx)),
                     ),

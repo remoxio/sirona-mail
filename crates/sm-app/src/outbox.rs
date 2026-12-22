@@ -6,8 +6,8 @@ use gpui_kit::component::button::{Button, ButtonVariants};
 use gpui_kit::component::notification::Notification;
 use gpui_kit::component::{Sizable, WindowExt};
 use gpui_kit::*;
-use sm_core::Outgoing;
 use sm_core::outbox::{Scheduled, reopened};
+use sm_core::{Outgoing, t};
 use sm_engine::Command;
 
 use crate::MailWindow;
@@ -16,7 +16,7 @@ pub const OUTBOX: &str = "outbox.toml";
 pub const COLLECTED: &str = "written-to.toml";
 
 fn shown(at: i64) -> String {
-    Local.timestamp_opt(at, 0).single().map(|at| at.format("%a %-d %b, %H:%M").to_string()).unwrap_or_default()
+    Local.timestamp_opt(at, 0).single().map(crate::snooze::shown).unwrap_or_default()
 }
 
 impl MailWindow {
@@ -39,13 +39,13 @@ impl MailWindow {
         self.outbox.mail.push(Scheduled { id, account, at, later: later.is_some(), message });
         self.save_outbox(window, cx);
         if later.is_some() {
-            let note = format!("It will be sent {}, while this app runs. Open its draft to stop it.", shown(at));
+            let note = t!("outbox.later", when = shown(at));
             return window.push_notification(Notification::info(note), cx);
         }
         let mail = cx.weak_entity();
-        let toast = Notification::info("Sending…").id1::<Scheduled>(id as u64).action(move |_, _, _| {
+        let toast = Notification::info(t!("outbox.sending")).id1::<Scheduled>(id as u64).action(move |_, _, _| {
             let mail = mail.clone();
-            Button::new("undo-send").ghost().small().label("Undo").on_click(move |_, window, cx| {
+            Button::new("undo-send").ghost().small().label(t!("outbox.undo")).on_click(move |_, window, cx| {
                 window.remove_notification1::<Scheduled>(id as u64, cx);
                 let _ = mail.update(cx, |this, cx| this.undo_send(id, window, cx));
             })
@@ -89,7 +89,7 @@ impl MailWindow {
                 None => {
                     self.outbox.take(kept.id);
                     self.save_outbox(window, cx);
-                    let note = format!("{} is no longer here to send it; it is open again.", kept.account);
+                    let note = t!("outbox.account_gone", account = kept.account);
                     window.push_notification(Notification::warning(note), cx);
                     self.compose(Some(reopened(&kept.message)), window, cx);
                 }
@@ -109,7 +109,7 @@ impl MailWindow {
         let kept = self.outbox.take(id);
         self.save_outbox(window, cx);
         if let (Err(reason), Some(kept)) = (result, kept) {
-            let note = format!("“{}” was not sent: {reason}. It is open again.", kept.message.subject);
+            let note = t!("outbox.failed", subject = kept.message.subject, reason = reason);
             window.push_notification(Notification::error(note).autohide(false), cx);
             self.compose(Some(reopened(&kept.message)), window, cx);
         }
@@ -120,7 +120,7 @@ impl MailWindow {
     pub fn unschedule(&mut self, draft: &str, window: &mut Window, cx: &mut Context<Self>) {
         if self.outbox.take_draft(draft).is_some() {
             self.save_outbox(window, cx);
-            window.push_notification(Notification::info("It will not be sent later."), cx);
+            window.push_notification(Notification::info(t!("outbox.unscheduled")), cx);
         }
     }
 
@@ -133,7 +133,7 @@ impl MailWindow {
 
     fn save_outbox(&self, window: &mut Window, cx: &mut App) {
         if let Err(reason) = sm_engine::save_state(&self.profile, OUTBOX, &self.outbox) {
-            window.push_notification(Notification::error(format!("The outbox was not saved: {reason}")), cx);
+            window.push_notification(Notification::error(t!("outbox.save_failed", reason = reason)), cx);
         }
     }
 }

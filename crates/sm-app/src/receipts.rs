@@ -5,7 +5,7 @@ use gpui_kit::assets::IconName;
 use gpui_kit::component::button::{Button, ButtonVariants};
 use gpui_kit::component::{ActiveTheme, Icon, Sizable, h_flex};
 use gpui_kit::*;
-use sm_core::{FolderRole, MessageBody, MessageSummary};
+use sm_core::{FolderRole, MessageBody, MessageSummary, t};
 use sm_engine::Command;
 
 use crate::MailWindow;
@@ -44,11 +44,9 @@ impl MailWindow {
             .text_xs()
             .text_color(theme.muted_foreground)
             .child(Icon::new(IconName::MailCheck).small())
-            .child(
-                div().flex_1().min_w_0().whitespace_normal().child("The sender asked to be told when you read this."),
-            )
-            .child(Button::new("send-receipt").small().label("Send receipt").on_click(send))
-            .child(Button::new("ignore-receipt").small().ghost().label("Ignore").on_click(ignore));
+            .child(div().flex_1().min_w_0().whitespace_normal().child(t!("receipts.asked")))
+            .child(Button::new("send-receipt").small().label(t!("receipts.send")).on_click(send))
+            .child(Button::new("ignore-receipt").small().ghost().label(t!("receipts.ignore")).on_click(ignore));
         Some(bar.into_any_element())
     }
 

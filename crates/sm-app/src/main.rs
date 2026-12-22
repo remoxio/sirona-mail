@@ -12,7 +12,7 @@ mod events;
 mod folder_pane;
 mod list;
 mod reading;
-use sm_core::{conversations, dates, folder_tree, list_filter, respond, wide_search};
+use sm_core::{conversations, dates, folder_tree, list_filter, respond, t, wide_search};
 mod account_dialog;
 mod account_icon;
 mod account_manager;
@@ -23,6 +23,7 @@ mod calendar_dialog;
 mod calendar_view;
 mod composer;
 mod contact_dialog;
+mod directory;
 mod event_dialog;
 mod folder_actions;
 mod html_view;
@@ -187,6 +188,7 @@ struct MailWindow {
     // The address book shown; all when none.
     book: Option<String>,
     tasks_shown: bool,
+    directory: directory::Directory,
     // The event dialog waiting for free/busy times.
     free_busy_for: Option<WeakEntity<event_dialog::EventDialog>>,
     tasks: HashMap<usize, Result<sm_core::Tasks, String>>,
@@ -272,6 +274,15 @@ const VIEWS: [(View, IconName, &str); 3] = [
     (View::Calendar, IconName::Calendar, "Calendar"),
     (View::People, IconName::Users, "Contacts"),
 ];
+
+// The tab's name in the app's language; VIEWS keeps the English one.
+pub fn view_title(view: View) -> String {
+    match view {
+        View::Mail => t!("app.view.mail"),
+        View::Calendar => t!("app.view.calendar"),
+        View::People => t!("app.view.contacts"),
+    }
+}
 
 // The tabs that are on and offered; samples have them all.
 fn services(configs: &[AccountConfig], address: &str) -> [bool; VIEWS.len()] {
@@ -383,10 +394,12 @@ impl MailWindow {
         match opened {
             Opened::Locked => {
                 let vault = vault.clone();
-                window.defer(cx, move |window, cx| profile_view::ask(profile_view::Ask::Unlock, vault, window, cx, |_, _| {}))
+                window.defer(cx, move |window, cx| {
+                    profile_view::ask(profile_view::Ask::Unlock, vault, window, cx, |_, _| {})
+                })
             }
             Opened::Reset => window.defer(cx, |window, cx| {
-                let note = Notification::warning("Saved sign-ins could not be opened on this computer. Sign in to your accounts again. Set a master password in Settings › Profile to avoid this next time.").autohide(false);
+                let note = Notification::warning(t!("app.signins_reset")).autohide(false);
                 window.push_notification(note, cx)
             }),
             Opened::Open => {}
@@ -395,9 +408,14 @@ impl MailWindow {
         restyle(settings.appearance, window, cx);
         #[cfg(any(target_os = "linux", target_os = "freebsd"))]
         gpui_look::draw_toolkit_controls(window, cx);
-        let password = cx.new(|cx| InputState::new(window, cx).masked(true).placeholder("Password"));
-        let search = VIEWS.map(|(_, _, title)| {
-            let text = format!("Search {}", title.to_lowercase());
+        let password =
+            cx.new(|cx| InputState::new(window, cx).masked(true).placeholder(t!("app.password.placeholder")));
+        let search = VIEWS.map(|(view, ..)| {
+            let text = match view {
+                View::Mail => t!("app.search.mail"),
+                View::Calendar => t!("app.search.calendar"),
+                View::People => t!("app.search.contacts"),
+            };
             cx.new(|cx| InputState::new(window, cx).placeholder(text))
         });
         let mut subscriptions = vec![
@@ -409,7 +427,7 @@ impl MailWindow {
                 _ => {}
             }),
         ];
-        let new_task = cx.new(|cx| InputState::new(window, cx).placeholder("Add a task"));
+        let new_task = cx.new(|cx| InputState::new(window, cx).placeholder(t!("app.task.add.placeholder")));
         subscriptions.push(cx.subscribe_in(&new_task, window, |this, _, event: &InputEvent, window, cx| {
             if matches!(event, InputEvent::PressEnter { .. }) {
                 this.task_entered(window, cx);
@@ -526,6 +544,7 @@ impl MailWindow {
             book: None,
             tasks_shown: false,
             free_busy_for: None,
+            directory: Default::default(),
             tasks: HashMap::new(),
             task_list: None,
             new_task,
@@ -1081,7 +1100,7 @@ impl Render for MailWindow {
                     .child(self.app_rail(cx))
                     .child(match self.on_rail(self.selected.0) {
                         false => {
-                            let text = "No account has a tab turned on. Turn them on in Accounts, on the cog's menu.";
+                            let text = t!("app.no_tabs");
                             placeholder(IconName::CircleUser, text, cx.theme().muted_foreground).into_any_element()
                         }
                         true => v_flex()
@@ -1133,7 +1152,7 @@ impl Render for Notice {
             .child(
                 h_flex()
                     .justify_end()
-                    .child(Button::new("quit").primary().label("Quit").on_click(|_, _, cx| cx.quit())),
+                    .child(Button::new("quit").primary().label(t!("app.quit")).on_click(|_, _, cx| cx.quit())),
             )
     }
 }
@@ -1156,6 +1175,7 @@ impl AssetSource for Assets {
 
 fn notice(problem: String) {
     eprintln!("{problem}");
+    sm_core::l10n::set_language(None);
     gpui_kit::application().with_assets(AllAssets).run(move |cx| {
         gpui_kit::init(cx);
         let options = WindowOptions {
@@ -1206,10 +1226,10 @@ fn start_accounts(
             (accounts, configs, None)
         }
         Ok(_) => {
-            let banner = "Sample accounts. Add your own with + in the side bar.".into();
+            let banner = t!("app.samples.banner");
             (mock::start(&mut engine), Vec::new(), Some(banner))
         }
-        Err(error) => (mock::start(&mut engine), Vec::new(), Some(format!("Sample accounts: {error}"))),
+        Err(error) => (mock::start(&mut engine), Vec::new(), Some(t!("app.samples.failed", reason = error))),
     };
     (engine, events, accounts, configs, banner)
 }
@@ -1225,6 +1245,8 @@ fn main() {
     let (vault, opened) = Vault::open(profile.file("secrets.toml"), profile.id(), Box::new(SystemKeys));
     let vault = Arc::new(vault);
     let settings = sm_engine::load_settings(&profile);
+    // Before the sample banner is worded.
+    sm_core::l10n::set_language(settings.as_ref().ok().and_then(|settings| settings.language.as_deref()));
     sm_html::keep_pictures_in(profile.file("pictures"));
     account_icon::keep_pictures_in(profile.file("icons"));
     let words = profile.file("words.txt");

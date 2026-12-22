@@ -12,7 +12,7 @@ use gpui_kit::prelude::FluentBuilder;
 use gpui_kit::*;
 use gpui_look::dialogs::window as dialog_window;
 use gpui_look::dialogs::{Role, responses};
-use sm_core::AutoReply;
+use sm_core::{AutoReply, t};
 use sm_engine::Command;
 
 use crate::MailWindow;
@@ -35,7 +35,7 @@ impl MailWindow {
             view.update(cx, |this, cx| this.save(window, cx));
             false
         };
-        dialog_window::show("Automatic replies".into(), size(px(520.), px(500.)), parent, cx, build, save);
+        dialog_window::show(t!("auto_reply.title"), size(px(520.), px(500.)), parent, cx, build, save);
     }
 }
 
@@ -117,8 +117,8 @@ impl AutoReplyDialog {
         match (answer, &self.state) {
             (Ok(_), State::Saving) => return dialog_window::close(window, cx),
             (Ok(reply), _) => self.fill(reply, window, cx),
-            (Err(reason), State::Saving) => self.problem = Some(format!("Not saved: {reason}").into()),
-            (Err(reason), _) => self.problem = Some(format!("The settings could not be read: {reason}").into()),
+            (Err(reason), State::Saving) => self.problem = Some(t!("auto_reply.save_failed", reason = reason).into()),
+            (Err(reason), _) => self.problem = Some(t!("auto_reply.read_failed", reason = reason).into()),
         }
         self.state = State::Ready;
         cx.notify();
@@ -142,8 +142,8 @@ impl AutoReplyDialog {
         let (first, last) = (picked(&self.first, cx), picked(&self.last, cx));
         let text = self.text.read(cx).value().trim().to_string();
         self.problem = match (first, last) {
-            (Some(first), Some(last)) if last < first => Some("The last day comes before the first.".into()),
-            _ if self.on && text.is_empty() => Some("Write the reply to send.".into()),
+            (Some(first), Some(last)) if last < first => Some(t!("auto_reply.last_before_first").into()),
+            _ if self.on && text.is_empty() => Some(t!("auto_reply.no_text").into()),
             _ => None,
         };
         if self.problem.is_some() {
@@ -161,14 +161,17 @@ impl AutoReplyDialog {
         let sent = self.mail.update(cx, |mail, _| mail.send_to(&self.address, Command::SetAutoReply(reply)));
         match sent {
             Ok(()) => self.state = State::Saving,
-            Err(_) => self.problem = Some("The main window is closed.".into()),
+            Err(_) => self.problem = Some(t!("auto_reply.main_closed").into()),
         }
         cx.notify();
     }
 }
 
-fn row(label: &'static str, content: impl IntoElement) -> Div {
-    h_flex().gap_3().child(div().w(px(LABEL)).flex_none().child(label)).child(div().flex_1().min_w_0().child(content))
+fn row(label: impl Into<SharedString>, content: impl IntoElement) -> Div {
+    h_flex()
+        .gap_3()
+        .child(div().w(px(LABEL)).flex_none().child(label.into()))
+        .child(div().flex_1().min_w_0().child(content))
 }
 
 impl Render for AutoReplyDialog {
@@ -176,8 +179,8 @@ impl Render for AutoReplyDialog {
         let muted = cx.theme().muted_foreground;
         let ready = self.state == State::Ready;
         let note = match self.state {
-            State::Reading => Some("Reading the settings…"),
-            State::Saving => Some("Saving…"),
+            State::Reading => Some(t!("auto_reply.reading")),
+            State::Saving => Some(t!("auto_reply.saving")),
             State::Ready => None,
         };
         v_flex()
@@ -185,31 +188,35 @@ impl Render for AutoReplyDialog {
             .p_4()
             .gap_3()
             .text_sm()
-            .child(
-                Switch::new("auto-reply-on")
-                    .label("Send automatic replies")
-                    .checked(self.on)
-                    .disabled(!ready)
-                    .on_click(cx.listener(|this, on: &bool, _, cx| {
-                        this.on = *on;
-                        cx.notify();
-                    })),
-            )
-            .child(row("First day", DatePicker::new(&self.first).placeholder("From now").cleanable(true)))
-            .child(row("Last day", DatePicker::new(&self.last).placeholder("Until turned off").cleanable(true)))
-            .when(self.has_subject, |this| this.child(row("Subject", Input::new(&self.subject).disabled(!ready))))
+            .child(Switch::new("auto-reply-on").label(t!("auto_reply.on")).checked(self.on).disabled(!ready).on_click(
+                cx.listener(|this, on: &bool, _, cx| {
+                    this.on = *on;
+                    cx.notify();
+                }),
+            ))
+            .child(row(
+                t!("auto_reply.first_day"),
+                DatePicker::new(&self.first).placeholder(t!("auto_reply.first_day.none")).cleanable(true),
+            ))
+            .child(row(
+                t!("auto_reply.last_day"),
+                DatePicker::new(&self.last).placeholder(t!("auto_reply.last_day.none")).cleanable(true),
+            ))
+            .when(self.has_subject, |this| {
+                this.child(row(t!("auto_reply.subject"), Input::new(&self.subject).disabled(!ready)))
+            })
             .child(
                 h_flex()
                     .items_start()
                     .gap_3()
-                    .child(div().w(px(LABEL)).flex_none().pt_1().child("Message"))
+                    .child(div().w(px(LABEL)).flex_none().pt_1().child(t!("auto_reply.message")))
                     .child(div().flex_1().min_w_0().h(px(140.)).child(Textarea::new(&self.text).h_full())),
             )
             .when(self.has_contacts, |this| {
                 this.child(row(
                     "",
                     Checkbox::new("auto-reply-contacts")
-                        .label("Only reply to people in my contacts")
+                        .label(t!("auto_reply.contacts_only"))
                         .checked(self.contacts_only)
                         .disabled(!ready)
                         .on_click(cx.listener(|this, checked: &bool, _, cx| {
@@ -232,7 +239,7 @@ impl Render for AutoReplyDialog {
                         Role::Main,
                         Button::new("auto-reply-save")
                             .primary()
-                            .label("Save")
+                            .label(t!("auto_reply.save"))
                             .min_w(px(80.))
                             .disabled(!ready)
                             .on_click(cx.listener(|this, _, window, cx| this.save(window, cx))),
@@ -241,7 +248,7 @@ impl Render for AutoReplyDialog {
                         Role::Dismiss,
                         Button::new("auto-reply-cancel")
                             .outline()
-                            .label("Cancel")
+                            .label(t!("auto_reply.cancel"))
                             .min_w(px(80.))
                             .on_click(|_, window, cx| dialog_window::close(window, cx)),
                     ),

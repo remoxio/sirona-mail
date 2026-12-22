@@ -97,11 +97,11 @@ impl MailWindow {
         let messages = self.listed();
         let query = &self.query[0];
         let title = match self.scope {
-            _ if self.unified => "All inboxes".to_string(),
+            _ if self.unified => sm_core::t!("mail.list.all_inboxes"),
             _ if query.is_empty() => name.clone(),
-            wide_search::Scope::Folder => format!("“{query}” in {name}"),
-            wide_search::Scope::Account => format!("“{query}” in all folders"),
-            wide_search::Scope::All => format!("“{query}” in all accounts"),
+            wide_search::Scope::Folder => sm_core::t!("mail.search.in_folder", query = query, folder = name),
+            wide_search::Scope::Account => sm_core::t!("mail.search.in_all_folders", query = query),
+            wide_search::Scope::All => sm_core::t!("mail.search.in_all_accounts", query = query),
         };
         let theme = cx.theme();
         let (border, muted) = (theme.border, theme.muted_foreground);
@@ -115,30 +115,43 @@ impl MailWindow {
             .child(div().flex_1().min_w_0().text_base().font_semibold().truncate().child(title))
             .when(!query.is_empty() && !self.unified, |header| {
                 let (mail, scope) = (cx.weak_entity(), self.scope);
-                let name = wide_search::SCOPES.iter().find(|(of, _)| *of == scope).map_or("", |(_, name)| *name);
-                header.child(Button::new("scope").ghost().small().label(name).dropdown_menu(move |menu, _, _| {
-                    wide_search::SCOPES.iter().fold(menu, |menu, &(of, name)| {
-                        let mail = mail.clone();
-                        menu.item(PopupMenuItem::new(name).checked(of == scope).on_click(move |_, _, cx| {
-                            let _ = mail.update(cx, |mail, cx| {
-                                mail.scope = of;
-                                mail.search_mail(cx);
-                            });
-                        }))
-                    })
-                }))
+                header.child(Button::new("scope").ghost().small().label(scope_name(scope)).dropdown_menu(
+                    move |menu, _, _| {
+                        wide_search::SCOPES.iter().fold(menu, |menu, &(of, _)| {
+                            let mail = mail.clone();
+                            menu.item(PopupMenuItem::new(scope_name(of)).checked(of == scope).on_click(
+                                move |_, _, cx| {
+                                    let _ = mail.update(cx, |mail, cx| {
+                                        mail.scope = of;
+                                        mail.search_mail(cx);
+                                    });
+                                },
+                            ))
+                        })
+                    },
+                ))
             })
             .when(!self.unified, |header| {
                 header.child({
                     let (mail, sort, reversed) = (cx.weak_entity(), self.settings.sort, self.settings.sort_reversed);
-                    let sorts = [(Sort::Date, "Date"), (Sort::From, "From"), (Sort::Subject, "Subject")];
-                    let button = Button::new("sort").ghost().small().icon(IconName::ChevronsUpDown).tooltip("Sort");
+                    let sorts = [
+                        (Sort::Date, sm_core::t!("mail.sort.date")),
+                        (Sort::From, sm_core::t!("mail.sort.from")),
+                        (Sort::Subject, sm_core::t!("mail.sort.subject")),
+                    ];
+                    let button = Button::new("sort")
+                        .ghost()
+                        .small()
+                        .icon(IconName::ChevronsUpDown)
+                        .tooltip(sm_core::t!("mail.sort"));
                     let button = match (sort, reversed) {
                         (Sort::Date, false) => button,
-                        _ => button.label(sorts.iter().find(|(of, _)| *of == sort).map_or("", |(_, name)| *name)),
+                        _ => button.label(
+                            sorts.iter().find(|(of, _)| *of == sort).map_or(String::new(), |(_, name)| name.clone()),
+                        ),
                     };
                     button.dropdown_menu(move |menu, _, _| {
-                        let item = |label: &'static str, checked: bool, change: Box<dyn Fn(&mut Settings)>| {
+                        let item = |label: String, checked: bool, change: Box<dyn Fn(&mut Settings)>| {
                             let mail = mail.clone();
                             PopupMenuItem::new(label).checked(checked).on_click(move |_, window, cx| {
                                 let _ = mail.update(cx, |mail, cx| {
@@ -146,16 +159,19 @@ impl MailWindow {
                                 });
                             })
                         };
-                        let menu = sorts.iter().fold(menu, |menu, &(of, name)| {
+                        let menu = sorts.iter().fold(menu, |menu, (of, name)| {
+                            let of = *of;
                             menu.item(item(
-                                name,
+                                name.clone(),
                                 of == sort,
                                 Box::new(move |settings| (settings.sort, settings.sort_reversed) = (of, false)),
                             ))
                         });
                         let (top, bottom) = match sort {
-                            Sort::Date => ("Newest on top", "Oldest on top"),
-                            _ => ("A on top", "Z on top"),
+                            Sort::Date => {
+                                (sm_core::t!("mail.sort.newest_first"), sm_core::t!("mail.sort.oldest_first"))
+                            }
+                            _ => (sm_core::t!("mail.sort.a_first"), sm_core::t!("mail.sort.z_first")),
                         };
                         menu.separator()
                             .item(item(top, !reversed, Box::new(|settings| settings.sort_reversed = false)))
@@ -165,23 +181,26 @@ impl MailWindow {
             })
             .child({
                 let (mail, chosen, threads) = (cx.weak_entity(), self.filter, self.settings.conversations);
-                let button = Button::new("filter").ghost().small().icon(IconName::Funnel).tooltip("Filter");
+                let button =
+                    Button::new("filter").ghost().small().icon(IconName::Funnel).tooltip(sm_core::t!("mail.filter"));
                 let button = match chosen {
                     list_filter::Filter::All => button,
                     _ => button.label(list_filter::name(chosen)).selected(true),
                 };
                 button.dropdown_menu(move |menu, _, _| {
-                    let menu = list_filter::FILTERS.iter().fold(menu, |menu, &(filter, name)| {
+                    let menu = list_filter::FILTERS.iter().fold(menu, |menu, &(filter, _)| {
                         let mail = mail.clone();
-                        menu.item(PopupMenuItem::new(name).checked(filter == chosen).on_click(move |_, _, cx| {
-                            let _ = mail.update(cx, |mail, cx| {
-                                mail.filter = filter;
-                                cx.notify();
-                            });
-                        }))
+                        menu.item(PopupMenuItem::new(list_filter::name(filter)).checked(filter == chosen).on_click(
+                            move |_, _, cx| {
+                                let _ = mail.update(cx, |mail, cx| {
+                                    mail.filter = filter;
+                                    cx.notify();
+                                });
+                            },
+                        ))
                     });
                     let mail = mail.clone();
-                    let item = PopupMenuItem::new("Show as conversations").checked(threads);
+                    let item = PopupMenuItem::new(sm_core::t!("mail.list.conversations")).checked(threads);
                     menu.separator().item(item.on_click(move |_, window, cx| {
                         let _ = mail.update(cx, |mail, cx| {
                             mail.change_settings(window, cx, |settings| settings.conversations = !threads)
@@ -193,7 +212,7 @@ impl MailWindow {
         if self.unified {
             let rows = self.unified_rows();
             if rows.is_empty() {
-                return pane.child(placeholder(IconName::Inbox, "Nothing in the inboxes", muted));
+                return pane.child(placeholder(IconName::Inbox, sm_core::t!("mail.list.inboxes_empty"), muted));
             }
             return pane.child(self.elsewhere_list(&rows, cx));
         }
@@ -202,17 +221,20 @@ impl MailWindow {
         }
         let Some(messages) = messages else {
             let text = match (folder, query.is_empty()) {
-                (None, _) => "",
-                (_, true) => "Loading…",
-                (_, false) => "Searching…",
+                (None, _) => String::new(),
+                (_, true) => sm_core::t!("mail.list.loading"),
+                (_, false) => sm_core::t!("mail.list.searching"),
             };
             return pane.child(placeholder(IconName::Inbox, text, muted));
         };
         if messages.is_empty() {
             let text = match (query.is_empty(), self.filter) {
-                (true, list_filter::Filter::All) => format!("Nothing in {name}"),
-                (true, filter) => format!("Nothing in {name} is {}", list_filter::name(filter).to_lowercase()),
-                (false, _) => format!("No results in {name}"),
+                (true, list_filter::Filter::All) => sm_core::t!("mail.list.empty", folder = name),
+                (true, list_filter::Filter::Unread) => sm_core::t!("mail.list.empty.unread", folder = name),
+                (true, list_filter::Filter::Flagged) => sm_core::t!("mail.list.empty.flagged", folder = name),
+                (true, list_filter::Filter::Attachments) => sm_core::t!("mail.list.empty.attachments", folder = name),
+                (true, list_filter::Filter::ToMe) => sm_core::t!("mail.list.empty.to_me", folder = name),
+                (false, _) => sm_core::t!("mail.list.no_results_in", folder = name),
             };
             return pane.child(placeholder(IconName::Inbox, text, muted));
         }
@@ -255,7 +277,7 @@ impl MailWindow {
             .map(|(message, motion)| {
                 let newest = thread(message).map_or(message.date, |members| members[0].date);
                 let group = match self.settings.sort {
-                    Sort::Date => SharedString::from(dates::group_and_time(newest, now).0),
+                    Sort::Date => SharedString::from(group_label(dates::group_and_time(newest, now).0)),
                     Sort::From => message.from.clone().into(),
                     Sort::Subject => sm_core::topic(&message.subject).to_string().into(),
                 };
@@ -373,14 +395,14 @@ impl MailWindow {
         let wanted = (self.query[0].clone(), self.scope);
         let by = self.found_wide.as_ref().filter(|(searched, by)| *searched == wanted && !by.is_empty());
         let Some((_, by)) = by else {
-            return placeholder(IconName::Search, "Searching…", muted).into_any_element();
+            return placeholder(IconName::Search, sm_core::t!("mail.list.searching"), muted).into_any_element();
         };
         let mut rows: Vec<(usize, &str, &MessageSummary)> = by
             .iter()
             .flat_map(|(account, list)| list.iter().map(move |(folder, message)| (*account, folder.as_str(), message)))
             .collect();
         if rows.is_empty() {
-            return placeholder(IconName::Search, "No results", muted).into_any_element();
+            return placeholder(IconName::Search, sm_core::t!("mail.list.no_results"), muted).into_any_element();
         }
         rows.sort_by_key(|(_, _, message)| std::cmp::Reverse(message.date));
         self.elsewhere_list(&rows, cx)
@@ -422,7 +444,7 @@ impl MailWindow {
         let group = |message: &MessageSummary| dates::group_and_time(message.date, now).0;
         let mut list = v_flex();
         for (at, rows) in rows.chunk_by(|a, b| group(a.2) == group(b.2)).enumerate() {
-            let heading = div().px_4().pt_3().pb_1().text_xs().text_color(muted).child(group(rows[0].2));
+            let heading = div().px_4().pt_3().pb_1().text_xs().text_color(muted).child(group_label(group(rows[0].2)));
             list = list.child(heading.when(at > 0, |heading| heading.border_t_1().border_color(border)));
             for &(account, folder, message) in rows {
                 let time = dates::group_and_time(message.date, now).1;
@@ -525,11 +547,14 @@ impl MailWindow {
                         .outline()
                         .icon(IconName::Copy)
                         .label(code.clone())
-                        .tooltip("Copy the code")
+                        .tooltip(sm_core::t!("mail.code.copy"))
                         .on_click(move |_, window, cx| {
                             cx.stop_propagation();
                             cx.write_to_clipboard(ClipboardItem::new_string(code.clone()));
-                            window.push_notification(Notification::info(format!("Copied {code}.")), cx);
+                            window.push_notification(
+                                Notification::info(sm_core::t!("mail.code.copied", code = code)),
+                                cx,
+                            );
                         }),
                 )
             });
@@ -607,7 +632,7 @@ impl MailWindow {
         })
         .context_menu(move |popup, _, _| {
             let (mail, menu) = (mail.clone(), menu.clone());
-            let item = |label: &'static str, icon: IconName, act: Option<Act>| {
+            let item = |label: String, icon: IconName, act: Option<Act>| {
                 let (mail, menu) = (mail.clone(), menu.clone());
                 PopupMenuItem::new(label).icon(icon).on_click(move |_, window, cx| {
                     let (folder, ids) = (menu.folder.clone(), menu.ids.clone());
@@ -618,39 +643,40 @@ impl MailWindow {
                 })
             };
             let single = menu.ids.len() == 1;
-            let open = PopupMenuItem::new("Open in new tab").icon(IconName::SquareArrowOutUpRight).on_click({
-                let (mail, menu) = (mail.clone(), menu.clone());
-                move |_, _, cx| {
-                    let _ = mail.update(cx, |this, cx| this.open_tab(menu.folder.clone(), &menu.message, true, cx));
-                }
-            });
-            let rule = PopupMenuItem::new("Create rule…").icon(IconName::ListFilter).on_click({
+            let open =
+                PopupMenuItem::new(sm_core::t!("mail.menu.open_tab")).icon(IconName::SquareArrowOutUpRight).on_click({
+                    let (mail, menu) = (mail.clone(), menu.clone());
+                    move |_, _, cx| {
+                        let _ = mail.update(cx, |this, cx| this.open_tab(menu.folder.clone(), &menu.message, true, cx));
+                    }
+                });
+            let rule = PopupMenuItem::new(sm_core::t!("mail.menu.create_rule")).icon(IconName::ListFilter).on_click({
                 let (mail, message) = (mail.clone(), menu.message.clone());
                 move |_, window, cx| {
                     let _ = mail.update(cx, |this, cx| this.rule_from(this.selected.0, &message, window, cx));
                 }
             });
-            let source = PopupMenuItem::new("View source").icon(IconName::FileCode).on_click({
+            let source = PopupMenuItem::new(sm_core::t!("mail.menu.view_source")).icon(IconName::FileCode).on_click({
                 let (mail, menu) = (mail.clone(), menu.clone());
                 move |_, window, cx| {
                     let (folder, id) = (menu.folder.clone(), menu.message.id.clone());
                     let _ = mail.update(cx, |this, cx| this.view_source(folder, id, window, cx));
                 }
             });
-            let save = PopupMenuItem::new("Save as .eml…").icon(IconName::Download).on_click({
+            let save = PopupMenuItem::new(sm_core::t!("mail.menu.save_eml")).icon(IconName::Download).on_click({
                 let (mail, menu) = (mail.clone(), menu.clone());
                 move |_, window, cx| {
                     let _ =
                         mail.update(cx, |this, cx| this.save_message(menu.folder.clone(), &menu.message, window, cx));
                 }
             });
-            let print = PopupMenuItem::new("Print…").icon(IconName::Printer).on_click({
+            let print = PopupMenuItem::new(sm_core::t!("mail.menu.print")).icon(IconName::Printer).on_click({
                 let (mail, menu) = (mail.clone(), menu.clone());
                 move |_, window, cx| {
                     let _ = mail.update(cx, |this, cx| this.print_message(&menu.folder, &menu.message, window, cx));
                 }
             });
-            let block = PopupMenuItem::new("Block sender").icon(IconName::Ban).on_click({
+            let block = PopupMenuItem::new(sm_core::t!("mail.menu.block_sender")).icon(IconName::Ban).on_click({
                 let (mail, message, folder) = (mail.clone(), menu.message.clone(), menu.folder.clone());
                 move |_, window, cx| {
                     let _ = mail.update(cx, |this, cx| this.block_sender(&folder, &message, window, cx));
@@ -658,9 +684,13 @@ impl MailWindow {
             });
             popup
                 .when(single, |popup| popup.item(open).separator())
-                .item(item(if flagged { "Unflag" } else { "Flag" }, IconName::Flag, None))
-                .item(item("Archive", IconName::Archive, Some(Act::Archive)))
-                .item(item("Delete", IconName::Trash, Some(Act::Delete)))
+                .item(item(
+                    if flagged { sm_core::t!("mail.menu.unflag") } else { sm_core::t!("mail.menu.flag") },
+                    IconName::Flag,
+                    None,
+                ))
+                .item(item(sm_core::t!("mail.menu.archive"), IconName::Archive, Some(Act::Archive)))
+                .item(item(sm_core::t!("mail.menu.delete"), IconName::Trash, Some(Act::Delete)))
                 .when(single, |popup| popup.separator().item(rule).item(block).item(print).item(save).item(source))
         })
         .into_any_element()
@@ -675,5 +705,24 @@ impl MailWindow {
                 .any(|contact| contact.emails.iter().any(|email| email.eq_ignore_ascii_case(&sender.address)))
         });
         (self.offers(account, View::People) && !known && !sender.address.is_empty()).then_some(sender)
+    }
+}
+
+// `dates::group_and_time` names its groups in English.
+fn group_label(group: &str) -> String {
+    match group {
+        "Today" => sm_core::t!("mail.group.today"),
+        "Yesterday" => sm_core::t!("mail.group.yesterday"),
+        "Last 7 days" => sm_core::t!("mail.group.last_week"),
+        "Older" => sm_core::t!("mail.group.older"),
+        other => other.to_string(),
+    }
+}
+
+fn scope_name(scope: wide_search::Scope) -> String {
+    match scope {
+        wide_search::Scope::Folder => sm_core::t!("mail.search.scope.folder"),
+        wide_search::Scope::Account => sm_core::t!("mail.search.scope.account"),
+        wide_search::Scope::All => sm_core::t!("mail.search.scope.all"),
     }
 }

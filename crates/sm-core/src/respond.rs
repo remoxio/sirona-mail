@@ -104,7 +104,15 @@ pub fn draft(respond: Respond, folder: &str, message: &MessageSummary, body: &Me
             let quote = format!("\n\n{}\n\n{}", lines.join("\n"), text.trim_end());
             (prefixed("Fwd:", &["fwd:", "fw:"], &message.subject), quote)
         }
-        _ => (prefixed("Re:", &["re:"], &message.subject), format!("\n\nOn {date}, {from} wrote:\n{}", quoted(&text))),
+        _ => {
+            let date = DateTime::from_timestamp(message.date, 0)
+                .map(|date| {
+                    crate::dates::at(date.with_timezone(&Local).naive_local(), &crate::t!("respond.quote.date"))
+                })
+                .unwrap_or_default();
+            let header = crate::t!("respond.quote.header", date = date, from = from);
+            (prefixed("Re:", &["re:"], &message.subject), format!("\n\n{header}\n{}", quoted(&text)))
+        }
     };
     let original = Original {
         respond,

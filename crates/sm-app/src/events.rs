@@ -1,5 +1,6 @@
 // What the engine tells, applied to the window.
 use crate::*;
+use sm_core::t;
 
 impl MailWindow {
     pub(crate) fn apply(&mut self, account: usize, event: Event, window: &mut Window, cx: &mut Context<Self>) {
@@ -73,7 +74,7 @@ impl MailWindow {
             Event::EventChanged(result) => {
                 if let Err(reason) = result {
                     window
-                        .push_notification(Notification::error(format!("The calendar was not changed: {reason}")), cx);
+                        .push_notification(Notification::error(t!("notify.calendar.not_changed", reason = reason)), cx);
                 }
                 // Other weeks are fetched again when shown.
                 self.events.retain(|(at, ..), _| *at != account);
@@ -84,7 +85,7 @@ impl MailWindow {
             Event::CalendarFile(result) => {
                 let note = match result {
                     Ok(done) => Notification::info(done),
-                    Err(reason) => Notification::error(format!("The calendar file was not handled: {reason}")),
+                    Err(reason) => Notification::error(t!("notify.calendar_file.failed", reason = reason)),
                 };
                 window.push_notification(note, cx);
                 self.events.retain(|(at, ..), _| *at != account);
@@ -94,6 +95,7 @@ impl MailWindow {
             }
             Event::Invite(text) => self.invite(account, text, window, cx),
             Event::Tasks(loaded) => self.tasks_loaded(account, loaded),
+            Event::Directory(query, found) => self.directory_found(account, query, found, cx),
             Event::FreeBusy(found) => {
                 if let Some(dialog) = self.free_busy_for.take().and_then(|dialog| dialog.upgrade()) {
                     dialog.update(cx, |dialog, cx| dialog.show_busy(found, cx));
@@ -120,14 +122,15 @@ impl MailWindow {
             Event::ContactsFile(result) => {
                 let note = match result {
                     Ok(done) => Notification::info(done),
-                    Err(reason) => Notification::error(format!("The contacts file was not handled: {reason}")),
+                    Err(reason) => Notification::error(t!("notify.contacts_file.failed", reason = reason)),
                 };
                 window.push_notification(note, cx);
                 self.engine.send(account, Command::Contacts);
             }
             Event::ContactChanged(result) => {
                 if let Err(reason) = result {
-                    window.push_notification(Notification::error(format!("The contact was not changed: {reason}")), cx);
+                    window
+                        .push_notification(Notification::error(t!("notify.contact.not_changed", reason = reason)), cx);
                 }
                 self.engine.send(account, Command::Contacts);
             }
@@ -145,7 +148,7 @@ impl MailWindow {
             }
             Event::SignedIn => {}
             Event::Labelled(_, _, Err(reason)) => {
-                window.push_notification(Notification::error(format!("Labels not changed: {reason}")), cx);
+                window.push_notification(Notification::error(t!("notify.labels.not_changed", reason = reason)), cx);
             }
             Event::Changed | Event::Labelled(_, _, Ok(())) => {
                 self.engine.send(account, Command::Refresh);
@@ -168,7 +171,7 @@ impl MailWindow {
             }
             Event::RuleChanged(result) => {
                 if let Err(reason) = result {
-                    window.push_notification(Notification::error(format!("The rule was not saved: {reason}")), cx);
+                    window.push_notification(Notification::error(t!("notify.rule.not_saved", reason = reason)), cx);
                 }
                 self.engine.send(account, Command::Rules);
             }

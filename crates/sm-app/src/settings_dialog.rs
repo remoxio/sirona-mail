@@ -5,7 +5,7 @@ use gpui_kit::assets::IconName;
 use gpui_kit::component::button::{Button, ButtonVariants};
 use gpui_kit::component::checkbox::Checkbox;
 use gpui_kit::component::group_box::{GroupBox, GroupBoxVariants};
-use gpui_kit::component::input::{InputEvent, InputState, NumberInput};
+use gpui_kit::component::input::{Input, InputEvent, InputState, NumberInput};
 use gpui_kit::component::notification::Notification;
 use gpui_kit::component::radio::RadioGroup;
 use gpui_kit::component::select::{SearchableVec, Select, SelectEvent, SelectState};
@@ -16,22 +16,32 @@ use gpui_kit::prelude::FluentBuilder;
 use gpui_kit::*;
 use gpui_look::dialogs::window::{self as dialog_window, Main};
 use gpui_look::dialogs::{Role, edge_scrolled, line_over, lined, ordered};
+use sm_core::l10n::tr;
+use sm_core::t;
 use sm_engine::{Appearance, Settings, Vault};
 
 use crate::MailWindow;
 use crate::profile_view::{self, Ask};
 
-const APPEARANCES: [(Appearance, &str); 3] =
-    [(Appearance::System, "System"), (Appearance::Light, "Light"), (Appearance::Dark, "Dark")];
-const PAGES: [(&str, IconName); 4] = [
-    ("Appearance", IconName::Palette),
-    ("Mail", IconName::MailOpen),
-    ("Calendar", IconName::Calendar),
-    ("Profile", IconName::UserCog),
+const APPEARANCES: [(Appearance, &str); 3] = [
+    (Appearance::System, "settings.theme.system"),
+    (Appearance::Light, "settings.theme.light"),
+    (Appearance::Dark, "settings.theme.dark"),
 ];
-const TEXT_SCALES: [(u32, &str); 4] = [(90, "Smaller"), (100, "Normal"), (115, "Larger"), (130, "Largest")];
-const NO_ZONE: &str = "None";
-const FIRST_DAYS: [(u8, &str); 3] = [(0, "Monday"), (6, "Sunday"), (5, "Saturday")];
+const PAGES: [(&str, IconName); 4] = [
+    ("settings.page.appearance", IconName::Palette),
+    ("settings.page.mail", IconName::MailOpen),
+    ("settings.page.calendar", IconName::Calendar),
+    ("settings.page.profile", IconName::UserCog),
+];
+const TEXT_SCALES: [(u32, &str); 4] = [
+    (90, "settings.text_size.smaller"),
+    (100, "settings.text_size.normal"),
+    (115, "settings.text_size.larger"),
+    (130, "settings.text_size.largest"),
+];
+const FIRST_DAYS: [(u8, &str); 3] =
+    [(0, "settings.first_day.monday"), (6, "settings.first_day.sunday"), (5, "settings.first_day.saturday")];
 const WORK_HOURS: [(u32, u32); 5] = [(7, 15), (8, 16), (8, 17), (9, 17), (9, 18)];
 const WIDTH: f32 = 680.;
 const BODY_HEIGHT: f32 = 380.;
@@ -42,7 +52,7 @@ fn instant() -> bool {
     dialog_window::separate() && control_style() == Some(ControlStyle::Adwaita)
 }
 
-fn group(title: &'static str, content: impl IntoElement) -> GroupBox {
+fn group(title: String, content: impl IntoElement) -> GroupBox {
     GroupBox::new().outline().title(title).child(content)
 }
 
@@ -59,15 +69,15 @@ impl MailWindow {
             let size = size(px(WIDTH), px(HEIGHT + 76.));
             let opened = move |main, window: &mut Window, cx: &mut App| (build(Some(main), window, cx), None);
             return match instant() {
-                true => dialog_window::open_headed("Settings".into(), size, window, cx, opened),
-                false => dialog_window::open("Settings".into(), size, window, cx, opened),
+                true => dialog_window::open_headed(t!("settings.title"), size, window, cx, opened),
+                false => dialog_window::open(t!("settings.title"), size, window, cx, opened),
             };
         }
         let view = build(None, window, cx);
         window.open_dialog(cx, move |dialog, _, cx| {
             let changed = view.read(cx).draft != view.read(cx).saved;
             dialog
-                .title("Settings")
+                .title(t!("settings.title"))
                 .width(px(WIDTH))
                 .overlay_closable(false)
                 .child(view.clone())
@@ -87,7 +97,11 @@ pub struct SettingsDialog {
     folder: SharedString,
     vault: Arc<Vault>,
     zone: Entity<SelectState<SearchableVec<String>>>,
-    _watch: [Subscription; 3],
+    // The directory's address, base, user and password.
+    ldap: [Entity<InputState>; 4],
+    // Typed, to go into the vault on apply.
+    ldap_password: Option<String>,
+    _watch: Vec<Subscription>,
 }
 
 // A list of senders, with a button to forget them all.
@@ -103,12 +117,16 @@ fn forgettable(
             .gap_2()
             .text_xs()
             .child(div().flex_1().whitespace_normal().child(format!("{label}: {}", list.join(", "))))
-            .child(Button::new(SharedString::from(format!("forget-{id}"))).outline().small().label("Forget").on_click(
-                cx.listener(move |this, _, _, cx| {
-                    field(&mut this.draft).clear();
-                    cx.notify();
-                }),
-            ))
+            .child(
+                Button::new(SharedString::from(format!("forget-{id}")))
+                    .outline()
+                    .small()
+                    .label(t!("settings.forget"))
+                    .on_click(cx.listener(move |this, _, _, cx| {
+                        field(&mut this.draft).clear();
+                        cx.notify();
+                    })),
+            )
     })
 }
 
@@ -148,23 +166,69 @@ impl SettingsDialog {
                 cx.notify();
             }
         });
+        let no_zone = t!("settings.zone.none");
         let zones: Vec<String> =
-            std::iter::once(NO_ZONE.to_string()).chain(sm_core::dates::zones().map(str::to_string)).collect();
+            std::iter::once(no_zone.clone()).chain(sm_core::dates::zones().map(str::to_string)).collect();
         let chosen =
             settings.second_zone.as_ref().and_then(|zone| zones.iter().position(|name| name == zone)).unwrap_or(0);
         let zone = cx.new(|cx| {
             SelectState::new(SearchableVec::new(zones), Some(IndexPath::new(chosen)), window, cx).searchable(true)
         });
-        let watch_zone = cx.subscribe(&zone, |this: &mut Self, _, event: &SelectEvent<SearchableVec<String>>, cx| {
-            let SelectEvent::Confirm(Some(zone)) = event else { return };
-            this.draft.second_zone = (zone != NO_ZONE).then(|| zone.clone());
-            cx.notify();
-        });
-        let (draft, _watch) = (settings.clone(), [watch, watch_days, watch_zone]);
-        Self { mail, owner, draft, saved: settings, page, seconds, days, folder, vault, zone, _watch }
+        let watch_zone =
+            cx.subscribe(&zone, move |this: &mut Self, _, event: &SelectEvent<SearchableVec<String>>, cx| {
+                let SelectEvent::Confirm(Some(zone)) = event else { return };
+                this.draft.second_zone = (*zone != no_zone).then(|| zone.clone());
+                cx.notify();
+            });
+        let directory = settings.directory.clone().unwrap_or_default();
+        let ldap = [
+            (directory.url, "ldaps://ldap.example.com"),
+            (directory.base, "dc=example,dc=com"),
+            (directory.user, "cn=reader,dc=example,dc=com"),
+            (String::new(), ""),
+        ]
+        .map(|(value, hint)| cx.new(|cx| InputState::new(window, cx).default_value(value).placeholder(hint)));
+        ldap[3].update(cx, |input, cx| input.set_masked(true, window, cx));
+        let mut _watch = vec![watch, watch_days, watch_zone];
+        for (at, input) in ldap.iter().enumerate() {
+            _watch.push(cx.subscribe(input, move |this: &mut Self, input, event: &InputEvent, cx| {
+                let InputEvent::Change = event else { return };
+                let typed = input.read(cx).value().trim().to_string();
+                if at == 3 {
+                    this.ldap_password = Some(typed);
+                    return;
+                }
+                let mut directory = this.draft.directory.clone().unwrap_or_default();
+                *[&mut directory.url, &mut directory.base, &mut directory.user][at] = typed;
+                this.draft.directory = Some(directory).filter(|directory| !directory.url.is_empty());
+                cx.notify();
+            }));
+        }
+        let draft = settings.clone();
+        Self {
+            mail,
+            owner,
+            draft,
+            saved: settings,
+            page,
+            seconds,
+            days,
+            folder,
+            vault,
+            zone,
+            ldap,
+            ldap_password: None,
+            _watch,
+        }
     }
 
     fn apply(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        if let Some(password) = self.ldap_password.take() {
+            match password.is_empty() {
+                true => self.vault.forget(sm_engine::DIRECTORY_SECRET),
+                false => _ = self.vault.set(sm_engine::DIRECTORY_SECRET, &password),
+            }
+        }
         if self.draft == self.saved {
             return;
         }
@@ -179,21 +243,21 @@ impl SettingsDialog {
     fn appearance_page(&self, cx: &Context<Self>) -> Vec<GroupBox> {
         let chosen = APPEARANCES.iter().position(|(appearance, _)| *appearance == self.draft.appearance);
         let themes = RadioGroup::horizontal("appearance")
-            .children(APPEARANCES.map(|(_, label)| label))
+            .children(APPEARANCES.map(|(_, label)| tr(label)))
             .selected_index(chosen)
             .on_click(cx.listener(|this, index: &usize, _, cx| {
                 this.draft.appearance = APPEARANCES[*index].0;
                 cx.notify();
             }));
         let sizes = RadioGroup::horizontal("text-size")
-            .children(TEXT_SCALES.map(|(_, name)| name))
+            .children(TEXT_SCALES.map(|(_, name)| tr(name)))
             .selected_index(TEXT_SCALES.iter().position(|(scale, _)| *scale == self.draft.text_scale))
             .on_click(cx.listener(|this, at: &usize, _, cx| {
                 this.draft.text_scale = TEXT_SCALES[*at].0;
                 cx.notify();
             }));
         let updates = Checkbox::new("check-updates")
-            .label("Tell me when a new version is out")
+            .label(t!("settings.updates.check"))
             .checked(self.draft.check_updates)
             .on_click(cx.listener(|this, checked: &bool, _, cx| {
                 this.draft.check_updates = *checked;
@@ -203,51 +267,58 @@ impl SettingsDialog {
         let chosen =
             self.draft.language.as_ref().and_then(|tag| languages.iter().position(|language| language.tag == *tag));
         let language = RadioGroup::horizontal("language")
-            .child(sm_core::t!("settings.language.system"))
+            .child(t!("settings.language.system"))
             .children(languages.iter().map(|language| language.native.clone()))
             .selected_index(Some(chosen.map_or(0, |at| at + 1)))
             .on_click(cx.listener(move |this, at: &usize, _, cx| {
                 this.draft.language = at.checked_sub(1).map(|at| sm_core::l10n::languages()[at].tag.clone());
                 cx.notify();
             }));
-        vec![group("Theme", themes), group("Language", language), group("Text size", sizes), group("Updates", updates)]
+        vec![
+            group(t!("settings.theme"), themes),
+            group(t!("settings.language"), language),
+            group(t!("settings.text_size"), sizes),
+            group(t!("settings.updates"), updates),
+        ]
     }
 
     fn mail_page(&self, cx: &Context<Self>) -> Vec<GroupBox> {
         let mark_read = h_flex()
             .gap_2()
-            .child(Checkbox::new("mark-read").label("Mark as read after").checked(self.draft.mark_read).on_click(
-                cx.listener(|this, on: &bool, _, cx| {
-                    this.draft.mark_read = *on;
-                    cx.notify();
-                }),
-            ))
+            .child(
+                Checkbox::new("mark-read")
+                    .label(t!("settings.mark_read.after"))
+                    .checked(self.draft.mark_read)
+                    .on_click(cx.listener(|this, on: &bool, _, cx| {
+                        this.draft.mark_read = *on;
+                        cx.notify();
+                    })),
+            )
             .child(NumberInput::new(&self.seconds).small().w(px(96.)).disabled(!self.draft.mark_read))
-            .child("seconds");
+            .child(t!("settings.mark_read.seconds"));
         let pictures = Checkbox::new("show-pictures")
-            .label("Always show pictures")
+            .label(t!("settings.pictures.always"))
             .checked(self.draft.show_pictures)
             .on_click(cx.listener(|this, on: &bool, _, cx| {
                 this.draft.show_pictures = *on;
                 cx.notify();
             }));
-        let hint = div()
-            .text_xs()
-            .text_color(cx.theme().muted_foreground)
-            .child("Pictures from the internet can tell the sender that you opened the mail.");
-        let trusted = forgettable("pictures", "Always shown from", &self.draft.picture_senders, cx, |settings| {
-            &mut settings.picture_senders
-        });
+        let hint = div().text_xs().text_color(cx.theme().muted_foreground).child(t!("settings.pictures.hint"));
+        let trusted =
+            forgettable("pictures", &t!("settings.pictures.trusted"), &self.draft.picture_senders, cx, |settings| {
+                &mut settings.picture_senders
+            });
         let pictures = v_flex().gap_2().child(pictures).child(hint).children(trusted);
-        let blocked = forgettable("blocked", "Blocked", &self.draft.blocked_senders, cx, |settings| {
-            &mut settings.blocked_senders
-        });
+        let blocked =
+            forgettable("blocked", &t!("settings.blocked.list"), &self.draft.blocked_senders, cx, |settings| {
+                &mut settings.blocked_senders
+            });
         let days = self.days.clone();
         let empty = h_flex()
             .gap_2()
             .child(
                 Checkbox::new("empty-after")
-                    .label("Delete mail from Trash and Junk after")
+                    .label(t!("settings.empty.after"))
                     .checked(self.draft.empty_after > 0)
                     .on_click(cx.listener(move |this, on: &bool, _, cx| {
                         let typed = days.read(cx).value().trim().parse::<u32>().ok().filter(|days| *days > 0);
@@ -256,47 +327,64 @@ impl SettingsDialog {
                     })),
             )
             .child(NumberInput::new(&self.days).small().w(px(96.)).disabled(self.draft.empty_after == 0))
-            .child("days");
-        let empty = v_flex().gap_2().child(empty).child(
-            div()
-                .text_xs()
-                .text_color(cx.theme().muted_foreground)
-                .child("Counted from when this app first saw it there, while the app runs."),
-        );
+            .child(t!("settings.empty.days"));
+        let empty = v_flex()
+            .gap_2()
+            .child(empty)
+            .child(div().text_xs().text_color(cx.theme().muted_foreground).child(t!("settings.empty.hint")));
         let choices = sm_core::outbox::UNDO_CHOICES;
         let undo = RadioGroup::horizontal("undo-send")
-            .children(choices.map(|seconds| if seconds == 0 { "Off".to_string() } else { format!("{seconds} s") }))
+            .children(choices.map(|seconds| {
+                if seconds == 0 {
+                    t!("settings.undo_send.off")
+                } else {
+                    t!("settings.undo_send.seconds", seconds = seconds)
+                }
+            }))
             .selected_index(choices.iter().position(|seconds| *seconds == self.draft.undo_send))
             .on_click(cx.listener(move |this, at: &usize, _, cx| {
                 this.draft.undo_send = choices[*at];
                 cx.notify();
             }));
         let mut groups = vec![
-            group("Marking as read", mark_read),
-            group("Pictures", pictures),
-            group("Undo send", undo),
-            group("Trash and Junk", empty),
+            group(t!("settings.mark_read"), mark_read),
+            group(t!("settings.pictures"), pictures),
+            group(t!("settings.undo_send"), undo),
+            group(t!("settings.empty"), empty),
         ];
-        groups.extend(blocked.map(|blocked| group("Blocked senders", blocked)));
+        groups.extend(blocked.map(|blocked| group(t!("settings.blocked"), blocked)));
+        let labels = [
+            "settings.directory.address",
+            "settings.directory.base",
+            "settings.directory.user",
+            "settings.directory.password",
+        ];
+        let directory = v_flex()
+            .gap_1()
+            .child(div().text_xs().text_color(cx.theme().muted_foreground).child(t!("settings.directory.hint")))
+            .children(self.ldap.iter().zip(labels).map(|(input, label)| {
+                h_flex().gap_2().child(div().w(px(110.)).text_sm().child(tr(label))).child(Input::new(input).small())
+            }));
+        groups.push(group(t!("settings.directory"), directory));
         let templates = self.draft.templates.iter().enumerate().map(|(at, template)| {
-            h_flex().gap_2().text_xs().child(div().flex_1().child(template.name().to_string())).child(
-                Button::new(("remove-template", at)).outline().small().label("Remove").on_click(cx.listener(
-                    move |this, _, _, cx| {
+            h_flex().gap_2().text_xs().child(div().flex_1().child(template.label())).child(
+                Button::new(("remove-template", at)).outline().small().label(t!("settings.templates.remove")).on_click(
+                    cx.listener(move |this, _, _, cx| {
                         this.draft.templates.remove(at);
                         cx.notify();
-                    },
-                )),
+                    }),
+                ),
             )
         });
         if !self.draft.templates.is_empty() {
-            groups.push(group("Templates", v_flex().gap_1().children(templates)));
+            groups.push(group(t!("settings.templates"), v_flex().gap_1().children(templates)));
         }
         groups
     }
 
     fn calendar_page(&self, cx: &Context<Self>) -> Vec<GroupBox> {
         let first = RadioGroup::horizontal("first-day")
-            .children(FIRST_DAYS.map(|(_, name)| name))
+            .children(FIRST_DAYS.map(|(_, name)| tr(name)))
             .selected_index(FIRST_DAYS.iter().position(|(day, _)| *day == self.draft.first_day))
             .on_click(cx.listener(|this, at: &usize, _, cx| {
                 this.draft.first_day = FIRST_DAYS[*at].0;
@@ -309,29 +397,32 @@ impl SettingsDialog {
                 this.draft.work_hours = WORK_HOURS[*at];
                 cx.notify();
             }));
-        let zone = Select::new(&self.zone).w(px(260.)).search_placeholder("Find a city");
-        vec![group("First day of the week", first), group("Working hours", hours), group("Second time zone", zone)]
+        let zone = Select::new(&self.zone).w(px(260.)).search_placeholder(t!("settings.zone.find"));
+        vec![
+            group(t!("settings.first_day"), first),
+            group(t!("settings.work_hours"), hours),
+            group(t!("settings.zone"), zone),
+        ]
     }
 
     fn profile_page(&self, cx: &Context<Self>) -> Vec<GroupBox> {
         let muted = cx.theme().muted_foreground;
         let (mail, owner) = (self.mail.clone(), self.owner);
-        let back_up =
-            Button::new("back-up").outline().small().label("Back up profile…").on_click(move |_, window, cx| {
+        let back_up = Button::new("back-up").outline().small().label(t!("settings.profile.back_up")).on_click(
+            move |_, window, cx| {
                 let mail = mail.clone();
                 dialog_window::answer(owner, window, cx, move |window, cx| {
                     let _ = mail.update(cx, |this, cx| this.back_up(window, cx));
                 });
-            });
-        let folder =
-            v_flex().gap_2().child(div().text_sm().child(self.folder.clone())).child(h_flex().child(back_up)).child(
-                div()
-                    .text_xs()
-                    .text_color(muted)
-                    .child("To move to a new computer, restore a backup into the profile folder there."),
-            );
+            },
+        );
+        let folder = v_flex()
+            .gap_2()
+            .child(div().text_sm().child(self.folder.clone()))
+            .child(h_flex().child(back_up))
+            .child(div().text_xs().text_color(muted).child(t!("settings.profile.move_hint")));
         let this = cx.weak_entity();
-        let ask = |id: &'static str, label: &'static str, what: Ask| {
+        let ask = |id: &'static str, label: String, what: Ask| {
             let (this, vault) = (this.clone(), self.vault.clone());
             Button::new(id).outline().small().label(label).on_click(move |_, window, cx| {
                 let this = this.clone();
@@ -341,40 +432,36 @@ impl SettingsDialog {
             })
         };
         let (text, buttons) = match (self.vault.has_master(), self.vault.locked()) {
-            (_, true) => (
-                "Saved sign-ins are locked. Enter the master password to use them on this computer.",
-                vec![ask("unlock", "Unlock…", Ask::Unlock).primary()],
-            ),
+            (_, true) => {
+                (t!("settings.master.locked"), vec![ask("unlock", t!("settings.master.unlock"), Ask::Unlock).primary()])
+            }
             (true, false) => {
                 let vault = self.vault.clone();
-                let forget_here = Button::new("forget-here")
-                    .outline()
-                    .small()
-                    .label("Forget on this computer")
-                    .on_click(move |_, window, cx| {
-                        vault.forget_on_this_computer();
-                        window
-                            .push_notification(Notification::info("The next start asks for the master password."), cx);
-                    });
+                let forget_here =
+                    Button::new("forget-here").outline().small().label(t!("settings.master.forget_here")).on_click(
+                        move |_, window, cx| {
+                            vault.forget_on_this_computer();
+                            window.push_notification(Notification::info(t!("settings.master.forgotten")), cx);
+                        },
+                    );
                 (
-                    "Saved sign-ins are locked with your master password. After restoring this profile, enter it once to continue.",
+                    t!("settings.master.set"),
                     vec![
-                        ask("change-master", "Change…", Ask::Change),
-                        ask("remove-master", "Remove…", Ask::Remove),
+                        ask("change-master", t!("settings.master.change"), Ask::Change),
+                        ask("remove-master", t!("settings.master.remove"), Ask::Remove),
                         forget_here,
                     ],
                 )
             }
-            (false, false) => (
-                "Without a master password, saved sign-ins work only on this computer. After a new system install, you sign in to each account again.",
-                vec![ask("set-master", "Set master password…", Ask::Set)],
-            ),
+            (false, false) => {
+                (t!("settings.master.none"), vec![ask("set-master", t!("settings.master.set_button"), Ask::Set)])
+            }
         };
         let master = v_flex()
             .gap_2()
             .child(div().text_sm().whitespace_normal().child(text))
             .child(h_flex().gap_2().flex_wrap().children(buttons));
-        vec![group("Profile folder", folder), group("Master password", master)]
+        vec![group(t!("settings.profile.folder"), folder), group(t!("settings.master"), master)]
     }
 
     fn rail(&self, cx: &Context<Self>) -> impl IntoElement {
@@ -390,7 +477,7 @@ impl SettingsDialog {
                     .rounded(px(6.))
                     .cursor_pointer()
                     .child(Icon::new(*icon).size_4())
-                    .child(*label)
+                    .child(tr(label))
                     .map(|row| match index == self.page {
                         true => row.bg(selected).text_color(on_selected),
                         false => row.hover(|style| style.bg(hover)),
@@ -437,7 +524,7 @@ impl SettingsDialog {
                         _ if fluent => el.text_xl().font_semibold(),
                         _ => el.text_lg().font_semibold(),
                     })
-                    .child(PAGES[self.page].0),
+                    .child(tr(PAGES[self.page].0)),
             )
             .when(lined, |page| page.child(div().h(px(1.)).mr(px(-16.)).bg(cx.theme().border)))
             .child(body)
@@ -456,7 +543,7 @@ impl Render for SettingsDialog {
                 .icon(IconName::Close)
                 .rounded_full()
                 .on_click(|_, window, cx| dialog_window::close(window, cx));
-            let title = div().text_xl().font_weight(FontWeight::SEMIBOLD).child("Settings");
+            let title = div().text_xl().font_weight(FontWeight::SEMIBOLD).child(t!("settings.title"));
             let page = h_flex()
                 .w_full()
                 .flex_1()
@@ -498,16 +585,18 @@ fn buttons(view: &Entity<SettingsDialog>, changed: bool) -> impl IntoElement {
     h_flex().gap_2().justify_end().children(ordered([
         (
             Role::Main,
-            Button::new("settings-ok").primary().label("OK").min_w(px(80.)).on_click(move |_, window, cx| {
-                ok.update(cx, |this, cx| this.apply(window, cx));
-                dialog_window::close(window, cx);
-            }),
+            Button::new("settings-ok").primary().label(t!("settings.ok")).min_w(px(80.)).on_click(
+                move |_, window, cx| {
+                    ok.update(cx, |this, cx| this.apply(window, cx));
+                    dialog_window::close(window, cx);
+                },
+            ),
         ),
         (
             Role::Dismiss,
             Button::new("settings-cancel")
                 .outline()
-                .label("Cancel")
+                .label(t!("settings.cancel"))
                 .min_w(px(80.))
                 .on_click(|_, window, cx| dialog_window::close(window, cx)),
         ),
@@ -515,7 +604,7 @@ fn buttons(view: &Entity<SettingsDialog>, changed: bool) -> impl IntoElement {
             Role::Apply,
             Button::new("settings-apply")
                 .outline()
-                .label("Apply")
+                .label(t!("settings.apply"))
                 .min_w(px(80.))
                 .disabled(!changed)
                 .on_click(move |_, window, cx| apply.update(cx, |this, cx| this.apply(window, cx))),

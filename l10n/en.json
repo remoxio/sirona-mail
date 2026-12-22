@@ -1,6 +1,3366 @@
 {
+  "about.close": {
+    "message": "Close",
+    "description": "About dialog"
+  },
+  "about.libraries": {
+    "message": "Libraries",
+    "description": "Heading"
+  },
+  "about.licence.lead": {
+    "message": "Free software under the",
+    "description": "A link with the licence's name follows"
+  },
+  "about.made_with": {
+    "message": "Made with",
+    "description": "Heading: projects the app is made with"
+  },
+  "about.part.async_imap": {
+    "message": "Talks to IMAP servers.",
+    "description": "What this project does in the app"
+  },
+  "about.part.blitz": {
+    "message": "Shows HTML mail.",
+    "description": "What this project does in the app"
+  },
+  "about.part.calcard": {
+    "message": "Reads and writes calendars and contact cards.",
+    "description": "What this project does in the app"
+  },
+  "about.part.chrono": {
+    "message": "Dates and time zones.",
+    "description": "What this project does in the app"
+  },
+  "about.part.gpui": {
+    "message": "Draws the windows.",
+    "description": "What this project does in the app"
+  },
+  "about.part.gpui_kit": {
+    "message": "Buttons, lists, menus and dialogs.",
+    "description": "What this project does in the app"
+  },
+  "about.part.hickory": {
+    "message": "Finds an address's mail servers.",
+    "description": "What this project does in the app"
+  },
+  "about.part.keyring": {
+    "message": "Keeps passwords in the system's keyring.",
+    "description": "What this project does in the app"
+  },
+  "about.part.lettre": {
+    "message": "Sends mail over SMTP.",
+    "description": "What this project does in the app"
+  },
+  "about.part.lucide": {
+    "message": "The icons.",
+    "description": "What this project does in the app"
+  },
+  "about.part.mail_parser": {
+    "message": "Reads and writes messages.",
+    "description": "What this project does in the app"
+  },
+  "about.part.reqwest": {
+    "message": "Talks to Microsoft Graph, Gmail and web calendars.",
+    "description": "What this project does in the app"
+  },
+  "about.part.roxmltree": {
+    "message": "Reads CalDAV and CardDAV answers.",
+    "description": "What this project does in the app"
+  },
+  "about.part.rusqlite": {
+    "message": "Keeps mail for offline reading.",
+    "description": "What this project does in the app"
+  },
+  "about.part.rustcrypto": {
+    "message": "Locks the profile with a master password.",
+    "description": "What this project does in the app"
+  },
+  "about.part.rustls": {
+    "message": "Encrypts every connection.",
+    "description": "What this project does in the app"
+  },
+  "about.part.serde": {
+    "message": "Reads and writes settings.",
+    "description": "What this project does in the app"
+  },
+  "about.part.simple_icons": {
+    "message": "The Apple logo on the account list.",
+    "description": "What this project does in the app"
+  },
+  "about.part.spellbook": {
+    "message": "Checks spelling with Hunspell dictionaries.",
+    "description": "What this project does in the app"
+  },
+  "about.part.tokio": {
+    "message": "Runs the network work.",
+    "description": "What this project does in the app"
+  },
+  "about.part.vello": {
+    "message": "Paints HTML mail and lays out its text.",
+    "description": "What this project does in the app"
+  },
+  "about.part.zbus": {
+    "message": "Talks to the Linux desktop.",
+    "description": "What this project does in the app"
+  },
+  "about.shipped": {
+    "message": "Shipped with it",
+    "description": "Heading: other projects' work shipped in the app"
+  },
+  "about.tagline": {
+    "message": "Mail, calendar and contacts for your accounts, on your desktop.",
+    "description": "The app in one line"
+  },
+  "about.title": {
+    "message": "About {name}",
+    "description": "name is the app's name"
+  },
+  "about.trademarks": {
+    "message": "Google and Gmail are trademarks of Google LLC. Microsoft and Outlook are trademarks of the Microsoft group of companies. Apple and iCloud are trademarks of Apple Inc., registered in the U.S. and other countries. Yahoo, AOL and Fastmail are trademarks of their owners. Their names and logos only show which service an account is on; Sirona Mail is not affiliated with or endorsed by them.",
+    "description": "About dialog"
+  },
+  "about.trademarks.title": {
+    "message": "Trademarks",
+    "description": "Heading"
+  },
+  "about.version": {
+    "message": "Version {version}",
+    "description": "About dialog"
+  },
+  "account.add.title": {
+    "message": "Add a new account",
+    "description": "Dialog title"
+  },
+  "account.button.back": {
+    "message": "Back",
+    "description": "Wizard button"
+  },
+  "account.button.cancel": {
+    "message": "Cancel",
+    "description": "Add or edit account dialog"
+  },
+  "account.button.finish": {
+    "message": "Finish",
+    "description": "Wizard button"
+  },
+  "account.button.next": {
+    "message": "Next",
+    "description": "Wizard button"
+  },
+  "account.button.save": {
+    "message": "Save",
+    "description": "Add or edit account dialog"
+  },
+  "account.check.checking": {
+    "message": "Checking the servers…",
+    "description": "Add or edit account dialog"
+  },
+  "account.check.failed": {
+    "message": "{reason} Fix it, or Save again to keep it as it is.",
+    "description": "reason is the server's own error text; Save is the button"
+  },
+  "account.edit.title": {
+    "message": "Edit account",
+    "description": "Dialog title"
+  },
+  "account.field.address": {
+    "message": "Email address",
+    "description": "Field label and column header"
+  },
+  "account.field.aliases": {
+    "message": "Other addresses",
+    "description": "Other addresses to send from"
+  },
+  "account.field.aliases.placeholder": {
+    "message": "More addresses to send from, if any",
+    "description": "Add or edit account dialog"
+  },
+  "account.field.apple": {
+    "message": "Apple Account",
+    "description": "Field label: the Apple Account for calendars and contacts"
+  },
+  "account.field.apple.placeholder": {
+    "message": "The email address you sign in to Apple with",
+    "description": "Add or edit account dialog"
+  },
+  "account.field.caldav.placeholder": {
+    "message": "The CalDAV server: https://…",
+    "description": "Add or edit account dialog"
+  },
+  "account.field.carddav.placeholder": {
+    "message": "The CardDAV server: https://…",
+    "description": "Add or edit account dialog"
+  },
+  "account.field.client_id": {
+    "message": "Client ID",
+    "description": "OAuth app's client ID"
+  },
+  "account.field.client_secret": {
+    "message": "Client secret",
+    "description": "OAuth app's client secret"
+  },
+  "account.field.colour": {
+    "message": "Colour",
+    "description": "The account's colour"
+  },
+  "account.field.icon": {
+    "message": "Icon",
+    "description": "The account's icon"
+  },
+  "account.field.imap": {
+    "message": "IMAP server",
+    "description": "Add or edit account dialog"
+  },
+  "account.field.incoming": {
+    "message": "Mail over",
+    "description": "Label before IMAP / POP3 / JMAP choice"
+  },
+  "account.field.jmap": {
+    "message": "JMAP server",
+    "description": "Add or edit account dialog"
+  },
+  "account.field.name": {
+    "message": "Account name",
+    "description": "Add or edit account dialog"
+  },
+  "account.field.name.placeholder": {
+    "message": "The address's domain",
+    "description": "Placeholder of Account name: the default is the address's domain"
+  },
+  "account.field.password": {
+    "message": "Password",
+    "description": "Field label"
+  },
+  "account.field.password.new": {
+    "message": "New password",
+    "description": "Field label while editing"
+  },
+  "account.field.password.unchanged": {
+    "message": "Unchanged",
+    "description": "Placeholder of the password field while editing"
+  },
+  "account.field.pop3": {
+    "message": "POP3 server",
+    "description": "Add or edit account dialog"
+  },
+  "account.field.sender": {
+    "message": "Your name",
+    "description": "Field label: the sender name on mail"
+  },
+  "account.field.sender.placeholder": {
+    "message": "Your name",
+    "description": "Placeholder of the sender name field"
+  },
+  "account.field.signature": {
+    "message": "Signature",
+    "description": "Add or edit account dialog"
+  },
+  "account.field.smtp": {
+    "message": "SMTP server",
+    "description": "Add or edit account dialog"
+  },
+  "account.field.username": {
+    "message": "User name",
+    "description": "Add or edit account dialog"
+  },
+  "account.field.username.placeholder": {
+    "message": "The email address",
+    "description": "Placeholder of User name"
+  },
+  "account.finish.note": {
+    "message": "Finish opens the account. Its folders and newest mail come first, then its calendars and contacts.",
+    "description": "Finish is the button"
+  },
+  "account.finish.note.google": {
+    "message": "Finish opens the browser to sign in to Google, then the account. Its folders and newest mail come first, then its calendars and contacts.",
+    "description": "Finish is the button"
+  },
+  "account.finish.note.microsoft": {
+    "message": "Finish opens the browser to sign in to Microsoft, then the account. Its folders and newest mail come first, then its calendars and contacts.",
+    "description": "Finish is the button"
+  },
+  "account.hint.apple": {
+    "message": "For calendars and contacts, when it differs from the iCloud Mail address.",
+    "description": "Add or edit account dialog"
+  },
+  "account.hint.google": {
+    "message": "Your Google app's, as README › Google sign-in tells. You sign in in the browser.",
+    "description": "Under Client ID and secret"
+  },
+  "account.hint.jmap": {
+    "message": "Its address, e.g. api.fastmail.com; the session is looked up there.",
+    "description": "Add or edit account dialog"
+  },
+  "account.hint.microsoft": {
+    "message": "Your Microsoft Entra app's. You sign in in the browser.",
+    "description": "Under Client ID"
+  },
+  "account.hint.pop3": {
+    "message": "Only the Inbox, left on the server; read marks stay on this computer.",
+    "description": "What POP3 gives"
+  },
+  "account.hint.token": {
+    "message": "Leave empty when the password is an API token.",
+    "description": "Add or edit account dialog"
+  },
+  "account.icon.address_first": {
+    "message": "Enter the address first; its domain's website gives the icon.",
+    "description": "Add or edit account dialog"
+  },
+  "account.icon.looking": {
+    "message": "Looking for {domain}'s icon…",
+    "description": "Add or edit account dialog"
+  },
+  "account.icon.none": {
+    "message": "{domain} has no icon this app can use.",
+    "description": "Add or edit account dialog"
+  },
+  "account.icon.not_picture": {
+    "message": "That file is not a picture this app can read.",
+    "description": "Add or edit account dialog"
+  },
+  "account.icon.picture": {
+    "message": "Picture…",
+    "description": "Button: choose a picture file as the account's icon"
+  },
+  "account.icon.site": {
+    "message": "Site icon",
+    "description": "Button: the website's icon as the account's icon"
+  },
+  "account.icon.site.tooltip": {
+    "message": "The icon of the website at the address's domain",
+    "description": "Add or edit account dialog"
+  },
+  "account.icon.use": {
+    "message": "Use",
+    "description": "File chooser's confirm button"
+  },
+  "account.lookup.found": {
+    "message": "Found in {source}. Check them, then Next.",
+    "description": "The servers were filled in; Next is the button"
+  },
+  "account.lookup.google": {
+    "message": "{domain}'s mail is at Google ({source}), so it signs in with Google.",
+    "description": "source says where this was found"
+  },
+  "account.lookup.looking": {
+    "message": "Looking up {domain}'s servers…",
+    "description": "Add or edit account dialog"
+  },
+  "account.lookup.microsoft": {
+    "message": "{domain}'s mail is at Microsoft ({source}), so it signs in with Microsoft.",
+    "description": "source says where this was found"
+  },
+  "account.lookup.none": {
+    "message": "No settings found for {domain}. Enter its servers.",
+    "description": "Add or edit account dialog"
+  },
+  "account.manager.about": {
+    "message": "Turn each account's tabs on or off. The side bar shows the accounts in this order.",
+    "description": "Accounts dialog"
+  },
+  "account.manager.add": {
+    "message": "Add account…",
+    "description": "Accounts dialog"
+  },
+  "account.manager.auto_reply": {
+    "message": "Automatic replies…",
+    "description": "Accounts dialog"
+  },
+  "account.manager.close": {
+    "message": "Close",
+    "description": "Accounts dialog"
+  },
+  "account.manager.column.account": {
+    "message": "Account",
+    "description": "Column header"
+  },
+  "account.manager.column.status": {
+    "message": "Status",
+    "description": "Column header"
+  },
+  "account.manager.edit": {
+    "message": "Edit…",
+    "description": "Accounts dialog"
+  },
+  "account.manager.move_down": {
+    "message": "Move down",
+    "description": "Accounts dialog"
+  },
+  "account.manager.move_up": {
+    "message": "Move up",
+    "description": "Accounts dialog"
+  },
+  "account.manager.receive": {
+    "message": "From another device…",
+    "description": "Add accounts shared from another device"
+  },
+  "account.manager.remove": {
+    "message": "Remove…",
+    "description": "Accounts dialog"
+  },
+  "account.manager.rules": {
+    "message": "Rules…",
+    "description": "Accounts dialog"
+  },
+  "account.manager.samples": {
+    "message": "Sample accounts are shown until you add your own.",
+    "description": "Accounts dialog"
+  },
+  "account.manager.share": {
+    "message": "Share…",
+    "description": "Pass accounts to another device"
+  },
+  "account.manager.title": {
+    "message": "Accounts",
+    "description": "Dialog title"
+  },
+  "account.password.aol": {
+    "message": "An app password: AOL's Account security › Generate app password.",
+    "description": "Where to make an app password"
+  },
+  "account.password.fastmail": {
+    "message": "An app password: Fastmail's Settings › Privacy & Security › App passwords.",
+    "description": "Where to make an app password"
+  },
+  "account.password.icloud": {
+    "message": "An app-specific password: account.apple.com › Sign-In and Security.",
+    "description": "Where to make an app password; › separates menu steps"
+  },
+  "account.password.yahoo": {
+    "message": "An app password: Yahoo's Account security › Generate app password.",
+    "description": "Where to make an app password"
+  },
+  "account.problem.address": {
+    "message": "Enter the account's email address.",
+    "description": "Add or edit account dialog"
+  },
+  "account.problem.aliases": {
+    "message": "Other addresses: {reason}",
+    "description": "reason says what is wrong with the addresses"
+  },
+  "account.problem.caldav": {
+    "message": "Enter the calendar server's address, or leave Calendar off.",
+    "description": "Add or edit account dialog"
+  },
+  "account.problem.carddav": {
+    "message": "Enter the contacts server's address, or leave Contacts off.",
+    "description": "Add or edit account dialog"
+  },
+  "account.problem.google_app": {
+    "message": "Google sign-in needs your app's client ID and secret (README › Google sign-in).",
+    "description": "Add or edit account dialog"
+  },
+  "account.problem.imap_server": {
+    "message": "Enter the IMAP server.",
+    "description": "Add or edit account dialog"
+  },
+  "account.problem.jmap_server": {
+    "message": "Enter the JMAP session address.",
+    "description": "Add or edit account dialog"
+  },
+  "account.problem.locked": {
+    "message": "Saved sign-ins are locked. Unlock them in Settings › Profile first.",
+    "description": "Add or edit account dialog"
+  },
+  "account.problem.microsoft_app": {
+    "message": "Microsoft sign-in needs your app's client ID.",
+    "description": "Add or edit account dialog"
+  },
+  "account.problem.no_service": {
+    "message": "Turn on at least one of them.",
+    "description": "Services step: mail, calendar, contacts"
+  },
+  "account.problem.password": {
+    "message": "Enter the password.",
+    "description": "Add or edit account dialog"
+  },
+  "account.problem.password_not_saved": {
+    "message": "The password could not be saved in the profile.",
+    "description": "Add or edit account dialog"
+  },
+  "account.problem.pop3_server": {
+    "message": "Enter the POP3 server.",
+    "description": "Add or edit account dialog"
+  },
+  "account.problem.port": {
+    "message": "{text} is not a port number.",
+    "description": "text is what was typed"
+  },
+  "account.problem.sending_remove": {
+    "message": "A message is being sent. Remove the account once it has gone.",
+    "description": "Add or edit account dialog"
+  },
+  "account.problem.sending_save": {
+    "message": "A message is being sent. Save again once it has gone.",
+    "description": "Saving an account waits for sending"
+  },
+  "account.problem.window_closed": {
+    "message": "The main window is closed.",
+    "description": "Add or edit account dialog"
+  },
+  "account.provider.fastmail.about": {
+    "message": "Fastmail mail, calendars and contacts",
+    "description": "Under the Fastmail provider"
+  },
+  "account.provider.google.about": {
+    "message": "Gmail or Google Workspace",
+    "description": "Under the Google provider"
+  },
+  "account.provider.icloud.about": {
+    "message": "iCloud Mail, Calendar and Contacts",
+    "description": "Under the Apple iCloud provider"
+  },
+  "account.provider.microsoft.about": {
+    "message": "Outlook.com, Microsoft 365 (work or school)",
+    "description": "Under the Microsoft provider"
+  },
+  "account.provider.other": {
+    "message": "Other email account",
+    "description": "Provider choice for any other server"
+  },
+  "account.provider.other.about": {
+    "message": "Any provider; its servers are looked up",
+    "description": "Under the Other provider"
+  },
+  "account.provider.yahoo.about": {
+    "message": "Yahoo Mail and Calendar",
+    "description": "Under the Yahoo provider"
+  },
+  "account.remove.confirm": {
+    "message": "Remove",
+    "description": "Button that removes the account"
+  },
+  "account.remove.text": {
+    "message": "{address} goes from Sirona Mail with its saved sign-in and the mail, calendars and contacts kept on this computer. They stay on the server.",
+    "description": "Remove-account question"
+  },
+  "account.remove.title": {
+    "message": "Remove {name}?",
+    "description": "Question title; name is the account's"
+  },
+  "account.service.calendar.about": {
+    "message": "Its calendars' events, in the Calendar tab.",
+    "description": "What the Calendar switch brings"
+  },
+  "account.service.contacts.about": {
+    "message": "Its address books, in the Contacts tab.",
+    "description": "What the Contacts switch brings"
+  },
+  "account.service.mail.about": {
+    "message": "Its folders and messages, in the Mail tab.",
+    "description": "What the Mail switch brings"
+  },
+  "account.service.no_server": {
+    "message": "No server is set for it. Add one with Edit….",
+    "description": "Why a service can't be on; Edit… is the account's menu item"
+  },
+  "account.service.not_offered": {
+    "message": "Not offered to other apps by this provider.",
+    "description": "Why a service can't be on"
+  },
+  "account.status.connected": {
+    "message": "Connected",
+    "description": "Account status"
+  },
+  "account.status.connecting": {
+    "message": "Connecting…",
+    "description": "Account status"
+  },
+  "account.status.failed": {
+    "message": "Failed",
+    "description": "Account status"
+  },
+  "account.status.not_opened": {
+    "message": "Not opened yet",
+    "description": "Account status"
+  },
+  "account.status.off": {
+    "message": "Off",
+    "description": "Account status"
+  },
+  "account.status.sign_in": {
+    "message": "Sign-in needed",
+    "description": "Account status"
+  },
+  "account.status.signing_in": {
+    "message": "Signing in…",
+    "description": "Account status"
+  },
+  "account.step.connect.about": {
+    "message": "Sign in and say where the mail is.",
+    "description": "Add-account wizard: what the step asks"
+  },
+  "account.step.connect.title": {
+    "message": "Connect",
+    "description": "Add-account wizard step name"
+  },
+  "account.step.finish.about": {
+    "message": "Name the account and choose how it shows.",
+    "description": "Add-account wizard: what the step asks"
+  },
+  "account.step.finish.title": {
+    "message": "Finish",
+    "description": "Add-account wizard step name"
+  },
+  "account.step.provider.about": {
+    "message": "Select your email provider to continue.",
+    "description": "Add-account wizard: what the step asks"
+  },
+  "account.step.provider.title": {
+    "message": "Provider",
+    "description": "Add-account wizard step name"
+  },
+  "account.step.services.about": {
+    "message": "Choose what the account brings.",
+    "description": "Add-account wizard: what the step asks"
+  },
+  "account.step.services.title": {
+    "message": "Services",
+    "description": "Add-account wizard step name: mail, calendar, contacts"
+  },
+  "app.no_tabs": {
+    "message": "No account has a tab turned on. Turn them on in Accounts, on the cog's menu.",
+    "description": "Main window"
+  },
+  "app.password.placeholder": {
+    "message": "Password",
+    "description": "Sign-in password field"
+  },
+  "app.quit": {
+    "message": "Quit",
+    "description": "Button that quits the app"
+  },
+  "app.samples.banner": {
+    "message": "Sample accounts. Add your own with + in the side bar.",
+    "description": "Main window"
+  },
+  "app.samples.failed": {
+    "message": "Sample accounts: {reason}",
+    "description": "reason: why the accounts could not be read"
+  },
+  "app.search.calendar": {
+    "message": "Search calendar",
+    "description": "Search field placeholder"
+  },
+  "app.search.contacts": {
+    "message": "Search contacts",
+    "description": "Search field placeholder"
+  },
+  "app.search.mail": {
+    "message": "Search mail",
+    "description": "Search field placeholder"
+  },
+  "app.signins_reset": {
+    "message": "Saved sign-ins could not be opened on this computer. Sign in to your accounts again. Set a master password in Settings › Profile to avoid this next time.",
+    "description": "Main window"
+  },
+  "app.task.add.placeholder": {
+    "message": "Add a task",
+    "description": "Main window"
+  },
+  "app.update.available": {
+    "message": "{name} {version} is out.",
+    "description": "A new version; name is the app's"
+  },
+  "app.update.whats_new": {
+    "message": "See what's new",
+    "description": "Button"
+  },
+  "app.view.calendar": {
+    "message": "Calendar",
+    "description": "Tab name"
+  },
+  "app.view.contacts": {
+    "message": "Contacts",
+    "description": "Tab name"
+  },
+  "app.view.mail": {
+    "message": "Mail",
+    "description": "Tab name"
+  },
+  "attachments.message_file": {
+    "message": "message",
+    "description": "File name for a mail without a subject, saved as .eml"
+  },
+  "attachments.preview.close": {
+    "message": "Close",
+    "description": "Attachment preview button"
+  },
+  "attachments.preview.open": {
+    "message": "Open in another app",
+    "description": "Attachment preview button"
+  },
+  "attachments.save": {
+    "message": "Save…",
+    "description": "Button tooltip on an attachment"
+  },
+  "attachments.save_all": {
+    "message": "Save all…",
+    "description": "Button: save every attachment"
+  },
+  "attachments.save_dialog_failed": {
+    "message": "The save dialog could not be opened: {reason}",
+    "description": "Error notification"
+  },
+  "attachments.save_failed": {
+    "message": "{file} could not be saved: {reason}",
+    "description": "Error notification"
+  },
+  "attachments.save_here": {
+    "message": "Save here",
+    "description": "Folder picker's confirm button"
+  },
+  "attachments.source_file": {
+    "message": "message source",
+    "description": "File name (without .txt) of a mail's raw source"
+  },
+  "attachments.winmail_unreadable": {
+    "message": "This winmail.dat could not be read.",
+    "description": "Error opening an Outlook winmail.dat attachment"
+  },
+  "auto_reply.cancel": {
+    "message": "Cancel",
+    "description": "Button"
+  },
+  "auto_reply.contacts_only": {
+    "message": "Only reply to people in my contacts",
+    "description": "Checkbox"
+  },
+  "auto_reply.first_day": {
+    "message": "First day",
+    "description": "Field label"
+  },
+  "auto_reply.first_day.none": {
+    "message": "From now",
+    "description": "Date placeholder"
+  },
+  "auto_reply.last_before_first": {
+    "message": "The last day comes before the first.",
+    "description": "Problem"
+  },
+  "auto_reply.last_day": {
+    "message": "Last day",
+    "description": "Field label"
+  },
+  "auto_reply.last_day.none": {
+    "message": "Until turned off",
+    "description": "Date placeholder"
+  },
+  "auto_reply.main_closed": {
+    "message": "The main window is closed.",
+    "description": "Problem"
+  },
+  "auto_reply.message": {
+    "message": "Message",
+    "description": "Field label"
+  },
+  "auto_reply.no_text": {
+    "message": "Write the reply to send.",
+    "description": "Problem"
+  },
+  "auto_reply.on": {
+    "message": "Send automatic replies",
+    "description": "Switch"
+  },
+  "auto_reply.read_failed": {
+    "message": "The settings could not be read: {reason}",
+    "description": "Problem"
+  },
+  "auto_reply.reading": {
+    "message": "Reading the settings…",
+    "description": "Note"
+  },
+  "auto_reply.save": {
+    "message": "Save",
+    "description": "Button"
+  },
+  "auto_reply.save_failed": {
+    "message": "Not saved: {reason}",
+    "description": "Problem"
+  },
+  "auto_reply.saving": {
+    "message": "Saving…",
+    "description": "Note"
+  },
+  "auto_reply.subject": {
+    "message": "Subject",
+    "description": "Field label"
+  },
+  "auto_reply.title": {
+    "message": "Automatic replies",
+    "description": "Dialog title"
+  },
+  "calendar.agenda.empty": {
+    "message": "Nothing planned",
+    "description": "Agenda, empty"
+  },
+  "calendar.agenda.today": {
+    "message": "Today, {day}",
+    "description": "Agenda heading of today; day is like Tuesday, December 15"
+  },
+  "calendar.all_day": {
+    "message": "All day",
+    "description": "An all-day event's time"
+  },
+  "calendar.card.accepted": {
+    "message": "Accepted",
+    "description": "Beside an invited person's name"
+  },
+  "calendar.card.declined": {
+    "message": "Declined",
+    "description": "Beside an invited person's name"
+  },
+  "calendar.card.delete": {
+    "message": "Delete",
+    "description": "Button on an event's card"
+  },
+  "calendar.card.edit": {
+    "message": "Edit",
+    "description": "Button on an event's card"
+  },
+  "calendar.card.join": {
+    "message": "Join",
+    "description": "Button that joins an online meeting"
+  },
+  "calendar.card.more_people": {
+    "message": "{count, plural, one {and # more} other {and # more}}",
+    "description": "Below the people listed on an event's card"
+  },
+  "calendar.card.no_reply": {
+    "message": "No reply",
+    "description": "Beside an invited person's name"
+  },
+  "calendar.card.organizer": {
+    "message": "Organizer",
+    "description": "Beside the organizer's name"
+  },
+  "calendar.card.tentative": {
+    "message": "Tentative",
+    "description": "Beside an invited person's name"
+  },
+  "calendar.changed_elsewhere": {
+    "message": "it was changed or deleted elsewhere in the meantime. The calendar now shows it as it is.",
+    "description": "Reason after a failed save, follows e.g. 'The event was not saved: '; starts lower case"
+  },
+  "calendar.country.australia": {
+    "message": "Australia",
+    "description": "Country whose public holidays can be added"
+  },
+  "calendar.country.austria": {
+    "message": "Austria",
+    "description": "Country whose public holidays can be added"
+  },
+  "calendar.country.brazil": {
+    "message": "Brazil",
+    "description": "Country whose public holidays can be added"
+  },
+  "calendar.country.bulgaria": {
+    "message": "Bulgaria",
+    "description": "Country whose public holidays can be added"
+  },
+  "calendar.country.canada": {
+    "message": "Canada",
+    "description": "Country whose public holidays can be added"
+  },
+  "calendar.country.china": {
+    "message": "China",
+    "description": "Country whose public holidays can be added"
+  },
+  "calendar.country.croatia": {
+    "message": "Croatia",
+    "description": "Country whose public holidays can be added"
+  },
+  "calendar.country.czechia": {
+    "message": "Czechia",
+    "description": "Country whose public holidays can be added"
+  },
+  "calendar.country.denmark": {
+    "message": "Denmark",
+    "description": "Country whose public holidays can be added"
+  },
+  "calendar.country.finland": {
+    "message": "Finland",
+    "description": "Country whose public holidays can be added"
+  },
+  "calendar.country.france": {
+    "message": "France",
+    "description": "Country whose public holidays can be added"
+  },
+  "calendar.country.germany": {
+    "message": "Germany",
+    "description": "Country whose public holidays can be added"
+  },
+  "calendar.country.greece": {
+    "message": "Greece",
+    "description": "Country whose public holidays can be added"
+  },
+  "calendar.country.hungary": {
+    "message": "Hungary",
+    "description": "Country whose public holidays can be added"
+  },
+  "calendar.country.india": {
+    "message": "India",
+    "description": "Country whose public holidays can be added"
+  },
+  "calendar.country.ireland": {
+    "message": "Ireland",
+    "description": "Country whose public holidays can be added"
+  },
+  "calendar.country.italy": {
+    "message": "Italy",
+    "description": "Country whose public holidays can be added"
+  },
+  "calendar.country.japan": {
+    "message": "Japan",
+    "description": "Country whose public holidays can be added"
+  },
+  "calendar.country.latvia": {
+    "message": "Latvia",
+    "description": "Country whose public holidays can be added"
+  },
+  "calendar.country.lithuania": {
+    "message": "Lithuania",
+    "description": "Country whose public holidays can be added"
+  },
+  "calendar.country.mexico": {
+    "message": "Mexico",
+    "description": "Country whose public holidays can be added"
+  },
+  "calendar.country.netherlands": {
+    "message": "Netherlands",
+    "description": "Country whose public holidays can be added"
+  },
+  "calendar.country.new_zealand": {
+    "message": "New Zealand",
+    "description": "Country whose public holidays can be added"
+  },
+  "calendar.country.norway": {
+    "message": "Norway",
+    "description": "Country whose public holidays can be added"
+  },
+  "calendar.country.poland": {
+    "message": "Poland",
+    "description": "Country whose public holidays can be added"
+  },
+  "calendar.country.portugal": {
+    "message": "Portugal",
+    "description": "Country whose public holidays can be added"
+  },
+  "calendar.country.romania": {
+    "message": "Romania",
+    "description": "Country whose public holidays can be added"
+  },
+  "calendar.country.russia": {
+    "message": "Russia",
+    "description": "Country whose public holidays can be added"
+  },
+  "calendar.country.slovakia": {
+    "message": "Slovakia",
+    "description": "Country whose public holidays can be added"
+  },
+  "calendar.country.slovenia": {
+    "message": "Slovenia",
+    "description": "Country whose public holidays can be added"
+  },
+  "calendar.country.spain": {
+    "message": "Spain",
+    "description": "Country whose public holidays can be added"
+  },
+  "calendar.country.sweden": {
+    "message": "Sweden",
+    "description": "Country whose public holidays can be added"
+  },
+  "calendar.country.switzerland": {
+    "message": "Switzerland",
+    "description": "Country whose public holidays can be added"
+  },
+  "calendar.country.turkey": {
+    "message": "Turkey",
+    "description": "Country whose public holidays can be added"
+  },
+  "calendar.country.ukraine": {
+    "message": "Ukraine",
+    "description": "Country whose public holidays can be added"
+  },
+  "calendar.country.united_kingdom": {
+    "message": "United Kingdom",
+    "description": "Country whose public holidays can be added"
+  },
+  "calendar.country.united_states": {
+    "message": "United States",
+    "description": "Country whose public holidays can be added"
+  },
+  "calendar.date.agenda": {
+    "message": "%A, %B %-d",
+    "description": "strftime pattern: an agenda day's heading, e.g. Tuesday, December 15"
+  },
+  "calendar.date.month": {
+    "message": "%B",
+    "description": "strftime pattern: a month's name in the year view"
+  },
+  "calendar.date.short": {
+    "message": "%a, %b %-d",
+    "description": "strftime pattern: a short day without the year, e.g. Tue, Dec 15"
+  },
+  "calendar.date.short_time": {
+    "message": "%a, %b %-d, %H:%M",
+    "description": "strftime pattern: a short day and time, e.g. Tue, Dec 15, 22:00"
+  },
+  "calendar.date.short_year": {
+    "message": "%a, %b %-d, %Y",
+    "description": "strftime pattern: a short day with the year, e.g. Tue, Dec 15, 2026"
+  },
+  "calendar.date.weekday": {
+    "message": "%a",
+    "description": "strftime pattern: a day's name over a week or month column"
+  },
+  "calendar.delete.button": {
+    "message": "Delete",
+    "description": "Button"
+  },
+  "calendar.delete.text": {
+    "message": "The calendar and all its events are deleted on the server.",
+    "description": "Question text"
+  },
+  "calendar.delete.title": {
+    "message": "Delete {name}?",
+    "description": "Question title; name is a calendar's"
+  },
+  "calendar.dialog.cancel": {
+    "message": "Cancel",
+    "description": "Button"
+  },
+  "calendar.dialog.checking": {
+    "message": "Checking the link…",
+    "description": "While the link is being checked"
+  },
+  "calendar.dialog.colour": {
+    "message": "Colour",
+    "description": "Field label"
+  },
+  "calendar.dialog.country": {
+    "message": "Country",
+    "description": "Field label"
+  },
+  "calendar.dialog.edit": {
+    "message": "Edit calendar",
+    "description": "Dialog title"
+  },
+  "calendar.dialog.holidays": {
+    "message": "Add holidays",
+    "description": "Dialog title"
+  },
+  "calendar.dialog.link": {
+    "message": "Link",
+    "description": "Field label"
+  },
+  "calendar.dialog.link_placeholder": {
+    "message": "https://… or webcal://…",
+    "description": "Placeholder of the link field"
+  },
+  "calendar.dialog.name": {
+    "message": "Name",
+    "description": "Field label and placeholder"
+  },
+  "calendar.dialog.name_or_own": {
+    "message": "Name (the calendar's own if empty)",
+    "description": "Placeholder of the name field when subscribing"
+  },
+  "calendar.dialog.new": {
+    "message": "New calendar",
+    "description": "Dialog title"
+  },
+  "calendar.dialog.no_link": {
+    "message": "Paste the calendar's link.",
+    "description": "Error in the calendar dialog"
+  },
+  "calendar.dialog.no_name": {
+    "message": "Give it a name.",
+    "description": "Error in the calendar dialog"
+  },
+  "calendar.dialog.not_a_calendar": {
+    "message": "The link didn't give a calendar: {reason}",
+    "description": "Error; reason is the server's or parser's text"
+  },
+  "calendar.dialog.save": {
+    "message": "Save",
+    "description": "Button"
+  },
+  "calendar.dialog.subscribe": {
+    "message": "Subscribe to a calendar",
+    "description": "Dialog title"
+  },
+  "calendar.dialog.subscribe_button": {
+    "message": "Subscribe",
+    "description": "Button"
+  },
+  "calendar.holidays.name": {
+    "message": "Holidays in {country}",
+    "description": "Default name of a holiday calendar"
+  },
+  "calendar.import.button": {
+    "message": "Import",
+    "description": "Button of the file picker"
+  },
+  "calendar.list.add": {
+    "message": "Add a calendar",
+    "description": "Tooltip"
+  },
+  "calendar.list.delete": {
+    "message": "Delete…",
+    "description": "Menu item"
+  },
+  "calendar.list.edit": {
+    "message": "Edit…",
+    "description": "Menu item"
+  },
+  "calendar.list.empty": {
+    "message": "No calendars for this account.",
+    "description": "Calendar list, empty"
+  },
+  "calendar.list.export": {
+    "message": "Export…",
+    "description": "Menu item"
+  },
+  "calendar.list.heading": {
+    "message": "MY CALENDARS",
+    "description": "Heading over the calendar list, in capitals"
+  },
+  "calendar.list.holidays": {
+    "message": "Add holidays…",
+    "description": "Menu item"
+  },
+  "calendar.list.import": {
+    "message": "Import events…",
+    "description": "Menu item"
+  },
+  "calendar.list.new": {
+    "message": "New calendar…",
+    "description": "Menu item"
+  },
+  "calendar.list.subscribe": {
+    "message": "Subscribe to a calendar…",
+    "description": "Menu item"
+  },
+  "calendar.list.unsubscribe": {
+    "message": "Unsubscribe…",
+    "description": "Menu item"
+  },
+  "calendar.loading": {
+    "message": "Loading…",
+    "description": "While events load"
+  },
+  "calendar.mini.weekdays": {
+    "message": "Mo Tu We Th Fr Sa Su",
+    "description": "Day names over the small month, Monday first, separated by spaces"
+  },
+  "calendar.month.more": {
+    "message": "{count} more",
+    "description": "In a month cell with more events than shown"
+  },
+  "calendar.search.none": {
+    "message": "No events match",
+    "description": "Calendar search, empty"
+  },
+  "calendar.span.agenda": {
+    "message": "Agenda",
+    "description": "Calendar view button"
+  },
+  "calendar.span.day": {
+    "message": "Day",
+    "description": "Calendar view button"
+  },
+  "calendar.span.month": {
+    "message": "Month",
+    "description": "Calendar view button"
+  },
+  "calendar.span.week": {
+    "message": "Week",
+    "description": "Calendar view button"
+  },
+  "calendar.span.work_week": {
+    "message": "Work week",
+    "description": "Calendar view button"
+  },
+  "calendar.span.year": {
+    "message": "Year",
+    "description": "Calendar view button"
+  },
+  "calendar.subscribe.sample_account": {
+    "message": "The sample accounts keep no subscriptions. Add your own account first.",
+    "description": "Warning"
+  },
+  "calendar.subscribed": {
+    "message": "Subscribed",
+    "description": "Fallback name of a subscribed calendar"
+  },
+  "calendar.unsubscribe.button": {
+    "message": "Unsubscribe",
+    "description": "Button"
+  },
+  "calendar.unsubscribe.text": {
+    "message": "Its events leave this account's calendar. Nothing changes where it comes from.",
+    "description": "Question text"
+  },
+  "calendar.unsubscribe.title": {
+    "message": "Unsubscribe from {name}?",
+    "description": "Question title; name is a subscribed calendar's"
+  },
+  "calendar.week_number": {
+    "message": "W{week}",
+    "description": "The ISO week number in the corner of the week grid; keep it short"
+  },
+  "calendar.when.all_day": {
+    "message": "{day} · All day",
+    "description": "An all-day event's day"
+  },
+  "calendar.when.all_days": {
+    "message": "{first} – {last} · All day",
+    "description": "An all-day event over several days"
+  },
+  "calendar.when.range": {
+    "message": "{from} – {to}",
+    "description": "An event over several days, from day and time to day and time"
+  },
+  "calendar.when.times": {
+    "message": "{day} · {from} – {to}",
+    "description": "An event within one day"
+  },
+  "composer.account_gone": {
+    "message": "{address} was removed from the accounts, so it cannot send.",
+    "description": "Problem"
+  },
+  "composer.attach": {
+    "message": "Attach file",
+    "description": "Toolbar button"
+  },
+  "composer.attach.chooser_failed": {
+    "message": "The file chooser could not be opened: {reason}",
+    "description": "Problem"
+  },
+  "composer.attach.failed": {
+    "message": "“{name}” cannot be attached: {reason}",
+    "description": "Problem"
+  },
+  "composer.attach.folder": {
+    "message": "“{name}” is a folder; only files can be attached.",
+    "description": "Problem"
+  },
+  "composer.attach.prompt": {
+    "message": "Attach",
+    "description": "File chooser button"
+  },
+  "composer.attachment.remove": {
+    "message": "Remove",
+    "description": "Tooltip on an attachment"
+  },
+  "composer.bad_address": {
+    "message": "{field}: “{wrong}” is not an email address.",
+    "description": "Problem; field is the field's label"
+  },
+  "composer.cannot_save": {
+    "message": "The draft can't be saved, as its account or the main window is gone. Copy the text, or Discard.",
+    "description": "Problem shown when closing"
+  },
+  "composer.check.no_subject": {
+    "message": "It has no subject.",
+    "description": "Check before sending"
+  },
+  "composer.check.promised_file": {
+    "message": "It says “{word}”, but nothing is attached.",
+    "description": "Check before sending; word is from the message"
+  },
+  "composer.check.send_anyway": {
+    "message": "Send anyway?",
+    "description": "Question title"
+  },
+  "composer.check.send_untitled": {
+    "message": "Send without a subject?",
+    "description": "Question title"
+  },
+  "composer.discard": {
+    "message": "Discard",
+    "description": "Button / tooltip: discard the message"
+  },
+  "composer.discard.text": {
+    "message": "It is not sent, and its draft is deleted.",
+    "description": "Question text"
+  },
+  "composer.discard.title": {
+    "message": "Discard this message?",
+    "description": "Question title"
+  },
+  "composer.draft_failed": {
+    "message": "The draft was not saved: {reason}",
+    "description": "Error; reason from the server"
+  },
+  "composer.field.bcc": {
+    "message": "Bcc",
+    "description": "Field label and button showing the field"
+  },
+  "composer.field.cc": {
+    "message": "Cc",
+    "description": "Field label"
+  },
+  "composer.field.from": {
+    "message": "From",
+    "description": "Field label"
+  },
+  "composer.field.subject": {
+    "message": "Subject",
+    "description": "Field label"
+  },
+  "composer.field.to": {
+    "message": "To",
+    "description": "Field label"
+  },
+  "composer.later": {
+    "message": "Send later",
+    "description": "Toolbar menu and dialog button"
+  },
+  "composer.later.pick": {
+    "message": "Choose a date and time…",
+    "description": "Menu item"
+  },
+  "composer.later.title": {
+    "message": "Send at",
+    "description": "Dialog title"
+  },
+  "composer.main_closed": {
+    "message": "The main window is closed, so the message cannot be sent.",
+    "description": "Problem"
+  },
+  "composer.message_not_sent": {
+    "message": "A message was not sent: {reason}",
+    "description": "Error"
+  },
+  "composer.new": {
+    "message": "New message",
+    "description": "Window title of an empty new message"
+  },
+  "composer.no_recipient": {
+    "message": "Add at least one recipient.",
+    "description": "Problem"
+  },
+  "composer.no_sender": {
+    "message": "No account here sends mail. Turn Mail on for one in Accounts.",
+    "description": "Warning"
+  },
+  "composer.not_sent": {
+    "message": "Not sent: {reason}",
+    "description": "Error in the composer"
+  },
+  "composer.open_failed": {
+    "message": "The new message window could not be opened: {reason}",
+    "description": "Error; reason from the system"
+  },
+  "composer.receipt": {
+    "message": "Read receipt",
+    "description": "Toolbar toggle"
+  },
+  "composer.receipt.tooltip": {
+    "message": "Ask to be told when it is read; many senders' apps ignore it",
+    "description": "Tooltip"
+  },
+  "composer.send": {
+    "message": "Send",
+    "description": "Button"
+  },
+  "composer.sending": {
+    "message": "Sending…",
+    "description": "Button while sending"
+  },
+  "composer.suggestion.group": {
+    "message": "group · {count, plural, one {# person} other {# people}}",
+    "description": "Address suggestion that is a group"
+  },
+  "composer.templates": {
+    "message": "Templates",
+    "description": "Toolbar menu"
+  },
+  "composer.templates.save": {
+    "message": "Save as a template",
+    "description": "Menu item"
+  },
+  "composer.templates.saved": {
+    "message": "Saved as the template “{name}”.",
+    "description": "Notification"
+  },
+  "contacts.all": {
+    "message": "Contacts",
+    "description": "Every address book together; list heading"
+  },
+  "contacts.bad_address": {
+    "message": "“{address}” is not an address.",
+    "description": "Validation: not an e-mail address"
+  },
+  "contacts.cancel": {
+    "message": "Cancel",
+    "description": "Button"
+  },
+  "contacts.card.email": {
+    "message": "EMAIL",
+    "description": "Contact card section heading, upper case"
+  },
+  "contacts.card.people": {
+    "message": "PEOPLE",
+    "description": "Contact group card section heading, upper case"
+  },
+  "contacts.card.phone": {
+    "message": "PHONE",
+    "description": "Contact card section heading, upper case"
+  },
+  "contacts.delete": {
+    "message": "Delete",
+    "description": "Button tooltip"
+  },
+  "contacts.delete.button": {
+    "message": "Delete",
+    "description": "Question button"
+  },
+  "contacts.delete.text": {
+    "message": "The contact is deleted from the account's address book.",
+    "description": "Question text"
+  },
+  "contacts.delete.title": {
+    "message": "Delete {name}?",
+    "description": "Question title"
+  },
+  "contacts.edit": {
+    "message": "Edit",
+    "description": "Button tooltip"
+  },
+  "contacts.edit.title": {
+    "message": "Edit contact",
+    "description": "Dialog title"
+  },
+  "contacts.export.file": {
+    "message": "contacts",
+    "description": "Suggested file name (without .vcf) when exporting contacts"
+  },
+  "contacts.field.email": {
+    "message": "Email",
+    "description": "Contact field label"
+  },
+  "contacts.field.name": {
+    "message": "Name",
+    "description": "Contact field label"
+  },
+  "contacts.field.one_per_line": {
+    "message": "one per line",
+    "description": "Hint under the Email and Phone fields"
+  },
+  "contacts.field.organization": {
+    "message": "Organization",
+    "description": "Contact field label"
+  },
+  "contacts.field.phone": {
+    "message": "Phone",
+    "description": "Contact field label"
+  },
+  "contacts.group.people": {
+    "message": "{count, plural, one {# person} other {# people}}",
+    "description": "A contact group's member count"
+  },
+  "contacts.import.button": {
+    "message": "Import",
+    "description": "File picker's confirm button for a .vcf file"
+  },
+  "contacts.loading": {
+    "message": "Loading…",
+    "description": "Contact list while it loads"
+  },
+  "contacts.missing_name": {
+    "message": "Write a name or an address.",
+    "description": "Validation in the contact dialog"
+  },
+  "contacts.new.title": {
+    "message": "New contact",
+    "description": "Dialog title"
+  },
+  "contacts.none": {
+    "message": "No contacts",
+    "description": "Empty contact list"
+  },
+  "contacts.none_match": {
+    "message": "No contacts match",
+    "description": "Search found no contact"
+  },
+  "contacts.save": {
+    "message": "Save",
+    "description": "Button"
+  },
+  "contacts.select": {
+    "message": "Select a contact",
+    "description": "Placeholder when no contact is chosen"
+  },
+  "contacts.window_closed": {
+    "message": "The main window is closed.",
+    "description": "Error: the dialog cannot save"
+  },
+  "contacts.write_to_all": {
+    "message": "Write to all",
+    "description": "Button on a contact group: new mail to every member"
+  },
+  "dates.full": {
+    "message": "%A, %B %-d, %Y",
+    "description": "strftime pattern: a day in full, e.g. Tuesday, December 15, 2026"
+  },
+  "dates.month_year": {
+    "message": "%B %Y",
+    "description": "strftime pattern: a month and year"
+  },
+  "dates.range": {
+    "message": "{first} – {last}",
+    "description": "A range of days in the calendar's heading"
+  },
+  "dates.range.date": {
+    "message": "%B %-d, %Y",
+    "description": "strftime pattern: each end of a range over two years"
+  },
+  "dates.range.day_year": {
+    "message": "%-d, %Y",
+    "description": "strftime pattern: a range's last day in the same month, e.g. 25, 2026 (of December 21 – 25, 2026)"
+  },
+  "dates.range.month_day": {
+    "message": "%B %-d",
+    "description": "strftime pattern: a range's first day when its year is the same, e.g. November 30 (of November 30 – December 6, 2026)"
+  },
+  "dates.range.month_day_year": {
+    "message": "%B %-d, %Y",
+    "description": "strftime pattern: a range's last day in another month of the same year, e.g. December 6, 2026"
+  },
+  "dates.weekday_time": {
+    "message": "%a %H:%M",
+    "description": "strftime pattern: a day name and time in the mail list, e.g. Wed 23:59"
+  },
+  "event.add_meeting_link": {
+    "message": "Add meeting link",
+    "description": "Button"
+  },
+  "event.availability.asking": {
+    "message": "Asking…",
+    "description": "While availability is asked from the server"
+  },
+  "event.availability.unknown": {
+    "message": "not known",
+    "description": "On a person's availability bar"
+  },
+  "event.calendars_loading": {
+    "message": "The calendars are still loading.",
+    "description": "Notification"
+  },
+  "event.cancel": {
+    "message": "Cancel",
+    "description": "Button"
+  },
+  "event.check_availability": {
+    "message": "Check availability",
+    "description": "Button"
+  },
+  "event.delete.button": {
+    "message": "Delete",
+    "description": "Button"
+  },
+  "event.delete.text": {
+    "message": "It is deleted from the calendar on the server.",
+    "description": "Question text"
+  },
+  "event.delete.title": {
+    "message": "Delete {title}?",
+    "description": "Question title; title is the event's"
+  },
+  "event.delete.title_untitled": {
+    "message": "Delete this event?",
+    "description": "Question title"
+  },
+  "event.dialog.edit": {
+    "message": "Edit event",
+    "description": "Dialog title"
+  },
+  "event.dialog.edit_all": {
+    "message": "Edit all events",
+    "description": "Dialog title for a whole series"
+  },
+  "event.dialog.edit_one": {
+    "message": "Edit this event",
+    "description": "Dialog title for one event of a series"
+  },
+  "event.dialog.new": {
+    "message": "New event",
+    "description": "Dialog title"
+  },
+  "event.end_before_start": {
+    "message": "The end comes before the start.",
+    "description": "Error in the event dialog"
+  },
+  "event.field.all_day": {
+    "message": "All day",
+    "description": "Field label in the event dialog"
+  },
+  "event.field.calendar": {
+    "message": "Calendar",
+    "description": "Field label in the event dialog"
+  },
+  "event.field.end": {
+    "message": "End",
+    "description": "Field label in the event dialog"
+  },
+  "event.field.invite": {
+    "message": "Invite",
+    "description": "Field label in the event dialog"
+  },
+  "event.field.notes": {
+    "message": "Notes",
+    "description": "Field label in the event dialog"
+  },
+  "event.field.place": {
+    "message": "Place",
+    "description": "Field label in the event dialog"
+  },
+  "event.field.private": {
+    "message": "Private",
+    "description": "Field label in the event dialog"
+  },
+  "event.field.reminder": {
+    "message": "Reminder",
+    "description": "Field label in the event dialog"
+  },
+  "event.field.repeat": {
+    "message": "Repeat",
+    "description": "Field label in the event dialog"
+  },
+  "event.field.show_as": {
+    "message": "Show as",
+    "description": "Field label in the event dialog"
+  },
+  "event.field.start": {
+    "message": "Start",
+    "description": "Field label in the event dialog"
+  },
+  "event.field.title": {
+    "message": "Title",
+    "description": "Field label in the event dialog"
+  },
+  "event.invite.bad_addresses": {
+    "message": "Some of the addresses to invite are not right.",
+    "description": "Error in the event dialog"
+  },
+  "event.invite.none_yet": {
+    "message": "Write who to invite first.",
+    "description": "Error when checking availability"
+  },
+  "event.invite.placeholder": {
+    "message": "Addresses to invite, if any",
+    "description": "Placeholder"
+  },
+  "event.main_window_closed": {
+    "message": "The main window is closed.",
+    "description": "Error in the event dialog"
+  },
+  "event.no_days": {
+    "message": "Pick the days.",
+    "description": "Error in the event dialog"
+  },
+  "event.no_title": {
+    "message": "(No title)",
+    "description": "An event without a title"
+  },
+  "event.no_writable_calendar": {
+    "message": "This account has no calendar that events can be added to.",
+    "description": "Warning"
+  },
+  "event.reminder.at_start": {
+    "message": "At the start",
+    "description": "Reminder choice"
+  },
+  "event.reminder.days": {
+    "message": "{count, plural, one {# day before} other {# days before}}",
+    "description": "Reminder choice"
+  },
+  "event.reminder.hours": {
+    "message": "{count, plural, one {# hour before} other {# hours before}}",
+    "description": "Reminder choice"
+  },
+  "event.reminder.minutes": {
+    "message": "{count, plural, one {# minute before} other {# minutes before}}",
+    "description": "Reminder choice"
+  },
+  "event.reminder.none": {
+    "message": "None",
+    "description": "Reminder choice"
+  },
+  "event.reminder.weeks": {
+    "message": "{count, plural, one {# week before} other {# weeks before}}",
+    "description": "Reminder choice"
+  },
+  "event.repeat.as_it_is": {
+    "message": "As it is",
+    "description": "Repeat choice of an event that keeps a rule the app cannot edit"
+  },
+  "event.repeat.daily": {
+    "message": "Every day",
+    "description": "Repeat choice of an event"
+  },
+  "event.repeat.monthly": {
+    "message": "Every month",
+    "description": "Repeat choice of an event"
+  },
+  "event.repeat.never": {
+    "message": "Never",
+    "description": "Repeat choice of an event"
+  },
+  "event.repeat.repeats": {
+    "message": "Repeats",
+    "description": "An event's repetition when it has a rule without a simple name"
+  },
+  "event.repeat.weekdays": {
+    "message": "Every weekday",
+    "description": "Repeat choice of an event"
+  },
+  "event.repeat.weekly": {
+    "message": "Every week",
+    "description": "Repeat choice of an event"
+  },
+  "event.repeat.yearly": {
+    "message": "Every year",
+    "description": "Repeat choice of an event"
+  },
+  "event.save": {
+    "message": "Save",
+    "description": "Button"
+  },
+  "event.series.all": {
+    "message": "All events",
+    "description": "Button: every event of a series"
+  },
+  "event.series.cancel": {
+    "message": "Cancel",
+    "description": "Button"
+  },
+  "event.series.delete.text": {
+    "message": "Delete only this event, or every event of the series?",
+    "description": "Dialog question"
+  },
+  "event.series.delete.title": {
+    "message": "Delete a repeating event",
+    "description": "Dialog title"
+  },
+  "event.series.edit.text": {
+    "message": "Change only this event, or every event of the series?",
+    "description": "Dialog question"
+  },
+  "event.series.edit.title": {
+    "message": "Edit a repeating event",
+    "description": "Dialog title"
+  },
+  "event.series.move.text": {
+    "message": "Move only this event, or every event of the series?",
+    "description": "Dialog question"
+  },
+  "event.series.move.title": {
+    "message": "Move a repeating event",
+    "description": "Dialog title"
+  },
+  "event.series.this": {
+    "message": "This event",
+    "description": "Button: only this event of a series"
+  },
+  "event.show_as.away": {
+    "message": "Away",
+    "description": "Show as choice: out of office"
+  },
+  "event.show_as.busy": {
+    "message": "Busy",
+    "description": "Show as choice"
+  },
+  "event.show_as.free": {
+    "message": "Free",
+    "description": "Show as choice"
+  },
+  "event.show_as.tentative": {
+    "message": "Tentative",
+    "description": "Show as choice"
+  },
+  "folder.cancel": {
+    "message": "Cancel",
+    "description": "Button"
+  },
+  "folder.connecting": {
+    "message": "Connecting…",
+    "description": "Account status"
+  },
+  "folder.delete.button": {
+    "message": "Delete",
+    "description": "Question button"
+  },
+  "folder.delete.label.text": {
+    "message": "Its mail stays in All Mail.",
+    "description": "Question text (Gmail); All Mail is Gmail's folder"
+  },
+  "folder.delete.label.title": {
+    "message": "Delete the {label} label?",
+    "description": "Question title (Gmail)"
+  },
+  "folder.delete.text": {
+    "message": "The folder, the folders in it and all their mail are deleted on the server.",
+    "description": "Question text"
+  },
+  "folder.delete.title": {
+    "message": "Delete {folder} for good?",
+    "description": "Question title"
+  },
+  "folder.delete.to_trash.text": {
+    "message": "The folder and the mail in it go to {trash}, from where they can come back.",
+    "description": "Question text"
+  },
+  "folder.delete.to_trash.title": {
+    "message": "Move {folder} to {trash}?",
+    "description": "Question title: deleting a folder moves it to the trash folder"
+  },
+  "folder.empty.button": {
+    "message": "Empty",
+    "description": "Question button (verb)"
+  },
+  "folder.empty.text": {
+    "message": "All mail in it is deleted for good.",
+    "description": "Question text"
+  },
+  "folder.empty.title": {
+    "message": "Empty {folder}?",
+    "description": "Question title"
+  },
+  "folder.failed.create": {
+    "message": "The folder was not made: {reason}",
+    "description": "Error notification"
+  },
+  "folder.failed.delete": {
+    "message": "The folder was not deleted: {reason}",
+    "description": "Error notification"
+  },
+  "folder.failed.empty": {
+    "message": "The folder was not emptied: {reason}",
+    "description": "Error notification"
+  },
+  "folder.failed.move": {
+    "message": "The folder was not moved: {reason}",
+    "description": "Error notification"
+  },
+  "folder.failed.rename": {
+    "message": "The folder was not renamed: {reason}",
+    "description": "Error notification"
+  },
+  "folder.heading": {
+    "message": "FOLDERS",
+    "description": "Folder pane heading, upper case"
+  },
+  "folder.import.button": {
+    "message": "Import",
+    "description": "File picker's confirm button"
+  },
+  "folder.import.done": {
+    "message": "{count, plural, one {# message imported.} other {# messages imported.}}",
+    "description": "Notification after importing mail"
+  },
+  "folder.import.failed": {
+    "message": "The mail was not imported: {reason}",
+    "description": "Error notification; {reason} is the error text"
+  },
+  "folder.loading": {
+    "message": "Loading…",
+    "description": "Account status"
+  },
+  "folder.menu.delete": {
+    "message": "Delete folder",
+    "description": "Folder context menu"
+  },
+  "folder.menu.empty": {
+    "message": "Empty folder",
+    "description": "Folder context menu for Trash and Junk"
+  },
+  "folder.menu.import": {
+    "message": "Import mail…",
+    "description": "Folder context menu: import .eml or mbox files"
+  },
+  "folder.menu.new": {
+    "message": "New folder…",
+    "description": "Folder context menu"
+  },
+  "folder.menu.rename": {
+    "message": "Rename…",
+    "description": "Folder context menu"
+  },
+  "folder.name.missing": {
+    "message": "Give it a name.",
+    "description": "Validation: the folder name is empty"
+  },
+  "folder.name.placeholder": {
+    "message": "Name",
+    "description": "Folder name field placeholder"
+  },
+  "folder.new.tip": {
+    "message": "New folder",
+    "description": "Button tooltip"
+  },
+  "folder.new.title": {
+    "message": "New folder",
+    "description": "Dialog title"
+  },
+  "folder.rename.title": {
+    "message": "Rename folder",
+    "description": "Dialog title"
+  },
+  "folder.retry": {
+    "message": "Retry",
+    "description": "Button after a connection error"
+  },
+  "folder.save": {
+    "message": "Save",
+    "description": "Button"
+  },
+  "folder.sign_in.browser": {
+    "message": "Sirona Mail opens {provider} in your browser. Sign in there and allow access to mail, calendar and contacts.",
+    "description": "Sign-in hint"
+  },
+  "folder.sign_in.button": {
+    "message": "Sign in",
+    "description": "Sign-in button"
+  },
+  "folder.sign_in.open_again": {
+    "message": "Open {provider} again",
+    "description": "Sign-in button while waiting for the browser"
+  },
+  "folder.sign_in.password": {
+    "message": "Enter the account's password. Some providers, like iCloud, need an app-specific password from the account's security settings.",
+    "description": "Sign-in hint for password accounts"
+  },
+  "folder.sign_in.title": {
+    "message": "Sign in to {address}",
+    "description": "Heading of the sign-in form"
+  },
+  "folder.sign_in.waiting": {
+    "message": "Finish signing in on the {provider} page in your browser.",
+    "description": "Sign-in hint; {provider} is e.g. Google or Microsoft"
+  },
+  "folder.sign_in.with": {
+    "message": "Sign in with {provider}",
+    "description": "Sign-in button"
+  },
+  "invitation.accept": {
+    "message": "Accept",
+    "description": "Button on a meeting invitation"
+  },
+  "invitation.answer_failed": {
+    "message": "The invitation was not answered: {reason}",
+    "description": "Error; reason is the server's text"
+  },
+  "invitation.answering": {
+    "message": "Answering…",
+    "description": "While the answer to an invitation is being sent"
+  },
+  "invitation.cancelled": {
+    "message": "This event was cancelled.",
+    "description": "On a cancellation mail's card"
+  },
+  "invitation.decline": {
+    "message": "Decline",
+    "description": "Button on a meeting invitation"
+  },
+  "invitation.mail.subject": {
+    "message": "Invitation: {title}",
+    "description": "Subject of the mail sent to invited people; title is the event's"
+  },
+  "invitation.mail.text": {
+    "message": "{who} invites you: {title}, {when}.",
+    "description": "Text of the invitation mail; who is the sender, when the event's day and time"
+  },
+  "invitation.organizer": {
+    "message": "Organizer: {who}",
+    "description": "On an invitation card"
+  },
+  "invitation.remove": {
+    "message": "Remove from calendar",
+    "description": "Button on a cancelled meeting's mail"
+  },
+  "invitation.removed": {
+    "message": "Removed from your calendar.",
+    "description": "After removing a cancelled meeting"
+  },
+  "invitation.reply.subject": {
+    "message": "{answer, select, accepted {Accepted} tentative {Tentative} other {Declined}}: {title}",
+    "description": "Subject of the answer mailed to the organizer"
+  },
+  "invitation.reply.text": {
+    "message": "{answer, select, accepted {{who} has accepted the invitation.} tentative {{who} has tentatively accepted the invitation.} other {{who} has declined the invitation.}}",
+    "description": "Text of the answer mailed to the organizer; who is the user"
+  },
+  "invitation.sent": {
+    "message": "The invitations are on their way.",
+    "description": "Notification after sending invitations"
+  },
+  "invitation.tentative": {
+    "message": "Tentative",
+    "description": "Button on a meeting invitation: maybe"
+  },
+  "invitation.they_answered": {
+    "message": "{answer, select, accepted {{who} accepted.} tentative {{who} tentatively accepted.} declined {{who} declined.} other {{who} answered.}}",
+    "description": "On a reply mail's card; who is the invited person"
+  },
+  "invitation.you_answered": {
+    "message": "{answer, select, accepted {You accepted.} tentative {You tentatively accepted.} declined {You declined.} other {You answered.}}",
+    "description": "On an invitation card, after the user's answer"
+  },
+  "mail.code.copied": {
+    "message": "Copied {code}.",
+    "description": "Notification after copying a one-time code"
+  },
+  "mail.code.copy": {
+    "message": "Copy the code",
+    "description": "Button tooltip on a one-time code in a mail"
+  },
+  "mail.delete_for_good.button": {
+    "message": "Delete",
+    "description": "Question button"
+  },
+  "mail.delete_for_good.text": {
+    "message": "They cannot be brought back.",
+    "description": "Question text"
+  },
+  "mail.delete_for_good.title": {
+    "message": "{count, plural, =1 {Delete this message for good?} other {Delete # messages for good?}}",
+    "description": "Question title when deleting from Trash"
+  },
+  "mail.done.archived": {
+    "message": "Archived.",
+    "description": "Notification after archiving mail"
+  },
+  "mail.done.deleted": {
+    "message": "Deleted.",
+    "description": "Notification after deleting mail for good"
+  },
+  "mail.done.labelled": {
+    "message": "Labelled {label}.",
+    "description": "Notification (Gmail): the label was added"
+  },
+  "mail.done.moved": {
+    "message": "Moved to {folder}.",
+    "description": "Notification after moving mail"
+  },
+  "mail.done.to_junk": {
+    "message": "Moved to Junk.",
+    "description": "Notification after reporting junk"
+  },
+  "mail.done.to_trash": {
+    "message": "Moved to Trash.",
+    "description": "Notification after deleting mail"
+  },
+  "mail.done.unlabelled": {
+    "message": "{label} label removed.",
+    "description": "Notification (Gmail)"
+  },
+  "mail.filter": {
+    "message": "Filter",
+    "description": "Mail list button tooltip"
+  },
+  "mail.filter.all": {
+    "message": "All",
+    "description": "Mail list filter: every mail"
+  },
+  "mail.filter.attachments": {
+    "message": "Has files",
+    "description": "Mail list filter: mails with attachments"
+  },
+  "mail.filter.flagged": {
+    "message": "Flagged",
+    "description": "Mail list filter"
+  },
+  "mail.filter.to_me": {
+    "message": "To me",
+    "description": "Mail list filter: mails addressed to me"
+  },
+  "mail.filter.unread": {
+    "message": "Unread",
+    "description": "Mail list filter"
+  },
+  "mail.folder.unknown": {
+    "message": "the folder",
+    "description": "Stands in for a folder name that is not known, inside other sentences"
+  },
+  "mail.group.last_week": {
+    "message": "Last 7 days",
+    "description": "Mail list date group"
+  },
+  "mail.group.older": {
+    "message": "Older",
+    "description": "Mail list date group"
+  },
+  "mail.group.today": {
+    "message": "Today",
+    "description": "Mail list date group"
+  },
+  "mail.group.yesterday": {
+    "message": "Yesterday",
+    "description": "Mail list date group"
+  },
+  "mail.labels_gmail_only": {
+    "message": "only Gmail has labels",
+    "description": "Error reason; follows a colon, lower case"
+  },
+  "mail.list.all_inboxes": {
+    "message": "All inboxes",
+    "description": "Mail list title: every account's inbox together"
+  },
+  "mail.list.conversations": {
+    "message": "Show as conversations",
+    "description": "Filter menu toggle: group mails into threads"
+  },
+  "mail.list.empty": {
+    "message": "Nothing in {folder}",
+    "description": "Empty folder"
+  },
+  "mail.list.empty.attachments": {
+    "message": "Nothing with files in {folder}",
+    "description": "Empty folder under the Has files filter"
+  },
+  "mail.list.empty.flagged": {
+    "message": "Nothing flagged in {folder}",
+    "description": "Empty folder under the Flagged filter"
+  },
+  "mail.list.empty.to_me": {
+    "message": "Nothing to you in {folder}",
+    "description": "Empty folder under the To me filter"
+  },
+  "mail.list.empty.unread": {
+    "message": "Nothing unread in {folder}",
+    "description": "Empty folder under the Unread filter"
+  },
+  "mail.list.inboxes_empty": {
+    "message": "Nothing in the inboxes",
+    "description": "Empty unified inbox"
+  },
+  "mail.list.loading": {
+    "message": "Loading…",
+    "description": "Mail list while it loads"
+  },
+  "mail.list.no_results": {
+    "message": "No results",
+    "description": "Search found nothing"
+  },
+  "mail.list.no_results_in": {
+    "message": "No results in {folder}",
+    "description": "Search found nothing in the folder"
+  },
+  "mail.list.searching": {
+    "message": "Searching…",
+    "description": "Mail list while searching"
+  },
+  "mail.menu.archive": {
+    "message": "Archive",
+    "description": "Mail context menu (verb)"
+  },
+  "mail.menu.block_sender": {
+    "message": "Block sender",
+    "description": "Mail context menu"
+  },
+  "mail.menu.create_rule": {
+    "message": "Create rule…",
+    "description": "Mail context menu"
+  },
+  "mail.menu.delete": {
+    "message": "Delete",
+    "description": "Mail context menu"
+  },
+  "mail.menu.flag": {
+    "message": "Flag",
+    "description": "Mail context menu"
+  },
+  "mail.menu.open_tab": {
+    "message": "Open in new tab",
+    "description": "Mail context menu"
+  },
+  "mail.menu.print": {
+    "message": "Print…",
+    "description": "Mail context menu"
+  },
+  "mail.menu.save_eml": {
+    "message": "Save as .eml…",
+    "description": "Mail context menu"
+  },
+  "mail.menu.unflag": {
+    "message": "Unflag",
+    "description": "Mail context menu"
+  },
+  "mail.menu.view_source": {
+    "message": "View source",
+    "description": "Mail context menu: show the raw message"
+  },
+  "mail.missing.all_mail": {
+    "message": "This account has no All Mail folder.",
+    "description": "Warning (Gmail's All Mail folder)"
+  },
+  "mail.missing.archive": {
+    "message": "This account has no Archive folder.",
+    "description": "Warning"
+  },
+  "mail.missing.inbox": {
+    "message": "This account has no Inbox.",
+    "description": "Warning"
+  },
+  "mail.missing.junk": {
+    "message": "This account has no Junk folder.",
+    "description": "Warning"
+  },
+  "mail.missing.trash": {
+    "message": "This account has no Trash folder.",
+    "description": "Warning"
+  },
+  "mail.move_failed": {
+    "message": "Not moved: {reason}",
+    "description": "Error notification"
+  },
+  "mail.new.count": {
+    "message": "{count, plural, one {# new message} other {# new messages}}",
+    "description": "System notification title for many new mails"
+  },
+  "mail.no_subject": {
+    "message": "(No subject)",
+    "description": "Shown for a mail without a subject"
+  },
+  "mail.search.in_all_accounts": {
+    "message": "“{query}” in all accounts",
+    "description": "Mail list title while searching every account"
+  },
+  "mail.search.in_all_folders": {
+    "message": "“{query}” in all folders",
+    "description": "Mail list title while searching the account"
+  },
+  "mail.search.in_folder": {
+    "message": "“{query}” in {folder}",
+    "description": "Mail list title while searching one folder"
+  },
+  "mail.search.scope.account": {
+    "message": "All folders",
+    "description": "Search scope menu"
+  },
+  "mail.search.scope.all": {
+    "message": "All accounts",
+    "description": "Search scope menu"
+  },
+  "mail.search.scope.folder": {
+    "message": "This folder",
+    "description": "Search scope menu"
+  },
+  "mail.sort": {
+    "message": "Sort",
+    "description": "Mail list button tooltip"
+  },
+  "mail.sort.a_first": {
+    "message": "A on top",
+    "description": "Sort order, alphabetical"
+  },
+  "mail.sort.date": {
+    "message": "Date",
+    "description": "Sort by"
+  },
+  "mail.sort.from": {
+    "message": "From",
+    "description": "Sort by sender"
+  },
+  "mail.sort.newest_first": {
+    "message": "Newest on top",
+    "description": "Sort order"
+  },
+  "mail.sort.oldest_first": {
+    "message": "Oldest on top",
+    "description": "Sort order"
+  },
+  "mail.sort.subject": {
+    "message": "Subject",
+    "description": "Sort by"
+  },
+  "mail.sort.z_first": {
+    "message": "Z on top",
+    "description": "Sort order, reverse alphabetical"
+  },
+  "mail.tab.drop_here": {
+    "message": "Drop here to open in a new tab",
+    "description": "Drop zone while dragging a mail"
+  },
+  "mail.tab.messages": {
+    "message": "{count, plural, one {# message} other {# messages}}",
+    "description": "Dragged mails: how many"
+  },
+  "mail.tab.no_message": {
+    "message": "No message",
+    "description": "First reading tab when no mail is open"
+  },
+  "mail.undo": {
+    "message": "Undo",
+    "description": "Button in the notification after moving or deleting mail"
+  },
+  "notify.calendar.not_changed": {
+    "message": "The calendar was not changed: {reason}",
+    "description": "Notification"
+  },
+  "notify.calendar_file.failed": {
+    "message": "The calendar file was not handled: {reason}",
+    "description": "Notification"
+  },
+  "notify.contact.not_changed": {
+    "message": "The contact was not changed: {reason}",
+    "description": "Notification"
+  },
+  "notify.contacts_file.failed": {
+    "message": "The contacts file was not handled: {reason}",
+    "description": "Notification"
+  },
+  "notify.labels.not_changed": {
+    "message": "Labels not changed: {reason}",
+    "description": "Gmail labels"
+  },
+  "notify.reminder.no_title": {
+    "message": "(No title)",
+    "description": "Reminder of an event without a title"
+  },
+  "notify.reminder.snooze": {
+    "message": "Snooze {minutes} min",
+    "description": "Reminder notification button"
+  },
+  "notify.rule.not_saved": {
+    "message": "The rule was not saved: {reason}",
+    "description": "Notification"
+  },
+  "outbox.account_gone": {
+    "message": "{account} is no longer here to send it; it is open again.",
+    "description": "Warning"
+  },
+  "outbox.failed": {
+    "message": "“{subject}” was not sent: {reason}. It is open again.",
+    "description": "Error"
+  },
+  "outbox.later": {
+    "message": "It will be sent {when}, while this app runs. Open its draft to stop it.",
+    "description": "Notification"
+  },
+  "outbox.save_failed": {
+    "message": "The outbox was not saved: {reason}",
+    "description": "Error"
+  },
+  "outbox.sending": {
+    "message": "Sending…",
+    "description": "Toast while send can be undone"
+  },
+  "outbox.undo": {
+    "message": "Undo",
+    "description": "Button on the sending toast"
+  },
+  "outbox.unscheduled": {
+    "message": "It will not be sent later.",
+    "description": "Notification"
+  },
+  "print.cc": {
+    "message": "Cc",
+    "description": "Printed mail header: carbon copy"
+  },
+  "print.date": {
+    "message": "%A, %B %-d, %Y %H:%M",
+    "description": "strftime pattern of the mail's date on the printed page"
+  },
+  "print.date_label": {
+    "message": "Date",
+    "description": "Printed mail header"
+  },
+  "print.from": {
+    "message": "From",
+    "description": "Printed mail header"
+  },
+  "print.open_first": {
+    "message": "Open the message, then print it.",
+    "description": "Notification when printing a mail whose body is not loaded"
+  },
+  "print.to": {
+    "message": "To",
+    "description": "Printed mail header"
+  },
+  "print.write_failed": {
+    "message": "The page to print could not be written: {reason}",
+    "description": "Error notification"
+  },
+  "profile.backup.done": {
+    "message": "Profile backed up to {path}",
+    "description": "Master password and profile backup"
+  },
+  "profile.backup.failed": {
+    "message": "The backup failed: {reason}",
+    "description": "Master password and profile backup"
+  },
+  "profile.backup.here": {
+    "message": "Back up here",
+    "description": "Folder chooser's confirm button"
+  },
+  "profile.backup.picker_failed": {
+    "message": "The folder picker could not be opened: {reason}",
+    "description": "Master password and profile backup"
+  },
+  "profile.cancel": {
+    "message": "Cancel",
+    "description": "Master password and profile backup"
+  },
+  "profile.change.button": {
+    "message": "Change password",
+    "description": "Master password and profile backup"
+  },
+  "profile.change.done": {
+    "message": "Master password changed.",
+    "description": "Master password and profile backup"
+  },
+  "profile.change.title": {
+    "message": "Change master password",
+    "description": "Master password and profile backup"
+  },
+  "profile.field.current": {
+    "message": "Current password",
+    "description": "Master password and profile backup"
+  },
+  "profile.field.master": {
+    "message": "Master password",
+    "description": "Master password and profile backup"
+  },
+  "profile.field.new": {
+    "message": "New password",
+    "description": "Master password and profile backup"
+  },
+  "profile.field.repeat": {
+    "message": "Repeat it",
+    "description": "Field: the new password again"
+  },
+  "profile.forget.button": {
+    "message": "Forget sign-ins",
+    "description": "Master password and profile backup"
+  },
+  "profile.forget.text": {
+    "message": "Your accounts, mail and settings stay; you sign in to each account again.",
+    "description": "Master password and profile backup"
+  },
+  "profile.forget.title": {
+    "message": "Forget the saved sign-ins?",
+    "description": "Master password and profile backup"
+  },
+  "profile.forgot": {
+    "message": "I forgot it",
+    "description": "Button: the master password is forgotten"
+  },
+  "profile.problem.differ": {
+    "message": "The two passwords differ.",
+    "description": "Master password and profile backup"
+  },
+  "profile.problem.not_saved": {
+    "message": "The profile could not be saved.",
+    "description": "Master password and profile backup"
+  },
+  "profile.problem.too_short": {
+    "message": "At least 8 characters.",
+    "description": "The new password is too short"
+  },
+  "profile.problem.wrong": {
+    "message": "That is not the master password.",
+    "description": "Master password and profile backup"
+  },
+  "profile.remove.about": {
+    "message": "Saved sign-ins then work only on this computer.",
+    "description": "Master password and profile backup"
+  },
+  "profile.remove.button": {
+    "message": "Remove password",
+    "description": "Master password and profile backup"
+  },
+  "profile.remove.done": {
+    "message": "Master password removed.",
+    "description": "Master password and profile backup"
+  },
+  "profile.remove.title": {
+    "message": "Remove master password",
+    "description": "Master password and profile backup"
+  },
+  "profile.set.about": {
+    "message": "It locks your saved sign-ins. After restoring this profile on a new system, you enter it once and continue where you left off. It cannot be recovered if you forget it.",
+    "description": "About the master password"
+  },
+  "profile.set.button": {
+    "message": "Set password",
+    "description": "Master password and profile backup"
+  },
+  "profile.set.done": {
+    "message": "Master password set.",
+    "description": "Master password and profile backup"
+  },
+  "profile.set.title": {
+    "message": "Set master password",
+    "description": "Master password and profile backup"
+  },
+  "profile.unlock.about": {
+    "message": "Enter the master password of this profile to use its saved sign-ins.",
+    "description": "Master password and profile backup"
+  },
+  "profile.unlock.button": {
+    "message": "Unlock",
+    "description": "Master password and profile backup"
+  },
+  "profile.unlock.done": {
+    "message": "Saved sign-ins unlocked.",
+    "description": "Master password and profile backup"
+  },
+  "profile.unlock.title": {
+    "message": "Unlock your profile",
+    "description": "Master password and profile backup"
+  },
+  "profile.working": {
+    "message": "Working…",
+    "description": "Button while busy"
+  },
+  "rail.account.unread": {
+    "message": "{count, plural, one {# unread} other {# unread}}",
+    "description": "Account button tooltip: unread mails in the inbox"
+  },
+  "rail.add_account": {
+    "message": "Add account",
+    "description": "Side rail button tooltip"
+  },
+  "rail.all_inboxes": {
+    "message": "All inboxes",
+    "description": "Side rail button: every account's inbox in one list"
+  },
+  "rail.menu.about": {
+    "message": "About Sirona Mail",
+    "description": "Settings menu: the about box"
+  },
+  "rail.menu.accounts": {
+    "message": "Accounts…",
+    "description": "Settings menu: manage accounts"
+  },
+  "rail.menu.add_account": {
+    "message": "Add account…",
+    "description": "Settings menu"
+  },
+  "rail.menu.rules": {
+    "message": "Rules…",
+    "description": "Settings menu: mail rules"
+  },
+  "rail.menu.settings": {
+    "message": "Settings…",
+    "description": "Settings menu"
+  },
+  "reading.add_contact": {
+    "message": "Add to contacts",
+    "description": "Button tooltip: save the sender as a contact"
+  },
+  "reading.copy": {
+    "message": "Copy",
+    "description": "Context menu in a mail"
+  },
+  "reading.date": {
+    "message": "%a %Y-%m-%d %H:%M",
+    "description": "strftime pattern of a mail's date in the reading pane"
+  },
+  "reading.edit_draft": {
+    "message": "Edit draft",
+    "description": "Button on a draft"
+  },
+  "reading.forward": {
+    "message": "Forward",
+    "description": "Button tooltip"
+  },
+  "reading.link.open": {
+    "message": "Open anyway",
+    "description": "Question button"
+  },
+  "reading.link.text": {
+    "message": "Its text says {named}, but it goes to {url}. Mail that hides where a link goes is often a scam.",
+    "description": "Question text"
+  },
+  "reading.link.title": {
+    "message": "This link opens {url}",
+    "description": "Question title: a link whose text names another address"
+  },
+  "reading.loading": {
+    "message": "Loading…",
+    "description": "Reading pane while the mail loads"
+  },
+  "reading.none": {
+    "message": "Select an item to read",
+    "description": "Empty reading pane"
+  },
+  "reading.pictures.always": {
+    "message": "Always from sender",
+    "description": "Banner button: always show pictures from this sender"
+  },
+  "reading.pictures.hidden": {
+    "message": "Pictures from the internet are hidden to protect your privacy.",
+    "description": "Banner above a mail"
+  },
+  "reading.pictures.show": {
+    "message": "Show pictures",
+    "description": "Banner button"
+  },
+  "reading.reply": {
+    "message": "Reply",
+    "description": "Button tooltip"
+  },
+  "reading.reply_all": {
+    "message": "Reply all",
+    "description": "Button tooltip"
+  },
+  "reading.selected": {
+    "message": "{count, plural, one {# message selected} other {# messages selected}}",
+    "description": "Reading pane when several mails are selected"
+  },
+  "reading.to": {
+    "message": "To: {address}",
+    "description": "Mail header line: the recipient"
+  },
+  "receipts.asked": {
+    "message": "The sender asked to be told when you read this.",
+    "description": "Bar over a message"
+  },
+  "receipts.ignore": {
+    "message": "Ignore",
+    "description": "Button"
+  },
+  "receipts.send": {
+    "message": "Send receipt",
+    "description": "Button"
+  },
+  "respond.quote.date": {
+    "message": "%a %Y-%m-%d %H:%M",
+    "description": "strftime pattern for the date in the reply's quote header"
+  },
+  "respond.quote.header": {
+    "message": "On {date}, {from} wrote:",
+    "description": "Line above the quoted original in a reply; written into the mail"
+  },
+  "rules.account_read_failed": {
+    "message": "The account's rules could not be read: {reason}",
+    "description": "Problem"
+  },
+  "rules.cancel": {
+    "message": "Cancel",
+    "description": "Button"
+  },
+  "rules.close": {
+    "message": "Close",
+    "description": "Button"
+  },
+  "rules.delete": {
+    "message": "Delete",
+    "description": "Button and rule action"
+  },
+  "rules.delete.title": {
+    "message": "Delete this rule?",
+    "description": "Question title"
+  },
+  "rules.dont_move": {
+    "message": "Don't move",
+    "description": "Folder choice: no move"
+  },
+  "rules.edit": {
+    "message": "Edit rule",
+    "description": "Dialog title"
+  },
+  "rules.empty": {
+    "message": "No rules yet.",
+    "description": "Empty list"
+  },
+  "rules.field.from": {
+    "message": "From contains",
+    "description": "Field label"
+  },
+  "rules.field.move_to": {
+    "message": "Move to",
+    "description": "Field label"
+  },
+  "rules.field.name": {
+    "message": "Name",
+    "description": "Field label"
+  },
+  "rules.field.subject": {
+    "message": "Subject contains",
+    "description": "Field label"
+  },
+  "rules.field.to": {
+    "message": "To contains",
+    "description": "Field label"
+  },
+  "rules.heading.then": {
+    "message": "DO THIS",
+    "description": "Section heading, upper case"
+  },
+  "rules.heading.when": {
+    "message": "WHEN A NEW MESSAGE ARRIVES",
+    "description": "Section heading, upper case"
+  },
+  "rules.local": {
+    "message": "This server keeps no rules, so Sirona Mail runs these on new Inbox mail while it is open.",
+    "description": "Note"
+  },
+  "rules.locked": {
+    "message": "Does more than shown here; change it on the web.",
+    "description": "Under a rule the app cannot edit"
+  },
+  "rules.main_closed": {
+    "message": "The main window is closed.",
+    "description": "Problem"
+  },
+  "rules.mark_read": {
+    "message": "Mark as read",
+    "description": "Checkbox"
+  },
+  "rules.need_then": {
+    "message": "Say what to do: move, mark as read or delete.",
+    "description": "Problem"
+  },
+  "rules.need_when": {
+    "message": "Say which mail: fill in From, To or Subject.",
+    "description": "Problem"
+  },
+  "rules.new": {
+    "message": "New rule",
+    "description": "Dialog title and button"
+  },
+  "rules.off": {
+    "message": "Off",
+    "description": "Under a rule that is off"
+  },
+  "rules.read_failed": {
+    "message": "The rules could not be read: {reason}",
+    "description": "Error"
+  },
+  "rules.reading": {
+    "message": "Reading the rules…",
+    "description": "Note"
+  },
+  "rules.run": {
+    "message": "Run on Inbox now",
+    "description": "Button"
+  },
+  "rules.sample": {
+    "message": "The sample accounts keep no rules. Add your own account first.",
+    "description": "Warning"
+  },
+  "rules.save": {
+    "message": "Save",
+    "description": "Button"
+  },
+  "rules.still_reading": {
+    "message": "Still reading this account's rules; try again in a moment.",
+    "description": "Problem"
+  },
+  "rules.summary.delete": {
+    "message": "delete",
+    "description": "Rule summary action, lower case"
+  },
+  "rules.summary.every": {
+    "message": "Every message",
+    "description": "Rule summary: no condition"
+  },
+  "rules.summary.from": {
+    "message": "From contains “{text}”",
+    "description": "Part of a rule's one-line summary"
+  },
+  "rules.summary.mark_read": {
+    "message": "mark as read",
+    "description": "Rule summary action, lower case"
+  },
+  "rules.summary.move_to": {
+    "message": "move to {folder}",
+    "description": "Rule summary action, lower case"
+  },
+  "rules.summary.subject": {
+    "message": "Subject contains “{text}”",
+    "description": "Part of a rule's one-line summary"
+  },
+  "rules.summary.to": {
+    "message": "To contains “{text}”",
+    "description": "Part of a rule's one-line summary"
+  },
+  "rules.title": {
+    "message": "Rules for {account}",
+    "description": "Dialog title"
+  },
+  "settings.apply": {
+    "message": "Apply",
+    "description": "Button"
+  },
+  "settings.blocked": {
+    "message": "Blocked senders",
+    "description": "Settings group"
+  },
+  "settings.blocked.list": {
+    "message": "Blocked",
+    "description": "Label before the list of blocked senders"
+  },
+  "settings.cancel": {
+    "message": "Cancel",
+    "description": "Button"
+  },
+  "settings.directory": {
+    "message": "Company directory (LDAP)",
+    "description": "Settings group title"
+  },
+  "settings.directory.address": {
+    "message": "Server",
+    "description": "LDAP server address field label"
+  },
+  "settings.directory.base": {
+    "message": "Search base",
+    "description": "LDAP base DN field label"
+  },
+  "settings.directory.hint": {
+    "message": "People found there are suggested when you write an address.",
+    "description": "Explains the directory setting"
+  },
+  "settings.directory.password": {
+    "message": "Password",
+    "description": "LDAP password field label"
+  },
+  "settings.directory.user": {
+    "message": "User",
+    "description": "LDAP bind user field label"
+  },
+  "settings.empty": {
+    "message": "Trash and Junk",
+    "description": "Settings group"
+  },
+  "settings.empty.after": {
+    "message": "Delete mail from Trash and Junk after",
+    "description": "Checkbox before a number of days"
+  },
+  "settings.empty.days": {
+    "message": "days",
+    "description": "Unit after the number input"
+  },
+  "settings.empty.hint": {
+    "message": "Counted from when this app first saw it there, while the app runs.",
+    "description": "Hint"
+  },
+  "settings.first_day": {
+    "message": "First day of the week",
+    "description": "Settings group"
+  },
+  "settings.first_day.monday": {
+    "message": "Monday",
+    "description": "Weekday"
+  },
+  "settings.first_day.saturday": {
+    "message": "Saturday",
+    "description": "Weekday"
+  },
+  "settings.first_day.sunday": {
+    "message": "Sunday",
+    "description": "Weekday"
+  },
+  "settings.forget": {
+    "message": "Forget",
+    "description": "Button: clear a list of senders"
+  },
+  "settings.language": {
+    "message": "Language",
+    "description": "Settings group"
+  },
   "settings.language.system": {
     "message": "As the system",
     "description": "Language choice: follow the desktop's language"
+  },
+  "settings.mark_read": {
+    "message": "Marking as read",
+    "description": "Settings group"
+  },
+  "settings.mark_read.after": {
+    "message": "Mark as read after",
+    "description": "Checkbox before a number of seconds"
+  },
+  "settings.mark_read.seconds": {
+    "message": "seconds",
+    "description": "Unit after the number input"
+  },
+  "settings.master": {
+    "message": "Master password",
+    "description": "Settings group"
+  },
+  "settings.master.change": {
+    "message": "Change…",
+    "description": "Button: change the master password"
+  },
+  "settings.master.forget_here": {
+    "message": "Forget on this computer",
+    "description": "Button: forget the master password on this computer"
+  },
+  "settings.master.forgotten": {
+    "message": "The next start asks for the master password.",
+    "description": "Notification"
+  },
+  "settings.master.locked": {
+    "message": "Saved sign-ins are locked. Enter the master password to use them on this computer.",
+    "description": "Master password state"
+  },
+  "settings.master.none": {
+    "message": "Without a master password, saved sign-ins work only on this computer. After a new system install, you sign in to each account again.",
+    "description": "Master password state"
+  },
+  "settings.master.remove": {
+    "message": "Remove…",
+    "description": "Button: remove the master password"
+  },
+  "settings.master.set": {
+    "message": "Saved sign-ins are locked with your master password. After restoring this profile, enter it once to continue.",
+    "description": "Master password state"
+  },
+  "settings.master.set_button": {
+    "message": "Set master password…",
+    "description": "Button"
+  },
+  "settings.master.unlock": {
+    "message": "Unlock…",
+    "description": "Button"
+  },
+  "settings.ok": {
+    "message": "OK",
+    "description": "Button"
+  },
+  "settings.page.appearance": {
+    "message": "Appearance",
+    "description": "Settings page"
+  },
+  "settings.page.calendar": {
+    "message": "Calendar",
+    "description": "Settings page"
+  },
+  "settings.page.mail": {
+    "message": "Mail",
+    "description": "Settings page"
+  },
+  "settings.page.profile": {
+    "message": "Profile",
+    "description": "Settings page"
+  },
+  "settings.pictures": {
+    "message": "Pictures",
+    "description": "Settings group"
+  },
+  "settings.pictures.always": {
+    "message": "Always show pictures",
+    "description": "Checkbox"
+  },
+  "settings.pictures.hint": {
+    "message": "Pictures from the internet can tell the sender that you opened the mail.",
+    "description": "Hint under the pictures checkbox"
+  },
+  "settings.pictures.trusted": {
+    "message": "Always shown from",
+    "description": "Label before a list of senders whose pictures are shown"
+  },
+  "settings.profile.back_up": {
+    "message": "Back up profile…",
+    "description": "Button"
+  },
+  "settings.profile.folder": {
+    "message": "Profile folder",
+    "description": "Settings group"
+  },
+  "settings.profile.move_hint": {
+    "message": "To move to a new computer, restore a backup into the profile folder there.",
+    "description": "Hint"
+  },
+  "settings.templates": {
+    "message": "Templates",
+    "description": "Settings group"
+  },
+  "settings.templates.remove": {
+    "message": "Remove",
+    "description": "Button: remove a template"
+  },
+  "settings.text_size": {
+    "message": "Text size",
+    "description": "Settings group"
+  },
+  "settings.text_size.larger": {
+    "message": "Larger",
+    "description": "Text size choice"
+  },
+  "settings.text_size.largest": {
+    "message": "Largest",
+    "description": "Text size choice"
+  },
+  "settings.text_size.normal": {
+    "message": "Normal",
+    "description": "Text size choice"
+  },
+  "settings.text_size.smaller": {
+    "message": "Smaller",
+    "description": "Text size choice"
+  },
+  "settings.theme": {
+    "message": "Theme",
+    "description": "Settings group: light/dark theme"
+  },
+  "settings.theme.dark": {
+    "message": "Dark",
+    "description": "Theme choice"
+  },
+  "settings.theme.light": {
+    "message": "Light",
+    "description": "Theme choice"
+  },
+  "settings.theme.system": {
+    "message": "System",
+    "description": "Theme choice: follow the system"
+  },
+  "settings.title": {
+    "message": "Settings",
+    "description": "Title of the settings window"
+  },
+  "settings.undo_send": {
+    "message": "Undo send",
+    "description": "Settings group"
+  },
+  "settings.undo_send.off": {
+    "message": "Off",
+    "description": "Undo send choice: no delay"
+  },
+  "settings.undo_send.seconds": {
+    "message": "{seconds} s",
+    "description": "Undo send delay in seconds, short"
+  },
+  "settings.updates": {
+    "message": "Updates",
+    "description": "Settings group"
+  },
+  "settings.updates.check": {
+    "message": "Tell me when a new version is out",
+    "description": "Checkbox"
+  },
+  "settings.work_hours": {
+    "message": "Working hours",
+    "description": "Settings group"
+  },
+  "settings.zone": {
+    "message": "Second time zone",
+    "description": "Settings group"
+  },
+  "settings.zone.find": {
+    "message": "Find a city",
+    "description": "Search placeholder in the time zone list"
+  },
+  "settings.zone.none": {
+    "message": "None",
+    "description": "Time zone list: no second zone"
+  },
+  "share.choose": {
+    "message": "Choose the accounts to pass on.",
+    "description": "Passing accounts to another device"
+  },
+  "share.code_apart": {
+    "message": "Give the code apart from the text, e.g. say it; the text alone opens nothing.",
+    "description": "Passing accounts to another device"
+  },
+  "share.copy": {
+    "message": "Copy the text",
+    "description": "Passing accounts to another device"
+  },
+  "share.how": {
+    "message": "On the other device: Accounts › Add from another device, then this code.",
+    "description": "› separates menu steps"
+  },
+  "share.make": {
+    "message": "Make the code",
+    "description": "Button"
+  },
+  "share.making": {
+    "message": "Making…",
+    "description": "Button while the code is made"
+  },
+  "share.no_oauth": {
+    "message": "Google and Microsoft sign-ins are not passed on: the other device signs in itself.",
+    "description": "Passing accounts to another device"
+  },
+  "share.no_qr": {
+    "message": "Too long for a QR code; pass the text or the file.",
+    "description": "Passing accounts to another device"
+  },
+  "share.not_saved": {
+    "message": "Not saved: {reason}",
+    "description": "Passing accounts to another device"
+  },
+  "share.passwords": {
+    "message": "With their passwords",
+    "description": "Checkbox"
+  },
+  "share.receive.about": {
+    "message": "Paste the text shared from the other device, or open its file.",
+    "description": "Passing accounts to another device"
+  },
+  "share.receive.add": {
+    "message": "Add the accounts",
+    "description": "Button"
+  },
+  "share.receive.added": {
+    "message": "{count, plural, =0 {All of these accounts are here already.} one {# account was added.} other {# accounts were added.}}",
+    "description": "After adding shared accounts"
+  },
+  "share.receive.code": {
+    "message": "Code",
+    "description": "The one-time code"
+  },
+  "share.receive.not_added": {
+    "message": "{address} was not added: {reason}",
+    "description": "Passing accounts to another device"
+  },
+  "share.receive.open": {
+    "message": "Open a file…",
+    "description": "Passing accounts to another device"
+  },
+  "share.receive.opening": {
+    "message": "Opening…",
+    "description": "Button while busy"
+  },
+  "share.receive.title": {
+    "message": "Add from another device",
+    "description": "Dialog title"
+  },
+  "share.receive.unreadable": {
+    "message": "The file could not be read: {reason}",
+    "description": "Passing accounts to another device"
+  },
+  "share.save": {
+    "message": "Save to a file…",
+    "description": "Passing accounts to another device"
+  },
+  "share.saved": {
+    "message": "Saved as {path}.",
+    "description": "Passing accounts to another device"
+  },
+  "share.title": {
+    "message": "Share accounts",
+    "description": "Dialog title"
+  },
+  "snooze.button": {
+    "message": "Snooze",
+    "description": "Toolbar menu"
+  },
+  "snooze.done": {
+    "message": "Snoozed until {when}.",
+    "description": "Notification"
+  },
+  "snooze.folder_failed": {
+    "message": "The {folder} folder could not be made.",
+    "description": "Error; folder is the server folder's name"
+  },
+  "snooze.later_today": {
+    "message": "Later today",
+    "description": "Snooze choice"
+  },
+  "snooze.next_week": {
+    "message": "Next week",
+    "description": "Snooze choice"
+  },
+  "snooze.pick": {
+    "message": "Choose a date and time…",
+    "description": "Menu item"
+  },
+  "snooze.pick.action": {
+    "message": "Snooze",
+    "description": "Dialog button"
+  },
+  "snooze.pick.title": {
+    "message": "Snooze until",
+    "description": "Dialog title"
+  },
+  "snooze.save_failed": {
+    "message": "Snoozes were not saved: {reason}",
+    "description": "Error"
+  },
+  "snooze.this_weekend": {
+    "message": "This weekend",
+    "description": "Snooze choice"
+  },
+  "snooze.tomorrow": {
+    "message": "Tomorrow",
+    "description": "Snooze choice"
+  },
+  "snooze.when": {
+    "message": "%a %-d %b, %H:%M",
+    "description": "strftime pattern for a snooze or send-later time"
+  },
+  "tasks.change_failed": {
+    "message": "The task was not changed: {reason}",
+    "description": "Error; reason is the server's text"
+  },
+  "tasks.delete": {
+    "message": "Delete",
+    "description": "Tooltip of a task's delete button"
+  },
+  "tasks.due": {
+    "message": "Due {due}",
+    "description": "Under a task; due is a date like 2026-12-24"
+  },
+  "tasks.loading": {
+    "message": "Loading…",
+    "description": "Tasks pane while loading"
+  },
+  "tasks.no_lists": {
+    "message": "This account has no task lists.",
+    "description": "Tasks pane, empty"
+  },
+  "tasks.title": {
+    "message": "Tasks",
+    "description": "Heading of the tasks pane"
+  },
+  "templates.no_subject": {
+    "message": "(No subject)",
+    "description": "Name of a template whose subject is empty"
+  },
+  "time.at": {
+    "message": "At",
+    "description": "Before the time field in the day-and-time dialog"
+  },
+  "time.cancel": {
+    "message": "Cancel",
+    "description": "Button"
+  },
+  "time.in_past": {
+    "message": "Pick a time that is still ahead.",
+    "description": "Day-and-time dialog error"
+  },
+  "toolbar.archive": {
+    "message": "Archive",
+    "description": "Mail toolbar button (verb)"
+  },
+  "toolbar.back": {
+    "message": "Back",
+    "description": "Calendar toolbar tooltip: previous day/week/month"
+  },
+  "toolbar.delete": {
+    "message": "Delete",
+    "description": "Mail toolbar button"
+  },
+  "toolbar.export_contacts": {
+    "message": "Export…",
+    "description": "Contacts toolbar button"
+  },
+  "toolbar.export_contacts.tip": {
+    "message": "Save everyone to a .vcf file",
+    "description": "Tooltip of Export…"
+  },
+  "toolbar.flag": {
+    "message": "Flag",
+    "description": "Mail toolbar button"
+  },
+  "toolbar.forward": {
+    "message": "Forward",
+    "description": "Calendar toolbar tooltip: next day/week/month"
+  },
+  "toolbar.forward_mail": {
+    "message": "Forward",
+    "description": "Mail toolbar button: forward the mail"
+  },
+  "toolbar.import_contacts": {
+    "message": "Import…",
+    "description": "Contacts toolbar button"
+  },
+  "toolbar.import_contacts.tip": {
+    "message": "Add the people in a .vcf file",
+    "description": "Tooltip of Import…"
+  },
+  "toolbar.label": {
+    "message": "Label",
+    "description": "Toolbar button (Gmail): add a label to the selected mail"
+  },
+  "toolbar.label.remove": {
+    "message": "Remove “{name}”",
+    "description": "Label menu: take the label {name} off the mail"
+  },
+  "toolbar.light_mail": {
+    "message": "Light mail",
+    "description": "Toolbar button in dark mode: show mail on light background"
+  },
+  "toolbar.light_mail.off": {
+    "message": "Show mail in dark mode",
+    "description": "Tooltip"
+  },
+  "toolbar.light_mail.on": {
+    "message": "Show mail in light mode",
+    "description": "Tooltip"
+  },
+  "toolbar.move": {
+    "message": "Move",
+    "description": "Toolbar button: move the selected mail to a folder"
+  },
+  "toolbar.new_contact": {
+    "message": "New contact",
+    "description": "Contacts toolbar button"
+  },
+  "toolbar.new_event": {
+    "message": "New event",
+    "description": "Calendar toolbar button"
+  },
+  "toolbar.new_mail": {
+    "message": "New mail",
+    "description": "Mail toolbar button"
+  },
+  "toolbar.not_junk": {
+    "message": "Not junk",
+    "description": "Mail toolbar button in the junk folder"
+  },
+  "toolbar.read_unread": {
+    "message": "Read / Unread",
+    "description": "Mail toolbar button: toggle read"
+  },
+  "toolbar.reply": {
+    "message": "Reply",
+    "description": "Mail toolbar button"
+  },
+  "toolbar.reply_all": {
+    "message": "Reply all",
+    "description": "Mail toolbar button"
+  },
+  "toolbar.report_junk": {
+    "message": "Report",
+    "description": "Mail toolbar button: report as junk"
+  },
+  "toolbar.side_pane": {
+    "message": "Show or hide the side pane",
+    "description": "Toolbar button tooltip"
+  },
+  "toolbar.tasks": {
+    "message": "Tasks",
+    "description": "Calendar toolbar button: show the task list"
+  },
+  "toolbar.today": {
+    "message": "Today",
+    "description": "Calendar toolbar button: go to today"
+  },
+  "unsubscribe.button": {
+    "message": "Unsubscribe",
+    "description": "Button"
+  },
+  "unsubscribe.done": {
+    "message": "Unsubscribed. It can take the list a few days.",
+    "description": "Notification"
+  },
+  "unsubscribe.failed": {
+    "message": "Not unsubscribed: {reason}",
+    "description": "Error"
+  },
+  "unsubscribe.list": {
+    "message": "This mail comes from a mailing list.",
+    "description": "Bar over a message"
+  },
+  "unsubscribe.text": {
+    "message": "The list is told at once; no page opens.",
+    "description": "Question text"
+  },
+  "unsubscribe.title": {
+    "message": "Unsubscribe from {sender}?",
+    "description": "Question title"
   }
 }

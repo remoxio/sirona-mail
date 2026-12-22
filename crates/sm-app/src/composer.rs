@@ -13,6 +13,8 @@ use gpui_kit::component::{ActiveTheme, Disableable, Icon, IndexPath, Selectable,
 use gpui_kit::prelude::FluentBuilder;
 use gpui_kit::*;
 use gpui_look::dialogs::window::question;
+use sm_core::l10n::tr;
+use sm_core::t;
 use sm_core::templates::{self, Template};
 use sm_core::{Attachment, FolderRole, Identity, Mailbox, MessageSummary, Original, Outgoing, Respond};
 use sm_engine::{Appearance, Command};
@@ -23,9 +25,8 @@ use crate::{MailWindow, folder_tree};
 
 actions!(composer, [SendMail]);
 
-const NEW: &str = "New message";
 const AUTOSAVE: u64 = 30;
-const FIELDS: [&str; 3] = ["To", "Cc", "Bcc"];
+const FIELDS: [&str; 3] = ["composer.field.to", "composer.field.cc", "composer.field.bcc"];
 
 type Choice = Entity<SelectState<Vec<SharedString>>>;
 
@@ -81,6 +82,8 @@ pub struct Composer {
     people: Vec<Mailbox>,
     // The recipient field and who it may mean, each with a group's people.
     suggest: Option<(usize, Vec<Suggestion>)>,
+    // The field typed in last, and how many directory people were known then.
+    typing: Option<(usize, usize)>,
     // Its copy in Drafts, and the fields as last saved there.
     draft: Option<String>,
     saved: String,
@@ -103,7 +106,7 @@ impl MailWindow {
             .map(|(at, identity)| (self.accounts[at].address.clone(), identity))
             .collect();
         if identities.is_empty() {
-            let note = Notification::warning("No account here sends mail. Turn Mail on for one in Accounts.");
+            let note = Notification::warning(t!("composer.no_sender"));
             return window.push_notification(note, cx);
         }
         // shortcut: read on the UI thread; move off it if many thousand messages make it slow.
@@ -116,7 +119,7 @@ impl MailWindow {
         let (number, mail, appearance) = (self.composed, cx.weak_entity(), self.settings.appearance);
         let app = cx.try_global::<gpui_look::frame::AppWindow>().cloned();
         let options = WindowOptions {
-            titlebar: Some(TitlebarOptions { title: Some(NEW.into()), ..Default::default() }),
+            titlebar: Some(TitlebarOptions { title: Some(t!("composer.new").into()), ..Default::default() }),
             window_bounds: Some(WindowBounds::Windowed(Bounds::centered(None, size(px(760.), px(640.)), cx))),
             window_min_size: Some(size(px(480.), px(360.))),
             app_id: app.as_ref().map(|app| app.app_id.to_string()),
@@ -131,7 +134,7 @@ impl MailWindow {
                 self.composers.insert(number, (handle, composer.downgrade()));
             }
             Err(error) => {
-                let problem = format!("The new message window could not be opened: {error}");
+                let problem = t!("composer.open_failed", reason = error);
                 window.push_notification(Notification::error(problem), cx);
             }
         }
@@ -184,7 +187,7 @@ impl MailWindow {
             }
             None if result.is_err() => {
                 let reason = result.err().unwrap_or_default();
-                window.push_notification(Notification::error(format!("The draft was not saved: {reason}")), cx);
+                window.push_notification(Notification::error(t!("composer.draft_failed", reason = reason)), cx);
             }
             None => {}
         }
@@ -232,6 +235,10 @@ impl MailWindow {
             .chain(self.collected.mailboxes())
             .map(|mailbox| (mailbox, Vec::new()))
             .chain(groups)
+            .chain(self.directory_people().into_iter().flat_map(|person| {
+                let name = person.name;
+                person.emails.into_iter().map(move |address| (Mailbox { name: name.clone(), address }, Vec::new()))
+            }))
             .collect()
     }
 
@@ -274,10 +281,10 @@ impl MailWindow {
         match self.composers.get(&number).and_then(|(_, composer)| composer.upgrade()) {
             Some(composer) => composer.update(cx, |composer, cx| {
                 composer.sending = false;
-                composer.problem = Some(format!("Not sent: {reason}").into());
+                composer.problem = Some(t!("composer.not_sent", reason = reason).into());
                 cx.notify();
             }),
-            None => window.push_notification(Notification::error(format!("A message was not sent: {reason}")), cx),
+            None => window.push_notification(Notification::error(t!("composer.message_not_sent", reason = reason)), cx),
         }
     }
 }
@@ -338,10 +345,23 @@ impl Composer {
             cx.subscribe_in(&subject, window, |_, subject, event: &InputEvent, window, cx| {
                 if let InputEvent::Change = event {
                     let typed = subject.read(cx).value();
-                    window.set_window_title(Some(typed.trim()).filter(|typed| !typed.is_empty()).unwrap_or(NEW));
+                    let title = Some(typed.trim())
+                        .filter(|typed| !typed.is_empty())
+                        .map_or_else(|| t!("composer.new"), str::to_string);
+                    window.set_window_title(&title);
                 }
             }),
         ];
+        // The directory answers after the typing; its people join the suggestions then.
+        if let Some(main) = mail.upgrade() {
+            subscriptions.push(cx.observe(&main, |this: &mut Self, main, cx| {
+                let known = main.read(cx).directory.found.values().map(Vec::len).sum::<usize>();
+                if let Some((at, seen)) = this.typing.filter(|(_, seen)| *seen != known) {
+                    this.typing = Some((at, seen));
+                    this.suggest_for(at, cx);
+                }
+            }));
+        }
         for (at, input) in recipients.iter().enumerate() {
             subscriptions.push(cx.subscribe_in(
                 input,
@@ -428,6 +448,7 @@ impl Composer {
                 }
             }),
             problem: None,
+            typing: None,
             _subscriptions: subscriptions,
         };
         (composer.bcc, composer.receipt) = (bcc, receipt);
@@ -468,9 +489,7 @@ impl Composer {
         if self.closing || self.sending || self.save_draft(true, cx) {
             return true;
         }
-        self.problem = Some(
-            "The draft can't be saved, as its account or the main window is gone. Copy the text, or Discard.".into(),
-        );
+        self.problem = Some(t!("composer.cannot_save").into());
         cx.notify();
         false
     }
@@ -481,6 +500,11 @@ impl Composer {
         let typed = text.rsplit(',').next().unwrap_or_default().trim().to_string();
         self.suggest = None;
         if typed.chars().count() >= 2 && !typed.contains('>') {
+            let known = self.mail.update(cx, |mail, cx| {
+                mail.ask_directory(&typed, cx);
+                mail.directory.found.values().map(Vec::len).sum::<usize>()
+            });
+            self.typing = Some((at, known.unwrap_or_default()));
             let contacts = self.mail.upgrade().map(|mail| mail.read(cx).contact_people()).unwrap_or_default();
             let mut taken: Vec<String> = Vec::new();
             let found: Vec<Suggestion> = contacts
@@ -506,6 +530,7 @@ impl Composer {
     fn take(&mut self, at: usize, index: usize, window: &mut Window, cx: &mut Context<Self>) {
         let chosen =
             self.suggest.take().filter(|(field, _)| *field == at).and_then(|(_, list)| list.into_iter().nth(index));
+        self.typing = None;
         let Some((mailbox, members)) = chosen else { return cx.notify() };
         let text = self.recipients[at].read(cx).value().to_string();
         let head = match text.rfind(',') {
@@ -532,7 +557,7 @@ impl Composer {
         let rows = list.iter().enumerate().map(|(index, (mailbox, members))| {
             let detail = match members.len() {
                 0 => mailbox.address.clone(),
-                count => format!("group · {count} people"),
+                count => t!("composer.suggestion.group", count = count),
             };
             h_flex()
                 .id(("suggestion", index))
@@ -571,8 +596,8 @@ impl Composer {
             return window.remove_window();
         }
         let composer = cx.weak_entity();
-        let (title, text) = ("Discard this message?".into(), "It is not sent, and its draft is deleted.".into());
-        question(title, text, "Discard".into(), true, window, cx, move |window, cx| {
+        let (title, text) = (t!("composer.discard.title"), t!("composer.discard.text"));
+        question(title, text, t!("composer.discard"), true, window, cx, move |window, cx| {
             let _ = composer.update(cx, |composer, cx| {
                 composer.closing = true;
                 if let Some(draft) = composer.draft.take() {
@@ -626,7 +651,7 @@ impl Composer {
             Ok(id) => self.draft = Some(id),
             Err(reason) => {
                 self.saved.clear();
-                self.problem = Some(format!("The draft was not saved: {reason}").into());
+                self.problem = Some(t!("composer.draft_failed", reason = reason).into());
                 // Not kept in Drafts, it is not sent later either.
                 if self.later.is_some() {
                     (self.send_after_save, self.sending) = (None, false);
@@ -668,12 +693,12 @@ impl Composer {
             return;
         }
         let mut lists = Vec::new();
-        for (input, field) in self.recipients.iter().zip(FIELDS) {
+        for (at, (input, field)) in self.recipients.iter().zip(FIELDS).enumerate() {
             match sm_core::parse_addresses(&input.read(cx).value()) {
                 Ok(list) => lists.push(list),
                 Err(wrong) => {
-                    self.bcc |= field == "Bcc";
-                    self.problem = Some(format!("{field}: “{wrong}” is not an email address.").into());
+                    self.bcc |= at == 2;
+                    self.problem = Some(t!("composer.bad_address", field = tr(field), wrong = wrong).into());
                     input.update(cx, |input, cx| input.focus(window, cx));
                     return cx.notify();
                 }
@@ -681,23 +706,25 @@ impl Composer {
         }
         let Ok([to, cc, bcc]) = <[Vec<Mailbox>; 3]>::try_from(lists) else { return };
         if to.is_empty() && cc.is_empty() && bcc.is_empty() {
-            self.problem = Some("Add at least one recipient.".into());
+            self.problem = Some(t!("composer.no_recipient").into());
             self.recipients[0].update(cx, |input, cx| input.focus(window, cx));
             return cx.notify();
         }
         let message = self.message([to, cc, bcc], cx);
         let promised = sm_core::checks::promised_file(&message.text)
             .filter(|_| self.files.is_empty() && self.forwarded.is_empty())
-            .map(|word| format!("It says “{word}”, but nothing is attached."));
-        let untitled = message.subject.is_empty().then(|| "It has no subject.".to_string());
+            .map(|word| t!("composer.check.promised_file", word = word));
+        let untitled = message.subject.is_empty().then(|| t!("composer.check.no_subject"));
         let found: Vec<String> = promised.into_iter().chain(untitled).collect();
         if found.is_empty() {
             return self.hand_over(message, cx);
         }
         let composer = cx.weak_entity();
-        let title =
-            if found.len() == 1 && message.subject.is_empty() { "Send without a subject?" } else { "Send anyway?" };
-        question(title.into(), found.join(" "), "Send".into(), false, window, cx, move |_, cx| {
+        let title = match found.len() == 1 && message.subject.is_empty() {
+            true => t!("composer.check.send_untitled"),
+            false => t!("composer.check.send_anyway"),
+        };
+        question(title, found.join(" "), t!("composer.send"), false, window, cx, move |_, cx| {
             let _ = composer.update(cx, |composer, cx| composer.hand_over(message.clone(), cx));
         });
     }
@@ -733,21 +760,25 @@ impl Composer {
         });
         (self.sending, self.problem) = match handed {
             Ok(Some(())) => (true, None),
-            Ok(None) => (false, Some(format!("{address} was removed from the accounts, so it cannot send.").into())),
-            Err(_) => (false, Some("The main window is closed, so the message cannot be sent.".into())),
+            Ok(None) => (false, Some(t!("composer.account_gone", address = address).into())),
+            Err(_) => (false, Some(t!("composer.main_closed").into())),
         };
         cx.notify();
     }
 
     fn pick_files(&mut self, window: &mut Window, cx: &mut Context<Self>) {
-        let options =
-            PathPromptOptions { files: true, directories: false, multiple: true, prompt: Some("Attach".into()) };
+        let options = PathPromptOptions {
+            files: true,
+            directories: false,
+            multiple: true,
+            prompt: Some(t!("composer.attach.prompt").into()),
+        };
         let picked = cx.prompt_for_paths(options);
         cx.spawn_in(window, async move |composer, cx| {
             let _ = match picked.await {
                 Ok(Ok(Some(paths))) => composer.update(cx, |composer, cx| composer.attach(paths, cx)),
                 Ok(Err(error)) => composer.update(cx, |composer, cx| {
-                    composer.problem = Some(format!("The file chooser could not be opened: {error}").into());
+                    composer.problem = Some(t!("composer.attach.chooser_failed", reason = error).into());
                     cx.notify();
                 }),
                 _ => Ok(()),
@@ -767,8 +798,8 @@ impl Composer {
                         self.files.push((path, Attachment { id, name, mime, size: meta.len() }));
                     }
                 }
-                Ok(_) => self.problem = Some(format!("“{name}” is a folder; only files can be attached.").into()),
-                Err(error) => self.problem = Some(format!("“{name}” cannot be attached: {error}").into()),
+                Ok(_) => self.problem = Some(t!("composer.attach.folder", name = name).into()),
+                Err(error) => self.problem = Some(t!("composer.attach.failed", name = name, reason = error).into()),
             }
         }
         cx.notify();
@@ -802,7 +833,7 @@ impl Composer {
                             .ghost()
                             .xsmall()
                             .icon(IconName::Close)
-                            .tooltip("Remove")
+                            .tooltip(t!("composer.attachment.remove"))
                             .disabled(self.sending)
                             .on_click(cx.listener(move |composer, _, _, cx| {
                                 match original {
@@ -823,9 +854,11 @@ impl Render for Composer {
         let (border, muted, danger, bar, drop) =
             (theme.border, theme.muted_foreground, theme.danger, theme.title_bar, theme.drop_target);
         let subject = self.subject.read(cx).value();
-        let title = Some(subject.trim().to_string()).filter(|subject| !subject.is_empty()).unwrap_or(NEW.into());
+        let title = Some(subject.trim().to_string())
+            .filter(|subject| !subject.is_empty())
+            .unwrap_or_else(|| t!("composer.new"));
         let sending = self.sending;
-        let field = |label: &'static str, content: AnyElement| {
+        let field = |label: String, content: AnyElement| {
             h_flex()
                 .px_3()
                 .min_h(px(36.))
@@ -843,7 +876,7 @@ impl Render for Composer {
             None => div().pl(px(10.)).text_sm().truncate().child(shown(&self.from)).into_any_element(),
         };
         let to = h_flex().child(div().flex_1().min_w_0().child(line(&self.recipients[0]))).when(!self.bcc, |row| {
-            row.child(Button::new("show-bcc").ghost().xsmall().label("Bcc").on_click(cx.listener(
+            row.child(Button::new("show-bcc").ghost().xsmall().label(tr(FIELDS[2])).on_click(cx.listener(
                 |composer, _, _, cx| {
                     composer.bcc = true;
                     cx.notify();
@@ -863,9 +896,9 @@ impl Render for Composer {
                     .primary()
                     .small()
                     .icon(IconName::Send)
-                    .label(if sending { "Sending…" } else { "Send" })
+                    .label(if sending { t!("composer.sending") } else { t!("composer.send") })
                     .disabled(sending)
-                    .tooltip_with_action("Send", &SendMail, Some("Composer"))
+                    .tooltip_with_action(t!("composer.send"), &SendMail, Some("Composer"))
                     .on_click(cx.listener(|composer, _, window, cx| composer.send(window, cx))),
             )
             .child(self.later_button(sending, cx))
@@ -875,7 +908,7 @@ impl Render for Composer {
                     .ghost()
                     .small()
                     .icon(IconName::Paperclip)
-                    .label("Attach file")
+                    .label(t!("composer.attach"))
                     .disabled(sending)
                     .on_click(cx.listener(|composer, _, window, cx| composer.pick_files(window, cx))),
             )
@@ -884,9 +917,9 @@ impl Render for Composer {
                     .ghost()
                     .small()
                     .icon(IconName::MailCheck)
-                    .label("Read receipt")
+                    .label(t!("composer.receipt"))
                     .selected(self.receipt)
-                    .tooltip("Ask to be told when it is read; many senders' apps ignore it")
+                    .tooltip(t!("composer.receipt.tooltip"))
                     .on_click(cx.listener(|composer, _, _, cx| {
                         composer.receipt = !composer.receipt;
                         cx.notify();
@@ -898,7 +931,7 @@ impl Render for Composer {
                     .ghost()
                     .small()
                     .icon(IconName::Trash)
-                    .tooltip("Discard")
+                    .tooltip(t!("composer.discard"))
                     .on_click(cx.listener(|composer, _, window, cx| composer.discard(window, cx))),
             );
         v_flex()
@@ -911,13 +944,14 @@ impl Render for Composer {
             .on_drop(cx.listener(|composer, paths: &ExternalPaths, _, cx| composer.attach(paths.paths().to_vec(), cx)))
             .children(gpui_look::frame::title_bar(title, window, cx))
             .child(toolbar)
-            .child(field("From", from))
-            .child(field("To", to.into_any_element()).relative().children(self.suggestions(0, cx)))
-            .child(field("Cc", line(&self.recipients[1])).relative().children(self.suggestions(1, cx)))
+            .child(field(t!("composer.field.from"), from))
+            .child(field(tr(FIELDS[0]), to.into_any_element()).relative().children(self.suggestions(0, cx)))
+            .child(field(tr(FIELDS[1]), line(&self.recipients[1])).relative().children(self.suggestions(1, cx)))
             .when(self.bcc, |composer| {
-                composer.child(field("Bcc", line(&self.recipients[2])).relative().children(self.suggestions(2, cx)))
+                composer
+                    .child(field(tr(FIELDS[2]), line(&self.recipients[2])).relative().children(self.suggestions(2, cx)))
             })
-            .child(field("Subject", line(&self.subject)))
+            .child(field(t!("composer.field.subject"), line(&self.subject)))
             .when(!self.files.is_empty() || !self.forwarded.is_empty(), |composer| composer.child(self.chips(cx)))
             .children(self.problem.clone().map(|problem| {
                 div().px_3().py_1p5().text_sm().text_color(danger).border_b_1().border_color(border).child(problem)
@@ -935,17 +969,17 @@ impl Render for Composer {
 impl Composer {
     fn templates_button(&self, cx: &mut Context<Self>) -> impl IntoElement {
         let (composer, mail) = (cx.weak_entity(), self.mail.clone());
-        Button::new("templates").ghost().small().icon(IconName::File).label("Templates").dropdown_menu(
+        Button::new("templates").ghost().small().icon(IconName::File).label(t!("composer.templates")).dropdown_menu(
             move |mut menu, _, cx| {
                 let templates = mail.upgrade().map(|mail| mail.read(cx).settings.templates.clone()).unwrap_or_default();
                 for template in templates {
                     let composer = composer.clone();
-                    menu = menu.item(PopupMenuItem::new(template.name().to_string()).on_click(move |_, window, cx| {
+                    menu = menu.item(PopupMenuItem::new(template.label()).on_click(move |_, window, cx| {
                         let _ = composer.update(cx, |this, cx| this.use_template(&template, window, cx));
                     }));
                 }
                 let composer = composer.clone();
-                menu.separator().item(PopupMenuItem::new("Save as a template").on_click(move |_, _, cx| {
+                menu.separator().item(PopupMenuItem::new(t!("composer.templates.save")).on_click(move |_, _, cx| {
                     let _ = composer.update(cx, |this, cx| this.save_template(cx));
                 }))
             },
@@ -961,7 +995,7 @@ impl Composer {
 
     fn save_template(&mut self, cx: &mut Context<Self>) {
         let template = Template::of(&self.subject.read(cx).value(), &self.body.read(cx).value());
-        let note = format!("Saved as the template “{}”.", template.name());
+        let note = t!("composer.templates.saved", name = template.label());
         let mail = self.mail.clone();
         let Ok(home) = mail.read_with(cx, |mail, _| mail.home) else { return };
         home.run(cx, move |window, cx| {
@@ -978,22 +1012,28 @@ impl Composer {
             .ghost()
             .small()
             .icon(IconName::Clock)
-            .label("Send later")
+            .label(t!("composer.later"))
             .disabled(sending)
             .dropdown_menu(move |mut menu, _, _| {
                 for (name, at) in sm_core::snooze::presets(Local::now()) {
                     let composer = composer.clone();
-                    let label = format!("{name}  ·  {}", at.format("%a %-d %b, %H:%M"));
+                    let label = format!("{name}  ·  {}", crate::snooze::shown(at));
                     menu = menu.item(PopupMenuItem::new(label).on_click(move |_, window, cx| {
                         let _ = composer.update(cx, |this, cx| this.send_later(at.timestamp(), window, cx));
                     }));
                 }
                 let composer = composer.clone();
-                menu.separator().item(PopupMenuItem::new("Choose a date and time…").on_click(move |_, window, cx| {
+                menu.separator().item(PopupMenuItem::new(t!("composer.later.pick")).on_click(move |_, window, cx| {
                     let composer = composer.clone();
-                    crate::time_dialog::pick("Send at", "Send later", window, cx, move |at, window, cx| {
-                        let _ = composer.update(cx, |this, cx| this.send_later(at, window, cx));
-                    });
+                    crate::time_dialog::pick(
+                        t!("composer.later.title"),
+                        t!("composer.later"),
+                        window,
+                        cx,
+                        move |at, window, cx| {
+                            let _ = composer.update(cx, |this, cx| this.send_later(at, window, cx));
+                        },
+                    );
                 }))
             })
     }

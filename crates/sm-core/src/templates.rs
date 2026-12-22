@@ -17,6 +17,11 @@ impl Template {
     pub fn name(&self) -> &str {
         if self.subject.trim().is_empty() { "(No subject)" } else { self.subject.trim() }
     }
+
+    // The name as shown; `name` stays the key.
+    pub fn label(&self) -> String {
+        if self.subject.trim().is_empty() { crate::t!("templates.no_subject") } else { self.subject.trim().to_string() }
+    }
 }
 
 // One per name, the newest kept, in name order.

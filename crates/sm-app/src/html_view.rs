@@ -288,9 +288,11 @@ impl MailWindow {
                         return;
                     }
                     let Some((named, real)) = misleading.clone() else { return cx.open_url(&url) };
-                    let (title, url) = (format!("This link opens {real}"), url.clone());
-                    let text = format!("Its text says {named}, but it goes to {real}. Mail that hides where a link goes is often a scam.");
-                    question(title, text, "Open anyway".into(), true, window, cx, move |_, cx| cx.open_url(&url));
+                    let (title, url) = (sm_core::t!("reading.link.title", url = real), url.clone());
+                    let text = sm_core::t!("reading.link.text", named = named, url = real);
+                    question(title, text, sm_core::t!("reading.link.open"), true, window, cx, move |_, cx| {
+                        cx.open_url(&url)
+                    });
                 }))
         });
         div()
@@ -342,32 +344,28 @@ impl MailWindow {
                 .text_xs()
                 .text_color(muted)
                 .child(Icon::new(IconName::ImageOff).small())
-                .child(
-                    div()
-                        .flex_1()
-                        .min_w_0()
-                        .whitespace_normal()
-                        .child("Pictures from the internet are hidden to protect your privacy."),
-                )
-                .child(Button::new("show-pictures").small().label("Show pictures").on_click(cx.listener({
-                    let key = key.clone();
-                    move |this, _, _, cx| {
-                        this.html.remote.insert(key.clone());
-                        cx.notify();
-                    }
-                })))
+                .child(div().flex_1().min_w_0().whitespace_normal().child(sm_core::t!("reading.pictures.hidden")))
+                .child(Button::new("show-pictures").small().label(sm_core::t!("reading.pictures.show")).on_click(
+                    cx.listener({
+                        let key = key.clone();
+                        move |this, _, _, cx| {
+                            this.html.remote.insert(key.clone());
+                            cx.notify();
+                        }
+                    }),
+                ))
                 .children(Some(self.sender_of(&key)).filter(|sender| !sender.is_empty()).map(|sender| {
-                    Button::new("always-pictures").small().label("Always from sender").on_click(cx.listener(
-                        move |this, _, window, cx| {
+                    Button::new("always-pictures").small().label(sm_core::t!("reading.pictures.always")).on_click(
+                        cx.listener(move |this, _, window, cx| {
                             let sender = sender.to_lowercase();
                             this.change_settings(window, cx, |settings| settings.picture_senders.push(sender.clone()));
-                        },
-                    ))
+                        }),
+                    )
                 }))
         });
         let content = match page {
             Some(page) => self.page_view(page, cx).into_any_element(),
-            None => placeholder(IconName::Mail, "Loading…", muted).into_any_element(),
+            None => placeholder(IconName::Mail, sm_core::t!("reading.loading"), muted).into_any_element(),
         };
         let measured = self.html.width.clone();
         let entity = cx.entity().downgrade();
@@ -402,7 +400,11 @@ impl MailWindow {
             // Spark Commander's viewer menu.
             .context_menu(move |menu, _, cx| {
                 let none = mail.read_with(cx, |this, _| this.html.selection.is_none_or(|(from, to)| from == to));
-                menu.action_context(reading.clone()).menu_with_disabled("Copy", Box::new(Copy), none.unwrap_or(true))
+                menu.action_context(reading.clone()).menu_with_disabled(
+                    sm_core::t!("reading.copy"),
+                    Box::new(Copy),
+                    none.unwrap_or(true),
+                )
             })
     }
 }

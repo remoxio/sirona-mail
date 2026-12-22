@@ -6,7 +6,7 @@ use gpui_kit::component::{ActiveTheme, Icon, Sizable, WindowExt, h_flex};
 use gpui_kit::*;
 use gpui_look::dialogs::window::question;
 use sm_core::checks::{self, Unsubscribe};
-use sm_core::{FolderRole, MessageBody};
+use sm_core::{FolderRole, MessageBody, t};
 
 use crate::MailWindow;
 
@@ -30,8 +30,8 @@ impl MailWindow {
             .text_xs()
             .text_color(theme.muted_foreground)
             .child(Icon::new(IconName::MailMinus).small())
-            .child(div().flex_1().child("This mail comes from a mailing list."))
-            .child(Button::new("unsubscribe").small().label("Unsubscribe").on_click(
+            .child(div().flex_1().child(t!("unsubscribe.list")))
+            .child(Button::new("unsubscribe").small().label(t!("unsubscribe.button")).on_click(
                 cx.listener(move |this, _, window, cx| this.unsubscribe(way.clone(), key.clone(), &sender, window, cx)),
             ));
         Some(bar.into_any_element())
@@ -56,9 +56,9 @@ impl MailWindow {
             }
             Unsubscribe::Post(url) => {
                 let mail = cx.weak_entity();
-                let title = format!("Unsubscribe from {sender}?");
-                let text = "The list is told at once; no page opens.".to_string();
-                question(title, text, "Unsubscribe".into(), false, window, cx, move |window, cx| {
+                let title = t!("unsubscribe.title", sender = sender);
+                let text = t!("unsubscribe.text");
+                question(title, text, t!("unsubscribe.button"), false, window, cx, move |window, cx| {
                     let (url, key) = (url.clone(), key.clone());
                     let _ = mail.update(cx, |this, cx| {
                         let task = this.engine.unsubscribe(url);
@@ -68,10 +68,10 @@ impl MailWindow {
                             let result = task.await.map_err(|error| error.to_string()).and_then(|result| result);
                             let _ = this.update_in(cx, |this, window, cx| {
                                 let note = match result {
-                                    Ok(()) => Notification::info("Unsubscribed. It can take the list a few days."),
+                                    Ok(()) => Notification::info(t!("unsubscribe.done")),
                                     Err(reason) => {
                                         this.unsubscribed.remove(&key);
-                                        Notification::error(format!("Not unsubscribed: {reason}"))
+                                        Notification::error(t!("unsubscribe.failed", reason = reason))
                                     }
                                 };
                                 window.push_notification(note, cx);

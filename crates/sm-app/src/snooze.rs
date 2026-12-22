@@ -5,8 +5,10 @@ use gpui_kit::component::button::{Button, ButtonVariants};
 use gpui_kit::component::menu::{DropdownMenu, PopupMenuItem};
 use gpui_kit::component::notification::Notification;
 use gpui_kit::component::{Disableable, Sizable, WindowExt};
+use gpui_kit::prelude::FluentBuilder;
 use gpui_kit::*;
 use sm_core::snooze::{self, FOLDER, Snoozed};
+use sm_core::t;
 use sm_core::{FolderChange, MessageSummary};
 use sm_engine::Command;
 
@@ -17,8 +19,8 @@ pub type Waiting = (usize, String, Vec<String>, i64);
 
 pub const SNOOZED: &str = "snoozed.toml";
 
-fn shown(at: DateTime<Local>) -> String {
-    at.format("%a %-d %b, %H:%M").to_string()
+pub fn shown(at: DateTime<Local>) -> String {
+    sm_core::dates::at(at.naive_local(), &t!("snooze.when"))
 }
 
 impl MailWindow {
@@ -44,7 +46,7 @@ impl MailWindow {
         if let Some((_, folder, ids, until)) = self.snoozing.take_if(|waiting| waiting.0 == account) {
             match self.snoozed_folder(account) {
                 Some(_) => self.snooze_now(account, folder, ids, until, window, cx),
-                None => window.push_notification(Notification::error("The Snoozed folder could not be made."), cx),
+                None => window.push_notification(Notification::error(t!("snooze.folder_failed", folder = FOLDER)), cx),
             }
         }
     }
@@ -78,9 +80,9 @@ impl MailWindow {
         self.save_snoozes(window, cx);
         let when = Local.timestamp_opt(until, 0).single().map(shown).unwrap_or_default();
         if folder == to {
-            return window.push_notification(Notification::info(format!("Snoozed until {when}.")), cx);
+            return window.push_notification(Notification::info(t!("snooze.done", when = when)), cx);
         }
-        self.take_away(folder, messages, Some(to), format!("Snoozed until {when}."), window, cx);
+        self.take_away(folder, messages, Some(to), t!("snooze.done", when = when), window, cx);
     }
 
     fn inbox_id(&self, account: usize) -> String {
@@ -90,7 +92,7 @@ impl MailWindow {
 
     fn save_snoozes(&mut self, window: &mut Window, cx: &mut App) {
         if let Err(reason) = sm_engine::save_state(&self.profile, SNOOZED, &self.snoozes) {
-            window.push_notification(Notification::error(format!("Snoozes were not saved: {reason}")), cx);
+            window.push_notification(Notification::error(t!("snooze.save_failed", reason = reason)), cx);
         }
     }
 
@@ -125,13 +127,14 @@ impl MailWindow {
         }
     }
 
-    pub fn snooze_button(&self, cx: &mut Context<Self>) -> impl IntoElement {
+    pub fn snooze_button(&self, roomy: bool, cx: &mut Context<Self>) -> impl IntoElement {
         let mail = cx.weak_entity();
         Button::new("snooze")
             .ghost()
             .small()
             .icon(IconName::AlarmClock)
-            .label("Snooze")
+            .when(roomy, |button| button.label(t!("snooze.button")))
+            .tooltip(t!("snooze.button"))
             .disabled(self.targets().is_none())
             .dropdown_menu(move |mut menu, _, _| {
                 for (name, at) in snooze::presets(Local::now()) {
@@ -142,7 +145,7 @@ impl MailWindow {
                     }));
                 }
                 let mail = mail.clone();
-                menu.separator().item(PopupMenuItem::new("Choose a date and time…").on_click(move |_, window, cx| {
+                menu.separator().item(PopupMenuItem::new(t!("snooze.pick")).on_click(move |_, window, cx| {
                     let _ = mail.update(cx, |this, cx| this.pick_snooze(window, cx));
                 }))
             })
@@ -150,8 +153,14 @@ impl MailWindow {
 
     fn pick_snooze(&mut self, parent: &mut Window, cx: &mut Context<Self>) {
         let mail = cx.weak_entity();
-        crate::time_dialog::pick("Snooze until", "Snooze", parent, cx, move |until, window, cx| {
-            let _ = mail.update(cx, |this, cx| this.snooze(until, window, cx));
-        });
+        crate::time_dialog::pick(
+            t!("snooze.pick.title"),
+            t!("snooze.pick.action"),
+            parent,
+            cx,
+            move |until, window, cx| {
+                let _ = mail.update(cx, |this, cx| this.snooze(until, window, cx));
+            },
+        );
     }
 }

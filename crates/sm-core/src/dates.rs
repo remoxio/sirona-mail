@@ -28,8 +28,8 @@ pub fn group_and_time(timestamp: i64, now: DateTime<Local>) -> (&'static str, St
     let Some(date) = Local.timestamp_opt(timestamp, 0).single() else { return ("Older", String::new()) };
     match (now.date_naive() - date.date_naive()).num_days() {
         ..=0 => ("Today", date.format("%H:%M").to_string()),
-        1 => ("Yesterday", date.format("%a %H:%M").to_string()),
-        2..=6 => ("Last 7 days", date.format("%a %H:%M").to_string()),
+        1 => ("Yesterday", at(date.naive_local(), &crate::t!("dates.weekday_time"))),
+        2..=6 => ("Last 7 days", at(date.naive_local(), &crate::t!("dates.weekday_time"))),
         _ => ("Older", date.format("%Y-%m-%d").to_string()),
     }
 }
@@ -68,6 +68,7 @@ const AGENDA_DAYS: u64 = 14;
 impl Span {
     pub const ALL: [Span; 6] = [Span::Day, Span::WorkWeek, Span::Week, Span::Month, Span::Year, Span::Agenda];
 
+    // Stays English: an id.
     pub fn name(self) -> &'static str {
         match self {
             Span::Day => "Day",
@@ -76,6 +77,18 @@ impl Span {
             Span::Month => "Month",
             Span::Agenda => "Agenda",
             Span::Year => "Year",
+        }
+    }
+
+    // The name shown on its button.
+    pub fn title(self) -> String {
+        match self {
+            Span::Day => crate::t!("calendar.span.day"),
+            Span::WorkWeek => crate::t!("calendar.span.work_week"),
+            Span::Week => crate::t!("calendar.span.week"),
+            Span::Month => crate::t!("calendar.span.month"),
+            Span::Agenda => crate::t!("calendar.span.agenda"),
+            Span::Year => crate::t!("calendar.span.year"),
         }
     }
 
@@ -132,15 +145,17 @@ impl Span {
     pub fn label(self, first: NaiveDate) -> String {
         let days = self.days(first);
         let last = days[days.len() - 1];
+        let range =
+            |from: String, to: String| crate::t!("dates.range", first = day(first, &from), last = day(last, &to));
         match self {
-            Span::Day => first.format("%A, %B %-d, %Y").to_string(),
-            Span::Month => Self::month(first).format("%B %Y").to_string(),
+            Span::Day => day(first, &crate::t!("dates.full")),
+            Span::Month => day(Self::month(first), &crate::t!("dates.month_year")),
             Span::Year => first.format("%Y").to_string(),
-            _ if first.year() != last.year() => {
-                format!("{} – {}", first.format("%B %-d, %Y"), last.format("%B %-d, %Y"))
+            _ if first.year() != last.year() => range(crate::t!("dates.range.date"), crate::t!("dates.range.date")),
+            _ if first.month() != last.month() => {
+                range(crate::t!("dates.range.month_day"), crate::t!("dates.range.month_day_year"))
             }
-            _ if first.month() != last.month() => format!("{} – {}", first.format("%B %-d"), last.format("%B %-d, %Y")),
-            _ => format!("{} – {}", first.format("%B %-d"), last.format("%-d, %Y")),
+            _ => range(crate::t!("dates.range.month_day"), crate::t!("dates.range.day_year")),
         }
     }
 }

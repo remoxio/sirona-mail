@@ -3,7 +3,7 @@ use std::time::Duration;
 
 use chrono::{Local, TimeZone};
 use gpui_kit::*;
-use sm_core::CalendarEvent;
+use sm_core::{CalendarEvent, t};
 use sm_engine::Command;
 
 use crate::{MailWindow, View, calendar_view};
@@ -92,10 +92,11 @@ impl MailWindow {
 fn show(account: usize, event: &CalendarEvent, cx: &mut App) {
     let place = Some(event.location.as_str()).filter(|place| !place.is_empty());
     let body = [Some(calendar_view::when(event)), place.map(str::to_string)].into_iter().flatten();
-    let title = if event.title.is_empty() { "(No title)".to_string() } else { event.title.clone() };
-    let actions = sm_core::dates::REMINDER_SNOOZE
-        .iter()
-        .map(|(id, label, _)| SystemNotificationAction { id: (*id).into(), label: (*label).into() });
+    let title = if event.title.is_empty() { t!("notify.reminder.no_title") } else { event.title.clone() };
+    let actions = sm_core::dates::REMINDER_SNOOZE.iter().map(|(id, _, seconds)| SystemNotificationAction {
+        id: (*id).into(),
+        label: t!("notify.reminder.snooze", minutes = seconds / 60).into(),
+    });
     cx.show_system_notification(SystemNotification {
         tag: tag(account, event).into(),
         title: title.into(),

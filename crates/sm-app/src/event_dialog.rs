@@ -23,33 +23,42 @@ use crate::MailWindow;
 const LABEL: f32 = 80.;
 
 const REPEATS: [(Repeat, &str); 7] = [
-    (Repeat::Never, "Never"),
-    (Repeat::Daily, "Every day"),
-    (Repeat::Weekdays, "Every weekday"),
-    (Repeat::Weekly, "Every week"),
-    (Repeat::Monthly, "Every month"),
-    (Repeat::Yearly, "Every year"),
-    (Repeat::Other, "As it is"),
+    (Repeat::Never, "event.repeat.never"),
+    (Repeat::Daily, "event.repeat.daily"),
+    (Repeat::Weekdays, "event.repeat.weekdays"),
+    (Repeat::Weekly, "event.repeat.weekly"),
+    (Repeat::Monthly, "event.repeat.monthly"),
+    (Repeat::Yearly, "event.repeat.yearly"),
+    (Repeat::Other, "event.repeat.as_it_is"),
 ];
 
-const REMINDERS: [(Option<i64>, &str); 11] = [
-    (None, "None"),
-    (Some(0), "At the start"),
-    (Some(5), "5 minutes before"),
-    (Some(10), "10 minutes before"),
-    (Some(15), "15 minutes before"),
-    (Some(30), "30 minutes before"),
-    (Some(60), "1 hour before"),
-    (Some(120), "2 hours before"),
-    (Some(1440), "1 day before"),
-    (Some(2880), "2 days before"),
-    (Some(10080), "1 week before"),
-];
+const REMINDERS: [Option<i64>; 11] =
+    [None, Some(0), Some(5), Some(10), Some(15), Some(30), Some(60), Some(120), Some(1440), Some(2880), Some(10080)];
 
-pub fn repeat_name(repeat: Repeat) -> &'static str {
-    match repeat {
-        Repeat::Other => "Repeats",
-        _ => REPEATS.iter().find(|(known, _)| *known == repeat).map_or("Repeats", |(_, name)| name),
+fn reminder_name(minutes: Option<i64>) -> String {
+    match minutes {
+        None => sm_core::t!("event.reminder.none"),
+        Some(0) => sm_core::t!("event.reminder.at_start"),
+        Some(minutes) if minutes % 10080 == 0 => sm_core::t!("event.reminder.weeks", count = minutes / 10080),
+        Some(minutes) if minutes % 1440 == 0 => sm_core::t!("event.reminder.days", count = minutes / 1440),
+        Some(minutes) if minutes % 60 == 0 => sm_core::t!("event.reminder.hours", count = minutes / 60),
+        Some(minutes) => sm_core::t!("event.reminder.minutes", count = minutes),
+    }
+}
+
+fn show_as_name(show_as: ShowAs) -> String {
+    match show_as {
+        ShowAs::Busy => sm_core::t!("event.show_as.busy"),
+        ShowAs::Free => sm_core::t!("event.show_as.free"),
+        ShowAs::Tentative => sm_core::t!("event.show_as.tentative"),
+        ShowAs::Away => sm_core::t!("event.show_as.away"),
+    }
+}
+
+pub fn repeat_name(repeat: Repeat) -> String {
+    match REPEATS.iter().find(|(known, _)| *known == repeat) {
+        Some((_, key)) if repeat != Repeat::Other => sm_core::l10n::tr(key),
+        _ => sm_core::t!("event.repeat.repeats"),
     }
 }
 
@@ -71,7 +80,7 @@ impl EventDialog {
             sm_core::parse_addresses(&typed).unwrap_or_default().into_iter().map(|mailbox| mailbox.address).collect();
         let Some(day) = picked(&self.start_day, cx) else { return };
         if addresses.is_empty() {
-            self.problem = Some("Write who to invite first.".into());
+            self.problem = Some(sm_core::t!("event.invite.none_yet").into());
             return cx.notify();
         }
         let range = |hour| instant(day.and_time(NaiveTime::from_hms_opt(hour, 0, 0).unwrap_or_default()));
@@ -101,7 +110,10 @@ impl EventDialog {
         let people = match found {
             Err(reason) => return Some(row("", div().text_xs().text_color(muted).child(reason.clone()))),
             Ok(people) if people.is_empty() => {
-                return Some(row("", div().text_xs().text_color(muted).child("Asking…")));
+                return Some(row(
+                    "",
+                    div().text_xs().text_color(muted).child(sm_core::t!("event.availability.asking")),
+                ));
             }
             Ok(people) => people,
         };
@@ -118,7 +130,14 @@ impl EventDialog {
         let bars = people.iter().map(|(address, spans)| {
             let bar = div().relative().flex_1().h(px(14.)).rounded(px(3.)).bg(theme.muted);
             let bar = match spans {
-                None => bar.child(div().absolute().left_1().text_xs().text_color(muted).child("not known")),
+                None => bar.child(
+                    div()
+                        .absolute()
+                        .left_1()
+                        .text_xs()
+                        .text_color(muted)
+                        .child(sm_core::t!("event.availability.unknown")),
+                ),
                 Some(spans) => bar.children(spans.iter().map(|(start, end)| {
                     let (left, width) = place(*start, *end);
                     div()
@@ -166,11 +185,11 @@ impl MailWindow {
                 });
             })
         };
-        let (title, verb, style) = match delete {
-            true => ("Delete a repeating event", "Delete", Style::Danger),
-            false => ("Edit a repeating event", "Change", Style::Outline),
+        let (title, text, style) = match delete {
+            true => (sm_core::t!("event.series.delete.title"), sm_core::t!("event.series.delete.text"), Style::Danger),
+            false => (sm_core::t!("event.series.edit.title"), sm_core::t!("event.series.edit.text"), Style::Outline),
         };
-        series_choice(title, verb, style, choice(false), choice(true), parent, cx);
+        series_choice(title, text, style, choice(false), choice(true), parent, cx);
     }
 
     // Dragged on the grid: saved as is, or for a series once it is said for which events.
@@ -193,7 +212,8 @@ impl MailWindow {
                 let _ = mail.update(cx, |mail, _| mail.send_to(&account, save));
             })
         };
-        series_choice("Move a repeating event", "Move", Style::Outline, choice(false), choice(true), parent, cx);
+        let (title, text) = (sm_core::t!("event.series.move.title"), sm_core::t!("event.series.move.text"));
+        series_choice(title, text, Style::Outline, choice(false), choice(true), parent, cx);
     }
 
     // A new event when `before` is none; `event` gives its calendar and times.
@@ -209,14 +229,14 @@ impl MailWindow {
         let writable = self.calendars.get(&account).into_iter().flatten().filter(|calendar| calendar.writable);
         let calendars: Vec<Calendar> = writable.cloned().collect();
         if calendars.is_empty() {
-            let note = Notification::warning("This account has no calendar that events can be added to.");
+            let note = Notification::warning(sm_core::t!("event.no_writable_calendar"));
             return parent.push_notification(note, cx);
         }
         let title = match &before {
-            None => "New event",
-            Some(before) if !before.repeats() => "Edit event",
-            Some(_) if series => "Edit all events",
-            Some(_) => "Edit this event",
+            None => sm_core::t!("event.dialog.new"),
+            Some(before) if !before.repeats() => sm_core::t!("event.dialog.edit"),
+            Some(_) if series => sm_core::t!("event.dialog.edit_all"),
+            Some(_) => sm_core::t!("event.dialog.edit_one"),
         };
         let (mail, address) = (cx.weak_entity(), self.address(account));
         let build = move |_, window: &mut Window, cx: &mut App| {
@@ -226,7 +246,7 @@ impl MailWindow {
             view.update(cx, |this, cx| this.save(window, cx));
             false
         };
-        dialog_window::show(title.into(), size(px(520.), px(600.)), parent, cx, build, save);
+        dialog_window::show(title, size(px(520.), px(600.)), parent, cx, build, save);
     }
 
     // Until `end`, or for an hour or the day.
@@ -239,7 +259,7 @@ impl MailWindow {
         cx: &mut Context<Self>,
     ) {
         let Some(calendars) = self.calendars.get(&self.selected.0) else {
-            return window.push_notification(Notification::info("The calendars are still loading."), cx);
+            return window.push_notification(Notification::info(sm_core::t!("event.calendars_loading")), cx);
         };
         let writable = || calendars.iter().filter(|calendar| calendar.writable);
         let shown = writable().find(|calendar| !self.hidden.contains(&calendar.id));
@@ -257,25 +277,32 @@ impl MailWindow {
     pub fn ask_delete_event(&mut self, event: CalendarEvent, parent: &mut Window, cx: &mut Context<Self>) {
         let (account, mail) = (self.address(self.selected.0), cx.weak_entity());
         let title = match event.title.trim() {
-            "" => "Delete this event?".to_string(),
-            title => format!("Delete {title}?"),
+            "" => sm_core::t!("event.delete.title_untitled"),
+            title => sm_core::t!("event.delete.title", title = title),
         };
-        let text = "It is deleted from the calendar on the server.".to_string();
-        dialog_window::question(title, text, "Delete".into(), true, parent, cx, move |_, cx| {
+        let text = sm_core::t!("event.delete.text");
+        dialog_window::question(title, text, sm_core::t!("event.delete.button"), true, parent, cx, move |_, cx| {
             let event = event.clone();
             let _ = mail.update(cx, |mail, _| mail.send_to(&account, Command::DeleteEvent(event, false)));
         });
     }
 }
 
-fn series_choice(title: &str, verb: &str, style: Style, this: Acting, all: Acting, parent: &mut Window, cx: &mut App) {
+fn series_choice(
+    title: String,
+    text: String,
+    style: Style,
+    this: Acting,
+    all: Acting,
+    parent: &mut Window,
+    cx: &mut App,
+) {
     let choices = vec![
-        Choice { label: "This event".into(), style, run: this },
-        Choice { label: "All events".into(), style, run: all },
-        Choice { label: "Cancel".into(), style: Style::Outline, run: Rc::new(|_, _| {}) },
+        Choice { label: sm_core::t!("event.series.this"), style, run: this },
+        Choice { label: sm_core::t!("event.series.all"), style, run: all },
+        Choice { label: sm_core::t!("event.series.cancel"), style: Style::Outline, run: Rc::new(|_, _| {}) },
     ];
-    let text = format!("{verb} only this event, or every event of the series?");
-    dialog_window::choose(title.into(), None, text, choices, px(460.), parent, cx);
+    dialog_window::choose(title, None, text, choices, px(460.), parent, cx);
 }
 
 type Picker = Entity<SelectState<Vec<SharedString>>>;
@@ -374,20 +401,20 @@ impl EventDialog {
             let offered =
                 REPEATS.iter().filter(|(repeat, _)| *repeat != Repeat::Other || event.repeat == Repeat::Other);
             let (offered, names): (Vec<Repeat>, Vec<SharedString>) =
-                offered.map(|(repeat, name)| (*repeat, SharedString::from(*name))).unzip();
+                offered.map(|(repeat, key)| (*repeat, SharedString::from(sm_core::l10n::tr(key)))).unzip();
             let chosen = offered.iter().position(|repeat| *repeat == event.repeat).unwrap_or(0);
             (offered, cx.new(|cx| SelectState::new(names, Some(IndexPath::new(chosen)), window, cx)))
         });
         // One set elsewhere and not offered here keeps its own line.
         let mut offered: Vec<(Option<i64>, SharedString)> =
-            REMINDERS.iter().map(|(minutes, name)| (*minutes, SharedString::from(*name))).collect();
+            REMINDERS.iter().map(|minutes| (*minutes, reminder_name(*minutes).into())).collect();
         if !offered.iter().any(|(minutes, _)| *minutes == event.reminder) {
-            offered.push((event.reminder, format!("{} minutes before", event.reminder.unwrap_or_default()).into()));
+            offered.push((event.reminder, reminder_name(event.reminder).into()));
         }
         let chosen = offered.iter().position(|(minutes, _)| *minutes == event.reminder).unwrap_or(0);
         let (offered, names): (Vec<Option<i64>>, Vec<SharedString>) = offered.into_iter().unzip();
         let reminder = (offered, cx.new(|cx| SelectState::new(names, Some(IndexPath::new(chosen)), window, cx)));
-        let shown_as = ShowAs::ALL.map(|show_as| SharedString::from(show_as.name())).to_vec();
+        let shown_as = ShowAs::ALL.map(|show_as| SharedString::from(show_as_name(show_as))).to_vec();
         let chosen = ShowAs::ALL.iter().position(|show_as| *show_as == event.show_as).unwrap_or(0);
         let show_as = cx.new(|cx| SelectState::new(shown_as, Some(IndexPath::new(chosen)), window, cx));
         let private = event.private;
@@ -398,7 +425,7 @@ impl EventDialog {
         let (title, location) = (text(&event.title, window, cx), text(&event.location, window, cx));
         let invite = before
             .is_none()
-            .then(|| cx.new(|cx| InputState::new(window, cx).placeholder("Addresses to invite, if any")));
+            .then(|| cx.new(|cx| InputState::new(window, cx).placeholder(sm_core::t!("event.invite.placeholder"))));
         let notes = cx.new(|cx| TextareaState::new(window, cx));
         notes.update(cx, |notes, cx| notes.set_value(event.notes.clone(), window, cx));
         title.update(cx, |input, cx| input.focus(window, cx));
@@ -479,11 +506,11 @@ impl EventDialog {
     fn save(&mut self, window: &mut Window, cx: &mut Context<Self>) {
         let (start, end) = (self.start(cx).and_then(instant), self.end(cx).and_then(instant));
         let (Some(start), Some(end)) = (start, end) else {
-            self.problem = Some("Pick the days.".into());
+            self.problem = Some(sm_core::t!("event.no_days").into());
             return cx.notify();
         };
         if end <= start {
-            self.problem = Some("The end comes before the start.".into());
+            self.problem = Some(sm_core::t!("event.end_before_start").into());
             return cx.notify();
         }
         let invited = self.invite.as_ref().map(|input| input.read(cx).value().trim().to_string()).unwrap_or_default();
@@ -492,7 +519,7 @@ impl EventDialog {
             false => match sm_core::parse_addresses(&invited) {
                 Ok(found) => found,
                 Err(_) => {
-                    self.problem = Some("Some of the addresses to invite are not right.".into());
+                    self.problem = Some(sm_core::t!("event.invite.bad_addresses").into());
                     return cx.notify();
                 }
             },
@@ -545,7 +572,7 @@ impl EventDialog {
             let save = Command::SaveEvent(before, event, series);
             let sent = self.mail.update(cx, |mail, _| mail.send_to(&self.address, save));
             if sent.is_err() {
-                self.problem = Some("The main window is closed.".into());
+                self.problem = Some(sm_core::t!("event.main_window_closed").into());
                 return cx.notify();
             }
         }
@@ -553,8 +580,11 @@ impl EventDialog {
     }
 }
 
-fn row(label: &'static str, content: impl IntoElement) -> Div {
-    h_flex().gap_3().child(div().w(px(LABEL)).flex_none().child(label)).child(div().flex_1().min_w_0().child(content))
+fn row(label: impl Into<SharedString>, content: impl IntoElement) -> Div {
+    h_flex()
+        .gap_3()
+        .child(div().w(px(LABEL)).flex_none().child(label.into()))
+        .child(div().flex_1().min_w_0().child(content))
 }
 
 impl EventDialog {
@@ -585,53 +615,57 @@ impl Render for EventDialog {
             .p_4()
             .gap_3()
             .text_sm()
-            .child(row("Title", Input::new(&self.title)))
+            .child(row(sm_core::t!("event.field.title"), Input::new(&self.title)))
             // One event of a series stays with it.
-            .child(row("Calendar", Select::new(&self.calendar).disabled(self.repeat.is_none())))
+            .child(row(
+                sm_core::t!("event.field.calendar"),
+                Select::new(&self.calendar).disabled(self.repeat.is_none()),
+            ))
             .child(row(
                 "",
                 Checkbox::new("event-all-day")
-                    .label("All day")
+                    .label(sm_core::t!("event.field.all_day"))
                     .checked(self.all_day)
                     .on_click(cx.listener(|this, checked: &bool, _, cx| this.set_all_day(*checked, cx))),
             ))
-            .child(row("Start", when(&self.start_day, &self.start_time)))
-            .child(row("End", when(&self.end_day, &self.end_time)))
-            .children(
-                self.repeat.as_ref().map(|(_, select)| row("Repeat", div().w(px(180.)).child(Select::new(select)))),
-            )
-            .child(row("Reminder", div().w(px(180.)).child(Select::new(&self.reminder.1))))
+            .child(row(sm_core::t!("event.field.start"), when(&self.start_day, &self.start_time)))
+            .child(row(sm_core::t!("event.field.end"), when(&self.end_day, &self.end_time)))
+            .children(self.repeat.as_ref().map(|(_, select)| {
+                row(sm_core::t!("event.field.repeat"), div().w(px(180.)).child(Select::new(select)))
+            }))
+            .child(row(sm_core::t!("event.field.reminder"), div().w(px(180.)).child(Select::new(&self.reminder.1))))
             .child(row(
-                "Show as",
+                sm_core::t!("event.field.show_as"),
                 h_flex().gap_4().child(div().w(px(180.)).child(Select::new(&self.show_as))).child(
-                    Checkbox::new("event-private").label("Private").checked(self.private).on_click(cx.listener(
-                        |this, checked: &bool, _, cx| {
+                    Checkbox::new("event-private")
+                        .label(sm_core::t!("event.field.private"))
+                        .checked(self.private)
+                        .on_click(cx.listener(|this, checked: &bool, _, cx| {
                             this.private = *checked;
                             cx.notify();
-                        },
-                    )),
+                        })),
                 ),
             ))
             .child(row(
-                "Place",
+                sm_core::t!("event.field.place"),
                 h_flex().gap_2().child(div().flex_1().min_w_0().child(Input::new(&self.location))).child(
                     Button::new("meeting-link")
                         .outline()
                         .small()
                         .icon(IconName::Video)
-                        .label("Add meeting link")
+                        .label(sm_core::t!("event.add_meeting_link"))
                         .on_click(cx.listener(|this, _, window, cx| this.add_meeting_link(window, cx))),
                 ),
             ))
             .children(self.invite.as_ref().map(|invite| {
                 row(
-                    "Invite",
+                    sm_core::t!("event.field.invite"),
                     h_flex().gap_2().child(div().flex_1().min_w_0().child(Input::new(invite))).child(
                         Button::new("free-busy")
                             .outline()
                             .small()
                             .icon(IconName::CalendarSearch)
-                            .label("Check availability")
+                            .label(sm_core::t!("event.check_availability"))
                             .on_click(cx.listener(|this, _, _, cx| this.ask_free_busy(cx))),
                     ),
                 )
@@ -641,7 +675,7 @@ impl Render for EventDialog {
                 h_flex()
                     .items_start()
                     .gap_3()
-                    .child(div().w(px(LABEL)).flex_none().pt_1().child("Notes"))
+                    .child(div().w(px(LABEL)).flex_none().pt_1().child(sm_core::t!("event.field.notes")))
                     .child(div().flex_1().min_w_0().h(px(140.)).child(Textarea::new(&self.notes).h_full())),
             )
             .children(
@@ -657,7 +691,7 @@ impl Render for EventDialog {
                         Role::Main,
                         Button::new("event-save")
                             .primary()
-                            .label("Save")
+                            .label(sm_core::t!("event.save"))
                             .min_w(px(80.))
                             .on_click(cx.listener(|this, _, window, cx| this.save(window, cx))),
                     ),
@@ -665,7 +699,7 @@ impl Render for EventDialog {
                         Role::Dismiss,
                         Button::new("event-cancel")
                             .outline()
-                            .label("Cancel")
+                            .label(sm_core::t!("event.cancel"))
                             .min_w(px(80.))
                             .on_click(|_, window, cx| dialog_window::close(window, cx)),
                     ),

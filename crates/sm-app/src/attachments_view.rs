@@ -97,7 +97,7 @@ pub fn icon_for(attachment: &Attachment) -> IconName {
 // Plain copy: drop the cache's read-only flag.
 fn unpack(file: &Path) -> Result<PathBuf, String> {
     let bytes = std::fs::read(file).map_err(|error| format!("{}: {error}", file.display()))?;
-    let files = sm_core::tnef::files(&bytes).ok_or("This winmail.dat could not be read.")?;
+    let files = sm_core::tnef::files(&bytes).ok_or_else(|| sm_core::t!("attachments.winmail_unreadable"))?;
     let dir = file.with_extension("files");
     std::fs::create_dir_all(&dir).map_err(|error| format!("{}: {error}", dir.display()))?;
     for (name, data) in files {
@@ -125,9 +125,14 @@ impl MailWindow {
         let (border, muted, hover, radius) = (theme.border, theme.muted_foreground, theme.secondary, theme.radius);
         let all = (attachments.len() > 1).then(|| {
             let (key, attachments) = (key.clone(), attachments.to_vec());
-            Button::new("save-all").ghost().small().icon(IconName::Download).label("Save all…").on_click(
-                cx.listener(move |this, _, window, cx| this.save_all(key.clone(), attachments.clone(), window, cx)),
-            )
+            Button::new("save-all")
+                .ghost()
+                .small()
+                .icon(IconName::Download)
+                .label(sm_core::t!("attachments.save_all"))
+                .on_click(
+                    cx.listener(move |this, _, window, cx| this.save_all(key.clone(), attachments.clone(), window, cx)),
+                )
         });
         h_flex()
             .flex_wrap()
@@ -166,7 +171,7 @@ impl MailWindow {
                             .ghost()
                             .xsmall()
                             .icon(IconName::Download)
-                            .tooltip("Save…")
+                            .tooltip(sm_core::t!("attachments.save"))
                             .on_click(cx.listener(move |this, _, window, cx| {
                                 cx.stop_propagation();
                                 this.save_attachment(save_key.clone(), saved.clone(), window, cx);
@@ -184,8 +189,12 @@ impl MailWindow {
         window: &mut Window,
         cx: &mut Context<Self>,
     ) {
-        let options =
-            PathPromptOptions { files: false, directories: true, multiple: false, prompt: Some("Save here".into()) };
+        let options = PathPromptOptions {
+            files: false,
+            directories: true,
+            multiple: false,
+            prompt: Some(sm_core::t!("attachments.save_here").into()),
+        };
         let picked = cx.prompt_for_paths(options);
         cx.spawn_in(window, async move |this, cx| {
             let Ok(Ok(Some(mut dirs))) = picked.await else { return };
@@ -218,7 +227,7 @@ impl MailWindow {
     ) {
         let key = (self.selected.0, folder.to_string(), message.id.clone());
         let (Some(body), Some(dir)) = (self.bodies.get(&key), self.engine.files()) else {
-            return window.push_notification(Notification::info("Open the message, then print it."), cx);
+            return window.push_notification(Notification::info(sm_core::t!("print.open_first")), cx);
         };
         use std::hash::BuildHasher;
         let nonce = std::collections::hash_map::RandomState::new().hash_one(message.date);
@@ -236,7 +245,7 @@ impl MailWindow {
                 let _ = cx.update(|_, cx| cx.open_with_system(&file));
             }
             Err(error) => {
-                let problem = format!("The page to print could not be written: {error}");
+                let problem = sm_core::t!("print.write_failed", reason = error);
                 let _ = cx.update(|window, cx| window.push_notification(Notification::error(problem), cx));
             }
         })
@@ -251,7 +260,8 @@ impl MailWindow {
         window: &mut Window,
         cx: &mut Context<Self>,
     ) {
-        let subject = Some(message.subject.trim()).filter(|subject| !subject.is_empty()).unwrap_or("message");
+        let untitled = sm_core::t!("attachments.message_file");
+        let subject = Some(message.subject.trim()).filter(|subject| !subject.is_empty()).unwrap_or(&untitled);
         let source = Attachment {
             id: sm_core::SOURCE.into(),
             name: format!("{}.eml", sm_engine::safe_name(subject)),
@@ -265,7 +275,7 @@ impl MailWindow {
     pub fn view_source(&mut self, folder: String, id: String, window: &mut Window, cx: &mut Context<Self>) {
         let source = Attachment {
             id: sm_core::SOURCE.into(),
-            name: "message source.txt".into(),
+            name: format!("{}.txt", sm_core::t!("attachments.source_file")),
             mime: "text/plain".into(),
             size: 0,
         };
@@ -305,7 +315,7 @@ impl MailWindow {
             let target = match picked.await {
                 Ok(Ok(Some(target))) => target,
                 Ok(Err(error)) => {
-                    let problem = format!("The save dialog could not be opened: {error}");
+                    let problem = sm_core::t!("attachments.save_dialog_failed", reason = error);
                     let _ = cx.update(|window, cx| window.push_notification(Notification::error(problem), cx));
                     return;
                 }
@@ -351,7 +361,7 @@ impl MailWindow {
                     cx.background_spawn(async move { copy_out(&file, &target).map_err(|error| (target, error)) });
                 cx.spawn_in(window, async move |_, cx| {
                     if let Err((target, error)) = copied.await {
-                        let problem = format!("{} could not be saved: {error}", target.display());
+                        let problem = sm_core::t!("attachments.save_failed", file = target.display(), reason = error);
                         let _ = cx.update(|window, cx| window.push_notification(Notification::error(problem), cx));
                     }
                 })

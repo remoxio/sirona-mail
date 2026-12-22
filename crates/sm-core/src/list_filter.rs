@@ -13,15 +13,15 @@ pub enum Filter {
 }
 
 pub const FILTERS: [(Filter, &str); 5] = [
-    (Filter::All, "All"),
-    (Filter::Unread, "Unread"),
-    (Filter::Flagged, "Flagged"),
-    (Filter::Attachments, "Has files"),
-    (Filter::ToMe, "To me"),
+    (Filter::All, "mail.filter.all"),
+    (Filter::Unread, "mail.filter.unread"),
+    (Filter::Flagged, "mail.filter.flagged"),
+    (Filter::Attachments, "mail.filter.attachments"),
+    (Filter::ToMe, "mail.filter.to_me"),
 ];
 
-pub fn name(filter: Filter) -> &'static str {
-    FILTERS.iter().find(|(each, _)| *each == filter).map_or("All", |(_, name)| name)
+pub fn name(filter: Filter) -> String {
+    crate::l10n::tr(FILTERS.iter().find(|(each, _)| *each == filter).map_or("mail.filter.all", |(_, key)| key))
 }
 
 // `own` are this account's addresses, lowercase.
