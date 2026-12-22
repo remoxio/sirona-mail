@@ -13,7 +13,7 @@ use serde_json::{Value, json};
 use sm_core::{
     Attendee, AutoReply, Calendar, CalendarBackend, CalendarEvent, Contact, ContactBackend, Error, Folder,
     FolderChange, FolderRole, Headers, MailBackend, Mailbox, MessageBody, MessageSummary, NewAttachment, Outgoing,
-    Repeat, Reply, Respond, Result, Rule, changed_elsewhere, ics_uid, meeting_link, other, timed,
+    Repeat, Reply, Respond, Result, Rule, ShowAs, changed_elsewhere, ics_uid, meeting_link, other, timed,
 };
 
 pub const GRAPH: &str = "https://graph.microsoft.com/v1.0";
@@ -21,7 +21,7 @@ pub const GRAPH: &str = "https://graph.microsoft.com/v1.0";
 const COPIED: &str = "subject,body,location,start,end,isAllDay,recurrence,showAs,sensitivity,importance,categories,\
 isReminderOn,reminderMinutesBeforeStart";
 const EVENT_FIELDS: &str = "id,type,subject,location,start,end,isAllDay,isCancelled,body,organizer,attendees,onlineMeeting,onlineMeetingUrl,\
-isReminderOn,reminderMinutesBeforeStart";
+isReminderOn,reminderMinutesBeforeStart,showAs,sensitivity";
 const FOLDER_FIELDS: &str = "id,displayName,childFolderCount,unreadItemCount,totalItemCount";
 const MESSAGE_FIELDS: &str =
     "id,subject,from,receivedDateTime,bodyPreview,isRead,flag,hasAttachments,toRecipients,ccRecipients,conversationId";
@@ -253,6 +253,10 @@ struct GraphEvent {
     #[serde(default)]
     is_reminder_on: bool,
     reminder_minutes_before_start: Option<i64>,
+    #[serde(default)]
+    show_as: String,
+    #[serde(default)]
+    sensitivity: String,
 }
 
 #[derive(Deserialize)]
@@ -412,6 +416,13 @@ fn event(calendar: &str, event: GraphEvent) -> Option<CalendarEvent> {
         },
         organizer: event.organizer.and_then(|organizer| person(organizer.email_address)),
         attendees: attendees.collect(),
+        show_as: match event.show_as.as_str() {
+            "free" => ShowAs::Free,
+            "tentative" => ShowAs::Tentative,
+            "oof" => ShowAs::Away,
+            _ => ShowAs::Busy,
+        },
+        private: matches!(event.sensitivity.as_str(), "private" | "confidential"),
         join: join.or_else(|| meeting_link([location.as_str(), notes.as_str()])),
         location,
         notes,
@@ -445,6 +456,18 @@ fn event_changes(before: Option<&CalendarEvent>, event: &CalendarEvent, zone: Op
     }
     if changed(|event| (&event.notes, 0, 0, false)) {
         body.insert("body".into(), json!({ "contentType": "text", "content": event.notes }));
+    }
+    if before.is_none_or(|before| before.show_as != event.show_as) {
+        let shown = match event.show_as {
+            ShowAs::Busy => "busy",
+            ShowAs::Free => "free",
+            ShowAs::Tentative => "tentative",
+            ShowAs::Away => "oof",
+        };
+        body.insert("showAs".into(), json!(shown));
+    }
+    if before.is_none_or(|before| before.private != event.private) {
+        body.insert("sensitivity".into(), json!(if event.private { "private" } else { "normal" }));
     }
     if changed(|event| ("", event.start, event.end, event.all_day)) {
         body.insert("isAllDay".into(), json!(event.all_day));
@@ -1514,6 +1537,15 @@ fn replies_setting(reply: &AutoReply) -> Value {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn writes_how_the_time_shows_only_when_changed() {
+        let event = CalendarEvent { show_as: ShowAs::Away, private: true, ..CalendarEvent::default() };
+        let changes = event_changes(None, &event, None);
+        assert_eq!((changes["showAs"].as_str(), changes["sensitivity"].as_str()), (Some("oof"), Some("private")));
+        let same = event_changes(Some(&event), &CalendarEvent { title: "x".into(), ..event.clone() }, None);
+        assert!(same.get("showAs").is_none() && same.get("sensitivity").is_none(), "{same}");
+    }
 
     #[test]
     fn automatic_replies_go_both_ways() {

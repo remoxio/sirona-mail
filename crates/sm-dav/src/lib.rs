@@ -5,10 +5,10 @@ use calcard::common::PartialDateTime;
 use calcard::common::timezone::Tz;
 use calcard::icalendar::dates::TimeOrDelta;
 use calcard::icalendar::{
-    ICalendar, ICalendarAction, ICalendarComponent, ICalendarComponentType, ICalendarDay, ICalendarDuration,
-    ICalendarEntry, ICalendarFrequency, ICalendarMethod, ICalendarParameter, ICalendarParameterName,
-    ICalendarParameterValue, ICalendarParticipationStatus, ICalendarProperty, ICalendarRecurrenceRule, ICalendarValue,
-    ICalendarValueType, ICalendarWeekday,
+    ICalendar, ICalendarAction, ICalendarClassification, ICalendarComponent, ICalendarComponentType, ICalendarDay,
+    ICalendarDuration, ICalendarEntry, ICalendarFrequency, ICalendarMethod, ICalendarParameter, ICalendarParameterName,
+    ICalendarParameterValue, ICalendarParticipationStatus, ICalendarProperty, ICalendarRecurrenceRule,
+    ICalendarTransparency, ICalendarValue, ICalendarValueType, ICalendarWeekday,
 };
 use calcard::vcard::{VCard, VCardProperty};
 use chrono::{DateTime, Local, NaiveDateTime, TimeZone};
@@ -18,7 +18,7 @@ use roxmltree::{Document, Node};
 use serde::Deserialize;
 use sm_core::{
     Attendee, Calendar, CalendarBackend, CalendarEvent, Contact, ContactBackend, Error, Mailbox, Repeat, Reply, Result,
-    changed_elsewhere, meeting_link, other,
+    ShowAs, changed_elsewhere, meeting_link, other,
 };
 
 const DAV: &str = "DAV:";
@@ -518,6 +518,21 @@ fn expand(
             let join = links.iter().find(|link| link.starts_with("https://")).map(|link| link.to_string());
             let url = text(ICalendarProperty::Url);
             let reminder = reminder(ical, component, from);
+            let transparent = matches!(
+                value(ICalendarProperty::Transp),
+                Some(ICalendarValue::Transparency(ICalendarTransparency::Transparent))
+            );
+            let show_as = match text(ICalendarProperty::Other(BUSY_STATUS.into())).to_ascii_uppercase().as_str() {
+                "OOF" => ShowAs::Away,
+                "TENTATIVE" => ShowAs::Tentative,
+                "FREE" => ShowAs::Free,
+                _ if transparent => ShowAs::Free,
+                _ => ShowAs::Busy,
+            };
+            let private = matches!(
+                value(ICalendarProperty::Class),
+                Some(ICalendarValue::Classification(ICalendarClassification::Private | ICalendarClassification::Confidential))
+            );
             Some(CalendarEvent {
                 id,
                 calendar: calendar.into(),
@@ -535,6 +550,8 @@ fn expand(
                 location,
                 notes,
                 reminder,
+                show_as,
+                private,
                 version: etag.into(),
             })
         })
@@ -641,7 +658,37 @@ fn bump(ical: &mut ICalendar) {
 }
 
 // The texts that differ from `before`; all of them for a new event.
+// Outlook's own: TRANSP knows only busy or free.
+const BUSY_STATUS: &str = "X-MICROSOFT-CDO-BUSYSTATUS";
+
 fn write_texts(component: &mut ICalendarComponent, before: Option<&CalendarEvent>, event: &CalendarEvent) {
+    if before.is_none_or(|before| before.show_as != event.show_as) {
+        let transparency = match event.show_as {
+            ShowAs::Free => ICalendarTransparency::Transparent,
+            _ => ICalendarTransparency::Opaque,
+        };
+        let transp = entry(ICalendarProperty::Transp, Vec::new(), ICalendarValue::Transparency(transparency));
+        replace(component, &[ICalendarProperty::Transp], [transp]);
+        let status = match event.show_as {
+            ShowAs::Busy => None,
+            ShowAs::Free => Some("FREE"),
+            ShowAs::Tentative => Some("TENTATIVE"),
+            ShowAs::Away => Some("OOF"),
+        };
+        let status = status
+            .map(|status| entry(ICalendarProperty::Other(BUSY_STATUS.into()), Vec::new(), status.to_string().into()));
+        replace(component, &[ICalendarProperty::Other(BUSY_STATUS.into())], status);
+    }
+    if before.is_none_or(|before| before.private != event.private) {
+        let class = event.private.then(|| {
+            entry(
+                ICalendarProperty::Class,
+                Vec::new(),
+                ICalendarValue::Classification(ICalendarClassification::Private),
+            )
+        });
+        replace(component, &[ICalendarProperty::Class], class);
+    }
     let changed = |field: fn(&CalendarEvent) -> &String| before.is_none_or(|before| field(before) != field(event));
     // A title stays even when empty; an empty place or note goes.
     let kept =
@@ -1454,6 +1501,25 @@ mod tests {
         let back = file_events(&text);
         let fields = |event: &CalendarEvent| (event.title.clone(), event.start, event.end, event.all_day, event.repeat);
         assert_eq!(back.iter().map(fields).collect::<Vec<_>>(), events.iter().map(fields).collect::<Vec<_>>());
+    }
+
+    #[test]
+    fn keeps_how_the_time_shows_and_privacy() {
+        for show_as in ShowAs::ALL {
+            let event = CalendarEvent {
+                title: "Out".into(),
+                start: 1_800_000_000,
+                end: 1_800_003_600,
+                show_as,
+                private: true,
+                ..CalendarEvent::default()
+            };
+            let text = file_text(std::slice::from_ref(&event)).unwrap();
+            let back = &file_events(&text)[0];
+            assert_eq!((back.show_as, back.private), (show_as, true), "{text}");
+        }
+        let plain = file_events(DAILY_AND_DAY);
+        assert_eq!((plain[0].show_as, plain[0].private), (ShowAs::Busy, false));
     }
 
     const DAILY_AND_DAY: &str = "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:test\r\n\

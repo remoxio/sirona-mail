@@ -86,7 +86,7 @@ What other mail, calendar and contacts apps do, and where Sirona Mail stands. Th
 | Free/busy and finding a time | OL, GM, EM | — | P2 |
 | Online meeting link and a Join button (Teams, Meet, Zoom, Jitsi) | OL, GM, FX | Done (Join; Add meeting link puts a new Jitsi room in the place; Teams and Meet links come from their own apps) | P2 |
 | Time zone per event; a second time zone | OL, GM, AP, TB | — | P2 |
-| Busy / free / away; private events | OL, GM | — | P2 |
+| Busy / free / away; private events | OL, GM | Done (Show as Busy, Free, Tentative or Away, and Private, in the event; CalDAV TRANSP, CLASS and Outlook's status; Graph showAs and sensitivity) | P2 |
 | Birthdays from contacts | OL, GM, AP | — | P3 |
 | Week numbers, first day of week, working hours | all | Done (Settings › Calendar: Monday, Sunday or Saturday first, and working hours; the rest and weekends are shaded; ISO week number in the corner) | P2 |
 | Natural language ("lunch with Ana Friday 1pm") | FX | — | P3 |

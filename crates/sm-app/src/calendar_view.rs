@@ -11,7 +11,7 @@ use gpui_kit::component::tooltip::Tooltip;
 use gpui_kit::component::{ActiveTheme, Icon, Selectable, Sizable, StyledExt, h_flex, v_flex};
 use gpui_kit::prelude::FluentBuilder;
 use gpui_kit::*;
-use sm_core::{Calendar, CalendarEvent, Reply};
+use sm_core::{Calendar, CalendarEvent, Reply, ShowAs};
 use sm_engine::{Command, SUBSCRIBED};
 
 use crate::calendar_dialog::Adding;
@@ -466,12 +466,21 @@ impl MailWindow {
             .overflow_hidden()
             .px_1()
             .rounded(px(4.))
-            .bg(color.opacity(0.22))
+            .bg(color.opacity(match event.show_as {
+                ShowAs::Free => 0.06,
+                ShowAs::Tentative => 0.12,
+                _ => 0.22,
+            }))
             .border_l_2()
             .border_color(color)
             .text_xs()
             .cursor_pointer()
-            .child(div().font_semibold().truncate().child(event.title.clone()))
+            .child(
+                h_flex()
+                    .gap_1()
+                    .when(event.private, |title| title.child(Icon::new(IconName::Lock).xsmall().text_color(muted)))
+                    .child(div().min_w_0().font_semibold().truncate().child(event.title.clone())),
+            )
             .when(height > 32., |chip| chip.child(div().truncate().text_color(muted).child(detail.join(" · "))))
             .when(editable && !event.all_day, |chip| {
                 let edge = div()

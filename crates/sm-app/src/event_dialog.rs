@@ -15,7 +15,7 @@ use gpui_kit::prelude::FluentBuilder;
 use gpui_kit::*;
 use gpui_look::dialogs::window::{self as dialog_window, Acting, Choice, Style};
 use gpui_look::dialogs::{Role, responses};
-use sm_core::{Calendar, CalendarEvent, Repeat};
+use sm_core::{Calendar, CalendarEvent, Repeat, ShowAs};
 use sm_engine::Command;
 
 use crate::MailWindow;
@@ -208,6 +208,8 @@ pub struct EventDialog {
     // None for one event of a series: it keeps the series' rule.
     repeat: Option<(Vec<Repeat>, Picker)>,
     reminder: (Vec<Option<i64>>, Picker),
+    show_as: Picker,
+    private: bool,
     all_day: bool,
     start_day: Entity<DatePickerState>,
     start_time: Entity<TimeFieldState>,
@@ -296,6 +298,10 @@ impl EventDialog {
         let chosen = offered.iter().position(|(minutes, _)| *minutes == event.reminder).unwrap_or(0);
         let (offered, names): (Vec<Option<i64>>, Vec<SharedString>) = offered.into_iter().unzip();
         let reminder = (offered, cx.new(|cx| SelectState::new(names, Some(IndexPath::new(chosen)), window, cx)));
+        let shown_as = ShowAs::ALL.map(|show_as| SharedString::from(show_as.name())).to_vec();
+        let chosen = ShowAs::ALL.iter().position(|show_as| *show_as == event.show_as).unwrap_or(0);
+        let show_as = cx.new(|cx| SelectState::new(shown_as, Some(IndexPath::new(chosen)), window, cx));
+        let private = event.private;
         let text = |value: &str, window: &mut Window, cx: &mut Context<Self>| {
             let value = value.to_string();
             cx.new(|cx| InputState::new(window, cx).default_value(value))
@@ -326,6 +332,8 @@ impl EventDialog {
             calendar,
             repeat,
             reminder,
+            show_as,
+            private,
             start_day,
             start_time,
             end_day,
@@ -402,6 +410,12 @@ impl EventDialog {
                 let chosen = select.read(cx).selected_index(cx).map_or(0, |index| index.row);
                 offered.get(chosen).copied().unwrap_or(self.event.reminder)
             },
+            show_as: self
+                .show_as
+                .read(cx)
+                .selected_index(cx)
+                .map_or(self.event.show_as, |index| ShowAs::ALL[index.row]),
+            private: self.private,
             ..self.event.clone()
         };
         if self.before.as_ref() != Some(&event) {
@@ -465,6 +479,17 @@ impl Render for EventDialog {
                 self.repeat.as_ref().map(|(_, select)| row("Repeat", div().w(px(180.)).child(Select::new(select)))),
             )
             .child(row("Reminder", div().w(px(180.)).child(Select::new(&self.reminder.1))))
+            .child(row(
+                "Show as",
+                h_flex().gap_4().child(div().w(px(180.)).child(Select::new(&self.show_as))).child(
+                    Checkbox::new("event-private").label("Private").checked(self.private).on_click(cx.listener(
+                        |this, checked: &bool, _, cx| {
+                            this.private = *checked;
+                            cx.notify();
+                        },
+                    )),
+                ),
+            ))
             .child(row(
                 "Place",
                 h_flex().gap_2().child(div().flex_1().min_w_0().child(Input::new(&self.location))).child(

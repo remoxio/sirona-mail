@@ -310,8 +310,34 @@ pub struct CalendarEvent {
     pub join: Option<String>,
     // Minutes before the start; none for no reminder.
     pub reminder: Option<i64>,
+    pub show_as: ShowAs,
+    // Others who see the calendar see only that the time is taken.
+    pub private: bool,
     // The server's version as read, so a change made elsewhere meanwhile is not overwritten.
     pub version: String,
+}
+
+// How the time shows to those looking for a free one.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub enum ShowAs {
+    #[default]
+    Busy,
+    Free,
+    Tentative,
+    Away,
+}
+
+impl ShowAs {
+    pub const ALL: [ShowAs; 4] = [ShowAs::Busy, ShowAs::Free, ShowAs::Tentative, ShowAs::Away];
+
+    pub fn name(self) -> &'static str {
+        match self {
+            ShowAs::Busy => "Busy",
+            ShowAs::Free => "Free",
+            ShowAs::Tentative => "Tentative",
+            ShowAs::Away => "Away",
+        }
+    }
 }
 
 impl CalendarEvent {
