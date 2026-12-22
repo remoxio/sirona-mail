@@ -340,6 +340,25 @@ impl MailWindow {
                             this.edit_contact(account, None, Contact::default(), window, cx)
                         })),
                 )
+                .child(divider())
+                .child(
+                    Button::new("import-contacts")
+                        .ghost()
+                        .small()
+                        .icon(IconName::FolderOpen)
+                        .label("Import…")
+                        .tooltip("Add the people in a .vcf file")
+                        .on_click(cx.listener(|this, _, window, cx| this.contacts_file(false, window, cx))),
+                )
+                .child(
+                    Button::new("export-contacts")
+                        .ghost()
+                        .small()
+                        .icon(IconName::Download)
+                        .label("Export…")
+                        .tooltip("Save everyone to a .vcf file")
+                        .on_click(cx.listener(|this, _, window, cx| this.contacts_file(true, window, cx))),
+                )
             }
             View::Mail => bar
                 .child(

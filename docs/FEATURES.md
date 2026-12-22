@@ -107,7 +107,7 @@ What other mail, calendar and contacts apps do, and where Sirona Mail stands. Th
 | Several address books, shown or hidden | all | — | P2 |
 | Directory search (company address list, LDAP) | OL, TB, EM, AP | — | P2 |
 | Collected addresses (people written to) | TB, GM, AP | — | P2 |
-| Import and export vCard and CSV | all | — | P2 |
+| Import and export vCard and CSV | all | Partly (Contacts › Import… and Export… with .vcf; CSV not yet) | P2 |
 | Merge duplicates | GM, AP, OL | — | P3 |
 | Favourites | OL, AP | — | P3 |
 

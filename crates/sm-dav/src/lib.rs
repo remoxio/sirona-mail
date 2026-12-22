@@ -869,6 +869,20 @@ fn contact(id: String, version: String, text: &str) -> Option<Contact> {
     Some(Contact { id, name, organization, emails, phones, version })
 }
 
+// A `.vcf` file's people; groups are left out.
+pub fn file_contacts(text: &str) -> Vec<Contact> {
+    let cards = text.split("BEGIN:VCARD").skip(1);
+    cards.filter_map(|card| contact(String::new(), String::new(), &format!("BEGIN:VCARD{card}"))).collect()
+}
+
+pub fn contacts_text(contacts: &[Contact]) -> String {
+    let uid = |at: usize, contact: &Contact| {
+        let named = contact.id.rsplit('/').next().map(|name| name.trim_end_matches(".vcf")).unwrap_or_default();
+        if named.is_empty() { format!("sironamail-{at}") } else { named.to_string() }
+    };
+    contacts.iter().enumerate().map(|(at, contact)| new_card(&uid(at, contact), contact)).collect()
+}
+
 fn card_text(value: &str) -> String {
     value.trim().replace('\\', "\\\\").replace(',', "\\,").replace(';', "\\;").replace('\n', "\\n")
 }
@@ -1414,6 +1428,22 @@ mod tests {
     <propstat><prop><calendar-color xmlns="http://apple.com/ns/ical/"/><supported-calendar-component-set xmlns="urn:ietf:params:xml:ns:caldav"/></prop><status>HTTP/1.1 404 Not Found</status></propstat>
   </response>
 </multistatus>"##;
+
+    #[test]
+    fn contact_files_go_both_ways() {
+        let ada = Contact {
+            name: "Ada Lovelace".into(),
+            organization: "Engines, Ltd".into(),
+            emails: vec!["ada@example.com".into()],
+            phones: vec!["+36 1 234".into()],
+            ..Contact::default()
+        };
+        let text = contacts_text(&[ada.clone(), Contact { name: "Bob".into(), ..Contact::default() }]);
+        let group = "BEGIN:VCARD\r\nVERSION:4.0\r\nKIND:group\r\nFN:Team\r\nEND:VCARD\r\n";
+        let back = file_contacts(&format!("{text}{group}"));
+        assert_eq!(back.len(), 2, "{text}");
+        assert_eq!(back[0], ada);
+    }
 
     #[test]
     fn calendar_files_go_both_ways() {

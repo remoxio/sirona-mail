@@ -12,6 +12,29 @@ use crate::MailWindow;
 const LABEL: f32 = 100.;
 
 impl MailWindow {
+    pub fn contacts_file(&mut self, export: bool, window: &mut Window, cx: &mut Context<Self>) {
+        let account = self.selected.0;
+        if export {
+            let directory = dirs::document_dir().or_else(dirs::home_dir).unwrap_or_default();
+            let picked = cx.prompt_for_new_path(&directory, Some("contacts.vcf"));
+            cx.spawn_in(window, async move |this, cx| {
+                let Ok(Ok(Some(file))) = picked.await else { return };
+                let _ = this.update(cx, |this, _| this.engine.send(account, Command::ExportContacts(file)));
+            })
+            .detach();
+            return;
+        }
+        let options =
+            PathPromptOptions { files: true, directories: false, multiple: false, prompt: Some("Import".into()) };
+        let picked = cx.prompt_for_paths(options);
+        cx.spawn_in(window, async move |this, cx| {
+            let Ok(Ok(Some(mut files))) = picked.await else { return };
+            let Some(file) = files.pop() else { return };
+            let _ = this.update(cx, |this, _| this.engine.send(account, Command::ImportContacts(file)));
+        })
+        .detach();
+    }
+
     // `before` as read edits it; otherwise a new contact starts from `start`.
     pub fn edit_contact(
         &mut self,

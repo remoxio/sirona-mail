@@ -79,6 +79,9 @@ pub enum Command {
     Contacts,
     // The contact as read (none: a new one) and as it should be.
     SaveContact(Option<Contact>, Contact),
+    // A `.vcf` file.
+    ImportContacts(PathBuf),
+    ExportContacts(PathBuf),
     DeleteContact(Contact),
     Search(String, String),
     // The query in each of these folders.
@@ -147,6 +150,7 @@ pub enum Event {
     Imported(String, Result<usize, String>),
     // What an `.ics` import or export did, to tell.
     CalendarFile(Result<String, String>),
+    ContactsFile(Result<String, String>),
     Rules(Result<Option<Vec<Rule>>, String>),
     RuleChanged(Result<(), String>),
     SecretNeeded(Option<String>),
@@ -219,7 +223,11 @@ impl Handle {
             | Command::ImportEvents(..)
             | Command::ExportEvents(..)
             | Command::AnswerInvitation(..) => self.calendar.as_ref(),
-            Command::Contacts | Command::SaveContact(..) | Command::DeleteContact(_) => self.contacts.as_ref(),
+            Command::Contacts
+            | Command::SaveContact(..)
+            | Command::DeleteContact(_)
+            | Command::ImportContacts(_)
+            | Command::ExportContacts(_) => self.contacts.as_ref(),
             Command::Identities => self.settings.as_ref(),
             // Gmail's filters and vacation are in its API; other servers keep them beside the mail.
             Command::Rules
@@ -466,7 +474,14 @@ impl Engine {
                 | Command::ExportEvents(..)
                 | Command::AnswerInvitation(..)
         );
-        let contacts = matches!(command, Command::Contacts | Command::SaveContact(..) | Command::DeleteContact(_));
+        let contacts = matches!(
+            command,
+            Command::Contacts
+                | Command::SaveContact(..)
+                | Command::DeleteContact(_)
+                | Command::ImportContacts(_)
+                | Command::ExportContacts(_)
+        );
         if !handle.mail && !calendar && !contacts && !matches!(command, Command::Send(..)) {
             return;
         }
@@ -513,7 +528,10 @@ impl Engine {
                     | Command::CheckFeed(..)
                     | Command::ImportEvents(..)
                     | Command::ExportEvents(..) => "this account's calendars are turned off.",
-                    Command::SaveContact(..) | Command::DeleteContact(_) => "this account's contacts are turned off.",
+                    Command::SaveContact(..)
+                    | Command::DeleteContact(_)
+                    | Command::ImportContacts(_)
+                    | Command::ExportContacts(_) => "this account's contacts are turned off.",
                     _ => "Automatic replies are set here only for Gmail.",
                 };
                 match answer(command, reason.into()) {
@@ -987,6 +1005,32 @@ impl<B: ContactBackend + 'static> Worker for Contacts<B> {
                 self.0.delete_contact(&contact).await?;
                 Ok(Event::ContactChanged(Ok(())))
             }
+            Command::ImportContacts(file) => {
+                let text = tokio::fs::read_to_string(&file)
+                    .await
+                    .map_err(|error| sm_core::other(format!("{}: {error}", file.display())))?;
+                let contacts = sm_dav::file_contacts(&text);
+                if contacts.is_empty() {
+                    return Ok(Event::ContactsFile(Err(format!("{} holds no contacts", file.display()))));
+                }
+                for contact in &contacts {
+                    self.0.save_contact(None, contact).await?;
+                }
+                Ok(Event::ContactsFile(Ok(match contacts.len() {
+                    1 => "1 contact was added.".into(),
+                    count => format!("{count} contacts were added."),
+                })))
+            }
+            Command::ExportContacts(file) => {
+                let contacts = self.0.contacts().await?;
+                tokio::fs::write(&file, sm_dav::contacts_text(&contacts))
+                    .await
+                    .map_err(|error| sm_core::other(format!("{}: {error}", file.display())))?;
+                Ok(Event::ContactsFile(Ok(match contacts.len() {
+                    1 => "1 contact was saved.".into(),
+                    count => format!("{count} contacts were saved."),
+                })))
+            }
             command => Err(misrouted(command)),
         }
     }
@@ -1039,6 +1083,7 @@ fn answer(command: &Command, reason: String) -> Option<Event> {
         Command::Rules => Some(Event::Rules(Err(reason))),
         Command::Import(folder, _) => Some(Event::Imported(folder.clone(), Err(reason))),
         Command::ImportEvents(..) | Command::ExportEvents(..) => Some(Event::CalendarFile(Err(reason))),
+        Command::ImportContacts(_) | Command::ExportContacts(_) => Some(Event::ContactsFile(Err(reason))),
         Command::SaveRule(..) | Command::DeleteRule(_) => Some(Event::RuleChanged(Err(reason))),
         Command::SaveEvent(..) | Command::DeleteEvent(..) | Command::SaveCalendar(..) | Command::DeleteCalendar(..) => {
             Some(Event::EventChanged(Err(reason)))
@@ -1088,6 +1133,8 @@ fn stored(store: &Store, address: &str, command: &Command) -> sm_store::Result<O
         | Command::CheckFeed(..)
         | Command::ImportEvents(..)
         | Command::ExportEvents(..)
+        | Command::ImportContacts(_)
+        | Command::ExportContacts(_)
         | Command::AnswerInvitation(..)
         | Command::SetRead(..)
         | Command::Flag(..)

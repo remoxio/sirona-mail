@@ -109,6 +109,14 @@ impl MailWindow {
                 self.attachment_ready((account, folder, id, part), file, window, cx)
             }
             Event::Sent(number, result) => self.sent(account, number, result, window, cx),
+            Event::ContactsFile(result) => {
+                let note = match result {
+                    Ok(done) => Notification::info(done),
+                    Err(reason) => Notification::error(format!("The contacts file was not handled: {reason}")),
+                };
+                window.push_notification(note, cx);
+                self.engine.send(account, Command::Contacts);
+            }
             Event::ContactChanged(result) => {
                 if let Err(reason) = result {
                     window.push_notification(Notification::error(format!("The contact was not changed: {reason}")), cx);

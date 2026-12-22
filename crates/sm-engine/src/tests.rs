@@ -495,3 +495,14 @@ fn exports_a_calendar_to_a_file_and_imports_it_back() {
     engine.send(account, Command::ImportEvents("home".into(), file));
     assert_eq!(events.blocking_recv(), Some((account, Event::CalendarFile(Ok("1 event was added.".into())))));
 }
+
+#[test]
+fn tells_when_contacts_cannot_be_exported() {
+    let file = vault::tests::scratch("engine-vcf").join("contacts.vcf");
+    let (mut engine, mut events) = Engine::new(None, test_vault()).unwrap();
+    let account = engine.add(backends(Some("stuck")), None);
+    engine.send(account, Command::ExportContacts(file.clone()));
+    let refused = Event::ContactsFile(Err("sign-in failed: contacts refused".into()));
+    assert_eq!(events.blocking_recv(), Some((account, refused)));
+    assert!(!file.exists());
+}
