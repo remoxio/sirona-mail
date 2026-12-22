@@ -35,8 +35,8 @@ What other mail, calendar and contacts apps do, and where Sirona Mail stands. Th
 | HTML mail with remote pictures blocked | all | Done | — |
 | Remember "Show pictures" per sender | TB, OL, EM | Done ("Always from sender" on the bar; Settings › Mail lists them with Forget; "@domain" entries match a whole domain, kept in settings.toml) | — |
 | Snooze (mail comes back later) | GM, OL, AP, SP, EM, SH | Done (to a "Snoozed" folder on the server; brought back while the app runs, or at its next start) | — |
-| Send later | GM, OL, AP, SP, EM, SH | — | P2 |
-| Undo send (hold a few seconds) | GM, OL, AP, SP, SH | — | P2 |
+| Send later | GM, OL, AP, SP, EM, SH | Done (composer › Send later: presets or a date and time; waits in Drafts and in outbox.toml, sent while the app runs or at its next start; opening the draft calls it off) | — |
+| Undo send (hold a few seconds) | GM, OL, AP, SP, SH | Done (Settings › Mail: off, 5, 10, 20 or 30 s; Undo opens the message again; held mail goes at quitting) | — |
 | Follow-up flags with a date and reminder | OL, AP | — | P3 |
 | Pin and mute a conversation | OL, GM, SP, AP | — | P3 |
 | Categories / tags in colours | OL, TB, EM, GM (labels) | Partly (Gmail labels, not on rows) | P2 |

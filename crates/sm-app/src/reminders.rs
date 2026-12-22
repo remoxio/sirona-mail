@@ -36,9 +36,9 @@ impl MailWindow {
                 });
             });
         });
-        cx.spawn(async move |this, cx| {
+        cx.spawn_in(window, async move |this, cx| {
             for tick in 0.. {
-                if this.update(cx, |this, cx| this.remind(tick % FETCH_EVERY == 0, cx)).is_err() {
+                if this.update_in(cx, |this, window, cx| this.remind(tick % FETCH_EVERY == 0, window, cx)).is_err() {
                     break;
                 }
                 cx.background_executor().timer(Duration::from_secs(TICK)).await;
@@ -46,8 +46,9 @@ impl MailWindow {
         })
     }
 
-    fn remind(&mut self, fetch: bool, cx: &mut Context<Self>) {
+    fn remind(&mut self, fetch: bool, window: &mut Window, cx: &mut Context<Self>) {
         self.wake_snoozed();
+        self.send_due(window, cx);
         let now = Local::now();
         if fetch {
             self.look_in_bins();

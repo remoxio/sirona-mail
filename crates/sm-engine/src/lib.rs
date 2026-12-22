@@ -136,6 +136,8 @@ pub struct Settings {
     pub blocked_senders: Vec<String>,
     // Trash and Junk mail goes for good after this many days there; 0 keeps it.
     pub empty_after: u32,
+    // Seconds a sent message waits for Undo.
+    pub undo_send: u32,
     // Mail drawn light while the app is dark.
     pub light_mail: bool,
     pub conversations: bool,
@@ -154,6 +156,7 @@ impl Default for Settings {
             picture_senders: Vec::new(),
             blocked_senders: Vec::new(),
             empty_after: 0,
+            undo_send: 5,
             light_mail: false,
             conversations: true,
             sort: Sort::Date,

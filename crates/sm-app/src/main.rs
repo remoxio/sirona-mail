@@ -28,6 +28,7 @@ mod mailto;
 mod message_tabs;
 mod mock;
 mod new_mail;
+mod outbox;
 mod people_view;
 mod profile_view;
 mod receipts;
@@ -37,6 +38,7 @@ mod session;
 mod settings_dialog;
 mod snooze;
 mod spelling;
+mod time_dialog;
 mod unsubscribe;
 mod window_place;
 
@@ -193,6 +195,9 @@ struct MailWindow {
     // Composers by number, as engine answers carry it.
     composers: HashMap<u64, (AnyWindowHandle, WeakEntity<composer::Composer>)>,
     composed: u64,
+    // Mail waiting for Undo or its time, and what is on its way by send number.
+    outbox: sm_core::outbox::Outbox,
+    going: HashMap<u64, i64>,
     profile: Arc<Profile>,
     vault: Arc<Vault>,
     // Receives answers of dialogs opened over other windows.
@@ -487,6 +492,8 @@ impl MailWindow {
             typed_for: 0,
             composers: HashMap::new(),
             composed: 0,
+            outbox: sm_engine::load_state(&profile, outbox::OUTBOX),
+            going: HashMap::new(),
             profile,
             vault,
             home: Main::of(window),
@@ -508,6 +515,7 @@ impl MailWindow {
         let old = std::mem::replace(self, MailWindow::new(start, window, cx));
         (self.composers, self.composed, self.settings_page) = (old.composers, old.composed, old.settings_page);
         self.reminded = old.reminded;
+        (self.outbox, self.going) = (old.outbox, old.going);
         self.answers = old.answers;
         self.pended = old.pended;
         // Moves still waiting for Undo go now, to the new engine by address.

@@ -1,9 +1,12 @@
 use crate::respond::shown;
 use std::path::PathBuf;
 
+use chrono::Local;
+
 use gpui_kit::assets::IconName;
 use gpui_kit::component::button::{Button, ButtonVariants};
 use gpui_kit::component::input::{Input, InputEvent, InputState, Position, Textarea, TextareaState};
+use gpui_kit::component::menu::{DropdownMenu, PopupMenuItem};
 use gpui_kit::component::notification::Notification;
 use gpui_kit::component::select::{Select, SelectEvent, SelectState};
 use gpui_kit::component::{ActiveTheme, Disableable, Icon, IndexPath, Selectable, Sizable, WindowExt, h_flex, v_flex};
@@ -81,6 +84,8 @@ pub struct Composer {
     // A save is on its way; its answer gives the id the next save or the send replaces.
     saving: bool,
     send_after_save: Option<Outgoing>,
+    // Chosen with Send later.
+    later: Option<i64>,
     problem: Option<SharedString>,
     _subscriptions: Vec<Subscription>,
 }
@@ -169,7 +174,10 @@ impl MailWindow {
         cx: &mut Context<Self>,
     ) {
         match self.composers.get(&number).and_then(|(_, composer)| composer.upgrade()) {
-            Some(composer) => composer.update(cx, |composer, cx| composer.draft_saved(result, cx)),
+            // Deferred: the composer may hand the message back to this window.
+            Some(composer) => {
+                App::defer(cx, move |cx| composer.update(cx, |composer, cx| composer.draft_saved(result, cx)))
+            }
             None if result.is_err() => {
                 let reason = result.err().unwrap_or_default();
                 window.push_notification(Notification::error(format!("The draft was not saved: {reason}")), cx);
@@ -187,6 +195,8 @@ impl MailWindow {
     // Takes a saved draft up again; sending or saving replaces it.
     pub fn edit_draft(&mut self, folder: &str, message: &MessageSummary, window: &mut Window, cx: &mut Context<Self>) {
         let Some(body) = self.bodies.get(&(self.selected.0, folder.to_string(), message.id.clone())) else { return };
+        let body = body.clone();
+        self.unschedule(&message.id, window, cx);
         let text = body.html.as_deref().map_or_else(|| body.text.clone(), mail_parser::decoders::html::html_to_text);
         let draft = Draft {
             to: body.headers.to.clone(),
@@ -197,6 +207,8 @@ impl MailWindow {
             original: None,
             came_to: body.headers.from.first().map(|from| from.address.clone()),
             draft: Some(message.id.clone()),
+            signed: true,
+            ..Draft::default()
         };
         self.compose(Some(draft), window, cx);
     }
@@ -224,6 +236,9 @@ impl MailWindow {
         window: &mut Window,
         cx: &mut Context<Self>,
     ) {
+        if self.outbox_sent(number, &result, window, cx) && result.is_err() {
+            return;
+        }
         let reason = match result {
             Ok(note) => {
                 if let Some((handle, _)) = self.composers.remove(&number) {
@@ -261,7 +276,7 @@ impl Composer {
         // From whom, and to whom it may go.
         (identities, people): (Vec<(String, Identity)>, Vec<Mailbox>),
         appearance: Appearance,
-        draft: Option<Draft>,
+        mut draft: Option<Draft>,
         window: &mut Window,
         cx: &mut Context<Self>,
     ) -> Self {
@@ -282,7 +297,7 @@ impl Composer {
         let (account, identity) = identities[chosen].clone();
         let (from, mut signature) = (mailbox(&identity), signed(&identity.signature));
         // A saved draft has its signature already.
-        if draft.as_ref().is_some_and(|draft| draft.draft.is_some()) {
+        if draft.as_ref().is_some_and(|draft| draft.signed) {
             signature.clear();
         }
         let (written, quote) =
@@ -293,7 +308,7 @@ impl Composer {
         }
         if let Some(draft) = &draft {
             let list = |list: &[Mailbox]| list.iter().map(shown).collect::<Vec<_>>().join(", ");
-            let filled = [list(&draft.to), list(&draft.cc)];
+            let filled = [list(&draft.to), list(&draft.cc), list(&draft.bcc)];
             for (input, value) in recipients.iter().zip(filled) {
                 input.update(cx, |input, cx| input.set_value(value, window, cx));
             }
@@ -348,6 +363,10 @@ impl Composer {
             composer.update(cx, |composer, cx| composer.may_close(window, cx)).unwrap_or(true)
         });
         let draft_id = draft.as_ref().and_then(|draft| draft.draft.clone());
+        let (bcc, receipt, files) = draft
+            .as_mut()
+            .map(|draft| (!draft.bcc.is_empty(), draft.receipt, std::mem::take(&mut draft.files)))
+            .unwrap_or_default();
         let (original, forwarded) = match draft.and_then(|draft| draft.original) {
             Some(original) => (Some(original.clone()), original.attachments),
             None => (None, Vec::new()),
@@ -386,6 +405,7 @@ impl Composer {
             saved: String::new(),
             saving: false,
             send_after_save: None,
+            later: None,
             _autosave: cx.spawn(async move |this, cx| {
                 loop {
                     cx.background_executor().timer(std::time::Duration::from_secs(AUTOSAVE)).await;
@@ -397,6 +417,8 @@ impl Composer {
             problem: None,
             _subscriptions: subscriptions,
         };
+        (composer.bcc, composer.receipt) = (bcc, receipt);
+        composer.attach(files, cx);
         composer.untouched = composer.snapshot(cx);
         composer.saved = composer.untouched.clone();
         composer
@@ -583,6 +605,10 @@ impl Composer {
             Err(reason) => {
                 self.saved.clear();
                 self.problem = Some(format!("The draft was not saved: {reason}").into());
+                // Not kept in Drafts, it is not sent later either.
+                if self.later.is_some() {
+                    (self.send_after_save, self.sending) = (None, false);
+                }
             }
         }
         if let Some(mut message) = self.send_after_save.take() {
@@ -606,6 +632,16 @@ impl Composer {
     }
 
     fn send(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        self.later = None;
+        self.send_checked(window, cx);
+    }
+
+    fn send_later(&mut self, at: i64, window: &mut Window, cx: &mut Context<Self>) {
+        self.later = Some(at);
+        self.send_checked(window, cx);
+    }
+
+    fn send_checked(&mut self, window: &mut Window, cx: &mut Context<Self>) {
         if self.sending {
             return;
         }
@@ -645,12 +681,28 @@ impl Composer {
     }
 
     fn hand_over(&mut self, message: Outgoing, cx: &mut Context<Self>) {
-        if self.saving {
-            self.send_after_save = Some(message);
+        // Sent later, it waits in Drafts on the server, where opening it calls it off.
+        let unsaved = self.later.is_some() && (self.draft.is_none() || self.snapshot(cx) != self.saved);
+        if self.saving || unsaved {
+            if !self.saving {
+                self.saved = self.snapshot(cx);
+                self.saving = self.to_account(cx, Command::SaveDraft(self.number, message.clone()));
+            }
+            self.send_after_save = self.saving.then_some(message);
+            self.sending = self.saving;
+            return cx.notify();
+        }
+        let (address, number, later) = (self.account.clone(), self.number, self.later);
+        let held =
+            self.mail.read_with(cx, |mail, _| (mail.settings.undo_send > 0 || later.is_some()).then_some(mail.home));
+        if let Ok(Some(home)) = held {
+            let mail = self.mail.clone();
+            home.run(cx, move |window, cx| {
+                let _ = mail.update(cx, |mail, cx| mail.hold((number, address), message, later, window, cx));
+            });
             self.sending = true;
             return cx.notify();
         }
-        let (address, number) = (self.account.clone(), self.number);
         let handed = self.mail.update(cx, |mail, _| {
             let account = mail.account_of(&address)?;
             mail.engine.send(account, Command::Send(number, message));
@@ -793,6 +845,7 @@ impl Render for Composer {
                     .tooltip_with_action("Send", &SendMail, Some("Composer"))
                     .on_click(cx.listener(|composer, _, window, cx| composer.send(window, cx))),
             )
+            .child(self.later_button(sending, cx))
             .child(
                 Button::new("attach")
                     .ghost()
@@ -852,6 +905,34 @@ impl Render for Composer {
                     .px_1()
                     .child(Textarea::new(&self.body).appearance(false).disabled(sending).h(relative(1.))),
             )
+    }
+}
+
+impl Composer {
+    fn later_button(&self, sending: bool, cx: &mut Context<Self>) -> impl IntoElement {
+        let composer = cx.weak_entity();
+        Button::new("send-later")
+            .ghost()
+            .small()
+            .icon(IconName::Clock)
+            .label("Send later")
+            .disabled(sending)
+            .dropdown_menu(move |mut menu, _, _| {
+                for (name, at) in sm_core::snooze::presets(Local::now()) {
+                    let composer = composer.clone();
+                    let label = format!("{name}  ·  {}", at.format("%a %-d %b, %H:%M"));
+                    menu = menu.item(PopupMenuItem::new(label).on_click(move |_, window, cx| {
+                        let _ = composer.update(cx, |this, cx| this.send_later(at.timestamp(), window, cx));
+                    }));
+                }
+                let composer = composer.clone();
+                menu.separator().item(PopupMenuItem::new("Choose a date and time…").on_click(move |_, window, cx| {
+                    let composer = composer.clone();
+                    crate::time_dialog::pick("Send at", "Send later", window, cx, move |at, window, cx| {
+                        let _ = composer.update(cx, |this, cx| this.send_later(at, window, cx));
+                    });
+                }))
+            })
     }
 }
 

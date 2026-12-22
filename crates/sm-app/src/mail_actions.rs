@@ -354,11 +354,13 @@ impl MailWindow {
 
     // Moves still waiting reach the server before the window goes.
     pub fn may_quit(&mut self, window: &mut Window, cx: &mut Context<Self>) -> bool {
-        if self.pending.is_empty() || self.quitting {
+        let held = self.outbox.mail.iter().any(|kept| !kept.later);
+        if (self.pending.is_empty() && !held) || self.quitting {
             self.save_session();
             return true;
         }
         self.quitting = true;
+        self.send_held(window, cx);
         let waiting: Vec<u64> = self.pending.iter().map(|pending| pending.number).collect();
         for number in waiting {
             self.commit(number);

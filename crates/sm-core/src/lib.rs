@@ -16,6 +16,7 @@ pub mod import;
 pub mod links;
 pub mod list_filter;
 pub mod mime;
+pub mod outbox;
 pub mod respond;
 pub mod rules;
 pub mod search;
@@ -121,14 +122,14 @@ pub struct Headers {
     pub receipt_to: String,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq)]
+#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
 pub enum Respond {
     Reply,
     ReplyAll,
     Forward,
 }
 
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct Original {
     pub respond: Respond,
     pub folder: String,
@@ -145,7 +146,7 @@ impl MessageBody {
     }
 }
 
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct Attachment {
     // IMAP section ("2.1") or Graph attachment id.
     pub id: String,
@@ -154,7 +155,7 @@ pub struct Attachment {
     pub size: u64,
 }
 
-#[derive(Clone, Debug, Default, PartialEq)]
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 pub struct Mailbox {
     pub name: String,
     pub address: String,
@@ -194,7 +195,8 @@ pub fn parse_addresses(text: &str) -> std::result::Result<Vec<Mailbox>, String> 
 }
 
 // Files are read at send time.
-#[derive(Clone, Debug, Default, PartialEq)]
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct Outgoing {
     pub from: Mailbox,
     pub to: Vec<Mailbox>,

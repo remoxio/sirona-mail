@@ -214,8 +214,20 @@ impl SettingsDialog {
                 .text_color(cx.theme().muted_foreground)
                 .child("Counted from when this app first saw it there, while the app runs."),
         );
-        let mut groups =
-            vec![group("Marking as read", mark_read), group("Pictures", pictures), group("Trash and Junk", empty)];
+        let choices = sm_core::outbox::UNDO_CHOICES;
+        let undo = RadioGroup::horizontal("undo-send")
+            .children(choices.map(|seconds| if seconds == 0 { "Off".to_string() } else { format!("{seconds} s") }))
+            .selected_index(choices.iter().position(|seconds| *seconds == self.draft.undo_send))
+            .on_click(cx.listener(move |this, at: &usize, _, cx| {
+                this.draft.undo_send = choices[*at];
+                cx.notify();
+            }));
+        let mut groups = vec![
+            group("Marking as read", mark_read),
+            group("Pictures", pictures),
+            group("Undo send", undo),
+            group("Trash and Junk", empty),
+        ];
         groups.extend(blocked.map(|blocked| group("Blocked senders", blocked)));
         groups
     }

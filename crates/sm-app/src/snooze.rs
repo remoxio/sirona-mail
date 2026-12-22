@@ -1,21 +1,16 @@
 // Snooze: mail waits in a "Snoozed" folder on the server; this app moves it back on time.
-use chrono::{DateTime, Local, NaiveDate, NaiveTime, TimeZone};
+use chrono::{DateTime, Local, TimeZone};
 use gpui_kit::assets::IconName;
 use gpui_kit::component::button::{Button, ButtonVariants};
-use gpui_kit::component::calendar::{Calendar, CalendarState, Date, Matcher};
 use gpui_kit::component::menu::{DropdownMenu, PopupMenuItem};
 use gpui_kit::component::notification::Notification;
-use gpui_kit::component::time_field::{TimeField, TimeFieldState, TimePrecision};
-use gpui_kit::component::{ActiveTheme, Disableable, Sizable, WindowExt, h_flex, v_flex};
+use gpui_kit::component::{Disableable, Sizable, WindowExt};
 use gpui_kit::*;
-use gpui_look::dialogs::window::{self as dialog_window, Main};
-use gpui_look::dialogs::{Role, responses};
 use sm_core::snooze::{self, FOLDER, Snoozed};
 use sm_core::{FolderChange, MessageSummary};
 use sm_engine::Command;
 
 use crate::MailWindow;
-use crate::event_dialog::{field_time, kit_date, kit_time};
 
 // Waiting for the folder to be made: account, from, ids, until.
 pub type Waiting = (usize, String, Vec<String>, i64);
@@ -155,92 +150,8 @@ impl MailWindow {
 
     fn pick_snooze(&mut self, parent: &mut Window, cx: &mut Context<Self>) {
         let mail = cx.weak_entity();
-        let build =
-            move |main, window: &mut Window, cx: &mut App| cx.new(|cx| SnoozeDialog::new(mail, main, window, cx));
-        let done = |view: &Entity<SnoozeDialog>, window: &mut Window, cx: &mut App| {
-            view.update(cx, |this, cx| this.snooze(window, cx));
-            false
-        };
-        dialog_window::show("Snooze until".into(), size(px(320.), px(420.)), parent, cx, build, done);
-    }
-}
-
-struct SnoozeDialog {
-    mail: WeakEntity<MailWindow>,
-    main: Option<Main>,
-    day: Entity<CalendarState>,
-    time: Entity<TimeFieldState>,
-    problem: Option<SharedString>,
-}
-
-impl SnoozeDialog {
-    fn new(mail: WeakEntity<MailWindow>, main: Option<Main>, window: &mut Window, cx: &mut Context<Self>) -> Self {
-        let today = Local::now().date_naive();
-        let day = cx.new(|cx| {
-            let first = kit_date(today);
-            let mut calendar =
-                CalendarState::new(window, cx).disabled_matcher(Matcher::custom(move |day| *day < first));
-            calendar.set_date(Date::Single(Some(kit_date(today.succ_opt().unwrap_or(today)))), window, cx);
-            calendar
-        });
-        let time = cx.new(|cx| {
-            let mut field = TimeFieldState::new(window, cx).precision(TimePrecision::Minute);
-            field.set_time(kit_time(NaiveTime::from_hms_opt(8, 0, 0).unwrap_or_default()), window, cx);
-            field
-        });
-        Self { mail, main, day, time, problem: None }
-    }
-
-    fn snooze(&mut self, window: &mut Window, cx: &mut Context<Self>) {
-        let day = match self.day.read(cx).date() {
-            Date::Single(Some(day)) => NaiveDate::from_ymd_opt(day.year().into(), day.month() as u32, day.day() as u32),
-            _ => None,
-        };
-        let at = day.map(|day| day.and_time(field_time(&self.time, cx)));
-        let until = at.and_then(|at| Local.from_local_datetime(&at).earliest()).map(|at| at.timestamp());
-        let Some(until) = until.filter(|until| *until > Local::now().timestamp()) else {
-            self.problem = Some("Pick a time that is still ahead.".into());
-            return cx.notify();
-        };
-        let mail = self.mail.clone();
-        dialog_window::close(window, cx);
-        dialog_window::answer(self.main, window, cx, move |window, cx| {
+        crate::time_dialog::pick("Snooze until", "Snooze", parent, cx, move |until, window, cx| {
             let _ = mail.update(cx, |this, cx| this.snooze(until, window, cx));
         });
-    }
-}
-
-impl Render for SnoozeDialog {
-    fn render(&mut self, _: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
-        v_flex()
-            .size_full()
-            .p_4()
-            .gap_3()
-            .text_sm()
-            .child(Calendar::new(&self.day).first_day_of_week(jiff::civil::Weekday::Monday))
-            .child(h_flex().gap_2().child("At").child(div().w(px(90.)).child(TimeField::new(&self.time))))
-            .children(self.problem.clone().map(|problem| div().text_color(cx.theme().danger).child(problem)))
-            .child(div().flex_1())
-            .child(responses(
-                cx,
-                [
-                    (
-                        Role::Main,
-                        Button::new("snooze-ok")
-                            .primary()
-                            .label("Snooze")
-                            .min_w(px(80.))
-                            .on_click(cx.listener(|this, _, window, cx| this.snooze(window, cx))),
-                    ),
-                    (
-                        Role::Dismiss,
-                        Button::new("snooze-cancel")
-                            .outline()
-                            .label("Cancel")
-                            .min_w(px(80.))
-                            .on_click(|_, window, cx| dialog_window::close(window, cx)),
-                    ),
-                ],
-            ))
     }
 }

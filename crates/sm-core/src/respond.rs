@@ -10,6 +10,7 @@ pub fn shown(mailbox: &Mailbox) -> String {
     }
 }
 
+#[derive(Default)]
 pub struct Draft {
     pub to: Vec<Mailbox>,
     pub cc: Vec<Mailbox>,
@@ -22,6 +23,11 @@ pub struct Draft {
     pub came_to: Option<String>,
     // A saved draft taken up again: its id in Drafts.
     pub draft: Option<String>,
+    // A message taken back: what the fields above cannot hold, and its signature is in the text.
+    pub bcc: Vec<Mailbox>,
+    pub files: Vec<std::path::PathBuf>,
+    pub receipt: bool,
+    pub signed: bool,
 }
 
 // Each address once, none in `skip`, which grows with them.
@@ -108,7 +114,7 @@ pub fn draft(respond: Respond, folder: &str, message: &MessageSummary, body: &Me
         references: headers.references.clone(),
         attachments: if respond == Respond::Forward { body.attachments.clone() } else { Vec::new() },
     };
-    Draft { to, cc, subject, text: String::new(), quote, original: Some(original), came_to, draft: None }
+    Draft { to, cc, subject, quote, original: Some(original), came_to, ..Draft::default() }
 }
 
 // "%C3%A1" → "á"; a malformed escape stays as written.
@@ -142,16 +148,7 @@ fn people(list: &str) -> Vec<Mailbox> {
 pub fn mailto(link: &str) -> Option<Draft> {
     let rest = link.get(..7).filter(|scheme| scheme.eq_ignore_ascii_case("mailto:")).map(|_| &link[7..])?;
     let (to, query) = rest.split_once('?').unwrap_or((rest, ""));
-    let mut draft = Draft {
-        to: people(to),
-        cc: Vec::new(),
-        subject: String::new(),
-        text: String::new(),
-        quote: String::new(),
-        original: None,
-        came_to: None,
-        draft: None,
-    };
+    let mut draft = Draft { to: people(to), ..Draft::default() };
     for pair in query.split('&') {
         let (name, value) = pair.split_once('=').unwrap_or((pair, ""));
         match name.to_ascii_lowercase().as_str() {
