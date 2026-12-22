@@ -216,6 +216,8 @@ pub enum Command {
     AnswerInvitation(String, Option<Reply>, Mailbox),
     Contacts,
     Search(String, String),
+    // The query in each of these folders.
+    SearchFolders(Vec<String>, String),
     SetRead(String, String, bool),
     Flag(String, Vec<String>, bool),
     Move(String, Vec<String>, String),
@@ -249,6 +251,8 @@ pub enum Event {
     Answered(String, Option<Reply>, Result<bool, String>),
     Contacts(Vec<Contact>),
     Found(String, String, Vec<MessageSummary>),
+    // The query and what each folder had.
+    FoundIn(String, Vec<(String, MessageSummary)>),
     Read(String, String, bool),
     Flagged(String, Vec<String>, bool),
     // Moved or deleted out of the folder.
@@ -312,8 +316,10 @@ struct Handle {
 impl Handle {
     fn queue(&self, command: &Command) -> Option<&UnboundedSender<Input>> {
         match command {
-            // Downloads run here, not ahead of message opens.
-            Command::Refresh | Command::Attachment(..) | Command::ChangeFolder(_) => Some(&self.folders),
+            // Downloads and long searches run here, not ahead of message opens.
+            Command::Refresh | Command::Attachment(..) | Command::ChangeFolder(_) | Command::SearchFolders(..) => {
+                Some(&self.folders)
+            }
             Command::Messages(_)
             | Command::Body(..)
             | Command::Search(..)
@@ -790,6 +796,20 @@ impl<B: MailBackend + 'static> Worker for Mail<B> {
                 let found = self.0.search(&folder, &query, LIMIT).await?;
                 Event::Found(folder, query, found)
             }
+            Command::SearchFolders(folders, query) => {
+                // A folder that fails is left out, unless all do.
+                let (mut found, mut failed) = (Vec::new(), None);
+                for folder in &folders {
+                    match self.0.search(folder, &query, LIMIT).await {
+                        Ok(list) => found.extend(list.into_iter().map(|message| (folder.clone(), message))),
+                        Err(error) => failed = Some(error),
+                    }
+                }
+                match failed {
+                    Some(error) if found.is_empty() => return Err(error),
+                    _ => Event::FoundIn(query, found),
+                }
+            }
             Command::SetRead(folder, id, read) => {
                 self.0.set_read(&folder, &id, read).await?;
                 Event::Read(folder, id, read)
@@ -1016,6 +1036,7 @@ fn stored(store: &Store, address: &str, command: &Command) -> sm_store::Result<O
             .map(|(calendars, events)| Event::Calendar(*start, *end, calendars, events)),
         Command::Contacts => store.contacts(address)?.map(Event::Contacts),
         Command::Search(..)
+        | Command::SearchFolders(..)
         | Command::SaveEvent(..)
         | Command::DeleteEvent(..)
         | Command::SaveCalendar(..)
@@ -1297,8 +1318,12 @@ mod tests {
             Ok(MessageBody::plain(format!("body {id}")))
         }
 
-        async fn search(&mut self, _: &str, _: &str, _: u32) -> sm_core::Result<Vec<MessageSummary>> {
-            Ok(Vec::new())
+        async fn search(&mut self, folder: &str, query: &str, _: u32) -> sm_core::Result<Vec<MessageSummary>> {
+            match (folder, query) {
+                ("Spam", _) => Err(Error::Other("no Spam".into())),
+                (_, "plan") => Ok(vec![MessageSummary { id: "7".into(), ..MessageSummary::default() }]),
+                _ => Ok(Vec::new()),
+            }
         }
 
         async fn set_read(&mut self, folder: &str, _: &str, _: bool) -> sm_core::Result<()> {
@@ -1530,6 +1555,12 @@ mod tests {
         assert_eq!(events.blocking_recv(), Some((account, Event::Failed("no Spam".into()))));
         engine.send(account, Command::Search("INBOX".into(), "café".into()));
         assert_eq!(events.blocking_recv(), Some((account, Event::Found("INBOX".into(), "café".into(), Vec::new()))));
+        // A folder that fails leaves the others' results.
+        engine.send(account, Command::SearchFolders(vec!["Spam".into(), "INBOX".into()], "plan".into()));
+        let found = vec![("INBOX".to_string(), MessageSummary { id: "7".into(), ..MessageSummary::default() })];
+        assert_eq!(events.blocking_recv(), Some((account, Event::FoundIn("plan".into(), found))));
+        engine.send(account, Command::SearchFolders(vec!["Spam".into()], "plan".into()));
+        assert_eq!(events.blocking_recv(), Some((account, Event::Failed("no Spam".into()))));
         engine.send(account, Command::SetRead("INBOX".into(), "7".into(), true));
         assert_eq!(events.blocking_recv(), Some((account, Event::Read("INBOX".into(), "7".into(), true))));
         engine.send(account, Command::SetRead("Spam".into(), "7".into(), false));

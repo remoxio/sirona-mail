@@ -138,7 +138,7 @@ impl MailWindow {
     }
 
     pub fn open_tab(&mut self, folder: String, message: &MessageSummary, show: bool, cx: &mut Context<Self>) {
-        let listed = self.current().is_some_and(|open| open.id == folder);
+        let listed = !self.wide() && self.current().is_some_and(|open| open.id == folder);
         let pinned = self.tabs.iter().position(|tab| tab.folder == folder && tab.id == message.id);
         // Already open: its tab comes forward.
         if let Some(at) = pinned {

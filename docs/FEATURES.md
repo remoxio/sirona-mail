@@ -23,7 +23,7 @@ What other mail, calendar and contacts apps do, and where Sirona Mail stands. Th
 | Default mail app, `mailto:` links | all | Done on Linux (desktop file; a second launch hands the link over); macOS/Windows registration not yet | P2 |
 | List filters: unread, flagged, with attachments, to me | OL, TB, AP, SP, EM | Done (one at a time; files guessed from multipart/mixed on IMAP) | — |
 | Sorting the list (date, sender, size, subject) | OL, TB, AP, EM | Done (date, sender, subject, either way, for all folders; conversations only newest first; size not yet) | — |
-| Search across all folders and accounts | all | — (open folder only) | P1 |
+| Search across all folders and accounts | all | Done (This folder, All folders, All accounts beside the list title; Gmail by All Mail, others every folder but Junk and Trash, one at a time; results open in tabs) | — |
 | Search fields (from:, to:, has:attachment, dates) | all | Partly (Gmail's own words) | P2 |
 | Offline search (local index) | TB, AP, EM, OL | — (`tantivy` planned) | P2 |
 | Saved searches / smart folders | TB, AP, OL, EM | — | P3 |

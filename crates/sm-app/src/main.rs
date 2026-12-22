@@ -35,6 +35,7 @@ mod respond;
 mod session;
 mod settings_dialog;
 mod spelling;
+mod wide_search;
 mod window_place;
 
 use std::borrow::Cow;
@@ -81,8 +82,8 @@ enum Row<'a> {
     // Its members, how many more are in Sent, and whether it is open.
     Head(&'a [&'a MessageSummary], usize, bool),
     Member,
-    // One's own reply, from the Sent folder of this id.
-    Sent(&'a str),
+    // From another folder or account: one's own reply in a conversation, or a search result.
+    Elsewhere { account: usize, folder: &'a str, member: bool },
 }
 
 enum Status {
@@ -167,6 +168,9 @@ struct MailWindow {
     search: [Entity<InputState>; VIEWS.len()],
     query: [String; VIEWS.len()],
     found: Option<((usize, String, String), Vec<MessageSummary>)>,
+    scope: wide_search::Scope,
+    // A wider search's query and scope, and each account's folders and results as they come.
+    found_wide: Option<((String, wide_search::Scope), wide_search::Results)>,
     typing: Option<Task<()>>,
     settings: Settings,
     marking: Option<Task<()>>,
@@ -453,6 +457,8 @@ impl MailWindow {
             search,
             query: Default::default(),
             found: None,
+            scope: wide_search::Scope::Folder,
+            found_wide: None,
             typing: None,
             settings,
             marking: None,
@@ -677,6 +683,11 @@ impl MailWindow {
             Event::DraftSaved(number, result) => self.draft_saved(account, number, result, window, cx),
             Event::FolderChanged(change, result) => self.folder_changed(account, change, result, window, cx),
             Event::Found(folder, query, messages) => self.found = Some(((account, folder, query), messages)),
+            Event::FoundIn(query, found) => {
+                if let Some((_, by)) = self.found_wide.as_mut().filter(|((wanted, _), _)| *wanted == query) {
+                    by.insert(account, found);
+                }
+            }
             Event::Read(..) | Event::Flagged(..) => {}
             Event::Moved(folder, ids, result) => self.moved(account, folder, ids, result, window, cx),
             Event::Attachment(folder, id, part, file) => {
@@ -821,8 +832,31 @@ impl MailWindow {
         cx.notify();
     }
 
+    // The list shows a search beyond the open folder.
+    pub fn wide(&self) -> bool {
+        !self.query[0].is_empty() && self.scope != wide_search::Scope::Folder
+    }
+
     fn search_mail(&mut self, cx: &mut Context<Self>) {
         let (account, query) = (self.selected.0, self.query[0].clone());
+        if self.scope != wide_search::Scope::Folder {
+            let key = (query.clone(), self.scope);
+            if !query.is_empty() && self.found_wide.as_ref().is_none_or(|(searched, _)| *searched != key) {
+                self.found_wide = Some((key, HashMap::new()));
+                let accounts = match self.scope {
+                    wide_search::Scope::All => {
+                        (0..self.accounts.len()).filter(|at| self.offers(*at, View::Mail)).collect()
+                    }
+                    _ => vec![account],
+                };
+                for at in accounts {
+                    let folders = wide_search::folders(&self.accounts[at].folders);
+                    self.engine.send(at, Command::SearchFolders(folders, query.clone()));
+                }
+            }
+            cx.notify();
+            return;
+        }
         if let Some(folder) = self.current().map(|folder| folder.id.clone())
             && !query.is_empty()
             && self.found.as_ref().is_none_or(|(key, _)| *key != (account, folder.clone(), query.clone()))
@@ -1683,7 +1717,12 @@ impl MailWindow {
         let name = folder.map(|folder| folder.name.clone()).unwrap_or_default();
         let messages = self.listed();
         let query = &self.query[0];
-        let title = if query.is_empty() { name.clone() } else { format!("“{query}” in {name}") };
+        let title = match self.scope {
+            _ if query.is_empty() => name.clone(),
+            wide_search::Scope::Folder => format!("“{query}” in {name}"),
+            wide_search::Scope::Account => format!("“{query}” in all folders"),
+            wide_search::Scope::All => format!("“{query}” in all accounts"),
+        };
         let theme = cx.theme();
         let (border, muted) = (theme.border, theme.muted_foreground);
         let header = h_flex()
@@ -1694,6 +1733,21 @@ impl MailWindow {
             .border_b_1()
             .border_color(border)
             .child(div().flex_1().min_w_0().text_base().font_semibold().truncate().child(title))
+            .when(!query.is_empty(), |header| {
+                let (mail, scope) = (cx.weak_entity(), self.scope);
+                let name = wide_search::SCOPES.iter().find(|(of, _)| *of == scope).map_or("", |(_, name)| *name);
+                header.child(Button::new("scope").ghost().small().label(name).dropdown_menu(move |menu, _, _| {
+                    wide_search::SCOPES.iter().fold(menu, |menu, &(of, name)| {
+                        let mail = mail.clone();
+                        menu.item(PopupMenuItem::new(name).checked(of == scope).on_click(move |_, _, cx| {
+                            let _ = mail.update(cx, |mail, cx| {
+                                mail.scope = of;
+                                mail.search_mail(cx);
+                            });
+                        }))
+                    })
+                }))
+            })
             .child({
                 let (mail, sort, reversed) = (cx.weak_entity(), self.settings.sort, self.settings.sort_reversed);
                 let sorts = [(Sort::Date, "Date"), (Sort::From, "From"), (Sort::Subject, "Subject")];
@@ -1753,6 +1807,9 @@ impl MailWindow {
                 })
             });
         let pane = v_flex().size_full().track_focus(&self.list_focus).key_context("MessageList").child(header);
+        if self.wide() {
+            return pane.child(self.wide_results(cx));
+        }
         let Some(messages) = messages else {
             let text = match (folder, query.is_empty()) {
                 (None, _) => "",
@@ -1865,7 +1922,11 @@ impl MailWindow {
                                         other,
                                         dates::group_and_time(other.date, now).1,
                                         false,
-                                        Row::Sent(sent.as_deref().unwrap_or_default()),
+                                        Row::Elsewhere {
+                                            account: self.selected.0,
+                                            folder: sent.as_deref().unwrap_or_default(),
+                                            member: true,
+                                        },
                                         cx,
                                     );
                                     keys.push(format!("sent-{}", other.id));
@@ -1887,7 +1948,11 @@ impl MailWindow {
                         other,
                         dates::group_and_time(other.date, now).1,
                         false,
-                        Row::Sent(sent.as_deref().unwrap_or_default()),
+                        Row::Elsewhere {
+                            account: self.selected.0,
+                            folder: sent.as_deref().unwrap_or_default(),
+                            member: true,
+                        },
                         cx,
                     );
                     keys.push(format!("sent-{}", other.id));
@@ -1912,6 +1977,37 @@ impl MailWindow {
         pane.child(div().relative().flex_1().min_h_0().child(scrolled).vertical_scrollbar(&self.list_scroll))
     }
 
+    // Every account's results, newest first, each opening in a tab.
+    fn wide_results(&self, cx: &mut Context<Self>) -> AnyElement {
+        let (muted, border) = (cx.theme().muted_foreground, cx.theme().border);
+        let wanted = (self.query[0].clone(), self.scope);
+        let by = self.found_wide.as_ref().filter(|(searched, by)| *searched == wanted && !by.is_empty());
+        let Some((_, by)) = by else {
+            return placeholder(IconName::Search, "Searching…", muted).into_any_element();
+        };
+        let mut rows: Vec<(usize, &str, &MessageSummary)> = by
+            .iter()
+            .flat_map(|(account, list)| list.iter().map(move |(folder, message)| (*account, folder.as_str(), message)))
+            .collect();
+        if rows.is_empty() {
+            return placeholder(IconName::Search, "No results", muted).into_any_element();
+        }
+        rows.sort_by_key(|(_, _, message)| std::cmp::Reverse(message.date));
+        let now = chrono::Local::now();
+        let group = |message: &MessageSummary| dates::group_and_time(message.date, now).0;
+        let mut list = v_flex();
+        for (at, rows) in rows.chunk_by(|a, b| group(a.2) == group(b.2)).enumerate() {
+            let heading = div().px_4().pt_3().pb_1().text_xs().text_color(muted).child(group(rows[0].2));
+            list = list.child(heading.when(at > 0, |heading| heading.border_t_1().border_color(border)));
+            for &(account, folder, message) in rows {
+                let time = dates::group_and_time(message.date, now).1;
+                let kind = Row::Elsewhere { account, folder, member: false };
+                list = list.child(self.message_row(message, time, false, kind, cx));
+            }
+        }
+        div().flex_1().min_h_0().child(list.id("wide-results").size_full().overflow_y_scroll()).into_any_element()
+    }
+
     // Gone rows are inert.
     fn message_row(
         &self,
@@ -1924,16 +2020,17 @@ impl MailWindow {
         let theme = cx.theme();
         let (muted, unread, active, hover) =
             (theme.muted_foreground, theme.primary, theme.list_active, theme.list_hover);
-        let folder = match kind {
-            Row::Sent(sent) => sent.to_string(),
-            _ => self.current().map(|folder| folder.id.clone()).unwrap_or_default(),
+        let (folder, elsewhere) = match kind {
+            Row::Elsewhere { account, folder, .. } => (folder.to_string(), Some(account)),
+            _ => (self.current().map(|folder| folder.id.clone()).unwrap_or_default(), None),
         };
-        let sent = matches!(kind, Row::Sent(_));
-        let picked = !sent && self.selection.contains(&message.id);
+        let outside = elsewhere.is_some();
+        let picked = !outside && self.selection.contains(&message.id);
         let selected = match self.tab.checked_sub(1).and_then(|at| self.tabs.get(at)) {
             _ if matches!(kind, Row::Head(..)) => false,
+            _ if elsewhere.is_some_and(|account| account != self.selected.0) => false,
             Some(tab) => tab.folder == folder && tab.id == message.id,
-            None => picked || (!sent && self.selection.is_empty() && self.message.as_ref() == Some(&message.id)),
+            None => picked || (!outside && self.selection.is_empty() && self.message.as_ref() == Some(&message.id)),
         };
         let id = message.id.clone();
         let (from, unread_row, flagged_row) = match kind {
@@ -1944,13 +2041,13 @@ impl MailWindow {
             ),
             _ => (message.from.clone(), message.unread, message.flagged),
         };
-        let indent = if matches!(kind, Row::Member | Row::Sent(_)) { 16. } else { 0. };
+        let indent = if matches!(kind, Row::Member | Row::Elsewhere { member: true, .. }) { 16. } else { 0. };
         // Two lines, Outlook's: an unread one a dot and a stronger subject.
         let text = theme.foreground;
         let dot = div().absolute().left(px(7. + indent)).top(px(14.)).size(px(6.)).rounded_full().bg(unread);
         let row_id = match kind {
             Row::Head(..) => format!("thread-{id}"),
-            Row::Sent(_) => format!("sent-{id}"),
+            Row::Elsewhere { account, folder, .. } => format!("elsewhere-{account}-{folder}-{id}"),
             _ => format!("message-{id}"),
         };
         let subject = h_flex()
@@ -1967,10 +2064,14 @@ impl MailWindow {
                         .child(div().flex_none().text_xs().text_color(muted).child(count.to_string()))
                 },
             )
-            .when(sent, |line| {
-                let name = folder_tree::with_role(&self.accounts[self.selected.0].folders, FolderRole::Sent)
-                    .map(|sent| sent.name.clone())
-                    .unwrap_or_default();
+            .when_some(elsewhere, |line, account| {
+                let path = folder_tree::path(&self.accounts[account].folders, &folder);
+                let name = path.and_then(|path| folder_tree::folder(&self.accounts, &(account, path)));
+                let name = name.map(|found| found.name.clone()).unwrap_or_else(|| folder.clone());
+                let name = match account == self.selected.0 {
+                    true => name,
+                    false => format!("{} · {name}", self.accounts[account].name),
+                };
                 line.child(div().flex_none().text_xs().italic().text_color(muted).child(name))
             })
             .child(
@@ -2009,10 +2110,12 @@ impl MailWindow {
         if gone {
             return row.into_any_element();
         }
-        if sent {
+        if let Some(account) = elsewhere {
             let message = message.clone();
-            let open =
-                cx.listener(move |this, _: &ClickEvent, _, cx| this.open_tab(folder.clone(), &message, true, cx));
+            let open = cx.listener(move |this, _: &ClickEvent, _, cx| {
+                this.switch(account, cx);
+                this.open_tab(folder.clone(), &message, true, cx)
+            });
             return row.on_click(open).into_any_element();
         }
         // A picked row brings the other picked ones along.
