@@ -47,7 +47,14 @@ impl Render for Shortcuts {
                 .gap_4()
                 .border_b_1()
                 .border_color(border)
-                .child(div().w(px(150.)).flex_none().text_sm().font_family("monospace").child(keys.replace("Mod", modifier)))
+                .child(
+                    div()
+                        .w(px(150.))
+                        .flex_none()
+                        .text_sm()
+                        .font_family("monospace")
+                        .child(keys.replace("Mod", modifier)),
+                )
                 .child(div().text_sm().text_color(muted).child(tr(what)))
         });
         let close = Button::new("keys-close")
