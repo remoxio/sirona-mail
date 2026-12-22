@@ -17,12 +17,12 @@ What other mail, calendar and contacts apps do, and where Sirona Mail stands. Th
 | Choose the From account and alias in the composer | all | Done (other accounts, own aliases, Gmail send-as) | — |
 | Reply from the address the mail came to; mark answered | OL, TB, AP, EM | Done (IMAP `\Answered` / `$Forwarded`; Outlook marks its own; not shown in the list yet) | — |
 | Spell check while writing | all | Partly (Linux Hunspell dictionaries: own language and English; macOS/Windows not yet) | P2 |
-| Conversation view / threads | OL, GM, AP, SP, TB | Done in the list (one folder; IMAP by References, Outlook by `conversationId`; filter menu's Show as conversations); messages stacked in the reading pane not yet | P2 |
+| Conversation view / threads | OL, GM, AP, SP, TB | Done in the list (IMAP by References, else a reply's subject; Outlook by `conversationId`; own replies from Sent shown in it; a click folds it; filter menu's Show as conversations); messages stacked in the reading pane not yet | P2 |
 | Desktop notifications for new mail | all | Done (Inboxes; one summary over three; click opens the message) | — |
 | Unread count on the dock / taskbar icon | all | Done on Linux (Unity launcher entry: KDE, GNOME docks); macOS/Windows not yet | P2 |
 | Default mail app, `mailto:` links | all | Done on Linux (desktop file; a second launch hands the link over); macOS/Windows registration not yet | P2 |
 | List filters: unread, flagged, with attachments, to me | OL, TB, AP, SP, EM | Done (one at a time; files guessed from multipart/mixed on IMAP) | — |
-| Sorting the list (date, sender, size, subject) | OL, TB, AP, EM | — | P2 |
+| Sorting the list (date, sender, size, subject) | OL, TB, AP, EM | Done (date, sender, subject, either way, for all folders; conversations only newest first; size not yet) | — |
 | Search across all folders and accounts | all | — (open folder only) | P1 |
 | Search fields (from:, to:, has:attachment, dates) | all | Partly (Gmail's own words) | P2 |
 | Offline search (local index) | TB, AP, EM, OL | — (`tantivy` planned) | P2 |

@@ -66,7 +66,7 @@ use sm_core::{
     Respond,
 };
 use sm_engine::{
-    AccountConfig, Appearance, Command, Engine, Event, Events, Opened, Profile, Settings, SystemKeys, Vault,
+    AccountConfig, Appearance, Command, Engine, Event, Events, Opened, Profile, Settings, Sort, SystemKeys, Vault,
 };
 
 use folder_tree::FolderKey;
@@ -720,7 +720,7 @@ impl MailWindow {
     // Sent, whose own replies join the open folder's conversations.
     fn sent_beside(&self, account: usize, open: &str) -> Option<String> {
         let sent = folder_tree::with_role(&self.accounts.get(account)?.folders, FolderRole::Sent)?;
-        (self.settings.conversations && sent.id != open).then(|| sent.id.clone())
+        (self.threaded() && sent.id != open).then(|| sent.id.clone())
     }
 
     fn select(&mut self, key: FolderKey, cx: &mut Context<Self>) {
@@ -842,12 +842,17 @@ impl MailWindow {
         self.found.as_ref().filter(|(found, _)| *found == searched).map(|(_, messages)| messages)
     }
 
+    // Conversations only in the newest-first list, as in Outlook.
+    fn threaded(&self) -> bool {
+        self.settings.conversations && self.settings.sort == Sort::Date && !self.settings.sort_reversed
+    }
+
     fn listed(&self) -> Option<Cow<'_, [MessageSummary]>> {
         let list = self.filtered()?;
-        match self.settings.conversations {
-            true => Some(Cow::Owned(conversations::grouped(&list))),
-            false => Some(list),
+        if self.threaded() {
+            return Some(Cow::Owned(conversations::grouped(&list)));
         }
+        Some(Cow::Owned(list_filter::sorted(list.into_owned(), self.settings.sort, self.settings.sort_reversed)))
     }
 
     fn filtered(&self) -> Option<Cow<'_, [MessageSummary]>> {
@@ -1685,10 +1690,42 @@ impl MailWindow {
             .h(px(52.))
             .flex_none()
             .px_3()
-            .justify_between()
+            .gap_1()
             .border_b_1()
             .border_color(border)
-            .child(div().min_w_0().text_base().font_semibold().truncate().child(title))
+            .child(div().flex_1().min_w_0().text_base().font_semibold().truncate().child(title))
+            .child({
+                let (mail, sort, reversed) = (cx.weak_entity(), self.settings.sort, self.settings.sort_reversed);
+                let sorts = [(Sort::Date, "Date"), (Sort::From, "From"), (Sort::Subject, "Subject")];
+                let button = Button::new("sort").ghost().small().icon(IconName::ChevronsUpDown).tooltip("Sort");
+                let button = match (sort, reversed) {
+                    (Sort::Date, false) => button,
+                    _ => button.label(sorts.iter().find(|(of, _)| *of == sort).map_or("", |(_, name)| *name)),
+                };
+                button.dropdown_menu(move |menu, _, _| {
+                    let item = |label: &'static str, checked: bool, change: Box<dyn Fn(&mut Settings)>| {
+                        let mail = mail.clone();
+                        PopupMenuItem::new(label).checked(checked).on_click(move |_, window, cx| {
+                            let _ = mail
+                                .update(cx, |mail, cx| mail.change_settings(window, cx, |settings| change(settings)));
+                        })
+                    };
+                    let menu = sorts.iter().fold(menu, |menu, &(of, name)| {
+                        menu.item(item(
+                            name,
+                            of == sort,
+                            Box::new(move |settings| (settings.sort, settings.sort_reversed) = (of, false)),
+                        ))
+                    });
+                    let (top, bottom) = match sort {
+                        Sort::Date => ("Newest on top", "Oldest on top"),
+                        _ => ("A on top", "Z on top"),
+                    };
+                    menu.separator()
+                        .item(item(top, !reversed, Box::new(|settings| settings.sort_reversed = false)))
+                        .item(item(bottom, reversed, Box::new(|settings| settings.sort_reversed = true)))
+                })
+            })
             .child({
                 let (mail, chosen, threads) = (cx.weak_entity(), self.filter, self.settings.conversations);
                 let button = Button::new("filter").ghost().small().icon(IconName::Funnel).tooltip("Filter");
@@ -1748,7 +1785,7 @@ impl MailWindow {
             Some((changes, progress)) => changes.show(key, motion, progress, element),
             None => element,
         };
-        let members = match self.settings.conversations {
+        let members = match self.threaded() {
             true => conversations::members(&messages),
             false => HashMap::new(),
         };
@@ -1770,13 +1807,17 @@ impl MailWindow {
             .into_iter()
             .map(|(message, motion)| {
                 let newest = thread(message).map_or(message.date, |members| members[0].date);
-                let group = dates::group_and_time(newest, now).0;
+                let group = match self.settings.sort {
+                    Sort::Date => SharedString::from(dates::group_and_time(newest, now).0),
+                    Sort::From => message.from.clone().into(),
+                    Sort::Subject => sm_core::topic(&message.subject).to_string().into(),
+                };
                 ((group, dates::group_and_time(message.date, now).1), message, motion)
             })
             .collect();
         let (mut list, mut keys) = (v_flex(), Vec::new());
         for group in rows.chunk_by(|a, b| a.0.0 == b.0.0) {
-            let name = group[0].0.0;
+            let name = group[0].0.0.clone();
             // A heading animates with its rows when all do.
             let motion = [Motion::Arrives, Motion::Leaves]
                 .into_iter()
@@ -1790,7 +1831,7 @@ impl MailWindow {
                 .when(!keys.is_empty(), |heading| heading.border_t_1().border_color(border))
                 .text_xs()
                 .text_color(muted)
-                .child(name);
+                .child(name.clone());
             keys.push(format!("group-{name}"));
             list = list.child(place(format!("group-{name}"), motion, heading.into_any_element()));
             for ((_, time), message, motion) in group {

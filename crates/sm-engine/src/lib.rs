@@ -109,6 +109,15 @@ pub enum Appearance {
     Dark,
 }
 
+#[derive(Clone, Copy, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "lowercase")]
+pub enum Sort {
+    #[default]
+    Date,
+    From,
+    Subject,
+}
+
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct Settings {
@@ -119,6 +128,9 @@ pub struct Settings {
     // Mail drawn light while the app is dark.
     pub light_mail: bool,
     pub conversations: bool,
+    pub sort: Sort,
+    // Oldest, or Z, on top.
+    pub sort_reversed: bool,
 }
 
 impl Default for Settings {
@@ -130,6 +142,8 @@ impl Default for Settings {
             show_pictures: false,
             light_mail: false,
             conversations: true,
+            sort: Sort::Date,
+            sort_reversed: false,
         }
     }
 }

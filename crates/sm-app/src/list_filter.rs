@@ -1,5 +1,6 @@
-// Narrowing the message list: unread, flagged, with files, or sent to me.
+// Narrowing and ordering the message list.
 use sm_core::MessageSummary;
+use sm_engine::Sort;
 
 #[derive(Clone, Copy, Debug, Default, PartialEq)]
 pub enum Filter {
@@ -34,10 +35,48 @@ pub fn keeps(filter: Filter, message: &MessageSummary, own: &[String]) -> bool {
     }
 }
 
+// By name or date; under one name the newest comes first either way.
+pub fn sorted(mut list: Vec<MessageSummary>, sort: Sort, reversed: bool) -> Vec<MessageSummary> {
+    let name = |message: &MessageSummary| match sort {
+        Sort::Date => String::new(),
+        Sort::From => message.from.to_lowercase(),
+        Sort::Subject => sm_core::topic(&message.subject).to_lowercase(),
+    };
+    list.sort_by_cached_key(|message| (name(message), std::cmp::Reverse(message.date)));
+    if reversed {
+        list.reverse();
+        if sort != Sort::Date {
+            list.chunk_by_mut(|a, b| name(a) == name(b)).for_each(<[MessageSummary]>::reverse);
+        }
+    }
+    list
+}
+
 #[cfg(test)]
 mod tests {
-    use super::{Filter, keeps};
+    use super::{Filter, keeps, sorted};
     use sm_core::MessageSummary;
+    use sm_engine::Sort;
+
+    #[test]
+    fn sorts_by_name_with_the_newest_first_under_each() {
+        let message = |date: i64, from: &str, subject: &str| MessageSummary {
+            id: date.to_string(),
+            date,
+            from: from.into(),
+            subject: subject.into(),
+            ..MessageSummary::default()
+        };
+        let list = vec![message(1, "bob", "Re: Lunch"), message(2, "Ada", "Plans"), message(3, "Bob", "lunch")];
+        let ids = |sort, reversed| -> Vec<String> {
+            sorted(list.clone(), sort, reversed).into_iter().map(|message| message.id).collect()
+        };
+        assert_eq!(ids(Sort::Date, false), ["3", "2", "1"]);
+        assert_eq!(ids(Sort::Date, true), ["1", "2", "3"]);
+        assert_eq!(ids(Sort::From, false), ["2", "3", "1"]);
+        assert_eq!(ids(Sort::From, true), ["3", "1", "2"]);
+        assert_eq!(ids(Sort::Subject, false), ["3", "1", "2"]);
+    }
 
     #[test]
     fn keeps_what_the_filter_asks_for() {
