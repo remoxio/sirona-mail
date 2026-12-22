@@ -78,8 +78,11 @@ use session::{Place, View};
 #[derive(Clone, Copy)]
 enum Row<'a> {
     Plain,
-    Head(&'a [&'a MessageSummary], bool),
+    // Its members, how many more are in Sent, and whether it is open.
+    Head(&'a [&'a MessageSummary], usize, bool),
     Member,
+    // One's own reply, from the Sent folder of this id.
+    Sent(&'a str),
 }
 
 enum Status {
@@ -714,9 +717,20 @@ impl MailWindow {
         cx.notify();
     }
 
+    // Sent, whose own replies join the open folder's conversations.
+    fn sent_beside(&self, account: usize, open: &str) -> Option<String> {
+        let sent = folder_tree::with_role(&self.accounts.get(account)?.folders, FolderRole::Sent)?;
+        (self.settings.conversations && sent.id != open).then(|| sent.id.clone())
+    }
+
     fn select(&mut self, key: FolderKey, cx: &mut Context<Self>) {
         if let Some(folder) = folder_tree::folder(&self.accounts, &key) {
             self.engine.send(key.0, Command::Messages(folder.id.clone()));
+            if let Some(sent) = self.sent_beside(key.0, &folder.id)
+                && !self.messages.contains_key(&(key.0, sent.clone()))
+            {
+                self.engine.send(key.0, Command::Messages(sent));
+            }
         }
         if key != self.selected {
             self.list_scroll.set_offset(Point::default());
@@ -1738,8 +1752,18 @@ impl MailWindow {
             true => conversations::members(&messages),
             false => HashMap::new(),
         };
+        let sent = folder.and_then(|open| self.sent_beside(self.selected.0, &open.id));
+        let sent_list = sent.as_ref().and_then(|sent| self.messages.get(&(self.selected.0, sent.clone())));
+        let mut elsewhere: HashMap<&str, Vec<&MessageSummary>> = HashMap::new();
+        for message in
+            sent_list.into_iter().flatten().filter(|message| members.contains_key(conversations::key(message)))
+        {
+            elsewhere.entry(conversations::key(message)).or_default().push(message);
+        }
         let thread = |message: &MessageSummary| {
-            members.get(conversations::key(message)).filter(|members| members.len() > 1 && self.settings.conversations)
+            let key = conversations::key(message);
+            let more = elsewhere.get(key).map_or(0, Vec::len);
+            members.get(key).filter(|members| members.len() + more > 1)
         };
         // A conversation stays under the heading of its newest message.
         let rows: Vec<_> = rows
@@ -1771,14 +1795,17 @@ impl MailWindow {
             list = list.child(place(format!("group-{name}"), motion, heading.into_any_element()));
             for ((_, time), message, motion) in group {
                 let gone = *motion == Motion::Leaves;
+                let mut after: Vec<&MessageSummary> = Vec::new();
                 let kind = match thread(message) {
                     Some(members) => {
                         let open = self.folded.as_deref() != Some(conversations::key(message))
                             && members.iter().any(|member| {
                                 self.message.as_ref() == Some(&member.id) || self.selection.contains(&member.id)
                             });
+                        let key = conversations::key(message);
+                        let others = elsewhere.get(key).map_or(&[][..], Vec::as_slice);
                         if members[0].id == message.id {
-                            let head = Row::Head(members, open);
+                            let head = Row::Head(members, others.len(), open);
                             let row = self.message_row(message, time.clone(), gone, head, cx);
                             let key = format!("thread-{}", conversations::key(message));
                             keys.push(key.clone());
@@ -1787,6 +1814,26 @@ impl MailWindow {
                         if !open {
                             continue;
                         }
+                        // Sent replies go between the folder's own by date.
+                        if let Some(at) = members.iter().position(|member| member.id == message.id) {
+                            let newer = at.checked_sub(1).map_or(i64::MAX, |at| members[at].date);
+                            let last = at + 1 == members.len();
+                            for other in others.iter().copied() {
+                                if other.date > message.date && other.date <= newer {
+                                    let row = self.message_row(
+                                        other,
+                                        dates::group_and_time(other.date, now).1,
+                                        false,
+                                        Row::Sent(sent.as_deref().unwrap_or_default()),
+                                        cx,
+                                    );
+                                    keys.push(format!("sent-{}", other.id));
+                                    list = list.child(row);
+                                } else if last && other.date <= message.date {
+                                    after.push(other);
+                                }
+                            }
+                        }
                         Row::Member
                     }
                     None => Row::Plain,
@@ -1794,6 +1841,17 @@ impl MailWindow {
                 let row = self.message_row(message, time.clone(), gone, kind, cx);
                 keys.push(format!("row-{}", message.id));
                 list = list.child(place(format!("row-{}", message.id), *motion, row));
+                for other in after {
+                    let row = self.message_row(
+                        other,
+                        dates::group_and_time(other.date, now).1,
+                        false,
+                        Row::Sent(sent.as_deref().unwrap_or_default()),
+                        cx,
+                    );
+                    keys.push(format!("sent-{}", other.id));
+                    list = list.child(row);
+                }
             }
         }
         if let Some(at) = self.scroll_to.take().and_then(|key| keys.iter().position(|shown| *shown == key)) {
@@ -1825,28 +1883,33 @@ impl MailWindow {
         let theme = cx.theme();
         let (muted, unread, active, hover) =
             (theme.muted_foreground, theme.primary, theme.list_active, theme.list_hover);
-        let folder = self.current().map(|folder| folder.id.clone()).unwrap_or_default();
-        let picked = self.selection.contains(&message.id);
+        let folder = match kind {
+            Row::Sent(sent) => sent.to_string(),
+            _ => self.current().map(|folder| folder.id.clone()).unwrap_or_default(),
+        };
+        let sent = matches!(kind, Row::Sent(_));
+        let picked = !sent && self.selection.contains(&message.id);
         let selected = match self.tab.checked_sub(1).and_then(|at| self.tabs.get(at)) {
             _ if matches!(kind, Row::Head(..)) => false,
             Some(tab) => tab.folder == folder && tab.id == message.id,
-            None => picked || (self.selection.is_empty() && self.message.as_ref() == Some(&message.id)),
+            None => picked || (!sent && self.selection.is_empty() && self.message.as_ref() == Some(&message.id)),
         };
         let id = message.id.clone();
         let (from, unread_row, flagged_row) = match kind {
-            Row::Head(members, _) => (
+            Row::Head(members, _, _) => (
                 conversations::senders(members),
                 members.iter().any(|member| member.unread),
                 members.iter().any(|member| member.flagged),
             ),
             _ => (message.from.clone(), message.unread, message.flagged),
         };
-        let indent = if matches!(kind, Row::Member) { 16. } else { 0. };
+        let indent = if matches!(kind, Row::Member | Row::Sent(_)) { 16. } else { 0. };
         // Two lines, Outlook's: an unread one a dot and a stronger subject.
         let text = theme.foreground;
         let dot = div().absolute().left(px(7. + indent)).top(px(14.)).size(px(6.)).rounded_full().bg(unread);
         let row_id = match kind {
             Row::Head(..) => format!("thread-{id}"),
+            Row::Sent(_) => format!("sent-{id}"),
             _ => format!("message-{id}"),
         };
         let subject = h_flex()
@@ -1854,7 +1917,7 @@ impl MailWindow {
             .min_w_0()
             .when_some(
                 match kind {
-                    Row::Head(members, open) => Some((members.len(), open)),
+                    Row::Head(members, more, open) => Some((members.len() + more, open)),
                     _ => None,
                 },
                 |line, (count, open)| {
@@ -1863,6 +1926,12 @@ impl MailWindow {
                         .child(div().flex_none().text_xs().text_color(muted).child(count.to_string()))
                 },
             )
+            .when(sent, |line| {
+                let name = folder_tree::with_role(&self.accounts[self.selected.0].folders, FolderRole::Sent)
+                    .map(|sent| sent.name.clone())
+                    .unwrap_or_default();
+                line.child(div().flex_none().text_xs().italic().text_color(muted).child(name))
+            })
             .child(
                 div()
                     .text_sm()
@@ -1899,9 +1968,15 @@ impl MailWindow {
         if gone {
             return row.into_any_element();
         }
+        if sent {
+            let message = message.clone();
+            let open =
+                cx.listener(move |this, _: &ClickEvent, _, cx| this.open_tab(folder.clone(), &message, true, cx));
+            return row.on_click(open).into_any_element();
+        }
         // A picked row brings the other picked ones along.
         let ids = match kind {
-            Row::Head(members, _) => members.iter().map(|member| member.id.clone()).collect(),
+            Row::Head(members, _, _) => members.iter().map(|member| member.id.clone()).collect(),
             _ if picked && self.tab == 0 && self.selection.len() > 1 => self.selection.clone(),
             _ => vec![id.clone()],
         };
@@ -1910,7 +1985,7 @@ impl MailWindow {
         let (clicked, middle, menu) = (dragged.clone(), dragged.clone(), dragged.clone());
         let (mail, dragging) = (cx.weak_entity(), self.dragging.clone());
         let folding = match kind {
-            Row::Head(_, true) => Some(conversations::key(message).to_string()),
+            Row::Head(_, _, true) => Some(conversations::key(message).to_string()),
             _ => None,
         };
         row.on_click(cx.listener(move |this, event: &ClickEvent, window, cx| {

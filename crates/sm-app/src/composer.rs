@@ -12,9 +12,9 @@ use gpui_look::dialogs::window::question;
 use sm_core::{Attachment, FolderRole, Identity, Mailbox, MessageSummary, Original, Outgoing, Respond};
 use sm_engine::{Appearance, Command};
 
-use crate::MailWindow;
 use crate::attachments_view::{icon_for, size_text};
 use crate::respond::Draft;
+use crate::{MailWindow, folder_tree};
 
 actions!(composer, [SendMail]);
 
@@ -237,10 +237,12 @@ impl MailWindow {
                 if let Some(note) = note {
                     window.push_notification(Notification::warning(note).autohide(false), cx);
                 }
-                if account == self.selected.0
-                    && let Some(sent) = self.current().filter(|folder| folder.role == Some(FolderRole::Sent))
+                // Shown, or beside the open folder's conversations.
+                let sent = folder_tree::with_role(&self.accounts[account].folders, FolderRole::Sent);
+                if let Some(sent) = sent.map(|sent| sent.id.clone())
+                    && self.messages.contains_key(&(account, sent.clone()))
                 {
-                    self.engine.send(account, Command::Messages(sent.id.clone()));
+                    self.engine.send(account, Command::Messages(sent));
                 }
                 return;
             }

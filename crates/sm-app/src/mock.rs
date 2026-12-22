@@ -133,7 +133,7 @@ const OUTLOOK: [Message; 7] = [
     },
     Message {
         minutes_ago: 2_600,
-        from: "Ada Weber",
+        from: "You",
         subject: "Calendar invite format",
         preview: "Could you check our invitations answer in the format Outlook expects?",
         unread: false,
@@ -615,12 +615,16 @@ pub fn start(engine: &mut Engine) -> Vec<Account> {
         .zip([&OUTLOOK[..], &GMAIL[..], &ICLOUD[..]])
         .map(|(mut account, inbox)| {
             let folders = std::mem::take(&mut account.folders);
+            // One's own samples start in Sent.
+            let sent = crate::folder_tree::with_role(&folders, FolderRole::Sent).map(|sent| sent.id.clone());
+            let own = inbox.iter().zip(1..).filter(|(message, _)| message.from == "You");
+            let moved = own.filter_map(|(_, number)| Some((number, sent.clone()?))).collect();
             let sample = SampleBackend {
                 folders: Arc::new(Mutex::new(folders)),
                 inbox,
                 read: Arc::default(),
                 flagged: Arc::default(),
-                moved: Arc::default(),
+                moved: Arc::new(Mutex::new(moved)),
                 edited: Arc::default(),
                 calendars: Arc::default(),
             };
