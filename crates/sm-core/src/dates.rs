@@ -1,4 +1,5 @@
-use chrono::{DateTime, Datelike, Days, Local, NaiveDate, NaiveTime, TimeZone};
+use chrono::{DateTime, Datelike, Days, Local, Months, NaiveDate, NaiveTime, TimeZone};
+use serde::{Deserialize, Serialize};
 
 pub fn group_and_time(timestamp: i64, now: DateTime<Local>) -> (&'static str, String) {
     let Some(date) = Local.timestamp_opt(timestamp, 0).single() else { return ("Older", String::new()) };
@@ -12,6 +13,85 @@ pub fn group_and_time(timestamp: i64, now: DateTime<Local>) -> (&'static str, St
 
 pub fn week_start(date: NaiveDate) -> NaiveDate {
     date - Days::new(date.weekday().num_days_from_monday().into())
+}
+
+// How much of the calendar is shown; `first` is the first day shown.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub enum Span {
+    Day,
+    WorkWeek,
+    #[default]
+    Week,
+    Month,
+}
+
+impl Span {
+    pub const ALL: [Span; 4] = [Span::Day, Span::WorkWeek, Span::Week, Span::Month];
+
+    pub fn name(self) -> &'static str {
+        match self {
+            Span::Day => "Day",
+            Span::WorkWeek => "Work week",
+            Span::Week => "Week",
+            Span::Month => "Month",
+        }
+    }
+
+    pub fn first(self, day: NaiveDate) -> NaiveDate {
+        match self {
+            Span::Day => day,
+            Span::WorkWeek | Span::Week => week_start(day),
+            Span::Month => week_start(day.with_day(1).unwrap_or(day)),
+        }
+    }
+
+    // Month: six whole weeks around it.
+    pub fn days(self, first: NaiveDate) -> Vec<NaiveDate> {
+        let count = match self {
+            Span::Day => 1,
+            Span::WorkWeek => 5,
+            Span::Week => 7,
+            Span::Month => 42,
+        };
+        (0..count).map(|offset| first + Days::new(offset)).collect()
+    }
+
+    // The month a month view shows: its first week can start in the month before.
+    fn month(first: NaiveDate) -> NaiveDate {
+        let inside = first + Days::new(6);
+        inside.with_day(1).unwrap_or(inside)
+    }
+
+    pub fn step(self, first: NaiveDate, forward: bool) -> NaiveDate {
+        let by = |days: u64| if forward { first + Days::new(days) } else { first - Days::new(days) };
+        match self {
+            Span::Day => by(1),
+            Span::WorkWeek | Span::Week => by(7),
+            Span::Month => {
+                let month = Self::month(first);
+                let moved = if forward { month + Months::new(1) } else { month - Months::new(1) };
+                self.first(moved)
+            }
+        }
+    }
+
+    pub fn in_month(self, first: NaiveDate, day: NaiveDate) -> bool {
+        self != Span::Month || Self::month(first).month() == day.month()
+    }
+
+    pub fn label(self, first: NaiveDate) -> String {
+        let days = self.days(first);
+        let last = days[days.len() - 1];
+        match self {
+            Span::Day => first.format("%A, %B %-d, %Y").to_string(),
+            Span::Month => Self::month(first).format("%B %Y").to_string(),
+            _ if first.year() != last.year() => {
+                format!("{} – {}", first.format("%B %-d, %Y"), last.format("%B %-d, %Y"))
+            }
+            _ if first.month() != last.month() => format!("{} – {}", first.format("%B %-d"), last.format("%B %-d, %Y")),
+            _ => format!("{} – {}", first.format("%B %-d"), last.format("%-d, %Y")),
+        }
+    }
 }
 
 pub fn midnight(date: NaiveDate) -> i64 {
@@ -72,6 +152,21 @@ pub fn woken<T>(snoozed: &mut Vec<(i64, T)>, now: i64) -> Vec<T> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn spans_step_and_name_themselves() {
+        let day = |m, d| NaiveDate::from_ymd_opt(2026, m, d).unwrap();
+        let first = Span::Month.first(day(12, 22));
+        assert_eq!(first, day(11, 30));
+        assert_eq!(Span::Month.days(first).len(), 42);
+        assert_eq!(Span::Month.label(first), "December 2026");
+        assert_eq!(Span::Month.step(first, true), NaiveDate::from_ymd_opt(2026, 12, 28).unwrap());
+        assert_eq!(Span::Month.step(first, false), day(10, 26));
+        assert!(Span::Month.in_month(first, day(12, 1)) && !Span::Month.in_month(first, day(11, 30)));
+        assert_eq!(Span::WorkWeek.label(Span::WorkWeek.first(day(12, 22))), "December 21 – 25, 2026");
+        assert_eq!(Span::Week.label(day(11, 30)), "November 30 – December 6, 2026");
+        assert_eq!(Span::Day.step(day(12, 22), false), day(12, 21));
+    }
 
     #[test]
     fn wakes_snoozed_reminders_on_time() {

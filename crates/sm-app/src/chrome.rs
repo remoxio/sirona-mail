@@ -316,9 +316,18 @@ impl MailWindow {
                         .label("Today")
                         .on_click(cx.listener(|this, _, _, cx| this.move_week(chrono::Local::now().date_naive(), cx))),
                 )
-                .child(step("previous-week", IconName::ChevronLeft, "Previous week", week - Days::new(7)))
-                .child(step("next-week", IconName::ChevronRight, "Next week", week + Days::new(7)))
-                .child(div().ml_2().text_sm().font_semibold().child(self.week_label())),
+                .child(step("previous-week", IconName::ChevronLeft, "Back", self.span.step(week, false)))
+                .child(step("next-week", IconName::ChevronRight, "Forward", self.span.step(week, true)))
+                .child(div().ml_2().text_sm().font_semibold().child(self.week_label()))
+                .child(div().flex_1())
+                .children(sm_core::dates::Span::ALL.into_iter().map(|span| {
+                    Button::new(span.name())
+                        .ghost()
+                        .small()
+                        .label(span.name())
+                        .selected(self.span == span)
+                        .on_click(cx.listener(move |this, _, _, cx| this.set_span(span, cx)))
+                })),
             View::People => {
                 let account = self.selected.0;
                 bar.child(

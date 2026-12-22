@@ -267,16 +267,27 @@ fn event_card(
 
 impl MailWindow {
     pub fn week_bounds(&self) -> (i64, i64) {
-        (dates::midnight(self.week), dates::midnight(self.week + Days::new(7)))
+        let days = self.span.days(self.week).len() as u64;
+        (dates::midnight(self.week), dates::midnight(self.week + Days::new(days)))
     }
 
-    // The next full hour today, or 9:00 on the shown week's Monday.
+    // Keeps today in view when it is, else the shown month or first day.
+    pub fn set_span(&mut self, span: dates::Span, cx: &mut Context<Self>) {
+        let today = Local::now().date_naive();
+        let anchor = match self.span.days(self.week).contains(&today) {
+            true => today,
+            false if self.span == dates::Span::Month => self.week + Days::new(7),
+            false => self.week,
+        };
+        self.span = span;
+        self.move_week(anchor, cx);
+    }
+
+    // The next full hour today, or 9:00 on the first day shown.
     pub fn new_event(&mut self, window: &mut Window, cx: &mut Context<Self>) {
         let now = Local::now();
         let (day, hour) = match now.date_naive() {
-            today if (self.week..self.week + Days::new(7)).contains(&today) && now.hour() < 23 => {
-                (today, now.hour() + 1)
-            }
+            today if self.span.days(self.week).contains(&today) && now.hour() < 23 => (today, now.hour() + 1),
             _ => (self.week, 9),
         };
         self.new_event_at(at_hour(day, hour), None, false, window, cx);
@@ -296,9 +307,7 @@ impl MailWindow {
     }
 
     pub fn week_label(&self) -> String {
-        let last = self.week + Days::new(6);
-        let first = if self.week.year() == last.year() { "%B %-d" } else { "%B %-d, %Y" };
-        format!("{} – {}", self.week.format(first), last.format("%B %-d, %Y"))
+        self.span.label(self.week)
     }
 
     fn event_color(&self, event: &CalendarEvent) -> Hsla {
@@ -494,7 +503,9 @@ impl MailWindow {
     }
 
     pub fn week_view(&self, cx: &mut Context<Self>) -> AnyElement {
-        if self.query[1].is_empty() {
+        if self.query[1].is_empty() && self.span == dates::Span::Month {
+            self.month_grid(cx).into_any_element()
+        } else if self.query[1].is_empty() {
             self.week_grid(cx).into_any_element()
         } else {
             self.event_results(cx).into_any_element()
@@ -570,7 +581,7 @@ impl MailWindow {
         let (border, muted, accent, on_accent, danger) =
             (theme.border, theme.muted_foreground, theme.primary, theme.primary_foreground, theme.danger);
         let today = Local::now().date_naive();
-        let days: Vec<NaiveDate> = (0..7).map(|offset| self.week + Days::new(offset)).collect();
+        let days = self.span.days(self.week);
         let mut header =
             h_flex().h(px(52.)).flex_none().border_b_1().border_color(border).child(div().w(px(GUTTER)).flex_none());
         for &day in &days {
@@ -616,7 +627,7 @@ impl MailWindow {
         let mut chips = 0;
         for (column_at, &day) in days.iter().enumerate() {
             let (day_start, day_end) = (dates::midnight(day), dates::midnight(day + Days::new(1)));
-            let beside = if column_at < 4 { Anchor::LeftCenter } else { Anchor::RightCenter };
+            let beside = if column_at * 2 < days.len() { Anchor::LeftCenter } else { Anchor::RightCenter };
             let mut cell = v_flex().flex_1().min_w_0().p(px(2.)).gap(px(2.)).border_l_1().border_color(border);
             let mut timed: Vec<(i64, i64, &CalendarEvent)> = Vec::new();
             let on_day = |event: &&CalendarEvent| event.start < day_end && event.end.max(event.start + 1) > day_start;
@@ -717,6 +728,81 @@ impl MailWindow {
         }
         let grid = div().id("week-grid").size_full().overflow_y_scroll().track_scroll(&self.grid).child(columns);
         view.child(all_day).child(div().relative().flex_1().min_h_0().child(grid).vertical_scrollbar(&self.grid))
+    }
+
+    fn month_grid(&self, cx: &mut Context<Self>) -> impl IntoElement {
+        const SHOWN: usize = 3;
+        let theme = cx.theme();
+        let (border, muted, accent, on_accent) =
+            (theme.border, theme.muted_foreground, theme.primary, theme.primary_foreground);
+        let (today, days) = (Local::now().date_naive(), self.span.days(self.week));
+        let header = h_flex().h(px(28.)).flex_none().border_b_1().border_color(border).children(
+            days[..7]
+                .iter()
+                .map(|day| div().flex_1().px_2().text_xs().text_color(muted).child(day.format("%a").to_string())),
+        );
+        let view = v_flex().size_full().child(header);
+        let (start, end) = self.week_bounds();
+        let Some(events) = self.events.get(&(self.selected.0, start, end)) else {
+            return view.child(placeholder(IconName::Calendar, self.waiting(), muted));
+        };
+        let mut chips = 0;
+        let mut weeks = v_flex().flex_1().min_h_0();
+        for (row, week) in days.chunks(7).enumerate() {
+            let mut cells = h_flex().items_stretch().flex_1().min_h_0().border_b_1().border_color(border);
+            for (column, &day) in week.iter().enumerate() {
+                let (day_start, day_end) = (dates::midnight(day), dates::midnight(day + Days::new(1)));
+                let mut on_day: Vec<&CalendarEvent> = events
+                    .iter()
+                    .filter(|event| self.visible(event))
+                    .filter(|event| event.start < day_end && event.end.max(event.start + 1) > day_start)
+                    .collect();
+                on_day.sort_by_key(|event| (!event.all_day, event.start));
+                let beside = if column < 4 { Anchor::LeftCenter } else { Anchor::RightCenter };
+                let number = div()
+                    .id(("month-day", row * 7 + column))
+                    .size(px(24.))
+                    .flex()
+                    .items_center()
+                    .justify_center()
+                    .rounded_full()
+                    .cursor_pointer()
+                    .text_xs()
+                    .when(!self.span.in_month(self.week, day), |number| number.text_color(muted))
+                    .when(day == today, |number| number.bg(accent).text_color(on_accent).font_semibold())
+                    .child(day.day().to_string())
+                    .on_click(cx.listener(move |this, _, _, cx| {
+                        this.span = dates::Span::Day;
+                        this.move_week(day, cx);
+                    }));
+                let more = on_day.len().saturating_sub(SHOWN);
+                let mut cell = v_flex()
+                    .id(("month-cell", row * 7 + column))
+                    .flex_1()
+                    .min_w_0()
+                    .p(px(2.))
+                    .gap(px(2.))
+                    .overflow_hidden()
+                    .when(column > 0, |cell| cell.border_l_1().border_color(border))
+                    .on_click(cx.listener(move |this, click: &ClickEvent, window, cx| {
+                        if click.click_count() == 2 {
+                            this.new_event_at(at_hour(day, 9), None, false, window, cx);
+                        }
+                    }))
+                    .child(number);
+                for event in on_day.into_iter().take(SHOWN) {
+                    chips += 1;
+                    cell =
+                        cell.child(div().h(px(18.)).flex_none().child(self.event_chip(chips, event, 18., beside, cx)));
+                }
+                if more > 0 {
+                    cell = cell.child(div().px_1().text_xs().text_color(muted).child(format!("{more} more")));
+                }
+                cells = cells.child(cell);
+            }
+            weeks = weeks.child(cells);
+        }
+        view.child(weeks)
     }
 }
 

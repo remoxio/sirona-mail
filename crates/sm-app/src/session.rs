@@ -24,6 +24,7 @@ pub struct Place {
     pub list: f32,
     pub reading: f32,
     pub week: Option<NaiveDate>,
+    pub span: sm_core::dates::Span,
     pub grid: Option<f32>,
     // Calendars left out of the week, by id.
     pub hidden: Vec<String>,

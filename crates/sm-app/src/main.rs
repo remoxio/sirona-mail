@@ -54,7 +54,7 @@ use std::collections::{HashMap, HashSet};
 use std::rc::Rc;
 use std::sync::Arc;
 
-use chrono::{Days, NaiveDate};
+use chrono::NaiveDate;
 use gpui_kit::assets::{AllAssets, IconName};
 use gpui_kit::component::avatar::Avatar;
 use gpui_kit::component::button::{Button, ButtonVariants};
@@ -170,6 +170,7 @@ struct MailWindow {
     bar_moved: std::cell::Cell<Option<std::time::Instant>>,
     view: View,
     week: NaiveDate,
+    span: dates::Span,
     hidden: Vec<String>,
     grid: ScrollHandle,
     // Where an event dragged on the week grid would go.
@@ -427,6 +428,7 @@ impl MailWindow {
                 .as_ref()
                 .and_then(|place| place.week)
                 .unwrap_or_else(|| dates::week_start(chrono::Local::now().date_naive())),
+            span: resume.as_ref().map(|place| place.span).unwrap_or_default(),
             contact: resume.as_ref().and_then(|place| place.contact.clone()),
             hidden: resume.as_ref().map(|place| place.hidden.clone()).unwrap_or_default(),
             places,
@@ -759,6 +761,7 @@ impl MailWindow {
             tabs,
             tab: self.tab,
             week: Some(self.week),
+            span: self.span,
             grid: Some(f32::from(self.grid.offset().y)),
             hidden: self.hidden.clone(),
             contact: self.contact.clone(),
@@ -775,7 +778,8 @@ impl MailWindow {
         };
         (self.tabs, self.tab) = (Vec::new(), 0);
         self.select((account, path), cx);
-        self.week = place.week.unwrap_or_else(|| dates::week_start(chrono::Local::now().date_naive()));
+        self.span = place.span;
+        self.week = place.week.unwrap_or_else(|| self.span.first(chrono::Local::now().date_naive()));
         (self.contact, self.hidden) = (place.contact, place.hidden);
         self.list_scroll.set_offset(point(px(0.), px(place.list)));
         self.grid.set_offset(point(px(0.), px(place.grid.unwrap_or(-7.5 * calendar_view::HOUR))));
@@ -869,7 +873,7 @@ impl MailWindow {
     }
 
     fn move_week(&mut self, week: NaiveDate, cx: &mut Context<Self>) {
-        self.week = dates::week_start(week);
+        self.week = self.span.first(week);
         self.load(false);
         cx.notify();
     }
