@@ -1,3 +1,5 @@
+mod sieve;
+
 use std::collections::HashMap;
 use std::fmt::Debug;
 use std::sync::Arc;
@@ -20,7 +22,7 @@ use rustls::{ClientConfig, RootCertStore};
 use serde::Deserialize;
 use sm_core::{
     Attachment, Error, Folder, FolderChange, FolderRole, Headers, MailBackend, Mailbox, MessageBody, MessageSummary,
-    NewAttachment, Outgoing, Respond, Result, other, timed,
+    NewAttachment, Outgoing, Respond, Result, Rule, other, timed,
 };
 use sm_smtp::SmtpSettings;
 use tokio::io::{AsyncRead, AsyncWrite};
@@ -97,27 +99,30 @@ async fn connect(settings: &ImapSettings, password: &str) -> Result<ImapSession>
         .unwrap_or_else(|_| Err(Error::Offline(format!("{} did not answer", settings.host))))
 }
 
+async fn tls<S: Stream + 'static>(host: &str, plain: S) -> Result<Box<dyn Stream>> {
+    let mut roots = RootCertStore::empty();
+    roots.add_parsable_certificates(rustls_native_certs::load_native_certs().certs);
+    if roots.is_empty() {
+        return Err(other("no trusted root certificates were found on this system"));
+    }
+    let config = ClientConfig::builder_with_provider(Arc::new(rustls::crypto::ring::default_provider()))
+        .with_safe_default_protocol_versions()
+        .map_err(other)?
+        .with_root_certificates(roots)
+        .with_no_client_auth();
+    let name = ServerName::try_from(host.to_string()).map_err(other)?;
+    Ok(Box::new(TlsConnector::from(Arc::new(config)).connect(name, plain).await.map_err(other)?))
+}
+
 async fn sign_in(settings: &ImapSettings, password: &str) -> Result<ImapSession> {
     let tcp = TcpStream::connect((settings.host.as_str(), settings.port))
         .await
         .map_err(|error| Error::Offline(format!("{}: {error}", settings.host)))?;
     // Nagle cost 40 ms per command.
     tcp.set_nodelay(true).map_err(other)?;
-    let stream: Box<dyn Stream> = if settings.tls {
-        let mut roots = RootCertStore::empty();
-        roots.add_parsable_certificates(rustls_native_certs::load_native_certs().certs);
-        if roots.is_empty() {
-            return Err(other("no trusted root certificates were found on this system"));
-        }
-        let config = ClientConfig::builder_with_provider(Arc::new(rustls::crypto::ring::default_provider()))
-            .with_safe_default_protocol_versions()
-            .map_err(other)?
-            .with_root_certificates(roots)
-            .with_no_client_auth();
-        let name = ServerName::try_from(settings.host.clone()).map_err(other)?;
-        Box::new(TlsConnector::from(Arc::new(config)).connect(name, tcp).await.map_err(other)?)
-    } else {
-        Box::new(tcp)
+    let stream: Box<dyn Stream> = match settings.tls {
+        true => tls(&settings.host, tcp).await?,
+        false => Box::new(tcp),
     };
     let mut client = Client::new(stream);
     client
@@ -982,6 +987,31 @@ impl ImapBackend {
         Ok(())
     }
 
+    async fn sieve(&mut self) -> Result<Option<sieve::Sieve<Box<dyn Stream>>>> {
+        // Gmail's filters go through its API instead.
+        if self.settings.oauth {
+            return Ok(None);
+        }
+        let (settings, password) = (self.settings.clone(), self.password.clone().ok_or(Error::Auth(None))?);
+        sieve::connect(&settings, &password).await
+    }
+
+    async fn change_rules(&mut self, change: impl FnOnce(&mut Vec<Rule>)) -> Result<()> {
+        let trash = self.with_role(Trash).await;
+        let trash = self.after(trash).ok();
+        let mut sieve = self.sieve().await?.ok_or_else(|| other("this server keeps no rules"))?;
+        let (name, script) = sieve.active().await?.unzip();
+        let script = script.unwrap_or_default();
+        let mut rules = sieve::rules_in(&script);
+        change(&mut rules);
+        // fileinto takes the folder's name as UTF-8, not IMAP's UTF-7.
+        let mailbox = |id: &str| utf7_imap::decode_utf7_imap(id.to_string());
+        let written = sieve::with_rules(&script, &rules, mailbox, trash.as_deref())?;
+        sieve.put(name.as_deref(), &written).await?;
+        sieve.logout().await;
+        Ok(())
+    }
+
     fn after<T>(&mut self, result: Result<T>) -> Result<T> {
         if result.is_err() {
             self.session = None;
@@ -1131,6 +1161,33 @@ impl MailBackend for ImapBackend {
     async fn changes(&mut self, most: Duration) -> Result<bool> {
         let result = self.watch(most).await;
         self.after(result)
+    }
+
+    // Sieve where the server has ManageSieve; else the app runs the rules.
+    async fn rules(&mut self) -> Result<Option<Vec<Rule>>> {
+        let Some(mut sieve) = self.sieve().await? else { return Ok(None) };
+        let script = sieve.active().await?;
+        sieve.logout().await;
+        Ok(Some(script.map(|(_, script)| sieve::rules_in(&script)).unwrap_or_default()))
+    }
+
+    async fn save_rule(&mut self, before: Option<&Rule>, rule: &Rule) -> Result<()> {
+        self.change_rules(|rules| match before.and_then(|before| before.id.parse::<usize>().ok()) {
+            Some(at) if at < rules.len() => rules[at] = rule.clone(),
+            _ => rules.push(rule.clone()),
+        })
+        .await
+    }
+
+    async fn delete_rule(&mut self, rule: &Rule) -> Result<()> {
+        self.change_rules(|rules| {
+            if let Ok(at) = rule.id.parse::<usize>()
+                && at < rules.len()
+            {
+                rules.remove(at);
+            }
+        })
+        .await
     }
 }
 

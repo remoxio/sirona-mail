@@ -7773,11 +7773,13 @@ name = "sm-imap"
 version = "0.1.0"
 dependencies = [
  "async-imap",
+ "base64 0.22.1",
  "futures",
  "mail-parser",
  "rustls",
  "rustls-native-certs",
  "serde",
+ "serde_json",
  "sm-core",
  "sm-smtp",
  "tokio",
