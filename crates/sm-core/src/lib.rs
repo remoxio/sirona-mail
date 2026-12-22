@@ -646,6 +646,49 @@ pub trait CalendarBackend: Send {
         answer: Option<Reply>,
         me: &Mailbox,
     ) -> impl Future<Output = Result<bool>> + Send;
+    fn tasks(&mut self) -> impl Future<Output = Result<Tasks>> + Send {
+        async { Err(Error::Other("this account keeps no tasks".into())) }
+    }
+    // A new one when `before` is None; it goes into `task.list`.
+    fn save_task(&mut self, before: Option<&Task>, task: &Task) -> impl Future<Output = Result<()>> + Send {
+        let _ = (before, task);
+        async { Err(Error::Other("this account keeps no tasks".into())) }
+    }
+    fn delete_task(&mut self, task: &Task) -> impl Future<Output = Result<()>> + Send {
+        let _ = task;
+        async { Err(Error::Other("this account keeps no tasks".into())) }
+    }
+}
+
+// An account's task lists and the tasks in them.
+pub type Tasks = (Vec<TaskList>, Vec<Task>);
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct TaskList {
+    pub id: String,
+    pub name: String,
+}
+
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct Task {
+    // A CalDAV file's address or a To Do task's id; empty for a new one.
+    pub id: String,
+    pub list: String,
+    pub title: String,
+    pub notes: String,
+    // The day it is due, as YYYY-MM-DD.
+    pub due: Option<String>,
+    pub done: bool,
+    // The ETag a change must match; empty when unknown.
+    pub version: String,
+}
+
+// Open ones first, by due day, the undated last; then the done ones.
+pub fn task_order(tasks: &mut [Task]) {
+    tasks.sort_by(|a, b| {
+        let due = |task: &Task| (task.due.is_none(), task.due.clone());
+        (a.done, due(a), a.title.to_lowercase()).cmp(&(b.done, due(b), b.title.to_lowercase()))
+    });
 }
 
 pub trait ContactBackend: Send {
@@ -665,6 +708,25 @@ pub trait ContactBackend: Send {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn puts_open_tasks_by_due_day_first() {
+        let task = |title: &str, due: Option<&str>, done| Task {
+            title: title.into(),
+            due: due.map(str::to_string),
+            done,
+            ..Task::default()
+        };
+        let mut tasks = [
+            task("done", Some("2026-01-01"), true),
+            task("later", None, false),
+            task("b", Some("2026-02-01"), false),
+            task("a", Some("2026-01-15"), false),
+        ];
+        task_order(&mut tasks);
+        let titles: Vec<&str> = tasks.iter().map(|task| task.title.as_str()).collect();
+        assert_eq!(titles, ["a", "b", "later", "done"]);
+    }
 
     #[test]
     fn counts_the_address_books() {

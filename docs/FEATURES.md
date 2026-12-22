@@ -115,7 +115,7 @@ What other mail, calendar and contacts apps do, and where Sirona Mail stands. Th
 
 | Feature | Who has it | Ours | Priority |
 |---|---|---|---|
-| Tasks with due dates (CalDAV `VTODO`, Microsoft To Do, Google Tasks) | OL, TB, AP, GM, EM | — | P2 |
+| Tasks with due dates (CalDAV `VTODO`, Microsoft To Do, Google Tasks) | OL, TB, AP, GM, EM | Partly (Calendar › Tasks pane: CalDAV task lists and Microsoft To Do; add, tick off, delete; due days shown, overdue in red; no setting a due day or notes here, not kept for offline; Google Tasks not yet; Outlook needs a new sign-in for Tasks.ReadWrite) | P2 |
 | Mail flagged into a task | OL, GM | — | P3 |
 | Notes (Exchange and grommunio notes over EWS) | OL, EM | — | P3 |
 | Google Keep notes | GM | — (Google's Keep API is for Workspace admins only, not personal accounts) | — |

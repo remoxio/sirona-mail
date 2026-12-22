@@ -45,6 +45,7 @@ mod settings_dialog;
 mod share_dialog;
 mod snooze;
 mod spelling;
+mod tasks_view;
 mod time_dialog;
 mod unsubscribe;
 mod updates;
@@ -185,6 +186,11 @@ struct MailWindow {
     contacts: HashMap<usize, Vec<Contact>>,
     // The address book shown; all when none.
     book: Option<String>,
+    tasks_shown: bool,
+    tasks: HashMap<usize, Result<sm_core::Tasks, String>>,
+    // The task list shown; the first when none.
+    task_list: Option<String>,
+    new_task: Entity<InputState>,
     // Contact pictures by card id and by address, lowercase.
     photos: HashMap<String, Arc<Image>>,
     contact: Option<String>,
@@ -400,6 +406,12 @@ impl MailWindow {
                 _ => {}
             }),
         ];
+        let new_task = cx.new(|cx| InputState::new(window, cx).placeholder("Add a task"));
+        subscriptions.push(cx.subscribe_in(&new_task, window, |this, _, event: &InputEvent, window, cx| {
+            if matches!(event, InputEvent::PressEnter { .. }) {
+                this.task_entered(window, cx);
+            }
+        }));
         for (index, input) in search.iter().enumerate() {
             subscriptions.push(cx.subscribe_in(
                 input,
@@ -509,6 +521,10 @@ impl MailWindow {
             contacts: HashMap::new(),
             photos: HashMap::new(),
             book: None,
+            tasks_shown: false,
+            tasks: HashMap::new(),
+            task_list: None,
+            new_task,
             contact_scroll: VirtualListScrollHandle::new(),
             folder_pane: true,
             banner: banner.map(Into::into),
@@ -772,6 +788,7 @@ impl MailWindow {
         self.slide_from(0., if account > self.selected.0 { -32. } else { 32. });
         self.resume = None;
         self.book = None;
+        self.task_list = None;
         self.places.insert(self.selected.0, self.place_here());
         let place = self.places.get(&account).cloned().unwrap_or_default();
         self.enter(account, place, cx);
@@ -1000,7 +1017,14 @@ impl MailWindow {
                 .child(resizable_panel().child(self.reading_pane(window, cx))),
             View::Calendar => h_resizable("calendar-panes")
                 .child(side(self.calendar_pane(cx).into_any_element()))
-                .child(resizable_panel().child(self.week_view(cx))),
+                .child(resizable_panel().child(self.week_view(cx)))
+                .child(
+                    resizable_panel()
+                        .visible(self.tasks_shown)
+                        .size(px(300.))
+                        .size_range(px(220.)..px(480.))
+                        .child(self.tasks_pane(cx)),
+                ),
             View::People => h_resizable("people-panes")
                 .child(side(self.people_pane(cx).into_any_element()))
                 .child(list(self.contact_list(window, cx).into_any_element()))

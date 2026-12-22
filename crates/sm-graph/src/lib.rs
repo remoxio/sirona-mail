@@ -13,7 +13,8 @@ use serde_json::{Value, json};
 use sm_core::{
     Attendee, AutoReply, Calendar, CalendarBackend, CalendarEvent, Contact, ContactBackend, Error, Folder,
     FolderChange, FolderRole, Headers, MailBackend, Mailbox, MessageBody, MessageSummary, NewAttachment, Outgoing,
-    Repeat, Reply, Respond, Result, Rule, ShowAs, changed_elsewhere, ics_uid, meeting_link, other, timed,
+    Repeat, Reply, Respond, Result, Rule, ShowAs, Task, TaskList, changed_elsewhere, ics_uid, meeting_link, other,
+    timed,
 };
 
 pub const GRAPH: &str = "https://graph.microsoft.com/v1.0";
@@ -774,6 +775,10 @@ impl GraphBackend {
                 StatusCode::FORBIDDEN if path.contains("/messageRules") => {
                     Error::Auth(Some("Sign in with Microsoft again to let Sirona Mail change Outlook's rules".into()))
                 }
+                // Signed in before tasks needed Tasks.ReadWrite.
+                StatusCode::FORBIDDEN if path.contains("/todo/") => {
+                    Error::Auth(Some("Sign in with Microsoft again to let Sirona Mail see your To Do tasks".into()))
+                }
                 _ => other(format!("Microsoft Graph: {message}")),
             });
         }
@@ -1460,6 +1465,67 @@ impl CalendarBackend for GraphBackend {
     async fn answer_invitation(&mut self, invitation: &str, answer: Option<Reply>, _: &Mailbox) -> Result<bool> {
         self.answer(invitation, answer).await
     }
+
+    // shortcut: every task, done ones too; filter on status if lists grow long.
+    async fn tasks(&mut self) -> Result<sm_core::Tasks> {
+        let url = self.url(&["me", "todo", "lists"], &[("$select", "id,displayName")])?;
+        let lists: Vec<Value> = self.pages(url, None).await?;
+        let lists: Vec<TaskList> = lists
+            .iter()
+            .filter_map(|list| {
+                Some(TaskList { id: list["id"].as_str()?.into(), name: list["displayName"].as_str()?.into() })
+            })
+            .collect();
+        let mut tasks = Vec::new();
+        for list in &lists {
+            let fields = [("$select", "id,title,body,dueDateTime,status")];
+            let url = self.url(&["me", "todo", "lists", &list.id, "tasks"], &fields)?;
+            let found: Vec<Value> = self.pages(url, None).await?;
+            tasks.extend(found.iter().filter_map(|task| todo_task(&list.id, task)));
+        }
+        Ok((lists, tasks))
+    }
+
+    async fn save_task(&mut self, before: Option<&Task>, task: &Task) -> Result<()> {
+        let body = todo_body(task).to_string();
+        let Some(before) = before.filter(|before| !before.id.is_empty()) else {
+            return self.post(&["me", "todo", "lists", &task.list, "tasks"], body).await.map(drop);
+        };
+        let url = self.url(&["me", "todo", "lists", &before.list, "tasks", &before.id], &[])?;
+        self.call(|| {
+            Ok(self.request(Method::PATCH, url.clone())?.header(CONTENT_TYPE, "application/json").body(body.clone()))
+        })
+        .await
+        .map(drop)
+    }
+
+    async fn delete_task(&mut self, task: &Task) -> Result<()> {
+        let url = self.url(&["me", "todo", "lists", &task.list, "tasks", &task.id], &[])?;
+        self.call(|| self.request(Method::DELETE, url.clone())).await.map(drop)
+    }
+}
+
+fn todo_task(list: &str, found: &Value) -> Option<Task> {
+    let due = found["dueDateTime"]["dateTime"].as_str().and_then(|at| at.get(..10)).map(str::to_string);
+    Some(Task {
+        id: found["id"].as_str()?.into(),
+        list: list.into(),
+        title: found["title"].as_str().unwrap_or_default().into(),
+        notes: found["body"]["content"].as_str().unwrap_or_default().trim().into(),
+        due,
+        done: found["status"] == "completed",
+        version: String::new(),
+    })
+}
+
+fn todo_body(task: &Task) -> Value {
+    let due = task.due.as_ref().map(|day| json!({ "dateTime": format!("{day}T00:00:00"), "timeZone": "UTC" }));
+    json!({
+        "title": task.title,
+        "body": { "content": task.notes, "contentType": "text" },
+        "dueDateTime": due,
+        "status": if task.done { "completed" } else { "notStarted" },
+    })
 }
 
 impl ContactBackend for GraphBackend {
@@ -1554,6 +1620,16 @@ fn replies_setting(reply: &AutoReply) -> Value {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn reads_and_writes_to_do_tasks() {
+        let found = json!({ "id": "t", "title": "Call Ada", "status": "completed",
+            "dueDateTime": { "dateTime": "2027-01-05T00:00:00.0000000", "timeZone": "UTC" }, "body": { "content": "" } });
+        let task = todo_task("l", &found).unwrap();
+        assert_eq!((task.due.as_deref(), task.done, task.list.as_str()), (Some("2027-01-05"), true, "l"));
+        let body = todo_body(&Task { due: None, done: false, ..task });
+        assert_eq!((body["status"].as_str(), body["dueDateTime"].is_null()), (Some("notStarted"), true));
+    }
 
     #[test]
     fn writes_how_the_time_shows_only_when_changed() {

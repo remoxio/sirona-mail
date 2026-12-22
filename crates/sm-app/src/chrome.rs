@@ -327,7 +327,17 @@ impl MailWindow {
                         .label(span.name())
                         .selected(self.span == span)
                         .on_click(cx.listener(move |this, _, _, cx| this.set_span(span, cx)))
-                })),
+                }))
+                .child(divider())
+                .child(
+                    Button::new("tasks")
+                        .ghost()
+                        .small()
+                        .icon(IconName::ListTodo)
+                        .label("Tasks")
+                        .selected(self.tasks_shown)
+                        .on_click(cx.listener(|this, _, _, cx| this.toggle_tasks(cx))),
+                ),
             View::People => {
                 let account = self.selected.0;
                 bar.child(

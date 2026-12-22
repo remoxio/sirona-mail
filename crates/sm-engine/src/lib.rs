@@ -25,6 +25,7 @@ pub use sm_auth::{OAuthSettings, Provider};
 use sm_core::{
     Attachment, AutoReply, Calendar, CalendarBackend, CalendarEvent, Contact, ContactBackend, Error, Folder,
     FolderChange, Identity, MailBackend, Mailbox, MessageBody, MessageSummary, NewAttachment, Outgoing, Reply, Rule,
+    Task,
 };
 use sm_dav::DavBackend;
 pub use sm_dav::{DavSettings, Invitation, invitation, reply_text};
@@ -71,6 +72,10 @@ pub enum Command {
     DeleteCalendar(Calendar),
     // An `.ics` link tried before subscribing to it.
     CheckFeed(String),
+    Tasks,
+    // Before, after.
+    SaveTask(Option<Task>, Task),
+    DeleteTask(Task),
     // A calendar's id and an `.ics` file.
     ImportEvents(String, PathBuf),
     ExportEvents(String, PathBuf),
@@ -153,6 +158,8 @@ pub enum Event {
     ContactsFile(Result<String, String>),
     // Saved; the invitation in it is for the app to mail, as the server will not.
     Invite(String),
+    Tasks(Result<sm_core::Tasks, String>),
+    TaskChanged(Result<(), String>),
     Rules(Result<Option<Vec<Rule>>, String>),
     RuleChanged(Result<(), String>),
     SecretNeeded(Option<String>),
@@ -224,6 +231,9 @@ impl Handle {
             | Command::CheckFeed(..)
             | Command::ImportEvents(..)
             | Command::ExportEvents(..)
+            | Command::Tasks
+            | Command::SaveTask(..)
+            | Command::DeleteTask(_)
             | Command::AnswerInvitation(..) => self.calendar.as_ref(),
             Command::Contacts
             | Command::SaveContact(..)
@@ -543,6 +553,9 @@ impl Engine {
                 | Command::CheckFeed(..)
                 | Command::ImportEvents(..)
                 | Command::ExportEvents(..)
+                | Command::Tasks
+                | Command::SaveTask(..)
+                | Command::DeleteTask(_)
                 | Command::AnswerInvitation(..)
         );
         let contacts = matches!(
@@ -598,7 +611,10 @@ impl Engine {
                     | Command::DeleteCalendar(..)
                     | Command::CheckFeed(..)
                     | Command::ImportEvents(..)
-                    | Command::ExportEvents(..) => "this account's calendars are turned off.",
+                    | Command::ExportEvents(..)
+                    | Command::Tasks
+                    | Command::SaveTask(..)
+                    | Command::DeleteTask(_) => "this account's calendars are turned off.",
                     Command::SaveContact(..)
                     | Command::DeleteContact(_)
                     | Command::ImportContacts(_)
@@ -1039,6 +1055,19 @@ impl<B: CalendarBackend + 'static> Worker for Calendars<B> {
                 let mail = self.0.answer_invitation(&text, answer, &me).await?;
                 Ok(Event::Answered(text, answer, Ok(mail)))
             }
+            Command::Tasks => {
+                let (lists, mut tasks) = self.0.tasks().await?;
+                sm_core::task_order(&mut tasks);
+                Ok(Event::Tasks(Ok((lists, tasks))))
+            }
+            Command::SaveTask(before, task) => {
+                self.0.save_task(before.as_ref(), &task).await?;
+                Ok(Event::TaskChanged(Ok(())))
+            }
+            Command::DeleteTask(task) => {
+                self.0.delete_task(&task).await?;
+                Ok(Event::TaskChanged(Ok(())))
+            }
             command => Err(misrouted(command)),
         }
     }
@@ -1167,6 +1196,8 @@ fn answer(command: &Command, reason: String) -> Option<Event> {
             Some(Event::EventChanged(Err(reason)))
         }
         Command::CheckFeed(url) => Some(Event::FeedChecked(url.clone(), Err(reason))),
+        Command::Tasks => Some(Event::Tasks(Err(reason))),
+        Command::SaveTask(..) | Command::DeleteTask(_) => Some(Event::TaskChanged(Err(reason))),
         Command::SaveContact(..) | Command::DeleteContact(_) => Some(Event::ContactChanged(Err(reason))),
         Command::AnswerInvitation(text, answer, _) => Some(Event::Answered(text.clone(), *answer, Err(reason))),
         // The composer falls back to the account's address.
@@ -1209,6 +1240,9 @@ fn stored(store: &Store, address: &str, command: &Command) -> sm_store::Result<O
         | Command::SaveCalendar(..)
         | Command::DeleteCalendar(..)
         | Command::CheckFeed(..)
+        | Command::Tasks
+        | Command::SaveTask(..)
+        | Command::DeleteTask(_)
         | Command::ImportEvents(..)
         | Command::ExportEvents(..)
         | Command::ImportContacts(_)

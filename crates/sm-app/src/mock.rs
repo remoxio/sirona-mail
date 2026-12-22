@@ -6,7 +6,7 @@ use sm_core::FolderRole::{self, *};
 use sm_core::{
     Account, Attachment, Attendee, Calendar, CalendarBackend, CalendarEvent, Contact, ContactBackend, Error, Folder,
     FolderChange, Headers, MailBackend, Mailbox, MessageBody, MessageSummary, NewAttachment, Outgoing, Repeat, Reply,
-    Result, Rule,
+    Result, Rule, Task, TaskList,
 };
 use sm_engine::{Backends, Engine};
 
@@ -355,6 +355,27 @@ struct SampleBackend {
     edited: Arc<Mutex<HashMap<String, Option<CalendarEvent>>>>,
     // Added or changed calendars by id; none once deleted.
     calendars: Arc<Mutex<HashMap<String, Option<Calendar>>>>,
+    tasks: Arc<Mutex<Vec<Task>>>,
+}
+
+fn sample_tasks() -> Vec<Task> {
+    let today = chrono::Local::now().date_naive();
+    let day = |offset: i64| Some((today + chrono::Duration::days(offset)).format("%Y-%m-%d").to_string());
+    let task = |id: &str, list: &str, title: &str, due, done| Task {
+        id: id.into(),
+        list: list.into(),
+        title: title.into(),
+        due,
+        done,
+        ..Task::default()
+    };
+    vec![
+        task("t1", "work", "Send the Q4 slides to Ada", day(1), false),
+        task("t2", "work", "Book the room for the sprint review", day(-1), false),
+        task("t3", "work", "Answer Fabrikam's invoice", None, false),
+        task("t4", "work", "Expense report", day(-3), true),
+        task("t5", "home", "Renew the passport", day(20), false),
+    ]
 }
 
 // Fixed for the run, so a sample's date stays the same between reads.
@@ -634,6 +655,29 @@ impl CalendarBackend for SampleBackend {
     async fn answer_invitation(&mut self, _: &str, answer: Option<Reply>, _: &Mailbox) -> Result<bool> {
         Ok(answer.is_some())
     }
+
+    async fn tasks(&mut self) -> Result<sm_core::Tasks> {
+        let lists =
+            [("work", "Work"), ("home", "Home")].map(|(id, name)| TaskList { id: id.into(), name: name.into() });
+        Ok((lists.to_vec(), self.tasks.lock().unwrap().clone()))
+    }
+
+    async fn save_task(&mut self, before: Option<&Task>, task: &Task) -> Result<()> {
+        let mut tasks = self.tasks.lock().unwrap();
+        match before {
+            Some(before) => tasks.iter_mut().filter(|kept| kept.id == before.id).for_each(|kept| *kept = task.clone()),
+            None => {
+                let id = format!("t{}", tasks.len() + 100);
+                tasks.push(Task { id, ..task.clone() });
+            }
+        }
+        Ok(())
+    }
+
+    async fn delete_task(&mut self, task: &Task) -> Result<()> {
+        self.tasks.lock().unwrap().retain(|kept| kept.id != task.id);
+        Ok(())
+    }
 }
 
 impl ContactBackend for SampleBackend {
@@ -713,6 +757,7 @@ pub fn start(engine: &mut Engine) -> Vec<Account> {
                 rules: Arc::default(),
                 edited: Arc::default(),
                 calendars: Arc::default(),
+                tasks: Arc::new(Mutex::new(sample_tasks())),
             };
             let backends = Backends {
                 folders: sample.clone(),

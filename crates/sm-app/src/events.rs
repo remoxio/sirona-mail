@@ -93,6 +93,8 @@ impl MailWindow {
                 }
             }
             Event::Invite(text) => self.invite(account, text, window, cx),
+            Event::Tasks(loaded) => self.tasks_loaded(account, loaded),
+            Event::TaskChanged(result) => self.task_changed(account, result, window, cx),
             Event::FeedChecked(link, result) => self.feed_checked(link, result, cx),
             Event::Answered(text, answer, result) => self.answered(account, text, answer, result, window, cx),
             Event::DraftSaved(number, result) => self.draft_saved(account, number, result, window, cx),

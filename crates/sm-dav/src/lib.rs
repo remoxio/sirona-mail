@@ -7,7 +7,7 @@ use calcard::icalendar::dates::TimeOrDelta;
 use calcard::icalendar::{
     ICalendar, ICalendarAction, ICalendarClassification, ICalendarComponent, ICalendarComponentType, ICalendarDay,
     ICalendarDuration, ICalendarEntry, ICalendarFrequency, ICalendarMethod, ICalendarParameter, ICalendarParameterName,
-    ICalendarParameterValue, ICalendarParticipationStatus, ICalendarProperty, ICalendarRecurrenceRule,
+    ICalendarParameterValue, ICalendarParticipationStatus, ICalendarProperty, ICalendarRecurrenceRule, ICalendarStatus,
     ICalendarTransparency, ICalendarValue, ICalendarValueType, ICalendarWeekday,
 };
 use calcard::vcard::{VCard, VCardProperty};
@@ -18,7 +18,7 @@ use roxmltree::{Document, Node};
 use serde::Deserialize;
 use sm_core::{
     Attendee, Calendar, CalendarBackend, CalendarEvent, Contact, ContactBackend, Error, Mailbox, Repeat, Reply, Result,
-    ShowAs, changed_elsewhere, meeting_link, other,
+    ShowAs, Task, TaskList, changed_elsewhere, meeting_link, other,
 };
 
 const DAV: &str = "DAV:";
@@ -141,12 +141,17 @@ fn color(text: &str) -> Option<u32> {
 }
 
 fn calendars(base: &Url, text: &str) -> Result<Vec<Calendar>> {
+    collections(base, text, "VEVENT", false)
+}
+
+// The calendars holding `component`s; those that don't say too, unless `strict`.
+fn collections(base: &Url, text: &str, component: &str, strict: bool) -> Result<Vec<Calendar>> {
     let document = Document::parse(text).map_err(other)?;
     Ok(responses(&document)
         .filter(|(_, response)| is_collection(*response, CALDAV, "calendar"))
         .filter(|(_, response)| {
             prop(*response, CALDAV, "supported-calendar-component-set")
-                .is_none_or(|set| set.children().any(|comp| comp.attribute("name") == Some("VEVENT")))
+                .map_or(!strict, |set| set.children().any(|comp| comp.attribute("name") == Some(component)))
         })
         .filter_map(|(href, response)| {
             Some(Calendar {
@@ -903,6 +908,67 @@ fn new_calendar(uid: &str) -> Result<ICalendar> {
     ICalendar::parse(&text).map_err(|_| other("the new event could not be written"))
 }
 
+fn task(list: &str, id: String, version: String, text: &str) -> Option<Task> {
+    let ical = ICalendar::parse(text).ok()?;
+    let todo = ical.components.iter().find(|component| component.component_type == ICalendarComponentType::VTodo)?;
+    let value = |name: ICalendarProperty| todo.entries.iter().find(|entry| entry.name == name)?.values.first();
+    let text = |name| value(name).and_then(|value| value.as_text()).unwrap_or_default().to_string();
+    let due = match value(ICalendarProperty::Due) {
+        Some(ICalendarValue::PartialDateTime(due)) => {
+            Some(format!("{:04}-{:02}-{:02}", due.year?, due.month?, due.day?))
+        }
+        _ => None,
+    };
+    let done = matches!(value(ICalendarProperty::Status), Some(ICalendarValue::Status(ICalendarStatus::Completed)))
+        || value(ICalendarProperty::Completed).is_some();
+    let (title, notes) = (text(ICalendarProperty::Summary), text(ICalendarProperty::Description));
+    Some(Task { id, list: list.to_string(), title, notes, due, done, version })
+}
+
+// The task's own lines; the file's other lines stay as they were.
+fn task_lines(task: &Task) -> String {
+    let mut lines = format!("SUMMARY:{}\r\n", card_text(&task.title));
+    if !task.notes.trim().is_empty() {
+        lines += &format!("DESCRIPTION:{}\r\n", card_text(&task.notes));
+    }
+    if let Some(due) = &task.due {
+        lines += &format!("DUE;VALUE=DATE:{}\r\n", due.replace('-', ""));
+    }
+    let status = if task.done { "COMPLETED" } else { "NEEDS-ACTION" };
+    lines += &format!("STATUS:{status}\r\n");
+    if task.done {
+        lines += &format!("COMPLETED:{}\r\nPERCENT-COMPLETE:100\r\n", stamp(chrono::Utc::now().timestamp()));
+    }
+    lines
+}
+
+fn new_task_text(uid: &str, task: &Task) -> String {
+    let now = stamp(chrono::Utc::now().timestamp());
+    format!(
+        "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Sirona Mail//EN\r\nBEGIN:VTODO\r\nUID:{uid}\r\nDTSTAMP:{now}\r\n{}END:VTODO\r\nEND:VCALENDAR\r\n",
+        task_lines(task)
+    )
+}
+
+fn changed_task_text(text: &str, task: &Task) -> Result<String> {
+    let mut ical = ICalendar::parse(text).map_err(|_| other("the task could not be read"))?;
+    let fresh = ICalendar::parse(new_task_text("x", task)).map_err(|_| other("the task could not be written"))?;
+    let owned = [
+        ICalendarProperty::Summary,
+        ICalendarProperty::Description,
+        ICalendarProperty::Due,
+        ICalendarProperty::Status,
+        ICalendarProperty::Completed,
+        ICalendarProperty::PercentComplete,
+    ];
+    let is_todo = |component: &&ICalendarComponent| component.component_type == ICalendarComponentType::VTodo;
+    let lines = fresh.components.iter().find(is_todo).map(|todo| todo.entries.clone()).unwrap_or_default();
+    let todo = ical.components.iter_mut().find(|component| component.component_type == ICalendarComponentType::VTodo);
+    let todo = todo.ok_or_else(|| other("the file holds no task"))?;
+    replace(todo, &owned, lines.into_iter().filter(|line| owned.contains(&line.name)));
+    Ok(ical.to_string())
+}
+
 fn contact(id: String, version: String, text: &str) -> Option<Contact> {
     let card = VCard::parse(text).ok()?;
     let values = |property: VCardProperty| -> Vec<String> {
@@ -1211,6 +1277,45 @@ impl DavBackend {
         let props = "<d:prop><d:resourcetype/><d:displayname/><a:calendar-color/><c:supported-calendar-component-set/><d:current-user-privilege-set/></d:prop>";
         let (url, text) = self.dav("PROPFIND", home, "1", xml("d:propfind", props)).await?;
         calendars(&url, &text)
+    }
+
+    async fn list_tasks(&mut self) -> Result<sm_core::Tasks> {
+        let home = self.home(CALDAV, "calendar-home-set").await?;
+        let props = "<d:prop><d:resourcetype/><d:displayname/><c:supported-calendar-component-set/></d:prop>";
+        let (url, text) = self.dav("PROPFIND", home, "1", xml("d:propfind", props)).await?;
+        let (lists, said) = (collections(&url, &text, "VTODO", false)?, collections(&url, &text, "VTODO", true)?);
+        let mut tasks = Vec::new();
+        for list in &lists {
+            let query = r#"<d:prop><d:getetag/><c:calendar-data/></d:prop><c:filter><c:comp-filter name="VCALENDAR"><c:comp-filter name="VTODO"/></c:comp-filter></c:filter>"#;
+            let url = Url::parse(&list.id).map_err(other)?;
+            let (url, text) = self.dav("REPORT", url, "1", xml("c:calendar-query", query)).await?;
+            for (href, etag, data) in data(&text, CALDAV, "calendar-data")? {
+                let href = url.join(&href).map_or(href, |url| url.to_string());
+                tasks.extend(task(&list.id, href, etag, &data));
+            }
+        }
+        // Calendars that don't say what they take count when they hold tasks.
+        let kept = |list: &Calendar| said.contains(list) || tasks.iter().any(|task| task.list == list.id);
+        let lists = lists
+            .iter()
+            .filter(|list| kept(list))
+            .map(|list| TaskList { id: list.id.clone(), name: list.name.clone() });
+        let lists = lists.collect();
+        Ok((lists, tasks))
+    }
+
+    async fn write_task(&mut self, before: Option<&Task>, task: &Task) -> Result<()> {
+        let Some(before) = before.filter(|before| !before.id.is_empty()) else {
+            let uid = format!("{:016x}{:016x}", getrandom::u64().map_err(other)?, getrandom::u64().map_err(other)?);
+            let url = in_calendar(&task.list, &format!("{uid}.ics"))?;
+            let headers = [(CONTENT_TYPE, ICS), (IF_NONE_MATCH, "*")];
+            return self.send("PUT", url, &headers, new_task_text(&uid, task)).await.map(drop);
+        };
+        let url = Url::parse(&before.id).map_err(other)?;
+        let (_, text) = self.send("GET", url.clone(), &[], String::new()).await?;
+        let version = (!before.version.is_empty()).then_some((IF_MATCH, before.version.as_str()));
+        let headers: Vec<_> = [(CONTENT_TYPE, ICS)].into_iter().chain(version).collect();
+        self.send("PUT", url, &headers, changed_task_text(&text, task)?).await.map(drop)
     }
 
     async fn list_events(&mut self, calendar: &str, start: i64, end: i64) -> Result<Vec<CalendarEvent>> {
@@ -1525,6 +1630,24 @@ impl CalendarBackend for DavBackend {
         self.invitation.take()
     }
 
+    async fn tasks(&mut self) -> Result<sm_core::Tasks> {
+        let result = self.list_tasks().await;
+        self.after(result)
+    }
+
+    async fn save_task(&mut self, before: Option<&Task>, task: &Task) -> Result<()> {
+        let result = self.write_task(before, task).await;
+        self.after(result)
+    }
+
+    async fn delete_task(&mut self, task: &Task) -> Result<()> {
+        let url = Url::parse(&task.id).map_err(other)?;
+        let headers: Vec<_> =
+            (!task.version.is_empty()).then_some((IF_MATCH, task.version.as_str())).into_iter().collect();
+        let result = self.send("DELETE", url, &headers, String::new()).await.map(drop);
+        self.after(result)
+    }
+
     async fn answer_invitation(&mut self, invitation: &str, answer: Option<Reply>, me: &Mailbox) -> Result<bool> {
         let result = self.answer(invitation, answer, me).await;
         self.after(result)
@@ -1597,6 +1720,29 @@ mod tests {
     <propstat><prop><calendar-color xmlns="http://apple.com/ns/ical/"/><supported-calendar-component-set xmlns="urn:ietf:params:xml:ns:caldav"/></prop><status>HTTP/1.1 404 Not Found</status></propstat>
   </response>
 </multistatus>"##;
+
+    #[test]
+    fn reads_and_changes_a_task() {
+        let text = "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:x\r\nBEGIN:VTODO\r\nUID:t1\r\nSUMMARY:Pay rent\r\nDUE;VALUE=DATE:20270101\r\nX-KEEP:yes\r\nEND:VTODO\r\nEND:VCALENDAR\r\n";
+        let read = task("list", "t1.ics".into(), "e1".into(), text).unwrap();
+        assert_eq!((read.title.as_str(), read.due.as_deref(), read.done), ("Pay rent", Some("2027-01-01"), false));
+        let done = Task { done: true, title: "Pay rent, now".into(), due: None, ..read };
+        let changed = changed_task_text(text, &done).unwrap();
+        assert!(
+            changed.contains("X-KEEP:yes") && changed.contains("STATUS:COMPLETED") && !changed.contains("DUE"),
+            "{changed}"
+        );
+        let again = task("list", String::new(), String::new(), &changed).unwrap();
+        assert_eq!((again.title.as_str(), again.done), ("Pay rent, now", true));
+        let fresh = task(
+            "list",
+            String::new(),
+            String::new(),
+            &new_task_text("n", &Task { title: "New".into(), due: Some("2027-02-03".into()), ..Task::default() }),
+        )
+        .unwrap();
+        assert_eq!((fresh.title.as_str(), fresh.due.as_deref(), fresh.done), ("New", Some("2027-02-03"), false));
+    }
 
     #[test]
     fn finds_a_groups_people() {
