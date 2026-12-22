@@ -1054,7 +1054,11 @@ impl<B: ContactBackend + 'static> Worker for Contacts<B> {
                 let text = tokio::fs::read_to_string(&file)
                     .await
                     .map_err(|error| sm_core::other(format!("{}: {error}", file.display())))?;
-                let contacts = sm_dav::file_contacts(&text);
+                let csv = file.extension().is_some_and(|extension| extension.eq_ignore_ascii_case("csv"));
+                let contacts = match csv {
+                    true => sm_core::contacts_csv::csv_contacts(&text),
+                    false => sm_dav::file_contacts(&text),
+                };
                 if contacts.is_empty() {
                     return Ok(Event::ContactsFile(Err(format!("{} holds no contacts", file.display()))));
                 }

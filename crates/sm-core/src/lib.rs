@@ -10,6 +10,7 @@ pub mod about;
 pub mod checks;
 pub mod cleanup;
 pub mod collected;
+pub mod contacts_csv;
 pub mod conversations;
 pub mod dates;
 pub mod folder_tree;
