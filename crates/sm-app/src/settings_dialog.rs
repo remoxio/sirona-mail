@@ -229,6 +229,19 @@ impl SettingsDialog {
             group("Trash and Junk", empty),
         ];
         groups.extend(blocked.map(|blocked| group("Blocked senders", blocked)));
+        let templates = self.draft.templates.iter().enumerate().map(|(at, template)| {
+            h_flex().gap_2().text_xs().child(div().flex_1().child(template.name().to_string())).child(
+                Button::new(("remove-template", at)).outline().small().label("Remove").on_click(cx.listener(
+                    move |this, _, _, cx| {
+                        this.draft.templates.remove(at);
+                        cx.notify();
+                    },
+                )),
+            )
+        });
+        if !self.draft.templates.is_empty() {
+            groups.push(group("Templates", v_flex().gap_1().children(templates)));
+        }
         groups
     }
 

@@ -13,6 +13,7 @@ use gpui_kit::component::{ActiveTheme, Disableable, Icon, IndexPath, Selectable,
 use gpui_kit::prelude::FluentBuilder;
 use gpui_kit::*;
 use gpui_look::dialogs::window::question;
+use sm_core::templates::{self, Template};
 use sm_core::{Attachment, FolderRole, Identity, Mailbox, MessageSummary, Original, Outgoing, Respond};
 use sm_engine::{Appearance, Command};
 
@@ -846,6 +847,7 @@ impl Render for Composer {
                     .on_click(cx.listener(|composer, _, window, cx| composer.send(window, cx))),
             )
             .child(self.later_button(sending, cx))
+            .child(self.templates_button(cx))
             .child(
                 Button::new("attach")
                     .ghost()
@@ -909,6 +911,45 @@ impl Render for Composer {
 }
 
 impl Composer {
+    fn templates_button(&self, cx: &mut Context<Self>) -> impl IntoElement {
+        let (composer, mail) = (cx.weak_entity(), self.mail.clone());
+        Button::new("templates").ghost().small().icon(IconName::File).label("Templates").dropdown_menu(
+            move |mut menu, _, cx| {
+                let templates = mail.upgrade().map(|mail| mail.read(cx).settings.templates.clone()).unwrap_or_default();
+                for template in templates {
+                    let composer = composer.clone();
+                    menu = menu.item(PopupMenuItem::new(template.name().to_string()).on_click(move |_, window, cx| {
+                        let _ = composer.update(cx, |this, cx| this.use_template(&template, window, cx));
+                    }));
+                }
+                let composer = composer.clone();
+                menu.separator().item(PopupMenuItem::new("Save as a template").on_click(move |_, _, cx| {
+                    let _ = composer.update(cx, |this, cx| this.save_template(cx));
+                }))
+            },
+        )
+    }
+
+    fn use_template(&mut self, template: &Template, window: &mut Window, cx: &mut Context<Self>) {
+        let (subject, body) = (self.subject.read(cx).value(), self.body.read(cx).value());
+        let (subject, body) = templates::applied(template, &subject, &body);
+        self.subject.update(cx, |input, cx| input.set_value(subject, window, cx));
+        self.body.update(cx, |input, cx| input.set_value(body, window, cx));
+    }
+
+    fn save_template(&mut self, cx: &mut Context<Self>) {
+        let template = Template::of(&self.subject.read(cx).value(), &self.body.read(cx).value());
+        let note = format!("Saved as the template “{}”.", template.name());
+        let mail = self.mail.clone();
+        let Ok(home) = mail.read_with(cx, |mail, _| mail.home) else { return };
+        home.run(cx, move |window, cx| {
+            let _ = mail.update(cx, |mail, cx| {
+                mail.change_settings(window, cx, |settings| templates::keep(&mut settings.templates, template))
+            });
+            window.push_notification(Notification::info(note), cx);
+        });
+    }
+
     fn later_button(&self, sending: bool, cx: &mut Context<Self>) -> impl IntoElement {
         let composer = cx.weak_entity();
         Button::new("send-later")

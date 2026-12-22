@@ -138,6 +138,7 @@ pub struct Settings {
     pub empty_after: u32,
     // Seconds a sent message waits for Undo.
     pub undo_send: u32,
+    pub templates: Vec<sm_core::templates::Template>,
     // Mail drawn light while the app is dark.
     pub light_mail: bool,
     pub conversations: bool,
@@ -157,6 +158,7 @@ impl Default for Settings {
             blocked_senders: Vec::new(),
             empty_after: 0,
             undo_send: 5,
+            templates: Vec::new(),
             light_mail: false,
             conversations: true,
             sort: Sort::Date,

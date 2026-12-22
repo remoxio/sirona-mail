@@ -21,6 +21,7 @@ pub mod respond;
 pub mod rules;
 pub mod search;
 pub mod snooze;
+pub mod templates;
 pub mod wide_search;
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Serialize, Deserialize)]

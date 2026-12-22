@@ -43,7 +43,7 @@ What other mail, calendar and contacts apps do, and where Sirona Mail stands. Th
 | Focused inbox / sorting newsletters apart | OL, GM, SP | — | P3 |
 | Rules and filters (on the server: Sieve, Graph rules, Gmail filters) | all | Done for Outlook (Graph inbox rules) and Gmail (filters, own labels only); IMAP servers with ManageSieve (port 4190, STARTTLS) as a marked block at the end of the running Sieve script, the rest of it kept; other accounts run them in the app on new Inbox mail while it is open, kept in accounts.toml; from/to/subject contains → move, mark read, delete; rules doing more are shown but not edited; untested on the real services | — |
 | Automatic replies | OL, GM, EM | Partly (Gmail only) | P2 |
-| Templates and quick parts | OL, TB, GM, SP, EM | — | P3 |
+| Templates and quick parts | OL, TB, GM, SP, EM | Done (composer › Templates: save the message as one, named by its subject, or start from one; removed in Settings › Mail; on this computer) | — |
 | Unsubscribe button (`List-Unsubscribe`) | GM, OL, AP, SP | Done (one click by RFC 8058 when offered, else a prefilled mail, else the list's page; not in Junk; DKIM not checked) | — |
 | Block a sender | OL, GM, AP, SP | Done (message menu; its mail goes to Junk as it arrives while the app runs, every account; Settings › Mail lists them with Forget; kept on this computer, not on the server) | — |
 | Warn before sending: "attached" but no file, no subject | OL, TB, GM, SP | Done (own words only, not the signature or quote; English, Hungarian, German, French, Spanish, Italian, Dutch; file names like report.pdf) | — |
