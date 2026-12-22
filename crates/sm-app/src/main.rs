@@ -118,6 +118,8 @@ struct MailWindow {
     heights: Rc<RefCell<HashMap<String, Pixels>>>,
     // The row to scroll into view once drawn.
     scroll_to: Cell<Option<String>>,
+    // The open message's conversation, folded by a click on it.
+    folded: Option<String>,
     bodies: HashMap<(usize, String, String), MessageBody>,
     wanted: HashMap<attachments_view::AttachmentKey, attachments_view::Want>,
     html: html_view::HtmlState,
@@ -414,6 +416,7 @@ impl MailWindow {
             changes: None,
             heights: Rc::default(),
             scroll_to: Cell::default(),
+            folded: None,
             bodies: HashMap::new(),
             wanted: HashMap::new(),
             html: html_view::HtmlState::default(),
@@ -1095,6 +1098,7 @@ impl MailWindow {
     // Shows in tab 0.
     fn open(&mut self, id: String, cx: &mut Context<Self>) {
         (self.selection, self.anchor) = (vec![id.clone()], Some(id.clone()));
+        self.folded = None;
         let folder = self.current().map(|folder| folder.id.clone());
         if let Some(at) = self.tabs.iter().position(|tab| Some(&tab.folder) == folder.as_ref() && tab.id == id) {
             return self.pick_tab(at + 1, cx);
@@ -1769,9 +1773,10 @@ impl MailWindow {
                 let gone = *motion == Motion::Leaves;
                 let kind = match thread(message) {
                     Some(members) => {
-                        let open = members.iter().any(|member| {
-                            self.message.as_ref() == Some(&member.id) || self.selection.contains(&member.id)
-                        });
+                        let open = self.folded.as_deref() != Some(conversations::key(message))
+                            && members.iter().any(|member| {
+                                self.message.as_ref() == Some(&member.id) || self.selection.contains(&member.id)
+                            });
                         if members[0].id == message.id {
                             let head = Row::Head(members, open);
                             let row = self.message_row(message, time.clone(), gone, head, cx);
@@ -1904,9 +1909,17 @@ impl MailWindow {
         let dragged = message_tabs::DraggedMessage { folder, message: message.clone(), ids };
         let (clicked, middle, menu) = (dragged.clone(), dragged.clone(), dragged.clone());
         let (mail, dragging) = (cx.weak_entity(), self.dragging.clone());
+        let folding = match kind {
+            Row::Head(_, true) => Some(conversations::key(message).to_string()),
+            _ => None,
+        };
         row.on_click(cx.listener(move |this, event: &ClickEvent, window, cx| {
             let plain = !event.modifiers().secondary(cx) && !event.modifiers().shift;
             match event.click_count() {
+                1 if plain && folding.is_some() => {
+                    this.folded = folding.clone();
+                    cx.notify();
+                }
                 2 if plain => this.open_tab(clicked.folder.clone(), &clicked.message, true, cx),
                 _ => this.click_row(id.clone(), event.modifiers(), window, cx),
             }
