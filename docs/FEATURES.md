@@ -149,7 +149,7 @@ What other mail, calendar and contacts apps do, and where Sirona Mail stands. Th
 | Keyboard shortcuts list; Gmail-style keys | GM, SH, SP, OL | — | P3 |
 | Command palette | SH | — | P3 |
 | Tray icon, start with the system | TB, EM, OL | — | P3 |
-| Updates | all | — | P2 |
+| Updates | all | Partly (at start asks GitHub for the newest release and says when one is out; Settings › Appearance turns it off; no installing) | P2 |
 | Moving in from Thunderbird or Outlook (accounts, mail) | EM, TB | — | P3 |
 
 ## Suggested order

@@ -175,7 +175,14 @@ impl SettingsDialog {
                 this.draft.text_scale = TEXT_SCALES[*at].0;
                 cx.notify();
             }));
-        vec![group("Theme", themes), group("Text size", sizes)]
+        let updates = Checkbox::new("check-updates")
+            .label("Tell me when a new version is out")
+            .checked(self.draft.check_updates)
+            .on_click(cx.listener(|this, checked: &bool, _, cx| {
+                this.draft.check_updates = *checked;
+                cx.notify();
+            }));
+        vec![group("Theme", themes), group("Text size", sizes), group("Updates", updates)]
     }
 
     fn mail_page(&self, cx: &Context<Self>) -> Vec<GroupBox> {

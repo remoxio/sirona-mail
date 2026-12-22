@@ -47,6 +47,7 @@ mod snooze;
 mod spelling;
 mod time_dialog;
 mod unsubscribe;
+mod updates;
 mod window_place;
 
 use std::borrow::Cow;
@@ -356,6 +357,7 @@ fn placeholder(icon: IconName, text: impl Into<SharedString>, color: Hsla) -> Di
 
 impl MailWindow {
     fn new(start: Start, window: &mut Window, cx: &mut Context<Self>) -> Self {
+        cx.defer_in(window, |this, window, cx| this.check_updates(window, cx));
         let Start { engine, accounts, configs, mut events, banner, settings, profile, vault, opened } = start;
         let settings = settings.unwrap_or_else(|problem| {
             window.defer(cx, move |window, cx| window.push_notification(Notification::error(problem), cx));

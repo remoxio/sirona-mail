@@ -101,6 +101,8 @@ pub struct Settings {
     pub work_hours: (u32, u32),
     // Text size in percent of the desktop's.
     pub text_scale: u32,
+    // Asks GitHub for the newest release at start.
+    pub check_updates: bool,
 }
 
 impl Default for Settings {
@@ -122,6 +124,7 @@ impl Default for Settings {
             first_day: 0,
             work_hours: (8, 17),
             text_scale: 100,
+            check_updates: true,
         }
     }
 }

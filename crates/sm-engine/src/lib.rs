@@ -476,7 +476,35 @@ impl Engine {
         })
     }
 
-    // A small PNG of `domain`'s own icon.
+    // The newest release's version and page, when it is newer than this one.
+    pub fn newer_release(&self) -> tokio::task::JoinHandle<Option<(String, String)>> {
+        self.runtime.spawn(async move {
+            let url = sm_core::about::WEBSITE.replace("https://github.com/", "https://api.github.com/repos/");
+            let client = reqwest::Client::builder()
+                .timeout(std::time::Duration::from_secs(20))
+                .user_agent(format!("{}/{}", sm_core::about::NAME.replace(' ', ""), sm_core::about::VERSION))
+                .build()
+                .ok()?;
+            let release: serde_json::Value = serde_json::from_str(
+                &client
+                    .get(format!("{url}/releases/latest"))
+                    .send()
+                    .await
+                    .ok()?
+                    .error_for_status()
+                    .ok()?
+                    .text()
+                    .await
+                    .ok()?,
+            )
+            .ok()?;
+            let tag = release["tag_name"].as_str()?;
+            let page = release["html_url"].as_str()?;
+            sm_core::about::newer(sm_core::about::VERSION, tag)
+                .then(|| (tag.trim_start_matches('v').to_string(), page.to_string()))
+        })
+    }
+
     // RFC 8058 one-click unsubscribe.
     pub fn unsubscribe(&self, url: String) -> tokio::task::JoinHandle<Result<(), String>> {
         self.runtime.spawn(async move {
@@ -498,6 +526,7 @@ impl Engine {
         })
     }
 
+    // A small PNG of `domain`'s own icon.
     pub fn find_site_icon(&self, domain: String) -> tokio::task::JoinHandle<Option<Vec<u8>>> {
         self.runtime.spawn(async move { site_icon::site_icon(&domain).await })
     }

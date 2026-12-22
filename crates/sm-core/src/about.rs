@@ -9,6 +9,20 @@ pub const LICENCE: (&str, &str) =
     ("GNU General Public License 3.0 or later", "https://www.gnu.org/licenses/gpl-3.0.html");
 pub const TRADEMARKS: &str = "Google and Gmail are trademarks of Google LLC. Microsoft and Outlook are trademarks of the Microsoft group of companies. Apple and iCloud are trademarks of Apple Inc., registered in the U.S. and other countries. Yahoo, AOL and Fastmail are trademarks of their owners. Their names and logos only show which service an account is on; Sirona Mail is not affiliated with or endorsed by them.";
 
+// Whether a release tag ("v1.2.0") is a later version than `current`; pre-releases and odd tags are not.
+pub fn newer(current: &str, tag: &str) -> bool {
+    let parse = |version: &str| -> Option<Vec<u64>> {
+        version.trim_start_matches('v').split('.').map(|part| part.parse().ok()).collect()
+    };
+    matches!((parse(current), parse(tag)), (Some(current), Some(tag)) if tag > current)
+}
+
+#[test]
+fn compares_versions_by_number() {
+    assert!(newer("0.9.0", "v0.10.0") && newer("1.2", "1.2.1"));
+    assert!(!newer("1.2.0", "v1.2.0") && !newer("1.2.0", "1.1.9") && !newer("1.0.0", "v2.0.0-beta"));
+}
+
 // Another project's work in it: its name, what it does here, its licence and site.
 pub struct Part {
     pub name: &'static str,
