@@ -258,7 +258,7 @@ pub enum Command {
 pub enum Event {
     Folders(Vec<Folder>),
     Messages(String, Vec<MessageSummary>),
-    Body(String, String, MessageBody),
+    Body(String, String, Box<MessageBody>),
     Calendar(i64, i64, Vec<Calendar>, Vec<CalendarEvent>),
     // An event saved or deleted, or why not.
     EventChanged(Result<(), String>),
@@ -532,6 +532,27 @@ impl Engine {
     }
 
     // A small PNG of `domain`'s own icon.
+    // RFC 8058 one-click unsubscribe.
+    pub fn unsubscribe(&self, url: String) -> tokio::task::JoinHandle<Result<(), String>> {
+        self.runtime.spawn(async move {
+            let client = reqwest::Client::builder()
+                .timeout(std::time::Duration::from_secs(20))
+                .build()
+                .map_err(|error| error.to_string())?;
+            let sent = client
+                .post(&url)
+                .header("Content-Type", "application/x-www-form-urlencoded")
+                .body("List-Unsubscribe=One-Click")
+                .send()
+                .await
+                .map_err(|error| error.to_string())?;
+            match sent.status().is_success() {
+                true => Ok(()),
+                false => Err(format!("the list answered {}", sent.status())),
+            }
+        })
+    }
+
     pub fn find_site_icon(&self, domain: String) -> tokio::task::JoinHandle<Option<Vec<u8>>> {
         self.runtime.spawn(async move { site_icon::site_icon(&domain).await })
     }
@@ -826,7 +847,7 @@ impl<B: MailBackend + 'static> Worker for Mail<B> {
             }
             Command::Body(folder, id) => {
                 let body = self.0.body(&folder, &id).await?;
-                Event::Body(folder, id, body)
+                Event::Body(folder, id, Box::new(body))
             }
             Command::Search(folder, query) => {
                 let found = self.0.search(&folder, &query, LIMIT).await?;
@@ -1087,7 +1108,7 @@ fn stored(store: &Store, address: &str, command: &Command) -> sm_store::Result<O
         Command::Refresh => store.folders(address)?.map(Event::Folders),
         Command::Messages(folder) => store.messages(address, folder)?.map(|list| Event::Messages(folder.clone(), list)),
         Command::Body(folder, id) => {
-            store.body(address, folder, id)?.map(|body| Event::Body(folder.clone(), id.clone(), body))
+            store.body(address, folder, id)?.map(|body| Event::Body(folder.clone(), id.clone(), Box::new(body)))
         }
         Command::Calendar(start, end) => store
             .calendar(address, *start, *end)?
@@ -1612,7 +1633,7 @@ mod tests {
         engine.send(account, Command::Body("INBOX".into(), "7".into()));
         assert_eq!(
             events.blocking_recv(),
-            Some((account, Event::Body("INBOX".into(), "7".into(), MessageBody::plain("body 7"))))
+            Some((account, Event::Body("INBOX".into(), "7".into(), Box::new(MessageBody::plain("body 7")))))
         );
         engine.send(account, Command::Messages("Spam".into()));
         assert_eq!(events.blocking_recv(), Some((account, Event::Failed("no Spam".into()))));
@@ -1680,11 +1701,11 @@ mod tests {
         engine.send(account, Command::Body("INBOX".into(), "8".into()));
         assert_eq!(
             events.blocking_recv(),
-            Some((account, Event::Body("INBOX".into(), "7".into(), MessageBody::plain("stored body"))))
+            Some((account, Event::Body("INBOX".into(), "7".into(), Box::new(MessageBody::plain("stored body")))))
         );
         assert_eq!(
             events.blocking_recv(),
-            Some((account, Event::Body("INBOX".into(), "8".into(), MessageBody::plain("body 8"))))
+            Some((account, Event::Body("INBOX".into(), "8".into(), Box::new(MessageBody::plain("body 8")))))
         );
         engine.send(account, Command::Refresh);
         assert_eq!(events.blocking_recv(), Some((account, Event::Folders(inbox()))));
@@ -1700,7 +1721,7 @@ mod tests {
         engine.send(account, Command::Body("INBOX".into(), "3".into()));
         assert_eq!(
             events.blocking_recv(),
-            Some((account, Event::Body("INBOX".into(), "3".into(), MessageBody::plain("body 3"))))
+            Some((account, Event::Body("INBOX".into(), "3".into(), Box::new(MessageBody::plain("body 3")))))
         );
         let empty = Backends::<Locked, Locked, Locked> { calendar: None, contacts: None, ..backends(Some("stuck")) };
         let bare = engine.add(empty, None);
@@ -1814,7 +1835,7 @@ mod tests {
         engine.send(account, Command::Body("INBOX".into(), "7".into()));
         assert_eq!(
             events.blocking_recv(),
-            Some((account, Event::Body("INBOX".into(), "7".into(), MessageBody::plain("body 7"))))
+            Some((account, Event::Body("INBOX".into(), "7".into(), Box::new(MessageBody::plain("body 7")))))
         );
         engine.send(account, Command::Contacts);
         assert_eq!(

@@ -110,6 +110,28 @@ fn year(digits: &str) -> bool {
     digits.len() == 4 && digits.parse::<u32>().is_ok_and(|year| (1900..=2100).contains(&year))
 }
 
+#[derive(Clone, Debug, PartialEq)]
+pub enum Unsubscribe {
+    // RFC 8058: an HTTPS POST does it, no page to visit.
+    Post(String),
+    Mail(String),
+    Open(String),
+}
+
+// How to leave a list: one click if offered, else a mail, else its page.
+pub fn unsubscribe(headers: &crate::Headers) -> Option<Unsubscribe> {
+    let links: Vec<&str> =
+        headers.unsubscribe.split(',').filter_map(|link| link.trim().strip_prefix('<')?.strip_suffix('>')).collect();
+    let web = links.iter().find(|link| link.starts_with("https://"));
+    let mail = links.iter().find(|link| link.to_ascii_lowercase().starts_with("mailto:"));
+    match (web, mail) {
+        (Some(web), _) if headers.one_click => Some(Unsubscribe::Post(web.to_string())),
+        (_, Some(mail)) => Some(Unsubscribe::Mail(mail.to_string())),
+        (Some(web), _) => Some(Unsubscribe::Open(web.to_string())),
+        _ => None,
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -133,5 +155,24 @@ mod tests {
         assert_eq!(one_time_code("Your code", "Valid until 2026-12-23, call +36 1 234 5678, pay $1200."), None);
         assert_eq!(one_time_code("Meeting", "Room 4021 at 10:30"), None);
         assert_eq!(one_time_code("Your code", "It is 2026 now. Use 7731."), Some("7731".into()));
+    }
+
+    #[test]
+    fn leaves_a_list_the_easiest_way_offered() {
+        let headers = |unsubscribe: &str, one_click| crate::Headers {
+            unsubscribe: unsubscribe.into(),
+            one_click,
+            ..crate::Headers::default()
+        };
+        let both = "<mailto:off@example.com?subject=off>, <https://example.com/off?u=1>";
+        assert_eq!(unsubscribe(&headers(both, true)), Some(Unsubscribe::Post("https://example.com/off?u=1".into())));
+        assert_eq!(
+            unsubscribe(&headers(both, false)),
+            Some(Unsubscribe::Mail("mailto:off@example.com?subject=off".into()))
+        );
+        let web = "<https://example.com/off>";
+        assert_eq!(unsubscribe(&headers(web, false)), Some(Unsubscribe::Open("https://example.com/off".into())));
+        assert_eq!(unsubscribe(&headers("<http://example.com/off>", true)), None);
+        assert_eq!(unsubscribe(&headers("", false)), None);
     }
 }

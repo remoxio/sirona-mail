@@ -520,6 +520,10 @@ fn headers(message: &mail_parser::Message) -> Headers {
         cc: mailboxes(message.cc()),
         message_id: message.message_id().unwrap_or_default().to_string(),
         references: references.iter().map(|id| id.to_string()).collect(),
+        unsubscribe: message.header_raw("List-Unsubscribe").unwrap_or_default().trim().to_string(),
+        one_click: message
+            .header_raw("List-Unsubscribe-Post")
+            .is_some_and(|post| post.trim().eq_ignore_ascii_case("List-Unsubscribe=One-Click")),
     }
 }
 

@@ -160,6 +160,14 @@ struct FullMessage {
     cc_recipients: Vec<Recipient>,
     #[serde(default)]
     internet_message_id: String,
+    #[serde(default)]
+    internet_message_headers: Vec<NamedValue>,
+}
+
+#[derive(Deserialize)]
+struct NamedValue {
+    name: String,
+    value: String,
 }
 
 #[derive(Deserialize)]
@@ -1092,7 +1100,7 @@ impl MailBackend for GraphBackend {
     }
 
     async fn body(&mut self, _: &str, id: &str) -> Result<MessageBody> {
-        let fields = "body,bodyPreview,hasAttachments,from,replyTo,toRecipients,ccRecipients,internetMessageId";
+        let fields = "body,bodyPreview,hasAttachments,from,replyTo,toRecipients,ccRecipients,internetMessageId,internetMessageHeaders";
         let url = self.url(&["me", "messages", id], &[("$select", fields)])?;
         let message: FullMessage = self.get(url, None).await?;
         let (text, mut html) = match message.body.content_type.eq_ignore_ascii_case("html") {
@@ -1104,6 +1112,13 @@ impl MailBackend for GraphBackend {
             true => self.attachments(id, &mut html).await?,
             false => Vec::new(),
         };
+        let header = |name: &str| {
+            let found = message.internet_message_headers.iter().find(|header| header.name.eq_ignore_ascii_case(name));
+            found.map(|header| header.value.trim().to_string())
+        };
+        let unsubscribe = header("List-Unsubscribe").unwrap_or_default();
+        let one_click =
+            header("List-Unsubscribe-Post").is_some_and(|post| post.eq_ignore_ascii_case("List-Unsubscribe=One-Click"));
         let headers = Headers {
             from: mailboxes(message.from.into_iter().collect()),
             reply_to: mailboxes(message.reply_to),
@@ -1111,6 +1126,8 @@ impl MailBackend for GraphBackend {
             cc: mailboxes(message.cc_recipients),
             message_id: message.internet_message_id.trim_matches(['<', '>']).to_string(),
             references: Vec::new(),
+            unsubscribe,
+            one_click,
         };
         let invitation = match message.kind.contains("eventMessage") {
             true => self.calendar_text(id).await.unwrap_or_else(|error| {

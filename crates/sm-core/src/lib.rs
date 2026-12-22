@@ -109,6 +109,9 @@ pub struct Headers {
     // Without angle brackets.
     pub message_id: String,
     pub references: Vec<String>,
+    // List-Unsubscribe as written, and whether List-Unsubscribe-Post offers one click.
+    pub unsubscribe: String,
+    pub one_click: bool,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq)]

@@ -35,6 +35,7 @@ mod session;
 mod settings_dialog;
 mod snooze;
 mod spelling;
+mod unsubscribe;
 mod window_place;
 
 use std::borrow::Cow;
@@ -112,6 +113,8 @@ struct MailWindow {
     reminded: HashSet<String>,
     snoozes: sm_engine::Snoozes,
     snoozing: Option<snooze::Waiting>,
+    // Lists left this run, by List-Unsubscribe.
+    unsubscribed: HashSet<String>,
     filter: list_filter::Filter,
     _reminders: Task<()>,
     status: Vec<Status>,
@@ -421,6 +424,7 @@ impl MailWindow {
             reminded: HashSet::new(),
             snoozes: sm_engine::load_snoozes(&profile),
             snoozing: None,
+            unsubscribed: HashSet::new(),
             filter: list_filter::Filter::All,
             answers: HashMap::new(),
             _reminders: Self::start_reminders(window, cx),
@@ -668,7 +672,7 @@ impl MailWindow {
                                 || tabs.iter().any(|tab| tab.folder == *folder && tab.id == *id))
                     });
                 }
-                self.bodies.insert((account, folder, id), body);
+                self.bodies.insert((account, folder, id), *body);
             }
             Event::Calendar(start, end, calendars, events) => {
                 // Calendars and contacts work apart from mail: they may not clear a mail failure.
@@ -2385,6 +2389,7 @@ impl MailWindow {
                     ),
                 ))
             })
+            .children(body.and_then(|body| self.unsubscribe_bar(&key.1, body, cx)))
             .when_some(body.filter(|body| !body.attachments.is_empty()), |pane, body| {
                 pane.child(self.attachment_chips(key.clone(), &body.attachments, cx))
             })

@@ -285,6 +285,9 @@ fn encode(headers: &Headers) -> String {
         lists.iter().flat_map(|(kind, list)| list.iter().map(move |mailbox| mailbox_line(kind, mailbox))).collect();
     lines.push(format!("id\t{}", clean(&headers.message_id)));
     lines.extend(headers.references.iter().map(|id| format!("ref\t{}", clean(id))));
+    if !headers.unsubscribe.is_empty() {
+        lines.push(format!("unsub\t{}\t{}", clean(&headers.unsubscribe), if headers.one_click { "1" } else { "" }));
+    }
     lines.join("\n")
 }
 
@@ -299,6 +302,7 @@ fn decode(text: &str) -> Headers {
             "cc" => headers.cc.push(mailbox()),
             "id" => headers.message_id = first.into(),
             "ref" => headers.references.push(first.into()),
+            "unsub" => (headers.unsubscribe, headers.one_click) = (first.into(), second == "1"),
             _ => {}
         }
     }
@@ -941,6 +945,8 @@ mod tests {
             cc: vec![Mailbox { name: String::new(), address: "bob@example.com".into() }],
             message_id: "m2@example.com".into(),
             references: vec!["m0@example.com".into(), "m1@example.com".into()],
+            unsubscribe: "<mailto:off@example.com>, <https://example.com/off?u=1>".into(),
+            one_click: true,
             ..Headers::default()
         };
         let html = MessageBody {
