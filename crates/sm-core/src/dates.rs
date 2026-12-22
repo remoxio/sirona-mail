@@ -3,6 +3,27 @@ use serde::{Deserialize, Serialize};
 use std::collections::HashSet;
 use std::sync::atomic::{AtomicU8, Ordering};
 
+fn locale() -> chrono::Locale {
+    locale_of(crate::l10n::language())
+}
+
+fn locale_of(tag: &str) -> chrono::Locale {
+    match tag {
+        "hu" => chrono::Locale::hu_HU,
+        _ => chrono::Locale::en_US,
+    }
+}
+
+// A day with names in the app's language; the strftime pattern comes from a translation too.
+pub fn day(day: NaiveDate, pattern: &str) -> String {
+    day.format_localized(pattern, locale()).to_string()
+}
+
+// As `day`, for a day and time.
+pub fn at(at: chrono::NaiveDateTime, pattern: &str) -> String {
+    chrono::Utc.from_utc_datetime(&at).format_localized(pattern, locale()).to_string()
+}
+
 pub fn group_and_time(timestamp: i64, now: DateTime<Local>) -> (&'static str, String) {
     let Some(date) = Local.timestamp_opt(timestamp, 0).single() else { return ("Older", String::new()) };
     match (now.date_naive() - date.date_naive()).num_days() {
@@ -213,6 +234,14 @@ pub fn woken<T>(snoozed: &mut Vec<(i64, T)>, now: i64) -> Vec<T> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn names_days_in_the_apps_language() {
+        let day = NaiveDate::from_ymd_opt(2026, 12, 21).unwrap();
+        let hungarian = day.format_localized("%Y. %B %-d., %A", locale_of("hu")).to_string();
+        let english = day.format_localized("%A, %B %-d", locale_of("en")).to_string();
+        assert_eq!((hungarian.as_str(), english.as_str()), ("2026. december 21., hétfő", "Monday, December 21"));
+    }
 
     #[test]
     fn weeks_start_on_the_chosen_day() {
