@@ -6454,6 +6454,12 @@ dependencies = [
 ]
 
 [[package]]
+name = "qrcode"
+version = "0.15.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "ace1a365f55004297f2cf24acfd96d02966246ca423385273b58a7dc873ee14d"
+
+[[package]]
 name = "quick-error"
 version = "2.0.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -7674,6 +7680,7 @@ dependencies = [
  "chrono",
  "mail-parser",
  "serde",
+ "toml 0.9.12+spec-1.1.0",
 ]
 
 [[package]]
@@ -7707,6 +7714,7 @@ dependencies = [
  "image",
  "keyring",
  "mime_guess",
+ "qrcode",
  "reqwest",
  "roxmltree 0.21.2",
  "serde",
@@ -7717,6 +7725,8 @@ dependencies = [
  "sm-gmail",
  "sm-graph",
  "sm-imap",
+ "sm-jmap",
+ "sm-pop3",
  "sm-smtp",
  "sm-store",
  "tokio",
@@ -7787,6 +7797,31 @@ dependencies = [
  "tokio",
  "tokio-rustls",
  "utf7-imap",
+]
+
+[[package]]
+name = "sm-jmap"
+version = "0.1.0"
+dependencies = [
+ "chrono",
+ "reqwest",
+ "serde",
+ "serde_json",
+ "sm-core",
+ "sm-smtp",
+ "tokio",
+]
+
+[[package]]
+name = "sm-pop3"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "sm-core",
+ "sm-imap",
+ "sm-smtp",
+ "tokio",
 ]
 
 [[package]]
