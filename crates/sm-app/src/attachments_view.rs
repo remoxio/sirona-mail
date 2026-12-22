@@ -19,6 +19,30 @@ pub enum Want {
     // winmail.dat: its files into a folder, which opens.
     Unpack,
     Save(PathBuf),
+    // Fetched ahead, so a drag out of the window has a file to give.
+    Keep,
+}
+
+#[derive(Clone)]
+pub struct DraggedAttachment(SharedString);
+
+impl Render for DraggedAttachment {
+    fn render(&mut self, _: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
+        let theme = cx.theme();
+        h_flex()
+            .gap_2()
+            .px_3()
+            .py_1p5()
+            .rounded(theme.radius)
+            .border_1()
+            .border_color(theme.border)
+            .bg(theme.popover)
+            .text_color(theme.popover_foreground)
+            .shadow_md()
+            .text_sm()
+            .child(Icon::new(IconName::Paperclip).small())
+            .child(self.0.clone())
+    }
 }
 
 // Executable types: saved only, never opened.
@@ -138,8 +162,10 @@ impl MailWindow {
             .flex_wrap()
             .gap_2()
             .children(attachments.iter().enumerate().map(|(at, attachment)| {
-                let (opened, saved) = (attachment.clone(), attachment.clone());
+                let (opened, saved, kept) = (attachment.clone(), attachment.clone(), attachment.clone());
                 let (open_key, save_key) = (key.clone(), key.clone());
+                let file_key = (key.0, key.1.clone(), key.2.clone(), attachment.id.clone());
+                let (hover_key, mail) = (file_key.clone(), cx.weak_entity());
                 h_flex()
                     .id(("attachment", at))
                     .max_w(px(280.))
@@ -159,6 +185,20 @@ impl MailWindow {
                     .on_click(cx.listener(move |this, _, window, cx| {
                         this.open_attachment(open_key.clone(), opened.clone(), window, cx);
                     }))
+                    .on_hover(cx.listener(move |this, hovered: &bool, _, _| {
+                        if *hovered && !this.fetched.contains_key(&hover_key) && !this.wanted.contains_key(&hover_key) {
+                            this.wanted.insert(hover_key.clone(), Want::Keep);
+                            let (account, folder, id, _) = hover_key.clone();
+                            this.engine.send(account, Command::Attachment(folder, id, kept.clone()));
+                        }
+                    }))
+                    .on_drag(DraggedAttachment(attachment.name.clone().into()), |dragged, _, _, cx| {
+                        cx.new(|_| dragged.clone())
+                    })
+                    .external_drag_payload(move |_: &DraggedAttachment, _, cx| {
+                        let file = mail.upgrade()?.read(cx).fetched.get(&file_key).cloned()?;
+                        Some(ExternalDragPayload::Files(FileDragPaths::new([(file, false)])))
+                    })
                     .child(Icon::new(icon_for(attachment)).text_color(muted))
                     .child(
                         v_flex()
@@ -331,7 +371,9 @@ impl MailWindow {
     }
 
     pub fn attachment_ready(&mut self, key: AttachmentKey, file: PathBuf, window: &mut Window, cx: &mut Context<Self>) {
+        self.fetched.insert(key.clone(), file.clone());
         match self.wanted.remove(&key) {
+            Some(Want::Keep) => {}
             Some(Want::Open) => cx.open_with_system(&file),
             Some(Want::Preview(kind, name)) => {
                 let read = file.clone();

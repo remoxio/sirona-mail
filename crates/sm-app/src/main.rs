@@ -147,6 +147,8 @@ struct MailWindow {
     folded: Option<String>,
     bodies: HashMap<(usize, String, String), MessageBody>,
     wanted: HashMap<attachments_view::AttachmentKey, attachments_view::Want>,
+    // Attachments on disk, ready to be dragged out.
+    fetched: HashMap<attachments_view::AttachmentKey, std::path::PathBuf>,
     html: html_view::HtmlState,
     reading: FocusHandle,
     focus: FocusHandle,
@@ -528,6 +530,7 @@ impl MailWindow {
             folded: None,
             bodies: HashMap::new(),
             wanted: HashMap::new(),
+            fetched: HashMap::new(),
             html: html_view::HtmlState::default(),
             reading: cx.focus_handle(),
             focus,

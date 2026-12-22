@@ -1947,7 +1947,7 @@
     "message": "Másolás"
   },
   "reading.date": {
-    "message": "%Y. %m. %d., %a %H:%M"
+    "message": "%Y. %m. %d., %A %H:%M"
   },
   "reading.edit_draft": {
     "message": "Piszkozat szerkesztése"
@@ -2001,7 +2001,7 @@
     "message": "Visszaigazolás küldése"
   },
   "respond.quote.date": {
-    "message": "%Y. %m. %d., %a %H:%M"
+    "message": "%Y. %m. %d., %A %H:%M"
   },
   "respond.quote.header": {
     "message": "{from} ezt írta (időpont: {date}):"
@@ -2418,7 +2418,7 @@
     "message": "Holnap"
   },
   "snooze.when": {
-    "message": "%b %-d., %a %H:%M"
+    "message": "%b %-d., %A %H:%M"
   },
   "tasks.change_failed": {
     "message": "Nem sikerült módosítani a feladatot: {reason}"
