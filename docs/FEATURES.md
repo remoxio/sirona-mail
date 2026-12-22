@@ -179,3 +179,16 @@ grommunio is an Exchange replacement. Its server, Gromox, speaks RPC/HTTP, MAPI/
 | Graph | grommunio Next talks Graph to the server, a tech preview in 2024; if it opens to other clients, `sm-graph` could point at it | Watch |
 
 Sources: [architecture](https://docs.grommunio.com/admin/architecture/), [features and FAQ](https://ng.grommunio.com/features/), [EWS status](https://grommunio.com/blog/grommunios-exchange-web-services), [components](https://docs.grommunio.com/admin/introduction/), [grommunio Next](https://admin-magazine.com/Articles/A-feature-rich-drop-in-replacement-for-Microsoft-Exchange/(offset)/6), [groupware clients](https://docs.grommunio.com/user/groupware/).
+
+## Web app (after everything above)
+
+A self-hosted web UI for mail, calendar and contacts on the same engine, shipped as one Docker image. No server parts: it talks to whatever servers the desktop app talks to.
+
+| What | Route | Size |
+|---|---|---|
+| One engine per signed-in user | Each user is a portable profile unlocked with its master password; no keyring; idle engines stop | Medium |
+| API | HTTP for `Command`, a WebSocket for `Event` | Small |
+| Web UI: mail, calendar, contacts | Rust (Leptos or Dioxus, sm-core shared in the browser, if it builds for WebAssembly) or TypeScript (faster to polish, logic written twice); decide first | Large |
+| Showing HTML mail safely | Cleaned HTML in a sandboxed iframe with a strict content policy | Medium, security-critical |
+| Google and Microsoft sign-in | A redirect to the server's own address; each install registers its own app | Small |
+| Docker image | One binary, the static UI, a data volume | Small |
