@@ -219,21 +219,33 @@ const REPLIES: [(Reply, &str); 4] = [
     (Reply::Declined, "declined"),
 ];
 
-// The organizer and attendees, one tab-separated line each.
+// One tab-separated line per entry: kind, then a name and an address or one value.
+fn clean(text: &str) -> String {
+    text.replace(['\t', '\n', '\r'], " ")
+}
+
+fn mailbox_line(kind: &str, mailbox: &Mailbox) -> String {
+    format!("{kind}\t{}\t{}", clean(&mailbox.name), clean(&mailbox.address))
+}
+
+fn entries(text: &str) -> impl Iterator<Item = (&str, &str, &str)> {
+    text.lines().map(|line| {
+        let mut fields = line.split('\t');
+        let mut field = || fields.next().unwrap_or_default();
+        (field(), field(), field())
+    })
+}
+
 fn encode_people(event: &CalendarEvent) -> String {
-    let clean = |text: &str| text.replace(['\t', '\n', '\r'], " ");
-    let line = |kind: &str, mailbox: &Mailbox| format!("{kind}\t{}\t{}", clean(&mailbox.name), clean(&mailbox.address));
-    let organizer = event.organizer.iter().map(|mailbox| line("organizer", mailbox));
+    let organizer = event.organizer.iter().map(|mailbox| mailbox_line("organizer", mailbox));
     let reply = |reply| REPLIES.iter().find(|(known, _)| *known == reply).map_or("waiting", |(_, name)| name);
-    let attendees = event.attendees.iter().map(|attendee| line(reply(attendee.reply), &attendee.mailbox));
+    let attendees = event.attendees.iter().map(|attendee| mailbox_line(reply(attendee.reply), &attendee.mailbox));
     organizer.chain(attendees).collect::<Vec<_>>().join("\n")
 }
 
 fn decode_people(text: &str, event: &mut CalendarEvent) {
-    for line in text.lines() {
-        let mut fields = line.split('\t');
-        let (kind, name, address) = (fields.next().unwrap_or_default(), fields.next(), fields.next());
-        let mailbox = Mailbox { name: name.unwrap_or_default().into(), address: address.unwrap_or_default().into() };
+    for (kind, name, address) in entries(text) {
+        let mailbox = Mailbox { name: name.into(), address: address.into() };
         match REPLIES.iter().find(|(_, name)| *name == kind) {
             Some(&(reply, _)) => event.attendees.push(Attendee { mailbox, reply }),
             None if kind == "organizer" => event.organizer = Some(mailbox),
@@ -252,15 +264,10 @@ pub struct Waiting {
     pub value: String,
 }
 
-// One tab-separated line per entry.
 fn encode(headers: &Headers) -> String {
-    let clean = |text: &str| text.replace(['\t', '\n', '\r'], " ");
     let lists = [("from", &headers.from), ("reply-to", &headers.reply_to), ("to", &headers.to), ("cc", &headers.cc)];
-    let mut lines: Vec<String> = lists
-        .iter()
-        .flat_map(|(kind, list)| list.iter().map(move |mailbox| (kind, mailbox)))
-        .map(|(kind, mailbox)| format!("{kind}\t{}\t{}", clean(&mailbox.name), clean(&mailbox.address)))
-        .collect();
+    let mut lines: Vec<String> =
+        lists.iter().flat_map(|(kind, list)| list.iter().map(move |mailbox| mailbox_line(kind, mailbox))).collect();
     lines.push(format!("id\t{}", clean(&headers.message_id)));
     lines.extend(headers.references.iter().map(|id| format!("ref\t{}", clean(id))));
     lines.join("\n")
@@ -268,18 +275,15 @@ fn encode(headers: &Headers) -> String {
 
 fn decode(text: &str) -> Headers {
     let mut headers = Headers::default();
-    for line in text.lines() {
-        let mut fields = line.split('\t');
-        let mut field = || fields.next().unwrap_or_default().to_string();
-        let (kind, first, second) = (field(), field(), field());
-        let mailbox = || Mailbox { name: first.clone(), address: second.clone() };
-        match kind.as_str() {
+    for (kind, first, second) in entries(text) {
+        let mailbox = || Mailbox { name: first.into(), address: second.into() };
+        match kind {
             "from" => headers.from.push(mailbox()),
             "reply-to" => headers.reply_to.push(mailbox()),
             "to" => headers.to.push(mailbox()),
             "cc" => headers.cc.push(mailbox()),
-            "id" => headers.message_id = first,
-            "ref" => headers.references.push(first),
+            "id" => headers.message_id = first.into(),
+            "ref" => headers.references.push(first.into()),
             _ => {}
         }
     }
@@ -500,6 +504,21 @@ impl Store {
         let mut connection = self.lock();
         let account = account(&connection, address)?;
         let transaction = connection.transaction()?;
+        {
+            // A server can hand out a removed message's id again (a folder deleted and made anew).
+            let reused =
+                "EXISTS (SELECT 1 FROM message WHERE account_id = ?1 AND folder = ?2 AND id = ?3 AND date != ?4)";
+            let mut body = transaction.prepare(&format!(
+                "DELETE FROM message_body WHERE account_id = ?1 AND folder = ?2 AND id = ?3 AND {reused}"
+            ))?;
+            let mut attachment = transaction.prepare(&format!(
+                "DELETE FROM attachment WHERE account_id = ?1 AND folder = ?2 AND message_id = ?3 AND {reused}"
+            ))?;
+            for message in messages {
+                body.execute(params![account, folder, message.id, message.date])?;
+                attachment.execute(params![account, folder, message.id, message.date])?;
+            }
+        }
         transaction.execute("DELETE FROM message WHERE account_id = ?1 AND folder = ?2", params![account, folder])?;
         {
             let mut insert = transaction.prepare(
@@ -918,6 +937,8 @@ mod tests {
             .set_body("a@x", "INBOX", "2", &MessageBody { attachments: html.attachments[1..].to_vec(), ..html.clone() })
             .unwrap();
         assert_eq!(store.body("a@x", "INBOX", "2").unwrap().unwrap().attachments, &html.attachments[1..]);
+        store.set_messages("a@x", "INBOX", &[message("2", 999), message("4", 400)]).unwrap();
+        assert_eq!(store.body("a@x", "INBOX", "2").unwrap(), None, "an id handed out again is another message");
         store.set_messages("a@x", "INBOX", &[message("4", 400)]).unwrap();
         let count = |table: &str| -> i64 {
             store.lock().query_row(&format!("SELECT COUNT(*) FROM {table}"), [], |row| row.get(0)).unwrap()

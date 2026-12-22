@@ -660,20 +660,24 @@ impl Login {
     }
 }
 
-async fn signed<W: Worker>(
-    worker: &mut W,
+type Attempt<'a, T> = std::pin::Pin<Box<dyn Future<Output = sm_core::Result<T>> + Send + 'a>>;
+
+// Signs in with the current token, and once more with a renewed one when it is turned down.
+async fn renewing<X, T>(
+    target: &mut X,
     login: &Login,
     bearer: &mut Option<String>,
-    command: Command,
-) -> sm_core::Result<Event> {
+    set_secret: fn(&mut X, String),
+    mut attempt: impl for<'a> FnMut(&'a mut X) -> Attempt<'a, T>,
+) -> sm_core::Result<T> {
     let mut renew = false;
     loop {
         let token = login.token(renew).await?;
         if bearer.as_ref() != Some(&token) {
-            worker.set_secret(token.clone());
+            set_secret(target, token.clone());
             *bearer = Some(token);
         }
-        match worker.execute(command.clone()).await {
+        match attempt(target).await {
             Err(Error::Auth(_)) if !renew => renew = true,
             result => return result,
         }
@@ -685,18 +689,11 @@ async fn changes<B: MailBackend>(
     login: Option<&Login>,
     bearer: &mut Option<String>,
 ) -> sm_core::Result<bool> {
-    let Some(login) = login else { return backend.changes(WATCH).await };
-    let mut renew = false;
-    loop {
-        let token = login.token(renew).await?;
-        if bearer.as_ref() != Some(&token) {
-            backend.set_secret(token.clone());
-            *bearer = Some(token);
+    match login {
+        Some(login) => {
+            renewing(backend, login, bearer, B::set_secret, |backend| Box::pin(backend.changes(WATCH))).await
         }
-        match backend.changes(WATCH).await {
-            Err(Error::Auth(_)) if !renew => renew = true,
-            result => return result,
-        }
+        None => backend.changes(WATCH).await,
     }
 }
 
@@ -798,6 +795,9 @@ impl<B: MailBackend + 'static> Worker for Mail<B> {
                 let file = files::attachment_file(files, address, &folder, &id, &attachment);
                 if !file.exists() {
                     let bytes = self.0.attachment(&folder, &id, &attachment.id).await?;
+                    // Before saving, so the file about to be opened is never the one pruned.
+                    let dir = files.clone();
+                    let _ = tokio::task::spawn_blocking(move || files::prune(&dir, files::MAX_FILES)).await;
                     files::save(&file, &bytes).map_err(|error| Error::Other(format!("{}: {error}", file.display())))?;
                 }
                 Event::Attachment(folder, id, attachment.id, file)
@@ -1061,7 +1061,9 @@ async fn perform<W: Worker>(
 ) -> sm_core::Result<Event> {
     let working = async {
         match &shared.login {
-            Some(login) => signed(worker, login, bearer, command.clone()).await,
+            Some(login) => {
+                renewing(worker, login, bearer, W::set_secret, |worker| Box::pin(worker.execute(command.clone()))).await
+            }
             None => worker.execute(command.clone()).await,
         }
     };

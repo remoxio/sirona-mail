@@ -1,5 +1,3 @@
-use std::path::Path;
-
 use sm_smtp::Security;
 use toml_edit::{Array, ArrayOfTables, DocumentMut, InlineTable, Item, Table, Value, value};
 
@@ -20,11 +18,7 @@ fn change(profile: &Profile, edit: impl FnOnce(&mut ArrayOfTables)) -> Result<()
         .as_array_of_tables_mut()
         .ok_or_else(|| shown(&"`account` is not a list of [[account]] tables"))?;
     edit(tables);
-    write(&path, &document).map_err(|error| shown(&error))
-}
-
-fn write(path: &Path, document: &DocumentMut) -> std::io::Result<()> {
-    write_atomic(path, document.to_string().as_bytes(), false)
+    write_atomic(&path, document.to_string().as_bytes(), false).map_err(|error| shown(&error))
 }
 
 fn position(tables: &ArrayOfTables, address: &str) -> Option<usize> {

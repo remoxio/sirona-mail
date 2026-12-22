@@ -124,11 +124,11 @@ fn copy_tree(from: &Path, to: &Path) -> std::io::Result<()> {
         if text == "lock" || text.ends_with(".part") || text.starts_with(STORE_FILE) {
             continue;
         }
-        let target = to.join(&name);
-        if entry.file_type()?.is_dir() {
+        let (target, kind) = (to.join(&name), entry.file_type()?);
+        if kind.is_dir() {
             fs::create_dir_all(&target)?;
             copy_tree(&entry.path(), &target)?;
-        } else {
+        } else if kind.is_file() {
             fs::copy(entry.path(), &target)?;
         }
     }
@@ -279,6 +279,8 @@ mod tests {
         fs::create_dir_all(profile.file("pictures")).unwrap();
         fs::write(profile.file("pictures").join("abc"), "picture").unwrap();
         fs::write(profile.file("settings.part"), "half").unwrap();
+        let door = profile.listen();
+        assert!(cfg!(not(unix)) || door.is_some());
         assert!(profile.backup(Some(&store), &dir.join("inside")).is_err());
         let target = profile.backup(Some(&store), &out).unwrap();
         let mut names: Vec<String> =

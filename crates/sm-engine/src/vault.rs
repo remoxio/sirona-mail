@@ -22,7 +22,8 @@ pub const MIN_PASSWORD: usize = 8;
 type DataKey = Zeroizing<[u8; 32]>;
 
 pub trait KeyStore: Send + Sync {
-    fn get(&self, user: &str) -> Option<String>;
+    // Err: the store could not be asked (not running, locked, prompt cancelled), unlike Ok(None).
+    fn get(&self, user: &str) -> Result<Option<String>, String>;
     fn set(&self, user: &str, value: &str) -> Result<(), String>;
     fn delete(&self, user: &str);
 }
@@ -30,8 +31,13 @@ pub trait KeyStore: Send + Sync {
 pub struct SystemKeys;
 
 impl KeyStore for SystemKeys {
-    fn get(&self, user: &str) -> Option<String> {
-        keyring::Entry::new(crate::KEYRING_SERVICE, user).ok()?.get_password().ok()
+    fn get(&self, user: &str) -> Result<Option<String>, String> {
+        let entry = keyring::Entry::new(crate::KEYRING_SERVICE, user).map_err(|error| error.to_string())?;
+        match entry.get_password() {
+            Ok(value) => Ok(Some(value)),
+            Err(keyring::Error::NoEntry) => Ok(None),
+            Err(error) => Err(error.to_string()),
+        }
     }
 
     fn set(&self, user: &str, value: &str) -> Result<(), String> {
@@ -97,6 +103,8 @@ pub struct Vault {
     keys: Box<dyn KeyStore>,
     state: Mutex<State>,
     open: watch::Sender<bool>,
+    // False while the password store can't be read: secrets live in memory and the file is left alone.
+    on_disk: bool,
 }
 
 fn label(what: &str) -> String {
@@ -162,18 +170,21 @@ impl Vault {
         let (file, mut opened) = match std::fs::read_to_string(&path) {
             Ok(text) => match toml::from_str::<File>(&text) {
                 Ok(file) => (file, Opened::Open),
-                Err(_) => {
-                    let stamp = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap_or_default();
-                    let _ = std::fs::rename(&path, path.with_extension(format!("toml.damaged-{}", stamp.as_secs())));
-                    (File::empty(), Opened::Reset)
-                }
+                Err(_) => (File::empty(), Opened::Reset),
             },
-            Err(_) => (File::empty(), Opened::Open),
+            Err(error) if error.kind() == std::io::ErrorKind::NotFound => (File::empty(), Opened::Open),
+            Err(_) => (File::empty(), Opened::Reset),
         };
-        let mut key = None;
+        let (mut key, mut on_disk) = (None, true);
         if let Some(check) = &file.check {
-            key = keys
-                .get(&entry)
+            let stored = keys.get(&entry);
+            if let Err(problem) = &stored {
+                eprintln!("the system password store could not be read: {problem}");
+                on_disk = file.master.is_some();
+            }
+            key = stored
+                .ok()
+                .flatten()
                 .and_then(|text| STANDARD.decode(text).ok())
                 .and_then(|bytes| to_key(&bytes))
                 .filter(|key| unseal(key, &label("check"), check).is_some());
@@ -181,16 +192,24 @@ impl Vault {
                 opened = if file.master.is_some() { Opened::Locked } else { Opened::Reset };
             }
         }
+        // Set aside, never erased: the secrets may open again once the password store does.
+        let file = if opened == Opened::Reset {
+            let stamp = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap_or_default();
+            if on_disk {
+                let _ = std::fs::rename(&path, path.with_extension(format!("toml.unopened-{}", stamp.as_secs())));
+            }
+            File::empty()
+        } else {
+            file
+        };
         let vault = Self {
             path,
             entry,
             keys,
             state: Mutex::new(State { file, key }),
             open: watch::Sender::new(opened != Opened::Locked),
+            on_disk,
         };
-        if opened == Opened::Reset {
-            vault.forget_secrets();
-        }
         (vault, opened)
     }
 
@@ -199,6 +218,9 @@ impl Vault {
     }
 
     fn write(&self, file: &File) -> bool {
+        if !self.on_disk {
+            return true;
+        }
         let written = toml::to_string(file)
             .map_err(|error| error.to_string())
             .and_then(|text| write_atomic(&self.path, text.as_bytes(), true).map_err(|error| error.to_string()));
@@ -213,7 +235,9 @@ impl Vault {
             return key.clone();
         }
         let key = Zeroizing::new(random::<32>());
-        if let Err(problem) = self.keys.set(&self.entry, &STANDARD.encode(*key)) {
+        if self.on_disk
+            && let Err(problem) = self.keys.set(&self.entry, &STANDARD.encode(*key))
+        {
             eprintln!("the profile key could not be saved in the system password store: {problem}");
         }
         state.file.check = Some(seal(&key, &label("check"), format!("{APP} vault").as_bytes()));
@@ -242,7 +266,7 @@ impl Vault {
         if let Some(plain) = stored {
             return String::from_utf8(plain.to_vec()).ok();
         }
-        let legacy = self.keys.get(name)?;
+        let legacy = self.keys.get(name).ok().flatten()?;
         if self.set(name, &legacy) {
             self.keys.delete(name);
         }
@@ -340,8 +364,8 @@ pub(crate) mod tests {
     pub(crate) struct MemoryKeys(Arc<Mutex<HashMap<String, String>>>);
 
     impl KeyStore for MemoryKeys {
-        fn get(&self, user: &str) -> Option<String> {
-            self.0.lock().unwrap().get(user).cloned()
+        fn get(&self, user: &str) -> Result<Option<String>, String> {
+            Ok(self.0.lock().unwrap().get(user).cloned())
         }
 
         fn set(&self, user: &str, value: &str) -> Result<(), String> {
@@ -352,6 +376,20 @@ pub(crate) mod tests {
         fn delete(&self, user: &str) {
             self.0.lock().unwrap().remove(user);
         }
+    }
+
+    struct BrokenKeys;
+
+    impl KeyStore for BrokenKeys {
+        fn get(&self, _: &str) -> Result<Option<String>, String> {
+            Err("not running".into())
+        }
+
+        fn set(&self, _: &str, _: &str) -> Result<(), String> {
+            Err("not running".into())
+        }
+
+        fn delete(&self, _: &str) {}
     }
 
     pub(crate) fn scratch(name: &str) -> PathBuf {
@@ -460,7 +498,34 @@ pub(crate) mod tests {
         keys.set("you@example.com", "from the keyring").unwrap();
         let (vault, _) = open(&dir, &keys);
         assert_eq!(vault.get("you@example.com").as_deref(), Some("from the keyring"));
-        assert_eq!(keys.get("you@example.com"), None);
+        assert_eq!(keys.get("you@example.com"), Ok(None));
         assert_eq!(open(&dir, &keys).0.get("you@example.com").as_deref(), Some("from the keyring"));
+    }
+
+    #[test]
+    fn an_unreadable_password_store_leaves_the_secrets_file_alone() {
+        let (dir, keys) = (scratch("vault-broken"), MemoryKeys::default());
+        open(&dir, &keys).0.set("you@example.com", "secret");
+        let before = std::fs::read(dir.join("secrets.toml")).unwrap();
+        let (vault, opened) = Vault::open(dir.join("secrets.toml"), "test", Box::new(BrokenKeys));
+        assert_eq!(opened, Opened::Reset);
+        assert!(vault.set("you@example.com", "typed again"));
+        assert_eq!(vault.get("you@example.com").as_deref(), Some("typed again"));
+        assert_eq!(std::fs::read(dir.join("secrets.toml")).unwrap(), before);
+        assert_eq!(open(&dir, &keys).0.get("you@example.com").as_deref(), Some("secret"));
+    }
+
+    #[test]
+    fn a_damaged_secrets_file_is_set_aside_not_overwritten() {
+        let dir = scratch("vault-damaged");
+        std::fs::write(dir.join("secrets.toml"), b"format = 1\n\xff\xfe").unwrap();
+        let (vault, opened) = open(&dir, &MemoryKeys::default());
+        assert_eq!(opened, Opened::Reset);
+        assert!(vault.set("you@example.com", "new"));
+        let aside = std::fs::read_dir(&dir)
+            .unwrap()
+            .flatten()
+            .any(|entry| entry.file_name().to_string_lossy().contains("unopened"));
+        assert!(aside);
     }
 }
