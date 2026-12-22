@@ -1,4 +1,4 @@
-use chrono::{DateTime, Datelike, Days, Local, Months, NaiveDate, NaiveTime, TimeZone};
+use chrono::{DateTime, Datelike, Days, Local, Months, NaiveDate, NaiveTime, TimeZone, Timelike};
 use serde::{Deserialize, Serialize};
 use std::collections::HashSet;
 use std::sync::atomic::{AtomicU8, Ordering};
@@ -137,6 +137,24 @@ pub fn busy_days(events: impl Iterator<Item = (i64, i64)>, start: i64, end: i64)
     busy
 }
 
+// Every IANA zone's name, as `Europe/Budapest`.
+pub fn zones() -> impl Iterator<Item = &'static str> {
+    chrono_tz::TZ_VARIANTS.iter().map(|zone| zone.name())
+}
+
+// What the clock says in `zone` at each local hour of `day`, and the zone's short name then.
+pub fn zone_hours(zone: &str, day: NaiveDate) -> Option<(String, Vec<String>)> {
+    let zone: chrono_tz::Tz = zone.parse().ok()?;
+    let at = |hour: i64| DateTime::from_timestamp(midnight(day) + hour * 3600, 0).map(|time| time.with_timezone(&zone));
+    let labels = (0..24)
+        .map(|hour| {
+            let time = at(hour)?;
+            Some(if time.minute() == 0 { time.format("%H:00").to_string() } else { time.format("%H:%M").to_string() })
+        })
+        .collect::<Option<Vec<_>>>()?;
+    Some((at(12)?.format("%Z").to_string(), labels))
+}
+
 pub fn midnight(date: NaiveDate) -> i64 {
     Local.from_local_datetime(&date.and_time(NaiveTime::MIN)).earliest().map_or(0, |time| time.timestamp())
 }
@@ -218,6 +236,17 @@ mod tests {
         let mut busy: Vec<NaiveDate> = busy.into_iter().collect();
         busy.sort();
         assert_eq!(busy, [day(2026, 12, 1), day(2026, 12, 30), day(2026, 12, 31)]);
+    }
+
+    #[test]
+    fn tells_the_hours_elsewhere() {
+        let day = NaiveDate::from_ymd_opt(2026, 7, 1).unwrap();
+        let (_, utc) = zone_hours("UTC", day).unwrap();
+        let (name, india) = zone_hours("Asia/Kolkata", day).unwrap();
+        assert_eq!((utc.len(), name.as_str()), (24, "IST"));
+        let minutes = |label: &String| label[3..].parse::<u32>().unwrap();
+        assert!(utc.iter().zip(&india).all(|(utc, india)| minutes(india) == (minutes(utc) + 30) % 60), "{india:?}");
+        assert!(zone_hours("Mars/Base", day).is_none() && zones().any(|zone| zone == "Europe/Budapest"));
     }
 
     #[test]

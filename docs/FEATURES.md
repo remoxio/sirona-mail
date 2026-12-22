@@ -85,7 +85,7 @@ What other mail, calendar and contacts apps do, and where Sirona Mail stands. Th
 | Inviting people, their replies shown | all | Partly (Invite on a new event: Outlook and auto-scheduling CalDAV servers mail it, otherwise the app mails an iMIP REQUEST; replies show where the server merges them; no adding people later, no update or cancel mails) | P2 |
 | Free/busy and finding a time | OL, GM, EM | — | P2 |
 | Online meeting link and a Join button (Teams, Meet, Zoom, Jitsi) | OL, GM, FX | Done (Join; Add meeting link puts a new Jitsi room in the place; Teams and Meet links come from their own apps) | P2 |
-| Time zone per event; a second time zone | OL, GM, AP, TB | — | P2 |
+| Time zone per event; a second time zone | OL, GM, AP, TB | Partly (Settings › Calendar › Second time zone: its hours beside the local ones in Day and Week views; events keep the zone they were written in, but one can't be picked per event) | P2 |
 | Busy / free / away; private events | OL, GM | Done (Show as Busy, Free, Tentative or Away, and Private, in the event; CalDAV TRANSP, CLASS and Outlook's status; Graph showAs and sensitivity) | P2 |
 | Birthdays from contacts | OL, GM, AP | — | P3 |
 | Week numbers, first day of week, working hours | all | Done (Settings › Calendar: Monday, Sunday or Saturday first, and working hours; the rest and weekends are shaded; ISO week number in the corner) | P2 |

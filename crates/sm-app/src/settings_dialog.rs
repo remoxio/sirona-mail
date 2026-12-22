@@ -8,7 +8,10 @@ use gpui_kit::component::group_box::{GroupBox, GroupBoxVariants};
 use gpui_kit::component::input::{InputEvent, InputState, NumberInput};
 use gpui_kit::component::notification::Notification;
 use gpui_kit::component::radio::RadioGroup;
-use gpui_kit::component::{ActiveTheme, Disableable, Icon, MacControls, Sizable, StyledExt, WindowExt, h_flex, v_flex};
+use gpui_kit::component::select::{SearchableVec, Select, SelectEvent, SelectState};
+use gpui_kit::component::{
+    ActiveTheme, Disableable, Icon, IndexPath, MacControls, Sizable, StyledExt, WindowExt, h_flex, v_flex,
+};
 use gpui_kit::prelude::FluentBuilder;
 use gpui_kit::*;
 use gpui_look::dialogs::window::{self as dialog_window, Main};
@@ -27,6 +30,7 @@ const PAGES: [(&str, IconName); 4] = [
     ("Profile", IconName::UserCog),
 ];
 const TEXT_SCALES: [(u32, &str); 4] = [(90, "Smaller"), (100, "Normal"), (115, "Larger"), (130, "Largest")];
+const NO_ZONE: &str = "None";
 const FIRST_DAYS: [(u8, &str); 3] = [(0, "Monday"), (6, "Sunday"), (5, "Saturday")];
 const WORK_HOURS: [(u32, u32); 5] = [(7, 15), (8, 16), (8, 17), (9, 17), (9, 18)];
 const WIDTH: f32 = 680.;
@@ -82,7 +86,8 @@ pub struct SettingsDialog {
     days: Entity<InputState>,
     folder: SharedString,
     vault: Arc<Vault>,
-    _watch: [Subscription; 2],
+    zone: Entity<SelectState<SearchableVec<String>>>,
+    _watch: [Subscription; 3],
 }
 
 // A list of senders, with a button to forget them all.
@@ -143,8 +148,20 @@ impl SettingsDialog {
                 cx.notify();
             }
         });
-        let (draft, _watch) = (settings.clone(), [watch, watch_days]);
-        Self { mail, owner, draft, saved: settings, page, seconds, days, folder, vault, _watch }
+        let zones: Vec<String> =
+            std::iter::once(NO_ZONE.to_string()).chain(sm_core::dates::zones().map(str::to_string)).collect();
+        let chosen =
+            settings.second_zone.as_ref().and_then(|zone| zones.iter().position(|name| name == zone)).unwrap_or(0);
+        let zone = cx.new(|cx| {
+            SelectState::new(SearchableVec::new(zones), Some(IndexPath::new(chosen)), window, cx).searchable(true)
+        });
+        let watch_zone = cx.subscribe(&zone, |this: &mut Self, _, event: &SelectEvent<SearchableVec<String>>, cx| {
+            let SelectEvent::Confirm(Some(zone)) = event else { return };
+            this.draft.second_zone = (zone != NO_ZONE).then(|| zone.clone());
+            cx.notify();
+        });
+        let (draft, _watch) = (settings.clone(), [watch, watch_days, watch_zone]);
+        Self { mail, owner, draft, saved: settings, page, seconds, days, folder, vault, zone, _watch }
     }
 
     fn apply(&mut self, window: &mut Window, cx: &mut Context<Self>) {
@@ -281,7 +298,8 @@ impl SettingsDialog {
                 this.draft.work_hours = WORK_HOURS[*at];
                 cx.notify();
             }));
-        vec![group("First day of the week", first), group("Working hours", hours)]
+        let zone = Select::new(&self.zone).w(px(260.)).search_placeholder("Find a city");
+        vec![group("First day of the week", first), group("Working hours", hours), group("Second time zone", zone)]
     }
 
     fn profile_page(&self, cx: &Context<Self>) -> Vec<GroupBox> {

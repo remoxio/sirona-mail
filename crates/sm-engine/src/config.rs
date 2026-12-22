@@ -103,6 +103,8 @@ pub struct Settings {
     pub text_scale: u32,
     // Asks GitHub for the newest release at start.
     pub check_updates: bool,
+    // Its hours shown beside the local ones in the calendar.
+    pub second_zone: Option<String>,
 }
 
 impl Default for Settings {
@@ -125,6 +127,7 @@ impl Default for Settings {
             work_hours: (8, 17),
             text_scale: 100,
             check_updates: true,
+            second_zone: None,
         }
     }
 }

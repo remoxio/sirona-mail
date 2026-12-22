@@ -677,7 +677,16 @@ impl MailWindow {
         let today = Local::now().date_naive();
         let days = self.span.days(self.week);
         let week_number = format!("W{}", days[days.len() / 2].iso_week().week());
+        let elsewhere = self.settings.second_zone.as_deref().and_then(|zone| dates::zone_hours(zone, days[0]));
         let corner = div().w(px(GUTTER)).flex_none().px_2().text_xs().text_color(muted).child(week_number);
+        let corner = h_flex()
+            .flex_none()
+            .children(
+                elsewhere
+                    .as_ref()
+                    .map(|(name, _)| div().w(px(GUTTER)).px_2().text_xs().text_color(muted).child(name.clone())),
+            )
+            .child(corner);
         let mut header = h_flex().h(px(52.)).flex_none().border_b_1().border_color(border).child(corner);
         let (work_from, work_to) = self.settings.work_hours;
         for &day in &days {
@@ -714,12 +723,19 @@ impl MailWindow {
             .min_h(px(24.))
             .border_b_1()
             .border_color(border)
+            .when(elsewhere.is_some(), |row| row.child(div().w(px(GUTTER)).flex_none()))
             .child(div().w(px(GUTTER)).flex_none().px_2().py_1().text_xs().text_color(muted).child("All day"));
         let gutter = v_flex().w(px(GUTTER)).flex_none().children((0..24).map(|hour| {
             let label = if hour == 0 { String::new() } else { format!("{hour:02}:00") };
             div().h(px(HOUR)).px_2().text_xs().text_color(muted).child(label)
         }));
-        let mut columns = h_flex().h(px(24. * HOUR)).child(gutter);
+        let other = elsewhere.map(|(_, labels)| {
+            v_flex().w(px(GUTTER)).flex_none().children(labels.into_iter().enumerate().map(|(hour, label)| {
+                let label = if hour == 0 { String::new() } else { label };
+                div().h(px(HOUR)).px_2().text_xs().text_color(muted).opacity(0.7).child(label)
+            }))
+        });
+        let mut columns = h_flex().h(px(24. * HOUR)).children(other).child(gutter);
         let mut chips = 0;
         for (column_at, &day) in days.iter().enumerate() {
             let (day_start, day_end) = (dates::midnight(day), dates::midnight(day + Days::new(1)));
