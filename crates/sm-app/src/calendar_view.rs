@@ -11,8 +11,8 @@ use gpui_kit::component::tooltip::Tooltip;
 use gpui_kit::component::{ActiveTheme, Icon, Selectable, Sizable, StyledExt, h_flex, v_flex};
 use gpui_kit::prelude::FluentBuilder;
 use gpui_kit::*;
-use sm_core::{CalendarEvent, Reply};
-use sm_engine::SUBSCRIBED;
+use sm_core::{Calendar, CalendarEvent, Reply};
+use sm_engine::{Command, SUBSCRIBED};
 
 use crate::calendar_dialog::Adding;
 use crate::event_dialog::repeat_name;
@@ -403,6 +403,19 @@ impl MailWindow {
                 let (mail, calendar) = (cx.weak_entity(), calendar.clone());
                 list = list.child(row.context_menu(move |menu, _, _| {
                     let (edit, delete) = ((mail.clone(), calendar.clone()), (mail.clone(), calendar.clone()));
+                    let file = |label: &'static str, icon: IconName, export: bool| {
+                        let (mail, calendar) = (mail.clone(), calendar.clone());
+                        PopupMenuItem::new(label).icon(icon).on_click(move |_, window, cx| {
+                            let _ = mail.update(cx, |this, cx| this.calendar_file(&calendar, export, window, cx));
+                        })
+                    };
+                    let menu = match subscribed {
+                        true => menu,
+                        false => menu
+                            .item(file("Import events…", IconName::FolderOpen, false))
+                            .item(file("Export…", IconName::Download, true))
+                            .separator(),
+                    };
                     menu.item(PopupMenuItem::new("Edit…").icon(IconName::Pencil).on_click(move |_, window, cx| {
                         let calendar = edit.1.clone();
                         let _ = edit
@@ -728,6 +741,30 @@ impl MailWindow {
         }
         let grid = div().id("week-grid").size_full().overflow_y_scroll().track_scroll(&self.grid).child(columns);
         view.child(all_day).child(div().relative().flex_1().min_h_0().child(grid).vertical_scrollbar(&self.grid))
+    }
+
+    fn calendar_file(&mut self, calendar: &Calendar, export: bool, window: &mut Window, cx: &mut Context<Self>) {
+        let (account, id) = (self.selected.0, calendar.id.clone());
+        if export {
+            let directory = dirs::document_dir().or_else(dirs::home_dir).unwrap_or_default();
+            let picked =
+                cx.prompt_for_new_path(&directory, Some(&format!("{}.ics", sm_engine::safe_name(&calendar.name))));
+            cx.spawn_in(window, async move |this, cx| {
+                let Ok(Ok(Some(file))) = picked.await else { return };
+                let _ = this.update(cx, |this, _| this.engine.send(account, Command::ExportEvents(id, file)));
+            })
+            .detach();
+            return;
+        }
+        let options =
+            PathPromptOptions { files: true, directories: false, multiple: false, prompt: Some("Import".into()) };
+        let picked = cx.prompt_for_paths(options);
+        cx.spawn_in(window, async move |this, cx| {
+            let Ok(Ok(Some(mut files))) = picked.await else { return };
+            let Some(file) = files.pop() else { return };
+            let _ = this.update(cx, |this, _| this.engine.send(account, Command::ImportEvents(id, file)));
+        })
+        .detach();
     }
 
     fn mini_month(&self, cx: &mut Context<Self>) -> impl IntoElement {

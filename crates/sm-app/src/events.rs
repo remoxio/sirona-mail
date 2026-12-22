@@ -81,6 +81,17 @@ impl MailWindow {
                     self.load(true);
                 }
             }
+            Event::CalendarFile(result) => {
+                let note = match result {
+                    Ok(done) => Notification::info(done),
+                    Err(reason) => Notification::error(format!("The calendar file was not handled: {reason}")),
+                };
+                window.push_notification(note, cx);
+                self.events.retain(|(at, ..), _| *at != account);
+                if account == self.selected.0 {
+                    self.load(true);
+                }
+            }
             Event::FeedChecked(link, result) => self.feed_checked(link, result, cx),
             Event::Answered(text, answer, result) => self.answered(account, text, answer, result, window, cx),
             Event::DraftSaved(number, result) => self.draft_saved(account, number, result, window, cx),

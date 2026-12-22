@@ -354,6 +354,31 @@ fn rule(repeat: Repeat) -> Option<ICalendarRecurrenceRule> {
 }
 
 // A subscribed feed's events: many UIDs in one file, each event its own id.
+// An `.ics` file's events, each series once, from its first time.
+pub fn file_events(text: &str) -> Vec<CalendarEvent> {
+    let Ok(ical) = ICalendar::parse(text) else { return Vec::new() };
+    by_uid(&ical).iter().filter_map(|one| expand(one, "", "", "", i64::MIN, i64::MAX, 1).into_iter().next()).collect()
+}
+
+// In UTC, so no zone rules need to travel with it.
+pub fn file_text(events: &[CalendarEvent]) -> Result<String> {
+    let mut text = String::from("BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Sirona Mail//EN\r\n");
+    for (at, event) in events.iter().enumerate() {
+        let named = event.id.rsplit(['#', '/']).next().map(|name| name.trim_end_matches(".ics")).unwrap_or_default();
+        let uid = if named.is_empty() { format!("sironamail-{at}") } else { named.to_string() };
+        let mut ical = new_calendar(&uid)?;
+        change(&mut ical, None, event, true, None)?;
+        let written = ical.to_string();
+        let (from, to) = (written.find("BEGIN:VEVENT"), written.rfind("END:VEVENT"));
+        if let (Some(from), Some(to)) = (from, to) {
+            text.push_str(&written[from..to + "END:VEVENT".len()]);
+            text.push_str("\r\n");
+        }
+    }
+    text.push_str("END:VCALENDAR\r\n");
+    Ok(text)
+}
+
 pub fn feed_events(calendar: &str, text: &str, start: i64, end: i64) -> Vec<CalendarEvent> {
     occurrences(calendar, calendar, "", text, start, end)
 }
@@ -1389,6 +1414,22 @@ mod tests {
     <propstat><prop><calendar-color xmlns="http://apple.com/ns/ical/"/><supported-calendar-component-set xmlns="urn:ietf:params:xml:ns:caldav"/></prop><status>HTTP/1.1 404 Not Found</status></propstat>
   </response>
 </multistatus>"##;
+
+    #[test]
+    fn calendar_files_go_both_ways() {
+        let events = file_events(DAILY_AND_DAY);
+        assert_eq!(events.len(), 2, "{events:?}");
+        let text = file_text(&events).unwrap();
+        assert_eq!(text.matches("BEGIN:VEVENT").count(), 2, "{text}");
+        let back = file_events(&text);
+        let fields = |event: &CalendarEvent| (event.title.clone(), event.start, event.end, event.all_day, event.repeat);
+        assert_eq!(back.iter().map(fields).collect::<Vec<_>>(), events.iter().map(fields).collect::<Vec<_>>());
+    }
+
+    const DAILY_AND_DAY: &str = "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:test\r\n\
+BEGIN:VEVENT\r\nUID:new-year\r\nDTSTART;VALUE=DATE:20270101\r\nDTEND;VALUE=DATE:20270102\r\nSUMMARY:New Year\r\nEND:VEVENT\r\n\
+BEGIN:VEVENT\r\nUID:standup\r\nDTSTART:20261228T090000Z\r\nDTEND:20261228T091500Z\r\nRRULE:FREQ=DAILY\r\nSUMMARY:Stand-up\r\nEND:VEVENT\r\n\
+END:VCALENDAR\r\n";
 
     #[test]
     fn reads_a_feed_of_many_events_each_by_its_uid() {

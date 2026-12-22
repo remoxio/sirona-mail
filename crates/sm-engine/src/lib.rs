@@ -71,6 +71,9 @@ pub enum Command {
     DeleteCalendar(Calendar),
     // An `.ics` link tried before subscribing to it.
     CheckFeed(String),
+    // A calendar's id and an `.ics` file.
+    ImportEvents(String, PathBuf),
+    ExportEvents(String, PathBuf),
     // An invitation's text answered (none: a cancelled event taken out), as this address.
     AnswerInvitation(String, Option<Reply>, Mailbox),
     Contacts,
@@ -142,6 +145,8 @@ pub enum Event {
     // Ok(None): the server keeps no rules, so the app runs them.
     // The folder, and how many went in.
     Imported(String, Result<usize, String>),
+    // What an `.ics` import or export did, to tell.
+    CalendarFile(Result<String, String>),
     Rules(Result<Option<Vec<Rule>>, String>),
     RuleChanged(Result<(), String>),
     SecretNeeded(Option<String>),
@@ -211,6 +216,8 @@ impl Handle {
             | Command::SaveCalendar(..)
             | Command::DeleteCalendar(..)
             | Command::CheckFeed(..)
+            | Command::ImportEvents(..)
+            | Command::ExportEvents(..)
             | Command::AnswerInvitation(..) => self.calendar.as_ref(),
             Command::Contacts | Command::SaveContact(..) | Command::DeleteContact(_) => self.contacts.as_ref(),
             Command::Identities => self.settings.as_ref(),
@@ -455,6 +462,8 @@ impl Engine {
                 | Command::SaveCalendar(..)
                 | Command::DeleteCalendar(..)
                 | Command::CheckFeed(..)
+                | Command::ImportEvents(..)
+                | Command::ExportEvents(..)
                 | Command::AnswerInvitation(..)
         );
         let contacts = matches!(command, Command::Contacts | Command::SaveContact(..) | Command::DeleteContact(_));
@@ -501,7 +510,9 @@ impl Engine {
                     | Command::DeleteEvent(..)
                     | Command::SaveCalendar(..)
                     | Command::DeleteCalendar(..)
-                    | Command::CheckFeed(..) => "this account's calendars are turned off.",
+                    | Command::CheckFeed(..)
+                    | Command::ImportEvents(..)
+                    | Command::ExportEvents(..) => "this account's calendars are turned off.",
                     Command::SaveContact(..) | Command::DeleteContact(_) => "this account's contacts are turned off.",
                     _ => "Automatic replies are set here only for Gmail.",
                 };
@@ -883,6 +894,46 @@ impl<B: CalendarBackend + 'static> Worker for Calendars<B> {
                 self.0.delete_calendar(&calendar).await?;
                 Ok(Event::EventChanged(Ok(())))
             }
+            Command::ImportEvents(calendar, file) => {
+                let text = tokio::fs::read_to_string(&file)
+                    .await
+                    .map_err(|error| sm_core::other(format!("{}: {error}", file.display())))?;
+                let events = sm_dav::file_events(&text);
+                if events.is_empty() {
+                    return Ok(Event::CalendarFile(Err(format!("{} holds no events", file.display()))));
+                }
+                for event in &events {
+                    let event = CalendarEvent {
+                        id: String::new(),
+                        version: String::new(),
+                        calendar: calendar.clone(),
+                        ..event.clone()
+                    };
+                    self.0.save_event(None, &event, true).await?;
+                }
+                Ok(Event::CalendarFile(Ok(match events.len() {
+                    1 => "1 event was added.".into(),
+                    count => format!("{count} events were added."),
+                })))
+            }
+            Command::ExportEvents(calendar, file) => {
+                // shortcut: two years back and ahead, enough for a personal calendar; widen if asked.
+                let now = std::time::SystemTime::now()
+                    .duration_since(std::time::UNIX_EPOCH)
+                    .map_or(0, |now| now.as_secs() as i64);
+                let mut events = self.0.events(&calendar, now - 730 * 86_400, now + 730 * 86_400).await?;
+                events.sort_by_key(|event| event.start);
+                let mut seen = std::collections::HashSet::new();
+                events.retain(|event| seen.insert(event.id.clone()));
+                let text = sm_dav::file_text(&events)?;
+                tokio::fs::write(&file, text)
+                    .await
+                    .map_err(|error| sm_core::other(format!("{}: {error}", file.display())))?;
+                Ok(Event::CalendarFile(Ok(match events.len() {
+                    1 => "1 event was saved.".into(),
+                    count => format!("{count} events were saved."),
+                })))
+            }
             Command::CheckFeed(url) => {
                 let checked = sm_dav::fetch_feed(&url).await.map_err(|error| error.to_string());
                 let name = checked.map(|text| {
@@ -987,6 +1038,7 @@ fn answer(command: &Command, reason: String) -> Option<Event> {
         Command::AutoReply | Command::SetAutoReply(_) => Some(Event::AutoReply(Err(reason))),
         Command::Rules => Some(Event::Rules(Err(reason))),
         Command::Import(folder, _) => Some(Event::Imported(folder.clone(), Err(reason))),
+        Command::ImportEvents(..) | Command::ExportEvents(..) => Some(Event::CalendarFile(Err(reason))),
         Command::SaveRule(..) | Command::DeleteRule(_) => Some(Event::RuleChanged(Err(reason))),
         Command::SaveEvent(..) | Command::DeleteEvent(..) | Command::SaveCalendar(..) | Command::DeleteCalendar(..) => {
             Some(Event::EventChanged(Err(reason)))
@@ -1034,6 +1086,8 @@ fn stored(store: &Store, address: &str, command: &Command) -> sm_store::Result<O
         | Command::SaveCalendar(..)
         | Command::DeleteCalendar(..)
         | Command::CheckFeed(..)
+        | Command::ImportEvents(..)
+        | Command::ExportEvents(..)
         | Command::AnswerInvitation(..)
         | Command::SetRead(..)
         | Command::Flag(..)

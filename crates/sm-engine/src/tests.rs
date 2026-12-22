@@ -483,3 +483,15 @@ fn renews_the_sign_in_once_then_asks_for_it() {
     assert!(sent.try_recv().unwrap().contains("refresh_token=r1"));
     assert!(sent.try_recv().is_err());
 }
+
+#[test]
+fn exports_a_calendar_to_a_file_and_imports_it_back() {
+    let file = vault::tests::scratch("engine-ics").join("home.ics");
+    let (mut engine, mut events) = Engine::new(None, test_vault()).unwrap();
+    let account = engine.add(backends(Some("stuck")), None);
+    engine.send(account, Command::ExportEvents("home".into(), file.clone()));
+    assert_eq!(events.blocking_recv(), Some((account, Event::CalendarFile(Ok("1 event was saved.".into())))));
+    assert!(std::fs::read_to_string(&file).unwrap().contains("SUMMARY:home"));
+    engine.send(account, Command::ImportEvents("home".into(), file));
+    assert_eq!(events.blocking_recv(), Some((account, Event::CalendarFile(Ok("1 event was added.".into())))));
+}
