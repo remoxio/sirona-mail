@@ -1,5 +1,5 @@
 use crate::{Mailbox, MessageBody, MessageSummary, Original, Respond};
-use chrono::{DateTime, Local};
+use chrono::{DateTime, Local, TimeZone};
 use mail_parser::decoders::html::html_to_text;
 
 // "Name <address>", or the address alone.
@@ -166,11 +166,31 @@ pub fn mailto(link: &str) -> Option<Draft> {
     Some(draft)
 }
 
+// shortcut: a plain-text receipt, not RFC 8098's multipart/report; most apps read either.
+pub fn receipt(message: &MessageSummary, to: &str, me: Mailbox, now: DateTime<Local>) -> crate::Outgoing {
+    let sent = Local.timestamp_opt(message.date, 0).single().map(|at| at.format("%Y-%m-%d %H:%M").to_string());
+    let text = format!(
+        "Your message\n\n  To: {}\n  Subject: {}\n  Sent: {}\n\nwas read on {}.\n",
+        me.address,
+        message.subject,
+        sent.unwrap_or_default(),
+        now.format("%Y-%m-%d %H:%M")
+    );
+    crate::Outgoing {
+        to: vec![Mailbox { name: String::new(), address: to.to_string() }],
+        subject: format!("Read: {}", message.subject),
+        text,
+        from: me,
+        ..crate::Outgoing::default()
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use crate::{Attachment, Headers, Mailbox, MessageBody, MessageSummary, Respond};
 
     use super::draft;
+    use chrono::{Local, TimeZone};
 
     fn at(name: &str, address: &str) -> Mailbox {
         Mailbox { name: name.into(), address: address.into() }
@@ -247,5 +267,15 @@ mod tests {
         assert_eq!((written.subject.as_str(), written.text.as_str()), ("Hello á", "Line\ntwo\n"));
         assert!(super::mailto("https://example.com").is_none());
         assert!(super::mailto("mailto:").unwrap().to.is_empty());
+    }
+
+    #[test]
+    fn writes_a_read_receipt() {
+        let message = MessageSummary { subject: "Plan".into(), ..MessageSummary::default() };
+        let me = Mailbox { name: "Me".into(), address: "me@example.com".into() };
+        let now = Local.with_ymd_and_hms(2026, 12, 22, 9, 30, 0).unwrap();
+        let receipt = super::receipt(&message, "ada@example.com", me, now);
+        assert_eq!((receipt.subject.as_str(), receipt.to[0].address.as_str()), ("Read: Plan", "ada@example.com"));
+        assert!(receipt.text.contains("was read on 2026-12-22 09:30"), "{}", receipt.text);
     }
 }

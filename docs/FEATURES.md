@@ -53,7 +53,7 @@ What other mail, calendar and contacts apps do, and where Sirona Mail stands. Th
 | Empty Trash and Junk after some days | OL, TB, EM | Done (Settings › Mail; counted from when the app first saw the mail there, while it runs) | — |
 | Phishing hints (link text ≠ address, look-alike domains) | TB, OL | Partly (asks before opening a link whose text names another site; look-alike domains not yet) | P3 |
 | Sender pictures (contacts, BIMI) | OL, AP, GM, SP | — | P3 |
-| Importance and read receipts | OL, TB, EM | — | P3 |
+| Importance and read receipts | OL, TB, EM | Partly (read receipts: asked for from the composer, answered from a bar over the mail, each answer remembered; plain text, not RFC 8098 reports; importance not yet) | P3 |
 | Print a message | all | — | P2 |
 | Open and save `.eml`; drag mail out | OL, TB, AP, EM | — | P2 |
 | Attachments: preview, drag out, save all | OL, AP, TB, EM | Partly (open and save one) | P2 |

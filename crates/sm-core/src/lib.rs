@@ -115,6 +115,8 @@ pub struct Headers {
     // List-Unsubscribe as written, and whether List-Unsubscribe-Post offers one click.
     pub unsubscribe: String,
     pub one_click: bool,
+    // Where the sender wants a read receipt, if asked.
+    pub receipt_to: String,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -204,6 +206,8 @@ pub struct Outgoing {
     pub calendar: Option<String>,
     // Its copy in Drafts, replaced when saved again and removed once sent.
     pub draft: Option<String>,
+    // Ask for a read receipt (Disposition-Notification-To).
+    pub receipt: bool,
 }
 
 impl Outgoing {

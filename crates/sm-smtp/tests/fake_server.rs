@@ -75,6 +75,7 @@ async fn sends_to_every_recipient_but_shows_none_of_bcc() {
         files: Vec::new(),
         calendar: None,
         draft: None,
+        receipt: true,
         original: Some(Original {
             respond: Respond::Reply,
             folder: "INBOX".into(),
@@ -90,6 +91,7 @@ async fn sends_to_every_recipient_but_shows_none_of_bcc() {
     let text = String::from_utf8_lossy(&mime);
     assert!(text.contains("In-Reply-To: <asked@example.org>"), "{text}");
     assert!(text.contains("References: <first@example.org> <asked@example.org>"), "{text}");
+    assert!(text.contains("Disposition-Notification-To: \"Ada Weber\" <ada@example.com>"), "{text}");
     let settings = SmtpSettings { host: "127.0.0.1".into(), port, security: Security::None, username: None };
 
     let refused = sm_smtp::send(&settings, "ada@example.com", "wrong", false, &message, &mime).await;

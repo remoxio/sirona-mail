@@ -6,7 +6,7 @@ use gpui_kit::component::button::{Button, ButtonVariants};
 use gpui_kit::component::input::{Input, InputEvent, InputState, Position, Textarea, TextareaState};
 use gpui_kit::component::notification::Notification;
 use gpui_kit::component::select::{Select, SelectEvent, SelectState};
-use gpui_kit::component::{ActiveTheme, Disableable, Icon, IndexPath, Sizable, WindowExt, h_flex, v_flex};
+use gpui_kit::component::{ActiveTheme, Disableable, Icon, IndexPath, Selectable, Sizable, WindowExt, h_flex, v_flex};
 use gpui_kit::prelude::FluentBuilder;
 use gpui_kit::*;
 use gpui_look::dialogs::window::question;
@@ -66,6 +66,7 @@ pub struct Composer {
     body: Entity<TextareaState>,
     files: Vec<(PathBuf, Attachment)>,
     bcc: bool,
+    receipt: bool,
     sending: bool,
     // Discard confirmed; don't ask again.
     closing: bool,
@@ -376,6 +377,7 @@ impl Composer {
             body,
             files: Vec::new(),
             bcc: false,
+            receipt: false,
             sending: false,
             closing: false,
             people,
@@ -553,6 +555,7 @@ impl Composer {
                 .map(|original| Original { attachments: self.forwarded.clone(), ..original }),
             calendar: None,
             draft: self.draft.clone(),
+            receipt: self.receipt,
         }
     }
 
@@ -798,6 +801,19 @@ impl Render for Composer {
                     .label("Attach file")
                     .disabled(sending)
                     .on_click(cx.listener(|composer, _, window, cx| composer.pick_files(window, cx))),
+            )
+            .child(
+                Button::new("receipt")
+                    .ghost()
+                    .small()
+                    .icon(IconName::MailCheck)
+                    .label("Read receipt")
+                    .selected(self.receipt)
+                    .tooltip("Ask to be told when it is read; many senders' apps ignore it")
+                    .on_click(cx.listener(|composer, _, _, cx| {
+                        composer.receipt = !composer.receipt;
+                        cx.notify();
+                    })),
             )
             .child(div().flex_1())
             .child(

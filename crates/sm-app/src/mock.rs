@@ -439,6 +439,7 @@ impl MailBackend for SampleBackend {
         let headers = Headers {
             from: vec![Mailbox { name: message.from.into(), address }],
             message_id: format!("sample-{id}@example.com"),
+            receipt_to: if message.from == "Fabrikam Billing" { "billing@example.com".into() } else { String::new() },
             unsubscribe: if northwind {
                 "<mailto:leave@example.com?subject=unsubscribe>".into()
             } else {

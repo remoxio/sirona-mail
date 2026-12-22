@@ -521,6 +521,10 @@ fn headers(message: &mail_parser::Message) -> Headers {
         message_id: message.message_id().unwrap_or_default().to_string(),
         references: references.iter().map(|id| id.to_string()).collect(),
         unsubscribe: message.header_raw("List-Unsubscribe").unwrap_or_default().trim().to_string(),
+        receipt_to: mailboxes(message.header("Disposition-Notification-To").and_then(|value| value.as_address()))
+            .first()
+            .map(|mailbox| mailbox.address.clone())
+            .unwrap_or_default(),
         one_click: message
             .header_raw("List-Unsubscribe-Post")
             .is_some_and(|post| post.trim().eq_ignore_ascii_case("List-Unsubscribe=One-Click")),

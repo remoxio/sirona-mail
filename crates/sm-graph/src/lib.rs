@@ -162,6 +162,8 @@ struct FullMessage {
     internet_message_id: String,
     #[serde(default)]
     internet_message_headers: Vec<NamedValue>,
+    #[serde(default)]
+    is_read_receipt_requested: bool,
 }
 
 #[derive(Deserialize)]
@@ -894,6 +896,7 @@ impl GraphBackend {
             "toRecipients": recipients(&message.to),
             "ccRecipients": recipients(&message.cc),
             "bccRecipients": recipients(&message.bcc),
+            "isReadReceiptRequested": message.receipt,
         });
         // Graph's own reply drafts keep the conversation threaded.
         let made = match &message.original {
@@ -1110,7 +1113,7 @@ impl MailBackend for GraphBackend {
     }
 
     async fn body(&mut self, _: &str, id: &str) -> Result<MessageBody> {
-        let fields = "body,bodyPreview,hasAttachments,from,replyTo,toRecipients,ccRecipients,internetMessageId,internetMessageHeaders";
+        let fields = "body,bodyPreview,hasAttachments,from,replyTo,toRecipients,ccRecipients,internetMessageId,internetMessageHeaders,isReadReceiptRequested";
         let url = self.url(&["me", "messages", id], &[("$select", fields)])?;
         let message: FullMessage = self.get(url, None).await?;
         let (text, mut html) = match message.body.content_type.eq_ignore_ascii_case("html") {
@@ -1129,7 +1132,10 @@ impl MailBackend for GraphBackend {
         let unsubscribe = header("List-Unsubscribe").unwrap_or_default();
         let one_click =
             header("List-Unsubscribe-Post").is_some_and(|post| post.eq_ignore_ascii_case("List-Unsubscribe=One-Click"));
+        let sender = message.from.as_ref().and_then(|from| from.email_address.address.clone());
+        let receipt_to = sender.filter(|_| message.is_read_receipt_requested).unwrap_or_default();
         let headers = Headers {
+            receipt_to,
             from: mailboxes(message.from.into_iter().collect()),
             reply_to: mailboxes(message.reply_to),
             to: mailboxes(message.to_recipients),

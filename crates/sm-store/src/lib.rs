@@ -285,6 +285,9 @@ fn encode(headers: &Headers) -> String {
         lists.iter().flat_map(|(kind, list)| list.iter().map(move |mailbox| mailbox_line(kind, mailbox))).collect();
     lines.push(format!("id\t{}", clean(&headers.message_id)));
     lines.extend(headers.references.iter().map(|id| format!("ref\t{}", clean(id))));
+    if !headers.receipt_to.is_empty() {
+        lines.push(format!("receipt\t{}", clean(&headers.receipt_to)));
+    }
     if !headers.unsubscribe.is_empty() {
         lines.push(format!("unsub\t{}\t{}", clean(&headers.unsubscribe), if headers.one_click { "1" } else { "" }));
     }
@@ -303,6 +306,7 @@ fn decode(text: &str) -> Headers {
             "id" => headers.message_id = first.into(),
             "ref" => headers.references.push(first.into()),
             "unsub" => (headers.unsubscribe, headers.one_click) = (first.into(), second == "1"),
+            "receipt" => headers.receipt_to = first.into(),
             _ => {}
         }
     }

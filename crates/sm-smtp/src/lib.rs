@@ -90,6 +90,9 @@ pub fn compose(message: &Outgoing, files: &[NewAttachment]) -> (Vec<u8>, String)
         references.push(&original.message_id);
         builder = builder.in_reply_to(original.message_id.as_str()).references(references);
     }
+    if message.receipt {
+        builder = builder.header("Disposition-Notification-To", address(&message.from));
+    }
     for file in files {
         builder = builder.attachment(file.mime.as_str(), file.name.as_str(), file.data.as_slice());
     }
