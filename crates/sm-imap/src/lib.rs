@@ -1,7 +1,7 @@
 use std::collections::HashMap;
 use std::fmt::Debug;
 use std::sync::Arc;
-use std::time::Duration;
+use std::time::{Duration, Instant};
 
 use FolderRole::{All, Archive, Drafts, Flagged, Important, Inbox, Junk, Sent, Trash};
 use async_imap::extensions::idle::IdleResponse;
@@ -53,6 +53,8 @@ pub struct ImapBackend {
     smtp: Option<SmtpSettings>,
     password: Option<String>,
     session: Option<ImapSession>,
+    // When the session last answered.
+    heard: Instant,
     open: Option<(String, bool)>,
     // Open folder's message count.
     exists: u32,
@@ -66,6 +68,9 @@ pub struct ImapBackend {
 
 // A server that does not answer is as unreachable as one that refuses.
 const CONNECT_WAIT: Duration = Duration::from_secs(30);
+// A connection quiet this long may have died unseen (sleep, network change), which the system notices only after minutes.
+const QUIET: Duration = Duration::from_secs(60);
+const NOOP_WAIT: Duration = Duration::from_secs(if cfg!(test) { 1 } else { 10 });
 
 // A dropped connection is worth another try; a refusal is not.
 fn lost(error: async_imap::error::Error) -> Error {
@@ -556,6 +561,7 @@ impl ImapBackend {
             smtp: None,
             password: None,
             session: None,
+            heard: Instant::now(),
             open: None,
             exists: 0,
             idle: None,
@@ -574,6 +580,13 @@ impl ImapBackend {
     }
 
     async fn session(&mut self) -> Result<&mut ImapSession> {
+        if let Some(session) = self.session.as_mut().filter(|_| self.heard.elapsed() > QUIET)
+            && !matches!(tokio::time::timeout(NOOP_WAIT, session.noop()).await, Ok(Ok(())))
+        {
+            self.session = None;
+            self.open = None;
+        }
+        self.heard = Instant::now();
         if self.session.is_none() {
             let password = self.password.as_deref().ok_or(Error::Auth(None))?;
             let host = &self.settings.host;
@@ -1268,5 +1281,39 @@ QkVHSU46VkNBTEVOREFSDQpNRVRIT0Q6UkVRVUVTVA0KRU5EOlZDQUxFTkRBUg0K\r\n--b--\r\n";
                 " Clients [Work/Clients]",
             ]
         );
+    }
+
+    #[tokio::test]
+    async fn signs_in_again_when_a_quiet_connection_went_dead() {
+        use tokio::io::{AsyncBufReadExt, AsyncWriteExt, BufReader};
+        let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let port = listener.local_addr().unwrap().port();
+        tokio::spawn(async move {
+            // The first connection stops answering after sign-in, like one lost in sleep.
+            for first in [true, false] {
+                let (stream, _) = listener.accept().await.unwrap();
+                tokio::spawn(async move {
+                    let (reader, mut writer) = stream.into_split();
+                    let mut lines = BufReader::new(reader).lines();
+                    writer.write_all(b"* OK ready\r\n").await.unwrap();
+                    let mut signed_in = false;
+                    while let Ok(Some(line)) = lines.next_line().await {
+                        if first && signed_in {
+                            continue;
+                        }
+                        let tag = line.split(' ').next().unwrap_or_default();
+                        signed_in = true;
+                        writer.write_all(format!("{tag} OK done\r\n").as_bytes()).await.unwrap();
+                    }
+                });
+            }
+        });
+        let settings = ImapSettings { host: "127.0.0.1".into(), port, tls: false, username: "u".into(), oauth: false };
+        let mut backend = ImapBackend::new(settings);
+        backend.set_secret("p".into());
+        backend.session().await.unwrap();
+        backend.heard = Instant::now() - QUIET * 2;
+        let answered = async { backend.session().await?.noop().await.map_err(lost) };
+        assert!(matches!(tokio::time::timeout(Duration::from_secs(5), answered).await, Ok(Ok(()))));
     }
 }
