@@ -353,6 +353,20 @@ pub fn other(error: impl fmt::Display) -> Error {
     Error::Other(error.to_string())
 }
 
+// Reply and forward marks, in the languages mail programs write them.
+const PREFIXES: [&str; 12] = ["re", "fw", "fwd", "aw", "wg", "sv", "vs", "antw", "tr", "rif", "rv", "enc"];
+
+// The subject without its reply and forward marks.
+pub fn topic(subject: &str) -> &str {
+    let mut rest = subject.trim();
+    while let Some((mark, after)) = rest.split_once(':')
+        && PREFIXES.iter().any(|prefix| mark.trim().eq_ignore_ascii_case(prefix))
+    {
+        rest = after.trim_start();
+    }
+    rest
+}
+
 // A send-as address.
 #[derive(Clone, Debug, PartialEq)]
 pub struct Identity {
@@ -467,6 +481,12 @@ pub trait ContactBackend: Send {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn strips_reply_marks_in_any_language() {
+        assert_eq!(topic(" RE: AW: Fwd:  Plans: Q4 "), "Plans: Q4");
+        assert_eq!(topic("Ready: set"), "Ready: set");
+    }
 
     fn mailbox(name: &str, address: &str) -> Mailbox {
         Mailbox { name: name.into(), address: address.into() }

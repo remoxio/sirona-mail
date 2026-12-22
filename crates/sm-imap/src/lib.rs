@@ -302,16 +302,28 @@ fn summary(fetch: &Fetch) -> Option<MessageSummary> {
             .filter_map(|address| address.address())
             .map(str::to_lowercase)
             .collect(),
-        thread: thread(&header).unwrap_or_default().to_string(),
+        thread: thread(&header),
     })
 }
 
-// The conversation's first message id.
-fn thread<'a>(header: &'a mail_parser::Message) -> Option<&'a str> {
-    let first = |value: &'a mail_parser::HeaderValue| {
-        value.as_text_list().and_then(|list| list.first()).map(|id| id.as_ref()).or(value.as_text())
+// The conversation's first message id; a reply without one goes by its subject.
+fn thread(header: &mail_parser::Message) -> String {
+    let first = |value: &mail_parser::HeaderValue| {
+        value
+            .as_text_list()
+            .and_then(|list| list.first())
+            .map(|id| id.to_string())
+            .or(value.as_text().map(str::to_string))
     };
-    first(header.references()).or_else(|| first(header.in_reply_to())).or(header.message_id())
+    let subject = header.subject().unwrap_or_default();
+    let replied = first(header.references()).or_else(|| first(header.in_reply_to()));
+    match replied {
+        Some(id) => id,
+        None if sm_core::topic(subject) != subject.trim() => {
+            format!("subject:{}", sm_core::topic(subject).to_lowercase())
+        }
+        None => header.message_id().unwrap_or_default().to_string(),
+    }
 }
 
 fn quote(mailbox: &str) -> String {
