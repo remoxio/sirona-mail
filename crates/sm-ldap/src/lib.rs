@@ -56,7 +56,8 @@ fn contact(entry: SearchEntry) -> Option<Contact> {
 
 // People whose name or address holds every word of `query`.
 pub async fn search(settings: &LdapSettings, password: Option<&str>, query: &str, limit: i32) -> Result<Vec<Contact>> {
-    let starttls = settings.url.starts_with("ldap://");
+    // A password never goes in the clear; an anonymous search may.
+    let starttls = settings.url.starts_with("ldap://") && !settings.user.is_empty();
     let options = LdapConnSettings::new().set_conn_timeout(WAIT).set_starttls(starttls);
     let (connection, mut ldap) = LdapConnAsync::with_settings(options, &settings.url).await.map_err(other)?;
     ldap3::drive!(connection);
