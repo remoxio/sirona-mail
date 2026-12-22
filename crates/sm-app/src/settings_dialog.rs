@@ -20,14 +20,8 @@ use crate::profile_view::{self, Ask};
 
 const APPEARANCES: [(Appearance, &str); 3] =
     [(Appearance::System, "System"), (Appearance::Light, "Light"), (Appearance::Dark, "Dark")];
-const PAGES: [(&str, IconName); 4] = [
-    ("Appearance", IconName::Palette),
-    ("Reading", IconName::MailOpen),
-    ("Profile", IconName::UserCog),
-    ("About", IconName::Info),
-];
-pub const ABOUT: usize = PAGES.len() - 1;
-const TRADEMARKS: &str = "Google and Gmail are trademarks of Google LLC. Microsoft and Outlook are trademarks of the Microsoft group of companies. Apple and iCloud are trademarks of Apple Inc., registered in the U.S. and other countries. Yahoo, AOL and Fastmail are trademarks of their owners. Their names and logos only show which service an account is on; Sirona Mail is not affiliated with or endorsed by them.";
+const PAGES: [(&str, IconName); 3] =
+    [("Appearance", IconName::Palette), ("Reading", IconName::MailOpen), ("Profile", IconName::UserCog)];
 const WIDTH: f32 = 680.;
 const BODY_HEIGHT: f32 = 380.;
 const HEIGHT: f32 = BODY_HEIGHT + 56.;
@@ -44,7 +38,8 @@ fn group(title: &'static str, content: impl IntoElement) -> GroupBox {
 impl MailWindow {
     pub fn open_settings(&mut self, window: &mut Window, cx: &mut Context<Self>) {
         let mail = cx.weak_entity();
-        let (settings, page, vault) = (self.settings.clone(), self.settings_page, self.vault.clone());
+        let (settings, page, vault) =
+            (self.settings.clone(), self.settings_page.min(PAGES.len() - 1), self.vault.clone());
         let folder: SharedString = self.profile.dir().display().to_string().into();
         let build = move |owner: Option<Main>, window: &mut Window, cx: &mut App| {
             cx.new(|cx| SettingsDialog::new(mail, owner, settings, page, folder, vault, window, cx))
@@ -220,22 +215,6 @@ impl SettingsDialog {
         vec![group("Profile folder", folder), group("Master password", master)]
     }
 
-    fn about_page(&self, cx: &Context<Self>) -> Vec<GroupBox> {
-        let muted = cx.theme().muted_foreground;
-        let text = |text: &'static str| div().text_sm().whitespace_normal().child(text);
-        let app = v_flex().gap_1().child(div().text_sm().child(concat!("Version ", env!("CARGO_PKG_VERSION")))).child(
-            div()
-                .text_xs()
-                .text_color(muted)
-                .child("Free software under the GNU General Public License, version 3 or later."),
-        );
-        vec![
-            group("Sirona Mail", app),
-            group("Icons", text("Lucide icons, under the ISC License.")),
-            group("Trademarks", text(TRADEMARKS)),
-        ]
-    }
-
     fn rail(&self, cx: &Context<Self>) -> impl IntoElement {
         let theme = cx.theme();
         let (selected, on_selected, hover) = (theme.primary, theme.primary_foreground, theme.foreground.opacity(0.06));
@@ -267,8 +246,7 @@ impl SettingsDialog {
         let groups = match self.page {
             0 => self.appearance_page(cx),
             1 => self.reading_page(cx),
-            2 => self.profile_page(cx),
-            _ => self.about_page(cx),
+            _ => self.profile_page(cx),
         };
         let lined = lined(cx);
         let body = edge_scrolled(

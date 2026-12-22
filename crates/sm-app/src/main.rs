@@ -5,6 +5,7 @@ macro_rules! secondary {
     };
 }
 
+mod about_dialog;
 mod account_dialog;
 mod account_icon;
 mod account_manager;
@@ -2410,10 +2411,7 @@ impl Render for MailWindow {
             .on_action(cx.listener(|this, _: &ManageAccounts, window, cx| this.manage_accounts(window, cx)))
             .on_action(cx.listener(|this, _: &AddAccount, window, cx| this.edit_account(None, window, cx)))
             .on_action(cx.listener(|this, _: &EditRules, window, cx| this.edit_rules(this.selected.0, window, cx)))
-            .on_action(cx.listener(|this, _: &AboutApp, window, cx| {
-                this.settings_page = settings_dialog::ABOUT;
-                this.open_settings(window, cx)
-            }))
+            .on_action(cx.listener(|_, _: &AboutApp, window, cx| about_dialog::open(window, cx)))
             .when(self.view == View::Mail, |this| {
                 this.on_action(cx.listener(|this, _: &DeleteMail, window, cx| this.act(Act::Delete, window, cx)))
                     .on_action(cx.listener(|this, _: &ArchiveMail, window, cx| this.act(Act::Archive, window, cx)))

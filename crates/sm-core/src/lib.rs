@@ -6,6 +6,8 @@ use std::time::{Duration, Instant};
 
 use serde::{Deserialize, Serialize};
 
+pub mod about;
+
 // Step timings on stderr when SIRONAMAIL_TIMING is set.
 pub async fn timed<T>(what: impl FnOnce() -> String, work: impl Future<Output = T>) -> T {
     static ON: OnceLock<bool> = OnceLock::new();

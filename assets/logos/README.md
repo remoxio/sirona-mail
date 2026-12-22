@@ -1,4 +1,4 @@
-Logos on the account wizard's provider list, used only to name the services (Settings › About).
+Logos on the account wizard's provider list, used only to name the services (About Sirona Mail).
 
 - gmail.svg, microsoft.svg: drawn after the published logos.
 - apple.svg: Simple Icons (CC0), drawn in the text's colour.
