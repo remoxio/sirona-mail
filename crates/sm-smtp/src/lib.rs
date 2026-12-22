@@ -115,6 +115,26 @@ pub async fn send(
     };
     let recipients = message.recipients().map(parse).collect::<Result<Vec<_>>>()?;
     let envelope = Envelope::new(Some(parse(&message.from)?), recipients).map_err(other)?;
+    let transport = transport(settings, username, secret, oauth, Duration::from_secs(120))?;
+    transport.send_raw(&envelope, mime).await.map(drop).map_err(|error| refusal(settings, oauth, error))
+}
+
+// Signs in and out again, sending nothing.
+pub async fn check(settings: &SmtpSettings, username: &str, secret: &str) -> Result<()> {
+    let transport = transport(settings, username, secret, false, Duration::from_secs(20))?;
+    match transport.test_connection().await.map_err(|error| refusal(settings, false, error))? {
+        true => Ok(()),
+        false => Err(other(format!("{} did not answer", settings.host))),
+    }
+}
+
+fn transport(
+    settings: &SmtpSettings,
+    username: &str,
+    secret: &str,
+    oauth: bool,
+    timeout: Duration,
+) -> Result<AsyncSmtpTransport<Tokio1Executor>> {
     let tls = || TlsParameters::new(settings.host.clone()).map_err(other);
     let tls = match settings.security {
         Security::Tls => Tls::Wrapper(tls()?),
@@ -122,21 +142,22 @@ pub async fn send(
         Security::None => Tls::None,
     };
     let mechanisms = if oauth { vec![Mechanism::Xoauth2] } else { vec![Mechanism::Plain, Mechanism::Login] };
-    let transport = AsyncSmtpTransport::<Tokio1Executor>::builder_dangerous(&settings.host)
+    Ok(AsyncSmtpTransport::<Tokio1Executor>::builder_dangerous(&settings.host)
         .port(settings.port)
         .tls(tls)
         .credentials(Credentials::new(username.to_string(), secret.to_string()))
         .authentication(mechanisms)
-        .timeout(Some(Duration::from_secs(120)))
-        .build();
-    transport.send_raw(&envelope, mime).await.map(drop).map_err(|error| {
-        let refused = error.status().is_some_and(|code| ["530", "534", "535"].contains(&code.to_string().as_str()));
-        match refused {
-            true if oauth => Error::Auth(Some(format!("{} did not accept the sign-in", settings.host))),
-            true => Error::Auth(Some(error.to_string())),
-            false => other(error),
-        }
-    })
+        .timeout(Some(timeout))
+        .build())
+}
+
+fn refusal(settings: &SmtpSettings, oauth: bool, error: lettre::transport::smtp::Error) -> Error {
+    let refused = error.status().is_some_and(|code| ["530", "534", "535"].contains(&code.to_string().as_str()));
+    match refused {
+        true if oauth => Error::Auth(Some(format!("{} did not accept the sign-in", settings.host))),
+        true => Error::Auth(Some(error.to_string())),
+        false => other(error),
+    }
 }
 
 #[cfg(test)]

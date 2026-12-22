@@ -129,9 +129,9 @@ What other mail, calendar and contacts apps do, and where Sirona Mail stands. Th
 | Exchange on its own server and grommunio (EWS) | OL, TB, EM | — (Phase 6) | P2 |
 | JMAP (Fastmail, Stalwart) | few | Yes (Other account › Mail over JMAP: folders, mail, search, import, sending through the server; new mail looked for every 2 minutes; untested on a real server) | P3 |
 | POP3 | OL, TB, AP, EM | Yes (Other account › POP3 instead of IMAP: the Inbox, kept on the server; read and flag marks on this computer; no drafts or Sent copies) | P3 |
-| Several addresses per IMAP account (aliases) | TB, AP, OL, SP, EM | — | P2 |
+| Several addresses per IMAP account (aliases) | TB, AP, OL, SP, EM | Done (account › More addresses to send from; picked in the composer's From) | P2 |
 | Shared mailboxes and acting for someone else | OL, EM | — | P3 |
-| Checking the servers before saving; Autodiscover | OL, TB, EM | — | P2 |
+| Checking the servers before saving; Autodiscover | OL, TB, EM | Partly (Save signs in to IMAP and SMTP first and says what failed; Save again keeps it anyway; settings looked up by autoconfig, not Autodiscover) | P2 |
 | How much mail the first sync brings | OL, TB, AP | — | P3 |
 | Graph delta sync, IMAP CONDSTORE / QRESYNC | — (inside) | — | P2 |
 | Account icon: letters, provider logo, picture, the site's own icon | OL, SP | Done | — |

@@ -439,6 +439,41 @@ impl Engine {
         self.runtime.spawn(async move { autoconfig::find(&address).await })
     }
 
+    // Signs in to the account's IMAP and SMTP servers with this password; others are not checked.
+    pub fn check_account(
+        &self,
+        account: AccountConfig,
+        password: String,
+    ) -> tokio::task::JoinHandle<Result<(), String>> {
+        self.runtime.spawn(async move {
+            let limit = Duration::from_secs(30);
+            if let Some(imap) = account.imap.clone() {
+                let username = imap.username.clone();
+                let mut backend = sm_imap::ImapBackend::new(imap);
+                backend.set_secret(password.clone());
+                let listed = tokio::time::timeout(limit, backend.folders()).await;
+                match listed {
+                    Err(_) => return Err("The mail server did not answer in time.".into()),
+                    Ok(Err(Error::Auth(reason))) => {
+                        let reason = reason.map(|reason| format!(": {reason}")).unwrap_or_default();
+                        return Err(format!("The mail server did not take {username} and this password{reason}."));
+                    }
+                    Ok(Err(error)) => return Err(format!("The mail server could not be reached: {error}")),
+                    Ok(Ok(_)) => {}
+                }
+                if let Some(smtp) = &account.smtp {
+                    let username = smtp.username.clone().unwrap_or(username);
+                    match tokio::time::timeout(limit, sm_smtp::check(smtp, &username, &password)).await {
+                        Err(_) => return Err("The sending server did not answer in time.".into()),
+                        Ok(Err(error)) => return Err(format!("The sending server refused: {error}")),
+                        Ok(Ok(())) => {}
+                    }
+                }
+            }
+            Ok(())
+        })
+    }
+
     // A small PNG of `domain`'s own icon.
     // RFC 8058 one-click unsubscribe.
     pub fn unsubscribe(&self, url: String) -> tokio::task::JoinHandle<Result<(), String>> {

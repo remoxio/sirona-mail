@@ -506,3 +506,16 @@ fn tells_when_contacts_cannot_be_exported() {
     assert_eq!(events.blocking_recv(), Some((account, refused)));
     assert!(!file.exists());
 }
+
+#[test]
+fn tells_when_the_mail_server_cannot_be_reached() {
+    let closed = std::net::TcpListener::bind("127.0.0.1:0").unwrap().local_addr().unwrap().port();
+    let text = format!(
+        "[[account]]\nname = \"W\"\naddress = \"w@x.test\"\ncolor = 1\nicon = \"mail\"\n\
+         imap = {{ host = \"127.0.0.1\", port = {closed}, tls = false, username = \"w\" }}\n"
+    );
+    let account = parse_accounts(&text).unwrap().remove(0);
+    let (engine, _events) = Engine::new(None, test_vault()).unwrap();
+    let checked = engine.runtime.block_on(engine.check_account(account, "secret".into())).unwrap();
+    assert!(checked.unwrap_err().starts_with("The mail server could not be reached"));
+}

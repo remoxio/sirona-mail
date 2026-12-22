@@ -336,6 +336,8 @@ pub struct AccountDialog {
     // Other's domain whose servers were looked up, and the SMTP login found when it differs.
     looked: Option<String>,
     looking: bool,
+    // What failed the server check; saving it unchanged keeps it anyway.
+    failed: Option<(AccountConfig, String)>,
     smtp_user: Option<String>,
     // How Other's mail is read.
     incoming: Incoming,
@@ -475,6 +477,7 @@ impl AccountDialog {
             note: None,
             looked: None,
             looking: false,
+            failed: None,
             smtp_user: None,
             incoming: protocol,
             focus,
@@ -765,6 +768,40 @@ impl AccountDialog {
     }
 
     fn save(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        if self.looking {
+            return;
+        }
+        if let Ok((account, password, _)) = self.account(cx)
+            && account.imap.is_some()
+            && account.oauth.is_none()
+            && !password.is_empty()
+            && self.failed.as_ref() != Some(&(account.clone(), password.clone()))
+        {
+            let task = self.mail.update(cx, |mail, _| mail.engine.check_account(account.clone(), password.clone()));
+            let Ok(task) = task else { return };
+            (self.looking, self.problem, self.note) = (true, None, Some("Checking the servers…".into()));
+            cx.notify();
+            cx.spawn_in(window, async move |this, cx| {
+                let checked = task.await.unwrap_or_else(|error| Err(error.to_string()));
+                let _ = this.update_in(cx, |this, window, cx| {
+                    (this.looking, this.note) = (false, None);
+                    match checked {
+                        Ok(()) => this.keep(window, cx),
+                        Err(problem) => {
+                            this.problem = Some(format!("{problem} Fix it, or Save again to keep it as it is.").into());
+                            this.failed = Some((account, password));
+                            cx.notify();
+                        }
+                    }
+                });
+            })
+            .detach();
+            return;
+        }
+        self.keep(window, cx);
+    }
+
+    fn keep(&mut self, window: &mut Window, cx: &mut Context<Self>) {
         let checked = self.account(cx).and_then(|(account, password, restart)| {
             let kept = self.mail.update(cx, |mail, cx| mail.keep_account(&account, &password, restart, cx));
             let kept = kept.map_err(|_| "The main window is closed.".to_string()).flatten();
