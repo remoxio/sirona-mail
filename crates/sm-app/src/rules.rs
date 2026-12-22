@@ -110,6 +110,40 @@ impl MailWindow {
         dialog_window::show(title, size(px(620.), px(460.)), parent, cx, build, |_, _, _| true);
     }
 
+    // `before` as read edits it; otherwise a new rule starts from `start`.
+    fn open_rule(
+        &mut self,
+        account: usize,
+        before: Option<Rule>,
+        start: Rule,
+        parent: &mut Window,
+        cx: &mut Context<Self>,
+    ) {
+        let gmail = self.engine.signs_in_with(account) == Some(sm_engine::Provider::Google.name())
+            && self.on_server(account) == Some(Ok(true));
+        let mut folders = vec![(String::new(), SharedString::from("Don't move"))];
+        for row in folder_tree::rows(account, &self.accounts[account].folders, &HashSet::new()) {
+            folders.push((row.folder.id.clone(), format!("{}{}", "    ".repeat(row.depth), row.folder.name).into()));
+        }
+        let title = if before.is_some() { "Edit rule" } else { "New rule" };
+        let mail = cx.weak_entity();
+        let build = move |_, window: &mut Window, cx: &mut App| {
+            cx.new(|cx| RuleDialog::new(mail, account, (before, start), folders, !gmail, window, cx))
+        };
+        let save = |view: &Entity<RuleDialog>, window: &mut Window, cx: &mut App| {
+            view.update(cx, |this, cx| this.save(window, cx));
+            false
+        };
+        dialog_window::show(title.into(), size(px(500.), px(440.)), parent, cx, build, save);
+    }
+
+    // From a message: its sender, the rest to fill in.
+    pub fn rule_from(&mut self, account: usize, message: &MessageSummary, window: &mut Window, cx: &mut Context<Self>) {
+        self.engine.send(account, Command::Rules);
+        let from = if message.from_address.is_empty() { message.from.clone() } else { message.from_address.clone() };
+        self.open_rule(account, None, Rule { from, ..Rule::default() }, window, cx);
+    }
+
     fn save_rule(
         &mut self,
         account: usize,
@@ -206,24 +240,8 @@ pub struct RulesDialog {
 
 impl RulesDialog {
     fn edit(&mut self, before: Option<Rule>, window: &mut Window, cx: &mut Context<Self>) {
-        let (mail, account) = (self.mail.clone(), self.account);
-        let Some(main) = mail.upgrade() else { return };
-        let read = main.read(cx);
-        let gmail = read.engine.signs_in_with(account) == Some(sm_engine::Provider::Google.name())
-            && read.on_server(account) == Some(Ok(true));
-        let mut folders = vec![(String::new(), SharedString::from("Don't move"))];
-        for row in folder_tree::rows(account, &read.accounts[account].folders, &HashSet::new()) {
-            folders.push((row.folder.id.clone(), format!("{}{}", "    ".repeat(row.depth), row.folder.name).into()));
-        }
-        let title = if before.is_some() { "Edit rule" } else { "New rule" };
-        let build = move |_, window: &mut Window, cx: &mut App| {
-            cx.new(|cx| RuleDialog::new(mail, account, before, folders, !gmail, window, cx))
-        };
-        let save = |view: &Entity<RuleDialog>, window: &mut Window, cx: &mut App| {
-            view.update(cx, |this, cx| this.save(window, cx));
-            false
-        };
-        dialog_window::show(title.into(), size(px(500.), px(440.)), window, cx, build, save);
+        let (account, start) = (self.account, before.clone().unwrap_or_default());
+        let _ = self.mail.update(cx, |mail, cx| mail.open_rule(account, before, start, window, cx));
     }
 }
 
@@ -375,13 +393,13 @@ impl RuleDialog {
     fn new(
         mail: WeakEntity<MailWindow>,
         account: usize,
-        before: Option<Rule>,
+        // As read, if edited; and what the dialog starts with.
+        (before, shown): (Option<Rule>, Rule),
         folders: Vec<(String, SharedString)>,
         named: bool,
         window: &mut Window,
         cx: &mut Context<Self>,
     ) -> Self {
-        let shown = before.clone().unwrap_or_default();
         let input = |value: &str, window: &mut Window, cx: &mut Context<Self>| {
             let value = value.to_string();
             cx.new(|cx| InputState::new(window, cx).default_value(value))
@@ -425,6 +443,12 @@ impl RuleDialog {
         } else {
             None
         };
+        let known = self.mail.upgrade().map(|mail| mail.read(cx).on_server(self.account));
+        self.problem = self.problem.take().or(match known.flatten() {
+            None => Some("Still reading this account's rules; try again in a moment.".into()),
+            Some(Err(reason)) => Some(format!("The account's rules could not be read: {reason}").into()),
+            Some(Ok(_)) => None,
+        });
         if self.problem.is_some() {
             return cx.notify();
         }
