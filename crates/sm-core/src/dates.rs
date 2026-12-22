@@ -1,5 +1,6 @@
 use chrono::{DateTime, Datelike, Days, Local, Months, NaiveDate, NaiveTime, TimeZone};
 use serde::{Deserialize, Serialize};
+use std::collections::HashSet;
 use std::sync::atomic::{AtomicU8, Ordering};
 
 pub fn group_and_time(timestamp: i64, now: DateTime<Local>) -> (&'static str, String) {
@@ -38,12 +39,13 @@ pub enum Span {
     Month,
     // The coming two weeks as a list.
     Agenda,
+    Year,
 }
 
 const AGENDA_DAYS: u64 = 14;
 
 impl Span {
-    pub const ALL: [Span; 5] = [Span::Day, Span::WorkWeek, Span::Week, Span::Month, Span::Agenda];
+    pub const ALL: [Span; 6] = [Span::Day, Span::WorkWeek, Span::Week, Span::Month, Span::Year, Span::Agenda];
 
     pub fn name(self) -> &'static str {
         match self {
@@ -52,6 +54,7 @@ impl Span {
             Span::Week => "Week",
             Span::Month => "Month",
             Span::Agenda => "Agenda",
+            Span::Year => "Year",
         }
     }
 
@@ -62,6 +65,7 @@ impl Span {
             Span::WorkWeek => week_start_on(day, 0),
             Span::Week => week_start(day),
             Span::Month => week_start(day.with_day(1).unwrap_or(day)),
+            Span::Year => day.with_ordinal(1).unwrap_or(day),
         }
     }
 
@@ -73,6 +77,7 @@ impl Span {
             Span::Week => 7,
             Span::Month => 42,
             Span::Agenda => AGENDA_DAYS,
+            Span::Year => (first + Months::new(12)).signed_duration_since(first).num_days() as u64,
         };
         (0..count).map(|offset| first + Days::new(offset)).collect()
     }
@@ -89,6 +94,8 @@ impl Span {
             Span::Day => by(1),
             Span::Agenda => by(AGENDA_DAYS),
             Span::WorkWeek | Span::Week => by(7),
+            Span::Year if forward => first + Months::new(12),
+            Span::Year => first - Months::new(12),
             Span::Month => {
                 let month = Self::month(first);
                 let moved = if forward { month + Months::new(1) } else { month - Months::new(1) };
@@ -107,6 +114,7 @@ impl Span {
         match self {
             Span::Day => first.format("%A, %B %-d, %Y").to_string(),
             Span::Month => Self::month(first).format("%B %Y").to_string(),
+            Span::Year => first.format("%Y").to_string(),
             _ if first.year() != last.year() => {
                 format!("{} – {}", first.format("%B %-d, %Y"), last.format("%B %-d, %Y"))
             }
@@ -114,6 +122,19 @@ impl Span {
             _ => format!("{} – {}", first.format("%B %-d"), last.format("%-d, %Y")),
         }
     }
+}
+
+// The local days that events from `start` to `end` (seconds) touch, within `start..end`.
+pub fn busy_days(events: impl Iterator<Item = (i64, i64)>, start: i64, end: i64) -> HashSet<NaiveDate> {
+    let day = |at: i64| Local.timestamp_opt(at, 0).earliest().map(|time| time.date_naive());
+    let mut busy = HashSet::new();
+    for (from, to) in events.filter(|(from, to)| *from < end && (*to).max(from + 1) > start) {
+        let (Some(first), Some(last)) = (day(from.max(start)), day((to.max(from + 1) - 1).min(end - 1))) else {
+            continue;
+        };
+        busy.extend(first.iter_days().take_while(|day| *day <= last));
+    }
+    busy
 }
 
 pub fn midnight(date: NaiveDate) -> i64 {
@@ -185,6 +206,21 @@ mod tests {
     }
 
     #[test]
+    fn marks_the_days_events_touch() {
+        let day = |year, month, date| NaiveDate::from_ymd_opt(year, month, date).unwrap();
+        let at = |year, month, date, hour: i64| midnight(day(year, month, date)) + hour * 3600;
+        let events = [
+            (at(2026, 12, 1, 9), at(2026, 12, 1, 10)),
+            (at(2026, 12, 30, 0), at(2027, 1, 2, 0)),
+            (at(2026, 11, 1, 0), at(2026, 11, 2, 0)),
+        ];
+        let busy = busy_days(events.into_iter(), midnight(day(2026, 12, 1)), midnight(day(2027, 1, 1)));
+        let mut busy: Vec<NaiveDate> = busy.into_iter().collect();
+        busy.sort();
+        assert_eq!(busy, [day(2026, 12, 1), day(2026, 12, 30), day(2026, 12, 31)]);
+    }
+
+    #[test]
     fn spans_step_and_name_themselves() {
         let day = |m, d| NaiveDate::from_ymd_opt(2026, m, d).unwrap();
         let first = Span::Month.first(day(12, 22));
@@ -198,6 +234,9 @@ mod tests {
         assert_eq!(Span::Week.label(day(11, 30)), "November 30 – December 6, 2026");
         assert_eq!(Span::Day.step(day(12, 22), false), day(12, 21));
         assert_eq!(Span::Agenda.label(day(12, 22)), "December 22, 2026 – January 4, 2027");
+        let year = Span::Year.first(day(12, 22));
+        assert_eq!((year, Span::Year.days(year).len(), Span::Year.label(year)), (day(1, 1), 365, "2026".into()));
+        assert_eq!(Span::Year.step(year, true), NaiveDate::from_ymd_opt(2027, 1, 1).unwrap());
     }
 
     #[test]

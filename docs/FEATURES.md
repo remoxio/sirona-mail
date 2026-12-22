@@ -74,7 +74,7 @@ What other mail, calendar and contacts apps do, and where Sirona Mail stands. Th
 | Repeating events and their exceptions | all | Yes: every day, weekday, week, month or year, changed for one event or all; no end date or custom rules yet (kept as they are) | P1 |
 | Drag to create, move and resize | all | Yes, on the week grid in quarter hours (all-day events not yet) | P1 |
 | Day, work week, month views | all | Done (Day, Work week, Week, Month in the toolbar; a day number in Month opens that day; kept per account) | P1 |
-| Agenda / list and year views | OL, GM, TB, FX | Partly (Agenda: two weeks as a list by day; no year view) | P2 |
+| Agenda / list and year views | OL, GM, TB, FX | Done (Agenda: two weeks as a list by day; Year: twelve months, days with events underlined, a click opens the day) | P2 |
 | Mini month in the side pane | OL, TB, AP | Done (above the calendars; shows what the view shows; a click goes to that day) | P2 |
 | Show and hide calendars, remembered | all | Done | — |
 | Create, rename, recolour, delete calendars | all | Done (untested on real servers) | — |

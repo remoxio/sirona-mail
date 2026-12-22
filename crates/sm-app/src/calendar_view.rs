@@ -527,6 +527,8 @@ impl MailWindow {
     pub fn week_view(&self, cx: &mut Context<Self>) -> AnyElement {
         if self.query[1].is_empty() && self.span == dates::Span::Agenda {
             self.agenda(cx).into_any_element()
+        } else if self.query[1].is_empty() && self.span == dates::Span::Year {
+            self.year_view(cx).into_any_element()
         } else if self.query[1].is_empty() && self.span == dates::Span::Month {
             self.month_grid(cx).into_any_element()
         } else if self.query[1].is_empty() {
@@ -852,12 +854,7 @@ impl MailWindow {
     }
 
     fn mini_month(&self, cx: &mut Context<Self>) -> impl IntoElement {
-        let theme = cx.theme();
-        let (muted, accent, on_accent, hover, chosen) =
-            (theme.muted_foreground, theme.primary, theme.primary_foreground, theme.list_hover, theme.list_active);
         let month = self.mini.unwrap_or_else(|| dates::Span::month(self.week));
-        let (today, shown) = (Local::now().date_naive(), self.span.days(self.week));
-        let days = dates::Span::Month.days(dates::Span::Month.first(month));
         let turn = |id: &'static str, icon: IconName, to: NaiveDate| {
             Button::new(id).ghost().xsmall().icon(icon).on_click(cx.listener(move |this, _, _, cx| {
                 this.mini = Some(to);
@@ -872,6 +869,22 @@ impl MailWindow {
                     month + Months::new(1),
                 )),
             );
+        v_flex().pb_3().gap_1().child(heading).children(self.month_days(month, 0, None, cx))
+    }
+
+    // A small month's day names and weeks; `busy` days are marked and open the day.
+    fn month_days(
+        &self,
+        month: NaiveDate,
+        id: usize,
+        busy: Option<&std::collections::HashSet<NaiveDate>>,
+        cx: &mut Context<Self>,
+    ) -> Vec<Div> {
+        let theme = cx.theme();
+        let (muted, accent, on_accent, hover, chosen) =
+            (theme.muted_foreground, theme.primary, theme.primary_foreground, theme.list_hover, theme.list_active);
+        let (today, shown) = (Local::now().date_naive(), self.span.days(self.week));
+        let days = dates::Span::Month.days(dates::Span::Month.first(month));
         let names = h_flex().children(days[..7].iter().map(|day| {
             div()
                 .flex_1()
@@ -880,10 +893,12 @@ impl MailWindow {
                 .text_color(muted)
                 .child(day.format("%a").to_string()[..2].to_string())
         }));
+        let year = busy.is_some();
         let weeks = days.chunks(7).enumerate().map(|(row, week)| {
             h_flex().children(week.iter().enumerate().map(|(column, &day)| {
+                let outside = day.month() != month.month();
                 div()
-                    .id(("mini-day", row * 7 + column))
+                    .id(("mini-day", id + row * 7 + column))
                     .flex_1()
                     .h(px(26.))
                     .flex()
@@ -893,14 +908,45 @@ impl MailWindow {
                     .cursor_pointer()
                     .text_xs()
                     .hover(|cell| cell.bg(hover))
-                    .when(day.month() != month.month(), |cell| cell.text_color(muted))
-                    .when(shown.contains(&day), |cell| cell.bg(chosen))
+                    .when(outside, |cell| cell.text_color(muted))
+                    .when(!year && self.span != dates::Span::Year && shown.contains(&day), |cell| cell.bg(chosen))
+                    .when(!outside && busy.is_some_and(|busy| busy.contains(&day)), |cell| {
+                        cell.font_semibold().text_color(accent).underline()
+                    })
                     .when(day == today, |cell| cell.bg(accent).text_color(on_accent).font_semibold())
-                    .child(day.day().to_string())
-                    .on_click(cx.listener(move |this, _, _, cx| this.move_week(day, cx)))
+                    .child(if year && outside { String::new() } else { day.day().to_string() })
+                    .on_click(cx.listener(move |this, _, _, cx| {
+                        if year {
+                            this.span = dates::Span::Day;
+                        }
+                        this.move_week(day, cx)
+                    }))
             }))
         });
-        v_flex().pb_3().gap_1().child(heading).child(names).children(weeks)
+        std::iter::once(names).chain(weeks).collect()
+    }
+
+    fn year_view(&self, cx: &mut Context<Self>) -> impl IntoElement {
+        let (start, end) = self.week_bounds();
+        let busy = self.events.get(&(self.selected.0, start, end)).map(|events| {
+            let visible = events.iter().filter(|event| self.visible(event));
+            dates::busy_days(visible.map(|event| (event.start, event.end)), start, end)
+        });
+        let busy = busy.unwrap_or_default();
+        let months = (0..12).map(|at| self.week + Months::new(at));
+        let blocks: Vec<Div> = months
+            .enumerate()
+            .map(|(at, month)| {
+                let heading = div().pl_2().text_sm().font_semibold().child(month.format("%B").to_string());
+                v_flex().w(px(230.)).gap_1().child(heading).children(self.month_days(
+                    month,
+                    100 + at * 42,
+                    Some(&busy),
+                    cx,
+                ))
+            })
+            .collect();
+        div().id("year").size_full().overflow_y_scroll().child(h_flex().flex_wrap().gap_6().p_4().children(blocks))
     }
 
     fn month_grid(&self, cx: &mut Context<Self>) -> impl IntoElement {
