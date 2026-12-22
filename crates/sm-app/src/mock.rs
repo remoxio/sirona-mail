@@ -397,7 +397,7 @@ impl MailBackend for SampleBackend {
                     _ => ["you@outlook.com", "you@gmail.com", "you@icloud.com"].map(String::from).to_vec(),
                 },
                 thread: message.subject.trim_start_matches("Re: ").into(),
-                from_address: format!("{}@example.com", message.from.to_lowercase().replace(' ', ".")),
+                from_address: sender_address(message.from),
                 categories: match message.from {
                     "Ada Weber" => vec!["Work".into()],
                     "Northwind Travel" => vec!["Travel".into(), "Personal".into()],
@@ -441,7 +441,7 @@ impl MailBackend for SampleBackend {
             true => TRIP.iter().map(|(name, mime, bytes)| attachment(name, mime, bytes.len())).collect(),
             false => Vec::new(),
         };
-        let address = format!("{}@example.com", message.from.to_lowercase().replace(' ', "."));
+        let address = sender_address(message.from);
         let headers = Headers {
             from: vec![Mailbox { name: message.from.into(), address }],
             message_id: format!("sample-{id}@example.com"),
@@ -659,6 +659,12 @@ impl ContactBackend for SampleBackend {
     }
 }
 
+// A sample person's own address, else a made-up one.
+fn sender_address(from: &str) -> String {
+    let known = PEOPLE.iter().find(|person| person.0 == from).map(|person| person.2.to_string());
+    known.unwrap_or_else(|| format!("{}@example.com", from.to_lowercase().replace(' ', ".")))
+}
+
 fn people() -> Vec<Contact> {
     let some = |value: &str| (!value.is_empty()).then(|| value.to_string()).into_iter().collect();
     PEOPLE
@@ -670,6 +676,10 @@ fn people() -> Vec<Contact> {
             emails: some(email),
             phones: some(phone),
             version: String::new(),
+            photo: match name {
+                "Ada Weber" => TRIP[2].2.to_vec(),
+                _ => Vec::new(),
+            },
         })
         .collect()
 }

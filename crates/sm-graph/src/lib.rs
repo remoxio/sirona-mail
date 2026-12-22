@@ -591,6 +591,8 @@ fn contact(contact: GraphContact) -> Contact {
         emails,
         phones: phones.filter(|phone| !phone.trim().is_empty()).collect(),
         version: contact.etag,
+        // shortcut: Outlook's contact photos need a request each, not fetched yet.
+        photo: Vec::new(),
     }
 }
 

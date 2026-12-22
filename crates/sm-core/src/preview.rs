@@ -5,6 +5,18 @@ pub enum Preview {
     Text,
 }
 
+// A picture's kind from its first bytes, for the ones the app draws.
+pub fn picture_kind(bytes: &[u8]) -> Option<&'static str> {
+    match bytes {
+        [0x89, b'P', b'N', b'G', ..] => Some("png"),
+        [0xFF, 0xD8, 0xFF, ..] => Some("jpeg"),
+        [b'G', b'I', b'F', b'8', ..] => Some("gif"),
+        [b'R', b'I', b'F', b'F', _, _, _, _, b'W', b'E', b'B', b'P', ..] => Some("webp"),
+        [b'B', b'M', ..] => Some("bmp"),
+        _ => None,
+    }
+}
+
 // Longer text is cut there.
 pub const TEXT_LIMIT: usize = 512 * 1024;
 
@@ -45,6 +57,8 @@ mod tests {
         for other in [("page.html", "text/html"), ("logo.svg", "image/svg+xml"), ("doc.pdf", "")] {
             assert_eq!(preview(other.0, other.1), None, "{other:?}");
         }
+        assert_eq!(picture_kind(&[0xFF, 0xD8, 0xFF, 0xE0]), Some("jpeg"));
+        assert_eq!(picture_kind(b"<svg"), None);
         let long = "é".repeat(TEXT_LIMIT);
         assert!(text(long.as_bytes()).ends_with('…'));
     }

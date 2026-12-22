@@ -31,7 +31,7 @@ impl MailWindow {
             .child(
                 h_flex()
                     .gap_3()
-                    .child(Avatar::new().name(message.from.clone()))
+                    .child(self.avatar(&message.from_address, &message.from))
                     .child(
                         v_flex()
                             .flex_1()

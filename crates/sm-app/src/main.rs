@@ -58,7 +58,6 @@ use std::sync::Arc;
 
 use chrono::NaiveDate;
 use gpui_kit::assets::{AllAssets, IconName};
-use gpui_kit::component::avatar::Avatar;
 use gpui_kit::component::button::{Button, ButtonVariants};
 use gpui_kit::component::input::{Input, InputEvent, InputState};
 use gpui_kit::component::kbd::Kbd;
@@ -184,6 +183,8 @@ struct MailWindow {
     calendars: HashMap<usize, Vec<Calendar>>,
     events: HashMap<(usize, i64, i64), Vec<CalendarEvent>>,
     contacts: HashMap<usize, Vec<Contact>>,
+    // Contact pictures by card id and by address, lowercase.
+    photos: HashMap<String, Arc<Image>>,
     contact: Option<String>,
     contact_scroll: VirtualListScrollHandle,
     folder_pane: bool,
@@ -357,7 +358,11 @@ fn placeholder(icon: IconName, text: impl Into<SharedString>, color: Hsla) -> Di
 
 impl MailWindow {
     fn new(start: Start, window: &mut Window, cx: &mut Context<Self>) -> Self {
-        cx.defer_in(window, |this, window, cx| this.check_updates(window, cx));
+        cx.defer_in(window, |this, window, cx| {
+            this.check_updates(window, cx);
+            // Their pictures show beside their mail.
+            (0..this.accounts.len()).for_each(|at| this.engine.send(at, Command::Contacts));
+        });
         let Start { engine, accounts, configs, mut events, banner, settings, profile, vault, opened } = start;
         let settings = settings.unwrap_or_else(|problem| {
             window.defer(cx, move |window, cx| window.push_notification(Notification::error(problem), cx));
@@ -500,6 +505,7 @@ impl MailWindow {
             calendars: HashMap::new(),
             events: HashMap::new(),
             contacts: HashMap::new(),
+            photos: HashMap::new(),
             contact_scroll: VirtualListScrollHandle::new(),
             folder_pane: true,
             banner: banner.map(Into::into),

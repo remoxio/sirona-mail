@@ -129,6 +129,7 @@ impl MailWindow {
                     *status = Status::Ready;
                 }
                 self.contacts.insert(account, contacts);
+                self.photos = people_view::photos(self.contacts.values().flatten());
             }
             Event::SecretNeeded(reason) => *status = Status::SignIn(reason),
             Event::Browse(url) => {

@@ -422,6 +422,8 @@ pub struct Contact {
     pub phones: Vec<String>,
     // The ETag a change must match; empty when unknown.
     pub version: String,
+    // The card's picture as sent; empty when it has none.
+    pub photo: Vec<u8>,
 }
 
 #[derive(Clone, Debug, PartialEq)]

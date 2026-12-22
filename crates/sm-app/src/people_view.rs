@@ -6,7 +6,11 @@ use gpui_kit::component::{ActiveTheme, Icon, Sizable, StyledExt, h_flex, v_flex,
 use gpui_kit::prelude::FluentBuilder;
 use gpui_kit::*;
 
+use std::collections::HashMap;
 use std::rc::Rc;
+use std::sync::Arc;
+
+use sm_core::Contact;
 
 use crate::{MailWindow, Status, placeholder};
 
@@ -125,7 +129,7 @@ impl MailWindow {
             .gap_3()
             .cursor_pointer()
             .map(|row| if selected { row.bg(active) } else { row.hover(|style| style.bg(hover)) })
-            .child(Avatar::new().name(contact.name.clone()).small())
+            .child(self.avatar(&contact.id, &contact.name).small())
             .child(
                 v_flex()
                     .min_w_0()
@@ -174,7 +178,7 @@ impl MailWindow {
             .child(
                 h_flex()
                     .gap_4()
-                    .child(Avatar::new().name(contact.name.clone()).large())
+                    .child(self.avatar(&contact.id, &contact.name).large())
                     .child(
                         v_flex()
                             .flex_1()
@@ -203,6 +207,38 @@ impl Line {
         match self {
             Line::Letter(_) => rems(2.25),
             Line::Contact(_) => rems(3.375),
+        }
+    }
+}
+
+// Each picture once, under its card's id and each of its addresses.
+pub fn photos<'a>(contacts: impl Iterator<Item = &'a Contact>) -> HashMap<String, Arc<Image>> {
+    let mut photos = HashMap::new();
+    for contact in contacts {
+        let format = match sm_core::preview::picture_kind(&contact.photo) {
+            Some("png") => ImageFormat::Png,
+            Some("jpeg") => ImageFormat::Jpeg,
+            Some("gif") => ImageFormat::Gif,
+            Some("webp") => ImageFormat::Webp,
+            Some("bmp") => ImageFormat::Bmp,
+            _ => continue,
+        };
+        let image = Arc::new(Image::from_bytes(format, contact.photo.clone()));
+        photos.insert(contact.id.clone(), image.clone());
+        for email in &contact.emails {
+            photos.entry(email.to_lowercase()).or_insert_with(|| image.clone());
+        }
+    }
+    photos
+}
+
+impl MailWindow {
+    // The contact's picture under `key` (a card id or an address), else initials.
+    pub fn avatar(&self, key: &str, name: &str) -> Avatar {
+        let avatar = Avatar::new().name(name.to_string());
+        match self.photos.get(&key.to_lowercase()).or_else(|| self.photos.get(key)) {
+            Some(image) => avatar.src(image.clone()),
+            None => avatar,
         }
     }
 }

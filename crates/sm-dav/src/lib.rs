@@ -936,7 +936,11 @@ fn contact(id: String, version: String, text: &str) -> Option<Contact> {
         .or_else(|| (!organization.is_empty()).then(|| organization.clone()))
         .or_else(|| emails.first().cloned())
         .or_else(|| phones.first().cloned())?;
-    Some(Contact { id, name, organization, emails, phones, version })
+    let photo = card.properties(&VCardProperty::Photo).find_map(|entry| match entry.values.first()? {
+        calcard::vcard::VCardValue::Binary(data) => Some(data.data.clone()),
+        _ => None,
+    });
+    Some(Contact { id, name, organization, emails, phones, version, photo: photo.unwrap_or_default() })
 }
 
 // A `.vcf` file's people; groups are left out.
@@ -1968,9 +1972,14 @@ EMAIL;TYPE=INTERNET:nina@example.com\r\nTEL;TYPE=CELL:+36 30 123 4567\r\nEND:VCA
                 emails: vec!["nina@example.com".into()],
                 phones: vec!["+36 30 123 4567".into()],
                 version: "e1".into(),
+                photo: Vec::new(),
             })
         );
         assert_eq!(contact("b".into(), String::new(), group), None);
+        let pictured = "BEGIN:VCARD\r\nVERSION:4.0\r\nFN:P\r\nPHOTO:data:image/png;base64,iVBORw==\r\nEND:VCARD\r\n";
+        let old = "BEGIN:VCARD\r\nVERSION:3.0\r\nFN:P\r\nPHOTO;ENCODING=b;TYPE=JPEG:/9j/\r\nEND:VCARD\r\n";
+        assert_eq!(contact("p".into(), String::new(), pictured).unwrap().photo, [0x89, b'P', b'N', b'G']);
+        assert_eq!(contact("p".into(), String::new(), old).unwrap().photo, [0xFF, 0xD8, 0xFF]);
         let unnamed = contact("c".into(), String::new(), unnamed);
         assert_eq!(unnamed.map(|contact| contact.name), Some("+1-555-0100".into()));
     }

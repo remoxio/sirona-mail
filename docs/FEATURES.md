@@ -52,7 +52,7 @@ What other mail, calendar and contacts apps do, and where Sirona Mail stands. Th
 | Show message source | OL, TB, AP, EM | Done (message menu › View source opens it as text; IMAP BODY[], Graph `$value`) | — |
 | Empty Trash and Junk after some days | OL, TB, EM | Done (Settings › Mail; counted from when the app first saw the mail there, while it runs) | — |
 | Phishing hints (link text ≠ address, look-alike domains) | TB, OL | Partly (asks before opening a link whose text names another site; look-alike domains not yet) | P3 |
-| Sender pictures (contacts, BIMI) | OL, AP, GM, SP | — | P3 |
+| Sender pictures (contacts, BIMI) | OL, AP, GM, SP | Partly (the contact's own picture; no BIMI) | P3 |
 | Importance and read receipts | OL, TB, EM | Partly (read receipts: asked for from the composer, answered from a bar over the mail, each answer remembered; plain text, not RFC 8098 reports; importance not yet) | P3 |
 | Print a message | all | Done (right-click › Print… opens a print page in the browser; the message's scripts, remote pictures and redirects stay off) | P2 |
 | Open and save `.eml`; drag mail out | OL, TB, AP, EM | Partly (right-click › Save as .eml…; folder menu › Import mail… takes .eml files; dragging out not yet) | P2 |
@@ -103,7 +103,7 @@ What other mail, calendar and contacts apps do, and where Sirona Mail stands. Th
 | Create, edit, delete contacts | all | Done (name, organization, addresses, phones; CardDAV rewrites only the changed lines, into the first address book when new; Graph writes changed phones as business phones; untested on real servers) | — |
 | Add the sender to contacts from a mail | all | Done (button beside Reply when the sender is no contact yet) | — |
 | Groups and mailing lists | all | — | P2 |
-| Photos | all | — | P2 |
+| Photos | all | Partly (CardDAV pictures in the contacts list, the card and beside the sender's mail; Outlook contact photos not fetched; no setting a picture) | P2 |
 | Several address books, shown or hidden | all | — | P2 |
 | Directory search (company address list, LDAP) | OL, TB, EM, AP | — | P2 |
 | Collected addresses (people written to) | TB, GM, AP | Done (everyone sent to is kept in the profile, most written to first, and suggested after the contacts) | P2 |

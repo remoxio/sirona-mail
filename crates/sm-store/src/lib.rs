@@ -219,6 +219,12 @@ ALTER TABLE contact ADD COLUMN version TEXT NOT NULL DEFAULT '';
 PRAGMA user_version = 15;
 COMMIT;";
 
+// The next fetch of the contacts fills them in.
+const PHOTOS: &str = "BEGIN;
+ALTER TABLE contact ADD COLUMN photo BLOB NOT NULL DEFAULT x'';
+PRAGMA user_version = 18;
+COMMIT;";
+
 // Tab-separated; the next fetch of a list fills them in.
 const CATEGORIES: &str = "BEGIN;
 ALTER TABLE message ADD COLUMN categories TEXT NOT NULL DEFAULT '';
@@ -443,6 +449,9 @@ impl Store {
         }
         if version < 17 {
             connection.execute_batch(CATEGORIES)?;
+        }
+        if version < 18 {
+            connection.execute_batch(PHOTOS)?;
         }
         Ok(Self { connection: Mutex::new(connection) })
     }
@@ -853,7 +862,7 @@ impl Store {
         if !synced(&connection, account, "contacts")? {
             return Ok(None);
         }
-        let query = "SELECT id, name, organization, emails, phones, version FROM contact WHERE account_id = ?1 ORDER BY position";
+        let query = "SELECT id, name, organization, emails, phones, version, photo FROM contact WHERE account_id = ?1 ORDER BY position";
         let contacts = connection
             .prepare(query)?
             .query_map([account], |row| {
@@ -864,6 +873,7 @@ impl Store {
                     emails: lines(row.get(3)?),
                     phones: lines(row.get(4)?),
                     version: row.get(5)?,
+                    photo: row.get(6)?,
                 })
             })?
             .collect::<Result<Vec<_>>>()?;
@@ -877,8 +887,8 @@ impl Store {
         transaction.execute("DELETE FROM contact WHERE account_id = ?1", [account])?;
         {
             let mut insert = transaction.prepare(
-                "INSERT OR REPLACE INTO contact (account_id, id, position, name, organization, emails, phones, version)
-                 VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8)",
+                "INSERT OR REPLACE INTO contact (account_id, id, position, name, organization, emails, phones, version, photo)
+                 VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9)",
             )?;
             for (position, contact) in (0_i64..).zip(contacts) {
                 insert.execute(params![
@@ -889,7 +899,8 @@ impl Store {
                     contact.organization,
                     contact.emails.join("\n"),
                     contact.phones.join("\n"),
-                    contact.version
+                    contact.version,
+                    contact.photo
                 ])?;
             }
         }
@@ -1094,6 +1105,7 @@ mod tests {
             emails: vec!["n@x".into(), "nina@y".into()],
             phones: Vec::new(),
             version: "\"e1\"".into(),
+            photo: vec![0xFF, 0xD8, 0xFF],
         };
         store.set_contacts("a@x", std::slice::from_ref(&nina)).unwrap();
         assert_eq!(store.contacts("a@x").unwrap(), Some(vec![nina]));
