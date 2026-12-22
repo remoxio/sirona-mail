@@ -62,7 +62,7 @@ What other mail, calendar and contacts apps do, and where Sirona Mail stands. Th
 | Import mbox / PST; export | TB, EM, OL | Partly (folder menu › Import mail… takes .eml and mbox files into an IMAP or Gmail folder as read; Outlook.com not yet: Graph files MIME uploads as drafts; PST and export not yet) | P3 |
 | S/MIME | OL, TB, AP, EM | — | P3 |
 | OpenPGP (Autocrypt) | TB, EM | — | P3 |
-| `winmail.dat` (TNEF) | TB, AP, EM | — | P2 |
+| `winmail.dat` (TNEF) | TB, AP, EM | Done (opening it puts its files in a folder and opens the folder; saving keeps it as it came) | P2 |
 | Translate and summarize | OL, GM, SP, SH | — (needs an AI provider; privacy) | P3 |
 
 ## Calendar

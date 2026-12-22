@@ -15,6 +15,8 @@ pub type AttachmentKey = (usize, String, String, String);
 
 pub enum Want {
     Open,
+    // winmail.dat: its files into a folder, which opens.
+    Unpack,
     Save(PathBuf),
 }
 
@@ -92,6 +94,21 @@ pub fn icon_for(attachment: &Attachment) -> IconName {
 }
 
 // Plain copy: drop the cache's read-only flag.
+fn unpack(file: &Path) -> Result<PathBuf, String> {
+    let bytes = std::fs::read(file).map_err(|error| format!("{}: {error}", file.display()))?;
+    let files = sm_core::tnef::files(&bytes).ok_or("This winmail.dat could not be read.")?;
+    let dir = file.with_extension("files");
+    std::fs::create_dir_all(&dir).map_err(|error| format!("{}: {error}", dir.display()))?;
+    for (name, data) in files {
+        let name = sm_engine::safe_name(&name);
+        let free = (1..).map(|n| dir.join(sm_core::import::numbered(&name, n))).find(|path| !path.exists());
+        if let Some(path) = free {
+            std::fs::write(&path, data).map_err(|error| format!("{}: {error}", path.display()))?;
+        }
+    }
+    Ok(dir)
+}
+
 fn copy_out(from: &Path, to: &Path) -> std::io::Result<()> {
     std::io::copy(&mut std::fs::File::open(from)?, &mut std::fs::File::create(to)?).map(drop)
 }
@@ -264,7 +281,8 @@ impl MailWindow {
         if risky(&attachment.name) {
             return self.save_attachment((account, folder, id), attachment, window, cx);
         }
-        self.wanted.insert((account, folder.clone(), id.clone(), attachment.id.clone()), Want::Open);
+        let want = if sm_core::tnef::is_tnef(&attachment.name, &attachment.mime) { Want::Unpack } else { Want::Open };
+        self.wanted.insert((account, folder.clone(), id.clone(), attachment.id.clone()), want);
         self.engine.send(account, Command::Attachment(folder, id, attachment));
     }
 
@@ -299,6 +317,17 @@ impl MailWindow {
     pub fn attachment_ready(&mut self, key: AttachmentKey, file: PathBuf, window: &mut Window, cx: &mut Context<Self>) {
         match self.wanted.remove(&key) {
             Some(Want::Open) => cx.open_with_system(&file),
+            Some(Want::Unpack) => {
+                let unpacked = cx.background_spawn(async move { unpack(&file) });
+                cx.spawn_in(window, async move |_, cx| {
+                    let unpacked = unpacked.await;
+                    let _ = cx.update(|window, cx| match unpacked {
+                        Ok(dir) => cx.open_with_system(&dir),
+                        Err(problem) => window.push_notification(Notification::error(problem), cx),
+                    });
+                })
+                .detach();
+            }
             Some(Want::Save(target)) => {
                 let copied =
                     cx.background_spawn(async move { copy_out(&file, &target).map_err(|error| (target, error)) });
