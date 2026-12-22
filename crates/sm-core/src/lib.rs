@@ -15,6 +15,7 @@ pub mod folder_tree;
 pub mod import;
 pub mod links;
 pub mod list_filter;
+pub mod mime;
 pub mod respond;
 pub mod rules;
 pub mod search;

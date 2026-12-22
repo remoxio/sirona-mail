@@ -16,13 +16,14 @@ use async_imap::{Client, Session};
 use futures::TryStreamExt;
 use mail_parser::decoders::base64::base64_decode;
 use mail_parser::decoders::quoted_printable::quoted_printable_decode;
-use mail_parser::{MessageParser, MimeHeaders, PartType};
+use mail_parser::{MessageParser, MimeHeaders};
 use rustls::pki_types::ServerName;
 use rustls::{ClientConfig, RootCertStore};
 use serde::Deserialize;
+use sm_core::mime::{headers, read, thread};
 use sm_core::{
-    Attachment, Error, Folder, FolderChange, FolderRole, Headers, MailBackend, Mailbox, MessageBody, MessageSummary,
-    NewAttachment, Outgoing, Respond, Result, Rule, other, timed,
+    Attachment, Error, Folder, FolderChange, FolderRole, MailBackend, MessageBody, MessageSummary, NewAttachment,
+    Outgoing, Respond, Result, Rule, other, timed,
 };
 use sm_smtp::SmtpSettings;
 use tokio::io::{AsyncRead, AsyncWrite};
@@ -317,26 +318,6 @@ fn summary(fetch: &Fetch) -> Option<MessageSummary> {
     })
 }
 
-// The conversation's first message id; a reply without one goes by its subject.
-fn thread(header: &mail_parser::Message) -> String {
-    let first = |value: &mail_parser::HeaderValue| {
-        value
-            .as_text_list()
-            .and_then(|list| list.first())
-            .map(|id| id.to_string())
-            .or(value.as_text().map(str::to_string))
-    };
-    let subject = header.subject().unwrap_or_default();
-    let replied = first(header.references()).or_else(|| first(header.in_reply_to()));
-    match replied {
-        Some(id) => id,
-        None if sm_core::topic(subject) != subject.trim() => {
-            format!("subject:{}", sm_core::topic(subject).to_lowercase())
-        }
-        None => header.message_id().unwrap_or_default().to_string(),
-    }
-}
-
 fn quote(mailbox: &str) -> String {
     format!("\"{}\"", mailbox.replace('\\', "\\\\").replace('"', "\\\""))
 }
@@ -439,15 +420,6 @@ fn invitation_leaf(leaf: &Leaf) -> bool {
     matches!(leaf.mime.as_str(), "text/calendar" | "application/ics")
 }
 
-// An invitation's iCalendar text in a whole message.
-fn calendar_text(message: &mail_parser::Message) -> Option<String> {
-    message.parts.iter().find_map(|part| {
-        let kind = part.content_type()?;
-        let calendar = kind.ctype().eq_ignore_ascii_case("text") && kind.subtype().is_some_and(calendar_mime);
-        calendar.then(|| String::from_utf8_lossy(part.contents()).into_owned())
-    })
-}
-
 fn decoded(header: &[u8], data: &[u8]) -> Option<Vec<u8>> {
     let header = MessageParser::default().parse_headers(header);
     let encoding = header.as_ref().and_then(|header| header.content_transfer_encoding()).map(str::to_ascii_lowercase);
@@ -472,17 +444,6 @@ fn plan(structure: &BodyStructure) -> Plan {
     }
 }
 
-fn read(raw: &[u8]) -> Result<MessageBody> {
-    let message = MessageParser::default().parse(raw).ok_or_else(|| other("the message could not be read"))?;
-    let html = message.html_part(0).and_then(|part| match &part.body {
-        PartType::Html(html) => Some(html.to_string()),
-        _ => None,
-    });
-    let text = message.body_text(0).map(|text| text.into_owned()).unwrap_or_default();
-    let invitation = calendar_text(&message);
-    Ok(MessageBody { text, html, attachments: Vec::new(), headers: headers(&message), invitation })
-}
-
 fn unnamed(mime: &str) -> String {
     match mime.split_once('/') {
         Some(("message", "rfc822")) => "message.eml".into(),
@@ -501,35 +462,6 @@ fn parse_part(part: &str) -> Result<Vec<u32>> {
 
 const SUMMARY: &str = "(UID FLAGS INTERNALDATE BODY.PEEK[HEADER.FIELDS (FROM TO CC SUBJECT DATE CONTENT-TYPE MESSAGE-ID IN-REPLY-TO REFERENCES)])";
 const REPLY_HEADERS: &str = "BODY.PEEK[HEADER.FIELDS (FROM REPLY-TO TO CC MESSAGE-ID REFERENCES)]";
-
-fn mailboxes(list: Option<&mail_parser::Address>) -> Vec<Mailbox> {
-    let entries = list.into_iter().flat_map(|list| list.iter());
-    entries
-        .filter_map(|entry| {
-            Some(Mailbox { name: entry.name().unwrap_or_default().to_string(), address: entry.address()?.to_string() })
-        })
-        .collect()
-}
-
-fn headers(message: &mail_parser::Message) -> Headers {
-    let references = message.references().as_text_list().unwrap_or_default();
-    Headers {
-        from: mailboxes(message.from()),
-        reply_to: mailboxes(message.reply_to()),
-        to: mailboxes(message.to()),
-        cc: mailboxes(message.cc()),
-        message_id: message.message_id().unwrap_or_default().to_string(),
-        references: references.iter().map(|id| id.to_string()).collect(),
-        unsubscribe: message.header_raw("List-Unsubscribe").unwrap_or_default().trim().to_string(),
-        receipt_to: mailboxes(message.header("Disposition-Notification-To").and_then(|value| value.as_address()))
-            .first()
-            .map(|mailbox| mailbox.address.clone())
-            .unwrap_or_default(),
-        one_click: message
-            .header_raw("List-Unsubscribe-Post")
-            .is_some_and(|post| post.trim().eq_ignore_ascii_case("List-Unsubscribe=One-Click")),
-    }
-}
 
 // A quoted string, or a literal for text beyond ASCII.
 fn astring(text: &str) -> String {
