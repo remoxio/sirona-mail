@@ -99,6 +99,8 @@ pub struct Settings {
     pub first_day: u8,
     // Hours from and to; the rest of the day is shaded.
     pub work_hours: (u32, u32),
+    // Text size in percent of the desktop's.
+    pub text_scale: u32,
 }
 
 impl Default for Settings {
@@ -119,6 +121,7 @@ impl Default for Settings {
             sort_reversed: false,
             first_day: 0,
             work_hours: (8, 17),
+            text_scale: 100,
         }
     }
 }

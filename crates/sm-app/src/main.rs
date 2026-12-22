@@ -306,6 +306,9 @@ fn compact(count: u32) -> String {
     }
 }
 
+// The theme is shared by every window, and so is its text size.
+static TEXT_SCALE: std::sync::atomic::AtomicU32 = std::sync::atomic::AtomicU32::new(100);
+
 fn restyle(appearance: Appearance, window: &mut Window, cx: &mut App) {
     let system = || matches!(window.appearance(), WindowAppearance::Dark | WindowAppearance::VibrantDark);
     let chosen = match appearance {
@@ -322,6 +325,8 @@ fn restyle(appearance: Appearance, window: &mut Window, cx: &mut App) {
         _ => gpui_look::gtk_sidebar(dark).unwrap_or(palette.window),
     };
     Theme::update(cx, |kit| {
+        let scale = TEXT_SCALE.load(std::sync::atomic::Ordering::Relaxed).clamp(50, 200) as f32 / 100.;
+        kit.font_size *= scale;
         let color = |value: u32| Hsla::from(rgb(value));
         let kit = &mut kit.colors;
         kit.sidebar = color(sidebar);
@@ -367,6 +372,7 @@ impl MailWindow {
             }),
             Opened::Open => {}
         }
+        TEXT_SCALE.store(settings.text_scale, std::sync::atomic::Ordering::Relaxed);
         restyle(settings.appearance, window, cx);
         #[cfg(any(target_os = "linux", target_os = "freebsd"))]
         gpui_look::draw_toolkit_controls(window, cx);
@@ -675,9 +681,11 @@ impl MailWindow {
     }
 
     pub fn change_settings(&mut self, window: &mut Window, cx: &mut Context<Self>, edit: impl FnOnce(&mut Settings)) {
-        let (appearance, first_day) = (self.settings.appearance, self.settings.first_day);
+        let (appearance, first_day, scale) =
+            (self.settings.appearance, self.settings.first_day, self.settings.text_scale);
         edit(&mut self.settings);
-        if self.settings.appearance != appearance {
+        TEXT_SCALE.store(self.settings.text_scale, std::sync::atomic::Ordering::Relaxed);
+        if self.settings.appearance != appearance || self.settings.text_scale != scale {
             restyle(self.settings.appearance, window, cx);
         }
         if self.settings.first_day != first_day {

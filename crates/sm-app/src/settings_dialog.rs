@@ -26,6 +26,7 @@ const PAGES: [(&str, IconName); 4] = [
     ("Calendar", IconName::Calendar),
     ("Profile", IconName::UserCog),
 ];
+const TEXT_SCALES: [(u32, &str); 4] = [(90, "Smaller"), (100, "Normal"), (115, "Larger"), (130, "Largest")];
 const FIRST_DAYS: [(u8, &str); 3] = [(0, "Monday"), (6, "Sunday"), (5, "Saturday")];
 const WORK_HOURS: [(u32, u32); 5] = [(7, 15), (8, 16), (8, 17), (9, 17), (9, 18)];
 const WIDTH: f32 = 680.;
@@ -167,7 +168,14 @@ impl SettingsDialog {
                 this.draft.appearance = APPEARANCES[*index].0;
                 cx.notify();
             }));
-        vec![group("Theme", themes)]
+        let sizes = RadioGroup::horizontal("text-size")
+            .children(TEXT_SCALES.map(|(_, name)| name))
+            .selected_index(TEXT_SCALES.iter().position(|(scale, _)| *scale == self.draft.text_scale))
+            .on_click(cx.listener(|this, at: &usize, _, cx| {
+                this.draft.text_scale = TEXT_SCALES[*at].0;
+                cx.notify();
+            }));
+        vec![group("Theme", themes), group("Text size", sizes)]
     }
 
     fn mail_page(&self, cx: &Context<Self>) -> Vec<GroupBox> {

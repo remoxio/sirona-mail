@@ -145,7 +145,7 @@ What other mail, calendar and contacts apps do, and where Sirona Mail stands. Th
 | Profile backup, master password | TB | Done | — |
 | Translations (Hungarian first) | all | — | P2 |
 | Screen readers, keyboard-only use | OL, TB, AP | Partly (keyboard in mail) | P2 |
-| Text size and density (compact, roomy) | OL, GM, TB | — | P2 |
+| Text size and density (compact, roomy) | OL, GM, TB | Partly (Settings › Appearance › Text size: 90–130 % of the desktop's; no density choice; at Largest a narrow window squeezes the toolbar's search box) | P2 |
 | Keyboard shortcuts list; Gmail-style keys | GM, SH, SP, OL | — | P3 |
 | Command palette | SH | — | P3 |
 | Tray icon, start with the system | TB, EM, OL | — | P3 |
