@@ -6,6 +6,7 @@ macro_rules! secondary {
 }
 
 mod about_dialog;
+mod cleanup;
 use sm_core::{conversations, dates, folder_tree, list_filter, respond, wide_search};
 mod account_dialog;
 mod account_icon;
@@ -115,6 +116,7 @@ struct MailWindow {
     snoozing: Option<snooze::Waiting>,
     // Lists left this run, by List-Unsubscribe.
     unsubscribed: HashSet<String>,
+    seen: cleanup::Bins,
     filter: list_filter::Filter,
     _reminders: Task<()>,
     status: Vec<Status>,
@@ -422,9 +424,10 @@ impl MailWindow {
             restarting: None,
             subscribing: None,
             reminded: HashSet::new(),
-            snoozes: sm_engine::load_snoozes(&profile),
+            snoozes: sm_engine::load_state(&profile, snooze::SNOOZED),
             snoozing: None,
             unsubscribed: HashSet::new(),
+            seen: sm_engine::load_state(&profile, cleanup::SEEN),
             filter: list_filter::Filter::All,
             answers: HashMap::new(),
             _reminders: Self::start_reminders(window, cx),
@@ -644,6 +647,7 @@ impl MailWindow {
                 let messages = self.without_pending(account, &folder, messages);
                 self.announce(account, &folder, &messages, window, cx);
                 self.run_rules(account, &folder, &messages, false);
+                self.clean_up(account, &folder, &messages);
                 let open = account == self.selected.0 && self.current().is_some_and(|open| open.id == folder);
                 // Restore list scroll once there's a list.
                 if open && let Some(y) = self.resume_list.take() {

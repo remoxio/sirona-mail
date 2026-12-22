@@ -50,7 +50,7 @@ What other mail, calendar and contacts apps do, and where Sirona Mail stands. Th
 | Copy a one-time login code from the list | AP, SP | Done (from the subject and preview; dates, prices and phone numbers left out) | — |
 | Strip tracking from links | TB, SP | Done (utm_*, fbclid, gclid, Mailchimp, HubSpot and others taken off before opening) | — |
 | Show message source | OL, TB, AP, EM | Done (message menu › View source opens it as text; IMAP BODY[], Graph `$value`) | — |
-| Empty Trash and Junk after some days | OL, TB, EM | — | P3 |
+| Empty Trash and Junk after some days | OL, TB, EM | Done (Settings › Mail; counted from when the app first saw the mail there, while it runs) | — |
 | Phishing hints (link text ≠ address, look-alike domains) | TB, OL | Partly (asks before opening a link whose text names another site; look-alike domains not yet) | P3 |
 | Sender pictures (contacts, BIMI) | OL, AP, GM, SP | — | P3 |
 | Importance and read receipts | OL, TB, EM | — | P3 |

@@ -125,6 +125,8 @@ pub struct Settings {
     pub picture_senders: Vec<String>,
     // Mail from these goes to Junk as it arrives.
     pub blocked_senders: Vec<String>,
+    // Trash and Junk mail goes for good after this many days there; 0 keeps it.
+    pub empty_after: u32,
     // Mail drawn light while the app is dark.
     pub light_mail: bool,
     pub conversations: bool,
@@ -142,6 +144,7 @@ impl Default for Settings {
             show_pictures: false,
             picture_senders: Vec::new(),
             blocked_senders: Vec::new(),
+            empty_after: 0,
             light_mail: false,
             conversations: true,
             sort: Sort::Date,
@@ -174,14 +177,15 @@ fn write_settings(path: &std::path::Path, settings: &Settings) -> Result<(), Str
 // Snoozed mail by account address; kept apart from the store, which can be thrown away.
 pub type Snoozes = std::collections::BTreeMap<String, Vec<sm_core::snooze::Snoozed>>;
 
-pub fn load_snoozes(profile: &Profile) -> Snoozes {
-    let text = std::fs::read_to_string(profile.file("snoozed.toml")).unwrap_or_default();
+// What the app keeps between runs, beside the settings: "snoozed.toml", "seen.toml".
+pub fn load_state<T: serde::de::DeserializeOwned + Default>(profile: &Profile, name: &str) -> T {
+    let text = std::fs::read_to_string(profile.file(name)).unwrap_or_default();
     toml::from_str(&text).unwrap_or_default()
 }
 
-pub fn save_snoozes(profile: &Profile, snoozes: &Snoozes) -> Result<(), String> {
-    let path = profile.file("snoozed.toml");
-    let text = toml::to_string(snoozes).map_err(|error| error.to_string())?;
+pub fn save_state<T: Serialize>(profile: &Profile, name: &str, state: &T) -> Result<(), String> {
+    let path = profile.file(name);
+    let text = toml::to_string(state).map_err(|error| error.to_string())?;
     profile::write_atomic(&path, text.as_bytes(), false).map_err(|error| format!("{}: {error}", path.display()))
 }
 

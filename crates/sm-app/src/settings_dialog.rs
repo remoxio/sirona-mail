@@ -21,7 +21,7 @@ use crate::profile_view::{self, Ask};
 const APPEARANCES: [(Appearance, &str); 3] =
     [(Appearance::System, "System"), (Appearance::Light, "Light"), (Appearance::Dark, "Dark")];
 const PAGES: [(&str, IconName); 3] =
-    [("Appearance", IconName::Palette), ("Reading", IconName::MailOpen), ("Profile", IconName::UserCog)];
+    [("Appearance", IconName::Palette), ("Mail", IconName::MailOpen), ("Profile", IconName::UserCog)];
 const WIDTH: f32 = 680.;
 const BODY_HEIGHT: f32 = 380.;
 const HEIGHT: f32 = BODY_HEIGHT + 56.;
@@ -72,9 +72,10 @@ pub struct SettingsDialog {
     saved: Settings,
     page: usize,
     seconds: Entity<InputState>,
+    days: Entity<InputState>,
     folder: SharedString,
     vault: Arc<Vault>,
-    _seconds: Subscription,
+    _watch: [Subscription; 2],
 }
 
 // A list of senders, with a button to forget them all.
@@ -121,7 +122,22 @@ impl SettingsDialog {
                 cx.notify();
             }
         });
-        Self { mail, owner, draft: settings.clone(), saved: settings, page, seconds, folder, vault, _seconds: watch }
+        let days = cx.new(|cx| {
+            InputState::new(window, cx)
+                .default_value(settings.empty_after.max(30).to_string())
+                .step(1.)
+                .min(1.)
+                .max(365.)
+        });
+        let watch_days = cx.subscribe(&days, |this: &mut Self, input, event: &InputEvent, cx| {
+            let typed = input.read(cx).value().trim().parse::<u32>().ok().filter(|days| *days > 0);
+            if let (InputEvent::Change, Some(days), true) = (event, typed, this.draft.empty_after > 0) {
+                this.draft.empty_after = days.min(365);
+                cx.notify();
+            }
+        });
+        let (draft, _watch) = (settings.clone(), [watch, watch_days]);
+        Self { mail, owner, draft, saved: settings, page, seconds, days, folder, vault, _watch }
     }
 
     fn apply(&mut self, window: &mut Window, cx: &mut Context<Self>) {
@@ -148,7 +164,7 @@ impl SettingsDialog {
         vec![group("Theme", themes)]
     }
 
-    fn reading_page(&self, cx: &Context<Self>) -> Vec<GroupBox> {
+    fn mail_page(&self, cx: &Context<Self>) -> Vec<GroupBox> {
         let mark_read = h_flex()
             .gap_2()
             .child(Checkbox::new("mark-read").label("Mark as read after").checked(self.draft.mark_read).on_click(
@@ -177,7 +193,29 @@ impl SettingsDialog {
         let blocked = forgettable("blocked", "Blocked", &self.draft.blocked_senders, cx, |settings| {
             &mut settings.blocked_senders
         });
-        let mut groups = vec![group("Marking as read", mark_read), group("Pictures", pictures)];
+        let days = self.days.clone();
+        let empty = h_flex()
+            .gap_2()
+            .child(
+                Checkbox::new("empty-after")
+                    .label("Delete mail from Trash and Junk after")
+                    .checked(self.draft.empty_after > 0)
+                    .on_click(cx.listener(move |this, on: &bool, _, cx| {
+                        let typed = days.read(cx).value().trim().parse::<u32>().ok().filter(|days| *days > 0);
+                        this.draft.empty_after = if *on { typed.unwrap_or(30).min(365) } else { 0 };
+                        cx.notify();
+                    })),
+            )
+            .child(NumberInput::new(&self.days).small().w(px(96.)).disabled(self.draft.empty_after == 0))
+            .child("days");
+        let empty = v_flex().gap_2().child(empty).child(
+            div()
+                .text_xs()
+                .text_color(cx.theme().muted_foreground)
+                .child("Counted from when this app first saw it there, while the app runs."),
+        );
+        let mut groups =
+            vec![group("Marking as read", mark_read), group("Pictures", pictures), group("Trash and Junk", empty)];
         groups.extend(blocked.map(|blocked| group("Blocked senders", blocked)));
         groups
     }
@@ -276,7 +314,7 @@ impl SettingsDialog {
     fn page(&self, cx: &Context<Self>) -> impl IntoElement {
         let groups = match self.page {
             0 => self.appearance_page(cx),
-            1 => self.reading_page(cx),
+            1 => self.mail_page(cx),
             _ => self.profile_page(cx),
         };
         let lined = lined(cx);

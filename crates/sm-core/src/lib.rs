@@ -8,6 +8,7 @@ use serde::{Deserialize, Serialize};
 
 pub mod about;
 pub mod checks;
+pub mod cleanup;
 pub mod conversations;
 pub mod dates;
 pub mod folder_tree;

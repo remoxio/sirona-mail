@@ -20,6 +20,8 @@ use crate::event_dialog::{field_time, kit_date, kit_time};
 // Waiting for the folder to be made: account, from, ids, until.
 pub type Waiting = (usize, String, Vec<String>, i64);
 
+pub const SNOOZED: &str = "snoozed.toml";
+
 fn shown(at: DateTime<Local>) -> String {
     at.format("%a %-d %b, %H:%M").to_string()
 }
@@ -92,7 +94,7 @@ impl MailWindow {
     }
 
     fn save_snoozes(&mut self, window: &mut Window, cx: &mut App) {
-        if let Err(reason) = sm_engine::save_snoozes(&self.profile, &self.snoozes) {
+        if let Err(reason) = sm_engine::save_state(&self.profile, SNOOZED, &self.snoozes) {
             window.push_notification(Notification::error(format!("Snoozes were not saved: {reason}")), cx);
         }
     }
@@ -124,7 +126,7 @@ impl MailWindow {
         self.snoozes.retain(|_, list| !list.is_empty());
         if changed {
             // shortcut: no window here to show a failure; the next snooze shows it.
-            let _ = sm_engine::save_snoozes(&self.profile, &self.snoozes);
+            let _ = sm_engine::save_state(&self.profile, SNOOZED, &self.snoozes);
         }
     }
 

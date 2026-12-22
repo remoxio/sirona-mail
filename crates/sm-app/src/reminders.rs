@@ -50,6 +50,7 @@ impl MailWindow {
         self.wake_snoozed();
         let now = Local::now();
         if fetch {
+            self.look_in_bins();
             let midnight = now.date_naive().and_time(Default::default());
             let today = Local.from_local_datetime(&midnight).earliest().map_or(now.timestamp(), |day| day.timestamp());
             for account in 0..self.accounts.len() {
