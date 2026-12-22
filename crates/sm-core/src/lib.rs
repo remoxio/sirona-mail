@@ -15,6 +15,7 @@ pub mod links;
 pub mod list_filter;
 pub mod respond;
 pub mod rules;
+pub mod search;
 pub mod snooze;
 pub mod wide_search;
 

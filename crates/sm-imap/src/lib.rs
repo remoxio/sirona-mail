@@ -527,20 +527,30 @@ fn headers(message: &mail_parser::Message) -> Headers {
     }
 }
 
+// A quoted string, or a literal for text beyond ASCII.
+fn astring(text: &str) -> String {
+    let text: String = text.chars().filter(|letter| !letter.is_control()).collect();
+    match text.is_ascii() {
+        true => format!("\"{}\"", text.replace('\\', "\\\\").replace('"', "\\\"")),
+        false => format!("{{{}+}}\r\n{text}", text.len()),
+    }
+}
+
 fn criteria(query: &str) -> String {
-    let words: Vec<String> = query
-        .split_whitespace()
-        .map(|word| word.chars().filter(|letter| !letter.is_control()).collect::<String>())
-        .map(|word| {
-            if word.is_ascii() {
-                format!("TEXT \"{}\"", word.replace('\\', "\\\\").replace('"', "\\\""))
-            } else {
-                format!("TEXT {{{}+}}\r\n{word}", word.len())
-            }
-        })
-        .collect();
-    let charset = if query.is_ascii() { "" } else { "CHARSET UTF-8 " };
-    format!("{charset}{}", words.join(" "))
+    let query = sm_core::search::parse(query);
+    let pairs = [("TEXT", &query.words), ("FROM", &query.from), ("TO", &query.to), ("SUBJECT", &query.subject)];
+    let mut parts: Vec<String> =
+        pairs.iter().flat_map(|(key, list)| list.iter().map(move |text| format!("{key} {}", astring(text)))).collect();
+    parts.extend(query.unread.map(|unread| if unread { "UNSEEN" } else { "SEEN" }.to_string()));
+    parts.extend(query.flagged.then(|| "FLAGGED".to_string()));
+    parts.extend(query.after.map(|day| format!("SINCE {}", day.format("%-d-%b-%Y"))));
+    parts.extend(query.before.map(|day| format!("BEFORE {}", day.format("%-d-%b-%Y"))));
+    if parts.is_empty() {
+        parts.push("ALL".into());
+    }
+    let joined = parts.join(" ");
+    let charset = if joined.is_ascii() { "" } else { "CHARSET UTF-8 " };
+    format!("{charset}{joined}")
 }
 
 // Gmail search syntax via X-GM-RAW.
@@ -1314,6 +1324,12 @@ QkVHSU46VkNBTEVOREFSDQpNRVRIT0Q6UkVRVUVTVA0KRU5EOlZDQUxFTkRBUg0K\r\n--b--\r\n";
 
     #[test]
     fn hands_gmail_its_own_search_words() {
+        assert_eq!(
+            criteria(r#"from:ada "big plan" is:unread before:2026-12-01 has:attachment"#),
+            r#"TEXT "big plan" FROM "ada" UNSEEN BEFORE 1-Dec-2026"#
+        );
+        assert_eq!(criteria("Café"), "CHARSET UTF-8 TEXT {5+}\r\nCafé");
+        assert_eq!(criteria("has:attachment"), "ALL");
         assert_eq!(gmail_criteria(r#"from:ada "big \ plan""#), r#"X-GM-RAW "from:ada \"big \\ plan\"""#);
         assert_eq!(gmail_criteria("Café"), "CHARSET UTF-8 X-GM-RAW {5+}\r\nCafé");
     }

@@ -422,10 +422,7 @@ impl MailBackend for SampleBackend {
 
     async fn search(&mut self, folder: &str, query: &str, limit: u32) -> Result<Vec<MessageSummary>> {
         let messages = self.messages(folder, limit).await?;
-        Ok(messages
-            .into_iter()
-            .filter(|message| crate::matches(query, &[&message.from, &message.subject, &message.preview]))
-            .collect())
+        Ok(messages.into_iter().filter(|message| sm_core::search::parse(query).matches(message)).collect())
     }
 
     async fn body(&mut self, _: &str, id: &str) -> Result<MessageBody> {

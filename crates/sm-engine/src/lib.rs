@@ -856,7 +856,9 @@ impl<B: MailBackend + 'static> Worker for Mail<B> {
                 Event::Body(folder, id, Box::new(body))
             }
             Command::Search(folder, query) => {
-                let found = self.0.search(&folder, &query, LIMIT).await?;
+                let mut found = self.0.search(&folder, &query, LIMIT).await?;
+                let wanted = sm_core::search::parse(&query);
+                found.retain(|message| wanted.keeps(message));
                 Event::Found(folder, query, found)
             }
             Command::SearchFolders(folders, query) => {
@@ -864,7 +866,11 @@ impl<B: MailBackend + 'static> Worker for Mail<B> {
                 let (mut found, mut failed) = (Vec::new(), None);
                 for folder in &folders {
                     match self.0.search(folder, &query, LIMIT).await {
-                        Ok(list) => found.extend(list.into_iter().map(|message| (folder.clone(), message))),
+                        Ok(list) => found.extend(
+                            list.into_iter()
+                                .filter(|message| sm_core::search::parse(&query).keeps(message))
+                                .map(|message| (folder.clone(), message)),
+                        ),
                         Err(error) => failed = Some(error),
                     }
                 }

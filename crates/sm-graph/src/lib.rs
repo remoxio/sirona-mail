@@ -658,9 +658,19 @@ fn sort(folders: &mut [Folder]) {
 }
 
 // A quote would end the KQL phrase.
+// KQL has no read or flag terms; the engine checks those on the results.
 fn kql(query: &str) -> String {
-    let words: Vec<&str> = query.split(['"', '\\']).flat_map(str::split_whitespace).collect();
-    format!("\"{}\"", words.join(" "))
+    let query = sm_core::search::parse(query);
+    let clean = |text: &str| text.replace(['"', '\\'], " ").split_whitespace().collect::<Vec<_>>().join(" ");
+    let mut parts: Vec<String> = query.words.iter().map(|word| clean(word)).collect();
+    let fields = [("from", &query.from), ("to", &query.to), ("subject", &query.subject)];
+    for (name, list) in fields {
+        parts.extend(list.iter().map(|value| format!("{name}:{}", clean(value))));
+    }
+    parts.extend(query.attachment.then(|| "hasattachments:true".to_string()));
+    parts.extend(query.after.map(|day| format!("received>={day}")));
+    parts.extend(query.before.map(|day| format!("received<{day}")));
+    format!("\"{}\"", parts.join(" "))
 }
 
 impl GraphBackend {
@@ -1503,5 +1513,9 @@ mod tests {
     #[test]
     fn keeps_search_words_inside_their_quotes() {
         assert_eq!(kql(r#"invoice "2026" \x"#), r#""invoice 2026 x""#);
+        assert_eq!(
+            kql("from:ada has:attachment after:2026-11-01 plan"),
+            r#""plan from:ada hasattachments:true received>=2026-11-01""#
+        );
     }
 }

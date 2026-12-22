@@ -2076,14 +2076,12 @@ impl MailWindow {
     // Every mail account's Inbox, narrowed by the search box and the filter.
     fn unified_rows(&self) -> Vec<(usize, &str, &MessageSummary)> {
         let own: Vec<String> = self.accounts.iter().map(|account| account.address.to_lowercase()).collect();
-        let query = self.query[0].to_lowercase();
+        let query = sm_core::search::parse(&self.query[0]);
         let mut rows = Vec::new();
         for (at, account) in self.accounts.iter().enumerate().filter(|(at, _)| self.offers(*at, View::Mail)) {
             let Some(inbox) = folder_tree::with_role(&account.folders, FolderRole::Inbox) else { continue };
             for message in self.messages.get(&(at, inbox.id.clone())).into_iter().flatten() {
-                let texts = [&message.from, &message.subject, &message.preview];
-                let found = query.is_empty() || texts.iter().any(|text| text.to_lowercase().contains(&query));
-                if found && list_filter::keeps(self.filter, message, &own) {
+                if query.matches(message) && list_filter::keeps(self.filter, message, &own) {
                     rows.push((at, inbox.id.as_str(), message));
                 }
             }
