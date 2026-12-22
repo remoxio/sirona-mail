@@ -1,6 +1,7 @@
 use std::rc::Rc;
 
 use chrono::{Datelike, Days, Local, NaiveDate, NaiveDateTime, NaiveTime, TimeDelta, TimeZone, Timelike};
+use gpui_kit::assets::IconName;
 use gpui_kit::component::button::{Button, ButtonVariants};
 use gpui_kit::component::calendar::Date;
 use gpui_kit::component::checkbox::Checkbox;
@@ -9,7 +10,7 @@ use gpui_kit::component::input::{Input, InputState, Textarea, TextareaState};
 use gpui_kit::component::notification::Notification;
 use gpui_kit::component::select::{Select, SelectState};
 use gpui_kit::component::time_field::{TimeField, TimeFieldEvent, TimeFieldState, TimePrecision};
-use gpui_kit::component::{ActiveTheme, IndexPath, WindowExt, h_flex, v_flex};
+use gpui_kit::component::{ActiveTheme, IndexPath, Sizable, WindowExt, h_flex, v_flex};
 use gpui_kit::prelude::FluentBuilder;
 use gpui_kit::*;
 use gpui_look::dialogs::window::{self as dialog_window, Acting, Choice, Style};
@@ -420,6 +421,21 @@ fn row(label: &'static str, content: impl IntoElement) -> Div {
     h_flex().gap_3().child(div().w(px(LABEL)).flex_none().child(label)).child(div().flex_1().min_w_0().child(content))
 }
 
+impl EventDialog {
+    // Into the place, where Join finds it; after what is there.
+    fn add_meeting_link(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        use std::hash::BuildHasher;
+        let place = self.location.read(cx).value().trim().to_string();
+        if sm_core::meeting_link([place.as_str()]).is_some() {
+            return;
+        }
+        let random = std::collections::hash_map::RandomState::new().hash_one(Local::now().timestamp_nanos_opt());
+        let link = sm_core::new_meeting_link(random);
+        let place = if place.is_empty() { link } else { format!("{place}, {link}") };
+        self.location.update(cx, |input, cx| input.set_value(place, window, cx));
+    }
+}
+
 impl Render for EventDialog {
     fn render(&mut self, _: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
         let when = |day: &Entity<DatePickerState>, time: &Entity<TimeFieldState>| {
@@ -449,7 +465,17 @@ impl Render for EventDialog {
                 self.repeat.as_ref().map(|(_, select)| row("Repeat", div().w(px(180.)).child(Select::new(select)))),
             )
             .child(row("Reminder", div().w(px(180.)).child(Select::new(&self.reminder.1))))
-            .child(row("Place", Input::new(&self.location)))
+            .child(row(
+                "Place",
+                h_flex().gap_2().child(div().flex_1().min_w_0().child(Input::new(&self.location))).child(
+                    Button::new("meeting-link")
+                        .outline()
+                        .small()
+                        .icon(IconName::Video)
+                        .label("Add meeting link")
+                        .on_click(cx.listener(|this, _, window, cx| this.add_meeting_link(window, cx))),
+                ),
+            ))
             .child(
                 h_flex()
                     .items_start()

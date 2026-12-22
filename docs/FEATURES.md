@@ -84,7 +84,7 @@ What other mail, calendar and contacts apps do, and where Sirona Mail stands. Th
 | Invitations in mail: accept, tentative, decline (iMIP) | all | Done (untested on real servers); cancellations: Remove from calendar; replies shown | — |
 | Inviting people, their replies shown | all | — | P2 |
 | Free/busy and finding a time | OL, GM, EM | — | P2 |
-| Online meeting link and a Join button (Teams, Meet, Zoom, Jitsi) | OL, GM, FX | Partly (Join; no link added yet) | P2 |
+| Online meeting link and a Join button (Teams, Meet, Zoom, Jitsi) | OL, GM, FX | Done (Join; Add meeting link puts a new Jitsi room in the place; Teams and Meet links come from their own apps) | P2 |
 | Time zone per event; a second time zone | OL, GM, AP, TB | — | P2 |
 | Busy / free / away; private events | OL, GM | — | P2 |
 | Birthdays from contacts | OL, GM, AP | — | P3 |

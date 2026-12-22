@@ -347,6 +347,11 @@ const MEETINGS: [&str; 8] = [
 ];
 
 // The first link to a known online meeting service in the texts.
+// A Jitsi room: no account needed; the random part keeps strangers out.
+pub fn new_meeting_link(random: u64) -> String {
+    format!("https://meet.jit.si/SironaMail-{random:016x}")
+}
+
 pub fn meeting_link<'a>(texts: impl IntoIterator<Item = &'a str>) -> Option<String> {
     texts.into_iter().find_map(|text| {
         text.match_indices("https://").find_map(|(at, _)| {
@@ -590,6 +595,12 @@ pub trait ContactBackend: Send {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn new_meeting_links_are_found_again() {
+        let link = new_meeting_link(0xabc);
+        assert_eq!(meeting_link([format!("Room 4, {link}").as_str()]), Some(link));
+    }
 
     #[test]
     fn strips_reply_marks_in_any_language() {
