@@ -1,4 +1,4 @@
-use std::fmt::Display;
+use std::collections::HashMap;
 use std::time::Duration;
 
 use calcard::common::PartialDateTime;
@@ -18,7 +18,7 @@ use roxmltree::{Document, Node};
 use serde::Deserialize;
 use sm_core::{
     Attendee, Calendar, CalendarBackend, CalendarEvent, Contact, ContactBackend, Error, Mailbox, Repeat, Reply, Result,
-    changed_elsewhere, meeting_link,
+    changed_elsewhere, meeting_link, other,
 };
 
 const DAV: &str = "DAV:";
@@ -47,10 +47,6 @@ pub struct DavBackend {
     password: Option<String>,
     client: std::result::Result<Client, String>,
     home: Option<Url>,
-}
-
-fn other(error: impl Display) -> Error {
-    Error::Other(error.to_string())
 }
 
 fn xml(root: &str, inner: &str) -> String {
@@ -91,7 +87,7 @@ fn google_id(calendar: &Url) -> Option<String> {
 }
 
 fn hrefs_xml(hrefs: &[String]) -> String {
-    hrefs.iter().map(|href| format!("<d:href>{}</d:href>", href.replace('&', "&amp;").replace('<', "&lt;"))).collect()
+    hrefs.iter().map(|href| format!("<d:href>{}</d:href>", escaped(href))).collect()
 }
 
 fn responses<'a, 'i>(document: &'a Document<'i>) -> impl Iterator<Item = (&'a str, Node<'a, 'i>)> {
@@ -171,11 +167,23 @@ fn stamp(timestamp: i64) -> String {
 }
 
 fn timestamp(time: &DateTime<Tz>) -> Option<i64> {
-    if time.timezone().is_floating() {
-        Local.from_local_datetime(&time.naive_local()).earliest().map(|time| time.timestamp())
-    } else {
-        Some(time.timestamp())
+    if time.timezone().is_floating() { local_time(time.naive_local()) } else { Some(time.timestamp()) }
+}
+
+// calcard expands a series that starts at a UTC time as floating: its dates are UTC too.
+fn start_of(ical: &ICalendar, comp_id: u32, start: &DateTime<Tz>) -> Option<i64> {
+    let first = ical.component_by_id(comp_id)?.property(&ICalendarProperty::Dtstart);
+    let first = first.and_then(|entry| entry.values.first()?.as_partial_date_time());
+    match start.timezone().is_floating() && first.is_some_and(|date| date.tz_hour.is_some()) {
+        true => Some(start.naive_local().and_utc().timestamp()),
+        false => timestamp(start),
     }
+}
+
+// A time in a DST gap (Cairo's midnight) counts from the hour after it.
+fn local_time(naive: NaiveDateTime) -> Option<i64> {
+    let at = |naive| Local.from_local_datetime(&naive).earliest().map(|time| time.timestamp());
+    at(naive).or_else(|| at(naive + chrono::TimeDelta::hours(1)))
 }
 
 fn mailbox(entry: &ICalendarEntry) -> Option<Mailbox> {
@@ -211,7 +219,7 @@ pub fn invitation(text: &str) -> Option<Invitation> {
     let method = text.lines().find_map(|line| line.strip_prefix("METHOD:"))?.trim().to_ascii_uppercase();
     let ical = ICalendar::parse(text).ok()?;
     let uid = ical.components[events(&ical).next()?].property(&ICalendarProperty::Uid)?.values.first()?.as_text()?;
-    let event = occurrences("", "", "", text, i64::MIN, i64::MAX).into_iter().next()?;
+    let event = expand(by_uid(&ical).first()?, "", "", "", i64::MIN, i64::MAX, 1).into_iter().next()?;
     Some(Invitation { method, uid: uid.to_string(), event })
 }
 
@@ -285,6 +293,13 @@ pub fn reply_text(invitation: &str, answer: Reply, me: &Mailbox) -> Option<Strin
 }
 
 // The invitation as kept in my calendar: my answer in it, without the mail's METHOD.
+fn sequence(ical: &ICalendar) -> i64 {
+    events(ical)
+        .filter_map(|at| ical.components[at].property(&ICalendarProperty::Sequence)?.values.first()?.as_integer())
+        .max()
+        .unwrap_or(0)
+}
+
 fn answered_copy(invitation: &str, answer: Reply, me: &Mailbox) -> Option<ICalendar> {
     let mut ical = ICalendar::parse(invitation).ok()?;
     set_answer(&mut ical, answer, me);
@@ -371,9 +386,12 @@ pub async fn fetch_feed(url: &str) -> Result<String> {
     if response.content_length().is_some_and(|length| length > FEED_MOST) {
         return Err(other("the calendar is too large"));
     }
-    let bytes = response.bytes().await.map_err(other)?;
-    if bytes.len() as u64 > FEED_MOST {
-        return Err(other("the calendar is too large"));
+    let (mut response, mut bytes) = (response, Vec::new());
+    while let Some(chunk) = response.chunk().await.map_err(other)? {
+        bytes.extend_from_slice(&chunk);
+        if bytes.len() as u64 > FEED_MOST {
+            return Err(other("the calendar is too large"));
+        }
     }
     let text = String::from_utf8_lossy(&bytes).into_owned();
     match text.trim_start().starts_with("BEGIN:VCALENDAR") {
@@ -382,8 +400,51 @@ pub async fn fetch_feed(url: &str) -> Result<String> {
     }
 }
 
+// Each UID on its own, as calcard's expansion limit is shared by the whole calendar.
+fn by_uid(ical: &ICalendar) -> Vec<ICalendar> {
+    let Some(root) = ical.components.first() else { return Vec::new() };
+    let (mut groups, mut at) = (Vec::<ICalendar>::new(), HashMap::new());
+    for component in
+        ical.components.iter().filter(|component| component.component_type == ICalendarComponentType::VEvent)
+    {
+        let uid = component.property(&ICalendarProperty::Uid).and_then(|entry| entry.values.first()?.as_text());
+        let group = *at.entry(uid.unwrap_or_default()).or_insert_with(|| {
+            groups
+                .push(ICalendar { components: vec![ICalendarComponent { component_ids: Vec::new(), ..root.clone() }] });
+            groups.len() - 1
+        });
+        let group = &mut groups[group];
+        let id = group.components.len() as u32;
+        group.components[0].component_ids.push(id);
+        group.components.push(ICalendarComponent { component_ids: Vec::new(), ..component.clone() });
+        for child in &component.component_ids {
+            let child_id = group.components.len() as u32;
+            group.components[id as usize].component_ids.push(child_id);
+            group
+                .components
+                .push(ICalendarComponent { component_ids: Vec::new(), ..ical.components[*child as usize].clone() });
+        }
+    }
+    for group in &mut groups {
+        group.copy_timezones(ical);
+    }
+    groups
+}
+
 fn occurrences(calendar: &str, href: &str, etag: &str, text: &str, start: i64, end: i64) -> Vec<CalendarEvent> {
     let Ok(ical) = ICalendar::parse(text) else { return Vec::new() };
+    by_uid(&ical).iter().flat_map(|one| expand(one, calendar, href, etag, start, end, OCCURRENCES)).collect()
+}
+
+fn expand(
+    ical: &ICalendar,
+    calendar: &str,
+    href: &str,
+    etag: &str,
+    start: i64,
+    end: i64,
+    limit: usize,
+) -> Vec<CalendarEvent> {
     let mut vevents =
         ical.components.iter().filter(|component| component.component_type == ICalendarComponentType::VEvent);
     let series = vevents.find_map(|component| match component.property(&ICalendarProperty::Rrule) {
@@ -393,7 +454,7 @@ fn occurrences(calendar: &str, href: &str, etag: &str, text: &str, start: i64, e
         },
         None => component.property(&ICalendarProperty::Rdate).map(|_| Repeat::Other),
     });
-    ical.expand_dates(Tz::Floating, OCCURRENCES)
+    ical.expand_dates(Tz::Floating, limit)
         .events
         .into_iter()
         .filter_map(|occurrence| {
@@ -401,7 +462,7 @@ fn occurrences(calendar: &str, href: &str, etag: &str, text: &str, start: i64, e
             if component.component_type != ICalendarComponentType::VEvent {
                 return None;
             }
-            let from = timestamp(&occurrence.start)?;
+            let from = start_of(ical, occurrence.comp_id, &occurrence.start)?;
             let to = match occurrence.end {
                 TimeOrDelta::Time(time) => timestamp(&time)?,
                 TimeOrDelta::Delta(delta) => from + delta.num_seconds(),
@@ -430,7 +491,7 @@ fn occurrences(calendar: &str, href: &str, etag: &str, text: &str, start: i64, e
                 .collect();
             let join = links.iter().find(|link| link.starts_with("https://")).map(|link| link.to_string());
             let url = text(ICalendarProperty::Url);
-            let reminder = reminder(&ical, component, from);
+            let reminder = reminder(ical, component, from);
             Some(CalendarEvent {
                 id,
                 calendar: calendar.into(),
@@ -605,7 +666,8 @@ fn master(ical: &ICalendar) -> Result<usize> {
 fn occurrence(ical: &ICalendar, start: i64) -> Result<(usize, ICalendarEntry)> {
     let found = ical.expand_dates(Tz::Floating, OCCURRENCES).events.into_iter().find(|found| {
         let component = &ical.components[found.comp_id as usize];
-        component.component_type == ICalendarComponentType::VEvent && timestamp(&found.start) == Some(start)
+        component.component_type == ICalendarComponentType::VEvent
+            && start_of(ical, found.comp_id, &found.start) == Some(start)
     });
     let found = found.ok_or_else(changed_elsewhere)?;
     let (at, component) = (found.comp_id as usize, &ical.components[found.comp_id as usize]);
@@ -678,9 +740,7 @@ fn change(
                     timestamp(&date.to_date_time_with_tz(resolver.resolve_or_default(entry.tz_id()))?)
                 });
                 let shift = local(event.start).zip(local(before.start)).map(|(to, from)| to - from);
-                let start = first.and_then(local).zip(shift).and_then(|(first, shift)| {
-                    Local.from_local_datetime(&(first + shift)).earliest().map(|time| time.timestamp())
-                });
+                let start = first.and_then(local).zip(shift).and_then(|(first, shift)| local_time(first + shift));
                 let start = start.ok_or_else(changed_elsewhere)?;
                 let end = start + (event.end - event.start);
                 write_times(&mut ical.components[master], event.all_day, start, end, zone);
@@ -922,30 +982,6 @@ impl DavBackend {
         Ok(events)
     }
 
-    async fn save(&self, before: Option<&CalendarEvent>, event: &CalendarEvent, series: bool) -> Result<()> {
-        let (zone, new) = (local_zone(), [(CONTENT_TYPE, ICS), (IF_NONE_MATCH, "*")]);
-        let Some(before) = before else {
-            let uid = format!("{:016x}{:016x}", getrandom::u64().map_err(other)?, getrandom::u64().map_err(other)?);
-            let mut ical = new_calendar(&uid)?;
-            change(&mut ical, None, event, series, zone.as_deref())?;
-            let url = in_calendar(&event.calendar, &format!("{uid}.ics"))?;
-            return self.send("PUT", url, &new, ical.to_string()).await.map(drop);
-        };
-        let url = Url::parse(&before.id).map_err(other)?;
-        let mut ical = self.read(url.clone()).await?;
-        let moved = before.calendar != event.calendar;
-        change(&mut ical, Some(before), event, series || moved, zone.as_deref())?;
-        if !moved {
-            let headers: Vec<_> = [(CONTENT_TYPE, ICS)].into_iter().chain(matching(before)).collect();
-            return self.send("PUT", url, &headers, ical.to_string()).await.map(drop);
-        }
-        // The whole file into the other calendar under its own name, then out of this one.
-        let name = url.path_segments().and_then(|mut segments| segments.next_back()).unwrap_or_default();
-        let name = if name.is_empty() { format!("{}.ics", getrandom::u64().map_err(other)?) } else { name.to_string() };
-        self.send("PUT", in_calendar(&event.calendar, &name)?, &new, ical.to_string()).await?;
-        self.send("DELETE", url, &matching(before).collect::<Vec<_>>(), String::new()).await.map(drop)
-    }
-
     // The calendar file holding the event with this UID, with its version and text.
     async fn find_uid(&mut self, uid: &str) -> Result<Option<(Url, String, String)>> {
         let filter = format!(
@@ -962,25 +998,40 @@ impl DavBackend {
         Ok(None)
     }
 
-    // Already in a calendar: the server put it there and tells the organizer itself.
+    // Already in a calendar: changed there, and the organizer told by mail unless the server schedules itself.
     // Otherwise it is added (unless declined), and the organizer is to be told by mail.
     async fn answer(&mut self, text: &str, answer: Option<Reply>, me: &Mailbox) -> Result<bool> {
         let found = invitation(text).ok_or_else(|| other("the invitation could not be read"))?;
         let kept = self.find_uid(&found.uid).await?;
         let unreadable = || other("the invitation could not be read");
+        let incoming = ICalendar::parse(text).map_err(|_| unreadable())?;
+        let one =
+            events(&incoming).any(|at| incoming.components[at].property(&ICalendarProperty::RecurrenceId).is_some());
         match (kept, answer) {
-            (Some((url, etag, _)), None) => {
+            (Some((url, etag, kept)), None) => {
                 let headers: Vec<_> = (!etag.is_empty()).then_some((IF_MATCH, etag.as_str())).into_iter().collect();
-                self.send("DELETE", url, &headers, String::new()).await.map(|_| false)
+                if !one {
+                    return self.send("DELETE", url, &headers, String::new()).await.map(|_| false);
+                }
+                let mut ical = ICalendar::parse(&kept).map_err(|_| unreadable())?;
+                skip(&mut ical, found.event.start)?;
+                let headers: Vec<_> = [(CONTENT_TYPE, ICS)].into_iter().chain(headers).collect();
+                self.send("PUT", url, &headers, ical.to_string()).await.map(|_| false)
             }
-            (Some((url, etag, text)), Some(answer)) => {
-                let mut ical = ICalendar::parse(&text).map_err(|_| unreadable())?;
+            (Some((url, etag, kept)), Some(answer)) => {
+                let kept = ICalendar::parse(&kept).map_err(|_| unreadable())?;
+                // A newer whole invitation replaces the stored copy; one changed occurrence doesn't.
+                let mut ical = match !one && sequence(&incoming) >= sequence(&kept) {
+                    true => answered_copy(text, answer, me).ok_or_else(unreadable)?,
+                    false => kept,
+                };
                 set_answer(&mut ical, answer, me);
                 let headers: Vec<_> = [(CONTENT_TYPE, ICS)]
                     .into_iter()
                     .chain((!etag.is_empty()).then_some((IF_MATCH, etag.as_str())))
                     .collect();
-                self.send("PUT", url, &headers, ical.to_string()).await.map(|_| false)
+                self.send("PUT", url, &headers, ical.to_string()).await?;
+                Ok(!self.schedules().await)
             }
             (None, None) => Ok(false),
             (None, Some(Reply::Declined)) => Ok(true),
@@ -1001,55 +1052,29 @@ impl DavBackend {
         }
     }
 
+    // RFC 6638 servers tell the organizer themselves.
+    async fn schedules(&self) -> bool {
+        let (Some(password), Ok(client), Ok(url)) =
+            (self.password.as_deref(), self.client.as_ref(), Url::parse(&self.settings.url))
+        else {
+            return false;
+        };
+        let request = client.request(Method::OPTIONS, url);
+        let request = match self.settings.oauth {
+            true => request.bearer_auth(password),
+            false => request.basic_auth(&self.settings.username, Some(password)),
+        };
+        let Ok(response) = request.send().await else { return false };
+        response
+            .headers()
+            .get_all("dav")
+            .iter()
+            .any(|value| value.as_bytes().windows(22).any(|word| word == b"calendar-auto-schedule"))
+    }
+
     async fn read(&self, url: Url) -> Result<ICalendar> {
         let (_, text) = self.send("GET", url, &[], String::new()).await?;
         ICalendar::parse(&text).map_err(|_| other("the event on the server could not be read"))
-    }
-
-    async fn delete(&self, event: &CalendarEvent, series: bool) -> Result<()> {
-        let url = Url::parse(&event.id).map_err(other)?;
-        let mut headers: Vec<_> = matching(event).collect();
-        if series || !event.repeats() {
-            return self.send("DELETE", url, &headers, String::new()).await.map(drop);
-        }
-        let mut ical = self.read(url.clone()).await?;
-        skip(&mut ical, event.start)?;
-        headers.push((CONTENT_TYPE, ICS));
-        self.send("PUT", url, &headers, ical.to_string()).await.map(drop)
-    }
-
-    async fn save_dav_calendar(&mut self, before: Option<&Calendar>, calendar: &Calendar) -> Result<()> {
-        if self.settings.url.contains(GOOGLE_DAV) {
-            return self.save_google_calendar(before, calendar).await;
-        }
-        let props = calendar_props(before, calendar);
-        let Some(before) = before else {
-            let home = self.home(CALDAV, "calendar-home-set").await?;
-            let url = home.join(&format!("{:016x}/", getrandom::u64().map_err(other)?)).map_err(other)?;
-            let only_events =
-                r#"<c:supported-calendar-component-set><c:comp name="VEVENT"/></c:supported-calendar-component-set>"#;
-            let body = xml("c:mkcalendar", &format!("<d:set><d:prop>{props}{only_events}</d:prop></d:set>"));
-            return self.dav("MKCALENDAR", url, "0", body).await.map(drop);
-        };
-        if props.is_empty() {
-            return Ok(());
-        }
-        let url = Url::parse(&before.id).map_err(other)?;
-        let body = xml("d:propertyupdate", &format!("<d:set><d:prop>{props}</d:prop></d:set>"));
-        let (_, text) = self.dav("PROPPATCH", url, "0", body).await?;
-        match refusal(&text) {
-            Some(status) => Err(other(format!("the server refused the change ({status})"))),
-            None => Ok(()),
-        }
-    }
-
-    async fn delete_dav_calendar(&mut self, calendar: &Calendar) -> Result<()> {
-        let url = Url::parse(&calendar.id).map_err(other)?;
-        if url.host_str() == Some(GOOGLE_DAV) {
-            let id = google_id(&url).ok_or_else(|| other("not a Google calendar"))?;
-            return self.google(Method::DELETE, &format!("calendars/{id}"), None).await.map(drop);
-        }
-        self.send("DELETE", url, &[], String::new()).await.map(drop)
     }
 
     async fn save_google_calendar(&mut self, before: Option<&Calendar>, calendar: &Calendar) -> Result<()> {
@@ -1146,15 +1171,69 @@ impl CalendarBackend for DavBackend {
     }
 
     async fn save_event(&mut self, before: Option<&CalendarEvent>, event: &CalendarEvent, series: bool) -> Result<()> {
-        self.save(before, event, series).await
+        let (zone, new) = (local_zone(), [(CONTENT_TYPE, ICS), (IF_NONE_MATCH, "*")]);
+        let Some(before) = before else {
+            let uid = format!("{:016x}{:016x}", getrandom::u64().map_err(other)?, getrandom::u64().map_err(other)?);
+            let mut ical = new_calendar(&uid)?;
+            change(&mut ical, None, event, series, zone.as_deref())?;
+            let url = in_calendar(&event.calendar, &format!("{uid}.ics"))?;
+            return self.send("PUT", url, &new, ical.to_string()).await.map(drop);
+        };
+        let url = Url::parse(&before.id).map_err(other)?;
+        let mut ical = self.read(url.clone()).await?;
+        let moved = before.calendar != event.calendar;
+        change(&mut ical, Some(before), event, series || moved, zone.as_deref())?;
+        if !moved {
+            let headers: Vec<_> = [(CONTENT_TYPE, ICS)].into_iter().chain(matching(before)).collect();
+            return self.send("PUT", url, &headers, ical.to_string()).await.map(drop);
+        }
+        // The whole file into the other calendar under its own name, then out of this one.
+        let name = url.path_segments().and_then(|mut segments| segments.next_back()).unwrap_or_default();
+        let name = if name.is_empty() { format!("{}.ics", getrandom::u64().map_err(other)?) } else { name.to_string() };
+        let copy = in_calendar(&event.calendar, &name)?;
+        self.send("PUT", copy.clone(), &new, ical.to_string()).await?;
+        let moved = self.send("DELETE", url, &matching(before).collect::<Vec<_>>(), String::new()).await;
+        if moved.is_err() {
+            let _ = self.send("DELETE", copy, &[], String::new()).await;
+        }
+        moved.map(drop)
     }
 
     async fn delete_event(&mut self, event: &CalendarEvent, series: bool) -> Result<()> {
-        self.delete(event, series).await
+        let url = Url::parse(&event.id).map_err(other)?;
+        let mut headers: Vec<_> = matching(event).collect();
+        if series || !event.repeats() {
+            return self.send("DELETE", url, &headers, String::new()).await.map(drop);
+        }
+        let mut ical = self.read(url.clone()).await?;
+        skip(&mut ical, event.start)?;
+        headers.push((CONTENT_TYPE, ICS));
+        self.send("PUT", url, &headers, ical.to_string()).await.map(drop)
     }
 
     async fn save_calendar(&mut self, before: Option<&Calendar>, calendar: &Calendar) -> Result<()> {
-        self.save_dav_calendar(before, calendar).await
+        if self.settings.url.contains(GOOGLE_DAV) {
+            return self.save_google_calendar(before, calendar).await;
+        }
+        let props = calendar_props(before, calendar);
+        let Some(before) = before else {
+            let home = self.home(CALDAV, "calendar-home-set").await?;
+            let url = home.join(&format!("{:016x}/", getrandom::u64().map_err(other)?)).map_err(other)?;
+            let only_events =
+                r#"<c:supported-calendar-component-set><c:comp name="VEVENT"/></c:supported-calendar-component-set>"#;
+            let body = xml("c:mkcalendar", &format!("<d:set><d:prop>{props}{only_events}</d:prop></d:set>"));
+            return self.dav("MKCALENDAR", url, "0", body).await.map(drop);
+        };
+        if props.is_empty() {
+            return Ok(());
+        }
+        let url = Url::parse(&before.id).map_err(other)?;
+        let body = xml("d:propertyupdate", &format!("<d:set><d:prop>{props}</d:prop></d:set>"));
+        let (_, text) = self.dav("PROPPATCH", url, "0", body).await?;
+        match refusal(&text) {
+            Some(status) => Err(other(format!("the server refused the change ({status})"))),
+            None => Ok(()),
+        }
     }
 
     async fn answer_invitation(&mut self, invitation: &str, answer: Option<Reply>, me: &Mailbox) -> Result<bool> {
@@ -1163,7 +1242,12 @@ impl CalendarBackend for DavBackend {
     }
 
     async fn delete_calendar(&mut self, calendar: &Calendar) -> Result<()> {
-        self.delete_dav_calendar(calendar).await
+        let url = Url::parse(&calendar.id).map_err(other)?;
+        if url.host_str() == Some(GOOGLE_DAV) {
+            let id = google_id(&url).ok_or_else(|| other("not a Google calendar"))?;
+            return self.google(Method::DELETE, &format!("calendars/{id}"), None).await.map(drop);
+        }
+        self.send("DELETE", url, &[], String::new()).await.map(drop)
     }
 }
 
@@ -1214,6 +1298,7 @@ mod tests {
         let feed = "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nX-WR-CALNAME:Holidays in Hungary\r\n\
 BEGIN:VEVENT\r\nUID:new-year\r\nDTSTART;VALUE=DATE:20270101\r\nDTEND;VALUE=DATE:20270102\r\nSUMMARY:New Year\r\nEND:VEVENT\r\n\
 BEGIN:VEVENT\r\nUID:standup\r\nDTSTART:20261228T090000Z\r\nDTEND:20261228T091500Z\r\nRRULE:FREQ=DAILY\r\nSUMMARY:Stand-up\r\nEND:VEVENT\r\n\
+BEGIN:VEVENT\r\nUID:review\r\nDTSTART:20261229T150000Z\r\nDTEND:20261229T160000Z\r\nRRULE:FREQ=WEEKLY\r\nSUMMARY:Review\r\nEND:VEVENT\r\n\
 END:VCALENDAR\r\n";
         assert_eq!(feed_name(feed).as_deref(), Some("Holidays in Hungary"));
         let events = feed_events("subscribed:x", feed, utc("2026-12-28T00:00:00Z"), utc("2027-01-04T00:00:00Z"));
@@ -1222,6 +1307,8 @@ END:VCALENDAR\r\n";
         let standups: Vec<_> = events.iter().filter(|event| event.title == "Stand-up").collect();
         assert_eq!(standups.len(), 7);
         assert!(standups.iter().all(|event| event.repeat == Repeat::Daily && event.id == "subscribed:x#standup"));
+        // The daily rule doesn't use up the expansion limit of the weekly one.
+        assert_eq!(events.iter().filter(|event| event.title == "Review").count(), 1);
     }
 
     #[test]
@@ -1535,6 +1622,19 @@ BEGIN:VALARM\r\nACTION:DISPLAY\r\nTRIGGER:-PT15M\r\nDESCRIPTION:Reminder\r\nEND:
         let text = written(WEEKLY, |ical| skip(ical, moved.start).unwrap());
         assert!(!text.contains("moved") && week(&text, "2026-11-30").is_empty(), "{text}");
         assert!(written(WEEKLY, |ical| assert!(skip(ical, wednesday.start + 60).is_err())).contains("Stand-up"));
+    }
+
+    #[test]
+    fn keeps_a_series_set_in_utc_at_its_own_time() {
+        let daily = "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:test\r\nBEGIN:VEVENT\r\nUID:daily\r\n\
+DTSTAMP:20261101T000000Z\r\nDTSTART:20261201T090000Z\r\nDTEND:20261201T100000Z\r\nRRULE:FREQ=DAILY;COUNT=2\r\n\
+SUMMARY:Daily\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n";
+        let found = occurrences("home", "/d.ics", "", daily, 0, i64::MAX);
+        let starts: Vec<i64> = found.iter().map(|event| event.start).collect();
+        assert_eq!(starts, [utc("2026-12-01T09:00:00Z"), utc("2026-12-02T09:00:00Z")]);
+        let text = written(daily, |ical| skip(ical, starts[1]).unwrap());
+        assert!(text.contains("EXDATE:20261202T090000Z"), "{text}");
+        assert_eq!(occurrences("home", "/d.ics", "", &text, 0, i64::MAX).len(), 1);
     }
 
     #[test]

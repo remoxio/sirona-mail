@@ -25,6 +25,8 @@ const PARALLEL: usize = 16;
 const FIRST_PAINT: Duration = Duration::from_millis(150);
 const MAX_CACHE: usize = 128 * 1024 * 1024;
 const MAX_DISK: u64 = 512 * 1024 * 1024;
+// Deeper trees overflow the stack in style and layout.
+const MAX_DEPTH: usize = 256;
 
 pub struct Options {
     pub width: f32,
@@ -168,7 +170,11 @@ fn without_links(html: &str) -> String {
     while let Some(at) = lower[from..].find("<link").map(|at| from + at) {
         let next = lower.as_bytes().get(at + 5).copied();
         let end = match next {
-            Some(b' ' | b'\t' | b'\n' | b'\r' | b'/' | b'>') => lower[at..].find('>').map(|end| at + end + 1),
+            Some(b' ' | b'\t' | b'\n' | b'\r' | b'/' | b'>') => match lower[at..].find('>') {
+                Some(end) => Some(at + end + 1),
+                // No '>' left, so no later <link closes either.
+                None => break,
+            },
             _ => None,
         };
         kept.push_str(&html[from..at]);
@@ -479,6 +485,10 @@ fn fix_cell_percentages(document: &mut BaseDocument) -> bool {
         .iter()
         .filter(|(_, node)| node.element_data().is_some_and(|element| matches!(&*element.name.local, "td" | "th")))
         .filter_map(|(id, node)| {
+            // A spanning cell's width lands on its first column alone and squeezes the others to nothing.
+            if node.attr(local_name!("colspan")).is_some_and(|span| span.trim() != "1") {
+                return None;
+            }
             let style = node.attr(local_name!("style")).unwrap_or_default();
             let width = node.attr(local_name!("width"));
             if !style.contains('%') && !width.is_some_and(|width| width.contains('%')) {
@@ -508,6 +518,20 @@ pub fn wants_dark(html: &str, dark: bool) -> bool {
     dark && html.contains("prefers-color-scheme")
 }
 
+// Without recursion: (too deep, all text in order).
+fn depth_and_text(document: &BaseDocument) -> (bool, String) {
+    let (mut stack, mut deep, mut text) = (vec![(document.root_node().id, 0)], false, String::new());
+    while let Some((id, depth)) = stack.pop() {
+        let Some(node) = document.get_node(id) else { continue };
+        deep |= depth > MAX_DEPTH;
+        if let Some(data) = node.text_data() {
+            text.push_str(&data.content);
+        }
+        stack.extend(node.children.iter().rev().map(|&child| (child, depth + 1)));
+    }
+    (deep, text)
+}
+
 pub fn render(html: &str, options: &Options) -> Page {
     let dark = wants_dark(html, options.dark);
     let (scheme, background, color) =
@@ -523,6 +547,9 @@ pub fn render(html: &str, options: &Options) -> Page {
     };
     // Keeps blitz from parsing XHTML as XML.
     let mut document = HtmlDocument::from_html(&format!("<!---->{}", without_links(html)), config);
+    if let (true, text) = depth_and_text(&document) {
+        return render(&plain(&text, "Arial", color, background), options);
+    }
     let width = (options.width * options.scale).round().max(1.) as u32;
     let viewport = |zoom: f32, height: f32| {
         Viewport::new(width, (height * options.scale * zoom).ceil() as u32, options.scale * zoom, scheme)
@@ -555,15 +582,18 @@ pub fn render(html: &str, options: &Options) -> Page {
     let links = links(&document, zoom);
     let text = text(&document, zoom);
     let scale = f64::from(options.scale * zoom);
-    let rgba = render_to_buffer::<VelloCpuImageRenderer, _>(
-        |scene| paint_scene(scene, &mut document, scale, width, height, 0, 0),
-        width,
-        height,
-    );
-    let row = width as usize * 4;
-    let tiles = rgba
-        .chunks(row * MAX_TILE as usize)
-        .map(|chunk| Tile { height: (chunk.len() / row) as u32, rgba: chunk.to_vec() })
+    let tiles = (0..height)
+        .step_by(MAX_TILE as usize)
+        .map(|top| {
+            let rows = MAX_TILE.min(height - top);
+            document.set_viewport_scroll(blitz_dom::Point { x: 0., y: f64::from(top) / scale });
+            let rgba = render_to_buffer::<VelloCpuImageRenderer, _>(
+                |scene| paint_scene(scene, &mut document, scale, width, rows, 0, 0),
+                width,
+                rows,
+            );
+            Tile { height: rows, rgba }
+        })
         .collect();
     let blocked = fetcher.blocked.load(Ordering::Relaxed);
     Page { width, height, scale: options.scale, tiles, links, text, blocked, loading }
@@ -772,5 +802,42 @@ mod tests {
         let page = render(aware, &Options { width: 200., scale: 1., dark: true, remote: false });
         assert_eq!(pixel(&page, 1, 1), [0x1f, 0x1f, 0x1f, 255]);
         assert!(!page.blocked);
+    }
+
+    #[test]
+    fn shows_too_deeply_nested_mail_as_text_instead_of_crashing() {
+        let html = format!("{}deep text{}", "<div>".repeat(2000), "</div>".repeat(2000));
+        let page = render(&html, &Options { width: 400., scale: 1., dark: false, remote: false });
+        assert!(page.text.text.contains("deep text"));
+    }
+
+    #[test]
+    fn keeps_room_for_columns_beside_a_spanning_cell() {
+        let html = r#"<body style="margin:0"><table width="100%" cellspacing="0" cellpadding="0">
+            <tr><td width="100%" colspan="4"><table width="100%"></table></td></tr>
+            <tr><td style="width:5%"></td><td style="width:90%;height:40px;background:#ff0000"></td></tr></table></body>"#;
+        let page = render(html, &Options { width: 400., scale: 1., dark: false, remote: false });
+        let y = page.height - 20;
+        let at = ((y * page.width + 200) * 4) as usize;
+        assert_eq!(page.tiles[0].rgba[at..at + 4], [255, 0, 0, 255]);
+    }
+
+    #[test]
+    fn paints_each_tile_at_its_own_place() {
+        let html = format!(
+            r#"<body style="margin:0"><div style="height:{}px"></div><div style="height:50px;background:#ff0000"></div></body>"#,
+            MAX_TILE + 100
+        );
+        let page = render(&html, &Options { width: 50., scale: 1., dark: false, remote: false });
+        assert_eq!(page.tiles.len(), 2);
+        let tile = &page.tiles[1];
+        let at = |y: u32| ((y * page.width + 10) * 4) as usize;
+        assert_eq!(tile.rgba[at(50)..at(50) + 4], [255, 255, 255, 255]);
+        assert_eq!(tile.rgba[at(120)..at(120) + 4], [255, 0, 0, 255]);
+    }
+
+    #[test]
+    fn drops_unclosed_link_tags_in_one_pass() {
+        assert_eq!(without_links("<p>a<link rel=x>b<link c"), "<p>ab<link c");
     }
 }

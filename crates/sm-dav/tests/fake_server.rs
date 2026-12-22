@@ -5,6 +5,9 @@ use tokio::net::{TcpListener, TcpStream};
 
 const AUTH: &str = "authorization: basic ywrhonnly3jlda==";
 const BEARER: &str = "authorization: bearer tok";
+const WEEKLY: &str = "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:test\r\nBEGIN:VEVENT\r\nUID:weekly\r\nDTSTAMP:20261101T000000Z\r\n\
+DTSTART:20261216T090000\r\nDTEND:20261216T100000\r\nRRULE:FREQ=WEEKLY\r\nSEQUENCE:0\r\nSUMMARY:Weekly\r\n\
+ORGANIZER:mailto:boss@example.com\r\nATTENDEE;PARTSTAT=NEEDS-ACTION:mailto:ada@example.com\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n";
 
 fn multistatus(responses: &str) -> String {
     format!(
@@ -50,6 +53,20 @@ DTSTART:20261201T090000Z\r\nDTEND:20261201T100000Z\r\nSUMMARY:Review &amp; plan\
             "/dav/cal/work/",
             "<d:resourcetype><d:collection/><c:calendar/></d:resourcetype><d:displayname>Work</d:displayname>",
         ),
+        ["REPORT", "/dav/cal/work/"] if lower.contains("text-match") && lower.contains(">weekly<") => found(
+            "/dav/cal/work/w.ics",
+            &format!("<d:getetag>\"7\"</d:getetag><c:calendar-data>{WEEKLY}</c:calendar-data>"),
+        ),
+        ["DELETE", "/dav/cal/work/w.ics"] => return ("400 Bad Request", String::new()),
+        ["PUT", "/dav/cal/work/w.ics"] if lower.contains("if-match: \"7\"") => {
+            let one_skipped = request.contains("EXDATE") && request.contains("RRULE");
+            let moved_and_accepted =
+                request.contains("DTSTART:20261230T140000") && request.contains("PARTSTAT=ACCEPTED");
+            return match one_skipped || moved_and_accepted {
+                true => ("204 No Content", String::new()),
+                false => ("400 Bad Request", String::new()),
+            };
+        }
         ["REPORT", "/dav/cal/work/"] if lower.contains("calendar-query") => {
             found("/dav/cal/work/a.ics", "<d:getetag>1</d:getetag>")
         }
@@ -204,4 +221,29 @@ async fn discovers_and_reads_calendars_and_contacts() {
         signed("/away/", "tok").calendars().await,
         Err(Error::Other("refusing to send the sign-in to another server: http://localhost/dav/".into()))
     );
+}
+
+#[tokio::test]
+async fn answers_invitations_already_in_the_calendar() {
+    let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let port = listener.local_addr().unwrap().port();
+    tokio::spawn(async move {
+        loop {
+            let (stream, _) = listener.accept().await.unwrap();
+            tokio::spawn(serve(stream, port));
+        }
+    });
+    let me = sm_core::Mailbox { name: String::new(), address: "ada@example.com".into() };
+    let mut calendars = backend(port, "ada", "secret");
+    // One cancelled week leaves the series, not deletes it.
+    let cancel = "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:test\r\nMETHOD:CANCEL\r\nBEGIN:VEVENT\r\nUID:weekly\r\n\
+DTSTAMP:20261201T000000Z\r\nRECURRENCE-ID:20261230T090000\r\nDTSTART:20261230T090000\r\nDTEND:20261230T100000\r\n\
+SEQUENCE:1\r\nSTATUS:CANCELLED\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n";
+    assert_eq!(calendars.answer_invitation(cancel, None, &me).await, Ok(false));
+    // A moved series replaces the stored copy, and the organizer is told by mail.
+    let moved = WEEKLY
+        .replace("PRODID:test\r\n", "PRODID:test\r\nMETHOD:REQUEST\r\n")
+        .replace("DTSTART:20261216T090000\r\nDTEND:20261216T100000", "DTSTART:20261230T140000\r\nDTEND:20261230T150000")
+        .replace("SEQUENCE:0", "SEQUENCE:2");
+    assert_eq!(calendars.answer_invitation(&moved, Some(sm_core::Reply::Accepted), &me).await, Ok(true));
 }
