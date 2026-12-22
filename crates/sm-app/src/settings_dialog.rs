@@ -148,7 +148,21 @@ impl SettingsDialog {
             .text_xs()
             .text_color(cx.theme().muted_foreground)
             .child("Pictures from the internet can tell the sender that you opened the mail.");
-        vec![group("Marking as read", mark_read), group("Pictures", v_flex().gap_2().child(pictures).child(hint))]
+        let senders = self.draft.picture_senders.clone();
+        let trusted = (!senders.is_empty()).then(|| {
+            h_flex()
+                .gap_2()
+                .text_xs()
+                .child(div().flex_1().whitespace_normal().child(format!("Always shown from: {}", senders.join(", "))))
+                .child(Button::new("forget-senders").outline().small().label("Forget").on_click(cx.listener(
+                    |this, _, _, cx| {
+                        this.draft.picture_senders.clear();
+                        cx.notify();
+                    },
+                )))
+        });
+        let pictures = v_flex().gap_2().child(pictures).child(hint).children(trusted);
+        vec![group("Marking as read", mark_read), group("Pictures", pictures)]
     }
 
     fn profile_page(&self, cx: &Context<Self>) -> Vec<GroupBox> {

@@ -132,6 +132,13 @@ pub fn unsubscribe(headers: &crate::Headers) -> Option<Unsubscribe> {
     }
 }
 
+// An address on a list of addresses and "@domain"s.
+pub fn listed(list: &[String], address: &str) -> bool {
+    let address = address.to_lowercase();
+    let domain = address.rsplit_once('@').map(|(_, domain)| format!("@{domain}"));
+    list.iter().any(|entry| *entry == address || Some(entry) == domain.as_ref())
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -174,5 +181,14 @@ mod tests {
         assert_eq!(unsubscribe(&headers(web, false)), Some(Unsubscribe::Open("https://example.com/off".into())));
         assert_eq!(unsubscribe(&headers("<http://example.com/off>", true)), None);
         assert_eq!(unsubscribe(&headers("", false)), None);
+    }
+
+    #[test]
+    fn lists_addresses_and_domains() {
+        let list = ["ada@example.com".to_string(), "@news.example.org".to_string()];
+        assert!(listed(&list, "Ada@Example.com"));
+        assert!(listed(&list, "any@news.example.org"));
+        assert!(!listed(&list, "bob@example.com"));
+        assert!(!listed(&list, ""));
     }
 }

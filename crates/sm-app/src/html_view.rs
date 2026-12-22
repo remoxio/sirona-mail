@@ -162,6 +162,11 @@ impl MailWindow {
         self.open_key().is_some_and(|key| self.html.page.as_ref().is_some_and(|page| page.spec.key == key))
     }
 
+    fn sender_of(&self, key: &BodyKey) -> String {
+        let from = self.bodies.get(key).and_then(|body| body.headers.from.first());
+        from.map(|from| from.address.clone()).unwrap_or_default()
+    }
+
     pub fn sync_html(&mut self, window: &Window, cx: &mut Context<Self>) {
         let Some(key) = self.open_key().filter(|_| self.view == crate::View::Mail) else { return };
         let width = self.html.width.get().round() as u32;
@@ -169,7 +174,9 @@ impl MailWindow {
             return;
         }
         let spec = Spec {
-            remote: self.settings.show_pictures || self.html.remote.contains(&key),
+            remote: self.settings.show_pictures
+                || self.html.remote.contains(&key)
+                || sm_core::checks::listed(&self.settings.picture_senders, &self.sender_of(&key)),
             key,
             width,
             scale: window.scale_factor(),
@@ -328,13 +335,28 @@ impl MailWindow {
                 .text_xs()
                 .text_color(muted)
                 .child(Icon::new(IconName::ImageOff).small())
-                .child(div().flex_1().child("Pictures from the internet are hidden to protect your privacy."))
-                .child(Button::new("show-pictures").small().label("Show pictures").on_click(cx.listener(
+                .child(
+                    div()
+                        .flex_1()
+                        .min_w_0()
+                        .whitespace_normal()
+                        .child("Pictures from the internet are hidden to protect your privacy."),
+                )
+                .child(Button::new("show-pictures").small().label("Show pictures").on_click(cx.listener({
+                    let key = key.clone();
                     move |this, _, _, cx| {
                         this.html.remote.insert(key.clone());
                         cx.notify();
-                    },
-                )))
+                    }
+                })))
+                .children(Some(self.sender_of(&key)).filter(|sender| !sender.is_empty()).map(|sender| {
+                    Button::new("always-pictures").small().label("Always from sender").on_click(cx.listener(
+                        move |this, _, window, cx| {
+                            let sender = sender.to_lowercase();
+                            this.change_settings(window, cx, |settings| settings.picture_senders.push(sender.clone()));
+                        },
+                    ))
+                }))
         });
         let content = match page {
             Some(page) => self.page_view(page, cx).into_any_element(),

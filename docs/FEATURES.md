@@ -33,7 +33,7 @@ What other mail, calendar and contacts apps do, and where Sirona Mail stands. Th
 | Offline changes queued | all | Done | — |
 | Message tabs, multi-select, keyboard navigation | OL, TB | Done | — |
 | HTML mail with remote pictures blocked | all | Done | — |
-| Remember "Show pictures" per sender | TB, OL, EM | — | P2 |
+| Remember "Show pictures" per sender | TB, OL, EM | Done ("Always from sender" on the bar; Settings › Mail lists them with Forget; "@domain" entries match a whole domain, kept in settings.toml) | — |
 | Snooze (mail comes back later) | GM, OL, AP, SP, EM, SH | Done (to a "Snoozed" folder on the server; brought back while the app runs, or at its next start) | — |
 | Send later | GM, OL, AP, SP, EM, SH | — | P2 |
 | Undo send (hold a few seconds) | GM, OL, AP, SP, SH | — | P2 |
