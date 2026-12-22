@@ -1,5 +1,6 @@
 use chrono::{DateTime, Datelike, Days, Local, Months, NaiveDate, NaiveTime, TimeZone};
 use serde::{Deserialize, Serialize};
+use std::sync::atomic::{AtomicU8, Ordering};
 
 pub fn group_and_time(timestamp: i64, now: DateTime<Local>) -> (&'static str, String) {
     let Some(date) = Local.timestamp_opt(timestamp, 0).single() else { return ("Older", String::new()) };
@@ -11,8 +12,20 @@ pub fn group_and_time(timestamp: i64, now: DateTime<Local>) -> (&'static str, St
     }
 }
 
+// Days after Monday the week starts; set once from the settings.
+static FIRST_DAY: AtomicU8 = AtomicU8::new(0);
+
+pub fn set_first_day(days_after_monday: u8) {
+    FIRST_DAY.store(days_after_monday % 7, Ordering::Relaxed);
+}
+
 pub fn week_start(date: NaiveDate) -> NaiveDate {
-    date - Days::new(date.weekday().num_days_from_monday().into())
+    week_start_on(date, FIRST_DAY.load(Ordering::Relaxed))
+}
+
+pub fn week_start_on(date: NaiveDate, days_after_monday: u8) -> NaiveDate {
+    let back = (date.weekday().num_days_from_monday() + 7 - u32::from(days_after_monday % 7)) % 7;
+    date - Days::new(back.into())
 }
 
 // How much of the calendar is shown; `first` is the first day shown.
@@ -40,7 +53,9 @@ impl Span {
     pub fn first(self, day: NaiveDate) -> NaiveDate {
         match self {
             Span::Day => day,
-            Span::WorkWeek | Span::Week => week_start(day),
+            // Monday to Friday, whichever day weeks start on.
+            Span::WorkWeek => week_start_on(day, 0),
+            Span::Week => week_start(day),
             Span::Month => week_start(day.with_day(1).unwrap_or(day)),
         }
     }
@@ -152,6 +167,15 @@ pub fn woken<T>(snoozed: &mut Vec<(i64, T)>, now: i64) -> Vec<T> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn weeks_start_on_the_chosen_day() {
+        let tuesday = NaiveDate::from_ymd_opt(2026, 12, 22).unwrap();
+        assert_eq!(week_start_on(tuesday, 0).day(), 21);
+        assert_eq!(week_start_on(tuesday, 6).day(), 20);
+        assert_eq!(week_start_on(tuesday, 5).day(), 19);
+        assert_eq!(week_start_on(tuesday - Days::new(2), 6).day(), 20);
+    }
 
     #[test]
     fn spans_step_and_name_themselves() {

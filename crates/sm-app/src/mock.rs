@@ -284,7 +284,7 @@ const APPOINTMENTS: [Appointment; 11] = [
 
 // Ada's meeting on this week's Thursday at 14:00, as Outlook would send it.
 fn sample_invitation() -> String {
-    let thursday = dates::midnight(dates::week_start(chrono::Local::now().date_naive())) + 3 * 86_400 + 14 * 3600;
+    let thursday = dates::midnight(dates::week_start_on(chrono::Local::now().date_naive(), 0)) + 3 * 86_400 + 14 * 3600;
     let at = |time: i64| chrono::DateTime::from_timestamp(time, 0).unwrap_or_default().format("%Y%m%dT%H%M%SZ");
     format!(
         "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:sample\r\nMETHOD:REQUEST\r\nBEGIN:VEVENT\r\nUID:sample-q4-review\r\n\
@@ -562,7 +562,7 @@ impl CalendarBackend for SampleBackend {
     }
 
     async fn events(&mut self, calendar: &str, start: i64, end: i64) -> Result<Vec<CalendarEvent>> {
-        let monday = dates::midnight(dates::week_start(chrono::Local::now().date_naive()));
+        let monday = dates::midnight(dates::week_start_on(chrono::Local::now().date_naive(), 0));
         let edited = self.edited.lock().unwrap();
         let saved = edited.values().flatten().filter(|event| event.calendar == calendar).cloned();
         Ok(APPOINTMENTS

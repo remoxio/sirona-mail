@@ -355,6 +355,7 @@ impl MailWindow {
             window.defer(cx, move |window, cx| window.push_notification(Notification::error(problem), cx));
             Settings::default()
         });
+        dates::set_first_day(settings.first_day);
         match opened {
             Opened::Locked => {
                 let vault = vault.clone();
@@ -427,10 +428,12 @@ impl MailWindow {
         });
         Self {
             engine,
-            week: resume
-                .as_ref()
-                .and_then(|place| place.week)
-                .unwrap_or_else(|| dates::week_start(chrono::Local::now().date_naive())),
+            week: {
+                let span = resume.as_ref().map(|place| place.span).unwrap_or_default();
+                span.first(
+                    resume.as_ref().and_then(|place| place.week).unwrap_or_else(|| chrono::Local::now().date_naive()),
+                )
+            },
             span: resume.as_ref().map(|place| place.span).unwrap_or_default(),
             mini: None,
             contact: resume.as_ref().and_then(|place| place.contact.clone()),
@@ -672,10 +675,14 @@ impl MailWindow {
     }
 
     pub fn change_settings(&mut self, window: &mut Window, cx: &mut Context<Self>, edit: impl FnOnce(&mut Settings)) {
-        let appearance = self.settings.appearance;
+        let (appearance, first_day) = (self.settings.appearance, self.settings.first_day);
         edit(&mut self.settings);
         if self.settings.appearance != appearance {
             restyle(self.settings.appearance, window, cx);
+        }
+        if self.settings.first_day != first_day {
+            dates::set_first_day(self.settings.first_day);
+            self.set_span(self.span, cx);
         }
         if let Err(problem) = sm_engine::save_settings(&self.profile, &self.settings) {
             window.push_notification(Notification::error(problem), cx);
@@ -784,7 +791,7 @@ impl MailWindow {
         (self.tabs, self.tab) = (Vec::new(), 0);
         self.select((account, path), cx);
         self.span = place.span;
-        self.week = place.week.unwrap_or_else(|| self.span.first(chrono::Local::now().date_naive()));
+        self.week = self.span.first(place.week.unwrap_or_else(|| chrono::Local::now().date_naive()));
         (self.contact, self.hidden) = (place.contact, place.hidden);
         self.list_scroll.set_offset(point(px(0.), px(place.list)));
         self.grid.set_offset(point(px(0.), px(place.grid.unwrap_or(-7.5 * calendar_view::HOUR))));

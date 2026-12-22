@@ -595,8 +595,10 @@ impl MailWindow {
             (theme.border, theme.muted_foreground, theme.primary, theme.primary_foreground, theme.danger);
         let today = Local::now().date_naive();
         let days = self.span.days(self.week);
-        let mut header =
-            h_flex().h(px(52.)).flex_none().border_b_1().border_color(border).child(div().w(px(GUTTER)).flex_none());
+        let week_number = format!("W{}", days[days.len() / 2].iso_week().week());
+        let corner = div().w(px(GUTTER)).flex_none().px_2().text_xs().text_color(muted).child(week_number);
+        let mut header = h_flex().h(px(52.)).flex_none().border_b_1().border_color(border).child(corner);
+        let (work_from, work_to) = self.settings.work_hours;
         for &day in &days {
             header = header.child(
                 v_flex()
@@ -671,9 +673,12 @@ impl MailWindow {
                 .border_color(border)
                 .when(day == today, |column| column.bg(accent.opacity(0.04)))
                 .children((0..24).map(|hour| {
+                    let weekend = day.weekday().num_days_from_monday() >= 5;
+                    let resting = weekend || !(work_from..work_to).contains(&(hour as u32));
                     div()
                         .id(("slot", column_at * 24 + hour))
                         .h(px(HOUR))
+                        .when(resting, |slot| slot.bg(border.opacity(0.18)))
                         .border_b_1()
                         .border_color(border.opacity(0.6))
                         .on_click(cx.listener(move |this, click: &ClickEvent, window, cx| {

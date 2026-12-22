@@ -20,8 +20,14 @@ use crate::profile_view::{self, Ask};
 
 const APPEARANCES: [(Appearance, &str); 3] =
     [(Appearance::System, "System"), (Appearance::Light, "Light"), (Appearance::Dark, "Dark")];
-const PAGES: [(&str, IconName); 3] =
-    [("Appearance", IconName::Palette), ("Mail", IconName::MailOpen), ("Profile", IconName::UserCog)];
+const PAGES: [(&str, IconName); 4] = [
+    ("Appearance", IconName::Palette),
+    ("Mail", IconName::MailOpen),
+    ("Calendar", IconName::Calendar),
+    ("Profile", IconName::UserCog),
+];
+const FIRST_DAYS: [(u8, &str); 3] = [(0, "Monday"), (6, "Sunday"), (5, "Saturday")];
+const WORK_HOURS: [(u32, u32); 5] = [(7, 15), (8, 16), (8, 17), (9, 17), (9, 18)];
 const WIDTH: f32 = 680.;
 const BODY_HEIGHT: f32 = 380.;
 const HEIGHT: f32 = BODY_HEIGHT + 56.;
@@ -245,6 +251,24 @@ impl SettingsDialog {
         groups
     }
 
+    fn calendar_page(&self, cx: &Context<Self>) -> Vec<GroupBox> {
+        let first = RadioGroup::horizontal("first-day")
+            .children(FIRST_DAYS.map(|(_, name)| name))
+            .selected_index(FIRST_DAYS.iter().position(|(day, _)| *day == self.draft.first_day))
+            .on_click(cx.listener(|this, at: &usize, _, cx| {
+                this.draft.first_day = FIRST_DAYS[*at].0;
+                cx.notify();
+            }));
+        let hours = RadioGroup::horizontal("work-hours")
+            .children(WORK_HOURS.map(|(from, to)| format!("{from}–{to}")))
+            .selected_index(WORK_HOURS.iter().position(|hours| *hours == self.draft.work_hours))
+            .on_click(cx.listener(|this, at: &usize, _, cx| {
+                this.draft.work_hours = WORK_HOURS[*at];
+                cx.notify();
+            }));
+        vec![group("First day of the week", first), group("Working hours", hours)]
+    }
+
     fn profile_page(&self, cx: &Context<Self>) -> Vec<GroupBox> {
         let muted = cx.theme().muted_foreground;
         let (mail, owner) = (self.mail.clone(), self.owner);
@@ -340,6 +364,7 @@ impl SettingsDialog {
         let groups = match self.page {
             0 => self.appearance_page(cx),
             1 => self.mail_page(cx),
+            2 => self.calendar_page(cx),
             _ => self.profile_page(cx),
         };
         let lined = lined(cx);

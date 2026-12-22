@@ -88,7 +88,7 @@ What other mail, calendar and contacts apps do, and where Sirona Mail stands. Th
 | Time zone per event; a second time zone | OL, GM, AP, TB | — | P2 |
 | Busy / free / away; private events | OL, GM | — | P2 |
 | Birthdays from contacts | OL, GM, AP | — | P3 |
-| Week numbers, first day of week, working hours | all | — | P2 |
+| Week numbers, first day of week, working hours | all | Done (Settings › Calendar: Monday, Sunday or Saturday first, and working hours; the rest and weekends are shaded; ISO week number in the corner) | P2 |
 | Natural language ("lunch with Ana Friday 1pm") | FX | — | P3 |
 | Sharing a calendar | OL, GM, AP | — | P3 |
 | Booking pages (let others pick a time) | GM, OL, FX | — | P3 |

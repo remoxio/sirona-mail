@@ -95,6 +95,10 @@ pub struct Settings {
     pub sort: Sort,
     // Oldest, or Z, on top.
     pub sort_reversed: bool,
+    // Days after Monday weeks start: 0 Monday, 5 Saturday, 6 Sunday.
+    pub first_day: u8,
+    // Hours from and to; the rest of the day is shaded.
+    pub work_hours: (u32, u32),
 }
 
 impl Default for Settings {
@@ -113,6 +117,8 @@ impl Default for Settings {
             conversations: true,
             sort: Sort::Date,
             sort_reversed: false,
+            first_day: 0,
+            work_hours: (8, 17),
         }
     }
 }
