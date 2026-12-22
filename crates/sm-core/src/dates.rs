@@ -49,9 +49,32 @@ pub fn due(event: &crate::CalendarEvent, now: i64) -> bool {
     event.reminder.is_some_and(|minutes| event.start - minutes * 60 <= now) && now < event.start + LATE
 }
 
+// A reminder's snooze buttons: action id, label, seconds.
+pub const REMINDER_SNOOZE: [(&str, &str, i64); 2] =
+    [("snooze-5", "Snooze 5 min", 300), ("snooze-15", "Snooze 15 min", 900)];
+
+pub fn reminder_snooze(action: &str) -> Option<i64> {
+    REMINDER_SNOOZE.iter().find(|(id, ..)| *id == action).map(|(.., seconds)| *seconds)
+}
+
+// What wakes now, taken out of `snoozed`.
+pub fn woken<T>(snoozed: &mut Vec<(i64, T)>, now: i64) -> Vec<T> {
+    let (due, waiting): (Vec<_>, Vec<_>) = std::mem::take(snoozed).into_iter().partition(|(until, _)| *until <= now);
+    *snoozed = waiting;
+    due.into_iter().map(|(_, item)| item).collect()
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn wakes_snoozed_reminders_on_time() {
+        let mut snoozed = vec![(100, "a"), (300, "b")];
+        assert_eq!(woken(&mut snoozed, 200), ["a"]);
+        assert_eq!(snoozed, [(300, "b")]);
+        assert_eq!(reminder_snooze("snooze-15"), Some(900));
+    }
 
     #[test]
     fn groups_by_calendar_day() {

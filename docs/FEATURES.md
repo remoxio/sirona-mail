@@ -80,7 +80,7 @@ What other mail, calendar and contacts apps do, and where Sirona Mail stands. Th
 | Create, rename, recolour, delete calendars | all | Done (untested on real servers) | — |
 | Subscriptions (`.ics` links, holidays) | all | Done (kept on this computer, not on the server) | — |
 | Import and export `.ics` | all | — | P2 |
-| Reminders with notifications | all | Done (CalDAV VALARM, Graph; while the app runs; no snooze yet) | — |
+| Reminders with notifications | all | Done (CalDAV VALARM, Graph; while the app runs; Snooze 5 or 15 min on the notification) | — |
 | Invitations in mail: accept, tentative, decline (iMIP) | all | Done (untested on real servers); cancellations: Remove from calendar; replies shown | — |
 | Inviting people, their replies shown | all | — | P2 |
 | Free/busy and finding a time | OL, GM, EM | — | P2 |

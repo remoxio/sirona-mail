@@ -116,6 +116,8 @@ struct MailWindow {
     answers: HashMap<String, (Option<sm_core::Reply>, bool)>,
     // Reminders shown, so each comes once.
     reminded: HashSet<String>,
+    // Snoozed reminders: when they come back, for which account and event.
+    reminder_snoozes: Vec<(i64, (usize, sm_core::CalendarEvent))>,
     snoozes: sm_engine::Snoozes,
     snoozing: Option<snooze::Waiting>,
     // Lists left this run, by List-Unsubscribe.
@@ -432,6 +434,7 @@ impl MailWindow {
             restarting: None,
             subscribing: None,
             reminded: HashSet::new(),
+            reminder_snoozes: Vec::new(),
             snoozes: sm_engine::load_state(&profile, snooze::SNOOZED),
             snoozing: None,
             unsubscribed: HashSet::new(),
@@ -515,7 +518,7 @@ impl MailWindow {
         let start = Start { engine, accounts, configs, events, banner, settings, profile, vault, opened: Opened::Open };
         let old = std::mem::replace(self, MailWindow::new(start, window, cx));
         (self.composers, self.composed, self.settings_page) = (old.composers, old.composed, old.settings_page);
-        self.reminded = old.reminded;
+        (self.reminded, self.reminder_snoozes) = (old.reminded, old.reminder_snoozes);
         (self.outbox, self.going) = (old.outbox, old.going);
         self.answers = old.answers;
         self.pended = old.pended;

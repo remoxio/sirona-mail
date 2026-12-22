@@ -25,6 +25,11 @@ impl MailWindow {
             let (account, rest) = rest.split_once(':').unwrap_or((rest, ""));
             let Ok(account) = account.parse::<usize>() else { return };
             let (this, kind, id) = (this.clone(), kind.to_string(), rest.to_string());
+            if let Some(seconds) = response.action_id.as_deref().and_then(sm_core::dates::reminder_snooze) {
+                let tag = response.tag.to_string();
+                let _ = this.update(cx, |this, _| this.snooze_reminder(&tag, seconds));
+                return;
+            }
             let _ = handle.update(cx, |_, window, cx| {
                 window.activate_window();
                 let _ = this.update(cx, |this, cx| match kind.as_str() {
@@ -67,18 +72,34 @@ impl MailWindow {
             .filter(|(account, event)| crate::dates::due(event, now) && !self.reminded.contains(&tag(*account, event)))
             .map(|(account, event)| (account, event.clone()))
             .collect();
-        for (account, event) in due {
-            let tag = tag(account, &event);
-            self.reminded.insert(tag.clone());
-            let place = Some(event.location.as_str()).filter(|place| !place.is_empty());
-            let body = [Some(calendar_view::when(&event)), place.map(str::to_string)].into_iter().flatten();
-            let title = if event.title.is_empty() { "(No title)".to_string() } else { event.title.clone() };
-            cx.show_system_notification(SystemNotification {
-                tag: tag.into(),
-                title: title.into(),
-                body: body.collect::<Vec<_>>().join(" · ").into(),
-                actions: Vec::new(),
-            });
+        let woken = sm_core::dates::woken(&mut self.reminder_snoozes, now);
+        for (account, event) in due.into_iter().chain(woken) {
+            self.reminded.insert(tag(account, &event));
+            show(account, &event, cx);
         }
     }
+
+    fn snooze_reminder(&mut self, tag_of: &str, seconds: i64) {
+        let found =
+            self.events.iter().flat_map(|((account, ..), events)| events.iter().map(move |event| (*account, event)));
+        if let Some((account, event)) = found.into_iter().find(|(account, event)| tag(*account, event) == tag_of) {
+            let event = event.clone();
+            self.reminder_snoozes.push((Local::now().timestamp() + seconds, (account, event)));
+        }
+    }
+}
+
+fn show(account: usize, event: &CalendarEvent, cx: &mut App) {
+    let place = Some(event.location.as_str()).filter(|place| !place.is_empty());
+    let body = [Some(calendar_view::when(event)), place.map(str::to_string)].into_iter().flatten();
+    let title = if event.title.is_empty() { "(No title)".to_string() } else { event.title.clone() };
+    let actions = sm_core::dates::REMINDER_SNOOZE
+        .iter()
+        .map(|(id, label, _)| SystemNotificationAction { id: (*id).into(), label: (*label).into() });
+    cx.show_system_notification(SystemNotification {
+        tag: tag(account, event).into(),
+        title: title.into(),
+        body: body.collect::<Vec<_>>().join(" · ").into(),
+        actions: actions.collect(),
+    });
 }
