@@ -115,7 +115,7 @@ What other mail, calendar and contacts apps do, and where Sirona Mail stands. Th
 
 | Feature | Who has it | Ours | Priority |
 |---|---|---|---|
-| Tasks with due dates (CalDAV `VTODO`, Microsoft To Do, Google Tasks) | OL, TB, AP, GM, EM | Partly (Calendar › Tasks pane: CalDAV task lists and Microsoft To Do; add, tick off, delete; due days shown, overdue in red; no setting a due day or notes here, not kept for offline; Google Tasks not yet; Outlook needs a new sign-in for Tasks.ReadWrite) | P2 |
+| Tasks with due dates (CalDAV `VTODO`, Microsoft To Do, Google Tasks) | OL, TB, AP, GM, EM | Partly (Calendar › Tasks pane: CalDAV task lists, Microsoft To Do and Google Tasks; add, tick off, delete; due days shown, overdue in red; no setting a due day or notes here, not kept for offline; Outlook and Google need a new sign-in for the tasks permission; untested on real servers) | P2 |
 | Mail flagged into a task | OL, GM | — | P3 |
 | Notes (Exchange and grommunio notes over EWS) | OL, EM | — | P3 |
 | Google Keep notes | GM | — (Google's Keep API is for Workspace admins only, not personal accounts) | — |
@@ -133,7 +133,7 @@ What other mail, calendar and contacts apps do, and where Sirona Mail stands. Th
 | Shared mailboxes and acting for someone else | OL, EM | — | P3 |
 | Checking the servers before saving; Autodiscover | OL, TB, EM | Partly (Save signs in to IMAP and SMTP first and says what failed; Save again keeps it anyway; settings looked up by autoconfig, not Autodiscover) | P2 |
 | How much mail the first sync brings | OL, TB, AP | — | P3 |
-| Graph delta sync, IMAP CONDSTORE / QRESYNC | — (inside) | Partly (IMAP: a refresh asks only for flags and fetches headers of new mail alone, per folder and UIDVALIDITY, kept while the app runs; no CONDSTORE short-cut when nothing changed; Graph delta not yet) | P2 |
+| Graph delta sync, IMAP CONDSTORE / QRESYNC | — (inside) | Partly (IMAP: a refresh asks only for flags and fetches headers of new mail alone, per folder and UIDVALIDITY, kept while the app runs; no CONDSTORE short-cut when nothing changed; Outlook lists a folder in one request, and Graph delta would walk the whole folder on first sync, so it stays so) | P2 |
 | Account icon: letters, provider logo, picture, the site's own icon | OL, SP | Done | — |
 | Sharing accounts to another device (QR code, file, text; with a one-time code; adds only the missing ones) | SP | Done (Accounts › Share… makes a code, the text and a QR code; Accounts › From another device… takes the text or file and the code and adds the missing accounts; Argon2id + XChaCha20; Google and Microsoft sign-ins never travel) | — |
 

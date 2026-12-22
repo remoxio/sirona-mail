@@ -33,6 +33,8 @@ const VCF: &str = "text/vcard; charset=utf-8";
 // Google's CalDAV makes no calendars; its Calendar API does, under the same sign-in.
 const GOOGLE_DAV: &str = "apidata.googleusercontent.com";
 const GOOGLE_API: &str = "https://www.googleapis.com/calendar/v3/";
+// Google's CalDAV keeps no tasks; its Tasks API does.
+const GOOGLE_TASKS: &str = "https://tasks.googleapis.com/tasks/v1/";
 const FEED_MOST: u64 = 20 << 20;
 
 #[derive(Clone, Debug, Deserialize, PartialEq)]
@@ -980,6 +982,32 @@ fn free_busy_response(text: &str, start: i64, end: i64) -> Vec<Busy> {
         .collect()
 }
 
+fn items(found: &serde_json::Value) -> impl Iterator<Item = &serde_json::Value> {
+    found["items"].as_array().into_iter().flatten()
+}
+
+fn google_task(list: &str, found: &serde_json::Value) -> Option<Task> {
+    Some(Task {
+        id: found["id"].as_str()?.into(),
+        list: list.into(),
+        title: found["title"].as_str().unwrap_or_default().into(),
+        notes: found["notes"].as_str().unwrap_or_default().into(),
+        // Google keeps only the day, as midnight UTC.
+        due: found["due"].as_str().and_then(|due| due.get(..10)).map(str::to_string),
+        done: found["status"] == "completed",
+        version: String::new(),
+    })
+}
+
+fn google_task_body(task: &Task) -> serde_json::Value {
+    serde_json::json!({
+        "title": task.title,
+        "notes": task.notes,
+        "due": task.due.as_ref().map(|day| format!("{day}T00:00:00.000Z")),
+        "status": if task.done { "completed" } else { "needsAction" },
+    })
+}
+
 fn task(list: &str, id: String, version: String, text: &str) -> Option<Task> {
     let ical = ICalendar::parse(text).ok()?;
     let todo = ical.components.iter().find(|component| component.component_type == ICalendarComponentType::VTodo)?;
@@ -1549,9 +1577,19 @@ impl DavBackend {
 
     // Google's Calendar API with the account's token, only at its own address.
     async fn google(&self, method: Method, path: &str, body: Option<serde_json::Value>) -> Result<serde_json::Value> {
+        self.google_at(GOOGLE_API, method, path, body).await
+    }
+
+    async fn google_at(
+        &self,
+        api: &str,
+        method: Method,
+        path: &str,
+        body: Option<serde_json::Value>,
+    ) -> Result<serde_json::Value> {
         let token = self.password.as_deref().ok_or(Error::Auth(None))?;
         let client = self.client.as_ref().map_err(other)?;
-        let url = Url::parse(GOOGLE_API).and_then(|api| api.join(path)).map_err(other)?;
+        let url = Url::parse(api).and_then(|api| api.join(path)).map_err(other)?;
         let request = client.request(method.clone(), url).bearer_auth(token);
         let request = match body {
             Some(body) => request.header(CONTENT_TYPE, "application/json").body(body.to_string()),
@@ -1565,11 +1603,36 @@ impl DavBackend {
             _ if status.is_success() => Ok(reply),
             StatusCode::NOT_FOUND | StatusCode::GONE if method == Method::DELETE => Ok(reply),
             StatusCode::UNAUTHORIZED => Err(Error::Auth(Some("Google did not accept the sign-in".into()))),
-            _ => Err(other(format!(
-                "Google Calendar: {}",
-                reply["error"]["message"].as_str().unwrap_or(status.as_str())
-            ))),
+            // Signed in before tasks needed their scope.
+            StatusCode::FORBIDDEN if api == GOOGLE_TASKS => {
+                Err(Error::Auth(Some("Sign in with Google again to let Sirona Mail see your tasks".into())))
+            }
+            _ => Err(other(format!("Google: {}", reply["error"]["message"].as_str().unwrap_or(status.as_str())))),
         }
+    }
+
+    async fn google_tasks(&self) -> Result<sm_core::Tasks> {
+        let found = self.google_at(GOOGLE_TASKS, Method::GET, "users/@me/lists?maxResults=100", None).await?;
+        let lists: Vec<TaskList> = items(&found)
+            .filter_map(|list| Some(TaskList { id: list["id"].as_str()?.into(), name: list["title"].as_str()?.into() }))
+            .collect();
+        let mut tasks = Vec::new();
+        for list in &lists {
+            // shortcut: the first 100 of a list, done ones too.
+            let path = format!("lists/{}/tasks?showCompleted=true&showHidden=true&maxResults=100", list.id);
+            let found = self.google_at(GOOGLE_TASKS, Method::GET, &path, None).await?;
+            tasks.extend(items(&found).filter_map(|task| google_task(&list.id, task)));
+        }
+        Ok((lists, tasks))
+    }
+
+    async fn save_google_task(&self, before: Option<&Task>, task: &Task) -> Result<()> {
+        let body = Some(google_task_body(task));
+        let (method, path) = match before.filter(|before| !before.id.is_empty()) {
+            Some(before) => (Method::PATCH, format!("lists/{}/tasks/{}", before.list, before.id)),
+            None => (Method::POST, format!("lists/{}/tasks", task.list)),
+        };
+        self.google_at(GOOGLE_TASKS, method, &path, body).await.map(drop)
     }
 
     // Each address book and its name.
@@ -1725,16 +1788,26 @@ impl CalendarBackend for DavBackend {
     }
 
     async fn tasks(&mut self) -> Result<sm_core::Tasks> {
+        if self.settings.url.contains(GOOGLE_DAV) {
+            return self.google_tasks().await;
+        }
         let result = self.list_tasks().await;
         self.after(result)
     }
 
     async fn save_task(&mut self, before: Option<&Task>, task: &Task) -> Result<()> {
+        if self.settings.url.contains(GOOGLE_DAV) {
+            return self.save_google_task(before, task).await;
+        }
         let result = self.write_task(before, task).await;
         self.after(result)
     }
 
     async fn delete_task(&mut self, task: &Task) -> Result<()> {
+        if self.settings.url.contains(GOOGLE_DAV) {
+            let path = format!("lists/{}/tasks/{}", task.list, task.id);
+            return self.google_at(GOOGLE_TASKS, Method::DELETE, &path, None).await.map(drop);
+        }
         let url = Url::parse(&task.id).map_err(other)?;
         let headers: Vec<_> =
             (!task.version.is_empty()).then_some((IF_MATCH, task.version.as_str())).into_iter().collect();
@@ -1814,6 +1887,18 @@ mod tests {
     <propstat><prop><calendar-color xmlns="http://apple.com/ns/ical/"/><supported-calendar-component-set xmlns="urn:ietf:params:xml:ns:caldav"/></prop><status>HTTP/1.1 404 Not Found</status></propstat>
   </response>
 </multistatus>"##;
+
+    #[test]
+    fn reads_and_writes_google_tasks() {
+        let found = serde_json::json!({ "id": "t1", "title": "Call Ada", "status": "needsAction", "due": "2027-01-05T00:00:00.000Z" });
+        let task = google_task("l1", &found).unwrap();
+        assert_eq!((task.due.as_deref(), task.done, task.list.as_str()), (Some("2027-01-05"), false, "l1"));
+        let body = google_task_body(&Task { done: true, ..task });
+        assert_eq!(
+            (body["status"].as_str(), body["due"].as_str()),
+            (Some("completed"), Some("2027-01-05T00:00:00.000Z"))
+        );
+    }
 
     #[test]
     fn reads_who_is_busy() {

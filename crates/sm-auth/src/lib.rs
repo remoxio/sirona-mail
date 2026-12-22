@@ -16,7 +16,7 @@ use tokio::time::timeout;
 const GOOGLE_AUTHORIZE: &str = "https://accounts.google.com/o/oauth2/v2/auth";
 const GOOGLE_TOKEN: &str = "https://oauth2.googleapis.com/token";
 const GOOGLE_SCOPES: &str = "https://mail.google.com/ https://www.googleapis.com/auth/calendar https://www.googleapis.com/auth/carddav \
-     https://www.googleapis.com/auth/gmail.settings.basic";
+     https://www.googleapis.com/auth/gmail.settings.basic https://www.googleapis.com/auth/tasks";
 // "common": personal and work accounts.
 const MICROSOFT_AUTHORIZE: &str = "https://login.microsoftonline.com/common/oauth2/v2.0/authorize";
 const MICROSOFT_TOKEN: &str = "https://login.microsoftonline.com/common/oauth2/v2.0/token";
