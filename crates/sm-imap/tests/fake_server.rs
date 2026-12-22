@@ -445,3 +445,11 @@ async fn asks_for_counts_at_once_and_downloads_only_text() {
     assert_eq!(sent("UID FETCH 7 BODY.PEEK[]"), 0);
     assert!(log.iter().all(|line| !line.contains("BODY.PEEK[HEADER]")));
 }
+
+#[tokio::test]
+async fn imports_each_message_into_the_folder() {
+    let (mut backend, log) = fake_server().await;
+    let messages = vec![b"Subject: one\r\n\r\nhi\r\n".to_vec(), b"Subject: two\r\n\r\nbye\r\n".to_vec()];
+    backend.import("Drafts", &messages).await.unwrap();
+    assert_eq!(changes(&log), ["EXAMINE \"Drafts\"", "APPEND \"Drafts\"", "APPEND \"Drafts\""]);
+}

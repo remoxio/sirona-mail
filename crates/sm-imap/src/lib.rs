@@ -1076,6 +1076,21 @@ impl MailBackend for ImapBackend {
         self.after(result)
     }
 
+    async fn import(&mut self, folder: &str, messages: &[Vec<u8>]) -> Result<()> {
+        let host = self.settings.host.clone();
+        let result = async {
+            let session = self.open_folder(folder, false).await?;
+            for mime in messages {
+                let appending = session.append(folder, Some("(\\Seen)"), None, mime);
+                timed(|| format!("{host} APPEND {} bytes", mime.len()), appending).await.map_err(lost)?;
+            }
+            Ok(())
+        }
+        .await;
+        self.open = None;
+        self.after(result)
+    }
+
     async fn attachment(&mut self, folder: &str, id: &str, part: &str) -> Result<Vec<u8>> {
         let uid = uid(id)?;
         let result = match part == sm_core::SOURCE {

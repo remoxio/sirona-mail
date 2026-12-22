@@ -12,6 +12,7 @@ pub mod cleanup;
 pub mod conversations;
 pub mod dates;
 pub mod folder_tree;
+pub mod import;
 pub mod links;
 pub mod list_filter;
 pub mod respond;
@@ -501,6 +502,10 @@ pub trait MailBackend: Send {
         query: &str,
         limit: u32,
     ) -> impl Future<Output = Result<Vec<MessageSummary>>> + Send;
+    // Whole messages as received, put into a folder as read.
+    fn import(&mut self, _folder: &str, _messages: &[Vec<u8>]) -> impl Future<Output = Result<()>> + Send {
+        async { Err(other("this account cannot take imported mail")) }
+    }
     // None: the server keeps no rules, so the app runs its own.
     fn rules(&mut self) -> impl Future<Output = Result<Option<Vec<Rule>>>> + Send {
         async { Ok(None) }

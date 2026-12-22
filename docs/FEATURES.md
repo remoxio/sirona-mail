@@ -59,7 +59,7 @@ What other mail, calendar and contacts apps do, and where Sirona Mail stands. Th
 | Attachments: preview, drag out, save all | OL, AP, TB, EM | Partly (open and save one) | P2 |
 | Large files as cloud links (OneDrive, Nextcloud) | OL, TB, AP | — | P3 |
 | Message in its own window | OL, TB, AP, EM | — | P3 |
-| Import mbox / PST; export | TB, EM, OL | — | P3 |
+| Import mbox / PST; export | TB, EM, OL | Partly (folder menu › Import mail… takes .eml and mbox files into an IMAP or Gmail folder as read; Outlook.com not yet: Graph files MIME uploads as drafts; PST and export not yet) | P3 |
 | S/MIME | OL, TB, AP, EM | — | P3 |
 | OpenPGP (Autocrypt) | TB, EM | — | P3 |
 | `winmail.dat` (TNEF) | TB, AP, EM | — | P2 |

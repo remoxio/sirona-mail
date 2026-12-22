@@ -259,6 +259,8 @@ pub enum Command {
     AutoReply,
     SetAutoReply(AutoReply),
     Rules,
+    // Mail files put into a folder.
+    Import(String, Vec<PathBuf>),
     // The rule as read, if changed, and as it is to be.
     SaveRule(Option<Rule>, Rule),
     DeleteRule(Rule),
@@ -299,6 +301,8 @@ pub enum Event {
     Identities(Vec<Identity>),
     AutoReply(Result<AutoReply, String>),
     // Ok(None): the server keeps no rules, so the app runs them.
+    // The folder, and how many went in.
+    Imported(String, Result<usize, String>),
     Rules(Result<Option<Vec<Rule>>, String>),
     RuleChanged(Result<(), String>),
     SecretNeeded(Option<String>),
@@ -348,9 +352,11 @@ impl Handle {
     fn queue(&self, command: &Command) -> Option<&UnboundedSender<Input>> {
         match command {
             // Downloads and long searches run here, not ahead of message opens.
-            Command::Refresh | Command::Attachment(..) | Command::ChangeFolder(_) | Command::SearchFolders(..) => {
-                Some(&self.folders)
-            }
+            Command::Refresh
+            | Command::Attachment(..)
+            | Command::ChangeFolder(_)
+            | Command::SearchFolders(..)
+            | Command::Import(..) => Some(&self.folders),
             Command::Messages(_)
             | Command::Body(..)
             | Command::Search(..)
@@ -843,6 +849,20 @@ impl<B: MailBackend + 'static> Worker for Mail<B> {
         Ok(match command {
             Command::Refresh => Event::Folders(self.0.folders().await?),
             Command::Rules => Event::Rules(Ok(self.0.rules().await?)),
+            Command::Import(folder, files) => {
+                let read = tokio::task::spawn_blocking(move || {
+                    let mut found = Vec::new();
+                    for file in &files {
+                        let bytes = std::fs::read(file)
+                            .map_err(|error| sm_core::other(format!("{}: {error}", file.display())))?;
+                        found.extend(sm_core::import::messages(&bytes));
+                    }
+                    Ok::<_, Error>(found)
+                });
+                let messages = read.await.map_err(|error| sm_core::other(error.to_string()))??;
+                self.0.import(&folder, &messages).await?;
+                Event::Imported(folder, Ok(messages.len()))
+            }
             Command::SaveRule(before, rule) => {
                 self.0.save_rule(before.as_ref(), &rule).await?;
                 Event::RuleChanged(Ok(()))
@@ -1092,6 +1112,7 @@ fn answer(command: &Command, reason: String) -> Option<Event> {
         Command::Label(folder, ids, ..) => Some(Event::Labelled(folder.clone(), ids.clone(), Err(reason))),
         Command::AutoReply | Command::SetAutoReply(_) => Some(Event::AutoReply(Err(reason))),
         Command::Rules => Some(Event::Rules(Err(reason))),
+        Command::Import(folder, _) => Some(Event::Imported(folder.clone(), Err(reason))),
         Command::SaveRule(..) | Command::DeleteRule(_) => Some(Event::RuleChanged(Err(reason))),
         Command::SaveEvent(..) | Command::DeleteEvent(..) | Command::SaveCalendar(..) | Command::DeleteCalendar(..) => {
             Some(Event::EventChanged(Err(reason)))
@@ -1154,6 +1175,7 @@ fn stored(store: &Store, address: &str, command: &Command) -> sm_store::Result<O
         | Command::AutoReply
         | Command::SetAutoReply(_)
         | Command::Rules
+        | Command::Import(..)
         | Command::SaveRule(..)
         | Command::DeleteRule(_) => None,
     })

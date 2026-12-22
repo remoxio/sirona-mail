@@ -704,6 +704,7 @@ impl MailWindow {
             Event::Answered(text, answer, result) => self.answered(account, text, answer, result, window, cx),
             Event::DraftSaved(number, result) => self.draft_saved(account, number, result, window, cx),
             Event::FolderChanged(change, result) => self.folder_changed(account, change, result, window, cx),
+            Event::Imported(folder, result) => self.imported(account, folder, result, window, cx),
             Event::Found(folder, query, messages) => self.found = Some(((account, folder, query), messages)),
             Event::FoundIn(query, found) => {
                 if let Some((_, by)) = self.found_wide.as_mut().filter(|((wanted, _), _)| *wanted == query) {

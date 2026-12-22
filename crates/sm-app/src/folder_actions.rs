@@ -88,6 +88,10 @@ impl MailWindow {
                     Box::new(move |mail, window, cx| mail.ask_delete_folder(account, &delete.0, &delete.1, window, cx)),
                 ));
         }
+        menu = menu.item(item("Import mail…", IconName::FileInput, {
+            let id = id.clone();
+            Box::new(move |mail, window, cx| mail.import_into(account, id.clone(), window, cx))
+        }));
         if matches!(folder.role, Some(FolderRole::Trash | FolderRole::Junk)) {
             menu = menu.separator().item(item(
                 "Empty folder",
@@ -96,6 +100,37 @@ impl MailWindow {
             ));
         }
         menu
+    }
+
+    // .eml files or mbox files, put into the folder as read.
+    fn import_into(&mut self, account: usize, folder: String, window: &mut Window, cx: &mut Context<Self>) {
+        let options =
+            PathPromptOptions { files: true, directories: false, multiple: true, prompt: Some("Import".into()) };
+        let picked = cx.prompt_for_paths(options);
+        cx.spawn_in(window, async move |this, cx| {
+            if let Ok(Ok(Some(files))) = picked.await {
+                let _ = this.update(cx, |this, _| this.engine.send(account, Command::Import(folder, files)));
+            }
+        })
+        .detach();
+    }
+
+    pub fn imported(
+        &mut self,
+        account: usize,
+        folder: String,
+        result: Result<usize, String>,
+        window: &mut Window,
+        cx: &mut Context<Self>,
+    ) {
+        let note = match result {
+            Ok(1) => Notification::info("1 message imported."),
+            Ok(count) => Notification::info(format!("{count} messages imported.")),
+            Err(reason) => Notification::error(format!("The mail was not imported: {reason}")),
+        };
+        window.push_notification(note, cx);
+        self.engine.send(account, Command::Messages(folder));
+        self.engine.send(account, Command::Refresh);
     }
 
     pub fn new_top_folder(&mut self, window: &mut Window, cx: &mut Context<Self>) {
