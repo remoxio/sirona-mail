@@ -277,6 +277,11 @@ impl Engine {
         self.files = Some(dir);
     }
 
+    // Where files for the desktop to open are kept; old ones are pruned.
+    pub fn files(&self) -> Option<&std::path::Path> {
+        self.files.as_deref()
+    }
+
     pub fn store(&self) -> Option<Arc<Store>> {
         self.store.clone()
     }

@@ -54,7 +54,7 @@ What other mail, calendar and contacts apps do, and where Sirona Mail stands. Th
 | Phishing hints (link text ≠ address, look-alike domains) | TB, OL | Partly (asks before opening a link whose text names another site; look-alike domains not yet) | P3 |
 | Sender pictures (contacts, BIMI) | OL, AP, GM, SP | — | P3 |
 | Importance and read receipts | OL, TB, EM | Partly (read receipts: asked for from the composer, answered from a bar over the mail, each answer remembered; plain text, not RFC 8098 reports; importance not yet) | P3 |
-| Print a message | all | — | P2 |
+| Print a message | all | Done (right-click › Print… opens a print page in the browser; the message's scripts, remote pictures and redirects stay off) | P2 |
 | Open and save `.eml`; drag mail out | OL, TB, AP, EM | Partly (right-click › Save as .eml…; folder menu › Import mail… takes .eml files; dragging out not yet) | P2 |
 | Attachments: preview, drag out, save all | OL, AP, TB, EM | Partly (open, save one, Save all… into a folder; preview and dragging out not yet) | P2 |
 | Large files as cloud links (OneDrive, Nextcloud) | OL, TB, AP | — | P3 |

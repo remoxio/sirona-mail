@@ -17,6 +17,7 @@ pub mod links;
 pub mod list_filter;
 pub mod mime;
 pub mod outbox;
+pub mod print;
 pub mod respond;
 pub mod rules;
 pub mod search;

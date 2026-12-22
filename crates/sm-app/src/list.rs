@@ -633,6 +633,12 @@ impl MailWindow {
                         mail.update(cx, |this, cx| this.save_message(menu.folder.clone(), &menu.message, window, cx));
                 }
             });
+            let print = PopupMenuItem::new("Print…").icon(IconName::Printer).on_click({
+                let (mail, menu) = (mail.clone(), menu.clone());
+                move |_, window, cx| {
+                    let _ = mail.update(cx, |this, cx| this.print_message(&menu.folder, &menu.message, window, cx));
+                }
+            });
             let block = PopupMenuItem::new("Block sender").icon(IconName::Ban).on_click({
                 let (mail, message, folder) = (mail.clone(), menu.message.clone(), menu.folder.clone());
                 move |_, window, cx| {
@@ -644,7 +650,7 @@ impl MailWindow {
                 .item(item(if flagged { "Unflag" } else { "Flag" }, IconName::Flag, None))
                 .item(item("Archive", IconName::Archive, Some(Act::Archive)))
                 .item(item("Delete", IconName::Trash, Some(Act::Delete)))
-                .when(single, |popup| popup.separator().item(rule).item(block).item(save).item(source))
+                .when(single, |popup| popup.separator().item(rule).item(block).item(print).item(save).item(source))
         })
         .into_any_element()
     }

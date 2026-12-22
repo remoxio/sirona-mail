@@ -190,6 +190,41 @@ impl MailWindow {
         .detach();
     }
 
+    // Into the browser, which prints it.
+    pub fn print_message(
+        &mut self,
+        folder: &str,
+        message: &MessageSummary,
+        window: &mut Window,
+        cx: &mut Context<Self>,
+    ) {
+        let key = (self.selected.0, folder.to_string(), message.id.clone());
+        let (Some(body), Some(dir)) = (self.bodies.get(&key), self.engine.files()) else {
+            return window.push_notification(Notification::info("Open the message, then print it."), cx);
+        };
+        use std::hash::BuildHasher;
+        let nonce = std::collections::hash_map::RandomState::new().hash_one(message.date);
+        let page = sm_core::print::page(message, body, nonce);
+        let file = dir.join(format!("print-{nonce:x}.html"));
+        let written =
+            cx.background_spawn({
+                let file = file.clone();
+                async move {
+                    std::fs::create_dir_all(file.parent().unwrap_or(&file)).and_then(|_| std::fs::write(&file, page))
+                }
+            });
+        cx.spawn_in(window, async move |_, cx| match written.await {
+            Ok(()) => {
+                let _ = cx.update(|_, cx| cx.open_with_system(&file));
+            }
+            Err(error) => {
+                let problem = format!("The page to print could not be written: {error}");
+                let _ = cx.update(|window, cx| window.push_notification(Notification::error(problem), cx));
+            }
+        })
+        .detach();
+    }
+
     // The message as received, as an .eml file.
     pub fn save_message(
         &mut self,
