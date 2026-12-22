@@ -105,6 +105,8 @@ pub struct Settings {
     pub check_updates: bool,
     // Its hours shown beside the local ones in the calendar.
     pub second_zone: Option<String>,
+    // A language tag; the system's when none.
+    pub language: Option<String>,
 }
 
 impl Default for Settings {
@@ -128,6 +130,7 @@ impl Default for Settings {
             text_scale: 100,
             check_updates: true,
             second_zone: None,
+            language: None,
         }
     }
 }

@@ -199,7 +199,18 @@ impl SettingsDialog {
                 this.draft.check_updates = *checked;
                 cx.notify();
             }));
-        vec![group("Theme", themes), group("Text size", sizes), group("Updates", updates)]
+        let languages = sm_core::l10n::languages();
+        let chosen =
+            self.draft.language.as_ref().and_then(|tag| languages.iter().position(|language| language.tag == *tag));
+        let language = RadioGroup::horizontal("language")
+            .child(sm_core::t!("settings.language.system"))
+            .children(languages.iter().map(|language| language.native.clone()))
+            .selected_index(Some(chosen.map_or(0, |at| at + 1)))
+            .on_click(cx.listener(move |this, at: &usize, _, cx| {
+                this.draft.language = at.checked_sub(1).map(|at| sm_core::l10n::languages()[at].tag.clone());
+                cx.notify();
+            }));
+        vec![group("Theme", themes), group("Language", language), group("Text size", sizes), group("Updates", updates)]
     }
 
     fn mail_page(&self, cx: &Context<Self>) -> Vec<GroupBox> {

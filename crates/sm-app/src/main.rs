@@ -379,6 +379,7 @@ impl MailWindow {
             Settings::default()
         });
         dates::set_first_day(settings.first_day);
+        sm_core::l10n::set_language(settings.language.as_deref());
         match opened {
             Opened::Locked => {
                 let vault = vault.clone();
@@ -719,6 +720,7 @@ impl MailWindow {
         if self.settings.appearance != appearance || self.settings.text_scale != scale {
             restyle(self.settings.appearance, window, cx);
         }
+        sm_core::l10n::set_language(self.settings.language.as_deref());
         if self.settings.first_day != first_day {
             dates::set_first_day(self.settings.first_day);
             self.set_span(self.span, cx);

@@ -15,6 +15,7 @@ pub mod conversations;
 pub mod dates;
 pub mod folder_tree;
 pub mod import;
+pub mod l10n;
 pub mod links;
 pub mod list_filter;
 pub mod mime;
