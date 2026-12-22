@@ -67,6 +67,10 @@ pub struct ImapBackend {
     moves: Option<(bool, bool)>,
     // Last listing, so saving a draft needs no LIST and STATUS of every folder.
     folders: Option<Vec<Folder>>,
+    // Open folder's UIDVALIDITY.
+    validity: Option<u32>,
+    // Headers already fetched, by folder and UIDVALIDITY, so a refresh asks only for flags.
+    known: HashMap<String, (Option<u32>, HashMap<String, MessageSummary>)>,
 }
 
 // A server that does not answer is as unreachable as one that refuses.
@@ -303,13 +307,7 @@ fn summary(fetch: &Fetch) -> Option<MessageSummary> {
         preview: String::new(),
         unread: !fetch.flags().any(|flag| flag == Flag::Seen),
         flagged: fetch.flags().any(|flag| flag == Flag::Flagged),
-        categories: fetch
-            .flags()
-            .filter_map(|flag| match flag {
-                Flag::Custom(keyword) => sm_core::category(&keyword),
-                _ => None,
-            })
-            .collect(),
+        categories: categories(fetch),
         // As most clients guess it: mixed parts are files beside the text.
         attachments: header.content_type().is_some_and(|kind| {
             kind.ctype().eq_ignore_ascii_case("multipart")
@@ -324,6 +322,34 @@ fn summary(fetch: &Fetch) -> Option<MessageSummary> {
             .collect(),
         thread: thread(&header),
     })
+}
+
+fn categories(fetch: &Fetch) -> Vec<String> {
+    fetch
+        .flags()
+        .filter_map(|flag| match flag {
+            Flag::Custom(keyword) => sm_core::category(&keyword),
+            _ => None,
+        })
+        .collect()
+}
+
+// Known messages take the new flags; the rest need their headers fetched.
+fn refreshed(known: &HashMap<String, MessageSummary>, flags: &[Fetch]) -> (Vec<MessageSummary>, Vec<u32>) {
+    let (mut kept, mut missing) = (Vec::new(), Vec::new());
+    for fetch in flags {
+        let Some(uid) = fetch.uid else { continue };
+        match known.get(&uid.to_string()) {
+            Some(message) => kept.push(MessageSummary {
+                unread: !fetch.flags().any(|flag| flag == Flag::Seen),
+                flagged: fetch.flags().any(|flag| flag == Flag::Flagged),
+                categories: categories(fetch),
+                ..message.clone()
+            }),
+            None => missing.push(uid),
+        }
+    }
+    (kept, missing)
 }
 
 fn quote(mailbox: &str) -> String {
@@ -531,6 +557,8 @@ impl ImapBackend {
             idle: None,
             moves: None,
             folders: None,
+            validity: None,
+            known: HashMap::new(),
         }
     }
 
@@ -624,6 +652,7 @@ impl ImapBackend {
             // News of the folder open before.
             while session.unsolicited_responses.try_recv().is_ok() {}
             self.exists = mailbox.exists;
+            self.validity = mailbox.uid_validity;
             self.open = Some((folder.to_string(), write));
         }
         self.session().await
@@ -641,11 +670,28 @@ impl ImapBackend {
         if exists == 0 || limit == 0 {
             return Ok(Vec::new());
         }
+        let validity = self.validity;
+        let known = match self.known.remove(folder) {
+            Some((seen, known)) if seen == validity => known,
+            _ => HashMap::new(),
+        };
         let session = self.session().await?;
         let first = exists.saturating_sub(limit - 1).max(1);
-        let fetching = async { session.fetch(format!("{first}:*"), SUMMARY).await?.try_collect::<Vec<Fetch>>().await };
-        let fetches = timed(|| format!("{host} FETCH {} headers", exists - first + 1), fetching).await.map_err(lost)?;
-        Ok(newest(&fetches))
+        let fetching =
+            async { session.fetch(format!("{first}:*"), "(UID FLAGS)").await?.try_collect::<Vec<Fetch>>().await };
+        let flags = timed(|| format!("{host} FETCH {} flags", exists - first + 1), fetching).await.map_err(lost)?;
+        let (mut messages, missing) = refreshed(&known, &flags);
+        if !missing.is_empty() {
+            let set = missing.iter().map(u32::to_string).collect::<Vec<_>>().join(",");
+            let fetching = async { session.uid_fetch(&set, SUMMARY).await?.try_collect::<Vec<Fetch>>().await };
+            let fetches =
+                timed(|| format!("{host} UID FETCH {} headers", missing.len()), fetching).await.map_err(lost)?;
+            messages.extend(fetches.iter().filter_map(summary));
+        }
+        messages.sort_by_key(|message| std::cmp::Reverse(message.date));
+        let known = messages.iter().map(|message| (message.id.clone(), message.clone())).collect();
+        self.known.insert(folder.to_string(), (validity, known));
+        Ok(messages)
     }
 
     // NOOP is cheaper than reopening; Gmail opens big labels slowly.

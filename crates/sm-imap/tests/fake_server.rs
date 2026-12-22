@@ -86,6 +86,8 @@ fn respond(tag: &str, command: &str) -> String {
             )
         }
         "UID SEARCH TEXT \"nothing\"" => format!("* SEARCH\r\n{ok}"),
+        "FETCH 1:* (UID FLAGS)" => format!("* 1 FETCH (UID 8 FLAGS (\\Seen))\r\n* 2 FETCH (UID 7 FLAGS ())\r\n{ok}"),
+        "FETCH 2:* (UID FLAGS)" => format!("* 2 FETCH (UID 7 FLAGS (\\Seen))\r\n{ok}"),
         "UID SEARCH CHARSET UTF-8 TEXT {5+}\r\nCafé TEXT \"see\"" => format!("* SEARCH 7 8\r\n{ok}"),
         fetch if fetch.starts_with("FETCH 1:*") || fetch.starts_with("UID FETCH 8,7 (UID FLAGS") => format!(
             "* 1 FETCH (UID 8 FLAGS (\\Seen) INTERNALDATE \"30-Nov-2026 09:00:00 +0100\" BODY[HEADER.FIELDS (FROM TO CC SUBJECT DATE CONTENT-TYPE MESSAGE-ID IN-REPLY-TO REFERENCES)] {})\r\n\
@@ -404,7 +406,8 @@ async fn asks_for_counts_at_once_and_downloads_only_text() {
     backend.set_read("INBOX", "7", false).await.unwrap();
     assert_eq!(backend.body("INBOX", "8").await.unwrap(), plain);
     let again = backend.messages("INBOX", 2).await.unwrap();
-    assert_eq!(again.iter().map(|m| m.id.as_str()).collect::<Vec<_>>(), ["7"]);
+    assert_eq!(again.iter().map(|m| (m.id.as_str(), m.unread)).collect::<Vec<_>>(), [("7", false)]);
+    assert_eq!(again[0].subject, "Café");
 
     let mut watcher = ImapBackend::new(settings.clone());
     watcher.set_secret("pass".into());
@@ -443,6 +446,8 @@ async fn asks_for_counts_at_once_and_downloads_only_text() {
     assert_eq!(sent("APPEND \"Sent Messages\" (\\Seen)"), 1);
     assert!(log.iter().any(|line| line == "Filed in Sent by the client."));
     assert_eq!(sent("UID FETCH 7 BODY.PEEK[]"), 0);
+    // A refresh asks for flags; headers only of mail not seen before.
+    assert_eq!((sent("FETCH 2:* (UID FLAGS)"), sent("FETCH 2:* (UID FLAGS INTERNALDATE")), (1, 0));
     assert!(log.iter().all(|line| !line.contains("BODY.PEEK[HEADER]")));
 }
 
