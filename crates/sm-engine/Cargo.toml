@@ -16,6 +16,7 @@ sm-ldap.workspace = true
 sm-imap.workspace = true
 sm-pop3.workspace = true
 sm-jmap.workspace = true
+sm-ews.workspace = true
 sm-smtp.workspace = true
 sm-store.workspace = true
 dirs = "6"

@@ -417,7 +417,7 @@ fn reads_outlook_accounts_without_imap_settings() {
     let broken = outlook.replace("microsoft", "google");
     assert_eq!(
         parse_accounts(&broken).unwrap_err(),
-        r#"Outlook needs imap, pop3 or jmap settings, or oauth with provider = "microsoft""#
+        r#"Outlook needs imap, pop3, jmap or ews settings, or oauth with provider = "microsoft""#
     );
 }
 

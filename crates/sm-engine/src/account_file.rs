@@ -141,6 +141,8 @@ fn fill(table: &mut Table, account: &AccountConfig) {
         inline([("url", text(&jmap.url)), ("username", username)])
     });
     set(table, "jmap", jmap);
+    let ews = account.ews.as_ref().map(|ews| inline([("url", text(&ews.url)), ("username", text(&ews.username))]));
+    set(table, "ews", ews);
     let dav = |dav: &sm_dav::DavSettings| inline([("url", text(&dav.url)), ("username", text(&dav.username))]);
     set(table, "caldav", account.caldav.as_ref().map(dav));
     set(table, "carddav", account.carddav.as_ref().map(dav));

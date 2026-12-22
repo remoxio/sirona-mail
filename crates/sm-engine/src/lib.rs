@@ -29,6 +29,8 @@ use sm_core::{
 };
 use sm_dav::DavBackend;
 pub use sm_dav::{DavSettings, Invitation, invitation, reply_text};
+use sm_ews::EwsBackend;
+pub use sm_ews::EwsSettings;
 pub use sm_gmail::GmailSettings;
 use sm_graph::GraphBackend;
 use sm_imap::ImapBackend;
@@ -332,6 +334,21 @@ impl Engine {
         }
         if let Some(jmap) = &account.jmap {
             return self.start_plain(account, login, || JmapBackend::new(jmap.clone()));
+        }
+        if let Some(ews) = &account.ews {
+            let ews = || EwsBackend::new(ews.clone());
+            let backends = Backends {
+                folders: ews(),
+                messages: ews(),
+                outbox: ews(),
+                calendar: account.calendar.then(ews),
+                contacts: account.contacts.then(ews),
+                watch: account.mail.then(ews),
+                settings: None,
+                subscriptions: account.subscriptions.clone(),
+            };
+            let (address, sender) = (Some(account.address.clone()), account.sender.clone());
+            return self.start(backends, address, sender, true, login, account.mail);
         }
         let imap = match &account.imap {
             Some(imap) if !microsoft(account) => imap.clone(),

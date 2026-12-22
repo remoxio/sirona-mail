@@ -12,8 +12,8 @@ use gpui_look::dialogs::{Role, responses};
 use sm_core::l10n::tr;
 use sm_core::t;
 use sm_engine::{
-    AccountConfig, DavSettings, Found, ImapSettings, JmapSettings, OAuthSettings, Pop3Settings, Provider, Security,
-    SmtpSettings,
+    AccountConfig, DavSettings, EwsSettings, Found, ImapSettings, JmapSettings, OAuthSettings, Pop3Settings, Provider,
+    Security, SmtpSettings,
 };
 
 use crate::{MailWindow, VIEWS, View, account_icon};
@@ -52,9 +52,11 @@ enum Incoming {
     Imap,
     Pop3,
     Jmap,
+    Ews,
 }
 
-const INCOMING: [(Incoming, &str); 3] = [(Incoming::Imap, "IMAP"), (Incoming::Pop3, "POP3"), (Incoming::Jmap, "JMAP")];
+const INCOMING: [(Incoming, &str); 4] =
+    [(Incoming::Imap, "IMAP"), (Incoming::Pop3, "POP3"), (Incoming::Jmap, "JMAP"), (Incoming::Ews, "Exchange")];
 const WIZARD_HEIGHT: f32 = 470.;
 
 pub const LOGOS: [(&str, &[u8]); 6] = [
@@ -384,14 +386,17 @@ impl AccountDialog {
         let imap = account.and_then(|account| account.imap.as_ref());
         let pop3 = account.and_then(|account| account.pop3.as_ref());
         let jmap = account.and_then(|account| account.jmap.as_ref());
-        let protocol = match (pop3, jmap) {
-            (Some(_), _) => Incoming::Pop3,
-            (_, Some(_)) => Incoming::Jmap,
+        let ews = account.and_then(|account| account.ews.as_ref());
+        let protocol = match (pop3, jmap, ews) {
+            (Some(_), ..) => Incoming::Pop3,
+            (_, Some(_), _) => Incoming::Jmap,
+            (.., Some(_)) => Incoming::Ews,
             _ => Incoming::Imap,
         };
         let incoming = imap.map(|imap| (&imap.host, imap.port, &imap.username));
         let incoming = incoming.or(pop3.map(|pop3| (&pop3.host, pop3.port, &pop3.username)));
         let incoming = incoming.or(jmap.map(|jmap| (&jmap.url, 0, &jmap.username)));
+        let incoming = incoming.or(ews.map(|ews| (&ews.url, 0, &ews.username)));
         let smtp = account.and_then(|account| account.smtp.as_ref());
         let url = |dav: Option<&DavSettings>| dav.map(|dav| dav.url.clone());
         let caldav = account.and_then(|account| account.caldav.as_ref());
@@ -534,6 +539,7 @@ impl AccountDialog {
             imap: None,
             pop3: None,
             jmap: None,
+            ews: None,
             caldav: None,
             carddav: None,
             oauth: None,
@@ -610,6 +616,7 @@ impl AccountDialog {
                         Incoming::Imap => t!("account.problem.imap_server"),
                         Incoming::Pop3 => t!("account.problem.pop3_server"),
                         Incoming::Jmap => t!("account.problem.jmap_server"),
+                        Incoming::Ews => t!("account.problem.ews_server"),
                     });
                 };
                 if adding && password.is_empty() {
@@ -621,7 +628,7 @@ impl AccountDialog {
                     Incoming::Imap => imap(&host, port(Field::ImapPort, 993)?, &username),
                     _ => None,
                 };
-                (account.imap, account.pop3, account.jmap) = (kept, None, None);
+                (account.imap, account.pop3, account.jmap, account.ews) = (kept, None, None, None);
                 match self.incoming {
                     Incoming::Imap => {}
                     Incoming::Pop3 => {
@@ -632,6 +639,10 @@ impl AccountDialog {
                     Incoming::Jmap => {
                         let url = JmapSettings::session_url(&host);
                         account.jmap = Some(JmapSettings { url, username: given.unwrap_or_default() });
+                    }
+                    Incoming::Ews => {
+                        let url = EwsSettings::service_url(&host);
+                        account.ews = Some(EwsSettings { url, username: username.clone() });
                     }
                 }
                 let smtp_port = port(Field::SmtpPort, 465)?;
@@ -654,10 +665,12 @@ impl AccountDialog {
                     (true, Some(url)) => Ok(dav(&url, &username)),
                     (true, None) => Err((SERVICES, problem)),
                 };
+                // Exchange serves both itself.
+                let dav = self.incoming != Incoming::Ews;
                 account.caldav =
-                    server(self.services[View::Calendar as usize], Field::Caldav, t!("account.problem.caldav"))?;
+                    server(dav && self.services[View::Calendar as usize], Field::Caldav, t!("account.problem.caldav"))?;
                 account.carddav =
-                    server(self.services[View::People as usize], Field::Carddav, t!("account.problem.carddav"))?;
+                    server(dav && self.services[View::People as usize], Field::Carddav, t!("account.problem.carddav"))?;
                 (account.calendar, account.contacts) =
                     self.editing.as_ref().map_or((true, true), |before| (before.calendar, before.contacts));
             }
@@ -1136,6 +1149,7 @@ impl AccountDialog {
                                 Incoming::Imap => ("imap.example.com", "993"),
                                 Incoming::Pop3 => ("pop.example.com", "995"),
                                 Incoming::Jmap => ("api.fastmail.com", ""),
+                                Incoming::Ews => ("mail.example.com", ""),
                             };
                             this.input(Field::Imap).update(cx, |input, cx| input.set_placeholder(host, window, cx));
                             this.input(Field::ImapPort).update(cx, |input, cx| input.set_placeholder(port, window, cx));
@@ -1148,6 +1162,11 @@ impl AccountDialog {
                             .child(hint(t!("account.hint.jmap")))
                             .child(self.field(t!("account.field.username"), Field::Username))
                             .child(hint(t!("account.hint.token"))),
+                        Incoming::Ews => page
+                            .child(self.field(t!("account.field.ews"), Field::Imap))
+                            .child(hint(t!("account.hint.ews")))
+                            .child(self.field(t!("account.field.username"), Field::Username))
+                            .child(hint(t!("account.hint.ews_username"))),
                         incoming => page
                             .when(incoming == Incoming::Pop3, |page| page.child(hint(t!("account.hint.pop3"))))
                             .child(server(
@@ -1191,7 +1210,7 @@ impl AccountDialog {
                 _ => None,
             };
             let server = field
-                .filter(|_| self.kind == Kind::Other && self.services[view as usize])
+                .filter(|_| self.kind == Kind::Other && self.incoming != Incoming::Ews && self.services[view as usize])
                 .map(|field| div().pl(px(24.)).child(Input::new(self.input(field))));
             v_flex().gap_1().child(check).child(about(text)).children(server)
         });

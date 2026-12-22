@@ -1,0 +1,978 @@
+// Exchange Web Services: one SOAP API for mail, calendar and contacts on Exchange servers and grommunio.
+use std::collections::HashMap;
+use std::time::Duration;
+
+use base64::Engine;
+use base64::engine::general_purpose::STANDARD;
+use chrono::{DateTime, Local, NaiveDate, TimeZone, Utc};
+use reqwest::header::{CONTENT_TYPE, WWW_AUTHENTICATE};
+use reqwest::{Client, Response, StatusCode, Url};
+use roxmltree::{Document, Node};
+use serde::{Deserialize, Serialize};
+use sm_core::{
+    Attendee, Calendar, CalendarBackend, CalendarEvent, Contact, ContactBackend, Error, Folder, FolderChange,
+    FolderRole, MailBackend, Mailbox, MessageBody, MessageSummary, NewAttachment, Outgoing, Repeat, Reply, Respond,
+    Result, ShowAs, changed_elsewhere, meeting_link, mime, other, search, timed,
+};
+
+const NTLM: &str = "the server wants NTLM sign-in, which Sirona Mail doesn't speak yet";
+// The first is the tree's root; a missing one answers with its own error.
+const WELL_KNOWN: [(&str, Option<FolderRole>); 7] = [
+    ("msgfolderroot", None),
+    ("inbox", Some(FolderRole::Inbox)),
+    ("drafts", Some(FolderRole::Drafts)),
+    ("sentitems", Some(FolderRole::Sent)),
+    ("deleteditems", Some(FolderRole::Trash)),
+    ("junkemail", Some(FolderRole::Junk)),
+    ("archive", Some(FolderRole::Archive)),
+];
+const ORDER: [FolderRole; 6] =
+    [FolderRole::Inbox, FolderRole::Drafts, FolderRole::Sent, FolderRole::Archive, FolderRole::Junk, FolderRole::Trash];
+const SUMMARY: [&str; 9] = [
+    "item:Subject",
+    "item:DateTimeReceived",
+    "message:From",
+    "message:IsRead",
+    "item:HasAttachments",
+    "item:Preview",
+    "item:Categories",
+    "item:Flag",
+    "item:ConversationId",
+];
+const EVENT: [&str; 15] = [
+    "item:Subject",
+    "item:Body",
+    "item:Sensitivity",
+    "item:ReminderIsSet",
+    "item:ReminderMinutesBeforeStart",
+    "calendar:Start",
+    "calendar:End",
+    "calendar:IsAllDayEvent",
+    "calendar:LegacyFreeBusyStatus",
+    "calendar:Location",
+    "calendar:CalendarItemType",
+    "calendar:IsCancelled",
+    "calendar:Organizer",
+    "calendar:RequiredAttendees",
+    "calendar:OptionalAttendees",
+];
+const CONTACT: [&str; 4] =
+    ["contacts:DisplayName", "contacts:CompanyName", "contacts:EmailAddresses", "contacts:PhoneNumbers"];
+// shortcut: one page of events and contacts; page with Offset when a mailbox holds more.
+const MOST: u32 = 1000;
+
+#[derive(Clone, Debug, Default, Deserialize, Serialize, PartialEq)]
+pub struct EwsSettings {
+    // e.g. https://mail.example.com/EWS/Exchange.asmx
+    pub url: String,
+    #[serde(default)]
+    pub username: String,
+}
+
+#[derive(Clone)]
+pub struct EwsBackend {
+    settings: EwsSettings,
+    client: Client,
+    secret: Option<String>,
+    // Folder ids by role, from the last listing.
+    roles: HashMap<FolderRole, String>,
+}
+
+impl EwsSettings {
+    // A bare host gets Exchange's usual path.
+    pub fn service_url(server: &str) -> String {
+        let server = server.trim().trim_end_matches('/');
+        let host = server.trim_start_matches("https://").trim_start_matches("http://");
+        if host.contains('/') { format!("https://{host}") } else { format!("https://{host}/EWS/Exchange.asmx") }
+    }
+}
+
+pub fn escape(text: &str) -> String {
+    text.replace('&', "&amp;").replace('<', "&lt;").replace('>', "&gt;").replace('"', "&quot;").replace('\'', "&apos;")
+}
+
+fn envelope(body: &str) -> String {
+    format!(
+        r#"<?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/" xmlns:t="http://schemas.microsoft.com/exchange/services/2006/types" xmlns:m="http://schemas.microsoft.com/exchange/services/2006/messages"><soap:Header><t:RequestServerVersion Version="Exchange2013_SP1"/></soap:Header><soap:Body>{body}</soap:Body></soap:Envelope>"#
+    )
+}
+
+fn distinguished(name: &str) -> String {
+    format!(r#"<t:DistinguishedFolderId Id="{name}"/>"#)
+}
+
+fn folder(id: &str) -> String {
+    format!(r#"<t:FolderId Id="{}"/>"#, escape(id))
+}
+
+// Without a version any change goes through.
+fn item(id: &str, version: &str) -> String {
+    match version.is_empty() {
+        true => format!(r#"<t:ItemId Id="{}"/>"#, escape(id)),
+        false => format!(r#"<t:ItemId Id="{}" ChangeKey="{}"/>"#, escape(id), escape(version)),
+    }
+}
+
+fn items(ids: &[String]) -> String {
+    ids.iter().map(|id| item(id, "")).collect()
+}
+
+fn shape(base: &str, fields: &[&str]) -> String {
+    let fields: String = fields.iter().map(|uri| format!(r#"<t:FieldURI FieldURI="{uri}"/>"#)).collect();
+    format!("<t:BaseShape>{base}</t:BaseShape><t:AdditionalProperties>{fields}</t:AdditionalProperties>")
+}
+
+fn set_field(uri: &str, kind: &str, element: &str) -> String {
+    format!(r#"<t:SetItemField><t:FieldURI FieldURI="{uri}"/><t:{kind}>{element}</t:{kind}></t:SetItemField>"#)
+}
+
+fn update(target: &str, sets: &str) -> String {
+    format!("<m:ItemChanges><t:ItemChange>{target}<t:Updates>{sets}</t:Updates></t:ItemChange></m:ItemChanges>")
+}
+
+fn mime_content(data: &[u8]) -> String {
+    format!(r#"<t:MimeContent CharacterSet="UTF-8">{}</t:MimeContent>"#, STANDARD.encode(data))
+}
+
+// The MIME leaves Bcc out, as SMTP has it only in the envelope.
+fn bcc(message: &Outgoing) -> String {
+    if message.bcc.is_empty() {
+        return String::new();
+    }
+    let boxes: String = message
+        .bcc
+        .iter()
+        .map(|to| format!("<t:Mailbox><t:EmailAddress>{}</t:EmailAddress></t:Mailbox>", escape(&to.address)))
+        .collect();
+    format!("<t:BccRecipients>{boxes}</t:BccRecipients>")
+}
+
+fn parse(text: &str) -> Result<Document<'_>> {
+    Document::parse(text).map_err(|error| other(format!("the Exchange server's answer could not be read: {error}")))
+}
+
+fn child<'a, 'i>(node: Node<'a, 'i>, name: &str) -> Option<Node<'a, 'i>> {
+    node.children().find(|found| found.tag_name().name() == name)
+}
+
+fn path<'a, 'i>(node: Node<'a, 'i>, names: &[&str]) -> Option<Node<'a, 'i>> {
+    names.iter().try_fold(node, |node, name| child(node, name))
+}
+
+fn text(node: Node, name: &str) -> String {
+    child(node, name).and_then(|found| found.text()).unwrap_or_default().to_string()
+}
+
+fn elements<'a, 'i>(node: Node<'a, 'i>) -> impl Iterator<Item = Node<'a, 'i>> {
+    node.children().filter(Node::is_element)
+}
+
+fn found<'a, 'i>(doc: &'a Document<'i>, name: &'a str) -> impl Iterator<Item = Node<'a, 'i>> {
+    doc.descendants().filter(move |node| node.tag_name().name() == name)
+}
+
+// The items of a FindItem or GetItem answer.
+fn listed<'a, 'i>(doc: &'a Document<'i>) -> impl Iterator<Item = Node<'a, 'i>> {
+    found(doc, "Items").flat_map(elements)
+}
+
+fn item_id(node: Node) -> Option<(String, String)> {
+    let id = child(node, "ItemId")?;
+    Some((id.attribute("Id")?.to_string(), id.attribute("ChangeKey").unwrap_or_default().to_string()))
+}
+
+// shortcut: senders inside the organization may come as Exchange (EX) addresses; resolve them when replies need SMTP.
+fn mailbox(node: Node) -> Option<Mailbox> {
+    let address = text(node, "EmailAddress");
+    (!address.is_empty()).then(|| Mailbox { name: text(node, "Name"), address })
+}
+
+fn fault(doc: &Document) -> Result<()> {
+    match found(doc, "faultstring").next() {
+        Some(fault) => Err(other(format!("Exchange: {}", fault.text().unwrap_or("refused")))),
+        None => Ok(()),
+    }
+}
+
+// The first refused part of an answer as one error.
+fn refused(doc: &Document) -> Result<()> {
+    fault(doc)?;
+    let Some(error) = doc.descendants().find(|node| node.attribute("ResponseClass") == Some("Error")) else {
+        return Ok(());
+    };
+    match text(error, "ResponseCode").as_str() {
+        "ErrorIrresolvableConflict" => Err(changed_elsewhere()),
+        code => Err(other(format!(
+            "Exchange: {}",
+            Some(text(error, "MessageText")).filter(|m| !m.is_empty()).unwrap_or(code.into())
+        ))),
+    }
+}
+
+fn failed(error: reqwest::Error) -> Error {
+    match error.is_connect() || error.is_timeout() {
+        true => Error::Offline(error.to_string()),
+        false => other(error),
+    }
+}
+
+// NTLM and Negotiate need a handshake over one connection; only Basic is spoken here.
+fn sign_in_refused(response: &Response) -> Error {
+    let offers: Vec<String> = response
+        .headers()
+        .get_all(WWW_AUTHENTICATE)
+        .iter()
+        .filter_map(|value| value.to_str().ok())
+        .map(|value| value.trim().to_ascii_lowercase())
+        .collect();
+    match offers.is_empty() || offers.iter().any(|offer| offer.starts_with("basic")) {
+        true => Error::Auth(None),
+        false => Error::Auth(Some(NTLM.into())),
+    }
+}
+
+fn instant(text: &str) -> Option<i64> {
+    DateTime::parse_from_rfc3339(text).map(|time| time.timestamp()).ok()
+}
+
+// All-day: local midnight, rounded across zones.
+fn day(text: &str) -> Option<i64> {
+    let date: NaiveDate = DateTime::<Utc>::from_timestamp(instant(text)? + 12 * 3600, 0)?.date_naive();
+    Some(Local.from_local_datetime(&date.and_hms_opt(0, 0, 0)?).earliest()?.timestamp())
+}
+
+// shortcut: all-day events are written as UTC dates; send a TimeZoneContext if Outlook shows them a day off.
+fn ews_time(time: i64, all_day: bool) -> String {
+    match all_day {
+        true => Local.timestamp_opt(time, 0).earliest().map(|time| time.format("%Y-%m-%dT00:00:00Z").to_string()),
+        false => DateTime::from_timestamp(time, 0).map(|time| time.format("%Y-%m-%dT%H:%M:%SZ").to_string()),
+    }
+    .unwrap_or_default()
+}
+
+fn summary(item: Node) -> Option<MessageSummary> {
+    let from = path(item, &["From", "Mailbox"]).and_then(mailbox);
+    let categories = child(item, "Categories").into_iter().flat_map(elements);
+    Some(MessageSummary {
+        id: item_id(item)?.0,
+        from: from
+            .as_ref()
+            .map(|from| if from.name.is_empty() { &from.address } else { &from.name })
+            .cloned()
+            .unwrap_or_default(),
+        from_address: from.map(|from| from.address.to_lowercase()).unwrap_or_default(),
+        subject: text(item, "Subject"),
+        date: instant(&text(item, "DateTimeReceived")).unwrap_or_default(),
+        preview: text(item, "Preview").split_whitespace().collect::<Vec<_>>().join(" "),
+        unread: text(item, "IsRead") == "false",
+        flagged: path(item, &["Flag", "FlagStatus"]).and_then(|status| status.text()) == Some("Flagged"),
+        attachments: text(item, "HasAttachments") == "true",
+        categories: categories.filter_map(|name| name.text()).map(str::to_string).collect(),
+        // shortcut: FindItem tells no recipients' addresses; GetItem ToRecipients if rules on `to` need them.
+        to: Vec::new(),
+        thread: child(item, "ConversationId").and_then(|id| id.attribute("Id")).unwrap_or_default().to_string(),
+    })
+}
+
+struct Row {
+    id: String,
+    parent: String,
+    name: String,
+    class: String,
+    unread: u32,
+    total: u32,
+}
+
+fn rows(doc: &Document) -> Vec<Row> {
+    let hidden = |node: Node| {
+        elements(node).any(|field| field.tag_name().name() == "ExtendedProperty" && text(field, "Value") == "true")
+    };
+    found(doc, "Folders")
+        .flat_map(elements)
+        .filter(|node| !hidden(*node))
+        .filter_map(|node| {
+            Some(Row {
+                id: child(node, "FolderId")?.attribute("Id")?.to_string(),
+                parent: child(node, "ParentFolderId").and_then(|id| id.attribute("Id")).unwrap_or_default().to_string(),
+                name: text(node, "DisplayName"),
+                class: text(node, "FolderClass"),
+                unread: text(node, "UnreadCount").parse().unwrap_or(0),
+                total: text(node, "TotalCount").parse().unwrap_or(0),
+            })
+        })
+        .collect()
+}
+
+fn mail(row: &Row) -> bool {
+    row.class.is_empty() || row.class == "IPF.Note" || row.class.starts_with("IPF.Note.")
+}
+
+fn tree(rows: &[Row], parent: &str, roles: &HashMap<FolderRole, String>) -> Vec<Folder> {
+    let mut folders: Vec<Folder> = rows
+        .iter()
+        .filter(|row| row.parent == parent && mail(row))
+        .map(|row| Folder {
+            id: row.id.clone(),
+            name: row.name.clone(),
+            role: roles.iter().find(|(_, id)| **id == row.id).map(|(role, _)| *role),
+            unread: row.unread,
+            total: row.total,
+            children: tree(rows, &row.id, roles),
+        })
+        .collect();
+    let rank = |folder: &Folder| folder.role.and_then(|role| ORDER.iter().position(|first| *first == role));
+    folders.sort_by_cached_key(|folder| (rank(folder).unwrap_or(ORDER.len()), folder.name.to_lowercase()));
+    folders
+}
+
+// The search words as Exchange's AQS; a quote would end a phrase.
+// AQS has no read or flag terms; the engine checks those on the results.
+fn aqs(query: &str) -> String {
+    let query = search::parse(query);
+    let quoted = |text: &str| format!("\"{}\"", text.replace(['"', '\\'], " ").trim());
+    let mut parts: Vec<String> = query.words.iter().map(|word| quoted(word)).collect();
+    for (name, list) in [("from", &query.from), ("to", &query.to), ("subject", &query.subject)] {
+        parts.extend(list.iter().map(|value| format!("{name}:{}", quoted(value))));
+    }
+    parts.extend(query.attachment.then(|| "hasattachment:true".to_string()));
+    parts.extend(query.after.map(|day| format!("received:>={day}")));
+    parts.extend(query.before.map(|day| format!("received:<{day}")));
+    parts.join(" AND ")
+}
+
+fn event(calendar: &str, item: Node) -> Option<CalendarEvent> {
+    if text(item, "IsCancelled") == "true" {
+        return None;
+    }
+    let all_day = text(item, "IsAllDayEvent") == "true";
+    let time = |name: &str| if all_day { day(&text(item, name)) } else { instant(&text(item, name)) };
+    let attendees = ["RequiredAttendees", "OptionalAttendees"]
+        .into_iter()
+        .flat_map(|list| child(item, list).into_iter().flat_map(elements))
+        .filter_map(|attendee| {
+            let reply = match text(attendee, "ResponseType").as_str() {
+                "Accept" | "Organizer" => Reply::Accepted,
+                "Tentative" => Reply::Tentative,
+                "Decline" => Reply::Declined,
+                _ => Reply::Waiting,
+            };
+            Some(Attendee { mailbox: child(attendee, "Mailbox").and_then(mailbox)?, reply })
+        });
+    let (location, notes) = (text(item, "Location"), text(item, "Body").trim().to_string());
+    let (id, version) = item_id(item)?;
+    let reminder = text(item, "ReminderMinutesBeforeStart").parse().ok();
+    Some(CalendarEvent {
+        id,
+        calendar: calendar.into(),
+        title: text(item, "Subject"),
+        start: time("Start")?,
+        end: time("End")?,
+        all_day,
+        // shortcut: CalendarView tells no rule; GetItem the series' Recurrence when the editor should show it.
+        repeat: match text(item, "CalendarItemType").as_str() {
+            "Occurrence" | "Exception" => Repeat::Other,
+            _ => Repeat::Never,
+        },
+        organizer: path(item, &["Organizer", "Mailbox"]).and_then(mailbox),
+        attendees: attendees.collect(),
+        join: meeting_link([location.as_str(), notes.as_str()]),
+        reminder: reminder.filter(|_| text(item, "ReminderIsSet") == "true"),
+        show_as: match text(item, "LegacyFreeBusyStatus").as_str() {
+            "Free" => ShowAs::Free,
+            "Tentative" => ShowAs::Tentative,
+            "OOF" => ShowAs::Away,
+            _ => ShowAs::Busy,
+        },
+        private: matches!(text(item, "Sensitivity").as_str(), "Private" | "Confidential"),
+        location,
+        notes,
+        version,
+    })
+}
+
+// What differs from `before` (all for a new one), in the schema's order, by field URI.
+// shortcut: Repeat is not written, so new events don't repeat; write a t:Recurrence when people ask.
+fn event_fields(before: Option<&CalendarEvent>, event: &CalendarEvent, times: bool) -> Vec<(&'static str, String)> {
+    let before = before.cloned().unwrap_or_default();
+    let mut fields = Vec::new();
+    let element = |name: &str, value: &str| format!("<t:{name}>{}</t:{name}>", escape(value));
+    if before.title != event.title {
+        fields.push(("item:Subject", element("Subject", &event.title)));
+    }
+    if before.private != event.private {
+        fields.push(("item:Sensitivity", element("Sensitivity", if event.private { "Private" } else { "Normal" })));
+    }
+    if before.notes != event.notes {
+        fields.push(("item:Body", format!(r#"<t:Body BodyType="Text">{}</t:Body>"#, escape(&event.notes))));
+    }
+    if before.reminder != event.reminder {
+        fields.push(("item:ReminderIsSet", element("ReminderIsSet", &event.reminder.is_some().to_string())));
+        if let Some(minutes) = event.reminder {
+            fields
+                .push(("item:ReminderMinutesBeforeStart", element("ReminderMinutesBeforeStart", &minutes.to_string())));
+        }
+    }
+    if times && (before.start, before.end, before.all_day) != (event.start, event.end, event.all_day) {
+        fields.push(("calendar:Start", element("Start", &ews_time(event.start, event.all_day))));
+        fields.push(("calendar:End", element("End", &ews_time(event.end, event.all_day))));
+        fields.push(("calendar:IsAllDayEvent", element("IsAllDayEvent", &event.all_day.to_string())));
+    }
+    if before.show_as != event.show_as {
+        let shown = match event.show_as {
+            ShowAs::Busy => "Busy",
+            ShowAs::Free => "Free",
+            ShowAs::Tentative => "Tentative",
+            ShowAs::Away => "OOF",
+        };
+        fields.push(("calendar:LegacyFreeBusyStatus", element("LegacyFreeBusyStatus", shown)));
+    }
+    if before.location != event.location {
+        fields.push(("calendar:Location", element("Location", &event.location)));
+    }
+    // shortcut: everyone goes in as required, and removing the last attendee is not written.
+    if before.attendees != event.attendees && !event.attendees.is_empty() {
+        let people: String = event
+            .attendees
+            .iter()
+            .map(|attendee| {
+                let (name, address) = (escape(&attendee.mailbox.name), escape(&attendee.mailbox.address));
+                format!("<t:Attendee><t:Mailbox><t:Name>{name}</t:Name><t:EmailAddress>{address}</t:EmailAddress></t:Mailbox></t:Attendee>")
+            })
+            .collect();
+        fields.push(("calendar:RequiredAttendees", format!("<t:RequiredAttendees>{people}</t:RequiredAttendees>")));
+    }
+    fields
+}
+
+fn contact(item: Node) -> Option<Contact> {
+    let entries = |name: &str| -> Vec<String> {
+        let entries = child(item, name).into_iter().flat_map(elements).filter_map(|entry| entry.text());
+        let entries = entries.map(|entry| entry.trim().trim_start_matches("SMTP:").trim_start_matches("smtp:"));
+        entries.filter(|entry| !entry.is_empty()).map(str::to_string).collect()
+    };
+    let (id, version) = item_id(item)?;
+    Some(Contact {
+        id,
+        version,
+        name: text(item, "DisplayName"),
+        organization: text(item, "CompanyName"),
+        emails: entries("EmailAddresses"),
+        phones: entries("PhoneNumbers"),
+        ..Contact::default()
+    })
+}
+
+impl EwsBackend {
+    pub fn new(settings: EwsSettings) -> Self {
+        let client = Client::builder().timeout(Duration::from_secs(60)).build().unwrap_or_default();
+        Self { settings, client, secret: None, roles: HashMap::new() }
+    }
+
+    // The password goes along with every request, so only encrypted; plain http is for tests on this computer.
+    fn url(&self) -> Result<Url> {
+        let url = Url::parse(self.settings.url.trim()).map_err(|_| other("the Exchange address is not valid"))?;
+        let here = matches!(url.host_str(), Some("127.0.0.1" | "localhost"));
+        match url.scheme() == "https" || (url.scheme() == "http" && here) {
+            true => Ok(url),
+            false => Err(other("the Exchange address must start with https://")),
+        }
+    }
+
+    // The answer's text, refused only for a failed request or a SOAP fault.
+    async fn soap(&self, operation: &str, body: &str) -> Result<String> {
+        let secret = self.secret.as_deref().ok_or(Error::Auth(None))?;
+        let request = self
+            .client
+            .post(self.url()?)
+            .basic_auth(&self.settings.username, Some(secret))
+            .header(CONTENT_TYPE, "text/xml; charset=utf-8")
+            .body(envelope(body));
+        let response = timed(|| format!("ews {operation}"), request.send()).await.map_err(failed)?;
+        match response.status() {
+            StatusCode::UNAUTHORIZED => return Err(sign_in_refused(&response)),
+            StatusCode::FORBIDDEN => return Err(Error::Auth(None)),
+            _ => {}
+        }
+        let status = response.status();
+        let text = response.text().await.map_err(failed)?;
+        // Faults come with 500.
+        if !status.is_success() && !text.contains("Envelope") {
+            return Err(other(format!("{status}: {}", text.chars().take(300).collect::<String>())));
+        }
+        fault(&parse(&text)?)?;
+        Ok(text)
+    }
+
+    async fn call(&self, operation: &str, body: &str) -> Result<String> {
+        let text = self.soap(operation, body).await?;
+        refused(&parse(&text)?)?;
+        Ok(text)
+    }
+
+    async fn well_known(&self, names: &[(&str, Option<FolderRole>)]) -> Result<String> {
+        let ids: String = names.iter().map(|(name, _)| distinguished(name)).collect();
+        let body = format!(
+            "<m:GetFolder><m:FolderShape><t:BaseShape>IdOnly</t:BaseShape></m:FolderShape><m:FolderIds>{ids}</m:FolderIds></m:GetFolder>"
+        );
+        self.soap("GetFolder", &body).await
+    }
+
+    // The root's id, with the roles' ids kept.
+    async fn roles(&mut self) -> Result<String> {
+        let (text, names) = match self.well_known(&WELL_KNOWN).await {
+            Ok(text) => (text, &WELL_KNOWN[..]),
+            // Before Exchange 2016 "archive" is no folder name, and the whole request fails.
+            Err(Error::Other(_)) => (self.well_known(&WELL_KNOWN[..6]).await?, &WELL_KNOWN[..6]),
+            Err(error) => return Err(error),
+        };
+        let doc = parse(&text)?;
+        let ids: Vec<Option<String>> = found(&doc, "GetFolderResponseMessage")
+            .map(|answer| {
+                let id = answer.descendants().find(|node| node.tag_name().name() == "FolderId")?;
+                (answer.attribute("ResponseClass") == Some("Success"))
+                    .then(|| id.attribute("Id").map(str::to_string))?
+            })
+            .collect();
+        let pairs = names.iter().zip(&ids);
+        self.roles = pairs.clone().filter_map(|((_, role), id)| Some(((*role)?, id.clone()?))).collect();
+        ids.first().cloned().flatten().ok_or_else(|| other("Exchange told no folder root"))
+    }
+
+    async fn role_id(&mut self, role: FolderRole) -> Result<String> {
+        if !self.roles.contains_key(&role) {
+            self.roles().await?;
+        }
+        self.roles.get(&role).cloned().ok_or_else(|| other(format!("this account has no {role:?} folder")))
+    }
+
+    async fn find_folders(&self) -> Result<Vec<Row>> {
+        let fields = r#"<t:FieldURI FieldURI="folder:ParentFolderId"/><t:FieldURI FieldURI="folder:FolderClass"/><t:ExtendedFieldURI PropertyTag="0x10F4" PropertyType="Boolean"/>"#;
+        let body = format!(
+            r#"<m:FindFolder Traversal="Deep"><m:FolderShape><t:BaseShape>Default</t:BaseShape><t:AdditionalProperties>{fields}</t:AdditionalProperties></m:FolderShape><m:ParentFolderIds>{}</m:ParentFolderIds></m:FindFolder>"#,
+            distinguished("msgfolderroot")
+        );
+        Ok(rows(&parse(&self.call("FindFolder", &body).await?)?))
+    }
+
+    async fn find_items(&self, parent: &str, limit: u32, query: Option<&str>) -> Result<Vec<MessageSummary>> {
+        let query = query.map(|query| format!("<m:QueryString>{}</m:QueryString>", escape(query))).unwrap_or_default();
+        let body = format!(
+            r#"<m:FindItem Traversal="Shallow"><m:ItemShape>{}</m:ItemShape><m:IndexedPageItemView MaxEntriesReturned="{limit}" Offset="0" BasePoint="Beginning"/><m:SortOrder><t:FieldOrder Order="Descending"><t:FieldURI FieldURI="item:DateTimeReceived"/></t:FieldOrder></m:SortOrder><m:ParentFolderIds>{parent}</m:ParentFolderIds>{query}</m:FindItem>"#,
+            shape("IdOnly", &SUMMARY)
+        );
+        let text = self.call("FindItem", &body).await?;
+        Ok(listed(&parse(&text)?).filter_map(summary).collect())
+    }
+
+    async fn raw(&self, id: &str) -> Result<Vec<u8>> {
+        let body = format!(
+            "<m:GetItem><m:ItemShape><t:BaseShape>IdOnly</t:BaseShape><t:IncludeMimeContent>true</t:IncludeMimeContent></m:ItemShape><m:ItemIds>{}</m:ItemIds></m:GetItem>",
+            item(id, "")
+        );
+        let text = self.call("GetItem", &body).await?;
+        let doc = parse(&text)?;
+        let content = found(&doc, "MimeContent")
+            .next()
+            .and_then(|node| node.text())
+            .ok_or_else(|| other("the message is gone"))?;
+        let content: String = content.split_whitespace().collect();
+        STANDARD.decode(content).map_err(other)
+    }
+
+    async fn update_items(&self, ids: &[String], uri: &str, element: &str) -> Result<()> {
+        let changes: String = ids
+            .iter()
+            .map(|id| {
+                format!(
+                    "<t:ItemChange>{}<t:Updates>{}</t:Updates></t:ItemChange>",
+                    item(id, ""),
+                    set_field(uri, "Message", element)
+                )
+            })
+            .collect();
+        let body = format!(
+            r#"<m:UpdateItem MessageDisposition="SaveOnly" ConflictResolution="AlwaysOverwrite" SuppressReadReceipts="true"><m:ItemChanges>{changes}</m:ItemChanges></m:UpdateItem>"#
+        );
+        self.call("UpdateItem", &body).await.map(drop)
+    }
+
+    async fn move_items(&self, ids: &str, to: &str) -> Result<()> {
+        let body = format!("<m:MoveItem><m:ToFolderId>{to}</m:ToFolderId><m:ItemIds>{ids}</m:ItemIds></m:MoveItem>");
+        self.call("MoveItem", &body).await.map(drop)
+    }
+
+    async fn delete_items(&self, ids: &str, how: &str) -> Result<()> {
+        let body = format!(
+            r#"<m:DeleteItem DeleteType="{how}" SendMeetingCancellations="SendToAllAndSaveCopy" AffectedTaskOccurrences="AllOccurrences"><m:ItemIds>{ids}</m:ItemIds></m:DeleteItem>"#
+        );
+        self.call("DeleteItem", &body).await.map(drop)
+    }
+
+    // The new item's id; none when sent.
+    async fn create(&self, attributes: &str, folder: &str, items: &str) -> Result<String> {
+        let body = format!(
+            "<m:CreateItem {attributes}><m:SavedItemFolderId>{folder}</m:SavedItemFolderId><m:Items>{items}</m:Items></m:CreateItem>"
+        );
+        let text = self.call("CreateItem", &body).await?;
+        let doc = parse(&text)?;
+        let id = found(&doc, "ItemId").next().and_then(|id| id.attribute("Id"));
+        Ok(id.unwrap_or_default().to_string())
+    }
+
+    async fn create_folder(&self, parent: &str, kind: &str, class: &str, name: &str) -> Result<()> {
+        let body = format!(
+            "<m:CreateFolder><m:ParentFolderId>{parent}</m:ParentFolderId><m:Folders><t:{kind}><t:FolderClass>{class}</t:FolderClass><t:DisplayName>{}</t:DisplayName></t:{kind}></m:Folders></m:CreateFolder>",
+            escape(name)
+        );
+        self.call("CreateFolder", &body).await.map(drop)
+    }
+
+    async fn rename_folder(&self, id: &str, kind: &str, name: &str) -> Result<()> {
+        let body = format!(
+            r#"<m:UpdateFolder><m:FolderChanges><t:FolderChange>{}<t:Updates><t:SetFolderField><t:FieldURI FieldURI="folder:DisplayName"/><t:{kind}><t:DisplayName>{}</t:DisplayName></t:{kind}></t:SetFolderField></t:Updates></t:FolderChange></m:FolderChanges></m:UpdateFolder>"#,
+            folder(id),
+            escape(name)
+        );
+        self.call("UpdateFolder", &body).await.map(drop)
+    }
+
+    // Into Deleted Items, with the folders in it.
+    async fn delete_folder(&self, id: &str) -> Result<()> {
+        let body = format!(
+            r#"<m:DeleteFolder DeleteType="MoveToDeletedItems"><m:FolderIds>{}</m:FolderIds></m:DeleteFolder>"#,
+            folder(id)
+        );
+        self.call("DeleteFolder", &body).await.map(drop)
+    }
+}
+
+impl MailBackend for EwsBackend {
+    fn set_secret(&mut self, secret: String) {
+        self.secret = Some(secret);
+    }
+
+    async fn folders(&mut self) -> Result<Vec<Folder>> {
+        let root = self.roles().await?;
+        Ok(tree(&self.find_folders().await?, &root, &self.roles))
+    }
+
+    async fn messages(&mut self, folder_id: &str, limit: u32) -> Result<Vec<MessageSummary>> {
+        self.find_items(&folder(folder_id), limit, None).await
+    }
+
+    async fn body(&mut self, _: &str, id: &str) -> Result<MessageBody> {
+        mime::read_whole(&self.raw(id).await?)
+    }
+
+    async fn set_read(&mut self, _: &str, id: &str, read: bool) -> Result<()> {
+        self.update_items(&[id.to_string()], "message:IsRead", &format!("<t:IsRead>{read}</t:IsRead>")).await
+    }
+
+    async fn set_flagged(&mut self, _: &str, ids: &[String], flagged: bool) -> Result<()> {
+        let status = if flagged { "Flagged" } else { "NotFlagged" };
+        self.update_items(ids, "item:Flag", &format!("<t:Flag><t:FlagStatus>{status}</t:FlagStatus></t:Flag>")).await
+    }
+
+    async fn move_to(&mut self, _: &str, ids: &[String], to: &str) -> Result<()> {
+        self.move_items(&items(ids), &folder(to)).await
+    }
+
+    // Into Deleted Items; from there for good.
+    async fn delete(&mut self, folder_id: &str, ids: &[String]) -> Result<()> {
+        match self.role_id(FolderRole::Trash).await.is_ok_and(|trash| trash == folder_id) {
+            true => self.delete_items(&items(ids), "HardDelete").await,
+            false => self.move_items(&items(ids), &distinguished("deleteditems")).await,
+        }
+    }
+
+    // Attachments go by their place in the MIME, as `body` lists them.
+    async fn attachment(&mut self, _: &str, id: &str, part: &str) -> Result<Vec<u8>> {
+        let raw = self.raw(id).await?;
+        match part == sm_core::SOURCE {
+            true => Ok(raw),
+            false => mime::attachment(&raw, part).ok_or_else(|| other("the attachment is gone")),
+        }
+    }
+
+    async fn save_draft(&mut self, message: &Outgoing, files: &[NewAttachment]) -> Result<String> {
+        let (data, _) = sm_smtp::compose(message, files);
+        // Read and unsent (PidTagMessageFlags 1 | 8), so Exchange keeps it as a draft.
+        let flags = r#"<t:ExtendedProperty><t:ExtendedFieldURI PropertyTag="0x0E07" PropertyType="Integer"/><t:Value>9</t:Value></t:ExtendedProperty>"#;
+        let draft = format!("<t:Message>{}{flags}{}</t:Message>", mime_content(&data), bcc(message));
+        let id = self.create(r#"MessageDisposition="SaveOnly""#, &distinguished("drafts"), &draft).await?;
+        if let Some(old) = &message.draft {
+            self.delete_draft(old).await?;
+        }
+        Ok(id)
+    }
+
+    async fn delete_draft(&mut self, id: &str) -> Result<()> {
+        self.delete_items(&item(id, ""), "HardDelete").await
+    }
+
+    async fn change_folder(&mut self, change: &FolderChange) -> Result<()> {
+        match change {
+            FolderChange::Create { parent, name } => {
+                let parent = parent.as_deref().map_or_else(|| distinguished("msgfolderroot"), folder);
+                self.create_folder(&parent, "Folder", "IPF.Note", name).await
+            }
+            FolderChange::Rename { id, name } => self.rename_folder(id, "Folder", name).await,
+            FolderChange::Move { id, parent } => {
+                let to = parent.as_deref().map_or_else(|| distinguished("msgfolderroot"), folder);
+                let body = format!(
+                    "<m:MoveFolder><m:ToFolderId>{to}</m:ToFolderId><m:FolderIds>{}</m:FolderIds></m:MoveFolder>",
+                    folder(id)
+                );
+                self.call("MoveFolder", &body).await.map(drop)
+            }
+            FolderChange::Delete { id } => self.delete_folder(id).await,
+            FolderChange::Empty { id } => {
+                let body = format!(
+                    r#"<m:EmptyFolder DeleteType="HardDelete" DeleteSubFolders="false"><m:FolderIds>{}</m:FolderIds></m:EmptyFolder>"#,
+                    folder(id)
+                );
+                self.call("EmptyFolder", &body).await.map(drop)
+            }
+        }
+    }
+
+    // shortcut: the original is not marked answered or forwarded; set PidTagLastVerbExecuted if people miss it.
+    async fn send(&mut self, message: &Outgoing, files: &[NewAttachment]) -> Result<Option<String>> {
+        let mut files = files.to_vec();
+        if let Some(original) = message.original.as_ref().filter(|original| original.respond == Respond::Forward) {
+            let raw = self.raw(&original.id).await?;
+            for kept in &original.attachments {
+                let data = mime::attachment(&raw, &kept.id).ok_or_else(|| other("a forwarded file is gone"))?;
+                files.push(NewAttachment { name: kept.name.clone(), mime: kept.mime.clone(), data });
+            }
+        }
+        let (data, _) = sm_smtp::compose(message, &files);
+        let sent = format!("<t:Message>{}{}</t:Message>", mime_content(&data), bcc(message));
+        self.create(r#"MessageDisposition="SendAndSaveCopy""#, &distinguished("sentitems"), &sent).await?;
+        if let Some(old) = &message.draft {
+            self.delete_draft(old).await?;
+        }
+        Ok(None)
+    }
+
+    async fn search(&mut self, folder_id: &str, query: &str, limit: u32) -> Result<Vec<MessageSummary>> {
+        self.find_items(&folder(folder_id), limit, Some(&aqs(query))).await
+    }
+}
+
+impl CalendarBackend for EwsBackend {
+    fn set_secret(&mut self, secret: String) {
+        self.secret = Some(secret);
+    }
+
+    // The default calendar is among the folders, as are those people added.
+    async fn calendars(&mut self) -> Result<Vec<Calendar>> {
+        let rows = self.find_folders().await?;
+        let calendars = rows.into_iter().filter(|row| row.class.starts_with("IPF.Appointment"));
+        Ok(calendars.map(|row| Calendar { id: row.id, name: row.name, color: None, writable: true }).collect())
+    }
+
+    async fn events(&mut self, calendar: &str, start: i64, end: i64) -> Result<Vec<CalendarEvent>> {
+        let (from, to) = (ews_time(start, false), ews_time(end, false));
+        let body = format!(
+            r#"<m:FindItem Traversal="Shallow"><m:ItemShape><t:BaseShape>IdOnly</t:BaseShape></m:ItemShape><m:CalendarView MaxEntriesReturned="{MOST}" StartDate="{from}" EndDate="{to}"/><m:ParentFolderIds>{}</m:ParentFolderIds></m:FindItem>"#,
+            folder(calendar)
+        );
+        let text = self.call("FindItem", &body).await?;
+        let ids: Vec<String> = listed(&parse(&text)?).filter_map(|found| item_id(found).map(|(id, _)| id)).collect();
+        if ids.is_empty() {
+            return Ok(Vec::new());
+        }
+        // FindItem gives neither bodies nor attendees.
+        let fields: String = EVENT.iter().map(|uri| format!(r#"<t:FieldURI FieldURI="{uri}"/>"#)).collect();
+        let body = format!(
+            "<m:GetItem><m:ItemShape><t:BaseShape>IdOnly</t:BaseShape><t:BodyType>Text</t:BodyType><t:AdditionalProperties>{fields}</t:AdditionalProperties></m:ItemShape><m:ItemIds>{}</m:ItemIds></m:GetItem>",
+            items(&ids)
+        );
+        let text = self.call("GetItem", &body).await?;
+        Ok(listed(&parse(&text)?).filter_map(|found| event(calendar, found)).collect())
+    }
+
+    async fn save_event(&mut self, before: Option<&CalendarEvent>, event: &CalendarEvent, series: bool) -> Result<()> {
+        let Some(before) = before else {
+            let fields: String = event_fields(None, event, true).into_iter().map(|(_, element)| element).collect();
+            let invite = if event.attendees.is_empty() { "SendToNone" } else { "SendToAllAndSaveCopy" };
+            let attributes = format!(r#"SendMeetingInvitations="{invite}""#);
+            let created = format!("<t:CalendarItem>{fields}</t:CalendarItem>");
+            return self.create(&attributes, &folder(&event.calendar), &created).await.map(drop);
+        };
+        let moved = before.calendar != event.calendar;
+        let whole = before.repeats() && (series || moved);
+        let target = match whole {
+            true => format!(r#"<t:RecurringMasterItemId OccurrenceId="{}"/>"#, escape(&before.id)),
+            false => item(&before.id, &before.version),
+        };
+        // shortcut: a whole series keeps its times; moving them needs the master's start and its Recurrence.
+        let sets: String = event_fields(Some(before), event, !whole)
+            .into_iter()
+            .map(|(uri, element)| set_field(uri, "CalendarItem", &element))
+            .collect();
+        if !sets.is_empty() {
+            let body = format!(
+                r#"<m:UpdateItem ConflictResolution="AutoResolve" SendMeetingInvitationsOrCancellations="SendToChangedAndSaveCopy">{}</m:UpdateItem>"#,
+                update(&target, &sets)
+            );
+            self.call("UpdateItem", &body).await?;
+        }
+        if !moved {
+            return Ok(());
+        }
+        // The change key changed with the update.
+        let target = if whole { target } else { item(&before.id, "") };
+        self.move_items(&target, &folder(&event.calendar)).await
+    }
+
+    async fn delete_event(&mut self, event: &CalendarEvent, series: bool) -> Result<()> {
+        let target = match series && event.repeats() {
+            true => format!(r#"<t:RecurringMasterItemId OccurrenceId="{}"/>"#, escape(&event.id)),
+            false => item(&event.id, ""),
+        };
+        self.delete_items(&target, "MoveToDeletedItems").await
+    }
+
+    // shortcut: colours are not kept; EWS has no calendar colour to write.
+    async fn save_calendar(&mut self, before: Option<&Calendar>, calendar: &Calendar) -> Result<()> {
+        match before {
+            None => {
+                self.create_folder(&distinguished("calendar"), "CalendarFolder", "IPF.Appointment", &calendar.name)
+                    .await
+            }
+            Some(before) if before.name != calendar.name => {
+                self.rename_folder(&before.id, "CalendarFolder", &calendar.name).await
+            }
+            Some(_) => Ok(()),
+        }
+    }
+
+    async fn delete_calendar(&mut self, calendar: &Calendar) -> Result<()> {
+        self.delete_folder(&calendar.id).await
+    }
+
+    // shortcut: the app mails the answer; Exchange already put the invitation in the calendar as tentative.
+    // AcceptItem / DeclineItem on the meeting request would also set the answer there.
+    async fn answer_invitation(&mut self, _: &str, _: Option<Reply>, _: &Mailbox) -> Result<bool> {
+        Ok(true)
+    }
+}
+
+impl ContactBackend for EwsBackend {
+    fn set_secret(&mut self, secret: String) {
+        self.secret = Some(secret);
+    }
+
+    // shortcut: the default contacts folder only, read-only (save and delete stay default); CreateItem and
+    // UpdateItem with indexed EmailAddress fields when people want to edit them here.
+    async fn contacts(&mut self) -> Result<Vec<Contact>> {
+        let body = format!(
+            r#"<m:FindItem Traversal="Shallow"><m:ItemShape>{}</m:ItemShape><m:IndexedPageItemView MaxEntriesReturned="{MOST}" Offset="0" BasePoint="Beginning"/><m:ParentFolderIds>{}</m:ParentFolderIds></m:FindItem>"#,
+            shape("IdOnly", &CONTACT),
+            distinguished("contacts")
+        );
+        let text = self.call("FindItem", &body).await?;
+        let doc = parse(&text)?;
+        let mut contacts: Vec<Contact> =
+            listed(&doc).filter(|node| node.tag_name().name() == "Contact").filter_map(contact).collect();
+        contacts.sort_by_key(|contact| contact.name.to_lowercase());
+        Ok(contacts)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    const ENVELOPE: &str = r#"<s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/"><s:Body><m:X xmlns:m="http://schemas.microsoft.com/exchange/services/2006/messages" xmlns:t="http://schemas.microsoft.com/exchange/services/2006/types">BODY</m:X></s:Body></s:Envelope>"#;
+
+    fn wrapped(body: &str) -> String {
+        ENVELOPE.replace("BODY", body)
+    }
+
+    #[test]
+    fn finds_the_service() {
+        assert_eq!(EwsSettings::service_url("mail.example.com"), "https://mail.example.com/EWS/Exchange.asmx");
+        assert_eq!(EwsSettings::service_url("https://ex.org/ews/exchange.asmx/"), "https://ex.org/ews/exchange.asmx");
+    }
+
+    #[test]
+    fn escapes_what_xml_would_read() {
+        assert_eq!(escape(r#"Tom & "Jerry" <a@b.c> it's"#), "Tom &amp; &quot;Jerry&quot; &lt;a@b.c&gt; it&apos;s");
+        let request = envelope(&format!("<t:Subject>{}</t:Subject>", escape("a < b & c")));
+        let doc = Document::parse(&request).unwrap();
+        assert_eq!(found(&doc, "Subject").next().unwrap().text(), Some("a < b & c"));
+    }
+
+    #[test]
+    fn builds_the_folder_tree_without_hidden_or_other_folders() {
+        let text = wrapped(
+            r#"<m:RootFolder><t:Folders>
+            <t:Folder><t:FolderId Id="w"/><t:ParentFolderId Id="root"/><t:FolderClass>IPF.Note</t:FolderClass><t:DisplayName>Work</t:DisplayName></t:Folder>
+            <t:Folder><t:FolderId Id="i"/><t:ParentFolderId Id="root"/><t:FolderClass>IPF.Note</t:FolderClass><t:DisplayName>Inbox</t:DisplayName><t:TotalCount>5</t:TotalCount><t:UnreadCount>2</t:UnreadCount></t:Folder>
+            <t:Folder><t:FolderId Id="p"/><t:ParentFolderId Id="w"/><t:DisplayName>Plans</t:DisplayName></t:Folder>
+            <t:Folder><t:FolderId Id="h"/><t:ParentFolderId Id="root"/><t:FolderClass>IPF.Note</t:FolderClass><t:DisplayName>Sync</t:DisplayName><t:ExtendedProperty><t:ExtendedFieldURI PropertyTag="0x10f4" PropertyType="Boolean"/><t:Value>true</t:Value></t:ExtendedProperty></t:Folder>
+            <t:CalendarFolder><t:FolderId Id="c"/><t:ParentFolderId Id="root"/><t:FolderClass>IPF.Appointment</t:FolderClass><t:DisplayName>Calendar</t:DisplayName></t:CalendarFolder>
+            </t:Folders></m:RootFolder>"#,
+        );
+        let roles = HashMap::from([(FolderRole::Inbox, "i".to_string())]);
+        let folders = tree(&rows(&parse(&text).unwrap()), "root", &roles);
+        let names: Vec<&str> = folders.iter().map(|folder| folder.name.as_str()).collect();
+        assert_eq!(names, ["Inbox", "Work"]);
+        assert_eq!((folders[0].role, folders[0].unread, folders[0].total), (Some(FolderRole::Inbox), 2, 5));
+        assert_eq!(folders[1].children[0].id, "p");
+    }
+
+    #[test]
+    fn reads_a_message_row() {
+        let text = wrapped(
+            r#"<m:RootFolder><t:Items><t:Message><t:ItemId Id="m1" ChangeKey="k"/><t:Subject>Plan &amp; more</t:Subject>
+            <t:DateTimeReceived>2026-12-22T10:00:00Z</t:DateTimeReceived><t:HasAttachments>true</t:HasAttachments>
+            <t:Categories><t:String>Work</t:String></t:Categories><t:Preview>The
+            plan.</t:Preview><t:ConversationId Id="c1"/><t:Flag><t:FlagStatus>Flagged</t:FlagStatus></t:Flag>
+            <t:IsRead>false</t:IsRead><t:From><t:Mailbox><t:Name>Ada</t:Name><t:EmailAddress>Ada@Example.com</t:EmailAddress></t:Mailbox></t:From>
+            </t:Message></t:Items></m:RootFolder>"#,
+        );
+        let doc = parse(&text).unwrap();
+        let row = listed(&doc).find_map(summary).unwrap();
+        assert_eq!((row.id.as_str(), row.subject.as_str(), row.from.as_str()), ("m1", "Plan & more", "Ada"));
+        assert_eq!(
+            (row.from_address.as_str(), row.preview.as_str(), row.thread.as_str()),
+            ("ada@example.com", "The plan.", "c1")
+        );
+        assert_eq!((row.unread, row.flagged, row.attachments, row.date), (true, true, true, 1_797_933_600));
+        assert_eq!(row.categories, ["Work"]);
+    }
+
+    #[test]
+    fn names_the_refusal() {
+        let text = wrapped(
+            r#"<m:ResponseMessages><m:GetItemResponseMessage ResponseClass="Error"><m:MessageText>The item is gone.</m:MessageText><m:ResponseCode>ErrorItemNotFound</m:ResponseCode></m:GetItemResponseMessage></m:ResponseMessages>"#,
+        );
+        assert_eq!(refused(&parse(&text).unwrap()), Err(other("Exchange: The item is gone.")));
+        let conflict = text.replace("ErrorItemNotFound", "ErrorIrresolvableConflict");
+        assert_eq!(refused(&parse(&conflict).unwrap()), Err(changed_elsewhere()));
+    }
+
+    #[test]
+    fn turns_search_words_into_aqs() {
+        assert_eq!(
+            aqs(r#"plan from:ada has:attachment after:2026-12-01 "big deal""#),
+            r#""plan" AND "big deal" AND from:"ada" AND hasattachment:true AND received:>=2026-12-01"#
+        );
+    }
+
+    #[test]
+    fn writes_only_the_changed_event_fields() {
+        let before = CalendarEvent { title: "Plan".into(), start: 100, end: 200, ..CalendarEvent::default() };
+        let after = CalendarEvent { title: "Plan & do".into(), reminder: Some(15), ..before.clone() };
+        let fields = event_fields(Some(&before), &after, true);
+        let uris: Vec<&str> = fields.iter().map(|(uri, _)| *uri).collect();
+        assert_eq!(uris, ["item:Subject", "item:ReminderIsSet", "item:ReminderMinutesBeforeStart"]);
+        assert_eq!(fields[0].1, "<t:Subject>Plan &amp; do</t:Subject>");
+        let new: Vec<&str> = event_fields(None, &after, true).iter().map(|(uri, _)| *uri).collect();
+        assert!(new.contains(&"calendar:Start") && new.contains(&"calendar:End"));
+    }
+}

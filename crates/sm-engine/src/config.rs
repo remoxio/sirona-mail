@@ -14,6 +14,9 @@ pub struct AccountConfig {
     pub pop3: Option<Pop3Settings>,
     #[serde(default)]
     pub jmap: Option<JmapSettings>,
+    // Exchange Web Services: mail, calendar and contacts in one.
+    #[serde(default)]
+    pub ews: Option<EwsSettings>,
     pub caldav: Option<DavSettings>,
     pub carddav: Option<DavSettings>,
     pub oauth: Option<OAuthSettings>,
@@ -185,11 +188,14 @@ pub(crate) fn microsoft(account: &AccountConfig) -> bool {
 
 pub(crate) fn parse_accounts(text: &str) -> Result<Vec<AccountConfig>, String> {
     let accounts = toml::from_str::<AccountsFile>(text).map_err(|error| error.to_string())?.account;
-    let reads = |account: &AccountConfig| account.imap.is_some() || account.pop3.is_some() || account.jmap.is_some();
+    let reads = |account: &AccountConfig| {
+        account.imap.is_some() || account.pop3.is_some() || account.jmap.is_some() || account.ews.is_some()
+    };
     match accounts.iter().find(|account| !reads(account) && !microsoft(account)) {
-        Some(account) => {
-            Err(format!("{} needs imap, pop3 or jmap settings, or oauth with provider = \"microsoft\"", account.name))
-        }
+        Some(account) => Err(format!(
+            "{} needs imap, pop3, jmap or ews settings, or oauth with provider = \"microsoft\"",
+            account.name
+        )),
         None => Ok(accounts),
     }
 }

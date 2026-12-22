@@ -203,6 +203,10 @@
     "message": "Colour",
     "description": "The account's colour"
   },
+  "account.field.ews": {
+    "message": "Exchange server",
+    "description": "Field label: the Exchange Web Services address"
+  },
   "account.field.icon": {
     "message": "Icon",
     "description": "The account's icon"
@@ -282,6 +286,14 @@
   "account.hint.apple": {
     "message": "For calendars and contacts, when it differs from the iCloud Mail address.",
     "description": "Add or edit account dialog"
+  },
+  "account.hint.ews": {
+    "message": "Its address, e.g. mail.example.com; /EWS/Exchange.asmx is added. Exchange and grommunio serve the calendar and contacts too.",
+    "description": "Hint under the Exchange server field"
+  },
+  "account.hint.ews_username": {
+    "message": "Often DOMAIN\\name or the full address; empty means the address.",
+    "description": "Hint under the Exchange user name"
   },
   "account.hint.google": {
     "message": "Your Google app's, as README › Google sign-in tells. You sign in in the browser.",
@@ -446,6 +458,10 @@
   "account.problem.carddav": {
     "message": "Enter the contacts server's address, or leave Contacts off.",
     "description": "Add or edit account dialog"
+  },
+  "account.problem.ews_server": {
+    "message": "Enter the Exchange server's address.",
+    "description": "Shown when the Exchange address is missing"
   },
   "account.problem.google_app": {
     "message": "Google sign-in needs your app's client ID and secret (README › Google sign-in).",

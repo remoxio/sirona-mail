@@ -7890,6 +7890,7 @@ dependencies = [
  "sm-auth",
  "sm-core",
  "sm-dav",
+ "sm-ews",
  "sm-gmail",
  "sm-graph",
  "sm-imap",
@@ -7903,6 +7904,20 @@ dependencies = [
  "toml_edit 0.25.21+spec-1.1.0",
  "whoami",
  "zeroize",
+]
+
+[[package]]
+name = "sm-ews"
+version = "0.1.0"
+dependencies = [
+ "base64 0.22.1",
+ "chrono",
+ "reqwest",
+ "roxmltree 0.21.2",
+ "serde",
+ "sm-core",
+ "sm-smtp",
+ "tokio",
 ]
 
 [[package]]

@@ -152,6 +152,9 @@
   "account.field.colour": {
     "message": "Szín"
   },
+  "account.field.ews": {
+    "message": "Exchange-kiszolgáló"
+  },
   "account.field.icon": {
     "message": "Ikon"
   },
@@ -211,6 +214,12 @@
   },
   "account.hint.apple": {
     "message": "A naptárakhoz és névjegyekhez, ha eltér az iCloud Mail-címtől."
+  },
+  "account.hint.ews": {
+    "message": "A címe, pl. mail.example.com; az /EWS/Exchange.asmx hozzáadódik. Az Exchange és a grommunio a naptárat és a névjegyeket is adja."
+  },
+  "account.hint.ews_username": {
+    "message": "Gyakran TARTOMÁNY\\név vagy a teljes cím; üresen a cím."
   },
   "account.hint.google": {
     "message": "A saját Google-alkalmazásodé, ahogy a README › Google sign-in leírja. A böngészőben jelentkezel be."
@@ -334,6 +343,9 @@
   },
   "account.problem.carddav": {
     "message": "Add meg a névjegykiszolgáló címét, vagy hagyd kikapcsolva a Névjegyeket."
+  },
+  "account.problem.ews_server": {
+    "message": "Add meg az Exchange-kiszolgáló címét."
   },
   "account.problem.google_app": {
     "message": "A Google-bejelentkezéshez kell az alkalmazásod ügyfél-azonosítója és titkos kulcsa (README › Google sign-in)."

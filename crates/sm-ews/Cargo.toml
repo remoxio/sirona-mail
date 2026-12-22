@@ -1,0 +1,18 @@
+[package]
+name = "sm-ews"
+description = "Sirona Mail's Exchange Web Services backend: on-premises Exchange and grommunio"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+base64 = "0.22"
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls-native-roots"] }
+roxmltree = "0.21"
+serde = { version = "1", features = ["derive"] }
+sm-core.workspace = true
+sm-smtp.workspace = true
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["io-util", "macros", "rt"] }
