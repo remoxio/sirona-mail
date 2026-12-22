@@ -5,7 +5,7 @@ use gpui_kit::component::button::{Button, ButtonVariants};
 use gpui_kit::component::notification::Notification;
 use gpui_kit::component::{ActiveTheme, Icon, Sizable, WindowExt, h_flex, v_flex};
 use gpui_kit::*;
-use sm_core::Attachment;
+use sm_core::{Attachment, MessageSummary};
 use sm_engine::Command;
 
 use crate::MailWindow;
@@ -105,47 +105,107 @@ impl MailWindow {
     ) -> Div {
         let theme = cx.theme();
         let (border, muted, hover, radius) = (theme.border, theme.muted_foreground, theme.secondary, theme.radius);
-        h_flex().flex_wrap().gap_2().children(attachments.iter().enumerate().map(|(at, attachment)| {
-            let (opened, saved) = (attachment.clone(), attachment.clone());
-            let (open_key, save_key) = (key.clone(), key.clone());
-            h_flex()
-                .id(("attachment", at))
-                .max_w(px(280.))
-                .pl_2()
-                .pr_1()
-                .py_1()
-                .gap_2()
-                .rounded(radius)
-                .border_1()
-                .border_color(border)
-                .cursor_pointer()
-                .hover(|style| style.bg(hover))
-                .tooltip({
-                    let name: SharedString = attachment.name.clone().into();
-                    move |window, cx| gpui_kit::component::tooltip::Tooltip::new(name.clone()).build(window, cx)
-                })
-                .on_click(cx.listener(move |this, _, window, cx| {
-                    this.open_attachment(open_key.clone(), opened.clone(), window, cx);
-                }))
-                .child(Icon::new(icon_for(attachment)).text_color(muted))
-                .child(
-                    v_flex()
-                        .min_w_0()
-                        .child(div().text_sm().truncate().child(attachment.name.clone()))
-                        .child(div().text_xs().text_color(muted).child(size_text(attachment.size))),
-                )
-                .child(
-                    Button::new(("save-attachment", at))
-                        .ghost()
-                        .xsmall()
-                        .icon(IconName::Download)
-                        .tooltip("Save…")
-                        .on_click(cx.listener(move |this, _, window, cx| {
-                            cx.stop_propagation();
-                            this.save_attachment(save_key.clone(), saved.clone(), window, cx);
-                        })),
-                )
-        }))
+        let all = (attachments.len() > 1).then(|| {
+            let (key, attachments) = (key.clone(), attachments.to_vec());
+            Button::new("save-all").ghost().small().icon(IconName::Download).label("Save all…").on_click(
+                cx.listener(move |this, _, window, cx| this.save_all(key.clone(), attachments.clone(), window, cx)),
+            )
+        });
+        h_flex()
+            .flex_wrap()
+            .gap_2()
+            .children(attachments.iter().enumerate().map(|(at, attachment)| {
+                let (opened, saved) = (attachment.clone(), attachment.clone());
+                let (open_key, save_key) = (key.clone(), key.clone());
+                h_flex()
+                    .id(("attachment", at))
+                    .max_w(px(280.))
+                    .pl_2()
+                    .pr_1()
+                    .py_1()
+                    .gap_2()
+                    .rounded(radius)
+                    .border_1()
+                    .border_color(border)
+                    .cursor_pointer()
+                    .hover(|style| style.bg(hover))
+                    .tooltip({
+                        let name: SharedString = attachment.name.clone().into();
+                        move |window, cx| gpui_kit::component::tooltip::Tooltip::new(name.clone()).build(window, cx)
+                    })
+                    .on_click(cx.listener(move |this, _, window, cx| {
+                        this.open_attachment(open_key.clone(), opened.clone(), window, cx);
+                    }))
+                    .child(Icon::new(icon_for(attachment)).text_color(muted))
+                    .child(
+                        v_flex()
+                            .min_w_0()
+                            .child(div().text_sm().truncate().child(attachment.name.clone()))
+                            .child(div().text_xs().text_color(muted).child(size_text(attachment.size))),
+                    )
+                    .child(
+                        Button::new(("save-attachment", at))
+                            .ghost()
+                            .xsmall()
+                            .icon(IconName::Download)
+                            .tooltip("Save…")
+                            .on_click(cx.listener(move |this, _, window, cx| {
+                                cx.stop_propagation();
+                                this.save_attachment(save_key.clone(), saved.clone(), window, cx);
+                            })),
+                    )
+            }))
+            .children(all)
+    }
+
+    // Into one folder, each under a name not taken there.
+    fn save_all(
+        &mut self,
+        (account, folder, id): (usize, String, String),
+        attachments: Vec<Attachment>,
+        window: &mut Window,
+        cx: &mut Context<Self>,
+    ) {
+        let options =
+            PathPromptOptions { files: false, directories: true, multiple: false, prompt: Some("Save here".into()) };
+        let picked = cx.prompt_for_paths(options);
+        cx.spawn_in(window, async move |this, cx| {
+            let Ok(Ok(Some(mut dirs))) = picked.await else { return };
+            let Some(dir) = dirs.pop() else { return };
+            let _ = this.update(cx, |this, _| {
+                let mut taken = Vec::new();
+                for attachment in attachments {
+                    let name = sm_engine::safe_name(&attachment.name);
+                    let free = (1..).map(|n| dir.join(sm_core::import::numbered(&name, n)));
+                    let Some(target) = free.into_iter().find(|path| !path.exists() && !taken.contains(path)) else {
+                        continue;
+                    };
+                    taken.push(target.clone());
+                    this.wanted
+                        .insert((account, folder.clone(), id.clone(), attachment.id.clone()), Want::Save(target));
+                    this.engine.send(account, Command::Attachment(folder.clone(), id.clone(), attachment));
+                }
+            });
+        })
+        .detach();
+    }
+
+    // The message as received, as an .eml file.
+    pub fn save_message(
+        &mut self,
+        folder: String,
+        message: &MessageSummary,
+        window: &mut Window,
+        cx: &mut Context<Self>,
+    ) {
+        let subject = Some(message.subject.trim()).filter(|subject| !subject.is_empty()).unwrap_or("message");
+        let source = Attachment {
+            id: sm_core::SOURCE.into(),
+            name: format!("{}.eml", sm_engine::safe_name(subject)),
+            mime: "message/rfc822".into(),
+            size: 0,
+        };
+        self.save_attachment((self.selected.0, folder, message.id.clone()), source, window, cx);
     }
 
     // The message as received, opened as text.

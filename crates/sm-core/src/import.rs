@@ -28,9 +28,28 @@ pub fn messages(bytes: &[u8]) -> Vec<Vec<u8>> {
     found
 }
 
+// "report.pdf" as its `n`th copy beside the first: "report (2).pdf".
+pub fn numbered(name: &str, n: usize) -> String {
+    if n < 2 {
+        return name.to_string();
+    }
+    match name.rsplit_once('.').filter(|(stem, _)| !stem.is_empty()) {
+        Some((stem, kind)) => format!("{stem} ({n}).{kind}"),
+        None => format!("{name} ({n})"),
+    }
+}
+
 #[cfg(test)]
 mod tests {
-    use super::messages;
+    use super::{messages, numbered};
+
+    #[test]
+    fn numbers_copies_before_the_kind() {
+        assert_eq!(numbered("report.pdf", 1), "report.pdf");
+        assert_eq!(numbered("report.pdf", 2), "report (2).pdf");
+        assert_eq!(numbered(".profile", 3), ".profile (3)");
+        assert_eq!(numbered("notes", 2), "notes (2)");
+    }
 
     #[test]
     fn splits_an_mbox_and_keeps_an_eml_whole() {

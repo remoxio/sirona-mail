@@ -15,6 +15,7 @@ use std::time::{Duration, Instant};
 pub use account_file::{move_account, put_account, remove_account};
 pub use autoconfig::Found;
 pub use config::*;
+pub use files::safe_name;
 pub use profile::{Profile, STORE_FILE, knock, write_atomic};
 use serde::{Deserialize, Serialize};
 pub use share::{Unpacked, missing, pack, qr_svg, share_code, unpack};

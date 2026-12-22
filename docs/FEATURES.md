@@ -55,8 +55,8 @@ What other mail, calendar and contacts apps do, and where Sirona Mail stands. Th
 | Sender pictures (contacts, BIMI) | OL, AP, GM, SP | — | P3 |
 | Importance and read receipts | OL, TB, EM | Partly (read receipts: asked for from the composer, answered from a bar over the mail, each answer remembered; plain text, not RFC 8098 reports; importance not yet) | P3 |
 | Print a message | all | — | P2 |
-| Open and save `.eml`; drag mail out | OL, TB, AP, EM | — | P2 |
-| Attachments: preview, drag out, save all | OL, AP, TB, EM | Partly (open and save one) | P2 |
+| Open and save `.eml`; drag mail out | OL, TB, AP, EM | Partly (right-click › Save as .eml…; folder menu › Import mail… takes .eml files; dragging out not yet) | P2 |
+| Attachments: preview, drag out, save all | OL, AP, TB, EM | Partly (open, save one, Save all… into a folder; preview and dragging out not yet) | P2 |
 | Large files as cloud links (OneDrive, Nextcloud) | OL, TB, AP | — | P3 |
 | Message in its own window | OL, TB, AP, EM | — | P3 |
 | Import mbox / PST; export | TB, EM, OL | Partly (folder menu › Import mail… takes .eml and mbox files into an IMAP or Gmail folder as read; Outlook.com not yet: Graph files MIME uploads as drafts; PST and export not yet) | P3 |
