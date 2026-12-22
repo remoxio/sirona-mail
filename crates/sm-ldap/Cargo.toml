@@ -1,0 +1,12 @@
+[package]
+name = "sm-ldap"
+description = "Sirona Mail's company directory over LDAP"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+sm-core.workspace = true
+serde = { version = "1", features = ["derive"] }
+ldap3 = { version = "0.12", default-features = false, features = ["tls-rustls-ring"] }
+tokio.workspace = true

@@ -12,6 +12,7 @@ sm-core.workspace = true
 sm-dav.workspace = true
 sm-graph.workspace = true
 sm-gmail.workspace = true
+sm-ldap.workspace = true
 sm-imap.workspace = true
 sm-pop3.workspace = true
 sm-jmap.workspace = true

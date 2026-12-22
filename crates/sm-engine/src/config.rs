@@ -107,6 +107,8 @@ pub struct Settings {
     pub second_zone: Option<String>,
     // A language tag; the system's when none.
     pub language: Option<String>,
+    // The company directory; its password is the vault's DIRECTORY_SECRET.
+    pub directory: Option<sm_ldap::LdapSettings>,
 }
 
 impl Default for Settings {
@@ -131,6 +133,7 @@ impl Default for Settings {
             check_updates: true,
             second_zone: None,
             language: None,
+            directory: None,
         }
     }
 }

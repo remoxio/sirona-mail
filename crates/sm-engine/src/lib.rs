@@ -47,6 +47,8 @@ use tokio::task::JoinHandle;
 pub use vault::{KeyStore, MIN_PASSWORD, MasterError, Opened, SystemKeys, Vault};
 
 const LIMIT: u32 = 200;
+// The vault's name for the directory's password.
+pub const DIRECTORY_SECRET: &str = "directory";
 // Routers drop idle connections after a few minutes.
 const WATCH: Duration = Duration::from_secs(5 * 60);
 // Kept changes are tried again this often while the server cannot be reached.
@@ -491,6 +493,19 @@ impl Engine {
     }
 
     // The newest release's version and page, when it is newer than this one.
+    // People in the company directory; nothing when none is set.
+    pub fn search_directory(
+        &self,
+        settings: Option<sm_ldap::LdapSettings>,
+        password: Option<String>,
+        query: String,
+    ) -> tokio::task::JoinHandle<Result<Vec<Contact>, String>> {
+        self.runtime.spawn(async move {
+            let Some(settings) = settings.filter(|settings| !settings.url.is_empty()) else { return Ok(Vec::new()) };
+            sm_ldap::search(&settings, password.as_deref(), &query, 50).await.map_err(|error| error.to_string())
+        })
+    }
+
     pub fn newer_release(&self) -> tokio::task::JoinHandle<Option<(String, String)>> {
         self.runtime.spawn(async move {
             let url = sm_core::about::WEBSITE.replace("https://github.com/", "https://api.github.com/repos/");

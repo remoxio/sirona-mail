@@ -1,6 +1,6 @@
 [workspace]
 resolver = "3"
-members = ["crates/sm-core", "crates/sm-auth", "crates/sm-imap", "crates/sm-pop3", "crates/sm-jmap", "crates/sm-smtp", "crates/sm-dav", "crates/sm-graph", "crates/sm-gmail", "crates/sm-store", "crates/sm-html", "crates/sm-engine", "crates/sm-app"]
+members = ["crates/sm-core", "crates/sm-auth", "crates/sm-imap", "crates/sm-pop3", "crates/sm-jmap", "crates/sm-smtp", "crates/sm-dav", "crates/sm-graph", "crates/sm-gmail", "crates/sm-ldap", "crates/sm-store", "crates/sm-html", "crates/sm-engine", "crates/sm-app"]
 
 [workspace.package]
 version = "0.1.0"
@@ -17,6 +17,7 @@ sm-smtp = { path = "crates/sm-smtp" }
 sm-dav = { path = "crates/sm-dav" }
 sm-graph = { path = "crates/sm-graph" }
 sm-gmail = { path = "crates/sm-gmail" }
+sm-ldap = { path = "crates/sm-ldap" }
 sm-store = { path = "crates/sm-store" }
 sm-html = { path = "crates/sm-html" }
 sm-engine = { path = "crates/sm-engine" }
