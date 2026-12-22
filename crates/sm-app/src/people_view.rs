@@ -1,5 +1,6 @@
 use gpui_kit::assets::IconName;
 use gpui_kit::component::avatar::Avatar;
+use gpui_kit::component::button::{Button, ButtonVariants};
 use gpui_kit::component::scroll::Scrollbar;
 use gpui_kit::component::{ActiveTheme, Icon, Sizable, StyledExt, h_flex, v_flex, v_virtual_list};
 use gpui_kit::prelude::FluentBuilder;
@@ -147,6 +148,18 @@ impl MailWindow {
         let Some(contact) = found else {
             return v_flex().size_full().child(placeholder(IconName::User, "Select a contact", muted));
         };
+        let account = self.selected.0;
+        let (edited, deleted) = (contact.clone(), contact.clone());
+        let actions = h_flex()
+            .gap_1()
+            .child(Button::new("edit-contact").ghost().small().icon(IconName::Pencil).tooltip("Edit").on_click(
+                cx.listener(move |this, _, window, cx| {
+                    this.edit_contact(account, Some(edited.clone()), edited.clone(), window, cx)
+                }),
+            ))
+            .child(Button::new("delete-contact").ghost().small().icon(IconName::Trash).tooltip("Delete").on_click(
+                cx.listener(move |this, _, window, cx| this.ask_delete_contact(account, deleted.clone(), window, cx)),
+            ));
         let section = |title: &'static str, icon: IconName, values: &[String]| {
             v_flex().gap_1().child(div().text_xs().font_semibold().text_color(muted).child(title)).children(
                 values.iter().map(|value| {
@@ -159,14 +172,19 @@ impl MailWindow {
             .p_6()
             .gap_5()
             .child(
-                h_flex().gap_4().child(Avatar::new().name(contact.name.clone()).large()).child(
-                    v_flex()
-                        .min_w_0()
-                        .child(div().text_2xl().font_semibold().child(contact.name.clone()))
-                        .when(!contact.organization.is_empty(), |name| {
-                            name.child(div().text_sm().text_color(muted).child(contact.organization.clone()))
-                        }),
-                ),
+                h_flex()
+                    .gap_4()
+                    .child(Avatar::new().name(contact.name.clone()).large())
+                    .child(
+                        v_flex()
+                            .flex_1()
+                            .min_w_0()
+                            .child(div().text_2xl().font_semibold().child(contact.name.clone()))
+                            .when(!contact.organization.is_empty(), |name| {
+                                name.child(div().text_sm().text_color(muted).child(contact.organization.clone()))
+                            }),
+                    )
+                    .child(actions),
             )
             .child(div().h_px().flex_none().bg(cx.theme().border))
             .when(!contact.emails.is_empty(), |card| card.child(section("EMAIL", IconName::Mail, &contact.emails)))

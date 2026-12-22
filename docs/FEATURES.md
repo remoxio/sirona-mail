@@ -95,8 +95,8 @@ What other mail, calendar and contacts apps do, and where Sirona Mail stands. Th
 | Feature | Who has it | Ours | Priority |
 |---|---|---|---|
 | Contact list and card | all | Done | — |
-| Create, edit, delete contacts | all | — | P1 |
-| Add the sender to contacts from a mail | all | — | P1 |
+| Create, edit, delete contacts | all | Done (name, organization, addresses, phones; CardDAV rewrites only the changed lines, into the first address book when new; Graph writes changed phones as business phones; untested on real servers) | — |
+| Add the sender to contacts from a mail | all | Done (button beside Reply when the sender is no contact yet) | — |
 | Groups and mailing lists | all | — | P2 |
 | Photos | all | — | P2 |
 | Several address books, shown or hidden | all | — | P2 |

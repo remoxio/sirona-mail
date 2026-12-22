@@ -214,6 +214,11 @@ ALTER TABLE message ADD COLUMN thread TEXT NOT NULL DEFAULT '';
 PRAGMA user_version = 14;
 COMMIT;";
 
+const CONTACT_VERSIONS: &str = "BEGIN;
+ALTER TABLE contact ADD COLUMN version TEXT NOT NULL DEFAULT '';
+PRAGMA user_version = 15;
+COMMIT;";
+
 const REPEATS: [Repeat; 7] =
     [Repeat::Never, Repeat::Daily, Repeat::Weekdays, Repeat::Weekly, Repeat::Monthly, Repeat::Yearly, Repeat::Other];
 
@@ -410,6 +415,9 @@ impl Store {
         }
         if version < 14 {
             connection.execute_batch(THREADS)?;
+        }
+        if version < 15 {
+            connection.execute_batch(CONTACT_VERSIONS)?;
         }
         Ok(Self { connection: Mutex::new(connection) })
     }
@@ -811,8 +819,7 @@ impl Store {
         if !synced(&connection, account, "contacts")? {
             return Ok(None);
         }
-        let query =
-            "SELECT id, name, organization, emails, phones FROM contact WHERE account_id = ?1 ORDER BY position";
+        let query = "SELECT id, name, organization, emails, phones, version FROM contact WHERE account_id = ?1 ORDER BY position";
         let contacts = connection
             .prepare(query)?
             .query_map([account], |row| {
@@ -822,6 +829,7 @@ impl Store {
                     organization: row.get(2)?,
                     emails: lines(row.get(3)?),
                     phones: lines(row.get(4)?),
+                    version: row.get(5)?,
                 })
             })?
             .collect::<Result<Vec<_>>>()?;
@@ -835,8 +843,8 @@ impl Store {
         transaction.execute("DELETE FROM contact WHERE account_id = ?1", [account])?;
         {
             let mut insert = transaction.prepare(
-                "INSERT OR REPLACE INTO contact (account_id, id, position, name, organization, emails, phones)
-                 VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)",
+                "INSERT OR REPLACE INTO contact (account_id, id, position, name, organization, emails, phones, version)
+                 VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8)",
             )?;
             for (position, contact) in (0_i64..).zip(contacts) {
                 insert.execute(params![
@@ -846,7 +854,8 @@ impl Store {
                     contact.name,
                     contact.organization,
                     contact.emails.join("\n"),
-                    contact.phones.join("\n")
+                    contact.phones.join("\n"),
+                    contact.version
                 ])?;
             }
         }
@@ -1046,6 +1055,7 @@ mod tests {
             organization: String::new(),
             emails: vec!["n@x".into(), "nina@y".into()],
             phones: Vec::new(),
+            version: "\"e1\"".into(),
         };
         store.set_contacts("a@x", std::slice::from_ref(&nina)).unwrap();
         assert_eq!(store.contacts("a@x").unwrap(), Some(vec![nina]));

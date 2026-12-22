@@ -341,6 +341,7 @@ struct SampleBackend {
     flagged: Arc<Mutex<HashMap<u32, bool>>>,
     // Where a sample went; empty once deleted.
     moved: Arc<Mutex<HashMap<u32, String>>>,
+    people: Arc<Mutex<Vec<Contact>>>,
     // Saved events by id; none once deleted.
     edited: Arc<Mutex<HashMap<String, Option<CalendarEvent>>>>,
     // Added or changed calendars by id; none once deleted.
@@ -595,18 +596,38 @@ impl ContactBackend for SampleBackend {
     fn set_secret(&mut self, _: String) {}
 
     async fn contacts(&mut self) -> Result<Vec<Contact>> {
-        let some = |value: &str| (!value.is_empty()).then(|| value.to_string()).into_iter().collect();
-        Ok(PEOPLE
-            .iter()
-            .map(|&(name, organization, email, phone)| Contact {
-                id: name.into(),
-                name: name.into(),
-                organization: organization.into(),
-                emails: some(email),
-                phones: some(phone),
-            })
-            .collect())
+        let mut people = self.people.lock().unwrap().clone();
+        people.sort_by_key(|contact| contact.name.to_lowercase());
+        Ok(people)
     }
+
+    async fn save_contact(&mut self, before: Option<&Contact>, contact: &Contact) -> Result<()> {
+        let mut people = self.people.lock().unwrap();
+        let id = before.map_or_else(|| format!("new-{}", people.len()), |before| before.id.clone());
+        people.retain(|person| person.id != id);
+        people.push(Contact { id, ..contact.clone() });
+        Ok(())
+    }
+
+    async fn delete_contact(&mut self, contact: &Contact) -> Result<()> {
+        self.people.lock().unwrap().retain(|person| person.id != contact.id);
+        Ok(())
+    }
+}
+
+fn people() -> Vec<Contact> {
+    let some = |value: &str| (!value.is_empty()).then(|| value.to_string()).into_iter().collect();
+    PEOPLE
+        .iter()
+        .map(|&(name, organization, email, phone)| Contact {
+            id: name.into(),
+            name: name.into(),
+            organization: organization.into(),
+            emails: some(email),
+            phones: some(phone),
+            version: String::new(),
+        })
+        .collect()
 }
 
 pub fn start(engine: &mut Engine) -> Vec<Account> {
@@ -625,6 +646,7 @@ pub fn start(engine: &mut Engine) -> Vec<Account> {
                 read: Arc::default(),
                 flagged: Arc::default(),
                 moved: Arc::new(Mutex::new(moved)),
+                people: Arc::new(Mutex::new(people())),
                 edited: Arc::default(),
                 calendars: Arc::default(),
             };

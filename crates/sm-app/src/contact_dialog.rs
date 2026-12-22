@@ -1,0 +1,198 @@
+use gpui_kit::component::button::{Button, ButtonVariants};
+use gpui_kit::component::input::{Input, InputState, Textarea, TextareaState};
+use gpui_kit::component::{ActiveTheme, h_flex, v_flex};
+use gpui_kit::*;
+use gpui_look::dialogs::window as dialog_window;
+use gpui_look::dialogs::{Role, responses};
+use sm_core::Contact;
+use sm_engine::Command;
+
+use crate::MailWindow;
+
+const LABEL: f32 = 100.;
+
+impl MailWindow {
+    // `before` as read edits it; otherwise a new contact starts from `start`.
+    pub fn edit_contact(
+        &mut self,
+        account: usize,
+        before: Option<Contact>,
+        start: Contact,
+        parent: &mut Window,
+        cx: &mut Context<Self>,
+    ) {
+        let title = if before.is_some() { "Edit contact" } else { "New contact" };
+        let (mail, address) = (cx.weak_entity(), self.address(account));
+        let build = move |_, window: &mut Window, cx: &mut App| {
+            cx.new(|cx| ContactDialog::new(mail, address, before, start, window, cx))
+        };
+        let save = |view: &Entity<ContactDialog>, window: &mut Window, cx: &mut App| {
+            view.update(cx, |this, cx| this.save(window, cx));
+            false
+        };
+        dialog_window::show(title.into(), size(px(460.), px(420.)), parent, cx, build, save);
+    }
+
+    pub fn ask_delete_contact(
+        &mut self,
+        account: usize,
+        contact: Contact,
+        parent: &mut Window,
+        cx: &mut Context<Self>,
+    ) {
+        let (mail, address) = (cx.weak_entity(), self.address(account));
+        let title = format!("Delete {}?", contact.name);
+        let text = "The contact is deleted from the account's address book.".to_string();
+        dialog_window::question(title, text, "Delete".into(), true, parent, cx, move |_, cx| {
+            let contact = contact.clone();
+            let _ = mail.update(cx, |mail, _| mail.send_to(&address, Command::DeleteContact(contact)));
+        });
+    }
+}
+
+pub struct ContactDialog {
+    mail: WeakEntity<MailWindow>,
+    address: String,
+    before: Option<Contact>,
+    name: Entity<InputState>,
+    organization: Entity<InputState>,
+    emails: Entity<TextareaState>,
+    phones: Entity<TextareaState>,
+    problem: Option<SharedString>,
+}
+
+// One per line, blanks dropped.
+fn lines(text: &str) -> Vec<String> {
+    text.lines().map(str::trim).filter(|line| !line.is_empty()).map(str::to_string).collect()
+}
+
+impl ContactDialog {
+    fn new(
+        mail: WeakEntity<MailWindow>,
+        address: String,
+        before: Option<Contact>,
+        start: Contact,
+        window: &mut Window,
+        cx: &mut Context<Self>,
+    ) -> Self {
+        let shown = before.clone().unwrap_or(start);
+        let input = |value: &str, window: &mut Window, cx: &mut Context<Self>| {
+            let value = value.to_string();
+            cx.new(|cx| InputState::new(window, cx).default_value(value))
+        };
+        let area = |values: &[String], window: &mut Window, cx: &mut Context<Self>| {
+            let value = values.join("\n");
+            cx.new(|cx| TextareaState::new(window, cx).default_value(value))
+        };
+        let name = input(&shown.name, window, cx);
+        name.update(cx, |name, cx| name.focus(window, cx));
+        Self {
+            mail,
+            address,
+            before,
+            organization: input(&shown.organization, window, cx),
+            emails: area(&shown.emails, window, cx),
+            phones: area(&shown.phones, window, cx),
+            name,
+            problem: None,
+        }
+    }
+
+    fn save(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        let emails = lines(&self.emails.read(cx).value());
+        let contact = Contact {
+            name: self.name.read(cx).value().trim().to_string(),
+            organization: self.organization.read(cx).value().trim().to_string(),
+            phones: lines(&self.phones.read(cx).value()),
+            ..self.before.clone().unwrap_or_default()
+        };
+        let contact = Contact {
+            name: if contact.name.is_empty() { emails.first().cloned().unwrap_or_default() } else { contact.name },
+            emails,
+            ..contact
+        };
+        self.problem = match () {
+            _ if contact.name.is_empty() && contact.phones.is_empty() => Some("Write a name or an address.".into()),
+            _ => contact
+                .emails
+                .iter()
+                .find(|email| !email.contains('@'))
+                .map(|email| format!("“{email}” is not an address.").into()),
+        };
+        if self.problem.is_some() {
+            return cx.notify();
+        }
+        if self.before.as_ref() != Some(&contact) {
+            let command = Command::SaveContact(self.before.clone(), contact);
+            if self.mail.update(cx, |mail, _| mail.send_to(&self.address, command)).is_err() {
+                self.problem = Some("The main window is closed.".into());
+                return cx.notify();
+            }
+        }
+        dialog_window::close(window, cx);
+    }
+}
+
+fn row(label: &'static str, content: impl IntoElement) -> Div {
+    h_flex().gap_3().child(div().w(px(LABEL)).flex_none().child(label)).child(div().flex_1().min_w_0().child(content))
+}
+
+fn area_row(label: &'static str, hint: &'static str, area: &Entity<TextareaState>, muted: Hsla) -> Div {
+    h_flex()
+        .items_start()
+        .gap_3()
+        .child(
+            v_flex().w(px(LABEL)).flex_none().pt_1().child(label).child(div().text_xs().text_color(muted).child(hint)),
+        )
+        .child(div().flex_1().min_w_0().h(px(72.)).child(Textarea::new(area).h_full()))
+}
+
+impl Render for ContactDialog {
+    fn render(&mut self, _: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
+        let muted = cx.theme().muted_foreground;
+        v_flex()
+            .size_full()
+            .p_4()
+            .gap_3()
+            .text_sm()
+            .child(row("Name", Input::new(&self.name)))
+            .child(row("Organization", Input::new(&self.organization)))
+            .child(area_row("Email", "one per line", &self.emails, muted))
+            .child(area_row("Phone", "one per line", &self.phones, muted))
+            .children(
+                self.problem
+                    .clone()
+                    .map(|problem| row("", div().text_color(cx.theme().danger).whitespace_normal().child(problem))),
+            )
+            .child(div().flex_1())
+            .child(responses(
+                cx,
+                [
+                    (
+                        Role::Main,
+                        Button::new("contact-save")
+                            .primary()
+                            .label("Save")
+                            .min_w(px(80.))
+                            .on_click(cx.listener(|this, _, window, cx| this.save(window, cx))),
+                    ),
+                    (
+                        Role::Dismiss,
+                        Button::new("contact-cancel")
+                            .outline()
+                            .label("Cancel")
+                            .min_w(px(80.))
+                            .on_click(|_, window, cx| dialog_window::close(window, cx)),
+                    ),
+                ],
+            ))
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    #[test]
+    fn takes_one_value_per_line() {
+        assert_eq!(super::lines(" a@x \n\n b@y\n"), ["a@x", "b@y"]);
+    }
+}

@@ -317,13 +317,16 @@ pub fn meeting_link<'a>(texts: impl IntoIterator<Item = &'a str>) -> Option<Stri
     })
 }
 
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, Default, PartialEq)]
 pub struct Contact {
+    // A CardDAV card's address or a Graph contact's id; empty for a new one.
     pub id: String,
     pub name: String,
     pub organization: String,
     pub emails: Vec<String>,
     pub phones: Vec<String>,
+    // The ETag a change must match; empty when unknown.
+    pub version: String,
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -476,6 +479,15 @@ pub trait CalendarBackend: Send {
 pub trait ContactBackend: Send {
     fn set_secret(&mut self, secret: String);
     fn contacts(&mut self) -> impl Future<Output = Result<Vec<Contact>>> + Send;
+    // `before` as read, so only what changed is written; none adds the contact.
+    fn save_contact(&mut self, before: Option<&Contact>, contact: &Contact) -> impl Future<Output = Result<()>> + Send {
+        let _ = (before, contact);
+        async { Err(Error::Other("contacts can't be changed here".into())) }
+    }
+    fn delete_contact(&mut self, contact: &Contact) -> impl Future<Output = Result<()>> + Send {
+        let _ = contact;
+        async { Err(Error::Other("contacts can't be changed here".into())) }
+    }
 }
 
 #[cfg(test)]

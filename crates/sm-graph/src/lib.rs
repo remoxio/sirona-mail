@@ -296,6 +296,8 @@ struct GraphContact {
     #[serde(default)]
     home_phones: Vec<String>,
     mobile_phone: Option<String>,
+    #[serde(rename = "@odata.etag", default)]
+    etag: String,
 }
 
 #[derive(Deserialize)]
@@ -536,7 +538,34 @@ fn contact(contact: GraphContact) -> Contact {
         organization: contact.company_name.unwrap_or_default(),
         emails,
         phones: phones.filter(|phone| !phone.trim().is_empty()).collect(),
+        version: contact.etag,
     }
+}
+
+// What changed since `before`; changed phones all become business phones.
+fn contact_changes(before: Option<&Contact>, contact: &Contact) -> Value {
+    let mut changes = serde_json::Map::new();
+    let name = contact.name.trim();
+    if before.is_none_or(|before| before.name != contact.name) {
+        let (given, family) = name.rsplit_once(' ').unwrap_or((name, ""));
+        changes.insert("displayName".into(), name.into());
+        changes.insert("givenName".into(), given.into());
+        changes.insert("surname".into(), family.into());
+    }
+    if before.is_none_or(|before| before.organization != contact.organization) {
+        changes.insert("companyName".into(), contact.organization.trim().into());
+    }
+    if before.is_none_or(|before| before.emails != contact.emails) {
+        let emails: Vec<Value> =
+            contact.emails.iter().map(|email| serde_json::json!({ "address": email, "name": name })).collect();
+        changes.insert("emailAddresses".into(), emails.into());
+    }
+    if before.is_none_or(|before| before.phones != contact.phones) {
+        changes.insert("businessPhones".into(), contact.phones.clone().into());
+        changes.insert("homePhones".into(), Vec::<String>::new().into());
+        changes.insert("mobilePhone".into(), Value::Null);
+    }
+    Value::Object(changes)
 }
 
 fn sort(folders: &mut [Folder]) {
@@ -1247,6 +1276,28 @@ impl ContactBackend for GraphBackend {
         contacts.sort_by_key(|contact| contact.name.to_lowercase());
         Ok(contacts)
     }
+
+    async fn save_contact(&mut self, before: Option<&Contact>, contact: &Contact) -> Result<()> {
+        let body = contact_changes(before, contact);
+        let Some(before) = before.filter(|before| !before.id.is_empty()) else {
+            return self.post(&["me", "contacts"], body.to_string()).await.map(drop);
+        };
+        if body.as_object().is_some_and(serde_json::Map::is_empty) {
+            return Ok(());
+        }
+        let (url, body) = (self.url(&["me", "contacts", &before.id], &[])?, body.to_string());
+        self.call(|| {
+            let request = self.request(Method::PATCH, url.clone())?.header(CONTENT_TYPE, "application/json");
+            Ok(guarded(request, &before.version).body(body.clone()))
+        })
+        .await
+        .map(drop)
+    }
+
+    async fn delete_contact(&mut self, contact: &Contact) -> Result<()> {
+        let url = self.url(&["me", "contacts", &contact.id], &[])?;
+        self.call(|| Ok(guarded(self.request(Method::DELETE, url.clone())?, &contact.version))).await.map(drop)
+    }
 }
 
 #[cfg(test)]
@@ -1270,6 +1321,22 @@ mod tests {
         // Midnight as given, and midnight in Budapest given in UTC: both the 3rd.
         assert_eq!(day("2026-12-03T00:00:00.0000000"), Some(local("2026-12-03")));
         assert_eq!(day("2026-12-02T23:00:00.0000000"), Some(local("2026-12-03")));
+    }
+
+    #[test]
+    fn sends_only_the_changed_contact_fields() {
+        let before =
+            Contact {
+                id: "c1".into(), name: "Nina Kovács".into(), phones: vec!["+36 1".into()], ..Contact::default()
+            };
+        let after = Contact { name: "Nina K. Szabó".into(), emails: vec!["n@x.hu".into()], ..before.clone() };
+        let changes = contact_changes(Some(&before), &after);
+        let expected = serde_json::json!({
+            "displayName": "Nina K. Szabó", "givenName": "Nina K.", "surname": "Szabó",
+            "emailAddresses": [{ "address": "n@x.hu", "name": "Nina K. Szabó" }],
+        });
+        assert_eq!(changes, expected);
+        assert!(contact_changes(Some(&after), &after).as_object().unwrap().is_empty());
     }
 
     #[test]

@@ -14,6 +14,7 @@ mod badge;
 mod calendar_dialog;
 mod calendar_view;
 mod composer;
+mod contact_dialog;
 mod conversations;
 mod dates;
 mod event_dialog;
@@ -63,8 +64,8 @@ use gpui_kit::prelude::FluentBuilder;
 use gpui_kit::*;
 use gpui_look::dialogs::window::Main;
 use sm_core::{
-    Account, AutoReply, Calendar, CalendarEvent, Contact, Folder, FolderRole, Identity, MessageBody, MessageSummary,
-    Respond,
+    Account, AutoReply, Calendar, CalendarEvent, Contact, Folder, FolderRole, Identity, Mailbox, MessageBody,
+    MessageSummary, Respond,
 };
 use sm_engine::{
     AccountConfig, Appearance, Command, Engine, Event, Events, Opened, Profile, Settings, Sort, SystemKeys, Vault,
@@ -697,6 +698,12 @@ impl MailWindow {
                 self.attachment_ready((account, folder, id, part), file, window, cx)
             }
             Event::Sent(number, result) => self.sent(account, number, result, window, cx),
+            Event::ContactChanged(result) => {
+                if let Err(reason) = result {
+                    window.push_notification(Notification::error(format!("The contact was not changed: {reason}")), cx);
+                }
+                self.engine.send(account, Command::Contacts);
+            }
             Event::Contacts(contacts) => {
                 if matches!(status, Status::Connecting) {
                     *status = Status::Ready;
@@ -1447,7 +1454,17 @@ impl MailWindow {
                 .child(step("next-week", IconName::ChevronRight, "Next week", week + Days::new(7)))
                 .child(div().ml_2().text_sm().font_semibold().child(self.week_label())),
             View::People => {
-                bar.child(Button::new("new-contact").primary().small().icon(IconName::UserPlus).label("New contact"))
+                let account = self.selected.0;
+                bar.child(
+                    Button::new("new-contact")
+                        .primary()
+                        .small()
+                        .icon(IconName::UserPlus)
+                        .label("New contact")
+                        .on_click(cx.listener(move |this, _, window, cx| {
+                            this.edit_contact(account, None, Contact::default(), window, cx)
+                        })),
+                )
             }
             View::Mail => bar
                 .child(
@@ -2243,6 +2260,17 @@ impl MailWindow {
         .into_any_element()
     }
 
+    // The sender, when the account keeps contacts and they aren't one.
+    fn unknown_sender(&self, account: usize, body: Option<&MessageBody>) -> Option<Mailbox> {
+        let sender = body?.headers.from.first()?.clone();
+        let known = self.contacts.get(&account).is_some_and(|contacts| {
+            contacts
+                .iter()
+                .any(|contact| contact.emails.iter().any(|email| email.eq_ignore_ascii_case(&sender.address)))
+        });
+        (self.offers(account, View::People) && !known && !sender.address.is_empty()).then_some(sender)
+    }
+
     fn reading_pane(&self, window: &Window, cx: &mut Context<Self>) -> impl IntoElement {
         let content = self.message_view(cx);
         self.tabbed(content, window, cx)
@@ -2290,7 +2318,18 @@ impl MailWindow {
                         .map(|(id, icon, tip, respond)| {
                             self.respond_button(Button::new(id).ghost().small().icon(icon).tooltip(tip), respond, cx)
                         }),
-                    ),
+                    )
+                    .children(self.unknown_sender(account, body).map(|sender| {
+                        let start = Contact { name: sender.name, emails: vec![sender.address], ..Contact::default() };
+                        Button::new("add-sender")
+                            .ghost()
+                            .small()
+                            .icon(IconName::UserPlus)
+                            .tooltip("Add to contacts")
+                            .on_click(cx.listener(move |this, _, window, cx| {
+                                this.edit_contact(account, None, start.clone(), window, cx)
+                            }))
+                    })),
             )
             .children(
                 body.and_then(|body| body.invitation.as_deref())

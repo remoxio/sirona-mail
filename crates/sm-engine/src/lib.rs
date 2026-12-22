@@ -215,6 +215,9 @@ pub enum Command {
     // An invitation's text answered (none: a cancelled event taken out), as this address.
     AnswerInvitation(String, Option<Reply>, Mailbox),
     Contacts,
+    // The contact as read (none: a new one) and as it should be.
+    SaveContact(Option<Contact>, Contact),
+    DeleteContact(Contact),
     Search(String, String),
     // The query in each of these folders.
     SearchFolders(Vec<String>, String),
@@ -250,6 +253,7 @@ pub enum Event {
     // The invitation and answer; Ok(true) when the organizer is still to be told by mail.
     Answered(String, Option<Reply>, Result<bool, String>),
     Contacts(Vec<Contact>),
+    ContactChanged(Result<(), String>),
     Found(String, String, Vec<MessageSummary>),
     // The query and what each folder had.
     FoundIn(String, Vec<(String, MessageSummary)>),
@@ -336,7 +340,7 @@ impl Handle {
             | Command::DeleteCalendar(..)
             | Command::CheckFeed(..)
             | Command::AnswerInvitation(..) => self.calendar.as_ref(),
-            Command::Contacts => self.contacts.as_ref(),
+            Command::Contacts | Command::SaveContact(..) | Command::DeleteContact(_) => self.contacts.as_ref(),
             Command::Identities | Command::AutoReply | Command::SetAutoReply(_) => self.settings.as_ref(),
         }
     }
@@ -523,7 +527,8 @@ impl Engine {
                 | Command::CheckFeed(..)
                 | Command::AnswerInvitation(..)
         );
-        if !handle.mail && !calendar && !matches!(command, Command::Contacts | Command::Send(..)) {
+        let contacts = matches!(command, Command::Contacts | Command::SaveContact(..) | Command::DeleteContact(_));
+        if !handle.mail && !calendar && !contacts && !matches!(command, Command::Send(..)) {
             return;
         }
         if let (Command::Attachment(folder, id, attachment), Some(files), Some(address)) =
@@ -567,6 +572,7 @@ impl Engine {
                     | Command::SaveCalendar(..)
                     | Command::DeleteCalendar(..)
                     | Command::CheckFeed(..) => "this account's calendars are turned off.",
+                    Command::SaveContact(..) | Command::DeleteContact(_) => "this account's contacts are turned off.",
                     _ => "Automatic replies are set here only for Gmail.",
                 };
                 match answer(command, reason.into()) {
@@ -959,8 +965,18 @@ impl<B: ContactBackend + 'static> Worker for Contacts<B> {
     }
 
     async fn execute(&mut self, command: Command) -> sm_core::Result<Event> {
-        let Command::Contacts = command else { return Err(misrouted(command)) };
-        Ok(Event::Contacts(self.0.contacts().await?))
+        match command {
+            Command::Contacts => Ok(Event::Contacts(self.0.contacts().await?)),
+            Command::SaveContact(before, contact) => {
+                self.0.save_contact(before.as_ref(), &contact).await?;
+                Ok(Event::ContactChanged(Ok(())))
+            }
+            Command::DeleteContact(contact) => {
+                self.0.delete_contact(&contact).await?;
+                Ok(Event::ContactChanged(Ok(())))
+            }
+            command => Err(misrouted(command)),
+        }
     }
 }
 
@@ -1003,6 +1019,7 @@ fn answer(command: &Command, reason: String) -> Option<Event> {
             Some(Event::EventChanged(Err(reason)))
         }
         Command::CheckFeed(url) => Some(Event::FeedChecked(url.clone(), Err(reason))),
+        Command::SaveContact(..) | Command::DeleteContact(_) => Some(Event::ContactChanged(Err(reason))),
         Command::AnswerInvitation(text, answer, _) => Some(Event::Answered(text.clone(), *answer, Err(reason))),
         // The composer falls back to the account's address.
         Command::Identities => Some(Event::Identities(Vec::new())),
@@ -1037,6 +1054,8 @@ fn stored(store: &Store, address: &str, command: &Command) -> sm_store::Result<O
         Command::Contacts => store.contacts(address)?.map(Event::Contacts),
         Command::Search(..)
         | Command::SearchFolders(..)
+        | Command::SaveContact(..)
+        | Command::DeleteContact(_)
         | Command::SaveEvent(..)
         | Command::DeleteEvent(..)
         | Command::SaveCalendar(..)

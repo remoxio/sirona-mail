@@ -29,6 +29,7 @@ const BATCH: usize = 50;
 const OCCURRENCES: usize = 20_000;
 const XML: &str = "application/xml; charset=utf-8";
 const ICS: &str = "text/calendar; charset=utf-8";
+const VCF: &str = "text/vcard; charset=utf-8";
 // Google's CalDAV makes no calendars; its Calendar API does, under the same sign-in.
 const GOOGLE_DAV: &str = "apidata.googleusercontent.com";
 const GOOGLE_API: &str = "https://www.googleapis.com/calendar/v3/";
@@ -807,7 +808,7 @@ fn new_calendar(uid: &str) -> Result<ICalendar> {
     ICalendar::parse(&text).map_err(|_| other("the new event could not be written"))
 }
 
-fn contact(id: String, text: &str) -> Option<Contact> {
+fn contact(id: String, version: String, text: &str) -> Option<Contact> {
     let card = VCard::parse(text).ok()?;
     let values = |property: VCardProperty| -> Vec<String> {
         card.properties(&property)
@@ -840,7 +841,69 @@ fn contact(id: String, text: &str) -> Option<Contact> {
         .or_else(|| (!organization.is_empty()).then(|| organization.clone()))
         .or_else(|| emails.first().cloned())
         .or_else(|| phones.first().cloned())?;
-    Some(Contact { id, name, organization, emails, phones })
+    Some(Contact { id, name, organization, emails, phones, version })
+}
+
+fn card_text(value: &str) -> String {
+    value.trim().replace('\\', "\\\\").replace(',', "\\,").replace(';', "\\;").replace('\n', "\\n")
+}
+
+// The card lines of these properties; N puts the family name, the last word, first.
+fn card_lines(contact: &Contact, names: &[&str]) -> Vec<String> {
+    let name = contact.name.trim();
+    let n = match name.rsplit_once(' ') {
+        Some((given, family)) => format!("N:{};{};;;", card_text(family), card_text(given)),
+        None => format!("N:{};;;;", card_text(name)),
+    };
+    let mut lines = Vec::new();
+    for property in names {
+        match *property {
+            "FN" => lines.push(format!("FN:{}", card_text(name))),
+            "N" => lines.push(n.clone()),
+            "ORG" if !contact.organization.trim().is_empty() => {
+                lines.push(format!("ORG:{}", card_text(&contact.organization)))
+            }
+            "EMAIL" => {
+                lines.extend(contact.emails.iter().map(|email| format!("EMAIL;TYPE=INTERNET:{}", card_text(email))))
+            }
+            "TEL" => lines.extend(contact.phones.iter().map(|phone| format!("TEL:{}", card_text(phone)))),
+            _ => {}
+        }
+    }
+    lines
+}
+
+const CARD_PROPERTIES: [&str; 5] = ["FN", "N", "ORG", "EMAIL", "TEL"];
+
+fn new_card(uid: &str, contact: &Contact) -> String {
+    let lines = card_lines(contact, &CARD_PROPERTIES).join("\r\n");
+    format!("BEGIN:VCARD\r\nVERSION:3.0\r\nUID:{uid}\r\n{lines}\r\nEND:VCARD\r\n")
+}
+
+// The changed properties written anew; every other line stays as it was.
+fn rewrite_card(text: &str, before: &Contact, contact: &Contact) -> String {
+    let changed: Vec<&str> = CARD_PROPERTIES
+        .into_iter()
+        .filter(|property| match *property {
+            "FN" | "N" => before.name != contact.name,
+            "ORG" => before.organization != contact.organization,
+            "EMAIL" => before.emails != contact.emails,
+            _ => before.phones != contact.phones,
+        })
+        .collect();
+    let unfolded = text.replace("\r\n ", "").replace("\r\n\t", "").replace("\n ", "").replace("\n\t", "");
+    let name = |line: &str| {
+        let name = line.split([';', ':']).next().unwrap_or_default();
+        name.rsplit('.').next().unwrap_or_default().to_ascii_uppercase()
+    };
+    let mut lines: Vec<String> = unfolded
+        .lines()
+        .filter(|line| !line.is_empty() && name(line) != "END" && !changed.contains(&name(line).as_str()))
+        .map(str::to_string)
+        .collect();
+    lines.extend(card_lines(contact, &changed));
+    lines.push("END:VCARD".into());
+    lines.join("\r\n") + "\r\n"
 }
 
 impl DavBackend {
@@ -1128,26 +1191,44 @@ impl DavBackend {
         }
     }
 
-    async fn list_contacts(&mut self) -> Result<Vec<Contact>> {
+    async fn address_books(&mut self) -> Result<Vec<Url>> {
         let home = self.home(CARDDAV, "addressbook-home-set").await?;
         let props = xml("d:propfind", "<d:prop><d:resourcetype/></d:prop>");
         let (url, text) = self.dav("PROPFIND", home, "1", props).await?;
         let document = Document::parse(&text).map_err(other)?;
-        let books: Vec<Url> = responses(&document)
+        Ok(responses(&document)
             .filter(|(_, response)| is_collection(*response, CARDDAV, "addressbook"))
             .filter_map(|(href, _)| url.join(href).ok())
-            .collect();
+            .collect())
+    }
+
+    // A new contact goes into the first address book.
+    async fn write_contact(&mut self, before: Option<&Contact>, contact: &Contact) -> Result<()> {
+        let Some(before) = before.filter(|before| !before.id.is_empty()) else {
+            let book = self.address_books().await?.into_iter().next();
+            let book = book.ok_or_else(|| other("there is no address book to add the contact to"))?;
+            let uid = format!("{:016x}{:016x}", getrandom::u64().map_err(other)?, getrandom::u64().map_err(other)?);
+            let url = in_calendar(book.as_str(), &format!("{uid}.vcf"))?;
+            let headers = [(CONTENT_TYPE, VCF), (IF_NONE_MATCH, "*")];
+            return self.send("PUT", url, &headers, new_card(&uid, contact)).await.map(drop);
+        };
+        let url = Url::parse(&before.id).map_err(other)?;
+        let (_, text) = self.send("GET", url.clone(), &[], String::new()).await?;
+        let version = (!before.version.is_empty()).then_some((IF_MATCH, before.version.as_str()));
+        let headers: Vec<_> = [(CONTENT_TYPE, VCF)].into_iter().chain(version).collect();
+        self.send("PUT", url, &headers, rewrite_card(&text, before, contact)).await.map(drop)
+    }
+
+    async fn list_contacts(&mut self) -> Result<Vec<Contact>> {
         let mut contacts = Vec::new();
-        for book in books {
+        for book in self.address_books().await? {
             let props = xml("d:propfind", "<d:prop><d:getetag/></d:prop>");
             let (url, text) = self.dav("PROPFIND", book, "1", props).await?;
             for batch in members(&text)?.chunks(BATCH) {
                 let text = self.multiget(&url, "r:addressbook-multiget", "<r:address-data/>", batch).await?;
-                contacts.extend(
-                    data(&text, CARDDAV, "address-data")?.into_iter().filter_map(|(href, _, card)| {
-                        contact(url.join(&href).map_or(href, |url| url.to_string()), &card)
-                    }),
-                );
+                contacts.extend(data(&text, CARDDAV, "address-data")?.into_iter().filter_map(|(href, etag, card)| {
+                    contact(url.join(&href).map_or(href, |url| url.to_string()), etag, &card)
+                }));
             }
         }
         contacts.sort_by_key(|contact| contact.name.to_lowercase());
@@ -1258,6 +1339,22 @@ impl ContactBackend for DavBackend {
 
     async fn contacts(&mut self) -> Result<Vec<Contact>> {
         let result = self.list_contacts().await;
+        self.after(result)
+    }
+
+    async fn save_contact(&mut self, before: Option<&Contact>, contact: &Contact) -> Result<()> {
+        let result = self.write_contact(before, contact).await;
+        self.after(result)
+    }
+
+    async fn delete_contact(&mut self, contact: &Contact) -> Result<()> {
+        let url = Url::parse(&contact.id).map_err(other);
+        let version: Vec<_> =
+            (!contact.version.is_empty()).then_some((IF_MATCH, contact.version.as_str())).into_iter().collect();
+        let result = match url {
+            Ok(url) => self.send("DELETE", url, &version, String::new()).await.map(drop),
+            Err(error) => Err(error),
+        };
         self.after(result)
     }
 }
@@ -1672,16 +1769,44 @@ EMAIL;TYPE=INTERNET:nina@example.com\r\nTEL;TYPE=CELL:+36 30 123 4567\r\nEND:VCA
         let group = "BEGIN:VCARD\r\nVERSION:3.0\r\nFN:Family\r\nX-ADDRESSBOOKSERVER-KIND:group\r\nEND:VCARD\r\n";
         let unnamed = "BEGIN:VCARD\r\nVERSION:4.0\r\nTEL;VALUE=uri:tel:+1-555-0100\r\nEND:VCARD\r\n";
         assert_eq!(
-            contact("a".into(), person),
+            contact("a".into(), "e1".into(), person),
             Some(Contact {
                 id: "a".into(),
                 name: "Nina Kovács".into(),
                 organization: "Wide World Importers".into(),
                 emails: vec!["nina@example.com".into()],
                 phones: vec!["+36 30 123 4567".into()],
+                version: "e1".into(),
             })
         );
-        assert_eq!(contact("b".into(), group), None);
-        assert_eq!(contact("c".into(), unnamed).map(|contact| contact.name), Some("+1-555-0100".into()));
+        assert_eq!(contact("b".into(), String::new(), group), None);
+        let unnamed = contact("c".into(), String::new(), unnamed);
+        assert_eq!(unnamed.map(|contact| contact.name), Some("+1-555-0100".into()));
+    }
+
+    #[test]
+    fn writes_only_the_changed_parts_of_a_card() {
+        let card = "BEGIN:VCARD\r\nVERSION:3.0\r\nUID:n1\r\nN:Kovács;Nina;;;\r\nFN:Nina Kovács\r\n\
+item1.EMAIL;TYPE=INTERNET:nina@example.com\r\nTEL;TYPE=CELL:+36 30 123 4567\r\nNOTE:Met at the fair\r\n  in Vienna\r\nEND:VCARD\r\n";
+        let before = contact("a".into(), String::new(), card).unwrap();
+        let after = Contact {
+            name: "Nina K. Szabó".into(),
+            emails: vec!["nina@x.org".into(), "n@y.hu".into()],
+            ..before.clone()
+        };
+        let text = rewrite_card(card, &before, &after);
+        for kept in ["UID:n1", "TEL;TYPE=CELL:+36 30 123 4567", "NOTE:Met at the fair in Vienna"] {
+            assert!(text.contains(kept), "{text}");
+        }
+        for written in
+            ["FN:Nina K. Szabó", "N:Szabó;Nina K.;;;", "EMAIL;TYPE=INTERNET:nina@x.org", "EMAIL;TYPE=INTERNET:n@y.hu"]
+        {
+            assert!(text.contains(written), "{text}");
+        }
+        assert!(!text.contains("Kovács") && text.ends_with("END:VCARD\r\n"), "{text}");
+        let made = contact("b".into(), String::new(), &new_card("u2", &after)).unwrap();
+        assert_eq!(Contact { id: "a".into(), ..made }, Contact { organization: String::new(), ..after });
+        let odd = Contact { name: "A, B; C".into(), ..Contact::default() };
+        assert!(new_card("u3", &odd).contains("FN:A\\, B\\; C"));
     }
 }
