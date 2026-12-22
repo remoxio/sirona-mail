@@ -118,11 +118,19 @@ pub struct Settings {
     pub show_pictures: bool,
     // Mail drawn light while the app is dark.
     pub light_mail: bool,
+    pub conversations: bool,
 }
 
 impl Default for Settings {
     fn default() -> Self {
-        Self { appearance: Appearance::System, mark_read: true, read_after: 0, show_pictures: false, light_mail: false }
+        Self {
+            appearance: Appearance::System,
+            mark_read: true,
+            read_after: 0,
+            show_pictures: false,
+            light_mail: false,
+            conversations: true,
+        }
     }
 }
 

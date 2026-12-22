@@ -18,7 +18,8 @@ fn literal(text: &str) -> String {
 fn respond(tag: &str, command: &str) -> String {
     let ok = format!("{tag} OK done\r\n");
     // Ada's comes to me, with a file.
-    let ada = "Ada Weber <ada@example.com>\r\nTo: Me <ME@example.com>\r\nContent-Type: multipart/mixed; boundary=b1";
+    let ada = "Ada Weber <ada@example.com>\r\nTo: Me <ME@example.com>\r\nContent-Type: multipart/mixed; boundary=b1\r\n\
+               Message-ID: <m7@example.com>\r\nIn-Reply-To: <m2@example.com>\r\nReferences: <m1@example.com> <m2@example.com>";
     let headers = |from: &str, subject: &str, date: &str| {
         literal(&format!("From: {from}\r\nSubject: {subject}\r\nDate: {date}\r\n\r\n"))
     };
@@ -77,17 +78,18 @@ fn respond(tag: &str, command: &str) -> String {
         "NOOP" => format!("* 4 EXISTS\r\n* 1 EXPUNGE\r\n{ok}"),
         "CAPABILITY" => format!("* CAPABILITY IMAP4rev1 IDLE\r\n{ok}"),
         "CAPABILITY mover" => format!("* CAPABILITY IMAP4rev1 IDLE MOVE UIDPLUS\r\n{ok}"),
-        "FETCH 2:* (UID FLAGS INTERNALDATE BODY.PEEK[HEADER.FIELDS (FROM TO CC SUBJECT DATE CONTENT-TYPE)])" => {
+        "FETCH 2:* (UID FLAGS INTERNALDATE BODY.PEEK[HEADER.FIELDS (FROM TO CC SUBJECT DATE CONTENT-TYPE MESSAGE-ID IN-REPLY-TO REFERENCES)])" =>
+        {
             format!(
-                "* 2 FETCH (UID 7 FLAGS () INTERNALDATE \"01-Dec-2026 10:00:00 +0100\" BODY[HEADER.FIELDS (FROM TO CC SUBJECT DATE CONTENT-TYPE)] {})\r\n{ok}",
+                "* 2 FETCH (UID 7 FLAGS () INTERNALDATE \"01-Dec-2026 10:00:00 +0100\" BODY[HEADER.FIELDS (FROM TO CC SUBJECT DATE CONTENT-TYPE MESSAGE-ID IN-REPLY-TO REFERENCES)] {})\r\n{ok}",
                 headers(ada, "=?UTF-8?Q?Caf=C3=A9?=", "Tue, 01 Dec 2026 10:00:00 +0100"),
             )
         }
         "UID SEARCH TEXT \"nothing\"" => format!("* SEARCH\r\n{ok}"),
         "UID SEARCH CHARSET UTF-8 TEXT {5+}\r\nCafé TEXT \"see\"" => format!("* SEARCH 7 8\r\n{ok}"),
         fetch if fetch.starts_with("FETCH 1:*") || fetch.starts_with("UID FETCH 8,7 (UID FLAGS") => format!(
-            "* 1 FETCH (UID 8 FLAGS (\\Seen) INTERNALDATE \"30-Nov-2026 09:00:00 +0100\" BODY[HEADER.FIELDS (FROM TO CC SUBJECT DATE CONTENT-TYPE)] {})\r\n\
-             * 2 FETCH (UID 7 FLAGS () INTERNALDATE \"01-Dec-2026 10:00:00 +0100\" BODY[HEADER.FIELDS (FROM TO CC SUBJECT DATE CONTENT-TYPE)] {})\r\n{ok}",
+            "* 1 FETCH (UID 8 FLAGS (\\Seen) INTERNALDATE \"30-Nov-2026 09:00:00 +0100\" BODY[HEADER.FIELDS (FROM TO CC SUBJECT DATE CONTENT-TYPE MESSAGE-ID IN-REPLY-TO REFERENCES)] {})\r\n\
+             * 2 FETCH (UID 7 FLAGS () INTERNALDATE \"01-Dec-2026 10:00:00 +0100\" BODY[HEADER.FIELDS (FROM TO CC SUBJECT DATE CONTENT-TYPE MESSAGE-ID IN-REPLY-TO REFERENCES)] {})\r\n{ok}",
             headers("Build Server <ci@example.com>", "Build passed", "Mon, 30 Nov 2026 09:00:00 +0100"),
             headers(ada, "=?UTF-8?Q?Caf=C3=A9?=", "Tue, 01 Dec 2026 10:00:00 +0100"),
         ),
@@ -378,6 +380,7 @@ async fn asks_for_counts_at_once_and_downloads_only_text() {
     assert_eq!(summary, [("7", "Ada Weber", "Café", true), ("8", "Build Server", "Build passed", false)]);
     assert_eq!((messages[0].attachments, messages[0].to.as_slice()), (true, ["me@example.com".to_string()].as_slice()));
     assert!(!messages[1].attachments && messages[1].to.is_empty());
+    assert_eq!((messages[0].thread.as_str(), messages[1].thread.as_str()), ("m1@example.com", ""));
 
     let html = backend.body("INBOX", "7").await.unwrap();
     assert_eq!(html.text.trim(), "Café at 10, see you");

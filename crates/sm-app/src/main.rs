@@ -14,6 +14,7 @@ mod badge;
 mod calendar_dialog;
 mod calendar_view;
 mod composer;
+mod conversations;
 mod dates;
 mod event_dialog;
 mod folder_actions;
@@ -37,7 +38,7 @@ mod spelling;
 mod window_place;
 
 use std::borrow::Cow;
-use std::cell::RefCell;
+use std::cell::{Cell, RefCell};
 use std::collections::{HashMap, HashSet};
 use std::rc::Rc;
 use std::sync::Arc;
@@ -73,6 +74,14 @@ use list_changes::Motion;
 use mail_actions::Act;
 use session::{Place, View};
 
+// A conversation's head knows its members and whether it is open.
+#[derive(Clone, Copy)]
+enum Row<'a> {
+    Plain,
+    Head(&'a [&'a MessageSummary], bool),
+    Member,
+}
+
 enum Status {
     Connecting,
     SignIn(Option<String>),
@@ -107,6 +116,8 @@ struct MailWindow {
     changes: Option<list_changes::Changes>,
     // Last drawn row heights.
     heights: Rc<RefCell<HashMap<String, Pixels>>>,
+    // The row to scroll into view once drawn.
+    scroll_to: Cell<Option<String>>,
     bodies: HashMap<(usize, String, String), MessageBody>,
     wanted: HashMap<attachments_view::AttachmentKey, attachments_view::Want>,
     html: html_view::HtmlState,
@@ -402,6 +413,7 @@ impl MailWindow {
             messages: HashMap::new(),
             changes: None,
             heights: Rc::default(),
+            scroll_to: Cell::default(),
             bodies: HashMap::new(),
             wanted: HashMap::new(),
             html: html_view::HtmlState::default(),
@@ -814,6 +826,14 @@ impl MailWindow {
     }
 
     fn listed(&self) -> Option<Cow<'_, [MessageSummary]>> {
+        let list = self.filtered()?;
+        match self.settings.conversations {
+            true => Some(Cow::Owned(conversations::grouped(&list))),
+            false => Some(list),
+        }
+    }
+
+    fn filtered(&self) -> Option<Cow<'_, [MessageSummary]>> {
         let all = self.unfiltered()?;
         let account = self.selected.0;
         if self.filter == list_filter::Filter::All {
@@ -1652,14 +1672,14 @@ impl MailWindow {
             .border_color(border)
             .child(div().min_w_0().text_base().font_semibold().truncate().child(title))
             .child({
-                let (mail, chosen) = (cx.weak_entity(), self.filter);
+                let (mail, chosen, threads) = (cx.weak_entity(), self.filter, self.settings.conversations);
                 let button = Button::new("filter").ghost().small().icon(IconName::Funnel).tooltip("Filter");
                 let button = match chosen {
                     list_filter::Filter::All => button,
                     _ => button.label(list_filter::name(chosen)).selected(true),
                 };
                 button.dropdown_menu(move |menu, _, _| {
-                    list_filter::FILTERS.iter().fold(menu, |menu, &(filter, name)| {
+                    let menu = list_filter::FILTERS.iter().fold(menu, |menu, &(filter, name)| {
                         let mail = mail.clone();
                         menu.item(PopupMenuItem::new(name).checked(filter == chosen).on_click(move |_, _, cx| {
                             let _ = mail.update(cx, |mail, cx| {
@@ -1667,7 +1687,14 @@ impl MailWindow {
                                 cx.notify();
                             });
                         }))
-                    })
+                    });
+                    let mail = mail.clone();
+                    let item = PopupMenuItem::new("Show as conversations").checked(threads);
+                    menu.separator().item(item.on_click(move |_, window, cx| {
+                        let _ = mail.update(cx, |mail, cx| {
+                            mail.change_settings(window, cx, |settings| settings.conversations = !threads)
+                        });
+                    }))
                 })
             });
         let pane = v_flex().size_full().track_focus(&self.list_focus).key_context("MessageList").child(header);
@@ -1703,9 +1730,21 @@ impl MailWindow {
             Some((changes, progress)) => changes.show(key, motion, progress, element),
             None => element,
         };
+        let members = match self.settings.conversations {
+            true => conversations::members(&messages),
+            false => HashMap::new(),
+        };
+        let thread = |message: &MessageSummary| {
+            members.get(conversations::key(message)).filter(|members| members.len() > 1 && self.settings.conversations)
+        };
+        // A conversation stays under the heading of its newest message.
         let rows: Vec<_> = rows
             .into_iter()
-            .map(|(message, motion)| (dates::group_and_time(message.date, now), message, motion))
+            .map(|(message, motion)| {
+                let newest = thread(message).map_or(message.date, |members| members[0].date);
+                let group = dates::group_and_time(newest, now).0;
+                ((group, dates::group_and_time(message.date, now).1), message, motion)
+            })
             .collect();
         let (mut list, mut keys) = (v_flex(), Vec::new());
         for group in rows.chunk_by(|a, b| a.0.0 == b.0.0) {
@@ -1727,10 +1766,33 @@ impl MailWindow {
             keys.push(format!("group-{name}"));
             list = list.child(place(format!("group-{name}"), motion, heading.into_any_element()));
             for ((_, time), message, motion) in group {
-                let row = self.message_row(message, time.clone(), *motion == Motion::Leaves, cx).into_any_element();
+                let gone = *motion == Motion::Leaves;
+                let kind = match thread(message) {
+                    Some(members) => {
+                        let open = members.iter().any(|member| {
+                            self.message.as_ref() == Some(&member.id) || self.selection.contains(&member.id)
+                        });
+                        if members[0].id == message.id {
+                            let head = Row::Head(members, open);
+                            let row = self.message_row(message, time.clone(), gone, head, cx);
+                            let key = format!("thread-{}", conversations::key(message));
+                            keys.push(key.clone());
+                            list = list.child(place(key, *motion, row));
+                        }
+                        if !open {
+                            continue;
+                        }
+                        Row::Member
+                    }
+                    None => Row::Plain,
+                };
+                let row = self.message_row(message, time.clone(), gone, kind, cx);
                 keys.push(format!("row-{}", message.id));
                 list = list.child(place(format!("row-{}", message.id), *motion, row));
             }
+        }
+        if let Some(at) = self.scroll_to.take().and_then(|key| keys.iter().position(|shown| *shown == key)) {
+            self.list_scroll.scroll_to_item(at);
         }
         let heights = self.heights.clone();
         // Rows are the scroller's own children, so the keys can scroll one into view.
@@ -1747,65 +1809,96 @@ impl MailWindow {
     }
 
     // Gone rows are inert.
-    fn message_row(&self, message: &MessageSummary, time: String, gone: bool, cx: &mut Context<Self>) -> AnyElement {
+    fn message_row(
+        &self,
+        message: &MessageSummary,
+        time: String,
+        gone: bool,
+        kind: Row,
+        cx: &mut Context<Self>,
+    ) -> AnyElement {
         let theme = cx.theme();
         let (muted, unread, active, hover) =
             (theme.muted_foreground, theme.primary, theme.list_active, theme.list_hover);
         let folder = self.current().map(|folder| folder.id.clone()).unwrap_or_default();
         let picked = self.selection.contains(&message.id);
         let selected = match self.tab.checked_sub(1).and_then(|at| self.tabs.get(at)) {
+            _ if matches!(kind, Row::Head(..)) => false,
             Some(tab) => tab.folder == folder && tab.id == message.id,
             None => picked || (self.selection.is_empty() && self.message.as_ref() == Some(&message.id)),
         };
         let id = message.id.clone();
+        let (from, unread_row, flagged_row) = match kind {
+            Row::Head(members, _) => (
+                conversations::senders(members),
+                members.iter().any(|member| member.unread),
+                members.iter().any(|member| member.flagged),
+            ),
+            _ => (message.from.clone(), message.unread, message.flagged),
+        };
+        let indent = if matches!(kind, Row::Member) { 16. } else { 0. };
         // Two lines, Outlook's: an unread one a dot and a stronger subject.
         let text = theme.foreground;
-        let dot = div().absolute().left(px(7.)).top(px(14.)).size(px(6.)).rounded_full().bg(unread);
-        let row = v_flex()
-            .id(SharedString::from(format!("message-{id}")))
-            .relative()
-            .pl(px(if message.unread { 28. } else { 16. }))
-            .pr_4()
-            .py(px(9.))
-            .gap(px(3.))
-            .cursor_pointer()
-            .map(|item| if selected { item.bg(active) } else { item.hover(|style| style.bg(hover)) })
-            .when(message.unread, |item| item.child(dot))
-            .child(
-                h_flex()
-                    .justify_between()
-                    .gap_2()
-                    .child(
-                        div()
-                            .text_base()
-                            .truncate()
-                            .when(message.unread, |from| from.font_semibold())
-                            .child(message.from.clone()),
-                    )
-                    .child(
-                        h_flex()
-                            .flex_none()
-                            .gap_1()
-                            .when(message.flagged, |row| {
-                                row.child(Icon::new(IconName::Flag).xsmall().text_color(theme.danger))
-                            })
-                            .child(div().text_xs().text_color(muted).child(time)),
-                    ),
+        let dot = div().absolute().left(px(7. + indent)).top(px(14.)).size(px(6.)).rounded_full().bg(unread);
+        let row_id = match kind {
+            Row::Head(..) => format!("thread-{id}"),
+            _ => format!("message-{id}"),
+        };
+        let subject = h_flex()
+            .gap_1()
+            .min_w_0()
+            .when_some(
+                match kind {
+                    Row::Head(members, open) => Some((members.len(), open)),
+                    _ => None,
+                },
+                |line, (count, open)| {
+                    let chevron = if open { IconName::ChevronDown } else { IconName::ChevronRight };
+                    line.child(Icon::new(chevron).xsmall().text_color(muted))
+                        .child(div().flex_none().text_xs().text_color(muted).child(count.to_string()))
+                },
             )
             .child(
                 div()
                     .text_sm()
                     .truncate()
-                    .text_color(if message.unread || selected { text } else { muted })
+                    .text_color(if unread_row || selected { text } else { muted })
                     .child(message.subject.clone()),
             );
+        let row = v_flex()
+            .id(SharedString::from(row_id))
+            .relative()
+            .pl(px(indent + if unread_row { 28. } else { 16. }))
+            .pr_4()
+            .py(px(9.))
+            .gap(px(3.))
+            .cursor_pointer()
+            .map(|item| if selected { item.bg(active) } else { item.hover(|style| style.bg(hover)) })
+            .when(unread_row, |item| item.child(dot))
+            .child(
+                h_flex()
+                    .justify_between()
+                    .gap_2()
+                    .child(div().text_base().truncate().when(unread_row, |from| from.font_semibold()).child(from))
+                    .child(
+                        h_flex()
+                            .flex_none()
+                            .gap_1()
+                            .when(flagged_row, |row| {
+                                row.child(Icon::new(IconName::Flag).xsmall().text_color(theme.danger))
+                            })
+                            .child(div().text_xs().text_color(muted).child(time)),
+                    ),
+            )
+            .child(subject);
         if gone {
             return row.into_any_element();
         }
         // A picked row brings the other picked ones along.
-        let ids = match picked && self.tab == 0 && self.selection.len() > 1 {
-            true => self.selection.clone(),
-            false => vec![id.clone()],
+        let ids = match kind {
+            Row::Head(members, _) => members.iter().map(|member| member.id.clone()).collect(),
+            _ if picked && self.tab == 0 && self.selection.len() > 1 => self.selection.clone(),
+            _ => vec![id.clone()],
         };
         let flagged = ids.iter().all(|id| self.unfiltered().into_iter().flatten().any(|m| m.id == *id && m.flagged));
         let dragged = message_tabs::DraggedMessage { folder, message: message.clone(), ids };

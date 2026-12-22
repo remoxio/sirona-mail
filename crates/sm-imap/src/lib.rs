@@ -302,7 +302,16 @@ fn summary(fetch: &Fetch) -> Option<MessageSummary> {
             .filter_map(|address| address.address())
             .map(str::to_lowercase)
             .collect(),
+        thread: thread(&header).unwrap_or_default().to_string(),
     })
+}
+
+// The conversation's first message id.
+fn thread<'a>(header: &'a mail_parser::Message) -> Option<&'a str> {
+    let first = |value: &'a mail_parser::HeaderValue| {
+        value.as_text_list().and_then(|list| list.first()).map(|id| id.as_ref()).or(value.as_text())
+    };
+    first(header.references()).or_else(|| first(header.in_reply_to())).or(header.message_id())
 }
 
 fn quote(mailbox: &str) -> String {
@@ -467,7 +476,7 @@ fn parse_part(part: &str) -> Result<Vec<u32>> {
         .map_err(|_| other(format!("{part} is not a message part")))
 }
 
-const SUMMARY: &str = "(UID FLAGS INTERNALDATE BODY.PEEK[HEADER.FIELDS (FROM TO CC SUBJECT DATE CONTENT-TYPE)])";
+const SUMMARY: &str = "(UID FLAGS INTERNALDATE BODY.PEEK[HEADER.FIELDS (FROM TO CC SUBJECT DATE CONTENT-TYPE MESSAGE-ID IN-REPLY-TO REFERENCES)])";
 const REPLY_HEADERS: &str = "BODY.PEEK[HEADER.FIELDS (FROM REPLY-TO TO CC MESSAGE-ID REFERENCES)]";
 
 fn mailboxes(list: Option<&mail_parser::Address>) -> Vec<Mailbox> {

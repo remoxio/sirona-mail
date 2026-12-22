@@ -8,7 +8,7 @@ use gpui_look::dialogs::window::question;
 use sm_core::{FolderRole, MessageSummary};
 use sm_engine::Command;
 
-use crate::{MailWindow, dates, folder_tree, list_changes, message_tabs};
+use crate::{MailWindow, folder_tree, list_changes, message_tabs};
 
 const UNDO: Duration = Duration::from_secs(5);
 const QUITTING: Duration = Duration::from_secs(3);
@@ -437,11 +437,8 @@ impl MailWindow {
             }
             _ => 0,
         };
-        let now = chrono::Local::now();
-        let group = |message: &MessageSummary| dates::group_and_time(message.date, now).0;
-        let headings = list[..=next].chunk_by(|a, b| group(a) == group(b)).count();
         let (id, anchor) = (list[next].id.clone(), anchor.map(|anchor| list[anchor].id.clone()));
-        self.list_scroll.scroll_to_item(next + headings);
+        self.scroll_to.set(Some(format!("row-{id}")));
         match anchor.filter(|_| grow).and_then(|anchor| Some((range(&self.listed()?, &anchor, &id)?, anchor))) {
             Some((picked, anchor)) => {
                 (self.selection, self.anchor) = (picked, Some(anchor));

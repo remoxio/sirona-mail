@@ -181,7 +181,7 @@ async fn reads_messages_bodies_and_marks_them_read() {
             200,
             r#"{"value":[
                 {"id":"m1","subject":"Q4 roadmap","from":{"emailAddress":{"name":"Ada Weber","address":"ada@x"}},
-                 "receivedDateTime":"2026-12-02T09:30:00Z","bodyPreview":"Hi,\r\n  the draft","isRead":false},
+                 "receivedDateTime":"2026-12-02T09:30:00Z","bodyPreview":"Hi,\r\n  the draft","isRead":false,"conversationId":"c1"},
                 {"id":"m2","subject":null,"from":{"emailAddress":{"name":"","address":"build@x"}},
                  "receivedDateTime":"2026-12-01T08:00:00Z","isRead":true}]}"#,
         ),
@@ -233,6 +233,7 @@ async fn reads_messages_bodies_and_marks_them_read() {
             ("m2", "build@x", "", 1_796_112_000, "", false),
         ]
     );
+    assert_eq!((messages[0].thread.as_str(), messages[1].thread.as_str()), ("c1", ""));
     let html = graph.body("f-inbox", "m1").await.unwrap();
     assert_eq!(html.html.as_deref(), Some(r#"<p>Hi</p><img src="data:image/png;base64,iVBORw0K">"#));
     let listed: Vec<_> =

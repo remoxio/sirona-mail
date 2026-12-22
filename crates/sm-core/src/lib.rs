@@ -61,6 +61,8 @@ pub struct MessageSummary {
     pub attachments: bool,
     // To and Cc addresses, lowercase.
     pub to: Vec<String>,
+    // Shared by a conversation's messages; empty when unknown.
+    pub thread: String,
 }
 
 #[derive(Clone, Debug, Default, PartialEq)]

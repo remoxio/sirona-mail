@@ -209,6 +209,11 @@ DELETE FROM message_body;
 PRAGMA user_version = 12;
 COMMIT;";
 
+const THREADS: &str = "BEGIN;
+ALTER TABLE message ADD COLUMN thread TEXT NOT NULL DEFAULT '';
+PRAGMA user_version = 14;
+COMMIT;";
+
 const REPEATS: [Repeat; 7] =
     [Repeat::Never, Repeat::Daily, Repeat::Weekdays, Repeat::Weekly, Repeat::Monthly, Repeat::Yearly, Repeat::Other];
 
@@ -403,6 +408,9 @@ impl Store {
         if version < 13 {
             connection.execute_batch(LIST_DETAILS)?;
         }
+        if version < 14 {
+            connection.execute_batch(THREADS)?;
+        }
         Ok(Self { connection: Mutex::new(connection) })
     }
 
@@ -479,7 +487,8 @@ impl Store {
         if !synced(&connection, account, &format!("messages:{folder}"))? {
             return Ok(None);
         }
-        let query = "SELECT id, sender, subject, date, preview, unread, flagged, attachments, recipients FROM message
+        let query =
+            "SELECT id, sender, subject, date, preview, unread, flagged, attachments, recipients, thread FROM message
                      WHERE account_id = ?1 AND folder = ?2 ORDER BY date DESC, rowid";
         let messages = connection
             .prepare(query)?
@@ -494,6 +503,7 @@ impl Store {
                     flagged: row.get(6)?,
                     attachments: row.get(7)?,
                     to: row.get::<_, String>(8)?.split_whitespace().map(str::to_string).collect(),
+                    thread: row.get(9)?,
                 })
             })?
             .collect::<Result<Vec<_>>>()?;
@@ -522,8 +532,8 @@ impl Store {
         transaction.execute("DELETE FROM message WHERE account_id = ?1 AND folder = ?2", params![account, folder])?;
         {
             let mut insert = transaction.prepare(
-                "INSERT OR REPLACE INTO message (account_id, folder, id, sender, subject, date, preview, unread, flagged, attachments, recipients)
-                 VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11)",
+                "INSERT OR REPLACE INTO message (account_id, folder, id, sender, subject, date, preview, unread, flagged, attachments, recipients, thread)
+                 VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12)",
             )?;
             for message in messages {
                 insert.execute(params![
@@ -537,7 +547,8 @@ impl Store {
                     message.unread,
                     message.flagged,
                     message.attachments,
-                    message.to.join(" ")
+                    message.to.join(" "),
+                    message.thread
                 ])?;
             }
         }
@@ -863,6 +874,7 @@ mod tests {
             flagged: false,
             attachments: id == "2",
             to: vec!["me@x".into(), "bob@x".into()],
+            thread: format!("<{id}@x>"),
         }
     }
 

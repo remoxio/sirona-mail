@@ -24,7 +24,7 @@ const EVENT_FIELDS: &str = "id,type,subject,location,start,end,isAllDay,isCancel
 isReminderOn,reminderMinutesBeforeStart";
 const FOLDER_FIELDS: &str = "id,displayName,childFolderCount,unreadItemCount,totalItemCount";
 const MESSAGE_FIELDS: &str =
-    "id,subject,from,receivedDateTime,bodyPreview,isRead,flag,hasAttachments,toRecipients,ccRecipients";
+    "id,subject,from,receivedDateTime,bodyPreview,isRead,flag,hasAttachments,toRecipients,ccRecipients,conversationId";
 const PAGE: u32 = 250;
 const RETRIES: usize = 3;
 // Graph's most requests in one $batch.
@@ -123,6 +123,8 @@ struct GraphMessage {
     to_recipients: Vec<Recipient>,
     #[serde(default)]
     cc_recipients: Vec<Recipient>,
+    #[serde(default)]
+    conversation_id: String,
 }
 
 #[derive(Deserialize)]
@@ -340,6 +342,7 @@ fn summary(message: GraphMessage) -> MessageSummary {
             .filter_map(|to| to.email_address.address.as_deref())
             .map(str::to_lowercase)
             .collect(),
+        thread: message.conversation_id,
     }
 }
 

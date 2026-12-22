@@ -95,12 +95,19 @@ fn accounts() -> Vec<Account> {
     ]
 }
 
-const OUTLOOK: [Message; 5] = [
+const OUTLOOK: [Message; 7] = [
     Message {
         minutes_ago: 35,
         from: "Ada Weber",
         subject: "Q4 roadmap review",
         preview: "Hi, I've attached the draft for Thursday. Could you look at the sync milestones before we meet?",
+        unread: true,
+    },
+    Message {
+        minutes_ago: 60,
+        from: "Ada Weber",
+        subject: "Re: Calendar invite format",
+        preview: "Great, thanks. Then we ship it with the next build.",
         unread: true,
     },
     Message {
@@ -122,6 +129,13 @@ const OUTLOOK: [Message; 5] = [
         from: "Marco Rossi",
         subject: "Re: Calendar invite format",
         preview: "iMIP REPLY looks right now. The organizer sees the accepted state.",
+        unread: false,
+    },
+    Message {
+        minutes_ago: 2_600,
+        from: "Ada Weber",
+        subject: "Calendar invite format",
+        preview: "Could you check our invitations answer in the format Outlook expects?",
         unread: false,
     },
     Message {
@@ -370,6 +384,7 @@ impl MailBackend for SampleBackend {
                     0 => vec!["team@example.com".into()],
                     _ => ["you@outlook.com", "you@gmail.com", "you@icloud.com"].map(String::from).to_vec(),
                 },
+                thread: message.subject.trim_start_matches("Re: ").into(),
             })
             .collect())
     }
