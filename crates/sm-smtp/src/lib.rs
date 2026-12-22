@@ -61,14 +61,17 @@ pub fn compose(message: &Outgoing, files: &[NewAttachment]) -> (Vec<u8>, String)
     let id = format!("{nanos:x}.{:016x}@{domain}", getrandom::u64().unwrap_or_default());
     let mut builder =
         MessageBuilder::new().message_id(id.as_str()).from(address(&message.from)).subject(message.subject.as_str());
+    let method =
+        message.calendar.as_deref().and_then(|text| text.lines().find_map(|line| line.strip_prefix("METHOD:")));
+    let method = method.map_or("REPLY", str::trim);
     builder = match &message.calendar {
-        // As mail programs send iMIP: the text and the reply as alternatives.
+        // As mail programs send iMIP: the text and the calendar part as alternatives.
         Some(calendar) => builder.body(MimePart::new(
             "multipart/alternative",
             vec![
                 MimePart::new("text/plain", message.text.as_str()),
                 MimePart::new(
-                    ContentType::new("text/calendar").attribute("method", "REPLY").attribute("charset", "utf-8"),
+                    ContentType::new("text/calendar").attribute("method", method).attribute("charset", "utf-8"),
                     calendar.as_str(),
                 ),
             ],

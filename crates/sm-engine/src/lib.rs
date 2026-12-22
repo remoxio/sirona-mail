@@ -151,6 +151,8 @@ pub enum Event {
     // What an `.ics` import or export did, to tell.
     CalendarFile(Result<String, String>),
     ContactsFile(Result<String, String>),
+    // Saved; the invitation in it is for the app to mail, as the server will not.
+    Invite(String),
     Rules(Result<Option<Vec<Rule>>, String>),
     RuleChanged(Result<(), String>),
     SecretNeeded(Option<String>),
@@ -938,7 +940,10 @@ impl<B: CalendarBackend + 'static> Worker for Calendars<B> {
             }
             Command::SaveEvent(before, event, series) => {
                 self.0.save_event(before.as_ref(), &event, series).await?;
-                Ok(Event::EventChanged(Ok(())))
+                Ok(match self.0.take_invitation() {
+                    Some(text) => Event::Invite(text),
+                    None => Event::EventChanged(Ok(())),
+                })
             }
             Command::DeleteEvent(event, series) => {
                 self.0.delete_event(&event, series).await?;

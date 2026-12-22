@@ -48,6 +48,7 @@ pub struct DavBackend {
     password: Option<String>,
     client: std::result::Result<Client, String>,
     home: Option<Url>,
+    invitation: Option<String>,
 }
 
 fn xml(root: &str, inner: &str) -> String {
@@ -291,6 +292,12 @@ pub fn reply_text(invitation: &str, answer: Reply, me: &Mailbox) -> Option<Strin
     let method = entry(ICalendarProperty::Method, Vec::new(), ICalendarValue::Method(ICalendarMethod::Reply));
     replace(&mut ical.components[0], &[ICalendarProperty::Method], [method]);
     Some(ical.to_string())
+}
+
+pub fn request_text(mut ical: ICalendar) -> String {
+    let method = entry(ICalendarProperty::Method, Vec::new(), ICalendarValue::Method(ICalendarMethod::Request));
+    replace(&mut ical.components[0], &[ICalendarProperty::Method], [method]);
+    ical.to_string()
 }
 
 // The invitation as kept in my calendar: my answer in it, without the mail's METHOD.
@@ -662,6 +669,22 @@ fn bump(ical: &mut ICalendar) {
 const BUSY_STATUS: &str = "X-MICROSOFT-CDO-BUSYSTATUS";
 
 fn write_texts(component: &mut ICalendarComponent, before: Option<&CalendarEvent>, event: &CalendarEvent) {
+    let people = |event: &CalendarEvent| (event.organizer.clone(), event.attendees.clone());
+    if before.map_or(!event.attendees.is_empty(), |before| people(before) != people(event)) {
+        let person = |name, mailbox: &Mailbox, mut params: Vec<ICalendarParameter>| {
+            if !mailbox.name.is_empty() {
+                params.push(ICalendarParameter::cn(mailbox.name.clone()));
+            }
+            entry(name, params, ICalendarValue::Text(format!("mailto:{}", mailbox.address)))
+        };
+        let organizer = event.organizer.iter().map(|me| person(ICalendarProperty::Organizer, me, Vec::new()));
+        let attendees = event.attendees.iter().map(|attendee| {
+            let asked = vec![ICalendarParameter::partstat(partstat(attendee.reply)), ICalendarParameter::rsvp(true)];
+            person(ICalendarProperty::Attendee, &attendee.mailbox, asked)
+        });
+        let entries: Vec<ICalendarEntry> = organizer.chain(attendees).collect();
+        replace(component, &[ICalendarProperty::Organizer, ICalendarProperty::Attendee], entries);
+    }
     if before.is_none_or(|before| before.show_as != event.show_as) {
         let transparency = match event.show_as {
             ShowAs::Free => ICalendarTransparency::Transparent,
@@ -999,7 +1022,7 @@ impl DavBackend {
             .timeout(Duration::from_secs(60))
             .build()
             .map_err(|error| error.to_string());
-        Self { settings, password: None, client, home: None }
+        Self { settings, password: None, client, home: None, invitation: None }
     }
 
     pub fn set_secret(&mut self, secret: String) {
@@ -1344,7 +1367,11 @@ impl CalendarBackend for DavBackend {
             let mut ical = new_calendar(&uid)?;
             change(&mut ical, None, event, series, zone.as_deref())?;
             let url = in_calendar(&event.calendar, &format!("{uid}.ics"))?;
-            return self.send("PUT", url, &new, ical.to_string()).await.map(drop);
+            self.send("PUT", url, &new, ical.to_string()).await?;
+            if !event.attendees.is_empty() && !self.schedules().await {
+                self.invitation = Some(request_text(ical));
+            }
+            return Ok(());
         };
         let url = Url::parse(&before.id).map_err(other)?;
         let mut ical = self.read(url.clone()).await?;
@@ -1401,6 +1428,10 @@ impl CalendarBackend for DavBackend {
             Some(status) => Err(other(format!("the server refused the change ({status})"))),
             None => Ok(()),
         }
+    }
+
+    fn take_invitation(&mut self) -> Option<String> {
+        self.invitation.take()
     }
 
     async fn answer_invitation(&mut self, invitation: &str, answer: Option<Reply>, me: &Mailbox) -> Result<bool> {
@@ -1475,6 +1506,29 @@ mod tests {
     <propstat><prop><calendar-color xmlns="http://apple.com/ns/ical/"/><supported-calendar-component-set xmlns="urn:ietf:params:xml:ns:caldav"/></prop><status>HTTP/1.1 404 Not Found</status></propstat>
   </response>
 </multistatus>"##;
+
+    #[test]
+    fn invites_people_by_request() {
+        let me = Mailbox { name: "Ada".into(), address: "ada@x.com".into() };
+        let bob =
+            Attendee { mailbox: Mailbox { name: String::new(), address: "bob@x.com".into() }, reply: Reply::Waiting };
+        let event = CalendarEvent {
+            title: "Plan".into(),
+            start: 1_800_000_000,
+            end: 1_800_003_600,
+            organizer: Some(me.clone()),
+            attendees: vec![bob],
+            ..CalendarEvent::default()
+        };
+        let mut ical = new_calendar("plan-2").unwrap();
+        change(&mut ical, None, &event, true, None).unwrap();
+        let text = request_text(ical);
+        let invitation = invitation(&text).unwrap();
+        assert_eq!((invitation.method.as_str(), invitation.uid.as_str()), ("REQUEST", "plan-2"), "{text}");
+        assert_eq!(invitation.event.organizer, Some(me));
+        assert_eq!(invitation.event.attendees[0].mailbox.address, "bob@x.com");
+        assert!(text.contains("RSVP=TRUE") && text.contains("PARTSTAT=NEEDS-ACTION"), "{text}");
+    }
 
     #[test]
     fn contact_files_go_both_ways() {

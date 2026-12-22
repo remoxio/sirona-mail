@@ -15,7 +15,7 @@ use gpui_kit::prelude::FluentBuilder;
 use gpui_kit::*;
 use gpui_look::dialogs::window::{self as dialog_window, Acting, Choice, Style};
 use gpui_look::dialogs::{Role, responses};
-use sm_core::{Calendar, CalendarEvent, Repeat, ShowAs};
+use sm_core::{Attendee, Calendar, CalendarEvent, Mailbox, Repeat, Reply, ShowAs};
 use sm_engine::Command;
 
 use crate::MailWindow;
@@ -218,6 +218,8 @@ pub struct EventDialog {
     // Moving the start moves the end with it.
     length: TimeDelta,
     location: Entity<InputState>,
+    // Only for a new event; changing who comes later is not offered.
+    invite: Option<Entity<InputState>>,
     notes: Entity<TextareaState>,
     problem: Option<SharedString>,
     _subscriptions: Vec<Subscription>,
@@ -307,6 +309,9 @@ impl EventDialog {
             cx.new(|cx| InputState::new(window, cx).default_value(value))
         };
         let (title, location) = (text(&event.title, window, cx), text(&event.location, window, cx));
+        let invite = before
+            .is_none()
+            .then(|| cx.new(|cx| InputState::new(window, cx).placeholder("Addresses to invite, if any")));
         let notes = cx.new(|cx| TextareaState::new(window, cx));
         notes.update(cx, |notes, cx| notes.set_value(event.notes.clone(), window, cx));
         title.update(cx, |input, cx| input.focus(window, cx));
@@ -340,6 +345,7 @@ impl EventDialog {
             end_time,
             length: TimeDelta::zero(),
             location,
+            invite,
             notes,
             problem: None,
             _subscriptions,
@@ -392,8 +398,36 @@ impl EventDialog {
             self.problem = Some("The end comes before the start.".into());
             return cx.notify();
         }
+        let invited = self.invite.as_ref().map(|input| input.read(cx).value().trim().to_string()).unwrap_or_default();
+        let invited = match invited.is_empty() {
+            true => Vec::new(),
+            false => match sm_core::parse_addresses(&invited) {
+                Ok(found) => found,
+                Err(_) => {
+                    self.problem = Some("Some of the addresses to invite are not right.".into());
+                    return cx.notify();
+                }
+            },
+        };
+        let (attendees, organizer) = match invited.is_empty() {
+            true => (self.event.attendees.clone(), self.event.organizer.clone()),
+            false => {
+                let name = self.mail.upgrade().and_then(|mail| {
+                    let configs = &mail.read(cx).configs;
+                    configs
+                        .iter()
+                        .find(|config| config.address == self.address)
+                        .and_then(|config| config.sender.clone())
+                });
+                let me = Mailbox { name: name.unwrap_or_default(), address: self.address.clone() };
+                let asked = invited.into_iter().map(|mailbox| Attendee { mailbox, reply: Reply::Waiting });
+                (asked.collect(), Some(me))
+            }
+        };
         let chosen = self.calendar.read(cx).selected_index(cx).map_or(0, |index| index.row);
         let event = CalendarEvent {
+            attendees,
+            organizer,
             calendar: self.calendars.get(chosen).map_or(self.event.calendar.clone(), |calendar| calendar.id.clone()),
             title: self.title.read(cx).value().trim().to_string(),
             location: self.location.read(cx).value().trim().to_string(),
@@ -501,6 +535,7 @@ impl Render for EventDialog {
                         .on_click(cx.listener(|this, _, window, cx| this.add_meeting_link(window, cx))),
                 ),
             ))
+            .children(self.invite.as_ref().map(|invite| row("Invite", Input::new(invite))))
             .child(
                 h_flex()
                     .items_start()

@@ -596,6 +596,10 @@ pub trait CalendarBackend: Send {
     fn delete_calendar(&mut self, calendar: &Calendar) -> impl Future<Output = Result<()>> + Send;
     // Answers an invitation in the calendar, or takes a cancelled event out with none.
     // True when the organizer is still to be told by mail.
+    // The invitation for the app to mail, after a save that invited people the server will not tell.
+    fn take_invitation(&mut self) -> Option<String> {
+        None
+    }
     fn answer_invitation(
         &mut self,
         invitation: &str,

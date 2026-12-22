@@ -466,6 +466,17 @@ fn event_changes(before: Option<&CalendarEvent>, event: &CalendarEvent, zone: Op
         };
         body.insert("showAs".into(), json!(shown));
     }
+    if before.map_or(!event.attendees.is_empty(), |before| before.attendees != event.attendees) {
+        let attendees: Vec<Value> = event
+            .attendees
+            .iter()
+            .map(|attendee| {
+                let (name, address) = (&attendee.mailbox.name, &attendee.mailbox.address);
+                json!({ "emailAddress": { "address": address, "name": name }, "type": "required" })
+            })
+            .collect();
+        body.insert("attendees".into(), json!(attendees));
+    }
     if before.is_none_or(|before| before.private != event.private) {
         body.insert("sensitivity".into(), json!(if event.private { "private" } else { "normal" }));
     }
@@ -1545,6 +1556,16 @@ mod tests {
         assert_eq!((changes["showAs"].as_str(), changes["sensitivity"].as_str()), (Some("oof"), Some("private")));
         let same = event_changes(Some(&event), &CalendarEvent { title: "x".into(), ..event.clone() }, None);
         assert!(same.get("showAs").is_none() && same.get("sensitivity").is_none(), "{same}");
+    }
+
+    #[test]
+    fn invites_the_people_on_a_new_event() {
+        let bob =
+            Attendee { mailbox: Mailbox { name: "Bob".into(), address: "bob@x.com".into() }, reply: Reply::Waiting };
+        let event = CalendarEvent { attendees: vec![bob], ..CalendarEvent::default() };
+        let changes = event_changes(None, &event, None);
+        assert_eq!(changes["attendees"][0]["emailAddress"]["address"], "bob@x.com");
+        assert!(event_changes(None, &CalendarEvent::default(), None).get("attendees").is_none());
     }
 
     #[test]

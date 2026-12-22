@@ -21,7 +21,30 @@ fn said(answer: Reply) -> &'static str {
 }
 
 impl MailWindow {
-    fn me(&self, account: usize) -> Mailbox {
+    // Mailed from the account to everyone invited, as the calendar server does not.
+    pub fn invite(&mut self, account: usize, text: String, window: &mut Window, cx: &mut Context<Self>) {
+        self.events.retain(|(at, ..), _| *at != account);
+        if account == self.selected.0 {
+            self.load(true);
+        }
+        let Some(invitation) = sm_engine::invitation(&text) else { return };
+        let event = invitation.event;
+        let me = self.me(account);
+        let who = if me.name.is_empty() { me.address.clone() } else { me.name.clone() };
+        let invitation = Outgoing {
+            from: me,
+            to: event.attendees.iter().map(|attendee| attendee.mailbox.clone()).collect(),
+            subject: format!("Invitation: {}", event.title),
+            text: format!("{who} invites you: {}, {}.", event.title, calendar_view::when(&event)),
+            calendar: Some(text),
+            ..Outgoing::default()
+        };
+        self.composed += 1;
+        self.engine.send(account, Command::Send(self.composed, invitation));
+        window.push_notification(Notification::info("The invitations are on their way."), cx);
+    }
+
+    pub fn me(&self, account: usize) -> Mailbox {
         let address = self.accounts[account].address.clone();
         let config = self.configs.iter().find(|config| config.address == address);
         let name = config.and_then(|config| config.sender.clone()).unwrap_or_default();

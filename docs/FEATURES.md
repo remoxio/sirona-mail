@@ -82,7 +82,7 @@ What other mail, calendar and contacts apps do, and where Sirona Mail stands. Th
 | Import and export `.ics` | all | Done (right-click a calendar › Import events… or Export…; export covers two years back and ahead; rules other apps write beyond ours import as single events) | P2 |
 | Reminders with notifications | all | Done (CalDAV VALARM, Graph; while the app runs; Snooze 5 or 15 min on the notification) | — |
 | Invitations in mail: accept, tentative, decline (iMIP) | all | Done (untested on real servers); cancellations: Remove from calendar; replies shown | — |
-| Inviting people, their replies shown | all | — | P2 |
+| Inviting people, their replies shown | all | Partly (Invite on a new event: Outlook and auto-scheduling CalDAV servers mail it, otherwise the app mails an iMIP REQUEST; replies show where the server merges them; no adding people later, no update or cancel mails) | P2 |
 | Free/busy and finding a time | OL, GM, EM | — | P2 |
 | Online meeting link and a Join button (Teams, Meet, Zoom, Jitsi) | OL, GM, FX | Done (Join; Add meeting link puts a new Jitsi room in the place; Teams and Meet links come from their own apps) | P2 |
 | Time zone per event; a second time zone | OL, GM, AP, TB | — | P2 |

@@ -92,6 +92,7 @@ impl MailWindow {
                     self.load(true);
                 }
             }
+            Event::Invite(text) => self.invite(account, text, window, cx),
             Event::FeedChecked(link, result) => self.feed_checked(link, result, cx),
             Event::Answered(text, answer, result) => self.answered(account, text, answer, result, window, cx),
             Event::DraftSaved(number, result) => self.draft_saved(account, number, result, window, cx),
