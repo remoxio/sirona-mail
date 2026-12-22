@@ -516,7 +516,9 @@ impl MailWindow {
     }
 
     pub fn week_view(&self, cx: &mut Context<Self>) -> AnyElement {
-        if self.query[1].is_empty() && self.span == dates::Span::Month {
+        if self.query[1].is_empty() && self.span == dates::Span::Agenda {
+            self.agenda(cx).into_any_element()
+        } else if self.query[1].is_empty() && self.span == dates::Span::Month {
             self.month_grid(cx).into_any_element()
         } else if self.query[1].is_empty() {
             self.week_grid(cx).into_any_element()
@@ -555,38 +557,106 @@ impl MailWindow {
             return div().size_full().child(placeholder(IconName::Calendar, "No events match", muted));
         }
         found.sort_by_key(|event| event.start);
-        let rows = found.into_iter().enumerate().map(|(index, event)| {
-            let when = Local.timestamp_opt(event.start, 0).single();
-            let day = when.map_or(self.week, |time| time.date_naive());
-            let date = when.map(|time| time.format("%a, %b %-d, %Y").to_string()).unwrap_or_default();
-            let time = if event.all_day {
-                "All day".to_string()
-            } else {
-                format!("{}–{}", clock(event.start), clock(event.end))
-            };
-            let detail: Vec<&str> = [date.as_str(), time.as_str(), event.location.as_str()]
-                .into_iter()
-                .filter(|part| !part.is_empty())
-                .collect();
-            h_flex()
-                .id(("found-event", index))
-                .px_3()
-                .py_2()
-                .gap_3()
-                .border_b_1()
-                .border_color(border)
-                .cursor_pointer()
-                .hover(|row| row.bg(hover))
-                .child(div().flex_none().w(px(4.)).h(px(32.)).rounded_full().bg(self.event_color(event)))
-                .child(
-                    v_flex()
-                        .min_w_0()
-                        .child(div().text_sm().truncate().child(event.title.clone()))
-                        .child(div().text_xs().text_color(muted).truncate().child(detail.join(" · "))),
-                )
-                .on_click(cx.listener(move |this, _, window, cx| this.open_event(day, window, cx)))
-        });
+        let rows: Vec<Stateful<Div>> = found
+            .into_iter()
+            .enumerate()
+            .map(|(index, event)| self.event_row(index, event, true, border, muted, hover, cx))
+            .collect();
         div().size_full().child(v_flex().id("event-results").size_full().overflow_y_scroll().children(rows))
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    fn event_row(
+        &self,
+        index: usize,
+        event: &CalendarEvent,
+        dated: bool,
+        border: Hsla,
+        muted: Hsla,
+        hover: Hsla,
+        cx: &mut Context<Self>,
+    ) -> Stateful<Div> {
+        let when = Local.timestamp_opt(event.start, 0).single();
+        let day = when.map_or(self.week, |time| time.date_naive());
+        let date = when.filter(|_| dated).map(|time| time.format("%a, %b %-d, %Y").to_string()).unwrap_or_default();
+        let time = if event.all_day {
+            "All day".to_string()
+        } else {
+            format!("{}–{}", clock(event.start), clock(event.end))
+        };
+        let detail: Vec<&str> = [date.as_str(), time.as_str(), event.location.as_str()]
+            .into_iter()
+            .filter(|part| !part.is_empty())
+            .collect();
+        h_flex()
+            .id(("found-event", index))
+            .px_3()
+            .py_2()
+            .gap_3()
+            .border_b_1()
+            .border_color(border)
+            .cursor_pointer()
+            .hover(|row| row.bg(hover))
+            .child(div().flex_none().w(px(4.)).h(px(32.)).rounded_full().bg(self.event_color(event)))
+            .child(
+                v_flex()
+                    .min_w_0()
+                    .child(div().text_sm().truncate().child(event.title.clone()))
+                    .child(div().text_xs().text_color(muted).truncate().child(detail.join(" · "))),
+            )
+            .on_click(cx.listener(move |this, _, window, cx| {
+                this.span = dates::Span::Day;
+                this.open_event(day, window, cx);
+            }))
+    }
+
+    // Each day of the span that has something, under its date.
+    fn agenda(&self, cx: &mut Context<Self>) -> impl IntoElement {
+        let theme = cx.theme();
+        let (border, muted, hover, accent) = (theme.border, theme.muted_foreground, theme.list_hover, theme.primary);
+        let (start, end) = self.week_bounds();
+        let Some(events) = self.events.get(&(self.selected.0, start, end)) else {
+            return div().size_full().child(placeholder(IconName::Calendar, self.waiting(), muted));
+        };
+        let today = Local::now().date_naive();
+        let mut list = v_flex().id("agenda").size_full().overflow_y_scroll();
+        let mut index = 0;
+        for day in self.span.days(self.week) {
+            let (day_start, day_end) = (dates::midnight(day), dates::midnight(day + Days::new(1)));
+            let mut on_day: Vec<&CalendarEvent> = events
+                .iter()
+                .filter(|event| {
+                    self.visible(event) && event.start < day_end && event.end.max(event.start + 1) > day_start
+                })
+                .collect();
+            if on_day.is_empty() {
+                continue;
+            }
+            on_day.sort_by_key(|event| (!event.all_day, event.start));
+            let heading = if day == today {
+                day.format("Today, %A, %B %-d").to_string()
+            } else {
+                day.format("%A, %B %-d").to_string()
+            };
+            list = list.child(
+                div()
+                    .px_3()
+                    .pt_3()
+                    .pb_1()
+                    .text_xs()
+                    .font_semibold()
+                    .text_color(if day == today { accent } else { muted })
+                    .child(heading),
+            );
+            for event in on_day {
+                index += 1;
+                list = list.child(self.event_row(index, event, false, border, muted, hover, cx));
+            }
+        }
+        if index == 0 {
+            return div().size_full().child(placeholder(IconName::Calendar, "Nothing planned", muted));
+        }
+        div().size_full().child(list)
     }
 
     fn week_grid(&self, cx: &mut Context<Self>) -> impl IntoElement {

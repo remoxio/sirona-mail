@@ -36,10 +36,14 @@ pub enum Span {
     #[default]
     Week,
     Month,
+    // The coming two weeks as a list.
+    Agenda,
 }
 
+const AGENDA_DAYS: u64 = 14;
+
 impl Span {
-    pub const ALL: [Span; 4] = [Span::Day, Span::WorkWeek, Span::Week, Span::Month];
+    pub const ALL: [Span; 5] = [Span::Day, Span::WorkWeek, Span::Week, Span::Month, Span::Agenda];
 
     pub fn name(self) -> &'static str {
         match self {
@@ -47,12 +51,13 @@ impl Span {
             Span::WorkWeek => "Work week",
             Span::Week => "Week",
             Span::Month => "Month",
+            Span::Agenda => "Agenda",
         }
     }
 
     pub fn first(self, day: NaiveDate) -> NaiveDate {
         match self {
-            Span::Day => day,
+            Span::Day | Span::Agenda => day,
             // Monday to Friday, whichever day weeks start on.
             Span::WorkWeek => week_start_on(day, 0),
             Span::Week => week_start(day),
@@ -67,6 +72,7 @@ impl Span {
             Span::WorkWeek => 5,
             Span::Week => 7,
             Span::Month => 42,
+            Span::Agenda => AGENDA_DAYS,
         };
         (0..count).map(|offset| first + Days::new(offset)).collect()
     }
@@ -81,6 +87,7 @@ impl Span {
         let by = |days: u64| if forward { first + Days::new(days) } else { first - Days::new(days) };
         match self {
             Span::Day => by(1),
+            Span::Agenda => by(AGENDA_DAYS),
             Span::WorkWeek | Span::Week => by(7),
             Span::Month => {
                 let month = Self::month(first);
@@ -190,6 +197,7 @@ mod tests {
         assert_eq!(Span::WorkWeek.label(Span::WorkWeek.first(day(12, 22))), "December 21 – 25, 2026");
         assert_eq!(Span::Week.label(day(11, 30)), "November 30 – December 6, 2026");
         assert_eq!(Span::Day.step(day(12, 22), false), day(12, 21));
+        assert_eq!(Span::Agenda.label(day(12, 22)), "December 22, 2026 – January 4, 2027");
     }
 
     #[test]
