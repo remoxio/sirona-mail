@@ -64,6 +64,20 @@ pub fn unpack(shared: &str, code: &str) -> Result<Unpacked, String> {
     Ok((accounts, passwords))
 }
 
+// The shared line as a QR code picture, when it fits in one.
+pub fn qr_svg(shared: &str) -> Option<String> {
+    let code = qrcode::QrCode::with_error_correction_level(shared.as_bytes(), qrcode::EcLevel::L).ok()?;
+    Some(code.render::<qrcode::render::svg::Color>().min_dimensions(320, 320).quiet_zone(true).build())
+}
+
+// The shared accounts not here yet, by address, with their passwords.
+pub fn missing((accounts, mut passwords): Unpacked, have: &[AccountConfig]) -> Unpacked {
+    let here = |account: &AccountConfig| have.iter().any(|known| known.address.eq_ignore_ascii_case(&account.address));
+    let new: Vec<AccountConfig> = accounts.into_iter().filter(|account| !here(account)).collect();
+    passwords.retain(|address, _| new.iter().any(|account| account.address == *address));
+    (new, passwords)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -87,5 +101,9 @@ mod tests {
         assert_eq!(back_passwords, passwords);
         assert!(unpack(&shared, "AAAAA-AAAAA").unwrap_err().contains("code is wrong"));
         assert!(unpack("hello", &code).unwrap_err().contains("not text shared"));
+        let (new, passwords) = missing(unpack(&shared, &code).unwrap(), &[account("A@example.com")]);
+        assert_eq!(new, [account("b@example.com")]);
+        assert!(passwords.is_empty());
+        assert!(qr_svg(&shared).unwrap().starts_with("<?xml"));
     }
 }

@@ -36,6 +36,7 @@ mod reminders;
 mod rules;
 mod session;
 mod settings_dialog;
+mod share_dialog;
 mod snooze;
 mod spelling;
 mod time_dialog;

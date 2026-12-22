@@ -15,7 +15,7 @@ pub use account_file::{move_account, put_account, remove_account};
 pub use autoconfig::Found;
 pub use profile::{Profile, STORE_FILE, knock, write_atomic};
 use serde::{Deserialize, Serialize};
-pub use share::{Unpacked, pack, share_code, unpack};
+pub use share::{Unpacked, missing, pack, qr_svg, share_code, unpack};
 pub use site_icon::icon_png;
 use sm_auth::Tokens;
 pub use sm_auth::{OAuthSettings, Provider};

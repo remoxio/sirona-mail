@@ -135,7 +135,7 @@ What other mail, calendar and contacts apps do, and where Sirona Mail stands. Th
 | How much mail the first sync brings | OL, TB, AP | — | P3 |
 | Graph delta sync, IMAP CONDSTORE / QRESYNC | — (inside) | — | P2 |
 | Account icon: letters, provider logo, picture, the site's own icon | OL, SP | Done | — |
-| Sharing accounts to another device (QR code, file, text; with a one-time code; adds only the missing ones) | SP | Partly: packing done and tested (`sm_engine::pack`/`unpack`, Argon2id + XChaCha20, deflated `accounts.toml` with passwords if chosen); export and import dialogs and the QR picture not yet. Google and Microsoft sign-ins never travel: each device signs in itself | P2 |
+| Sharing accounts to another device (QR code, file, text; with a one-time code; adds only the missing ones) | SP | Done (Accounts › Share… makes a code, the text and a QR code; Accounts › From another device… takes the text or file and the code and adds the missing accounts; Argon2id + XChaCha20; Google and Microsoft sign-ins never travel) | — |
 
 ## The app
 

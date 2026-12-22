@@ -259,11 +259,13 @@ impl Render for AccountManager {
         };
         let (picked_edit, picked_remove) = (picked.clone(), picked.clone());
         let (up, down) = (picked.clone(), picked.clone());
-        let step = |id, icon, label, address: Option<String>, down: bool, allowed: bool| {
-            button(id, icon, label).disabled(!allowed).on_click(cx.listener(move |this, _, window, cx| {
-                let Some(address) = address.clone() else { return };
-                this.change(window, cx, move |mail, window, cx| mail.move_account(&address, down, window, cx));
-            }))
+        let step = |id, icon, label: &'static str, address: Option<String>, down: bool, allowed: bool| {
+            Button::new(id).outline().icon(icon).tooltip(label).disabled(!allowed).on_click(cx.listener(
+                move |this, _, window, cx| {
+                    let Some(address) = address.clone() else { return };
+                    this.change(window, cx, move |mail, window, cx| mail.move_account(&address, down, window, cx));
+                },
+            ))
         };
         let buttons = h_flex()
             .gap_2()
@@ -296,6 +298,17 @@ impl Render for AccountManager {
                 true,
                 at.is_some_and(|at| at + 1 < addresses.len()),
             ))
+            .child(div().w_px().h(px(20.)).mx_1().bg(line))
+            .child(Button::new("share-accounts").outline().label("Share…").disabled(samples).on_click(cx.listener(
+                |this, _, window, cx| {
+                    let _ = this.mail.update(cx, |mail, cx| mail.share_accounts(window, cx));
+                },
+            )))
+            .child(Button::new("receive-accounts").outline().label("From another device…").on_click(cx.listener(
+                |this, _, window, cx| {
+                    let _ = this.mail.update(cx, |mail, cx| mail.receive_accounts(window, cx));
+                },
+            )))
             .child(div().flex_1())
             .child(
                 Button::new("accounts-close")
