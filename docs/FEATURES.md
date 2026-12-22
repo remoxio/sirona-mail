@@ -102,7 +102,7 @@ What other mail, calendar and contacts apps do, and where Sirona Mail stands. Th
 | Contact list and card | all | Done | — |
 | Create, edit, delete contacts | all | Done (name, organization, addresses, phones; CardDAV rewrites only the changed lines, into the first address book when new; Graph writes changed phones as business phones; untested on real servers) | — |
 | Add the sender to contacts from a mail | all | Done (button beside Reply when the sender is no contact yet) | — |
-| Groups and mailing lists | all | — | P2 |
+| Groups and mailing lists | all | Partly (CardDAV and iCloud groups shown with their people; Write to all; the composer suggests a group and writes its people; groups are not made or changed here; Outlook contact lists not read) | P2 |
 | Photos | all | Partly (CardDAV pictures in the contacts list, the card and beside the sender's mail; Outlook contact photos not fetched; no setting a picture) | P2 |
 | Several address books, shown or hidden | all | — | P2 |
 | Directory search (company address list, LDAP) | OL, TB, EM, AP | — | P2 |

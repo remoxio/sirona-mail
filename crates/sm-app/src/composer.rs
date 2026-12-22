@@ -30,6 +30,9 @@ const FIELDS: [&str; 3] = ["To", "Cc", "Bcc"];
 type Choice = Entity<SelectState<Vec<SharedString>>>;
 
 // Typed from the start of a word of the name or of the address, or the whole name.
+// Someone, or a group with its people.
+pub type Suggestion = (Mailbox, Vec<Mailbox>);
+
 fn fits(name: &str, address: &str, typed: &str) -> bool {
     let words = name.split_whitespace().chain(address.split(['@', '.', '_', '-']));
     name.starts_with(typed) || address.starts_with(typed) || words.into_iter().any(|word| word.starts_with(typed))
@@ -76,8 +79,8 @@ pub struct Composer {
     closing: bool,
     // People seen in mail here; contacts are read from the main window as typed.
     people: Vec<Mailbox>,
-    // The recipient field and who it may mean.
-    suggest: Option<(usize, Vec<Mailbox>)>,
+    // The recipient field and who it may mean, each with a group's people.
+    suggest: Option<(usize, Vec<Suggestion>)>,
     // Its copy in Drafts, and the fields as last saved there.
     draft: Option<String>,
     saved: String,
@@ -215,13 +218,20 @@ impl MailWindow {
     }
 
     // Contacts, then people written to.
-    fn contact_people(&self) -> Vec<Mailbox> {
+    // People, then groups with their people.
+    fn contact_people(&self) -> Vec<Suggestion> {
         let contacts = self.contacts.values().flatten();
+        let groups = contacts
+            .clone()
+            .filter(|contact| !contact.members.is_empty())
+            .map(|group| (Mailbox { name: group.name.clone(), address: String::new() }, group.members.clone()));
         contacts
             .flat_map(|contact| {
                 contact.emails.iter().map(|address| Mailbox { name: contact.name.clone(), address: address.clone() })
             })
             .chain(self.collected.mailboxes())
+            .map(|mailbox| (mailbox, Vec::new()))
+            .chain(groups)
             .collect()
     }
 
@@ -473,14 +483,15 @@ impl Composer {
         if typed.chars().count() >= 2 && !typed.contains('>') {
             let contacts = self.mail.upgrade().map(|mail| mail.read(cx).contact_people()).unwrap_or_default();
             let mut taken: Vec<String> = Vec::new();
-            let found: Vec<Mailbox> = contacts
+            let found: Vec<Suggestion> = contacts
                 .into_iter()
-                .chain(self.people.iter().cloned())
-                .filter(|mailbox| {
+                .chain(self.people.iter().map(|mailbox| (mailbox.clone(), Vec::new())))
+                .filter(|(mailbox, members)| {
                     let address = mailbox.address.to_lowercase();
                     let fits = fits(&mailbox.name.to_lowercase(), &address, &typed);
-                    let fresh = !taken.contains(&address) && !text.contains(&format!("{address}>"));
-                    taken.push(address);
+                    let key = if members.is_empty() { address.clone() } else { mailbox.name.to_lowercase() };
+                    let fresh = !taken.contains(&key) && (address.is_empty() || !text.contains(&format!("{address}>")));
+                    taken.push(key);
                     fits && fresh
                 })
                 .take(6)
@@ -495,13 +506,17 @@ impl Composer {
     fn take(&mut self, at: usize, index: usize, window: &mut Window, cx: &mut Context<Self>) {
         let chosen =
             self.suggest.take().filter(|(field, _)| *field == at).and_then(|(_, list)| list.into_iter().nth(index));
-        let Some(mailbox) = chosen else { return cx.notify() };
+        let Some((mailbox, members)) = chosen else { return cx.notify() };
         let text = self.recipients[at].read(cx).value().to_string();
         let head = match text.rfind(',') {
             Some(comma) => format!("{}, ", text[..comma].trim_end()),
             None => String::new(),
         };
-        let written = format!("{head}{}, ", shown(&mailbox));
+        let chosen = match members.is_empty() {
+            true => shown(&mailbox),
+            false => members.iter().map(shown).collect::<Vec<_>>().join(", "),
+        };
+        let written = format!("{head}{chosen}, ");
         let end = written.encode_utf16().count() as u32;
         self.recipients[at].update(cx, |input, cx| {
             input.set_value(written, window, cx);
@@ -514,7 +529,11 @@ impl Composer {
     fn suggestions(&self, at: usize, cx: &mut Context<Self>) -> Option<AnyElement> {
         let (_, list) = self.suggest.as_ref().filter(|(field, _)| *field == at)?;
         let theme = cx.theme();
-        let rows = list.iter().enumerate().map(|(index, mailbox)| {
+        let rows = list.iter().enumerate().map(|(index, (mailbox, members))| {
+            let detail = match members.len() {
+                0 => mailbox.address.clone(),
+                count => format!("group · {count} people"),
+            };
             h_flex()
                 .id(("suggestion", index))
                 .px_3()
@@ -528,7 +547,7 @@ impl Composer {
                     mailbox.name.clone()
                 }))
                 .when(!mailbox.name.is_empty(), |row| {
-                    row.child(div().text_xs().text_color(theme.muted_foreground).child(mailbox.address.clone()))
+                    row.child(div().text_xs().text_color(theme.muted_foreground).child(detail))
                 })
                 .on_click(cx.listener(move |this, _, window, cx| this.take(at, index, window, cx)))
         });

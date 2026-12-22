@@ -120,7 +120,11 @@ impl MailWindow {
         let Some(contact) = found else { return div().into_any_element() };
         let selected = self.contact.as_deref() == Some(contact.id.as_str());
         let id = contact.id.clone();
-        let detail = contact.emails.first().or(contact.phones.first()).cloned().unwrap_or_default();
+        let detail = match contact.members.len() {
+            0 => contact.emails.first().or(contact.phones.first()).cloned().unwrap_or_default(),
+            1 => "1 person".into(),
+            count => format!("{count} people"),
+        };
         h_flex()
             .id(SharedString::from(format!("contact-{}", contact.id)))
             .w_full()
@@ -129,7 +133,7 @@ impl MailWindow {
             .gap_3()
             .cursor_pointer()
             .map(|row| if selected { row.bg(active) } else { row.hover(|style| style.bg(hover)) })
-            .child(self.avatar(&contact.id, &contact.name).small())
+            .child(self.contact_avatar(contact).small())
             .child(
                 v_flex()
                     .min_w_0()
@@ -153,14 +157,29 @@ impl MailWindow {
             return v_flex().size_full().child(placeholder(IconName::User, "Select a contact", muted));
         };
         let account = self.selected.0;
-        let (edited, deleted) = (contact.clone(), contact.clone());
+        let (edited, deleted, members) = (contact.clone(), contact.clone(), contact.members.clone());
+        let group = !contact.members.is_empty();
         let actions = h_flex()
             .gap_1()
-            .child(Button::new("edit-contact").ghost().small().icon(IconName::Pencil).tooltip("Edit").on_click(
-                cx.listener(move |this, _, window, cx| {
-                    this.edit_contact(account, Some(edited.clone()), edited.clone(), window, cx)
-                }),
-            ))
+            .when(group, |actions| {
+                actions.child(
+                    Button::new("write-group").ghost().small().icon(IconName::Mail).label("Write to all").on_click(
+                        cx.listener(move |this, _, window, cx| {
+                            let draft = sm_core::respond::Draft { to: members.clone(), ..Default::default() };
+                            this.compose(Some(draft), window, cx)
+                        }),
+                    ),
+                )
+            })
+            .when(!group, |actions| {
+                actions.child(
+                    Button::new("edit-contact").ghost().small().icon(IconName::Pencil).tooltip("Edit").on_click(
+                        cx.listener(move |this, _, window, cx| {
+                            this.edit_contact(account, Some(edited.clone()), edited.clone(), window, cx)
+                        }),
+                    ),
+                )
+            })
             .child(Button::new("delete-contact").ghost().small().icon(IconName::Trash).tooltip("Delete").on_click(
                 cx.listener(move |this, _, window, cx| this.ask_delete_contact(account, deleted.clone(), window, cx)),
             ));
@@ -178,7 +197,7 @@ impl MailWindow {
             .child(
                 h_flex()
                     .gap_4()
-                    .child(self.avatar(&contact.id, &contact.name).large())
+                    .child(self.contact_avatar(contact).large())
                     .child(
                         v_flex()
                             .flex_1()
@@ -193,6 +212,10 @@ impl MailWindow {
             .child(div().h_px().flex_none().bg(cx.theme().border))
             .when(!contact.emails.is_empty(), |card| card.child(section("EMAIL", IconName::Mail, &contact.emails)))
             .when(!contact.phones.is_empty(), |card| card.child(section("PHONE", IconName::Phone, &contact.phones)))
+            .when(group, |card| {
+                let people: Vec<String> = contact.members.iter().map(sm_core::respond::shown).collect();
+                card.child(section("PEOPLE", IconName::User, &people))
+            })
     }
 }
 
@@ -233,6 +256,13 @@ pub fn photos<'a>(contacts: impl Iterator<Item = &'a Contact>) -> HashMap<String
 }
 
 impl MailWindow {
+    fn contact_avatar(&self, contact: &Contact) -> Avatar {
+        match contact.members.is_empty() {
+            true => self.avatar(&contact.id, &contact.name),
+            false => Avatar::new().placeholder(IconName::Users),
+        }
+    }
+
     // The contact's picture under `key` (a card id or an address), else initials.
     pub fn avatar(&self, key: &str, name: &str) -> Avatar {
         let avatar = Avatar::new().name(name.to_string());

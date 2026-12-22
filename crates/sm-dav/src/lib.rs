@@ -940,7 +940,80 @@ fn contact(id: String, version: String, text: &str) -> Option<Contact> {
         calcard::vcard::VCardValue::Binary(data) => Some(data.data.clone()),
         _ => None,
     });
-    Some(Contact { id, name, organization, emails, phones, version, photo: photo.unwrap_or_default() })
+    Some(Contact {
+        id,
+        name,
+        organization,
+        emails,
+        phones,
+        version,
+        photo: photo.unwrap_or_default(),
+        members: Vec::new(),
+    })
+}
+
+// A group card's name and members: UIDs, `urn:uuid:`s or `mailto:`s.
+fn group(text: &str) -> Option<(String, Vec<String>)> {
+    let card = VCard::parse(text).ok()?;
+    let text_of =
+        |entry: &calcard::vcard::VCardEntry| entry.values.first()?.as_text().map(|value| value.trim().to_string());
+    let is_group = card.entries.iter().any(|entry| {
+        let kind = match &entry.name {
+            VCardProperty::Kind => true,
+            VCardProperty::Other(name) => name.eq_ignore_ascii_case("X-ADDRESSBOOKSERVER-KIND"),
+            _ => false,
+        };
+        kind && text_of(entry).is_some_and(|kind| kind.eq_ignore_ascii_case("group"))
+            || matches!(entry.values.first(), Some(calcard::vcard::VCardValue::Kind(calcard::vcard::VCardKind::Group)))
+    });
+    if !is_group {
+        return None;
+    }
+    let name = card.properties(&VCardProperty::Fn).find_map(text_of).unwrap_or_default();
+    let members = card.entries.iter().filter(|entry| match &entry.name {
+        VCardProperty::Member => true,
+        VCardProperty::Other(name) => name.eq_ignore_ascii_case("X-ADDRESSBOOKSERVER-MEMBER"),
+        _ => false,
+    });
+    Some((name, members.filter_map(text_of).collect()))
+}
+
+fn card_uid(text: &str) -> Option<String> {
+    let card = VCard::parse(text).ok()?;
+    card.properties(&VCardProperty::Uid)
+        .find_map(|entry| entry.values.first()?.as_text().map(|uid| uid.trim().to_string()))
+}
+
+// Cards (id, version, text) as contacts, groups with their members found among the others.
+fn cards_contacts(cards: Vec<(String, String, String)>) -> Vec<Contact> {
+    let mut people: Vec<(Option<String>, Contact)> = Vec::new();
+    let mut groups = Vec::new();
+    for (id, version, text) in cards {
+        match group(&text) {
+            Some((name, members)) => groups.push((id, version, name, members)),
+            None => people.extend(contact(id, version, &text).map(|contact| (card_uid(&text), contact))),
+        }
+    }
+    let member = |reference: &String| -> Option<Mailbox> {
+        if let Some(address) = reference.strip_prefix("mailto:") {
+            return Some(Mailbox { name: String::new(), address: address.to_string() });
+        }
+        let uid = reference.strip_prefix("urn:uuid:").unwrap_or(reference);
+        let (_, person) = people.iter().find(|(own, _)| own.as_deref() == Some(uid))?;
+        Some(Mailbox { name: person.name.clone(), address: person.emails.first()?.clone() })
+    };
+    let groups: Vec<Contact> = groups
+        .iter()
+        .filter(|(.., name, _)| !name.is_empty())
+        .map(|(id, version, name, members)| Contact {
+            id: id.clone(),
+            name: name.clone(),
+            version: version.clone(),
+            members: members.iter().filter_map(member).collect(),
+            ..Contact::default()
+        })
+        .collect();
+    people.into_iter().map(|(_, contact)| contact).chain(groups).collect()
 }
 
 // A `.vcf` file's people; groups are left out.
@@ -1333,17 +1406,20 @@ impl DavBackend {
     }
 
     async fn list_contacts(&mut self) -> Result<Vec<Contact>> {
-        let mut contacts = Vec::new();
+        let mut cards = Vec::new();
         for book in self.address_books().await? {
             let props = xml("d:propfind", "<d:prop><d:getetag/></d:prop>");
             let (url, text) = self.dav("PROPFIND", book, "1", props).await?;
             for batch in members(&text)?.chunks(BATCH) {
                 let text = self.multiget(&url, "r:addressbook-multiget", "<r:address-data/>", batch).await?;
-                contacts.extend(data(&text, CARDDAV, "address-data")?.into_iter().filter_map(|(href, etag, card)| {
-                    contact(url.join(&href).map_or(href, |url| url.to_string()), etag, &card)
-                }));
+                cards.extend(
+                    data(&text, CARDDAV, "address-data")?
+                        .into_iter()
+                        .map(|(href, etag, card)| (url.join(&href).map_or(href, |url| url.to_string()), etag, card)),
+                );
             }
         }
+        let mut contacts = cards_contacts(cards);
         contacts.sort_by_key(|contact| contact.name.to_lowercase());
         Ok(contacts)
     }
@@ -1510,6 +1586,29 @@ mod tests {
     <propstat><prop><calendar-color xmlns="http://apple.com/ns/ical/"/><supported-calendar-component-set xmlns="urn:ietf:params:xml:ns:caldav"/></prop><status>HTTP/1.1 404 Not Found</status></propstat>
   </response>
 </multistatus>"##;
+
+    #[test]
+    fn finds_a_groups_people() {
+        let card = |text: &str| ("u".to_string(), String::new(), text.replace('|', "\r\n"));
+        let cards = vec![
+            card("BEGIN:VCARD|VERSION:4.0|UID:ada-1|FN:Ada|EMAIL:ada@x.com|END:VCARD|"),
+            card(
+                "BEGIN:VCARD|VERSION:4.0|KIND:group|FN:Team|MEMBER:urn:uuid:ada-1|MEMBER:mailto:bob@y.com|MEMBER:urn:uuid:gone|END:VCARD|",
+            ),
+            card(
+                "BEGIN:VCARD|VERSION:3.0|FN:Family|X-ADDRESSBOOKSERVER-KIND:group|X-ADDRESSBOOKSERVER-MEMBER:urn:uuid:ada-1|END:VCARD|",
+            ),
+        ];
+        let found = cards_contacts(cards);
+        assert_eq!(found.len(), 3);
+        let team = found.iter().find(|contact| contact.name == "Team").unwrap();
+        let addresses: Vec<&str> = team.members.iter().map(|member| member.address.as_str()).collect();
+        assert_eq!(addresses, ["ada@x.com", "bob@y.com"]);
+        assert_eq!(team.members[0].name, "Ada");
+        assert!(team.emails.is_empty());
+        let family = found.iter().find(|contact| contact.name == "Family").unwrap();
+        assert_eq!(family.members.len(), 1);
+    }
 
     #[test]
     fn invites_people_by_request() {
@@ -1973,6 +2072,7 @@ EMAIL;TYPE=INTERNET:nina@example.com\r\nTEL;TYPE=CELL:+36 30 123 4567\r\nEND:VCA
                 phones: vec!["+36 30 123 4567".into()],
                 version: "e1".into(),
                 photo: Vec::new(),
+                members: Vec::new(),
             })
         );
         assert_eq!(contact("b".into(), String::new(), group), None);

@@ -593,6 +593,7 @@ fn contact(contact: GraphContact) -> Contact {
         version: contact.etag,
         // shortcut: Outlook's contact photos need a request each, not fetched yet.
         photo: Vec::new(),
+        members: Vec::new(),
     }
 }
 

@@ -424,6 +424,8 @@ pub struct Contact {
     pub version: String,
     // The card's picture as sent; empty when it has none.
     pub photo: Vec<u8>,
+    // A group's people; a group has no addresses of its own.
+    pub members: Vec<Mailbox>,
 }
 
 #[derive(Clone, Debug, PartialEq)]

@@ -680,7 +680,14 @@ fn people() -> Vec<Contact> {
                 "Ada Weber" => TRIP[2].2.to_vec(),
                 _ => Vec::new(),
             },
+            members: Vec::new(),
         })
+        .chain(std::iter::once(Contact {
+            id: "team".into(),
+            name: "Roadmap team".into(),
+            members: [0, 2].map(|at| Mailbox { name: PEOPLE[at].0.into(), address: PEOPLE[at].2.into() }).to_vec(),
+            ..Contact::default()
+        }))
         .collect()
 }
 
