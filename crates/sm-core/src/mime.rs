@@ -122,9 +122,25 @@ pub fn attachment(raw: &[u8], id: &str) -> Option<Vec<u8>> {
     Some(message.attachment(id.parse().ok()?)?.contents().to_vec())
 }
 
+pub fn text_of_html(html: &str) -> String {
+    mail_parser::decoders::html::html_to_text(html).trim().to_string()
+}
+
+pub fn html_of_text(text: &str) -> String {
+    let escaped = text.replace('&', "&amp;").replace('<', "&lt;").replace('>', "&gt;");
+    escaped.lines().collect::<Vec<_>>().join("<br>")
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn text_and_html_round_trip() {
+        let html = html_of_text("Away <until> Monday\nBack & well");
+        assert_eq!(html, "Away &lt;until&gt; Monday<br>Back &amp; well");
+        assert_eq!(text_of_html(&html), "Away <until> Monday\nBack & well");
+    }
 
     const MAIL: &[u8] = b"From: Ada Weber <Ada@Example.com>\r\nTo: me@example.com\r\nSubject: Plan\r\nDate: Tue, 22 Dec 2026 10:00:00 +0000\r\nMessage-ID: <m1@example.com>\r\nContent-Type: multipart/mixed; boundary=b\r\n\r\n--b\r\nContent-Type: text/plain\r\n\r\nHi,\r\nthe plan.\r\n--b\r\nContent-Type: application/pdf; name=plan.pdf\r\nContent-Disposition: attachment; filename=plan.pdf\r\n\r\n%PDF\r\n--b--\r\n";
 

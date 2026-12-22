@@ -520,6 +520,12 @@ pub trait MailBackend: Send {
     fn delete_rule(&mut self, _rule: &Rule) -> impl Future<Output = Result<()>> + Send {
         async { Err(Error::Other("this server keeps no rules".into())) }
     }
+    fn auto_reply(&mut self) -> impl Future<Output = Result<AutoReply>> + Send {
+        async { Err(Error::Other("this server takes no automatic replies".into())) }
+    }
+    fn set_auto_reply(&mut self, _reply: &AutoReply) -> impl Future<Output = Result<AutoReply>> + Send {
+        async { Err(Error::Other("this server takes no automatic replies".into())) }
+    }
     // True if the inbox may have changed; false after `most`.
     fn changes(&mut self, most: Duration) -> impl Future<Output = Result<bool>> + Send {
         let _ = most;

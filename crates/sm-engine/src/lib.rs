@@ -213,11 +213,13 @@ impl Handle {
             | Command::CheckFeed(..)
             | Command::AnswerInvitation(..) => self.calendar.as_ref(),
             Command::Contacts | Command::SaveContact(..) | Command::DeleteContact(_) => self.contacts.as_ref(),
-            Command::Identities | Command::AutoReply | Command::SetAutoReply(_) => self.settings.as_ref(),
-            // Gmail's filters are in its API; other servers keep rules beside the mail.
-            Command::Rules | Command::SaveRule(..) | Command::DeleteRule(_) => {
-                self.settings.as_ref().or(Some(&self.messages))
-            }
+            Command::Identities => self.settings.as_ref(),
+            // Gmail's filters and vacation are in its API; other servers keep them beside the mail.
+            Command::Rules
+            | Command::SaveRule(..)
+            | Command::DeleteRule(_)
+            | Command::AutoReply
+            | Command::SetAutoReply(_) => self.settings.as_ref().or(Some(&self.messages)),
         }
     }
 }
@@ -719,6 +721,8 @@ impl<B: MailBackend + 'static> Worker for Mail<B> {
         Ok(match command {
             Command::Refresh => Event::Folders(self.0.folders().await?),
             Command::Rules => Event::Rules(Ok(self.0.rules().await?)),
+            Command::AutoReply => Event::AutoReply(Ok(self.0.auto_reply().await?)),
+            Command::SetAutoReply(reply) => Event::AutoReply(Ok(self.0.set_auto_reply(&reply).await?)),
             Command::Import(folder, files) => {
                 let read = tokio::task::spawn_blocking(move || {
                     let mut found = Vec::new();

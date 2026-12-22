@@ -11,9 +11,9 @@ use serde::Deserialize;
 use serde::de::DeserializeOwned;
 use serde_json::{Value, json};
 use sm_core::{
-    Attendee, Calendar, CalendarBackend, CalendarEvent, Contact, ContactBackend, Error, Folder, FolderChange,
-    FolderRole, Headers, MailBackend, Mailbox, MessageBody, MessageSummary, NewAttachment, Outgoing, Repeat, Reply,
-    Respond, Result, Rule, changed_elsewhere, ics_uid, meeting_link, other, timed,
+    Attendee, AutoReply, Calendar, CalendarBackend, CalendarEvent, Contact, ContactBackend, Error, Folder,
+    FolderChange, FolderRole, Headers, MailBackend, Mailbox, MessageBody, MessageSummary, NewAttachment, Outgoing,
+    Repeat, Reply, Respond, Result, Rule, changed_elsewhere, ics_uid, meeting_link, other, timed,
 };
 
 pub const GRAPH: &str = "https://graph.microsoft.com/v1.0";
@@ -1278,6 +1278,21 @@ impl MailBackend for GraphBackend {
         .map(drop)
     }
 
+    async fn auto_reply(&mut self) -> Result<AutoReply> {
+        let url = self.url(&["me", "mailboxSettings", "automaticRepliesSetting"], &[])?;
+        Ok(auto_reply(&self.get(url, None).await?))
+    }
+
+    async fn set_auto_reply(&mut self, reply: &AutoReply) -> Result<AutoReply> {
+        let url = self.url(&["me", "mailboxSettings"], &[])?;
+        let body = json!({ "automaticRepliesSetting": replies_setting(reply) }).to_string();
+        self.call(|| {
+            Ok(self.request(Method::PATCH, url.clone())?.header(CONTENT_TYPE, "application/json").body(body.clone()))
+        })
+        .await?;
+        Ok(reply.clone())
+    }
+
     async fn delete_rule(&mut self, rule: &Rule) -> Result<()> {
         let url = self.url(&[&RULES[..], &[rule.id.as_str()]].concat(), &[])?;
         self.call(|| self.request(Method::DELETE, url.clone())).await.map(drop)
@@ -1445,9 +1460,80 @@ impl ContactBackend for GraphBackend {
     }
 }
 
+// Outlook keeps no subject; one text goes to both inside and outside senders.
+fn auto_reply(found: &Value) -> AutoReply {
+    let time = |key: &str| {
+        let at = found[key]["dateTime"].as_str()?;
+        NaiveDateTime::parse_from_str(at.split('.').next()?, "%Y-%m-%dT%H:%M:%S")
+            .ok()
+            .map(|at| at.and_utc().timestamp() * 1000)
+    };
+    let scheduled = found["status"] == "scheduled";
+    AutoReply {
+        on: found["status"] != "disabled",
+        text: sm_core::mime::text_of_html(found["externalReplyMessage"].as_str().unwrap_or_default()),
+        contacts_only: found["externalAudience"] == "contactsOnly",
+        domain_only: found["externalAudience"] == "none",
+        start: time("scheduledStartDateTime").filter(|_| scheduled),
+        end: time("scheduledEndDateTime").filter(|_| scheduled),
+        ..AutoReply::default()
+    }
+}
+
+fn replies_setting(reply: &AutoReply) -> Value {
+    let at = |ms: i64| {
+        let at = DateTime::from_timestamp_millis(ms).unwrap_or_default();
+        json!({ "dateTime": at.format("%Y-%m-%dT%H:%M:%S").to_string(), "timeZone": "UTC" })
+    };
+    let status = match (reply.on, reply.start.or(reply.end)) {
+        (false, _) => "disabled",
+        (true, None) => "alwaysEnabled",
+        (true, Some(_)) => "scheduled",
+    };
+    let audience = match (reply.domain_only, reply.contacts_only) {
+        (true, _) => "none",
+        (_, true) => "contactsOnly",
+        _ => "all",
+    };
+    let message = sm_core::mime::html_of_text(&reply.text);
+    let mut setting = json!({
+        "status": status,
+        "externalAudience": audience,
+        "internalReplyMessage": message,
+        "externalReplyMessage": message,
+    });
+    if status == "scheduled" {
+        // Outlook needs both ends; an open end lasts a year.
+        let start = reply.start.unwrap_or_else(|| Utc::now().timestamp_millis());
+        setting["scheduledStartDateTime"] = at(start);
+        setting["scheduledEndDateTime"] = at(reply.end.unwrap_or(start + 365 * 86_400_000));
+    }
+    setting
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn automatic_replies_go_both_ways() {
+        let reply = AutoReply {
+            on: true,
+            text: "Away".into(),
+            contacts_only: true,
+            start: Some(1_796_203_800_000),
+            ..AutoReply::default()
+        };
+        let setting = replies_setting(&reply);
+        assert_eq!(
+            (setting["status"].as_str(), setting["externalAudience"].as_str()),
+            (Some("scheduled"), Some("contactsOnly"))
+        );
+        let back = auto_reply(&setting);
+        assert_eq!((back.on, back.text.as_str(), back.contacts_only, back.start), (true, "Away", true, reply.start));
+        assert_eq!(back.end, Some(1_796_203_800_000 + 365 * 86_400_000));
+        assert!(!auto_reply(&replies_setting(&AutoReply::default())).on);
+    }
 
     #[test]
     fn picks_the_nearest_of_graphs_colours() {

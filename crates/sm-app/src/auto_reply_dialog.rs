@@ -8,6 +8,7 @@ use gpui_kit::component::date_picker::{DatePicker, DatePickerState};
 use gpui_kit::component::input::{Input, InputState, Textarea, TextareaState};
 use gpui_kit::component::switch::Switch;
 use gpui_kit::component::{ActiveTheme, Disableable, h_flex, v_flex};
+use gpui_kit::prelude::FluentBuilder;
 use gpui_kit::*;
 use gpui_look::dialogs::window as dialog_window;
 use gpui_look::dialogs::{Role, responses};
@@ -23,8 +24,10 @@ impl MailWindow {
         let seen = self.auto_replies.get(&account).map_or(0, |(number, _)| *number);
         self.engine.send(account, Command::AutoReply);
         let (mail, address) = (cx.entity(), self.address(account));
+        // Outlook's replies have no subject.
+        let subject = self.engine.signs_in_with(account) == Some(sm_engine::Provider::Google.name());
         let build = move |_, window: &mut Window, cx: &mut App| {
-            cx.new(|cx| AutoReplyDialog::new(mail, address, seen, window, cx))
+            cx.new(|cx| AutoReplyDialog::new(mail, address, seen, subject, window, cx))
         };
         let save = |view: &Entity<AutoReplyDialog>, window: &mut Window, cx: &mut App| {
             view.update(cx, |this, cx| this.save(window, cx));
@@ -54,6 +57,7 @@ pub struct AutoReplyDialog {
     first: Entity<DatePickerState>,
     last: Entity<DatePickerState>,
     subject: Entity<InputState>,
+    has_subject: bool,
     text: Entity<TextareaState>,
     problem: Option<SharedString>,
     _mail: Subscription,
@@ -68,7 +72,14 @@ fn midnight(day: NaiveDate) -> Option<i64> {
 }
 
 impl AutoReplyDialog {
-    fn new(mail: Entity<MailWindow>, address: String, seen: u64, window: &mut Window, cx: &mut Context<Self>) -> Self {
+    fn new(
+        mail: Entity<MailWindow>,
+        address: String,
+        seen: u64,
+        has_subject: bool,
+        window: &mut Window,
+        cx: &mut Context<Self>,
+    ) -> Self {
         let subscription = cx.observe_in(&mail, window, |this, mail, window, cx| this.heard(&mail, window, cx));
         Self {
             mail: mail.downgrade(),
@@ -81,6 +92,7 @@ impl AutoReplyDialog {
             first: cx.new(|cx| DatePickerState::new(window, cx)),
             last: cx.new(|cx| DatePickerState::new(window, cx)),
             subject: cx.new(|cx| InputState::new(window, cx)),
+            has_subject,
             text: cx.new(|cx| TextareaState::new(window, cx)),
             problem: None,
             _mail: subscription,
@@ -102,7 +114,7 @@ impl AutoReplyDialog {
             (Ok(_), State::Saving) => return dialog_window::close(window, cx),
             (Ok(reply), _) => self.fill(reply, window, cx),
             (Err(reason), State::Saving) => self.problem = Some(format!("Not saved: {reason}").into()),
-            (Err(reason), _) => self.problem = Some(format!("Gmail's settings could not be read: {reason}").into()),
+            (Err(reason), _) => self.problem = Some(format!("The settings could not be read: {reason}").into()),
         }
         self.state = State::Ready;
         cx.notify();
@@ -110,7 +122,7 @@ impl AutoReplyDialog {
 
     fn fill(&mut self, reply: AutoReply, window: &mut Window, cx: &mut Context<Self>) {
         (self.on, self.contacts_only) = (reply.on, reply.contacts_only);
-        // Gmail's end is exclusive.
+        // The end is exclusive.
         let (first, last) = (reply.start.and_then(day), reply.end.and_then(|end| day(end - 1)));
         self.first.update(cx, |picker, cx| picker.set_date(Date::Single(first.map(kit_date)), window, cx));
         self.last.update(cx, |picker, cx| picker.set_date(Date::Single(last.map(kit_date)), window, cx));
@@ -160,7 +172,7 @@ impl Render for AutoReplyDialog {
         let muted = cx.theme().muted_foreground;
         let ready = self.state == State::Ready;
         let note = match self.state {
-            State::Reading => Some("Reading Gmail's settings…"),
+            State::Reading => Some("Reading the settings…"),
             State::Saving => Some("Saving…"),
             State::Ready => None,
         };
@@ -181,7 +193,7 @@ impl Render for AutoReplyDialog {
             )
             .child(row("First day", DatePicker::new(&self.first).placeholder("From now").cleanable(true)))
             .child(row("Last day", DatePicker::new(&self.last).placeholder("Until turned off").cleanable(true)))
-            .child(row("Subject", Input::new(&self.subject).disabled(!ready)))
+            .when(self.has_subject, |this| this.child(row("Subject", Input::new(&self.subject).disabled(!ready))))
             .child(
                 h_flex()
                     .items_start()

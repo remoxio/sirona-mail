@@ -163,8 +163,9 @@ impl AccountManager {
                 .when_some(why, |cell, why| {
                     cell.tooltip(move |window, cx| Tooltip::new(why.clone()).build(window, cx))
                 });
-            let gmail = shown.account_of(&address).and_then(|index| shown.engine.signs_in_with(index))
-                == Some(Provider::Google.name());
+            let signs_in = shown.account_of(&address).and_then(|index| shown.engine.signs_in_with(index));
+            let replies =
+                [Provider::Google, Provider::Microsoft].iter().any(|provider| signs_in == Some(provider.name()));
             let (owner, menu_address) = (self.mail.clone(), address.clone());
             let more = Button::new(("account-more", at))
                 .ghost()
@@ -177,7 +178,7 @@ impl AccountManager {
                     };
                     menu.item(item("Edit…", edit))
                         .item(item("Rules…", rules))
-                        .when(gmail, |menu| menu.item(item("Automatic replies…", auto_reply)))
+                        .when(replies, |menu| menu.item(item("Automatic replies…", auto_reply)))
                         .separator()
                         .item(item("Remove…", remove))
                 });
