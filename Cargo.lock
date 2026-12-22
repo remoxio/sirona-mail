@@ -7670,6 +7670,9 @@ dependencies = [
 [[package]]
 name = "sm-core"
 version = "0.1.0"
+dependencies = [
+ "serde",
+]
 
 [[package]]
 name = "sm-dav"

@@ -53,6 +53,10 @@ fn remove(mail: &WeakEntity<MailWindow>, address: &str, window: &mut Window, cx:
     over(mail, address, window, cx, |mail, index, window, cx| mail.ask_remove(index, window, cx));
 }
 
+fn rules(mail: &WeakEntity<MailWindow>, address: &str, window: &mut Window, cx: &mut App) {
+    over(mail, address, window, cx, |mail, index, window, cx| mail.edit_rules(index, window, cx));
+}
+
 fn auto_reply(mail: &WeakEntity<MailWindow>, address: &str, window: &mut Window, cx: &mut App) {
     over(mail, address, window, cx, |mail, index, window, cx| mail.edit_auto_reply(index, window, cx));
 }
@@ -172,6 +176,7 @@ impl AccountManager {
                         PopupMenuItem::new(label).on_click(move |_, window, cx| run(&mail, &address, window, cx))
                     };
                     menu.item(item("Edit…", edit))
+                        .item(item("Rules…", rules))
                         .when(gmail, |menu| menu.item(item("Automatic replies…", auto_reply)))
                         .separator()
                         .item(item("Remove…", remove))

@@ -33,6 +33,7 @@ mod people_view;
 mod profile_view;
 mod reminders;
 mod respond;
+mod rules;
 mod session;
 mod settings_dialog;
 mod spelling;
@@ -194,6 +195,7 @@ struct MailWindow {
     identities: HashMap<usize, Vec<Identity>>,
     // Last auto-reply answer, numbered so dialogs spot new ones.
     auto_replies: HashMap<usize, (u64, Result<AutoReply, String>)>,
+    rules: HashMap<usize, rules::Asked>,
     _subscriptions: Vec<Subscription>,
     _events: Task<()>,
 }
@@ -267,6 +269,7 @@ actions!(
         OpenSettings,
         ManageAccounts,
         AddAccount,
+        EditRules,
         AboutApp
     ]
 );
@@ -478,6 +481,7 @@ impl MailWindow {
             home: Main::of(window),
             identities: HashMap::new(),
             auto_replies: HashMap::new(),
+            rules: HashMap::new(),
             _subscriptions: subscriptions,
             _events: events,
         }
@@ -633,6 +637,7 @@ impl MailWindow {
             Event::Messages(folder, messages) => {
                 let messages = self.without_pending(account, &folder, messages);
                 self.announce(account, &folder, &messages, window, cx);
+                self.run_rules(account, &folder, &messages, false);
                 let open = account == self.selected.0 && self.current().is_some_and(|open| open.id == folder);
                 // Restore list scroll once there's a list.
                 if open && let Some(y) = self.resume_list.take() {
@@ -733,6 +738,16 @@ impl MailWindow {
             Event::AutoReply(result) => {
                 let number = self.auto_replies.get(&account).map_or(1, |(number, _)| number + 1);
                 self.auto_replies.insert(account, (number, result));
+            }
+            Event::Rules(result) => {
+                let number = self.rules.get(&account).map_or(1, |(number, _)| number + 1);
+                self.rules.insert(account, (number, result));
+            }
+            Event::RuleChanged(result) => {
+                if let Err(reason) = result {
+                    window.push_notification(Notification::error(format!("The rule was not saved: {reason}")), cx);
+                }
+                self.engine.send(account, Command::Rules);
             }
         }
         cx.notify();
@@ -1329,6 +1344,7 @@ impl MailWindow {
                     .menu("Accounts…", Box::new(ManageAccounts))
                     .menu("Add account…", Box::new(AddAccount))
                     .separator()
+                    .menu("Rules…", Box::new(EditRules))
                     .menu("Settings…", Box::new(OpenSettings))
                     .separator()
                     .menu("About Sirona Mail", Box::new(AboutApp))
@@ -2393,6 +2409,7 @@ impl Render for MailWindow {
             .on_action(cx.listener(|this, _: &OpenSettings, window, cx| this.open_settings(window, cx)))
             .on_action(cx.listener(|this, _: &ManageAccounts, window, cx| this.manage_accounts(window, cx)))
             .on_action(cx.listener(|this, _: &AddAccount, window, cx| this.edit_account(None, window, cx)))
+            .on_action(cx.listener(|this, _: &EditRules, window, cx| this.edit_rules(this.selected.0, window, cx)))
             .on_action(cx.listener(|this, _: &AboutApp, window, cx| {
                 this.settings_page = settings_dialog::ABOUT;
                 this.open_settings(window, cx)

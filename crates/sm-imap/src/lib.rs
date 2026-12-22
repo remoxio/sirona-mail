@@ -286,6 +286,7 @@ fn summary(fetch: &Fetch) -> Option<MessageSummary> {
     Some(MessageSummary {
         id: fetch.uid?.to_string(),
         from: from.and_then(|from| from.name().or(from.address())).unwrap_or_default().to_string(),
+        from_address: from.and_then(|from| from.address()).unwrap_or_default().to_lowercase(),
         subject: header.subject().unwrap_or_default().to_string(),
         date: fetch
             .internal_date()

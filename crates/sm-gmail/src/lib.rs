@@ -6,7 +6,7 @@ use reqwest::{Client, Method, StatusCode};
 use serde::de::DeserializeOwned;
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
-use sm_core::{AutoReply, Error, Identity, Result, other, timed};
+use sm_core::{AutoReply, Error, Identity, Result, Rule, other, timed};
 
 pub const GMAIL: &str = "https://gmail.googleapis.com/gmail/v1/users/me/settings";
 
@@ -113,6 +113,83 @@ fn auto_reply(found: Vacation) -> AutoReply {
     }
 }
 
+#[derive(Deserialize)]
+struct Label {
+    id: String,
+    name: String,
+}
+
+#[derive(Deserialize)]
+struct Labels {
+    #[serde(default)]
+    labels: Vec<Label>,
+}
+
+#[derive(Deserialize)]
+struct Filters {
+    #[serde(default)]
+    filter: Vec<Value>,
+}
+
+// A filter moves mail by adding the label and taking it out of the Inbox.
+fn rule(filter: &Value, labels: &[Label]) -> Rule {
+    let (criteria, action) = (&filter["criteria"], &filter["action"]);
+    let ids = |key: &str| -> Vec<&str> {
+        action[key].as_array().map(|ids| ids.iter().filter_map(Value::as_str).collect()).unwrap_or_default()
+    };
+    let (added, removed) = (ids("addLabelIds"), ids("removeLabelIds"));
+    // Own labels only; system ones (STARRED, SPAM, CATEGORY_…) are not folders here.
+    let label =
+        added.iter().find_map(|id| labels.iter().find(|label| label.id == *id && label.id.starts_with("Label_")));
+    let text = |key: &str| criteria[key].as_str().unwrap_or_default().to_string();
+    let shown_criteria = ["from", "to", "subject"];
+    let more_criteria = criteria.as_object().is_some_and(|fields| {
+        fields.iter().any(|(key, value)| {
+            !shown_criteria.contains(&key.as_str())
+                && !matches!(value, Value::Null | Value::Bool(false))
+                && value != "unspecified"
+        })
+    });
+    let moved = label.is_some() && removed.contains(&"INBOX");
+    let known_added = added.iter().all(|id| *id == "TRASH" || label.is_some_and(|label| label.id == *id));
+    let known_removed = removed.iter().all(|id| *id == "UNREAD" || (*id == "INBOX" && label.is_some()));
+    Rule {
+        id: filter["id"].as_str().unwrap_or_default().into(),
+        from: text("from"),
+        to: text("to"),
+        subject: text("subject"),
+        move_to: label.filter(|_| moved).map(|label| label.name.clone()).unwrap_or_default(),
+        read: removed.contains(&"UNREAD"),
+        delete: added.contains(&"TRASH"),
+        on: true,
+        locked: more_criteria || !known_added || !known_removed || added.len() > 2 || action["forward"].is_string(),
+        ..Rule::default()
+    }
+}
+
+fn filter(rule: &Rule, labels: &[Label]) -> Result<Value> {
+    let mut criteria = serde_json::Map::new();
+    for (key, text) in [("from", &rule.from), ("to", &rule.to), ("subject", &rule.subject)] {
+        if !text.trim().is_empty() {
+            criteria.insert(key.into(), text.trim().into());
+        }
+    }
+    let (mut added, mut removed) = (Vec::new(), Vec::new());
+    if !rule.move_to.is_empty() {
+        let label = labels.iter().find(|label| label.name == rule.move_to && label.id.starts_with("Label_"));
+        let label = label.ok_or_else(|| other("Gmail filters can only move mail to your own labels"))?;
+        added.push(label.id.clone());
+        removed.push("INBOX".to_string());
+    }
+    if rule.delete {
+        added.push("TRASH".into());
+    }
+    if rule.read {
+        removed.push("UNREAD".into());
+    }
+    Ok(serde_json::json!({ "criteria": criteria, "action": { "addLabelIds": added, "removeLabelIds": removed } }))
+}
+
 impl GmailSettings {
     pub fn at(base: impl Into<String>) -> Self {
         let client = Client::builder().timeout(Duration::from_secs(30)).build().map_err(|error| error.to_string());
@@ -126,7 +203,12 @@ impl GmailSettings {
     async fn call<T: DeserializeOwned>(&self, method: Method, path: &str, body: Option<String>) -> Result<T> {
         let client = self.client.as_ref().map_err(other)?;
         let token = self.token.as_deref().ok_or(Error::Auth(None))?;
-        let mut request = client.request(method.clone(), format!("{}/{path}", self.base));
+        // "/labels" is beside settings, not in it.
+        let url = match path.strip_prefix('/') {
+            Some(path) => format!("{}/{path}", self.base.trim_end_matches("/settings")),
+            None => format!("{}/{path}", self.base),
+        };
+        let mut request = client.request(method.clone(), url);
         request = request.header(AUTHORIZATION, format!("Bearer {token}"));
         if let Some(body) = body {
             request = request.header(CONTENT_TYPE, "application/json").body(body);
@@ -135,7 +217,9 @@ impl GmailSettings {
         let status = response.status();
         let text = response.text().await.map_err(other)?;
         if status.is_success() {
-            return serde_json::from_str(&text)
+            // DELETE answers with nothing.
+            let text = if text.trim().is_empty() { "null" } else { &text };
+            return serde_json::from_str(text)
                 .map_err(|error| other(format!("Gmail sent what it should not: {error}")));
         }
         let message = serde_json::from_str::<Value>(&text)
@@ -145,9 +229,9 @@ impl GmailSettings {
         Err(match status {
             StatusCode::UNAUTHORIZED => Error::Auth(None),
             // Token lacks the settings scope.
-            StatusCode::FORBIDDEN if message.contains("insufficient") => Error::Auth(Some(
-                "Sign in with Google again to let Sirona Mail change Gmail's automatic replies".into(),
-            )),
+            StatusCode::FORBIDDEN if message.contains("insufficient") => {
+                Error::Auth(Some("Sign in with Google again to let Sirona Mail change Gmail's settings".into()))
+            }
             _ => other(format!("Gmail: {message}")),
         })
     }
@@ -159,6 +243,30 @@ impl GmailSettings {
 
     pub async fn auto_reply(&self) -> Result<AutoReply> {
         Ok(auto_reply(self.call(Method::GET, "vacation", None).await?))
+    }
+
+    async fn labels(&self) -> Result<Vec<Label>> {
+        Ok(self.call::<Labels>(Method::GET, "/labels", None).await?.labels)
+    }
+
+    pub async fn rules(&self) -> Result<Vec<Rule>> {
+        let labels = self.labels().await?;
+        let filters: Option<Filters> = self.call(Method::GET, "filters", None).await?;
+        Ok(filters.map(|found| found.filter.iter().map(|filter| rule(filter, &labels)).collect()).unwrap_or_default())
+    }
+
+    // Gmail cannot change a filter: the new one comes first, then the old one goes.
+    pub async fn save_rule(&self, before: Option<&Rule>, rule: &Rule) -> Result<()> {
+        let body = filter(rule, &self.labels().await?)?.to_string();
+        let _: Value = self.call(Method::POST, "filters", Some(body)).await?;
+        match before {
+            Some(before) => self.delete_rule(before).await,
+            None => Ok(()),
+        }
+    }
+
+    pub async fn delete_rule(&self, rule: &Rule) -> Result<()> {
+        self.call::<Value>(Method::DELETE, &format!("filters/{}", rule.id), None).await.map(drop)
     }
 
     pub async fn set_auto_reply(&self, reply: &AutoReply) -> Result<AutoReply> {
@@ -220,5 +328,35 @@ mod tests {
             (true, "Away", "Back on Monday", true)
         );
         assert_eq!((reply.start, reply.end), (Some(1_796_203_800_000), None));
+    }
+
+    #[test]
+    fn turns_filters_into_rules_and_back() {
+        let labels = vec![
+            Label { id: "Label_7".into(), name: "Work/News".into() },
+            Label { id: "STARRED".into(), name: "STARRED".into() },
+        ];
+        let moves: Value = serde_json::from_str(
+            r#"{"id":"f1","criteria":{"from":"news@x.com","sizeComparison":"unspecified"},
+                "action":{"addLabelIds":["Label_7"],"removeLabelIds":["INBOX","UNREAD"]}}"#,
+        )
+        .unwrap();
+        let read = rule(&moves, &labels);
+        let expected = Rule {
+            id: "f1".into(),
+            from: "news@x.com".into(),
+            move_to: "Work/News".into(),
+            read: true,
+            on: true,
+            ..Rule::default()
+        };
+        assert_eq!(read, expected);
+        assert_eq!(filter(&read, &labels).unwrap()["action"], moves["action"]);
+        let stars: Value =
+            serde_json::from_str(r#"{"id":"f2","criteria":{"query":"big"},"action":{"addLabelIds":["STARRED"]}}"#)
+                .unwrap();
+        assert!(rule(&stars, &labels).locked);
+        let to_starred = Rule { move_to: "STARRED".into(), ..Rule::default() };
+        assert!(filter(&to_starred, &labels).is_err());
     }
 }

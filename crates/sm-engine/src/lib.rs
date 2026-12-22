@@ -21,7 +21,7 @@ use sm_auth::Tokens;
 pub use sm_auth::{OAuthSettings, Provider};
 use sm_core::{
     Attachment, AutoReply, Calendar, CalendarBackend, CalendarEvent, Contact, ContactBackend, Error, Folder,
-    FolderChange, Identity, MailBackend, Mailbox, MessageBody, MessageSummary, NewAttachment, Outgoing, Reply,
+    FolderChange, Identity, MailBackend, Mailbox, MessageBody, MessageSummary, NewAttachment, Outgoing, Reply, Rule,
 };
 use sm_dav::DavBackend;
 pub use sm_dav::{DavSettings, Invitation, invitation, reply_text};
@@ -76,6 +76,9 @@ pub struct AccountConfig {
     // More addresses to send from: "Name <address>" or the address.
     #[serde(default)]
     pub aliases: Vec<String>,
+    // Run by the app, for servers that keep no rules.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub rules: Vec<Rule>,
 }
 
 #[derive(Clone, Debug, Deserialize, PartialEq)]
@@ -238,6 +241,10 @@ pub enum Command {
     Identities,
     AutoReply,
     SetAutoReply(AutoReply),
+    Rules,
+    // The rule as read, if changed, and as it is to be.
+    SaveRule(Option<Rule>, Rule),
+    DeleteRule(Rule),
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -274,6 +281,9 @@ pub enum Event {
     // Send-as addresses; empty if only its own.
     Identities(Vec<Identity>),
     AutoReply(Result<AutoReply, String>),
+    // Ok(None): the server keeps no rules, so the app runs them.
+    Rules(Result<Option<Vec<Rule>>, String>),
+    RuleChanged(Result<(), String>),
     SecretNeeded(Option<String>),
     Browse(String),
     SignedIn,
@@ -342,6 +352,10 @@ impl Handle {
             | Command::AnswerInvitation(..) => self.calendar.as_ref(),
             Command::Contacts | Command::SaveContact(..) | Command::DeleteContact(_) => self.contacts.as_ref(),
             Command::Identities | Command::AutoReply | Command::SetAutoReply(_) => self.settings.as_ref(),
+            // Gmail's filters are in its API; other servers keep rules beside the mail.
+            Command::Rules | Command::SaveRule(..) | Command::DeleteRule(_) => {
+                self.settings.as_ref().or(Some(&self.messages))
+            }
         }
     }
 }
@@ -790,6 +804,15 @@ impl<B: MailBackend + 'static> Worker for Mail<B> {
     async fn execute(&mut self, command: Command) -> sm_core::Result<Event> {
         Ok(match command {
             Command::Refresh => Event::Folders(self.0.folders().await?),
+            Command::Rules => Event::Rules(Ok(self.0.rules().await?)),
+            Command::SaveRule(before, rule) => {
+                self.0.save_rule(before.as_ref(), &rule).await?;
+                Event::RuleChanged(Ok(()))
+            }
+            Command::DeleteRule(rule) => {
+                self.0.delete_rule(&rule).await?;
+                Event::RuleChanged(Ok(()))
+            }
             Command::Messages(folder) => {
                 let messages = self.0.messages(&folder, LIMIT).await?;
                 Event::Messages(folder, messages)
@@ -999,6 +1022,15 @@ impl Worker for GmailWorker {
             }
             Command::AutoReply => Event::AutoReply(Ok(self.gmail.auto_reply().await?)),
             Command::SetAutoReply(reply) => Event::AutoReply(Ok(self.gmail.set_auto_reply(&reply).await?)),
+            Command::Rules => Event::Rules(Ok(Some(self.gmail.rules().await?))),
+            Command::SaveRule(before, rule) => {
+                self.gmail.save_rule(before.as_ref(), &rule).await?;
+                Event::RuleChanged(Ok(()))
+            }
+            Command::DeleteRule(rule) => {
+                self.gmail.delete_rule(&rule).await?;
+                Event::RuleChanged(Ok(()))
+            }
             command => return Err(misrouted(command)),
         })
     }
@@ -1015,6 +1047,8 @@ fn answer(command: &Command, reason: String) -> Option<Event> {
         }
         Command::Label(folder, ids, ..) => Some(Event::Labelled(folder.clone(), ids.clone(), Err(reason))),
         Command::AutoReply | Command::SetAutoReply(_) => Some(Event::AutoReply(Err(reason))),
+        Command::Rules => Some(Event::Rules(Err(reason))),
+        Command::SaveRule(..) | Command::DeleteRule(_) => Some(Event::RuleChanged(Err(reason))),
         Command::SaveEvent(..) | Command::DeleteEvent(..) | Command::SaveCalendar(..) | Command::DeleteCalendar(..) => {
             Some(Event::EventChanged(Err(reason)))
         }
@@ -1074,7 +1108,10 @@ fn stored(store: &Store, address: &str, command: &Command) -> sm_store::Result<O
         | Command::ChangeFolder(_)
         | Command::Identities
         | Command::AutoReply
-        | Command::SetAutoReply(_) => None,
+        | Command::SetAutoReply(_)
+        | Command::Rules
+        | Command::SaveRule(..)
+        | Command::DeleteRule(_) => None,
     })
 }
 

@@ -13,7 +13,7 @@ use serde_json::{Value, json};
 use sm_core::{
     Attendee, Calendar, CalendarBackend, CalendarEvent, Contact, ContactBackend, Error, Folder, FolderChange,
     FolderRole, Headers, MailBackend, Mailbox, MessageBody, MessageSummary, NewAttachment, Outgoing, Repeat, Reply,
-    Respond, Result, changed_elsewhere, ics_uid, meeting_link, other, timed,
+    Respond, Result, Rule, changed_elsewhere, ics_uid, meeting_link, other, timed,
 };
 
 pub const GRAPH: &str = "https://graph.microsoft.com/v1.0";
@@ -330,6 +330,12 @@ fn relative(segments: &[&str]) -> String {
 fn summary(message: GraphMessage) -> MessageSummary {
     MessageSummary {
         id: message.id,
+        from_address: message
+            .from
+            .as_ref()
+            .and_then(|from| from.email_address.address.as_deref())
+            .unwrap_or_default()
+            .to_lowercase(),
         from: message.from.map(|from| from.email_address.shown()).unwrap_or_default(),
         subject: message.subject.unwrap_or_default(),
         date: message.received_date_time.as_deref().and_then(instant).unwrap_or_default(),
@@ -542,6 +548,74 @@ fn contact(contact: GraphContact) -> Contact {
     }
 }
 
+const RULES: [&str; 4] = ["me", "mailFolders", "inbox", "messageRules"];
+type RuleText = fn(&Rule) -> &String;
+const RULE_CONDITIONS: [(&str, RuleText); 3] = [
+    ("senderContains", |rule| &rule.from),
+    ("recipientContains", |rule| &rule.to),
+    ("subjectContains", |rule| &rule.subject),
+];
+
+fn set(value: &Value) -> bool {
+    match value {
+        Value::Null | Value::Bool(false) => false,
+        Value::Array(items) => !items.is_empty(),
+        Value::String(text) => !text.is_empty(),
+        _ => true,
+    }
+}
+
+// Conditions, actions or exceptions this app does not show lock the rule.
+fn rule(found: &Value) -> Rule {
+    let (conditions, actions) = (&found["conditions"], &found["actions"]);
+    let first = |key: &str| conditions[key][0].as_str().unwrap_or_default().to_string();
+    let more = |object: &Value, shown: &[&str]| {
+        object.as_object().is_some_and(|fields| {
+            fields.iter().any(|(key, value)| {
+                set(value) && (!shown.contains(&key.as_str()) || value.as_array().is_some_and(|items| items.len() > 1))
+            })
+        })
+    };
+    let condition_keys = RULE_CONDITIONS.map(|(key, _)| key);
+    Rule {
+        id: found["id"].as_str().unwrap_or_default().into(),
+        name: found["displayName"].as_str().unwrap_or_default().into(),
+        from: first("senderContains"),
+        to: first("recipientContains"),
+        subject: first("subjectContains"),
+        move_to: actions["moveToFolder"].as_str().unwrap_or_default().into(),
+        read: actions["markAsRead"] == true,
+        delete: actions["delete"] == true,
+        on: found["isEnabled"] != false,
+        locked: more(conditions, &condition_keys)
+            || more(actions, &["moveToFolder", "markAsRead", "delete", "stopProcessingRules"])
+            || more(&found["exceptions"], &[]),
+    }
+}
+
+// Into what the server has, so parts not shown stay.
+fn rule_changes(mut found: Value, rule: &Rule) -> Value {
+    let name = Some(rule.name.trim()).filter(|name| !name.is_empty()).unwrap_or("Rule");
+    let mut put = |part: &str, key: &str, value: Option<Value>| {
+        if !found[part].is_object() {
+            found[part] = json!({});
+        }
+        let fields = found[part].as_object_mut().expect("made an object above");
+        match value {
+            Some(value) => fields.insert(key.into(), value),
+            None => fields.remove(key),
+        };
+    };
+    for (key, text) in RULE_CONDITIONS {
+        let text = text(rule).trim();
+        put("conditions", key, (!text.is_empty()).then(|| json!([text])));
+    }
+    put("actions", "moveToFolder", (!rule.move_to.is_empty()).then(|| rule.move_to.clone().into()));
+    put("actions", "markAsRead", rule.read.then_some(true.into()));
+    put("actions", "delete", rule.delete.then_some(true.into()));
+    json!({ "displayName": name, "conditions": found["conditions"], "actions": found["actions"] })
+}
+
 // What changed since `before`; changed phones all become business phones.
 fn contact_changes(before: Option<&Contact>, contact: &Contact) -> Value {
     let mut changes = serde_json::Map::new();
@@ -636,6 +710,10 @@ impl GraphBackend {
                 .unwrap_or_else(|| status.to_string());
             return Err(match status {
                 StatusCode::UNAUTHORIZED => Error::Auth(None),
+                // Signed in before rules needed MailboxSettings.ReadWrite.
+                StatusCode::FORBIDDEN if path.contains("/messageRules") => {
+                    Error::Auth(Some("Sign in with Microsoft again to let Sirona Mail change Outlook's rules".into()))
+                }
                 _ => other(format!("Microsoft Graph: {message}")),
             });
         }
@@ -1138,6 +1216,37 @@ impl MailBackend for GraphBackend {
         Ok(true)
     }
 
+    async fn rules(&mut self) -> Result<Option<Vec<Rule>>> {
+        let page: Page<Value> = self.get(self.url(&RULES, &[])?, None).await?;
+        let mut found = page.value;
+        found.sort_by_key(|rule| rule["sequence"].as_i64().unwrap_or_default());
+        Ok(Some(found.iter().map(rule).collect()))
+    }
+
+    async fn save_rule(&mut self, before: Option<&Rule>, rule: &Rule) -> Result<()> {
+        let Some(before) = before else {
+            let page: Page<Value> = self.get(self.url(&RULES, &[])?, None).await?;
+            let last = page.value.iter().filter_map(|rule| rule["sequence"].as_i64()).max().unwrap_or_default();
+            let mut body = rule_changes(json!({ "actions": { "stopProcessingRules": false } }), rule);
+            body["sequence"] = (last + 1).into();
+            body["isEnabled"] = true.into();
+            return self.post(&RULES, body.to_string()).await.map(drop);
+        };
+        let url = self.url(&[&RULES[..], &[before.id.as_str()]].concat(), &[])?;
+        let found: Value = self.get(url.clone(), None).await?;
+        let body = rule_changes(found, rule).to_string();
+        self.call(|| {
+            Ok(self.request(Method::PATCH, url.clone())?.header(CONTENT_TYPE, "application/json").body(body.clone()))
+        })
+        .await
+        .map(drop)
+    }
+
+    async fn delete_rule(&mut self, rule: &Rule) -> Result<()> {
+        let url = self.url(&[&RULES[..], &[rule.id.as_str()]].concat(), &[])?;
+        self.call(|| self.request(Method::DELETE, url.clone())).await.map(drop)
+    }
+
     async fn search(&mut self, folder: &str, query: &str, limit: u32) -> Result<Vec<MessageSummary>> {
         let (top, search) = (limit.to_string(), kql(query));
         let query = [("$select", MESSAGE_FIELDS), ("$search", search.as_str()), ("$top", top.as_str())];
@@ -1321,6 +1430,38 @@ mod tests {
         // Midnight as given, and midnight in Budapest given in UTC: both the 3rd.
         assert_eq!(day("2026-12-03T00:00:00.0000000"), Some(local("2026-12-03")));
         assert_eq!(day("2026-12-02T23:00:00.0000000"), Some(local("2026-12-03")));
+    }
+
+    #[test]
+    fn reads_and_writes_only_the_rule_parts_it_shows() {
+        let found = json!({
+            "id": "r1", "displayName": "News", "sequence": 2, "isEnabled": true,
+            "conditions": { "senderContains": ["news@"], "subjectContains": [] },
+            "actions": { "moveToFolder": "f9", "markAsRead": true, "stopProcessingRules": true },
+        });
+        let read = rule(&found);
+        let expected = Rule {
+            id: "r1".into(),
+            name: "News".into(),
+            from: "news@".into(),
+            move_to: "f9".into(),
+            read: true,
+            on: true,
+            ..Rule::default()
+        };
+        assert_eq!(read, expected);
+        let changed = Rule { from: String::new(), subject: "Sale".into(), move_to: String::new(), ..read };
+        assert_eq!(
+            rule_changes(found.clone(), &changed),
+            json!({
+                "displayName": "News",
+                "conditions": { "subjectContains": ["Sale"] },
+                "actions": { "markAsRead": true, "stopProcessingRules": true },
+            })
+        );
+        let mut forwards = found;
+        forwards["actions"]["forwardTo"] = json!([{ "emailAddress": { "address": "a@x" } }]);
+        assert!(rule(&forwards).locked);
     }
 
     #[test]

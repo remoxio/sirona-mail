@@ -6,7 +6,7 @@ use sm_core::FolderRole::{self, *};
 use sm_core::{
     Account, Attachment, Attendee, Calendar, CalendarBackend, CalendarEvent, Contact, ContactBackend, Error, Folder,
     FolderChange, Headers, MailBackend, Mailbox, MessageBody, MessageSummary, NewAttachment, Outgoing, Repeat, Reply,
-    Result,
+    Result, Rule,
 };
 use sm_engine::{Backends, Engine};
 
@@ -342,6 +342,7 @@ struct SampleBackend {
     // Where a sample went; empty once deleted.
     moved: Arc<Mutex<HashMap<u32, String>>>,
     people: Arc<Mutex<Vec<Contact>>>,
+    rules: Arc<Mutex<Vec<Rule>>>,
     // Saved events by id; none once deleted.
     edited: Arc<Mutex<HashMap<String, Option<CalendarEvent>>>>,
     // Added or changed calendars by id; none once deleted.
@@ -386,8 +387,28 @@ impl MailBackend for SampleBackend {
                     _ => ["you@outlook.com", "you@gmail.com", "you@icloud.com"].map(String::from).to_vec(),
                 },
                 thread: message.subject.trim_start_matches("Re: ").into(),
+                from_address: format!("{}@example.com", message.from.to_lowercase().replace(' ', ".")),
             })
             .collect())
+    }
+
+    async fn rules(&mut self) -> Result<Option<Vec<Rule>>> {
+        Ok(Some(self.rules.lock().unwrap().clone()))
+    }
+
+    async fn save_rule(&mut self, before: Option<&Rule>, rule: &Rule) -> Result<()> {
+        let mut rules = self.rules.lock().unwrap();
+        let id = before.map_or_else(|| format!("rule-{}", rules.len()), |before| before.id.clone());
+        match rules.iter_mut().find(|found| found.id == id) {
+            Some(found) => *found = Rule { id, ..rule.clone() },
+            None => rules.push(Rule { id, on: true, ..rule.clone() }),
+        }
+        Ok(())
+    }
+
+    async fn delete_rule(&mut self, rule: &Rule) -> Result<()> {
+        self.rules.lock().unwrap().retain(|found| found.id != rule.id);
+        Ok(())
     }
 
     async fn search(&mut self, folder: &str, query: &str, limit: u32) -> Result<Vec<MessageSummary>> {
@@ -647,6 +668,7 @@ pub fn start(engine: &mut Engine) -> Vec<Account> {
                 flagged: Arc::default(),
                 moved: Arc::new(Mutex::new(moved)),
                 people: Arc::new(Mutex::new(people())),
+                rules: Arc::default(),
                 edited: Arc::default(),
                 calendars: Arc::default(),
             };

@@ -505,6 +505,7 @@ impl AccountDialog {
             subscriptions: Vec::new(),
             signature: String::new(),
             aliases: Vec::new(),
+            rules: Vec::new(),
         });
         let fallback = if self.kind == Kind::Other { domain } else { self.kind.label().into() };
         account.name = some(self.text(Field::Name, cx)).unwrap_or(fallback);

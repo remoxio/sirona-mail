@@ -4,6 +4,8 @@ use std::path::PathBuf;
 use std::sync::OnceLock;
 use std::time::{Duration, Instant};
 
+use serde::{Deserialize, Serialize};
+
 // Step timings on stderr when SIRONAMAIL_TIMING is set.
 pub async fn timed<T>(what: impl FnOnce() -> String, work: impl Future<Output = T>) -> T {
     static ON: OnceLock<bool> = OnceLock::new();
@@ -53,6 +55,8 @@ pub struct MessageSummary {
     // IMAP UID in decimal, or Graph/EWS item id.
     pub id: String,
     pub from: String,
+    // The sender's address, lowercase.
+    pub from_address: String,
     pub subject: String,
     pub date: i64,
     pub preview: String,
@@ -392,6 +396,37 @@ pub struct AutoReply {
     pub end: Option<i64>,
 }
 
+// Given conditions must all match, by "contains", any case.
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Rule {
+    #[serde(skip)]
+    pub id: String,
+    pub name: String,
+    pub from: String,
+    pub to: String,
+    pub subject: String,
+    // The account's folder id; empty leaves the mail where it is.
+    pub move_to: String,
+    pub read: bool,
+    pub delete: bool,
+    #[serde(skip)]
+    pub on: bool,
+    // The server's rule does more than this app shows, so it is not edited here.
+    #[serde(skip)]
+    pub locked: bool,
+}
+
+impl Rule {
+    pub fn matches(&self, message: &MessageSummary) -> bool {
+        let has = |text: &str, part: &str| text.to_lowercase().contains(&part.trim().to_lowercase());
+        let from = format!("{} {}", message.from, message.from_address);
+        (self.from.trim().is_empty() || has(&from, &self.from))
+            && (self.to.trim().is_empty() || message.to.iter().any(|to| has(to, &self.to)))
+            && (self.subject.trim().is_empty() || has(&message.subject, &self.subject))
+    }
+}
+
 pub trait MailBackend: Send {
     fn set_secret(&mut self, secret: String);
     fn folders(&mut self) -> impl Future<Output = Result<Vec<Folder>>> + Send;
@@ -433,6 +468,16 @@ pub trait MailBackend: Send {
         query: &str,
         limit: u32,
     ) -> impl Future<Output = Result<Vec<MessageSummary>>> + Send;
+    // None: the server keeps no rules, so the app runs its own.
+    fn rules(&mut self) -> impl Future<Output = Result<Option<Vec<Rule>>>> + Send {
+        async { Ok(None) }
+    }
+    fn save_rule(&mut self, _before: Option<&Rule>, _rule: &Rule) -> impl Future<Output = Result<()>> + Send {
+        async { Err(Error::Other("this server keeps no rules".into())) }
+    }
+    fn delete_rule(&mut self, _rule: &Rule) -> impl Future<Output = Result<()>> + Send {
+        async { Err(Error::Other("this server keeps no rules".into())) }
+    }
     // True if the inbox may have changed; false after `most`.
     fn changes(&mut self, most: Duration) -> impl Future<Output = Result<bool>> + Send {
         let _ = most;

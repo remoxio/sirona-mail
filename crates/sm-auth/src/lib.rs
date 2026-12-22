@@ -20,8 +20,7 @@ const GOOGLE_SCOPES: &str = "https://mail.google.com/ https://www.googleapis.com
 // "common": personal and work accounts.
 const MICROSOFT_AUTHORIZE: &str = "https://login.microsoftonline.com/common/oauth2/v2.0/authorize";
 const MICROSOFT_TOKEN: &str = "https://login.microsoftonline.com/common/oauth2/v2.0/token";
-const MICROSOFT_SCOPES: &str =
-    "offline_access User.Read Mail.ReadWrite Mail.Send Calendars.ReadWrite Contacts.ReadWrite";
+const MICROSOFT_SCOPES: &str = "offline_access User.Read Mail.ReadWrite Mail.Send Calendars.ReadWrite Contacts.ReadWrite MailboxSettings.ReadWrite";
 const WAIT: Duration = Duration::from_secs(600);
 const IDLE: Duration = Duration::from_secs(5);
 const MARGIN: Duration = Duration::from_secs(300);
