@@ -1358,7 +1358,10 @@ impl DavBackend {
     }
 
     async fn ask_free_busy(&mut self, me: &Mailbox, addresses: &[String], start: i64, end: i64) -> Result<Vec<Busy>> {
-        let outbox = self.principal_href(CALDAV, "schedule-outbox-URL").await?;
+        let outbox = self.principal_href(CALDAV, "schedule-outbox-URL").await.map_err(|error| match error {
+            Error::Other(_) => other("this calendar server does not tell when others are free"),
+            error => error,
+        })?;
         let body = free_busy_request(me, addresses, start, end);
         let headers = [(CONTENT_TYPE, ICS)];
         let (_, text) = self.send("POST", outbox, &headers, body).await?;
