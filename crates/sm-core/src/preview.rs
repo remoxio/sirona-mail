@@ -1,0 +1,51 @@
+// What the app can show of an attachment itself; the rest opens in another app.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub enum Preview {
+    Picture,
+    Text,
+}
+
+// Longer text is cut there.
+pub const TEXT_LIMIT: usize = 512 * 1024;
+
+pub fn preview(name: &str, mime: &str) -> Option<Preview> {
+    let mime = mime.to_ascii_lowercase();
+    let extension = name.rsplit_once('.').map(|(_, extension)| extension.to_ascii_lowercase()).unwrap_or_default();
+    // HTML and SVG can carry scripts and remote content; they open elsewhere.
+    match extension.as_str() {
+        "png" | "jpg" | "jpeg" | "gif" | "webp" | "bmp" => Some(Preview::Picture),
+        "txt" | "log" | "csv" | "md" | "json" | "xml" | "ics" | "vcf" | "ini" | "toml" | "yaml" | "yml" | "diff"
+        | "patch" => Some(Preview::Text),
+        "" if ["image/png", "image/jpeg", "image/gif", "image/webp", "image/bmp"].contains(&mime.as_str()) => {
+            Some(Preview::Picture)
+        }
+        "" if mime == "text/plain" => Some(Preview::Text),
+        _ => None,
+    }
+}
+
+// The text as shown: invalid UTF-8 replaced, cut at TEXT_LIMIT on a character boundary.
+pub fn text(bytes: &[u8]) -> String {
+    let mut text = String::from_utf8_lossy(&bytes[..bytes.len().min(TEXT_LIMIT)]).into_owned();
+    if bytes.len() > TEXT_LIMIT {
+        text.push_str("\n…");
+    }
+    text
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn shows_pictures_and_plain_text_only() {
+        assert_eq!(preview("Scan.JPG", "application/octet-stream"), Some(Preview::Picture));
+        assert_eq!(preview("notes.txt", ""), Some(Preview::Text));
+        assert_eq!(preview("image", "image/png"), Some(Preview::Picture));
+        for other in [("page.html", "text/html"), ("logo.svg", "image/svg+xml"), ("doc.pdf", "")] {
+            assert_eq!(preview(other.0, other.1), None, "{other:?}");
+        }
+        let long = "é".repeat(TEXT_LIMIT);
+        assert!(text(long.as_bytes()).ends_with('…'));
+    }
+}

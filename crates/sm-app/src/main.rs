@@ -35,6 +35,7 @@ mod mock;
 mod new_mail;
 mod outbox;
 mod people_view;
+mod preview_dialog;
 mod profile_view;
 mod receipts;
 mod reminders;

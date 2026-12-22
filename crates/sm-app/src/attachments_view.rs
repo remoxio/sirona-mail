@@ -15,6 +15,7 @@ pub type AttachmentKey = (usize, String, String, String);
 
 pub enum Want {
     Open,
+    Preview(sm_core::preview::Preview, String),
     // winmail.dat: its files into a folder, which opens.
     Unpack,
     Save(PathBuf),
@@ -281,7 +282,12 @@ impl MailWindow {
         if risky(&attachment.name) {
             return self.save_attachment((account, folder, id), attachment, window, cx);
         }
-        let want = if sm_core::tnef::is_tnef(&attachment.name, &attachment.mime) { Want::Unpack } else { Want::Open };
+        let preview = sm_core::preview::preview(&attachment.name, &attachment.mime);
+        let want = match preview {
+            _ if sm_core::tnef::is_tnef(&attachment.name, &attachment.mime) => Want::Unpack,
+            Some(kind) => Want::Preview(kind, attachment.name.clone()),
+            None => Want::Open,
+        };
         self.wanted.insert((account, folder.clone(), id.clone(), attachment.id.clone()), want);
         self.engine.send(account, Command::Attachment(folder, id, attachment));
     }
@@ -317,6 +323,18 @@ impl MailWindow {
     pub fn attachment_ready(&mut self, key: AttachmentKey, file: PathBuf, window: &mut Window, cx: &mut Context<Self>) {
         match self.wanted.remove(&key) {
             Some(Want::Open) => cx.open_with_system(&file),
+            Some(Want::Preview(kind, name)) => {
+                let read = file.clone();
+                let text = cx.background_spawn(async move {
+                    (kind == sm_core::preview::Preview::Text)
+                        .then(|| std::fs::read(&read).map(|bytes| sm_core::preview::text(&bytes)).unwrap_or_default())
+                });
+                cx.spawn_in(window, async move |_, cx| {
+                    let text = text.await;
+                    let _ = cx.update(|window, cx| crate::preview_dialog::open(name, file, kind, text, window, cx));
+                })
+                .detach();
+            }
             Some(Want::Unpack) => {
                 let unpacked = cx.background_spawn(async move { unpack(&file) });
                 cx.spawn_in(window, async move |_, cx| {

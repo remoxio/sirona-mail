@@ -319,9 +319,10 @@ const PEOPLE: [(&str, &str, &str, &str); 6] = [
     ("Sam Okafor", "", "sam.okafor@example.com", "+44 7700 900123"),
 ];
 
-const TRIP: [(&str, &str, &[u8]); 2] = [
+const TRIP: [(&str, &str, &[u8]); 3] = [
     ("Itinerary.txt", "text/plain", b"Vienna\nFlight NW 2041, Friday 07:35\nHotel Sacher, 3 nights\n"),
     ("Boarding pass.pdf", "application/pdf", BOARDING_PASS),
+    ("Hotel.png", "image/png", include_bytes!("../../../assets/icons/hicolor/192x192/apps/sirona-mail.png")),
 ];
 
 const BOARDING_PASS: &[u8] = b"%PDF-1.4
