@@ -2174,11 +2174,27 @@ impl MailWindow {
             })
             .child(
                 div()
+                    .flex_1()
                     .text_sm()
                     .truncate()
                     .text_color(if unread_row || selected { text } else { muted })
                     .child(message.subject.clone()),
-            );
+            )
+            .when_some(sm_core::checks::one_time_code(&message.subject, &message.preview), |line, code| {
+                line.child(
+                    Button::new(SharedString::from(format!("code-{id}")))
+                        .xsmall()
+                        .outline()
+                        .icon(IconName::Copy)
+                        .label(code.clone())
+                        .tooltip("Copy the code")
+                        .on_click(move |_, window, cx| {
+                            cx.stop_propagation();
+                            cx.write_to_clipboard(ClipboardItem::new_string(code.clone()));
+                            window.push_notification(Notification::info(format!("Copied {code}.")), cx);
+                        }),
+                )
+            });
         let row = v_flex()
             .id(SharedString::from(row_id))
             .relative()

@@ -46,6 +46,11 @@ What other mail, calendar and contacts apps do, and where Sirona Mail stands. Th
 | Templates and quick parts | OL, TB, GM, SP, EM | — | P3 |
 | Unsubscribe button (`List-Unsubscribe`) | GM, OL, AP, SP | — | P2 |
 | Block a sender | OL, GM, AP, SP | — | P2 |
+| Warn before sending: "attached" but no file, no subject | OL, TB, GM, SP | Done (own words only, not the signature or quote; English, Hungarian, German, French, Spanish, Italian, Dutch; file names like report.pdf) | — |
+| Copy a one-time login code from the list | AP, SP | Done (from the subject and preview; dates, prices and phone numbers left out) | — |
+| Strip tracking from links | TB, SP | — | P2 |
+| Show message source | OL, TB, AP, EM | — | P2 |
+| Empty Trash and Junk after some days | OL, TB, EM | — | P3 |
 | Phishing hints (link text ≠ address, look-alike domains) | TB, OL | — | P2 |
 | Sender pictures (contacts, BIMI) | OL, AP, GM, SP | — | P3 |
 | Importance and read receipts | OL, TB, EM | — | P3 |

@@ -625,12 +625,18 @@ impl Composer {
             return cx.notify();
         }
         let message = self.message([to, cc, bcc], cx);
-        if !message.subject.is_empty() {
+        let promised = sm_core::checks::promised_file(&message.text)
+            .filter(|_| self.files.is_empty() && self.forwarded.is_empty())
+            .map(|word| format!("It says “{word}”, but nothing is attached."));
+        let untitled = message.subject.is_empty().then(|| "It has no subject.".to_string());
+        let found: Vec<String> = promised.into_iter().chain(untitled).collect();
+        if found.is_empty() {
             return self.hand_over(message, cx);
         }
         let composer = cx.weak_entity();
-        let (title, text) = ("Send without a subject?".into(), "The message has no subject.".into());
-        question(title, text, "Send".into(), false, window, cx, move |_, cx| {
+        let title =
+            if found.len() == 1 && message.subject.is_empty() { "Send without a subject?" } else { "Send anyway?" };
+        question(title.into(), found.join(" "), "Send".into(), false, window, cx, move |_, cx| {
             let _ = composer.update(cx, |composer, cx| composer.hand_over(message.clone(), cx));
         });
     }

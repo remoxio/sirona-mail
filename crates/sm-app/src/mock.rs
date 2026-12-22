@@ -95,7 +95,7 @@ fn accounts() -> Vec<Account> {
     ]
 }
 
-const OUTLOOK: [Message; 7] = [
+const OUTLOOK: [Message; 8] = [
     Message {
         minutes_ago: 35,
         from: "Ada Weber",
@@ -144,6 +144,13 @@ const OUTLOOK: [Message; 7] = [
         subject: "Invoice 2026-1187",
         preview: "Your invoice for November is ready. Amount due: 49.00 EUR.",
         unread: false,
+    },
+    Message {
+        minutes_ago: 4,
+        from: "Contoso Account",
+        subject: "Your sign-in code",
+        preview: "Use 482913 to sign in. It expires in 10 minutes.",
+        unread: true,
     },
 ];
 
