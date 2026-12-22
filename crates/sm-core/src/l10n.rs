@@ -76,6 +76,11 @@ fn pick<'a>(tag: &str, ours: &[&'a str]) -> Option<&'a str> {
     })
 }
 
+/// The system's locale as it gives it (`hu-HU`), spoken by the app or not.
+pub fn system_locale() -> Option<String> {
+    sys_locale::get_locale()
+}
+
 /// The system's language, where the app speaks it.
 pub fn system_language() -> Option<String> {
     sys_locale::get_locale().and_then(|tag| supported(&tag)).map(str::to_owned)
