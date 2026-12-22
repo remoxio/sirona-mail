@@ -1020,7 +1020,10 @@ impl<B: CalendarBackend + 'static> Worker for Calendars<B> {
             }
             Command::DeleteEvent(event, series) => {
                 self.0.delete_event(&event, series).await?;
-                Ok(Event::EventChanged(Ok(())))
+                Ok(match self.0.take_invitation() {
+                    Some(text) => Event::Invite(text),
+                    None => Event::EventChanged(Ok(())),
+                })
             }
             Command::SaveCalendar(before, calendar) => {
                 self.0.save_calendar(before.as_ref(), &calendar).await?;

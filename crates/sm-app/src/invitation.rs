@@ -31,17 +31,33 @@ impl MailWindow {
         let Some(invitation) = sm_engine::invitation(&text) else { return };
         let event = invitation.event;
         let me = self.me(account);
+        // Only the organizer tells everyone; an attendee's own copy changes quietly.
+        if event.organizer.as_ref().is_some_and(|organizer| !organizer.address.eq_ignore_ascii_case(&me.address)) {
+            return;
+        }
         let who = if me.name.is_empty() { me.address.clone() } else { me.name.clone() };
+        let (title, when) = (event.title.clone(), calendar_view::when(&event));
+        let revised =
+            text.lines().find_map(|line| line.strip_prefix("SEQUENCE:")?.trim().parse::<u32>().ok()).unwrap_or(0) > 0;
+        let (subject, body) = match (invitation.method.as_str(), revised) {
+            ("CANCEL", _) => (
+                sm_core::t!("invitation.mail.cancel.subject", title = title),
+                sm_core::t!("invitation.mail.cancel.text", who = who, title = title, when = when),
+            ),
+            (_, true) => (
+                sm_core::t!("invitation.mail.update.subject", title = title),
+                sm_core::t!("invitation.mail.update.text", who = who, title = title, when = when),
+            ),
+            _ => (
+                sm_core::t!("invitation.mail.subject", title = title),
+                sm_core::t!("invitation.mail.text", who = who, title = title, when = when),
+            ),
+        };
         let invitation = Outgoing {
             from: me,
             to: event.attendees.iter().map(|attendee| attendee.mailbox.clone()).collect(),
-            subject: sm_core::t!("invitation.mail.subject", title = event.title),
-            text: sm_core::t!(
-                "invitation.mail.text",
-                who = who,
-                title = event.title,
-                when = calendar_view::when(&event)
-            ),
+            subject,
+            text: body,
             calendar: Some(text),
             ..Outgoing::default()
         };

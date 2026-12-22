@@ -2003,6 +2003,14 @@
     "message": "Decline",
     "description": "Button on a meeting invitation"
   },
+  "invitation.mail.cancel.subject": {
+    "message": "Cancelled: {title}",
+    "description": "Subject of the mail telling attendees an event is off"
+  },
+  "invitation.mail.cancel.text": {
+    "message": "{who} cancelled {title}, {when}.",
+    "description": "Body of the cancellation mail"
+  },
   "invitation.mail.subject": {
     "message": "Invitation: {title}",
     "description": "Subject of the mail sent to invited people; title is the event's"
@@ -2010,6 +2018,14 @@
   "invitation.mail.text": {
     "message": "{who} invites you: {title}, {when}.",
     "description": "Text of the invitation mail; who is the sender, when the event's day and time"
+  },
+  "invitation.mail.update.subject": {
+    "message": "Updated: {title}",
+    "description": "Subject of the mail telling attendees an event changed"
+  },
+  "invitation.mail.update.text": {
+    "message": "{who} changed {title}. It is now {when}.",
+    "description": "Body of the update mail"
   },
   "invitation.organizer": {
     "message": "Organizer: {who}",

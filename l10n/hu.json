@@ -1502,11 +1502,23 @@
   "invitation.decline": {
     "message": "Elutasítás"
   },
+  "invitation.mail.cancel.subject": {
+    "message": "Lemondva: {title}"
+  },
+  "invitation.mail.cancel.text": {
+    "message": "{who} lemondta: {title}, {when}."
+  },
   "invitation.mail.subject": {
     "message": "Meghívás: {title}"
   },
   "invitation.mail.text": {
     "message": "{who} meghív: {title}, {when}."
+  },
+  "invitation.mail.update.subject": {
+    "message": "Módosítva: {title}"
+  },
+  "invitation.mail.update.text": {
+    "message": "{who} módosította: {title}. Az új időpont: {when}."
   },
   "invitation.organizer": {
     "message": "Szervező: {who}"

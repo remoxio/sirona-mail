@@ -307,6 +307,19 @@ pub fn request_text(mut ical: ICalendar) -> String {
     ical.to_string()
 }
 
+// What the attendees get when the organizer drops the event.
+pub fn cancel_text(mut ical: ICalendar) -> String {
+    bump(&mut ical);
+    let at: Vec<usize> = events(&ical).collect();
+    for at in at {
+        let status = entry(ICalendarProperty::Status, Vec::new(), ICalendarValue::Status(ICalendarStatus::Cancelled));
+        replace(&mut ical.components[at], &[ICalendarProperty::Status], [status]);
+    }
+    let method = entry(ICalendarProperty::Method, Vec::new(), ICalendarValue::Method(ICalendarMethod::Cancel));
+    replace(&mut ical.components[0], &[ICalendarProperty::Method], [method]);
+    ical.to_string()
+}
+
 // The invitation as kept in my calendar: my answer in it, without the mail's METHOD.
 fn sequence(ical: &ICalendar) -> i64 {
     events(ical)
@@ -1737,9 +1750,15 @@ impl CalendarBackend for DavBackend {
         let mut ical = self.read(url.clone()).await?;
         let moved = before.calendar != event.calendar;
         change(&mut ical, Some(before), event, series || moved, zone.as_deref())?;
+        // The app mails it only when the account organizes the event.
+        let update = (!event.attendees.is_empty()).then(|| request_text(ical.clone()));
         if !moved {
             let headers: Vec<_> = [(CONTENT_TYPE, ICS)].into_iter().chain(matching(before)).collect();
-            return self.send("PUT", url, &headers, ical.to_string()).await.map(drop);
+            self.send("PUT", url, &headers, ical.to_string()).await?;
+            if update.is_some() && !self.schedules().await {
+                self.invitation = update;
+            }
+            return Ok(());
         }
         // The whole file into the other calendar under its own name, then out of this one.
         let name = url.path_segments().and_then(|mut segments| segments.next_back()).unwrap_or_default();
@@ -1757,7 +1776,12 @@ impl CalendarBackend for DavBackend {
         let url = Url::parse(&event.id).map_err(other)?;
         let mut headers: Vec<_> = matching(event).collect();
         if series || !event.repeats() {
-            return self.send("DELETE", url, &headers, String::new()).await.map(drop);
+            // shortcut: a whole event's cancellation only; one dropped occurrence tells nobody.
+            let invited = !event.attendees.is_empty() && !self.schedules().await;
+            let cancel = if invited { self.read(url.clone()).await.ok().map(cancel_text) } else { None };
+            self.send("DELETE", url, &headers, String::new()).await?;
+            self.invitation = cancel;
+            return Ok(());
         }
         let mut ical = self.read(url.clone()).await?;
         skip(&mut ical, event.start)?;
@@ -1899,6 +1923,19 @@ mod tests {
     <propstat><prop><calendar-color xmlns="http://apple.com/ns/ical/"/><supported-calendar-component-set xmlns="urn:ietf:params:xml:ns:caldav"/></prop><status>HTTP/1.1 404 Not Found</status></propstat>
   </response>
 </multistatus>"##;
+
+    #[test]
+    fn cancels_for_everyone() {
+        let ical = ICalendar::parse(
+            "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nBEGIN:VEVENT\r\nUID:u\r\nSEQUENCE:2\r\nDTSTART:20270115T090000Z\r\n\
+             ORGANIZER:mailto:me@x.com\r\nATTENDEE:mailto:ada@x.com\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+        )
+        .unwrap();
+        let text = cancel_text(ical);
+        for line in ["METHOD:CANCEL", "STATUS:CANCELLED", "SEQUENCE:3", "ATTENDEE:mailto:ada@x.com"] {
+            assert!(text.contains(line), "{text}");
+        }
+    }
 
     #[test]
     fn reads_and_writes_google_tasks() {
