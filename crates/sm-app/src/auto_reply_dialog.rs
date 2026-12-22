@@ -24,10 +24,12 @@ impl MailWindow {
         let seen = self.auto_replies.get(&account).map_or(0, |(number, _)| *number);
         self.engine.send(account, Command::AutoReply);
         let (mail, address) = (cx.entity(), self.address(account));
-        // Outlook's replies have no subject.
-        let subject = self.engine.signs_in_with(account) == Some(sm_engine::Provider::Google.name());
+        // Outlook's replies have no subject; Sieve's cannot see the contacts.
+        let signs_in = self.engine.signs_in_with(account);
+        let (google, microsoft) = (sm_engine::Provider::Google.name(), sm_engine::Provider::Microsoft.name());
+        let shown = (signs_in != Some(microsoft), signs_in == Some(google) || signs_in == Some(microsoft));
         let build = move |_, window: &mut Window, cx: &mut App| {
-            cx.new(|cx| AutoReplyDialog::new(mail, address, seen, subject, window, cx))
+            cx.new(|cx| AutoReplyDialog::new(mail, address, seen, shown, window, cx))
         };
         let save = |view: &Entity<AutoReplyDialog>, window: &mut Window, cx: &mut App| {
             view.update(cx, |this, cx| this.save(window, cx));
@@ -58,6 +60,7 @@ pub struct AutoReplyDialog {
     last: Entity<DatePickerState>,
     subject: Entity<InputState>,
     has_subject: bool,
+    has_contacts: bool,
     text: Entity<TextareaState>,
     problem: Option<SharedString>,
     _mail: Subscription,
@@ -76,7 +79,7 @@ impl AutoReplyDialog {
         mail: Entity<MailWindow>,
         address: String,
         seen: u64,
-        has_subject: bool,
+        (has_subject, has_contacts): (bool, bool),
         window: &mut Window,
         cx: &mut Context<Self>,
     ) -> Self {
@@ -93,6 +96,7 @@ impl AutoReplyDialog {
             last: cx.new(|cx| DatePickerState::new(window, cx)),
             subject: cx.new(|cx| InputState::new(window, cx)),
             has_subject,
+            has_contacts,
             text: cx.new(|cx| TextareaState::new(window, cx)),
             problem: None,
             _mail: subscription,
@@ -201,17 +205,19 @@ impl Render for AutoReplyDialog {
                     .child(div().w(px(LABEL)).flex_none().pt_1().child("Message"))
                     .child(div().flex_1().min_w_0().h(px(140.)).child(Textarea::new(&self.text).h_full())),
             )
-            .child(row(
-                "",
-                Checkbox::new("auto-reply-contacts")
-                    .label("Only reply to people in my contacts")
-                    .checked(self.contacts_only)
-                    .disabled(!ready)
-                    .on_click(cx.listener(|this, checked: &bool, _, cx| {
-                        this.contacts_only = *checked;
-                        cx.notify();
-                    })),
-            ))
+            .when(self.has_contacts, |this| {
+                this.child(row(
+                    "",
+                    Checkbox::new("auto-reply-contacts")
+                        .label("Only reply to people in my contacts")
+                        .checked(self.contacts_only)
+                        .disabled(!ready)
+                        .on_click(cx.listener(|this, checked: &bool, _, cx| {
+                            this.contacts_only = *checked;
+                            cx.notify();
+                        })),
+                ))
+            })
             .children(note.map(|note| row("", div().text_color(muted).child(note))))
             .children(
                 self.problem

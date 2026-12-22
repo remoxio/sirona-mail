@@ -7,7 +7,6 @@ use gpui_kit::component::{ActiveTheme, Disableable, Sizable, StyledExt, h_flex, 
 use gpui_kit::prelude::FluentBuilder;
 use gpui_kit::*;
 use gpui_look::dialogs::window::{self as dialog_window, Main};
-use sm_engine::Provider;
 
 use crate::session::View;
 use crate::{MailWindow, Status, VIEWS, account_dialog};
@@ -163,9 +162,6 @@ impl AccountManager {
                 .when_some(why, |cell, why| {
                     cell.tooltip(move |window, cx| Tooltip::new(why.clone()).build(window, cx))
                 });
-            let signs_in = shown.account_of(&address).and_then(|index| shown.engine.signs_in_with(index));
-            let replies =
-                [Provider::Google, Provider::Microsoft].iter().any(|provider| signs_in == Some(provider.name()));
             let (owner, menu_address) = (self.mail.clone(), address.clone());
             let more = Button::new(("account-more", at))
                 .ghost()
@@ -178,7 +174,7 @@ impl AccountManager {
                     };
                     menu.item(item("Edit…", edit))
                         .item(item("Rules…", rules))
-                        .when(replies, |menu| menu.item(item("Automatic replies…", auto_reply)))
+                        .item(item("Automatic replies…", auto_reply))
                         .separator()
                         .item(item("Remove…", remove))
                 });

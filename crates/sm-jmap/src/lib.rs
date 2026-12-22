@@ -7,14 +7,17 @@ use reqwest::{Client, RequestBuilder, StatusCode};
 use serde::{Deserialize, Serialize};
 use serde_json::{Map, Value, json};
 use sm_core::{
-    Error, Folder, FolderChange, FolderRole, MailBackend, MessageBody, MessageSummary, NewAttachment, Outgoing,
-    Respond, Result, mime, other, search,
+    AutoReply, Error, Folder, FolderChange, FolderRole, MailBackend, MessageBody, MessageSummary, NewAttachment,
+    Outgoing, Respond, Result, mime, other, search,
 };
 
 const USING: [&str; 3] = ["urn:ietf:params:jmap:core", "urn:ietf:params:jmap:mail", "urn:ietf:params:jmap:submission"];
 // Push needs an event stream; looking this often is enough.
 const POLL: Duration = Duration::from_secs(120);
 const MAIL: &str = "urn:ietf:params:jmap:mail";
+// Asked for only when needed: a server without it refuses the whole request.
+const VACATION: [&str; 3] =
+    ["urn:ietf:params:jmap:core", "urn:ietf:params:jmap:mail", "urn:ietf:params:jmap:vacationresponse"];
 const SUMMARY: [&str; 10] =
     ["id", "threadId", "from", "to", "cc", "subject", "receivedAt", "preview", "keywords", "hasAttachment"];
 
@@ -220,8 +223,12 @@ impl JmapBackend {
         Ok(session)
     }
 
-    // Each call's answer, in order; `accountId` is filled in.
     async fn call(&mut self, calls: Vec<(&str, Value)>) -> Result<Vec<Value>> {
+        self.call_using(&USING, calls).await
+    }
+
+    // Each call's answer, in order; `accountId` is filled in.
+    async fn call_using(&mut self, using: &[&str], calls: Vec<(&str, Value)>) -> Result<Vec<Value>> {
         let session = self.session().await?;
         let calls: Vec<Value> = calls
             .into_iter()
@@ -231,7 +238,7 @@ impl JmapBackend {
                 json!([name, arguments, at.to_string()])
             })
             .collect();
-        let body = json!({ "using": USING, "methodCalls": calls });
+        let body = json!({ "using": using, "methodCalls": calls });
         let answer: Value = self.sent(self.client.post(&session.api).json(&body)).await?.json().await.map_err(other)?;
         let answers = answer["methodResponses"].as_array().cloned().unwrap_or_default();
         answers
@@ -328,9 +335,52 @@ impl JmapBackend {
     }
 }
 
+fn auto_reply(found: &Value) -> AutoReply {
+    let time = |key: &str| {
+        found[key].as_str().and_then(|at| DateTime::parse_from_rfc3339(at).ok()).map(|at| at.timestamp_millis())
+    };
+    AutoReply {
+        on: found["isEnabled"].as_bool().unwrap_or_default(),
+        subject: found["subject"].as_str().unwrap_or_default().to_string(),
+        text: found["textBody"].as_str().unwrap_or_default().to_string(),
+        start: time("fromDate"),
+        end: time("toDate"),
+        ..AutoReply::default()
+    }
+}
+
+fn vacation(reply: &AutoReply) -> Value {
+    let time = |ms: Option<i64>| {
+        ms.and_then(DateTime::from_timestamp_millis).map(|at| at.format("%Y-%m-%dT%H:%M:%SZ").to_string())
+    };
+    let subject = Some(reply.subject.trim()).filter(|subject| !subject.is_empty());
+    json!({
+        "isEnabled": reply.on,
+        "fromDate": time(reply.start),
+        "toDate": time(reply.end),
+        "subject": subject,
+        "textBody": reply.text,
+    })
+}
+
 impl MailBackend for JmapBackend {
     fn set_secret(&mut self, secret: String) {
         self.secret = Some(secret);
+    }
+
+    async fn auto_reply(&mut self) -> Result<AutoReply> {
+        let got = json!({ "ids": ["singleton"] });
+        let answers = self.call_using(&VACATION, vec![("VacationResponse/get", got)]).await?;
+        Ok(answers.first().map(|answer| auto_reply(&answer["list"][0])).unwrap_or_default())
+    }
+
+    async fn set_auto_reply(&mut self, reply: &AutoReply) -> Result<AutoReply> {
+        let update = json!({ "update": { "singleton": vacation(reply) } });
+        let answers = self.call_using(&VACATION, vec![("VacationResponse/set", update)]).await?;
+        match answers.first().and_then(|answer| answer["notUpdated"]["singleton"]["type"].as_str()) {
+            Some(reason) => Err(other(format!("not saved: {reason}"))),
+            None => Ok(reply.clone()),
+        }
     }
 
     async fn folders(&mut self) -> Result<Vec<Folder>> {
@@ -493,6 +543,20 @@ impl MailBackend for JmapBackend {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn vacation_goes_both_ways() {
+        let reply = AutoReply {
+            on: true,
+            subject: "Away".into(),
+            text: "Back Monday".into(),
+            start: Some(1_796_203_800_000),
+            ..AutoReply::default()
+        };
+        let sent = vacation(&reply);
+        assert_eq!((sent["fromDate"].as_str(), &sent["toDate"]), (Some("2026-12-02T09:30:00Z"), &Value::Null));
+        assert_eq!(auto_reply(&sent), reply);
+    }
 
     #[test]
     fn builds_the_folder_tree_with_special_folders_first() {

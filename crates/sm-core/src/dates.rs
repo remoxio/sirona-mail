@@ -49,6 +49,11 @@ pub fn due(event: &crate::CalendarEvent, now: i64) -> bool {
     event.reminder.is_some_and(|minutes| event.start - minutes * 60 <= now) && now < event.start + LATE
 }
 
+// "2026-12-24" in local time, from Unix ms.
+pub fn local_day(ms: i64) -> Option<String> {
+    DateTime::from_timestamp_millis(ms).map(|at| at.with_timezone(&Local).format("%Y-%m-%d").to_string())
+}
+
 // A reminder's snooze buttons: action id, label, seconds.
 pub const REMINDER_SNOOZE: [(&str, &str, i64); 2] =
     [("snooze-5", "Snooze 5 min", 300), ("snooze-15", "Snooze 15 min", 900)];

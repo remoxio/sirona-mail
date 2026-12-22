@@ -419,7 +419,8 @@ pub struct Identity {
 }
 
 // Times in Unix ms.
-#[derive(Clone, Debug, Default, PartialEq)]
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct AutoReply {
     pub on: bool,
     pub subject: String,

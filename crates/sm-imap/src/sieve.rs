@@ -4,7 +4,7 @@
 use std::time::Duration;
 
 use base64::Engine;
-use sm_core::{Error, Result, Rule, other};
+use sm_core::{AutoReply, Error, Result, Rule, other};
 use tokio::io::{AsyncBufReadExt, AsyncRead, AsyncReadExt, AsyncWrite, AsyncWriteExt, BufReader};
 use tokio::net::TcpStream;
 
@@ -17,6 +17,10 @@ const BEGIN: &str = "# Sirona Mail rules: begin";
 const END: &str = "# Sirona Mail rules: end";
 const RULE: &str = "# rule ";
 const REQUIRE: &str = r#"require ["fileinto", "imap4flags"]; # Sirona Mail"#;
+const AWAY_BEGIN: &str = "# Sirona Mail automatic reply: begin";
+const AWAY_END: &str = "# Sirona Mail automatic reply: end";
+const AWAY: &str = "# reply ";
+const AWAY_REQUIRE: &str = r#"require ["vacation", "date", "relational"]; # Sirona Mail automatic reply"#;
 
 pub struct Sieve<S> {
     stream: BufReader<S>,
@@ -112,6 +116,46 @@ pub fn rules_in(script: &str) -> Vec<Rule> {
         .collect()
 }
 
+pub fn auto_reply_in(script: &str) -> AutoReply {
+    let block =
+        script.split_once(AWAY_BEGIN).and_then(|(_, rest)| rest.split_once(AWAY_END)).map_or("", |(block, _)| block);
+    let saved = block.lines().find_map(|line| serde_json::from_str(line.trim().strip_prefix(AWAY)?).ok());
+    saved.unwrap_or_default()
+}
+
+// Goes after the require lines, ahead of every rule that could stop.
+pub fn with_auto_reply(script: &str, reply: &AutoReply) -> Result<String> {
+    let kept = match script.split_once(AWAY_BEGIN) {
+        Some((before, rest)) => format!("{before}{}", rest.split_once(AWAY_END).map_or("", |(_, after)| after)),
+        None => script.to_string(),
+    };
+    let mut lines: Vec<String> = kept.lines().filter(|line| line.trim() != AWAY_REQUIRE).map(str::to_string).collect();
+    let mut block = vec![AWAY_BEGIN.to_string(), format!("{AWAY}{}", serde_json::to_string(reply).map_err(other)?)];
+    if reply.on {
+        let day = |ms: Option<i64>| ms.and_then(sm_core::dates::local_day);
+        let tests: Vec<String> = [("ge", day(reply.start)), ("lt", day(reply.end))]
+            .into_iter()
+            .filter_map(|(compare, day)| Some(format!(r#"currentdate :value "{compare}" "date" {}"#, quoted(&day?))))
+            .collect();
+        let test = match tests.is_empty() {
+            true => "true".to_string(),
+            false => format!("allof ({})", tests.join(", ")),
+        };
+        let subject = Some(reply.subject.trim()).filter(|subject| !subject.is_empty());
+        let subject = subject.map(|subject| format!(":subject {} ", quoted(subject))).unwrap_or_default();
+        block.push(format!("if {test} {{\r\n  vacation {subject}{};\r\n}}", quoted(reply.text.trim())));
+        lines.insert(0, AWAY_REQUIRE.into());
+    }
+    block.push(AWAY_END.into());
+    let at = lines
+        .iter()
+        .position(|line| !line.trim().is_empty() && !line.trim_start().starts_with("require"))
+        .unwrap_or(lines.len());
+    lines.insert(at, block.join("\r\n"));
+    let written = lines.join("\r\n");
+    Ok(format!("{}\r\n", written.trim()))
+}
+
 // `script` with our block, and its require line, written anew; `mailbox` names a folder for fileinto.
 pub fn with_rules(
     script: &str,
@@ -161,6 +205,26 @@ pub fn with_rules(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn writes_the_automatic_reply_after_the_requires() {
+        let theirs = "require \"fileinto\";\r\nif header :contains \"subject\" \"[spam]\" { fileinto \"Junk\"; }\r\n";
+        let ruled =
+            with_rules(theirs, &[Rule { from: "a@x.com".into(), ..Rule::default() }], |id| id.into(), None).unwrap();
+        let reply =
+            AutoReply { on: true, subject: "Away".into(), text: "Back on \"Monday\"".into(), ..AutoReply::default() };
+        let script = with_auto_reply(&ruled, &reply).unwrap();
+        let (vacation, spam) = (script.find("vacation :subject").unwrap(), script.find("[spam]").unwrap());
+        assert!(script.starts_with(AWAY_REQUIRE) && vacation < spam, "{script}");
+        assert!(script.contains("if true {\r\n  vacation :subject \"Away\" \"Back on \\\"Monday\\\"\";"), "{script}");
+        assert_eq!(auto_reply_in(&script), reply);
+        assert_eq!(rules_in(&script).len(), 1);
+        let off = with_auto_reply(&script, &AutoReply { on: false, ..reply.clone() }).unwrap();
+        assert!(!off.contains("vacation ") && !off.contains(AWAY_REQUIRE), "{off}");
+        assert_eq!(auto_reply_in(&off).text, reply.text);
+        let dated = with_auto_reply("", &AutoReply { start: Some(1_796_203_800_000), ..reply }).unwrap();
+        assert!(dated.contains(r#"allof (currentdate :value "ge" "date" ""#), "{dated}");
+    }
 
     #[test]
     fn keeps_the_other_rules_and_writes_ours_at_the_end() {

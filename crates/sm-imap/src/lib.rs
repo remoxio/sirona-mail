@@ -22,8 +22,8 @@ use rustls::{ClientConfig, RootCertStore};
 use serde::Deserialize;
 use sm_core::mime::{headers, read, thread};
 use sm_core::{
-    Attachment, Error, Folder, FolderChange, FolderRole, MailBackend, MessageBody, MessageSummary, NewAttachment,
-    Outgoing, Respond, Result, Rule, other, timed,
+    Attachment, AutoReply, Error, Folder, FolderChange, FolderRole, MailBackend, MessageBody, MessageSummary,
+    NewAttachment, Outgoing, Respond, Result, Rule, other, timed,
 };
 use sm_smtp::SmtpSettings;
 use tokio::io::{AsyncRead, AsyncWrite};
@@ -953,20 +953,26 @@ impl ImapBackend {
         sieve::connect(&settings, &password).await
     }
 
-    async fn change_rules(&mut self, change: impl FnOnce(&mut Vec<Rule>)) -> Result<()> {
-        let trash = self.with_role(Trash).await;
-        let trash = self.after(trash).ok();
+    async fn change_script(&mut self, change: impl FnOnce(&str) -> Result<String>) -> Result<()> {
         let mut sieve = self.sieve().await?.ok_or_else(|| other("this server keeps no rules"))?;
         let (name, script) = sieve.active().await?.unzip();
-        let script = script.unwrap_or_default();
-        let mut rules = sieve::rules_in(&script);
-        change(&mut rules);
-        // fileinto takes the folder's name as UTF-8, not IMAP's UTF-7.
-        let mailbox = |id: &str| utf7_imap::decode_utf7_imap(id.to_string());
-        let written = sieve::with_rules(&script, &rules, mailbox, trash.as_deref())?;
+        let written = change(&script.unwrap_or_default())?;
         sieve.put(name.as_deref(), &written).await?;
         sieve.logout().await;
         Ok(())
+    }
+
+    async fn change_rules(&mut self, change: impl FnOnce(&mut Vec<Rule>)) -> Result<()> {
+        let trash = self.with_role(Trash).await;
+        let trash = self.after(trash).ok();
+        self.change_script(|script| {
+            let mut rules = sieve::rules_in(script);
+            change(&mut rules);
+            // fileinto takes the folder's name as UTF-8, not IMAP's UTF-7.
+            let mailbox = |id: &str| utf7_imap::decode_utf7_imap(id.to_string());
+            sieve::with_rules(script, &rules, mailbox, trash.as_deref())
+        })
+        .await
     }
 
     fn after<T>(&mut self, result: Result<T>) -> Result<T> {
@@ -1144,6 +1150,18 @@ impl MailBackend for ImapBackend {
         let script = sieve.active().await?;
         sieve.logout().await;
         Ok(Some(script.map(|(_, script)| sieve::rules_in(&script)).unwrap_or_default()))
+    }
+
+    async fn auto_reply(&mut self) -> Result<AutoReply> {
+        let mut sieve = self.sieve().await?.ok_or_else(|| other("this server takes no automatic replies"))?;
+        let script = sieve.active().await?;
+        sieve.logout().await;
+        Ok(script.map(|(_, script)| sieve::auto_reply_in(&script)).unwrap_or_default())
+    }
+
+    async fn set_auto_reply(&mut self, reply: &AutoReply) -> Result<AutoReply> {
+        self.change_script(|script| sieve::with_auto_reply(script, reply)).await?;
+        Ok(reply.clone())
     }
 
     async fn save_rule(&mut self, before: Option<&Rule>, rule: &Rule) -> Result<()> {
