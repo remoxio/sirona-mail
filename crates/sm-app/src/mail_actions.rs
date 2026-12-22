@@ -27,17 +27,24 @@ pub enum Act {
 // Gone from the list; the server hears of it once Undo's time is up.
 pub struct Pending {
     number: u64,
-    account: usize,
+    pub account: usize,
     folder: String,
     messages: Vec<MessageSummary>,
     // None deletes for good.
     to: Option<String>,
-    sent: bool,
+    pub sent: bool,
 }
 
 impl Pending {
     fn ids(&self) -> Vec<String> {
         self.messages.iter().map(|message| message.id.clone()).collect()
+    }
+
+    pub fn command(&self) -> Command {
+        match &self.to {
+            Some(to) => Command::Move(self.folder.clone(), self.ids(), to.clone()),
+            None => Command::Delete(self.folder.clone(), self.ids()),
+        }
     }
 }
 
@@ -272,12 +279,7 @@ impl MailWindow {
             return;
         };
         pending.sent = true;
-        let (folder, ids) = (pending.folder.clone(), pending.ids());
-        let command = match &pending.to {
-            Some(to) => Command::Move(folder, ids, to.clone()),
-            None => Command::Delete(folder, ids),
-        };
-        self.engine.send(pending.account, command);
+        self.engine.send(pending.account, pending.command());
     }
 
     fn undo(&mut self, number: u64, cx: &mut Context<Self>) {

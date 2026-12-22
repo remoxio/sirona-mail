@@ -22,9 +22,9 @@ impl MailWindow {
     pub fn edit_auto_reply(&mut self, account: usize, parent: &mut Window, cx: &mut Context<Self>) {
         let seen = self.auto_replies.get(&account).map_or(0, |(number, _)| *number);
         self.engine.send(account, Command::AutoReply);
-        let mail = cx.entity();
+        let (mail, address) = (cx.entity(), self.address(account));
         let build = move |_, window: &mut Window, cx: &mut App| {
-            cx.new(|cx| AutoReplyDialog::new(mail, account, seen, window, cx))
+            cx.new(|cx| AutoReplyDialog::new(mail, address, seen, window, cx))
         };
         let save = |view: &Entity<AutoReplyDialog>, window: &mut Window, cx: &mut App| {
             view.update(cx, |this, cx| this.save(window, cx));
@@ -43,7 +43,7 @@ enum State {
 
 pub struct AutoReplyDialog {
     mail: WeakEntity<MailWindow>,
-    account: usize,
+    address: String,
     // Last answer number handled.
     seen: u64,
     state: State,
@@ -68,11 +68,11 @@ fn midnight(day: NaiveDate) -> Option<i64> {
 }
 
 impl AutoReplyDialog {
-    fn new(mail: Entity<MailWindow>, account: usize, seen: u64, window: &mut Window, cx: &mut Context<Self>) -> Self {
+    fn new(mail: Entity<MailWindow>, address: String, seen: u64, window: &mut Window, cx: &mut Context<Self>) -> Self {
         let subscription = cx.observe_in(&mail, window, |this, mail, window, cx| this.heard(&mail, window, cx));
         Self {
             mail: mail.downgrade(),
-            account,
+            address,
             seen,
             state: State::Reading,
             read: AutoReply::default(),
@@ -88,7 +88,12 @@ impl AutoReplyDialog {
     }
 
     fn heard(&mut self, mail: &Entity<MailWindow>, window: &mut Window, cx: &mut Context<Self>) {
-        let Some((number, answer)) = mail.read(cx).auto_replies.get(&self.account).cloned() else { return };
+        let mail = mail.read(cx);
+        let Some((number, answer)) =
+            mail.account_of(&self.address).and_then(|account| mail.auto_replies.get(&account)).cloned()
+        else {
+            return;
+        };
         if number == self.seen {
             return;
         }
@@ -137,8 +142,7 @@ impl AutoReplyDialog {
             end: last.and_then(|last| last.succ_opt()).and_then(midnight),
             ..self.read.clone()
         };
-        let account = self.account;
-        let sent = self.mail.update(cx, |mail, _| mail.engine.send(account, Command::SetAutoReply(reply)));
+        let sent = self.mail.update(cx, |mail, _| mail.send_to(&self.address, Command::SetAutoReply(reply)));
         match sent {
             Ok(()) => self.state = State::Saving,
             Err(_) => self.problem = Some("The main window is closed.".into()),

@@ -69,13 +69,13 @@ impl MailWindow {
                 false => self.edit_event(Some(event.clone()), event, false, parent, cx),
             };
         }
-        let (account, mail) = (self.selected.0, cx.weak_entity());
+        let (account, mail) = (self.address(self.selected.0), cx.weak_entity());
         let choice = move |series: bool| -> Acting {
-            let (mail, event) = (mail.clone(), event.clone());
+            let (mail, event, account) = (mail.clone(), event.clone(), account.clone());
             Rc::new(move |window, cx| {
                 let event = event.clone();
                 let _ = mail.update(cx, |mail, cx| match delete {
-                    true => mail.engine.send(account, Command::DeleteEvent(event, series)),
+                    true => mail.send_to(&account, Command::DeleteEvent(event, series)),
                     false => mail.edit_event(Some(event.clone()), event, series, window, cx),
                 });
             })
@@ -99,12 +99,12 @@ impl MailWindow {
         if !before.repeats() {
             return self.engine.send(account, Command::SaveEvent(Some(before), after, false));
         }
-        let mail = cx.weak_entity();
+        let (mail, account) = (cx.weak_entity(), self.address(account));
         let choice = move |series: bool| -> Acting {
-            let (mail, before, after) = (mail.clone(), before.clone(), after.clone());
+            let (mail, before, after, account) = (mail.clone(), before.clone(), after.clone(), account.clone());
             Rc::new(move |_, cx| {
                 let save = Command::SaveEvent(Some(before.clone()), after.clone(), series);
-                let _ = mail.update(cx, |mail, _| mail.engine.send(account, save));
+                let _ = mail.update(cx, |mail, _| mail.send_to(&account, save));
             })
         };
         series_choice("Move a repeating event", "Move", Style::Outline, choice(false), choice(true), parent, cx);
@@ -132,9 +132,9 @@ impl MailWindow {
             Some(_) if series => "Edit all events",
             Some(_) => "Edit this event",
         };
-        let mail = cx.weak_entity();
+        let (mail, address) = (cx.weak_entity(), self.address(account));
         let build = move |_, window: &mut Window, cx: &mut App| {
-            cx.new(|cx| EventDialog::new(mail, account, calendars, before, event, series, window, cx))
+            cx.new(|cx| EventDialog::new(mail, address, calendars, before, event, series, window, cx))
         };
         let save = |view: &Entity<EventDialog>, window: &mut Window, cx: &mut App| {
             view.update(cx, |this, cx| this.save(window, cx));
@@ -169,7 +169,7 @@ impl MailWindow {
     }
 
     pub fn ask_delete_event(&mut self, event: CalendarEvent, parent: &mut Window, cx: &mut Context<Self>) {
-        let (account, mail) = (self.selected.0, cx.weak_entity());
+        let (account, mail) = (self.address(self.selected.0), cx.weak_entity());
         let title = match event.title.trim() {
             "" => "Delete this event?".to_string(),
             title => format!("Delete {title}?"),
@@ -177,7 +177,7 @@ impl MailWindow {
         let text = "It is deleted from the calendar on the server.".to_string();
         dialog_window::question(title, text, "Delete".into(), true, parent, cx, move |_, cx| {
             let event = event.clone();
-            let _ = mail.update(cx, |mail, _| mail.engine.send(account, Command::DeleteEvent(event, false)));
+            let _ = mail.update(cx, |mail, _| mail.send_to(&account, Command::DeleteEvent(event, false)));
         });
     }
 }
@@ -196,7 +196,7 @@ type Picker = Entity<SelectState<Vec<SharedString>>>;
 
 pub struct EventDialog {
     mail: WeakEntity<MailWindow>,
-    account: usize,
+    address: String,
     calendars: Vec<Calendar>,
     before: Option<CalendarEvent>,
     // Keeps what the dialog doesn't show.
@@ -247,7 +247,7 @@ impl EventDialog {
     #[allow(clippy::too_many_arguments)]
     fn new(
         mail: WeakEntity<MailWindow>,
-        account: usize,
+        address: String,
         calendars: Vec<Calendar>,
         before: Option<CalendarEvent>,
         event: CalendarEvent,
@@ -315,7 +315,7 @@ impl EventDialog {
         ];
         let mut dialog = Self {
             mail,
-            account,
+            address,
             calendars,
             all_day: event.all_day,
             before,
@@ -404,9 +404,9 @@ impl EventDialog {
             ..self.event.clone()
         };
         if self.before.as_ref() != Some(&event) {
-            let (account, before, series) = (self.account, self.before.clone(), self.series);
+            let (before, series) = (self.before.clone(), self.series);
             let save = Command::SaveEvent(before, event, series);
-            let sent = self.mail.update(cx, |mail, _| mail.engine.send(account, save));
+            let sent = self.mail.update(cx, |mail, _| mail.send_to(&self.address, save));
             if sent.is_err() {
                 self.problem = Some("The main window is closed.".into());
                 return cx.notify();

@@ -83,7 +83,7 @@ impl MailWindow {
         parent: &mut Window,
         cx: &mut Context<Self>,
     ) {
-        let (account, mail, home) = (self.selected.0, cx.weak_entity(), Main::of(parent));
+        let (account, mail, home) = (self.address(self.selected.0), cx.weak_entity(), Main::of(parent));
         let title = match (adding, &before) {
             (_, Some(_)) => "Edit calendar",
             (Adding::Calendar, None) => "New calendar",
@@ -102,34 +102,33 @@ impl MailWindow {
     }
 
     pub fn ask_delete_calendar(&mut self, calendar: Calendar, parent: &mut Window, cx: &mut Context<Self>) {
-        let (account, mail) = (self.selected.0, cx.weak_entity());
+        let (account, mail) = (self.address(self.selected.0), cx.weak_entity());
         if let Some(link) = subscribed_link(&calendar).map(str::to_string) {
             let title = format!("Unsubscribe from {}?", calendar.name);
             let text = "Its events leave this account's calendar. Nothing changes where it comes from.".to_string();
             return dialog_window::question(title, text, "Unsubscribe".into(), true, parent, cx, move |window, cx| {
                 let link = link.clone();
-                let _ = mail.update(cx, |mail, cx| mail.change_subscription(account, &link, None, window, cx));
+                let _ = mail.update(cx, |mail, cx| mail.change_subscription(&account, &link, None, window, cx));
             });
         }
         let title = format!("Delete {}?", calendar.name);
         let text = "The calendar and all its events are deleted on the server.".to_string();
         dialog_window::question(title, text, "Delete".into(), true, parent, cx, move |_, cx| {
             let calendar = calendar.clone();
-            let _ = mail.update(cx, |mail, _| mail.engine.send(account, Command::DeleteCalendar(calendar)));
+            let _ = mail.update(cx, |mail, _| mail.send_to(&account, Command::DeleteCalendar(calendar)));
         });
     }
 
     // Kept with the account in accounts.toml; the accounts start again to fetch it.
     fn change_subscription(
         &mut self,
-        account: usize,
+        address: &str,
         link: &str,
         change: Option<Subscription>,
         window: &mut Window,
         cx: &mut Context<Self>,
     ) {
-        let address = &self.accounts[account].address;
-        let Some(at) = self.configs.iter().position(|config| &config.address == address) else {
+        let Some(at) = self.configs.iter().position(|config| config.address == address) else {
             let note = Notification::warning("The sample accounts keep no subscriptions. Add your own account first.");
             return window.push_notification(note, cx);
         };
@@ -156,7 +155,7 @@ pub struct CalendarDialog {
     mail: WeakEntity<MailWindow>,
     home: Main,
     own: AnyWindowHandle,
-    account: usize,
+    address: String,
     adding: Adding,
     before: Option<Calendar>,
     link: Entity<InputState>,
@@ -173,7 +172,7 @@ impl CalendarDialog {
     fn new(
         mail: WeakEntity<MailWindow>,
         home: Main,
-        account: usize,
+        address: String,
         adding: Adding,
         before: Option<Calendar>,
         window: &mut Window,
@@ -209,7 +208,7 @@ impl CalendarDialog {
             mail,
             home,
             own,
-            account,
+            address,
             adding,
             before,
             link,
@@ -237,7 +236,7 @@ impl CalendarDialog {
             self.problem = Some("Give it a name.".into());
             return cx.notify();
         }
-        let (account, color) = (self.account, self.color);
+        let (account, color) = (self.address.clone(), self.color);
         let calendar = Calendar { name: name.clone(), color, ..before.clone() };
         if calendar != before {
             match subscribed_link(&before).map(str::to_string) {
@@ -246,12 +245,12 @@ impl CalendarDialog {
                     self.home.run(cx, move |window, cx| {
                         let change = Subscription { name, url: url.clone(), color };
                         let _ = mail
-                            .update(cx, |mail, cx| mail.change_subscription(account, &url, Some(change), window, cx));
+                            .update(cx, |mail, cx| mail.change_subscription(&account, &url, Some(change), window, cx));
                     });
                 }
                 None => {
                     let save = Command::SaveCalendar(Some(before), calendar);
-                    let _ = self.mail.update(cx, |mail, _| mail.engine.send(account, save));
+                    let _ = self.mail.update(cx, |mail, _| mail.send_to(&account, save));
                 }
             }
         }
@@ -264,8 +263,8 @@ impl CalendarDialog {
             return cx.notify();
         }
         let calendar = Calendar { id: String::new(), name, color: self.color, writable: true };
-        let (account, save) = (self.account, Command::SaveCalendar(None, calendar));
-        let _ = self.mail.update(cx, |mail, _| mail.engine.send(account, save));
+        let (account, save) = (self.address.clone(), Command::SaveCalendar(None, calendar));
+        let _ = self.mail.update(cx, |mail, _| mail.send_to(&account, save));
         dialog_window::close(window, cx);
     }
 
@@ -282,10 +281,10 @@ impl CalendarDialog {
             self.problem = Some("Paste the calendar's link.".into());
             return cx.notify();
         }
-        let (account, me) = (self.account, cx.weak_entity());
+        let (account, me) = (self.address.clone(), cx.weak_entity());
         let sent = self.mail.update(cx, |mail, _| {
             mail.subscribing = Some(me);
-            mail.engine.send(account, Command::CheckFeed(link.clone()));
+            mail.send_to(&account, Command::CheckFeed(link.clone()));
         });
         if sent.is_err() {
             return;
@@ -314,10 +313,10 @@ impl CalendarDialog {
             _ => own_name.or_else(|| link.split("//").nth(1)?.split('/').next().map(str::to_string)),
         };
         let name = Some(typed).filter(|typed| !typed.is_empty()).or(fallback).unwrap_or_else(|| "Subscribed".into());
-        let (mail, account, color) = (self.mail.clone(), self.account, self.color);
+        let (mail, account, color) = (self.mail.clone(), self.address.clone(), self.color);
         self.home.run(cx, move |window, cx| {
             let change = Subscription { name, url: link.clone(), color };
-            let _ = mail.update(cx, |mail, cx| mail.change_subscription(account, &link, Some(change), window, cx));
+            let _ = mail.update(cx, |mail, cx| mail.change_subscription(&account, &link, Some(change), window, cx));
         });
         let _ = self.own.update(cx, |_, window, cx| dialog_window::close(window, cx));
     }

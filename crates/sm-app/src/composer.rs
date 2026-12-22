@@ -83,6 +83,9 @@ pub struct Composer {
     draft: Option<String>,
     saved: String,
     _autosave: Task<()>,
+    // A save is on its way; its answer gives the id the next save or the send replaces.
+    saving: bool,
+    send_after_save: Option<Outgoing>,
     problem: Option<SharedString>,
     _subscriptions: Vec<Subscription>,
 }
@@ -90,16 +93,14 @@ pub struct Composer {
 impl MailWindow {
     pub fn compose(&mut self, draft: Option<Draft>, window: &mut Window, cx: &mut Context<Self>) {
         let account = self.selected.0;
-        if !self.offers(account, crate::session::View::Mail) {
-            return;
-        }
         let identities: Vec<(String, Identity)> = self
             .senders(account)
             .into_iter()
             .map(|(at, identity)| (self.accounts[at].address.clone(), identity))
             .collect();
         if identities.is_empty() {
-            return;
+            let note = Notification::warning("No account here sends mail. Turn Mail on for one in Accounts.");
+            return window.push_notification(note, cx);
         }
         // shortcut: read on the UI thread; move off it if many thousand messages make it slow.
         let people = self.engine.store().and_then(|store| store.people().ok()).unwrap_or_default();
@@ -385,10 +386,12 @@ impl Composer {
             suggest: None,
             draft: draft_id,
             saved: String::new(),
+            saving: false,
+            send_after_save: None,
             _autosave: cx.spawn(async move |this, cx| {
                 loop {
                     cx.background_executor().timer(std::time::Duration::from_secs(AUTOSAVE)).await;
-                    if this.update(cx, |this, cx| this.save_draft(cx)).is_err() {
+                    if this.update(cx, |this, cx| this.save_draft(false, cx)).is_err() {
                         break;
                     }
                 }
@@ -429,10 +432,14 @@ impl Composer {
 
     // Closing keeps what was written in Drafts.
     fn may_close(&mut self, _: &mut Window, cx: &mut Context<Self>) -> bool {
-        if !self.closing && !self.sending {
-            self.save_draft(cx);
+        if self.closing || self.sending || self.save_draft(true, cx) {
+            return true;
         }
-        true
+        self.problem = Some(
+            "The draft can't be saved, as its account or the main window is gone. Copy the text, or Discard.".into(),
+        );
+        cx.notify();
+        false
     }
 
     // Contacts first, then those seen in mail; by name or address, as typed after the last comma.
@@ -553,10 +560,12 @@ impl Composer {
         }
     }
 
-    fn save_draft(&mut self, cx: &mut Context<Self>) {
+    // False when it could not be handed to the account. Closing saves even while a save is on its way.
+    fn save_draft(&mut self, closing: bool, cx: &mut Context<Self>) -> bool {
         let now = self.snapshot(cx);
-        if self.sending || now == self.saved || (!self.written(cx) && self.draft.is_none()) {
-            return;
+        if self.sending || (self.saving && !closing) || now == self.saved || (!self.written(cx) && self.draft.is_none())
+        {
+            return true;
         }
         let lists = self
             .recipients
@@ -564,16 +573,22 @@ impl Composer {
             .map(|input| sm_core::parse_addresses(&input.read(cx).value()).unwrap_or_default());
         let message = self.message(lists, cx);
         self.saved = now;
-        self.to_account(cx, Command::SaveDraft(self.number, message));
+        self.saving = self.to_account(cx, Command::SaveDraft(self.number, message));
+        self.saving
     }
 
     pub fn draft_saved(&mut self, result: Result<String, String>, cx: &mut Context<Self>) {
+        self.saving = false;
         match result {
             Ok(id) => self.draft = Some(id),
             Err(reason) => {
                 self.saved.clear();
                 self.problem = Some(format!("The draft was not saved: {reason}").into());
             }
+        }
+        if let Some(mut message) = self.send_after_save.take() {
+            message.draft = self.draft.clone();
+            self.hand_over(message, cx);
         }
         cx.notify();
     }
@@ -625,6 +640,11 @@ impl Composer {
     }
 
     fn hand_over(&mut self, message: Outgoing, cx: &mut Context<Self>) {
+        if self.saving {
+            self.send_after_save = Some(message);
+            self.sending = true;
+            return cx.notify();
+        }
         let (address, number) = (self.account.clone(), self.number);
         let handed = self.mail.update(cx, |mail, _| {
             let account = mail.account_of(&address)?;

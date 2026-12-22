@@ -110,10 +110,10 @@ impl MailWindow {
         parent: &mut Window,
         cx: &mut Context<Self>,
     ) {
-        let mail = cx.weak_entity();
+        let (mail, address) = (cx.weak_entity(), self.address(account));
         let title = if matches!(naming, Naming::New(_)) { "New folder" } else { "Rename folder" };
         let build = move |_, window: &mut Window, cx: &mut App| {
-            cx.new(|cx| FolderDialog::new(mail, account, naming, name, window, cx))
+            cx.new(|cx| FolderDialog::new(mail, address, naming, name, window, cx))
         };
         let save = |view: &Entity<FolderDialog>, window: &mut Window, cx: &mut App| {
             view.update(cx, |this, cx| this.save(window, cx));
@@ -144,20 +144,20 @@ impl MailWindow {
                 FolderChange::Delete { id: id.into() },
             ),
         };
-        let mail = cx.weak_entity();
+        let (mail, address) = (cx.weak_entity(), self.address(account));
         dialog_window::question(title, text, "Delete".into(), true, parent, cx, move |_, cx| {
             let change = change.clone();
-            let _ = mail.update(cx, |mail, _| mail.engine.send(account, Command::ChangeFolder(change)));
+            let _ = mail.update(cx, |mail, _| mail.send_to(&address, Command::ChangeFolder(change)));
         });
     }
 
     fn ask_empty_folder(&mut self, account: usize, id: &str, name: &str, parent: &mut Window, cx: &mut Context<Self>) {
-        let (mail, id) = (cx.weak_entity(), id.to_string());
+        let (mail, id, address) = (cx.weak_entity(), id.to_string(), self.address(account));
         let title = format!("Empty {name}?");
         let text = "All mail in it is deleted for good.".to_string();
         dialog_window::question(title, text, "Empty".into(), true, parent, cx, move |_, cx| {
             let change = FolderChange::Empty { id: id.clone() };
-            let _ = mail.update(cx, |mail, _| mail.engine.send(account, Command::ChangeFolder(change)));
+            let _ = mail.update(cx, |mail, _| mail.send_to(&address, Command::ChangeFolder(change)));
         });
     }
 
@@ -204,7 +204,7 @@ impl MailWindow {
 
 struct FolderDialog {
     mail: WeakEntity<MailWindow>,
-    account: usize,
+    address: String,
     naming: Naming,
     name: Entity<InputState>,
     problem: Option<SharedString>,
@@ -214,7 +214,7 @@ struct FolderDialog {
 impl FolderDialog {
     fn new(
         mail: WeakEntity<MailWindow>,
-        account: usize,
+        address: String,
         naming: Naming,
         before: String,
         window: &mut Window,
@@ -227,7 +227,7 @@ impl FolderDialog {
                 this.save(window, cx);
             }
         });
-        Self { mail, account, naming, name, problem: None, _enter }
+        Self { mail, address, naming, name, problem: None, _enter }
     }
 
     fn save(&mut self, window: &mut Window, cx: &mut Context<Self>) {
@@ -240,8 +240,7 @@ impl FolderDialog {
             Naming::New(parent) => FolderChange::Create { parent, name },
             Naming::Rename(id) => FolderChange::Rename { id, name },
         };
-        let account = self.account;
-        let _ = self.mail.update(cx, |mail, _| mail.engine.send(account, Command::ChangeFolder(change)));
+        let _ = self.mail.update(cx, |mail, _| mail.send_to(&self.address, Command::ChangeFolder(change)));
         dialog_window::close(window, cx);
     }
 }

@@ -60,8 +60,11 @@ const RISKY: [&str; 38] = [
     "wsf",
 ];
 
+// The file saved and opened drops trailing dots and spaces, as Windows does.
 fn risky(name: &str) -> bool {
-    let extension = Path::new(name).extension().map(|extension| extension.to_string_lossy().to_lowercase());
+    let extension = Path::new(name.trim().trim_end_matches(['.', ' ']))
+        .extension()
+        .map(|extension| extension.to_string_lossy().to_lowercase());
     extension.is_some_and(|extension| RISKY.contains(&extension.as_str()))
 }
 
@@ -213,6 +216,7 @@ mod tests {
     #[test]
     fn only_saves_files_that_run_code() {
         assert!(risky("invoice.PDF.exe") && risky("setup.msi") && risky("run.sh") && risky("x.Desktop"));
+        assert!(risky("invoice.exe.") && risky("invoice.exe . "));
         assert!(!risky("invoice.pdf") && !risky("exe") && !risky("notes"));
         assert_eq!(
             (size_text(900), size_text(4000), size_text(3_400_000)),

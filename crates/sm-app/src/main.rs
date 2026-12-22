@@ -158,6 +158,8 @@ struct MailWindow {
     entering: (usize, f32, f32),
     placed: usize,
     password: Entity<InputState>,
+    // The form is shared by all accounts: the account the password was typed for.
+    typed_for: usize,
     // Composers by number, as engine answers carry it.
     composers: HashMap<u64, (AnyWindowHandle, WeakEntity<composer::Composer>)>,
     composed: u64,
@@ -326,10 +328,10 @@ impl MailWindow {
         let mut subscriptions = vec![
             cx.observe_window_appearance(window, |this, window, cx| restyle(this.settings.appearance, window, cx)),
             cx.observe_window_bounds(window, |this, window, cx| this.keep_place(window, cx)),
-            cx.subscribe_in(&password, window, |this, _, event: &InputEvent, window, cx| {
-                if let InputEvent::PressEnter { .. } = event {
-                    this.sign_in(window, cx);
-                }
+            cx.subscribe_in(&password, window, |this, _, event: &InputEvent, window, cx| match event {
+                InputEvent::PressEnter { .. } => this.sign_in(window, cx),
+                InputEvent::Change => this.typed_for = this.selected.0,
+                _ => {}
             }),
         ];
         for (index, input) in search.iter().enumerate() {
@@ -440,6 +442,7 @@ impl MailWindow {
             entering: (0, 0., 0.),
             placed: 0,
             password,
+            typed_for: 0,
             composers: HashMap::new(),
             composed: 0,
             profile,
@@ -463,6 +466,14 @@ impl MailWindow {
         (self.composers, self.composed, self.settings_page) = (old.composers, old.composed, old.settings_page);
         self.reminded = old.reminded;
         self.answers = old.answers;
+        self.pended = old.pended;
+        // Moves still waiting for Undo go now, to the new engine by address.
+        for pending in old.pending.iter().filter(|pending| !pending.sent) {
+            let address = &old.accounts[pending.account].address;
+            if let Some(account) = self.account_of(address) {
+                self.engine.send(account, pending.command());
+            }
+        }
         let (engine, vault) = (old.engine, self.vault.clone());
         // Dropping the runtime blocks; do it off the UI thread.
         std::thread::spawn(move || {
@@ -485,6 +496,17 @@ impl MailWindow {
 
     pub fn account_of(&self, address: &str) -> Option<usize> {
         self.accounts.iter().position(|account| account.address == address)
+    }
+
+    // Open dialogs keep the address, as the accounts can be reordered or removed meanwhile.
+    pub fn send_to(&self, address: &str, command: Command) {
+        if let Some(account) = self.account_of(address) {
+            self.engine.send(account, command);
+        }
+    }
+
+    pub fn address(&self, account: usize) -> String {
+        self.accounts.get(account).map(|account| account.address.clone()).unwrap_or_default()
     }
 
     pub fn offers(&self, account: usize, view: View) -> bool {
@@ -602,11 +624,22 @@ impl MailWindow {
                 self.messages.insert(key, messages);
             }
             Event::Body(folder, id, body) => {
-                let key = (account, folder, id);
-                self.bodies.insert(key, body);
+                // The local store answers again quickly; past a few dozen keep only what is open.
+                if self.bodies.len() >= 48 {
+                    let (selected, open, tabs) = (self.selected.0, self.message.as_deref(), &self.tabs);
+                    self.bodies.retain(|(at, folder, id), _| {
+                        *at == selected
+                            && (open == Some(id.as_str())
+                                || tabs.iter().any(|tab| tab.folder == *folder && tab.id == *id))
+                    });
+                }
+                self.bodies.insert((account, folder, id), body);
             }
             Event::Calendar(start, end, calendars, events) => {
-                *status = Status::Ready;
+                // Calendars and contacts work apart from mail: they may not clear a mail failure.
+                if matches!(status, Status::Connecting) {
+                    *status = Status::Ready;
+                }
                 self.calendars.insert(account, calendars);
                 self.events.insert((account, start, end), events);
             }
@@ -633,7 +666,9 @@ impl MailWindow {
             }
             Event::Sent(number, result) => self.sent(account, number, result, window, cx),
             Event::Contacts(contacts) => {
-                *status = Status::Ready;
+                if matches!(status, Status::Connecting) {
+                    *status = Status::Ready;
+                }
                 self.contacts.insert(account, contacts);
             }
             Event::SecretNeeded(reason) => *status = Status::SignIn(reason),
@@ -799,7 +834,7 @@ impl MailWindow {
     }
 
     fn switch(&mut self, account: usize, cx: &mut Context<Self>) {
-        if account == self.selected.0 {
+        if account == self.selected.0 || account >= self.accounts.len() {
             return;
         }
         self.slide_from(0., if account > self.selected.0 { -32. } else { 32. });
@@ -1069,6 +1104,9 @@ impl MailWindow {
         }
         self.password.update(cx, |state, cx| state.set_value("", window, cx));
         let account = self.selected.0;
+        if account != self.typed_for {
+            return;
+        }
         self.engine.sign_in(account, secret);
         self.retry(account, cx);
     }
