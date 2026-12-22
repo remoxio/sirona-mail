@@ -33,6 +33,7 @@ mod reminders;
 mod rules;
 mod session;
 mod settings_dialog;
+mod snooze;
 mod spelling;
 mod window_place;
 
@@ -109,6 +110,8 @@ struct MailWindow {
     answers: HashMap<String, (Option<sm_core::Reply>, bool)>,
     // Reminders shown, so each comes once.
     reminded: HashSet<String>,
+    snoozes: sm_engine::Snoozes,
+    snoozing: Option<snooze::Waiting>,
     filter: list_filter::Filter,
     _reminders: Task<()>,
     status: Vec<Status>,
@@ -416,6 +419,8 @@ impl MailWindow {
             restarting: None,
             subscribing: None,
             reminded: HashSet::new(),
+            snoozes: sm_engine::load_snoozes(&profile),
+            snoozing: None,
             filter: list_filter::Filter::All,
             answers: HashMap::new(),
             _reminders: Self::start_reminders(window, cx),
@@ -617,6 +622,7 @@ impl MailWindow {
                 let selected = self.current().map(|folder| folder.id.clone());
                 self.accounts[account].folders = folders;
                 cx.global::<badge::Badge>().show(badge::unread(&self.accounts));
+                self.snooze_waiting(account, window, cx);
                 if self.selected.0 == account {
                     match selected.and_then(|id| folder_tree::path(&self.accounts[account].folders, &id)) {
                         Some(path) => self.selected.1 = path,
@@ -1492,6 +1498,7 @@ impl MailWindow {
                 .child(self.act_button(action("delete", IconName::Trash, "Delete"), Act::Delete, cx))
                 .child(self.act_button(action("archive", IconName::Archive, "Archive"), Act::Archive, cx))
                 .child(self.move_button(cx))
+                .child(self.snooze_button(cx))
                 .when(self.labels(), |bar| bar.child(self.label_button(cx)))
                 .child(self.act_button(
                     match junk {

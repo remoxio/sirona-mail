@@ -234,11 +234,11 @@ pub(crate) fn picked(picker: &Entity<DatePickerState>, cx: &App) -> Option<Naive
     }
 }
 
-fn kit_time(at: NaiveTime) -> jiff::civil::Time {
+pub(crate) fn kit_time(at: NaiveTime) -> jiff::civil::Time {
     jiff::civil::time(at.hour() as i8, at.minute() as i8, at.second() as i8, 0)
 }
 
-fn field_time(field: &Entity<TimeFieldState>, cx: &App) -> NaiveTime {
+pub(crate) fn field_time(field: &Entity<TimeFieldState>, cx: &App) -> NaiveTime {
     let at = field.read(cx).time();
     NaiveTime::from_hms_opt(at.hour() as u32, at.minute() as u32, at.second() as u32).unwrap_or(NaiveTime::MIN)
 }

@@ -34,7 +34,7 @@ What other mail, calendar and contacts apps do, and where Sirona Mail stands. Th
 | Message tabs, multi-select, keyboard navigation | OL, TB | Done | — |
 | HTML mail with remote pictures blocked | all | Done | — |
 | Remember "Show pictures" per sender | TB, OL, EM | — | P2 |
-| Snooze (mail comes back later) | GM, OL, AP, SP, EM, SH | — | P2 |
+| Snooze (mail comes back later) | GM, OL, AP, SP, EM, SH | Done (to a "Snoozed" folder on the server; brought back while the app runs, or at its next start) | — |
 | Send later | GM, OL, AP, SP, EM, SH | — | P2 |
 | Undo send (hold a few seconds) | GM, OL, AP, SP, SH | — | P2 |
 | Follow-up flags with a date and reminder | OL, AP | — | P3 |

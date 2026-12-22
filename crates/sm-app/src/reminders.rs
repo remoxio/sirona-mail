@@ -47,6 +47,7 @@ impl MailWindow {
     }
 
     fn remind(&mut self, fetch: bool, cx: &mut Context<Self>) {
+        self.wake_snoozed();
         let now = Local::now();
         if fetch {
             let midnight = now.date_naive().and_time(Default::default());

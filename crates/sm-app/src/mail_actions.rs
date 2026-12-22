@@ -69,7 +69,7 @@ impl MailWindow {
         (!ids.is_empty()).then_some((folder, ids))
     }
 
-    fn known(&self, folder: &str, id: &str) -> Option<MessageSummary> {
+    pub fn known(&self, folder: &str, id: &str) -> Option<MessageSummary> {
         let account = self.selected.0;
         let found = self.found.as_ref().filter(|((at, open, _), _)| *at == account && open == folder);
         let lists = self.messages.get(&(account, folder.to_string())).into_iter().chain(found.map(|(_, list)| list));
@@ -176,7 +176,7 @@ impl MailWindow {
         });
     }
 
-    fn take_away(
+    pub fn take_away(
         &mut self,
         folder: String,
         messages: Vec<MessageSummary>,

@@ -13,6 +13,7 @@ pub mod folder_tree;
 pub mod list_filter;
 pub mod respond;
 pub mod rules;
+pub mod snooze;
 pub mod wide_search;
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Serialize, Deserialize)]

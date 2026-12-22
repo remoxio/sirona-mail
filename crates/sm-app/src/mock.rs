@@ -349,8 +349,10 @@ struct SampleBackend {
     calendars: Arc<Mutex<HashMap<String, Option<Calendar>>>>,
 }
 
+// Fixed for the run, so a sample's date stays the same between reads.
 fn now() -> i64 {
-    SystemTime::now().duration_since(UNIX_EPOCH).map_or(0, |since| since.as_secs() as i64)
+    static START: std::sync::OnceLock<i64> = std::sync::OnceLock::new();
+    *START.get_or_init(|| SystemTime::now().duration_since(UNIX_EPOCH).map_or(0, |since| since.as_secs() as i64))
 }
 
 fn numbers(ids: &[String]) -> impl Iterator<Item = u32> + '_ {

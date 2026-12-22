@@ -165,6 +165,20 @@ fn write_settings(path: &std::path::Path, settings: &Settings) -> Result<(), Str
     profile::write_atomic(path, text.as_bytes(), false).map_err(|error| format!("{}: {error}", path.display()))
 }
 
+// Snoozed mail by account address; kept apart from the store, which can be thrown away.
+pub type Snoozes = std::collections::BTreeMap<String, Vec<sm_core::snooze::Snoozed>>;
+
+pub fn load_snoozes(profile: &Profile) -> Snoozes {
+    let text = std::fs::read_to_string(profile.file("snoozed.toml")).unwrap_or_default();
+    toml::from_str(&text).unwrap_or_default()
+}
+
+pub fn save_snoozes(profile: &Profile, snoozes: &Snoozes) -> Result<(), String> {
+    let path = profile.file("snoozed.toml");
+    let text = toml::to_string(snoozes).map_err(|error| error.to_string())?;
+    profile::write_atomic(&path, text.as_bytes(), false).map_err(|error| format!("{}: {error}", path.display()))
+}
+
 pub fn open_store(profile: &Profile) -> Result<Store, String> {
     let path = profile.file(STORE_FILE);
     Store::open(&path).map_err(|error| format!("{}: {error}", path.display()))
