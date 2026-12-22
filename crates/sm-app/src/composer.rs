@@ -214,12 +214,14 @@ impl MailWindow {
         self.compose(Some(draft), window, cx);
     }
 
+    // Contacts, then people written to.
     fn contact_people(&self) -> Vec<Mailbox> {
         let contacts = self.contacts.values().flatten();
         contacts
             .flat_map(|contact| {
                 contact.emails.iter().map(|address| Mailbox { name: contact.name.clone(), address: address.clone() })
             })
+            .chain(self.collected.mailboxes())
             .collect()
     }
 
@@ -706,6 +708,7 @@ impl Composer {
         }
         let handed = self.mail.update(cx, |mail, _| {
             let account = mail.account_of(&address)?;
+            mail.wrote(&message);
             mail.engine.send(account, Command::Send(number, message));
             Some(())
         });

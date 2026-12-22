@@ -208,6 +208,7 @@ struct MailWindow {
     composed: u64,
     // Mail waiting for Undo or its time, and what is on its way by send number.
     outbox: sm_core::outbox::Outbox,
+    collected: sm_core::collected::Collected,
     going: HashMap<u64, i64>,
     profile: Arc<Profile>,
     vault: Arc<Vault>,
@@ -507,6 +508,7 @@ impl MailWindow {
             composers: HashMap::new(),
             composed: 0,
             outbox: sm_engine::load_state(&profile, outbox::OUTBOX),
+            collected: sm_engine::load_state(&profile, outbox::COLLECTED),
             going: HashMap::new(),
             profile,
             vault,
@@ -529,7 +531,7 @@ impl MailWindow {
         let old = std::mem::replace(self, MailWindow::new(start, window, cx));
         (self.composers, self.composed, self.settings_page) = (old.composers, old.composed, old.settings_page);
         (self.reminded, self.reminder_snoozes) = (old.reminded, old.reminder_snoozes);
-        (self.outbox, self.going) = (old.outbox, old.going);
+        (self.outbox, self.going, self.collected) = (old.outbox, old.going, old.collected);
         self.answers = old.answers;
         self.pended = old.pended;
         // Moves still waiting for Undo go now, to the new engine by address.

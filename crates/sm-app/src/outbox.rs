@@ -13,6 +13,7 @@ use sm_engine::Command;
 use crate::MailWindow;
 
 pub const OUTBOX: &str = "outbox.toml";
+pub const COLLECTED: &str = "written-to.toml";
 
 fn shown(at: i64) -> String {
     Local.timestamp_opt(at, 0).single().map(|at| at.format("%a %-d %b, %H:%M").to_string()).unwrap_or_default()
@@ -70,6 +71,11 @@ impl MailWindow {
     }
 
     // Also on each reminder tick, and at quitting for what only waited for Undo.
+    pub fn wrote(&mut self, message: &Outgoing) {
+        self.collected.wrote(message);
+        let _ = sm_engine::save_state(&self.profile, COLLECTED, &self.collected);
+    }
+
     pub fn send_due(&mut self, window: &mut Window, cx: &mut Context<Self>) {
         let going: Vec<i64> = self.going.values().copied().collect();
         for kept in self.outbox.due(Local::now().timestamp(), &going) {
@@ -77,6 +83,7 @@ impl MailWindow {
                 Some(account) => {
                     self.composed += 1;
                     self.going.insert(self.composed, kept.id);
+                    self.wrote(&kept.message);
                     self.engine.send(account, Command::Send(self.composed, kept.message));
                 }
                 None => {
