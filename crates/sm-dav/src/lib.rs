@@ -1228,8 +1228,20 @@ fn card_lines(contact: &Contact, names: &[&str]) -> Vec<String> {
 
 const CARD_PROPERTIES: [&str; 5] = ["FN", "N", "ORG", "EMAIL", "TEL"];
 
+// vCard 3.0's inline picture, folded at 75 octets.
+fn photo_line(photo: &[u8]) -> Option<String> {
+    use base64::Engine;
+    let kind = sm_core::preview::picture_kind(photo)?.to_uppercase();
+    let line = format!("PHOTO;ENCODING=b;TYPE={kind}:{}", base64::engine::general_purpose::STANDARD.encode(photo));
+    let pieces: Vec<&str> =
+        line.as_bytes().chunks(74).map(|piece| std::str::from_utf8(piece).unwrap_or_default()).collect();
+    Some(pieces.join("\r\n "))
+}
+
 fn new_card(uid: &str, contact: &Contact) -> String {
-    let lines = card_lines(contact, &CARD_PROPERTIES).join("\r\n");
+    let mut lines = card_lines(contact, &CARD_PROPERTIES);
+    lines.extend(photo_line(&contact.photo));
+    let lines = lines.join("\r\n");
     format!("BEGIN:VCARD\r\nVERSION:3.0\r\nUID:{uid}\r\n{lines}\r\nEND:VCARD\r\n")
 }
 
@@ -2471,5 +2483,9 @@ item1.EMAIL;TYPE=INTERNET:nina@example.com\r\nTEL;TYPE=CELL:+36 30 123 4567\r\nN
         assert_eq!(Contact { id: "a".into(), ..made }, Contact { organization: String::new(), ..after });
         let odd = Contact { name: "A, B; C".into(), ..Contact::default() };
         assert!(new_card("u3", &odd).contains("FN:A\\, B\\; C"));
+        let photo = [b"\x89PNG\r\n\x1a\n".as_slice(), &[7; 90]].concat();
+        let pictured = new_card("u4", &Contact { name: "P".into(), photo: photo.clone(), ..Contact::default() });
+        assert!(pictured.lines().all(|line| line.len() <= 76), "{pictured}");
+        assert_eq!(contact("c".into(), String::new(), &pictured).map(|read| read.photo), Some(photo));
     }
 }

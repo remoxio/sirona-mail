@@ -7853,6 +7853,7 @@ dependencies = [
 name = "sm-dav"
 version = "0.1.0"
 dependencies = [
+ "base64 0.22.1",
  "calcard",
  "chrono",
  "getrandom 0.3.4",
