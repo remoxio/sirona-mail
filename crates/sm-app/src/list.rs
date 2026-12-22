@@ -507,6 +507,17 @@ impl MailWindow {
                     .text_color(if unread_row || selected { text } else { muted })
                     .child(message.subject.clone()),
             )
+            .children(message.categories.iter().take(3).map(|name| {
+                let color = rgb(sm_core::category_color(name));
+                div()
+                    .flex_none()
+                    .px_1p5()
+                    .rounded(px(3.))
+                    .text_xs()
+                    .bg(Hsla::from(color).opacity(0.15))
+                    .text_color(color)
+                    .child(name.clone())
+            }))
             .when_some(sm_core::checks::one_time_code(&message.subject, &message.preview), |line, code| {
                 line.child(
                     Button::new(SharedString::from(format!("code-{id}")))

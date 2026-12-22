@@ -135,6 +135,13 @@ fn summary(email: &Value) -> Option<MessageSummary> {
         preview: email["preview"].as_str().unwrap_or_default().to_string(),
         unread: !keyword("$seen"),
         flagged: keyword("$flagged"),
+        categories: email["keywords"]
+            .as_object()
+            .into_iter()
+            .flatten()
+            .filter(|(_, on)| on.as_bool() == Some(true))
+            .filter_map(|(name, _)| sm_core::category(name))
+            .collect(),
         attachments: email["hasAttachment"].as_bool().unwrap_or(false),
         to: addresses(&email["to"]).chain(addresses(&email["cc"])).map(|(_, address)| address.to_lowercase()).collect(),
         thread: email["threadId"].as_str().unwrap_or_default().to_string(),

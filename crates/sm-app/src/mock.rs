@@ -397,6 +397,11 @@ impl MailBackend for SampleBackend {
                 },
                 thread: message.subject.trim_start_matches("Re: ").into(),
                 from_address: format!("{}@example.com", message.from.to_lowercase().replace(' ', ".")),
+                categories: match message.from {
+                    "Ada Weber" => vec!["Work".into()],
+                    "Northwind Travel" => vec!["Travel".into(), "Personal".into()],
+                    _ => Vec::new(),
+                },
             })
             .collect())
     }

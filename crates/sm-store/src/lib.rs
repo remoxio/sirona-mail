@@ -219,6 +219,12 @@ ALTER TABLE contact ADD COLUMN version TEXT NOT NULL DEFAULT '';
 PRAGMA user_version = 15;
 COMMIT;";
 
+// Tab-separated; the next fetch of a list fills them in.
+const CATEGORIES: &str = "BEGIN;
+ALTER TABLE message ADD COLUMN categories TEXT NOT NULL DEFAULT '';
+PRAGMA user_version = 17;
+COMMIT;";
+
 const SENDER_ADDRESSES: &str = "BEGIN;
 ALTER TABLE message ADD COLUMN from_address TEXT NOT NULL DEFAULT '';
 PRAGMA user_version = 16;
@@ -435,6 +441,9 @@ impl Store {
         if version < 16 {
             connection.execute_batch(SENDER_ADDRESSES)?;
         }
+        if version < 17 {
+            connection.execute_batch(CATEGORIES)?;
+        }
         Ok(Self { connection: Mutex::new(connection) })
     }
 
@@ -512,7 +521,7 @@ impl Store {
             return Ok(None);
         }
         let query =
-            "SELECT id, sender, subject, date, preview, unread, flagged, attachments, recipients, thread, from_address FROM message
+            "SELECT id, sender, subject, date, preview, unread, flagged, attachments, recipients, thread, from_address, categories FROM message
                      WHERE account_id = ?1 AND folder = ?2 ORDER BY date DESC, rowid";
         let messages = connection
             .prepare(query)?
@@ -529,6 +538,12 @@ impl Store {
                     to: row.get::<_, String>(8)?.split_whitespace().map(str::to_string).collect(),
                     thread: row.get(9)?,
                     from_address: row.get(10)?,
+                    categories: row
+                        .get::<_, String>(11)?
+                        .split('\t')
+                        .filter(|name| !name.is_empty())
+                        .map(str::to_string)
+                        .collect(),
                 })
             })?
             .collect::<Result<Vec<_>>>()?;
@@ -557,8 +572,8 @@ impl Store {
         transaction.execute("DELETE FROM message WHERE account_id = ?1 AND folder = ?2", params![account, folder])?;
         {
             let mut insert = transaction.prepare(
-                "INSERT OR REPLACE INTO message (account_id, folder, id, sender, subject, date, preview, unread, flagged, attachments, recipients, thread, from_address)
-                 VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13)",
+                "INSERT OR REPLACE INTO message (account_id, folder, id, sender, subject, date, preview, unread, flagged, attachments, recipients, thread, from_address, categories)
+                 VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14)",
             )?;
             for message in messages {
                 insert.execute(params![
@@ -574,7 +589,8 @@ impl Store {
                     message.attachments,
                     message.to.join(" "),
                     message.thread,
-                    message.from_address
+                    message.from_address,
+                    message.categories.join("\t")
                 ])?;
             }
         }
@@ -903,6 +919,7 @@ mod tests {
             to: vec!["me@x".into(), "bob@x".into()],
             thread: format!("<{id}@x>"),
             from_address: "ada@x".into(),
+            categories: if id == "2" { vec!["Work".into(), "To Do".into()] } else { Vec::new() },
         }
     }
 

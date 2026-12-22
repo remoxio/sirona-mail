@@ -98,6 +98,26 @@ pub struct MessageSummary {
     pub to: Vec<String>,
     // Shared by a conversation's messages; empty when unknown.
     pub thread: String,
+    // Outlook's categories, IMAP and JMAP keywords.
+    pub categories: Vec<String>,
+}
+
+// An IMAP or JMAP keyword's name, if it is one people set: Thunderbird's tags get their names.
+pub fn category(keyword: &str) -> Option<String> {
+    const TAGS: [&str; 5] = ["Important", "Work", "Personal", "To Do", "Later"];
+    const SYSTEM: [&str; 6] = ["junk", "nonjunk", "notjunk", "forwarded", "redirected", "nonphishing"];
+    if let Some(number) = keyword.strip_prefix("$label").or_else(|| keyword.strip_prefix("$Label")) {
+        return number.parse::<usize>().ok().and_then(|at| TAGS.get(at.checked_sub(1)?)).map(|name| name.to_string());
+    }
+    let system = keyword.starts_with(['$', '\\']) || SYSTEM.contains(&keyword.to_ascii_lowercase().as_str());
+    (!system && !keyword.is_empty()).then(|| keyword.to_string())
+}
+
+// One of a few steady colours for a category, from its name.
+pub fn category_color(name: &str) -> u32 {
+    const COLORS: [u32; 8] = [0xD13438, 0xCA5010, 0x986F0B, 0x498205, 0x038387, 0x0078D4, 0x8764B8, 0xC239B3];
+    let sum = name.bytes().fold(0u32, |sum, byte| sum.wrapping_mul(31).wrapping_add(byte.into()));
+    COLORS[sum as usize % COLORS.len()]
 }
 
 #[derive(Clone, Debug, Default, PartialEq)]
@@ -626,6 +646,16 @@ pub trait ContactBackend: Send {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn names_the_keywords_people_set() {
+        assert_eq!(category("$label2").as_deref(), Some("Work"));
+        assert_eq!(category("Travel").as_deref(), Some("Travel"));
+        for system in ["$Forwarded", "$label9", "NonJunk", "\\Seen", "$MDNSent"] {
+            assert_eq!(category(system), None, "{system}");
+        }
+        assert_eq!(category_color("Travel"), category_color("Travel"));
+    }
 
     #[test]
     fn new_meeting_links_are_found_again() {

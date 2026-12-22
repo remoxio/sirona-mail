@@ -39,7 +39,7 @@ What other mail, calendar and contacts apps do, and where Sirona Mail stands. Th
 | Undo send (hold a few seconds) | GM, OL, AP, SP, SH | Done (Settings › Mail: off, 5, 10, 20 or 30 s; Undo opens the message again; held mail goes at quitting) | — |
 | Follow-up flags with a date and reminder | OL, AP | — | P3 |
 | Pin and mute a conversation | OL, GM, SP, AP | — | P3 |
-| Categories / tags in colours | OL, TB, EM, GM (labels) | Partly (Gmail labels, not on rows) | P2 |
+| Categories / tags in colours | OL, TB, EM, GM (labels) | Partly (shown on rows: Outlook categories, IMAP and JMAP keywords, Thunderbird's tags by name; Gmail labels as folders; not set from the app) | P2 |
 | Focused inbox / sorting newsletters apart | OL, GM, SP | — | P3 |
 | Rules and filters (on the server: Sieve, Graph rules, Gmail filters) | all | Done for Outlook (Graph inbox rules) and Gmail (filters, own labels only); IMAP servers with ManageSieve (port 4190, STARTTLS) as a marked block at the end of the running Sieve script, the rest of it kept; other accounts run them in the app on new Inbox mail while it is open, kept in accounts.toml; from/to/subject contains → move, mark read, delete; rules doing more are shown but not edited; untested on the real services | — |
 | Automatic replies | OL, GM, EM | Done (Gmail API, Graph, Sieve vacation where the server has ManageSieve, JMAP VacationResponse; not POP3) | P2 |

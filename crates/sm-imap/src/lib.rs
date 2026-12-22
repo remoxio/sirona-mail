@@ -303,6 +303,13 @@ fn summary(fetch: &Fetch) -> Option<MessageSummary> {
         preview: String::new(),
         unread: !fetch.flags().any(|flag| flag == Flag::Seen),
         flagged: fetch.flags().any(|flag| flag == Flag::Flagged),
+        categories: fetch
+            .flags()
+            .filter_map(|flag| match flag {
+                Flag::Custom(keyword) => sm_core::category(&keyword),
+                _ => None,
+            })
+            .collect(),
         // As most clients guess it: mixed parts are files beside the text.
         attachments: header.content_type().is_some_and(|kind| {
             kind.ctype().eq_ignore_ascii_case("multipart")

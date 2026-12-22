@@ -23,8 +23,7 @@ isReminderOn,reminderMinutesBeforeStart";
 const EVENT_FIELDS: &str = "id,type,subject,location,start,end,isAllDay,isCancelled,body,organizer,attendees,onlineMeeting,onlineMeetingUrl,\
 isReminderOn,reminderMinutesBeforeStart,showAs,sensitivity";
 const FOLDER_FIELDS: &str = "id,displayName,childFolderCount,unreadItemCount,totalItemCount";
-const MESSAGE_FIELDS: &str =
-    "id,subject,from,receivedDateTime,bodyPreview,isRead,flag,hasAttachments,toRecipients,ccRecipients,conversationId";
+const MESSAGE_FIELDS: &str = "id,subject,from,receivedDateTime,bodyPreview,isRead,flag,hasAttachments,toRecipients,ccRecipients,conversationId,categories";
 const PAGE: u32 = 250;
 const RETRIES: usize = 3;
 // Graph's most requests in one $batch.
@@ -125,6 +124,8 @@ struct GraphMessage {
     cc_recipients: Vec<Recipient>,
     #[serde(default)]
     conversation_id: String,
+    #[serde(default)]
+    categories: Vec<String>,
 }
 
 #[derive(Deserialize)]
@@ -357,6 +358,7 @@ fn summary(message: GraphMessage) -> MessageSummary {
         unread: !message.is_read.unwrap_or(true),
         flagged: message.flag.is_some_and(|flag| flag.flag_status == "flagged"),
         attachments: message.has_attachments,
+        categories: message.categories,
         to: message
             .to_recipients
             .iter()
