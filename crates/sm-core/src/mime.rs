@@ -1,7 +1,7 @@
 // Reading whole messages and their headers, for backends that get raw MIME.
 use mail_parser::{MessageParser, MimeHeaders, PartType};
 
-use crate::{Headers, Mailbox, MessageBody, Result};
+use crate::{Attachment, Headers, Mailbox, MessageBody, MessageSummary, Result};
 
 fn calendar_mime(subtype: &str) -> bool {
     subtype.eq_ignore_ascii_case("calendar")
@@ -69,5 +69,81 @@ pub fn headers(message: &mail_parser::Message) -> Headers {
         one_click: message
             .header_raw("List-Unsubscribe-Post")
             .is_some_and(|post| post.trim().eq_ignore_ascii_case("List-Unsubscribe=One-Click")),
+    }
+}
+
+// A whole message's list row; `date` stands in when it has no Date header.
+pub fn summary(id: &str, raw: &[u8], date: i64) -> Option<MessageSummary> {
+    let message = MessageParser::default().parse(raw)?;
+    let from = message.from().and_then(|address| address.first());
+    let preview = message.body_text(0).unwrap_or_default();
+    Some(MessageSummary {
+        id: id.to_string(),
+        from: from.and_then(|from| from.name().or(from.address())).unwrap_or_default().to_string(),
+        from_address: from.and_then(|from| from.address()).unwrap_or_default().to_lowercase(),
+        subject: message.subject().unwrap_or_default().to_string(),
+        date: message.date().map_or(date, |date| date.to_timestamp()),
+        preview: preview.split_whitespace().collect::<Vec<_>>().join(" ").chars().take(200).collect(),
+        attachments: message.attachment_count() > 0,
+        to: [message.to(), message.cc()]
+            .into_iter()
+            .flatten()
+            .flat_map(|list| list.iter())
+            .filter_map(|address| address.address())
+            .map(str::to_lowercase)
+            .collect(),
+        thread: thread(&message),
+        ..MessageSummary::default()
+    })
+}
+
+// Its body with the attachments listed, each by its place among them.
+pub fn read_whole(raw: &[u8]) -> Result<MessageBody> {
+    let mut body = read(raw)?;
+    let message = MessageParser::default().parse(raw).ok_or_else(|| crate::other("the message could not be read"))?;
+    body.attachments = message
+        .attachments()
+        .enumerate()
+        .map(|(at, part)| Attachment {
+            id: at.to_string(),
+            name: part.attachment_name().unwrap_or("attachment").to_string(),
+            mime: part
+                .content_type()
+                .map(|kind| format!("{}/{}", kind.ctype(), kind.subtype().unwrap_or("octet-stream")))
+                .unwrap_or_else(|| "application/octet-stream".into()),
+            size: part.contents().len() as u64,
+        })
+        .collect();
+    Ok(body)
+}
+
+pub fn attachment(raw: &[u8], id: &str) -> Option<Vec<u8>> {
+    let message = MessageParser::default().parse(raw)?;
+    Some(message.attachment(id.parse().ok()?)?.contents().to_vec())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    const MAIL: &[u8] = b"From: Ada Weber <Ada@Example.com>\r\nTo: me@example.com\r\nSubject: Plan\r\nDate: Tue, 22 Dec 2026 10:00:00 +0000\r\nMessage-ID: <m1@example.com>\r\nContent-Type: multipart/mixed; boundary=b\r\n\r\n--b\r\nContent-Type: text/plain\r\n\r\nHi,\r\nthe plan.\r\n--b\r\nContent-Type: application/pdf; name=plan.pdf\r\nContent-Disposition: attachment; filename=plan.pdf\r\n\r\n%PDF\r\n--b--\r\n";
+
+    #[test]
+    fn reads_a_whole_message() {
+        let row = summary("7", MAIL, 0).unwrap();
+        assert_eq!(
+            (row.from.as_str(), row.from_address.as_str(), row.subject.as_str()),
+            ("Ada Weber", "ada@example.com", "Plan")
+        );
+        assert_eq!(
+            (row.preview.as_str(), row.attachments, row.thread.as_str()),
+            ("Hi, the plan.", true, "m1@example.com")
+        );
+        let body = read_whole(MAIL).unwrap();
+        assert_eq!(
+            (body.attachments[0].name.as_str(), body.attachments[0].mime.as_str()),
+            ("plan.pdf", "application/pdf")
+        );
+        assert_eq!(attachment(MAIL, "0").as_deref(), Some(&b"%PDF"[..]));
     }
 }

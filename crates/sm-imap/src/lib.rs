@@ -45,7 +45,7 @@ fn tls_by_default() -> bool {
     true
 }
 
-trait Stream: AsyncRead + AsyncWrite + Unpin + Send + Debug {}
+pub trait Stream: AsyncRead + AsyncWrite + Unpin + Send + Debug {}
 
 impl<T: AsyncRead + AsyncWrite + Unpin + Send + Debug> Stream for T {}
 
@@ -100,7 +100,8 @@ async fn connect(settings: &ImapSettings, password: &str) -> Result<ImapSession>
         .unwrap_or_else(|_| Err(Error::Offline(format!("{} did not answer", settings.host))))
 }
 
-async fn tls<S: Stream + 'static>(host: &str, plain: S) -> Result<Box<dyn Stream>> {
+// Also POP3's and ManageSieve's.
+pub async fn tls<S: Stream + 'static>(host: &str, plain: S) -> Result<Box<dyn Stream>> {
     let mut roots = RootCertStore::empty();
     roots.add_parsable_certificates(rustls_native_certs::load_native_certs().certs);
     if roots.is_empty() {

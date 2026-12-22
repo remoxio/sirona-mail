@@ -9,7 +9,9 @@ use gpui_kit::prelude::FluentBuilder;
 use gpui_kit::*;
 use gpui_look::dialogs::window::{self as dialog_window, Main};
 use gpui_look::dialogs::{Role, responses};
-use sm_engine::{AccountConfig, DavSettings, Found, ImapSettings, OAuthSettings, Provider, Security, SmtpSettings};
+use sm_engine::{
+    AccountConfig, DavSettings, Found, ImapSettings, OAuthSettings, Pop3Settings, Provider, Security, SmtpSettings,
+};
 
 use crate::{MailWindow, VIEWS, View, account_icon};
 
@@ -325,6 +327,8 @@ pub struct AccountDialog {
     looked: Option<String>,
     looking: bool,
     smtp_user: Option<String>,
+    // Other's mail over POP3 instead of IMAP.
+    pop3: bool,
     // Keeps Enter working on pages without inputs.
     focus: FocusHandle,
     signature: Entity<TextareaState>,
@@ -358,6 +362,10 @@ impl AccountDialog {
         let (google, microsoft) = (given(Provider::Google), given(Provider::Microsoft));
         let account = editing.as_ref();
         let imap = account.and_then(|account| account.imap.as_ref());
+        let pop3 = account.and_then(|account| account.pop3.as_ref());
+        let pop3_on = pop3.is_some();
+        let incoming = imap.map(|imap| (&imap.host, imap.port, &imap.username));
+        let incoming = incoming.or(pop3.map(|pop3| (&pop3.host, pop3.port, &pop3.username)));
         let smtp = account.and_then(|account| account.smtp.as_ref());
         let url = |dav: Option<&DavSettings>| dav.map(|dav| dav.url.clone());
         let caldav = account.and_then(|account| account.caldav.as_ref());
@@ -381,11 +389,11 @@ impl AccountDialog {
                 Field::AppleId => {
                     (caldav.map(|dav| dav.username.clone()), "The email address you sign in to Apple with".into())
                 }
-                Field::Imap => (imap.map(|imap| imap.host.clone()), "imap.example.com".into()),
-                Field::ImapPort => (imap.map(|imap| imap.port.to_string()), "993".into()),
+                Field::Imap => (incoming.map(|(host, ..)| host.clone()), "imap.example.com".into()),
+                Field::ImapPort => (incoming.map(|(_, port, _)| port.to_string()), "993".into()),
                 Field::Smtp => (smtp.map(|smtp| smtp.host.clone()), "smtp.example.com".into()),
                 Field::SmtpPort => (smtp.map(|smtp| smtp.port.to_string()), "465".into()),
-                Field::Username => (imap.map(|imap| imap.username.clone()), "The email address".into()),
+                Field::Username => (incoming.map(|(.., user)| user.clone()), "The email address".into()),
                 Field::Caldav => (url(caldav), "The CalDAV server: https://…".into()),
                 Field::Carddav => (url(carddav), "The CardDAV server: https://…".into()),
                 Field::Aliases => {
@@ -450,6 +458,7 @@ impl AccountDialog {
             looked: None,
             looking: false,
             smtp_user: None,
+            pop3: pop3_on,
             focus,
             signature,
             letters,
@@ -494,6 +503,7 @@ impl AccountDialog {
             color: self.color,
             icon: self.icon.clone(),
             imap: None,
+            pop3: None,
             caldav: None,
             carddav: None,
             oauth: None,
@@ -566,13 +576,24 @@ impl AccountDialog {
                     text => text.parse::<u16>().map_err(|_| (CONNECT, format!("{text} is not a port number."))),
                 };
                 let Some(host) = some(self.text(Field::Imap, cx)) else {
-                    return connect("Enter the IMAP server.");
+                    return connect(if self.pop3 { "Enter the POP3 server." } else { "Enter the IMAP server." });
                 };
                 if adding && password.is_empty() {
                     return connect("Enter the password.");
                 }
                 let username = some(self.text(Field::Username, cx)).unwrap_or_else(|| address.clone());
-                account.imap = imap(&host, port(Field::ImapPort, 993)?, &username);
+                match self.pop3 {
+                    true => {
+                        let port = port(Field::ImapPort, 995)?;
+                        // 110 is the plain port.
+                        account.pop3 = Some(Pop3Settings { host, port, tls: port != 110, username: username.clone() });
+                        account.imap = None;
+                    }
+                    false => {
+                        account.imap = imap(&host, port(Field::ImapPort, 993)?, &username);
+                        account.pop3 = None;
+                    }
+                }
                 let smtp_port = port(Field::SmtpPort, 465)?;
                 // Guess security from the port unless the port is unchanged.
                 let security = match account.smtp.as_ref().filter(|smtp| smtp.port == smtp_port) {
@@ -1033,7 +1054,16 @@ impl AccountDialog {
             Kind::Other => v_flex().gap_2().child(self.field(password, Field::Password)).when(
                 self.editing.is_some() || self.looked.is_some(),
                 |page| {
-                    page.child(server("IMAP server", Field::Imap, Field::ImapPort))
+                    let pop3 = Checkbox::new("pop3")
+                        .label("POP3 instead of IMAP: Inbox only, kept on the server")
+                        .checked(self.pop3)
+                        .on_click(cx.listener(|this, on: &bool, _, cx| {
+                            (this.pop3, this.problem) = (*on, None);
+                            cx.notify();
+                        }));
+                    let incoming = if self.pop3 { "POP3 server" } else { "IMAP server" };
+                    page.child(row("", pop3))
+                        .child(server(incoming, Field::Imap, Field::ImapPort))
                         .child(server("SMTP server", Field::Smtp, Field::SmtpPort))
                         .child(self.field("User name", Field::Username))
                 },

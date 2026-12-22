@@ -7,7 +7,7 @@ mod site_icon;
 mod vault;
 
 use std::collections::HashMap;
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use std::sync::Arc;
 use std::time::{Duration, Instant};
 
@@ -29,6 +29,8 @@ pub use sm_gmail::GmailSettings;
 use sm_graph::GraphBackend;
 use sm_imap::ImapBackend;
 pub use sm_imap::ImapSettings;
+use sm_pop3::Pop3Backend;
+pub use sm_pop3::Pop3Settings;
 pub use sm_smtp::{Security, SmtpSettings};
 pub use sm_store::Store;
 use sm_store::Waiting;
@@ -53,6 +55,9 @@ pub struct AccountConfig {
     pub icon: String,
     // None for Microsoft (Graph).
     pub imap: Option<ImapSettings>,
+    // Instead of IMAP: only the Inbox, marks kept on this computer.
+    #[serde(default)]
+    pub pop3: Option<Pop3Settings>,
     pub caldav: Option<DavSettings>,
     pub carddav: Option<DavSettings>,
     pub oauth: Option<OAuthSettings>,
@@ -439,6 +444,32 @@ impl Engine {
             .oauth
             .as_ref()
             .map(|settings| Login::new(settings, Some(account.address.clone()), self.vault.clone()));
+        if let Some(pop3) = &account.pop3 {
+            let smtp = account.smtp.clone().or_else(|| sm_smtp::known(&pop3.host, &account.address));
+            // Beside attachments/, in the profile.
+            let marks = self.files.as_deref().and_then(Path::parent);
+            let marks = marks.map(|dir| dir.join(format!("pop3-{}.json", files::safe_name(&account.address))));
+            let backend = || Pop3Backend::new(pop3.clone(), smtp.clone(), marks.clone());
+            let dav = |settings: &Option<DavSettings>, on: bool| settings.clone().filter(|_| on).map(DavBackend::new);
+            let backends = Backends {
+                folders: backend(),
+                messages: backend(),
+                outbox: backend(),
+                calendar: dav(&account.caldav, account.calendar),
+                contacts: dav(&account.carddav, account.contacts),
+                watch: None,
+                settings: None,
+                subscriptions: account.subscriptions.clone(),
+            };
+            return self.start(
+                backends,
+                Some(account.address.clone()),
+                account.sender.clone(),
+                true,
+                login,
+                account.mail,
+            );
+        }
         let imap = match &account.imap {
             Some(imap) if !microsoft(account) => imap.clone(),
             _ => {

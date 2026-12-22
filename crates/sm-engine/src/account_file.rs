@@ -127,6 +127,15 @@ fn fill(table: &mut Table, account: &AccountConfig) {
         ])
     });
     set(table, "imap", imap);
+    let pop3 = account.pop3.as_ref().map(|pop3| {
+        inline([
+            ("host", text(&pop3.host)),
+            ("port", Some(i64::from(pop3.port).into())),
+            ("tls", (!pop3.tls).then(|| false.into())),
+            ("username", text(&pop3.username)),
+        ])
+    });
+    set(table, "pop3", pop3);
     let dav = |dav: &sm_dav::DavSettings| inline([("url", text(&dav.url)), ("username", text(&dav.username))]);
     set(table, "caldav", account.caldav.as_ref().map(dav));
     set(table, "carddav", account.carddav.as_ref().map(dav));
