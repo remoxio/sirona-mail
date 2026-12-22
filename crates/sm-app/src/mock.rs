@@ -454,7 +454,12 @@ impl MailBackend for SampleBackend {
         Ok(MessageBody { text: message.preview.into(), html, attachments, headers, invitation })
     }
 
-    async fn attachment(&mut self, _: &str, _: &str, part: &str) -> Result<Vec<u8>> {
+    async fn attachment(&mut self, _: &str, id: &str, part: &str) -> Result<Vec<u8>> {
+        if part == sm_core::SOURCE {
+            return Ok(
+                format!("Message-ID: <sample-{id}@example.com>\r\nSubject: A sample\r\n\r\nHello.\r\n").into_bytes()
+            );
+        }
         let found = TRIP.iter().find(|(name, ..)| *name == part);
         found.map(|(.., bytes)| bytes.to_vec()).ok_or_else(|| Error::Other(format!("{part} is not attached")))
     }

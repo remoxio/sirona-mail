@@ -148,6 +148,17 @@ impl MailWindow {
         }))
     }
 
+    // The message as received, opened as text.
+    pub fn view_source(&mut self, folder: String, id: String, window: &mut Window, cx: &mut Context<Self>) {
+        let source = Attachment {
+            id: sm_core::SOURCE.into(),
+            name: "message source.txt".into(),
+            mime: "text/plain".into(),
+            size: 0,
+        };
+        self.open_attachment((self.selected.0, folder, id), source, window, cx);
+    }
+
     fn open_attachment(
         &mut self,
         (account, folder, id): (usize, String, String),

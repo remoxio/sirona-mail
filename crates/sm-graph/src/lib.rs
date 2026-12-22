@@ -1140,7 +1140,10 @@ impl MailBackend for GraphBackend {
     }
 
     async fn attachment(&mut self, _: &str, id: &str, part: &str) -> Result<Vec<u8>> {
-        let url = self.url(&["me", "messages", id, "attachments", part, "$value"], &[])?;
+        let url = match part == sm_core::SOURCE {
+            true => self.url(&["me", "messages", id, "$value"], &[])?,
+            false => self.url(&["me", "messages", id, "attachments", part, "$value"], &[])?,
+        };
         // The client's 30 s covers the whole download; a big file needs longer.
         let response = self.call(|| Ok(self.request(Method::GET, url.clone())?.timeout(UPLOAD_WAIT))).await?;
         Ok(response.bytes().await.map_err(other)?.to_vec())

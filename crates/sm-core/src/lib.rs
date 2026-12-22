@@ -451,6 +451,9 @@ impl Rule {
     }
 }
 
+// The part id that asks `attachment` for the whole message as received.
+pub const SOURCE: &str = "source";
+
 pub trait MailBackend: Send {
     fn set_secret(&mut self, secret: String);
     fn folders(&mut self) -> impl Future<Output = Result<Vec<Folder>>> + Send;

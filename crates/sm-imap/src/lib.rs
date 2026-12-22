@@ -950,6 +950,12 @@ impl ImapBackend {
         Ok(body)
     }
 
+    async fn source(&mut self, folder: &str, uid: u32) -> Result<Vec<u8>> {
+        let host = self.settings.host.clone();
+        let session = self.open_folder(folder, false).await?;
+        Ok(fetch_one(session, &host, uid, "BODY.PEEK[]").await?.body().unwrap_or_default().to_vec())
+    }
+
     async fn part(&mut self, folder: &str, uid: u32, path: Vec<u32>) -> Result<Vec<u8>> {
         let (part, host) = (dotted(&path), self.settings.host.clone());
         let session = self.open_folder(folder, false).await?;
@@ -1057,8 +1063,11 @@ impl MailBackend for ImapBackend {
     }
 
     async fn attachment(&mut self, folder: &str, id: &str, part: &str) -> Result<Vec<u8>> {
-        let (uid, path) = (uid(id)?, parse_part(part)?);
-        let result = self.part(folder, uid, path).await;
+        let uid = uid(id)?;
+        let result = match part == sm_core::SOURCE {
+            true => self.source(folder, uid).await,
+            false => self.part(folder, uid, parse_part(part)?).await,
+        };
         self.after(result)
     }
 
