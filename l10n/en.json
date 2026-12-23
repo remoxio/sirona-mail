@@ -3123,6 +3123,22 @@
     "description": "Button",
     "message": "Cancel"
   },
+  "settings.density": {
+    "description": "Settings group: room around each mail in the list",
+    "message": "Density"
+  },
+  "settings.density.compact": {
+    "description": "Density option",
+    "message": "Compact"
+  },
+  "settings.density.normal": {
+    "description": "Density option",
+    "message": "Normal"
+  },
+  "settings.density.roomy": {
+    "description": "Density option",
+    "message": "Roomy"
+  },
   "settings.directory": {
     "description": "Settings group title",
     "message": "Company directory (LDAP)"

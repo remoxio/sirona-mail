@@ -18,7 +18,7 @@ use gpui_look::dialogs::window::{self as dialog_window, Main};
 use gpui_look::dialogs::{Role, edge_scrolled, line_over, lined, ordered};
 use sm_core::l10n::tr;
 use sm_core::t;
-use sm_engine::{Appearance, Settings, Vault};
+use sm_engine::{Appearance, Density, Settings, Vault};
 
 use crate::MailWindow;
 use crate::profile_view::{self, Ask};
@@ -39,6 +39,11 @@ const TEXT_SCALES: [(u32, &str); 4] = [
     (100, "settings.text_size.normal"),
     (115, "settings.text_size.larger"),
     (130, "settings.text_size.largest"),
+];
+const DENSITIES: [(Density, &str); 3] = [
+    (Density::Compact, "settings.density.compact"),
+    (Density::Normal, "settings.density.normal"),
+    (Density::Roomy, "settings.density.roomy"),
 ];
 const FIRST_DAYS: [(u8, &str); 3] =
     [(0, "settings.first_day.monday"), (6, "settings.first_day.sunday"), (5, "settings.first_day.saturday")];
@@ -256,6 +261,13 @@ impl SettingsDialog {
                 this.draft.text_scale = TEXT_SCALES[*at].0;
                 cx.notify();
             }));
+        let densities = RadioGroup::horizontal("density")
+            .children(DENSITIES.map(|(_, name)| tr(name)))
+            .selected_index(DENSITIES.iter().position(|(density, _)| *density == self.draft.density))
+            .on_click(cx.listener(|this, at: &usize, _, cx| {
+                this.draft.density = DENSITIES[*at].0;
+                cx.notify();
+            }));
         let updates = Checkbox::new("check-updates")
             .label(t!("settings.updates.check"))
             .checked(self.draft.check_updates)
@@ -278,6 +290,7 @@ impl SettingsDialog {
             group(t!("settings.theme"), themes),
             group(t!("settings.language"), language),
             group(t!("settings.text_size"), sizes),
+            group(t!("settings.density"), densities),
             group(t!("settings.updates"), updates),
         ]
     }

@@ -563,8 +563,12 @@ impl MailWindow {
             .relative()
             .pl(px(indent + if unread_row { 28. } else { 16. }))
             .pr_4()
-            .py(px(9.))
-            .gap(px(3.))
+            .py(px(match self.settings.density {
+                sm_engine::Density::Compact => 4.,
+                sm_engine::Density::Normal => 9.,
+                sm_engine::Density::Roomy => 14.,
+            }))
+            .gap(px(if self.settings.density == sm_engine::Density::Compact { 1. } else { 3. }))
             .cursor_pointer()
             .map(|item| if selected { item.bg(active) } else { item.hover(|style| style.bg(hover)) })
             .when(unread_row, |item| item.child(dot))

@@ -74,6 +74,16 @@ pub enum Appearance {
     Dark,
 }
 
+// Room around each mail in the list.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "lowercase")]
+pub enum Density {
+    Compact,
+    #[default]
+    Normal,
+    Roomy,
+}
+
 pub use sm_core::Sort;
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
@@ -104,6 +114,7 @@ pub struct Settings {
     pub work_hours: (u32, u32),
     // Text size in percent of the desktop's.
     pub text_scale: u32,
+    pub density: Density,
     // Asks GitHub for the newest release at start.
     pub check_updates: bool,
     // Its hours shown beside the local ones in the calendar.
@@ -133,6 +144,7 @@ impl Default for Settings {
             first_day: 0,
             work_hours: (8, 17),
             text_scale: 100,
+            density: Density::Normal,
             check_updates: true,
             second_zone: None,
             language: None,

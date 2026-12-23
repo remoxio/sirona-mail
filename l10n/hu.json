@@ -2342,6 +2342,18 @@
   "settings.cancel": {
     "message": "Mégse"
   },
+  "settings.density": {
+    "message": "Sűrűség"
+  },
+  "settings.density.compact": {
+    "message": "Tömör"
+  },
+  "settings.density.normal": {
+    "message": "Normál"
+  },
+  "settings.density.roomy": {
+    "message": "Tágas"
+  },
   "settings.directory": {
     "message": "Céges címtár (LDAP)"
   },
