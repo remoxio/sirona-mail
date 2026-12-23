@@ -16,6 +16,8 @@ data-url = "0.3"
 parley = { version = "0.13", default-features = false, features = ["std"] }
 reqwest = { version = "0.12", default-features = false, features = ["blocking", "rustls-tls-native-roots"] }
 sha2 = "0.10"
+# Already pulled in by blitz; named for computed cell heights.
+style = { package = "stylo", version = "=0.24.0" }
 
 [dev-dependencies]
 image = { version = "0.25", default-features = false, features = ["png"] }

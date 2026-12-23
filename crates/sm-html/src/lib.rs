@@ -15,6 +15,7 @@ use blitz_traits::net::{Bytes, NetHandler, NetProvider, Request, Url};
 use blitz_traits::shell::{ColorScheme, Viewport};
 use parley::PositionedLayoutItem;
 use sha2::{Digest, Sha256};
+use style::values::computed::Size;
 
 const MAX_HEIGHT: f32 = 30_000.;
 const MIN_ZOOM: f32 = 0.4;
@@ -506,6 +507,28 @@ fn fix_cell_percentages(document: &mut BaseDocument) -> bool {
     !changes.is_empty()
 }
 
+// Blitz keeps a cell's height fixed, but in HTML it is a minimum the row grows past.
+fn fix_cell_heights(document: &mut BaseDocument) -> bool {
+    let changes: Vec<(NodeId, String)> = document
+        .tree()
+        .iter()
+        .filter(|(_, node)| node.element_data().is_some_and(|element| matches!(&*element.name.local, "td" | "th")))
+        .filter_map(|(id, node)| {
+            let height = match &node.primary_styles()?.get_position().height {
+                Size::LengthPercentage(length) => length.0.to_length()?.px(),
+                _ => return None,
+            };
+            let style = node.attr(local_name!("style")).unwrap_or_default();
+            Some((id, format!("{style};height:auto !important;min-height:{height}px !important")))
+        })
+        .collect();
+    let mut mutator = document.mutate();
+    for (id, style) in &changes {
+        mutator.set_attribute(*id, QualName::new(None, ns!(), local_name!("style")), style);
+    }
+    !changes.is_empty()
+}
+
 fn natural_width(document: &BaseDocument) -> f32 {
     document
         .tree()
@@ -574,6 +597,9 @@ pub fn render(html: &str, options: &Options) -> Page {
         document.resolve(0.);
     }
     if fix_cell_percentages(&mut document) {
+        document.resolve(0.);
+    }
+    if fix_cell_heights(&mut document) {
         document.resolve(0.);
     }
     let root = document.root_element();
@@ -821,6 +847,15 @@ mod tests {
         let html = format!("{}deep text{}", "<div>".repeat(2000), "</div>".repeat(2000));
         let page = render(&html, &Options { width: 400., scale: 1., dark: false, remote: false });
         assert!(page.text.text.contains("deep text"));
+    }
+
+    #[test]
+    fn a_cell_height_is_only_a_minimum() {
+        let html = r#"<style>td.content { height: 100px; }</style><body style="margin:0"><table width="300" cellpadding="0" cellspacing="0">
+            <tr><td class="content"><div style="height:300px"></div><p style="margin:0;background:#ff0000">after</p></td></tr>
+            <tr><td style="background:#000000;height:50px">bottom</td></tr></table></body>"#;
+        let page = render(html, &Options { width: 400., scale: 1., dark: false, remote: false });
+        assert!(page.height >= 350, "{}", page.height);
     }
 
     #[test]
