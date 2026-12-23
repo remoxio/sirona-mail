@@ -1527,6 +1527,9 @@
     "description": "Dialog title",
     "message": "Edit contact"
   },
+  "contacts.exchange.too_many": {
+    "message": "Exchange keeps three addresses and three phone numbers for a contact."
+  },
   "contacts.export.file": {
     "description": "Suggested file name (without .vcf) when exporting contacts",
     "message": "contacts"

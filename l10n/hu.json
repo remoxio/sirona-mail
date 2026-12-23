@@ -1145,6 +1145,9 @@
   "contacts.edit.title": {
     "message": "Névjegy szerkesztése"
   },
+  "contacts.exchange.too_many": {
+    "message": "Az Exchange névjegyenként három címet és három telefonszámot tárol."
+  },
   "contacts.export.file": {
     "message": "névjegyek"
   },

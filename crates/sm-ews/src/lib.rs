@@ -566,6 +566,69 @@ fn event_fields(before: Option<&CalendarEvent>, event: &CalendarEvent, times: bo
     fields
 }
 
+// Exchange keeps three addresses and these phone slots.
+const EMAIL_KEYS: [&str; 3] = ["EmailAddress1", "EmailAddress2", "EmailAddress3"];
+const PHONE_KEYS: [&str; 3] = ["MobilePhone", "BusinessPhone", "HomePhone"];
+
+fn entries(values: &[String], keys: &[&str]) -> String {
+    let pairs = keys.iter().zip(values);
+    pairs.map(|(key, value)| format!(r#"<t:Entry Key="{key}">{}</t:Entry>"#, escape(value))).collect()
+}
+
+fn new_contact(contact: &Contact) -> String {
+    let name = escape(&contact.name);
+    let company = match contact.organization.trim() {
+        "" => String::new(),
+        company => format!("<t:CompanyName>{}</t:CompanyName>", escape(company)),
+    };
+    let emails = entries(&contact.emails, &EMAIL_KEYS);
+    let phones = entries(&contact.phones, &PHONE_KEYS);
+    let emails = if emails.is_empty() { emails } else { format!("<t:EmailAddresses>{emails}</t:EmailAddresses>") };
+    let phones = if phones.is_empty() { phones } else { format!("<t:PhoneNumbers>{phones}</t:PhoneNumbers>") };
+    // The schema wants this order.
+    format!(
+        "<t:Contact><t:FileAs>{name}</t:FileAs><t:DisplayName>{name}</t:DisplayName>{company}{emails}{phones}</t:Contact>"
+    )
+}
+
+// Only what differs from `before`: a slot set anew, or emptied.
+fn contact_changes(before: &Contact, contact: &Contact) -> String {
+    let mut sets = String::new();
+    if before.name != contact.name {
+        for uri in ["contacts:FileAs", "contacts:DisplayName"] {
+            let tag = uri.trim_start_matches("contacts:");
+            sets += &set_field(uri, "Contact", &format!("<t:{tag}>{}</t:{tag}>", escape(&contact.name)));
+        }
+    }
+    if before.organization != contact.organization {
+        sets += &match contact.organization.trim() {
+            "" => r#"<t:DeleteItemField><t:FieldURI FieldURI="contacts:CompanyName"/></t:DeleteItemField>"#.to_string(),
+            company => set_field(
+                "contacts:CompanyName",
+                "Contact",
+                &format!("<t:CompanyName>{}</t:CompanyName>", escape(company)),
+            ),
+        };
+    }
+    for (field, list, keys, values, old) in [
+        ("contacts:EmailAddress", "EmailAddresses", &EMAIL_KEYS, &contact.emails, &before.emails),
+        ("contacts:PhoneNumber", "PhoneNumbers", &PHONE_KEYS, &contact.phones, &before.phones),
+    ] {
+        for (at, key) in keys.iter().enumerate() {
+            let index = format!(r#"<t:IndexedFieldURI FieldURI="{field}" FieldIndex="{key}"/>"#);
+            sets += &match (values.get(at), old.get(at)) {
+                (Some(value), was) if was != Some(value) => format!(
+                    r#"<t:SetItemField>{index}<t:Contact><t:{list}><t:Entry Key="{key}">{}</t:Entry></t:{list}></t:Contact></t:SetItemField>"#,
+                    escape(value)
+                ),
+                (None, Some(_)) => format!("<t:DeleteItemField>{index}</t:DeleteItemField>"),
+                _ => String::new(),
+            };
+        }
+    }
+    sets
+}
+
 fn contact(item: Node) -> Option<Contact> {
     let entries = |name: &str| -> Vec<String> {
         let entries = child(item, name).into_iter().flat_map(elements).filter_map(|entry| entry.text());
@@ -1091,8 +1154,7 @@ impl ContactBackend for EwsBackend {
         self.secret = Some(secret);
     }
 
-    // shortcut: the default contacts folder only, read-only (save and delete stay default); CreateItem and
-    // UpdateItem with indexed EmailAddress fields when people want to edit them here.
+    // shortcut: the default contacts folder only; read other folders with FindFolder when people ask.
     async fn contacts(&mut self) -> Result<Vec<Contact>> {
         let body = format!(
             r#"<m:FindItem Traversal="Shallow"><m:ItemShape>{}</m:ItemShape><m:IndexedPageItemView MaxEntriesReturned="{MOST}" Offset="0" BasePoint="Beginning"/><m:ParentFolderIds>{}</m:ParentFolderIds></m:FindItem>"#,
@@ -1105,6 +1167,31 @@ impl ContactBackend for EwsBackend {
             listed(&doc).filter(|node| node.tag_name().name() == "Contact").filter_map(contact).collect();
         contacts.sort_by_key(|contact| contact.name.to_lowercase());
         Ok(contacts)
+    }
+
+    async fn save_contact(&mut self, before: Option<&Contact>, contact: &Contact) -> Result<()> {
+        if !contact.members.is_empty() {
+            return Err(other(sm_core::t!("contacts.group.unsupported")));
+        }
+        if contact.emails.len() > EMAIL_KEYS.len() || contact.phones.len() > PHONE_KEYS.len() {
+            return Err(other(sm_core::t!("contacts.exchange.too_many")));
+        }
+        let Some(before) = before.filter(|before| !before.id.is_empty()) else {
+            return self.create("", &distinguished("contacts"), &new_contact(contact)).await.map(drop);
+        };
+        let sets = contact_changes(before, contact);
+        if sets.is_empty() {
+            return Ok(());
+        }
+        let body = format!(
+            r#"<m:UpdateItem ConflictResolution="NeverOverwrite">{}</m:UpdateItem>"#,
+            update(&item(&before.id, &before.version), &sets)
+        );
+        self.call("UpdateItem", &body).await.map(drop)
+    }
+
+    async fn delete_contact(&mut self, contact: &Contact) -> Result<()> {
+        self.delete_items(&item(&contact.id, ""), "MoveToDeletedItems").await
     }
 }
 
@@ -1217,6 +1304,34 @@ mod tests {
         let new: Vec<&str> =
             task_fields(None, &Task { title: "New".into(), ..Task::default() }).iter().map(|(uri, _)| *uri).collect();
         assert_eq!(new, ["item:Subject", "task:Status"]);
+    }
+
+    #[test]
+    fn writes_contacts_into_exchanges_slots() {
+        let ada = Contact {
+            name: "Ada <W>".into(),
+            emails: vec!["ada@x.com".into()],
+            phones: vec!["+36 1".into(), "+36 2".into()],
+            ..Contact::default()
+        };
+        let created = new_contact(&ada);
+        assert!(created.starts_with("<t:Contact><t:FileAs>Ada &lt;W&gt;</t:FileAs>"), "{created}");
+        assert!(created.contains(r#"<t:Entry Key="BusinessPhone">+36 2</t:Entry>"#), "{created}");
+        let changed = Contact { emails: vec!["ada@y.com".into()], phones: vec!["+36 1".into()], ..ada.clone() };
+        let sets = contact_changes(&ada, &changed);
+        assert!(
+            sets.contains(
+                r#"FieldIndex="EmailAddress1"/><t:Contact><t:EmailAddresses><t:Entry Key="EmailAddress1">ada@y.com"#
+            ),
+            "{sets}"
+        );
+        assert!(
+            sets.contains(
+                r#"<t:DeleteItemField><t:IndexedFieldURI FieldURI="contacts:PhoneNumber" FieldIndex="BusinessPhone"/>"#
+            ),
+            "{sets}"
+        );
+        assert!(!sets.contains("MobilePhone") && !sets.contains("DisplayName"), "{sets}");
     }
 
     #[test]
