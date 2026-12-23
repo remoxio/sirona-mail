@@ -512,6 +512,33 @@
   "app.update.available": {
     "message": "Megjelent a(z) {name} {version}."
   },
+  "app.update.bad_checksum": {
+    "message": "A letöltés nem egyezik az ellenőrzőösszegével, ezért nem települt."
+  },
+  "app.update.failed": {
+    "message": "A frissítés nem települt: {reason}"
+  },
+  "app.update.install": {
+    "message": "Telepítés"
+  },
+  "app.update.installed": {
+    "message": "Az új {name} a helyén van. Indítsa újra a használatához."
+  },
+  "app.update.installing": {
+    "message": "A(z) {version} verzió letöltése…"
+  },
+  "app.update.no_checksum": {
+    "message": "A kiadás nem ad ellenőrzőösszeget ehhez a programhoz, ezért nem települt."
+  },
+  "app.update.no_file": {
+    "message": "Ehhez a kiadáshoz nincs program erre a gépre; töltse le az oldaláról."
+  },
+  "app.update.not_writable": {
+    "message": "A(z) {folder} mappa nem írható; ha a rendszer telepítette az alkalmazást, a rendszer csomagkezelőjével frissítse."
+  },
+  "app.update.restart": {
+    "message": "Újraindítás"
+  },
   "app.update.whats_new": {
     "message": "Újdonságok"
   },

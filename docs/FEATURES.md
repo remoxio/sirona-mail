@@ -149,7 +149,7 @@ What other mail, calendar and contacts apps do, and where Sirona Mail stands. Th
 | Keyboard shortcuts list; Gmail-style keys | GM, SH, SP, OL | Partly (settings menu › Keyboard shortcuts lists them; Outlook's Ctrl keys, no Gmail-style single letters) | P3 |
 | Command palette | SH | — | P3 |
 | Tray icon, start with the system | TB, EM, OL | — | P3 |
-| Updates | all | Partly (at start asks GitHub for the newest release and says when one is out; Settings › Appearance turns it off; no installing) | P2 |
+| Updates | all | Partly (at start asks GitHub for the newest release and says when one is out; Settings › Appearance turns it off; on Linux Install downloads the release's tar.gz, checks it against the release's SHA256SUMS, puts its files in place of the running ones and offers Restart; a copy in a folder the system owns is left to its package manager; the release is built in Spark Commander's Ubuntu 20.04 images (packaging/linux); macOS and Windows only link to the release page; not tried against a real release) | P2 |
 | Moving in from Thunderbird or Outlook (accounts, mail) | EM, TB | — | P3 |
 
 ## Suggested order

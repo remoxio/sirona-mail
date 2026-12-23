@@ -5,6 +5,7 @@ mod files;
 mod profile;
 mod share;
 mod site_icon;
+pub mod update;
 mod vault;
 
 use std::collections::HashMap;
@@ -520,7 +521,6 @@ impl Engine {
         })
     }
 
-    // The newest release's version and page, when it is newer than this one.
     // People in the company directory; nothing when none is set.
     pub fn search_directory(
         &self,
@@ -534,32 +534,15 @@ impl Engine {
         })
     }
 
-    pub fn newer_release(&self) -> tokio::task::JoinHandle<Option<(String, String)>> {
-        self.runtime.spawn(async move {
-            let url = sm_core::about::WEBSITE.replace("https://github.com/", "https://api.github.com/repos/");
-            let client = reqwest::Client::builder()
-                .timeout(std::time::Duration::from_secs(20))
-                .user_agent(format!("{}/{}", sm_core::about::NAME.replace(' ', ""), sm_core::about::VERSION))
-                .build()
-                .ok()?;
-            let release: serde_json::Value = serde_json::from_str(
-                &client
-                    .get(format!("{url}/releases/latest"))
-                    .send()
-                    .await
-                    .ok()?
-                    .error_for_status()
-                    .ok()?
-                    .text()
-                    .await
-                    .ok()?,
-            )
-            .ok()?;
-            let tag = release["tag_name"].as_str()?;
-            let page = release["html_url"].as_str()?;
-            sm_core::about::newer(sm_core::about::VERSION, tag)
-                .then(|| (tag.trim_start_matches('v').to_string(), page.to_string()))
-        })
+    pub fn newer_release(&self) -> tokio::task::JoinHandle<Option<update::Release>> {
+        self.runtime.spawn(update::newer_release())
+    }
+
+    pub fn install_release(
+        &self,
+        release: update::Release,
+    ) -> tokio::task::JoinHandle<Result<std::path::PathBuf, String>> {
+        self.runtime.spawn(update::install(release))
     }
 
     // RFC 8058 one-click unsubscribe.

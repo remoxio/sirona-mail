@@ -24,6 +24,32 @@ fn compares_versions_by_number() {
     assert!(!newer("1.2.0", "v1.2.0") && !newer("1.2.0", "1.1.9") && !newer("1.0.0", "v2.0.0-beta"));
 }
 
+// The release's folder for this computer, as packaging/linux/package.sh names it; other systems have none yet.
+pub fn release_folder(version: &str) -> Option<String> {
+    let arch = std::env::consts::ARCH;
+    (std::env::consts::OS == "linux").then(|| format!("sirona-mail-{version}-linux-{arch}"))
+}
+pub const CHECKSUMS: &str = "SHA256SUMS";
+
+// The SHA-256 a `sha256sum` list gives `name`, in lower case.
+pub fn checksum_for(list: &str, name: &str) -> Option<String> {
+    list.lines().find_map(|line| {
+        let (sum, file) = line.split_once(char::is_whitespace)?;
+        let file = file.trim_start().trim_start_matches('*');
+        (file == name && sum.len() == 64 && sum.bytes().all(|b| b.is_ascii_hexdigit()))
+            .then(|| sum.to_ascii_lowercase())
+    })
+}
+
+#[test]
+fn finds_a_files_checksum_in_the_list() {
+    let sum = "A".repeat(64);
+    let list = format!("{}  sironamail-aarch64-linux\n{sum} *sirona-mail-1.0-linux-x86_64.tar.gz\n", "b".repeat(64));
+    assert_eq!(checksum_for(&list, "sirona-mail-1.0-linux-x86_64.tar.gz"), Some("a".repeat(64)));
+    assert_eq!(checksum_for(&list, "sironamail"), None);
+    assert_eq!(checksum_for("short  sironamail", "sironamail"), None);
+}
+
 // Another project's work in it: its name, what it does here, its licence and site.
 pub struct Part {
     pub name: &'static str,

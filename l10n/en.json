@@ -683,6 +683,36 @@
     "description": "A new version; name is the app's",
     "message": "{name} {version} is out."
   },
+  "app.update.bad_checksum": {
+    "message": "The download does not match its checksum, so it was not installed."
+  },
+  "app.update.failed": {
+    "message": "The update was not installed: {reason}"
+  },
+  "app.update.install": {
+    "description": "Button in the update notification",
+    "message": "Install"
+  },
+  "app.update.installed": {
+    "message": "The new {name} is in place. Restart to use it."
+  },
+  "app.update.installing": {
+    "message": "Downloading version {version}…"
+  },
+  "app.update.no_checksum": {
+    "message": "The release does not list a checksum for this computer's program, so it was not installed."
+  },
+  "app.update.no_file": {
+    "message": "This release has no program for this computer; download it from its page."
+  },
+  "app.update.not_writable": {
+    "description": "folder: a path",
+    "message": "{folder} cannot be written; if the system installed the app, update it with the system's package manager."
+  },
+  "app.update.restart": {
+    "description": "Button that restarts the app after an update",
+    "message": "Restart"
+  },
   "app.update.whats_new": {
     "description": "Button",
     "message": "See what's new"
