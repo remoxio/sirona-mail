@@ -144,7 +144,7 @@ async fn serve(stream: TcpStream, log: Arc<Mutex<Vec<String>>>) {
     let (mut idles, mut idling) = (0, String::new());
     let (mut mover, mut selected, mut modseq) = (false, String::new(), false);
     let (mut stale, mut examined) = (false, 0);
-    let mut unlisted = false;
+    let (mut unlisted, mut hangup) = (false, false);
     while let Ok(Some(mut line)) = lines.next_line().await {
         while line.ends_with("+}")
             && let Ok(Some(rest)) = lines.next_line().await
@@ -203,6 +203,12 @@ async fn serve(stream: TcpStream, log: Arc<Mutex<Vec<String>>>) {
         stale |= command.starts_with("LOGIN \"stale\"");
         examined += usize::from(stale && command == "EXAMINE \"INBOX\"");
         unlisted |= command.starts_with("LOGIN \"unlisted\"");
+        hangup |= command.starts_with("LOGIN \"hangup\"");
+        // The server hangs up in the middle of the first fetch.
+        let fetches = log.lock().unwrap().iter().filter(|line| line.contains(" FETCH ")).count();
+        if hangup && fetches == 1 && command.contains("FETCH ") {
+            break;
+        }
         // Counted across connections, so a fresh one answers.
         let lists = log.lock().unwrap().iter().filter(|line| line.ends_with("LIST \"\" *")).count();
         if command.starts_with("SELECT ") || command.starts_with("EXAMINE ") {
@@ -534,6 +540,13 @@ async fn an_empty_folder_list_is_asked_again() {
     assert!(backend.folders().await.unwrap().iter().any(|folder| folder.id == "INBOX"));
     let signed_in = log.lock().unwrap().iter().filter(|line| line.contains("LOGIN \"unlisted\"")).count();
     assert_eq!(signed_in, 2);
+}
+
+#[tokio::test]
+async fn a_hang_up_is_not_taken_for_an_empty_folder() {
+    let (mut backend, _) = fake_server_as("hangup").await;
+    assert!(matches!(backend.messages("INBOX", 10).await, Err(Error::Offline(_))));
+    assert!(!backend.messages("INBOX", 10).await.unwrap().is_empty());
 }
 
 #[tokio::test]

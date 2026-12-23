@@ -2,7 +2,11 @@ mod sieve;
 
 use std::collections::HashMap;
 use std::fmt::Debug;
+use std::io;
+use std::pin::Pin;
 use std::sync::Arc;
+use std::sync::atomic::{AtomicBool, Ordering};
+use std::task::{Context, Poll};
 use std::time::{Duration, Instant};
 
 use FolderRole::{All, Archive, Drafts, Flagged, Important, Inbox, Junk, Sent, Trash};
@@ -26,7 +30,7 @@ use sm_core::{
     NewAttachment, Outgoing, Respond, Result, Rule, other, timed,
 };
 use sm_smtp::SmtpSettings;
-use tokio::io::{AsyncRead, AsyncWrite};
+use tokio::io::{AsyncRead, AsyncWrite, ReadBuf};
 use tokio::net::TcpStream;
 use tokio_rustls::TlsConnector;
 
@@ -56,6 +60,8 @@ pub struct ImapBackend {
     smtp: Option<SmtpSettings>,
     password: Option<String>,
     session: Option<ImapSession>,
+    // The session's connection ended unseen.
+    ended: Arc<AtomicBool>,
     // When the session last answered.
     heard: Instant,
     open: Option<(String, bool)>,
@@ -101,8 +107,42 @@ impl async_imap::Authenticator for XOAuth2 {
 }
 
 // A server that takes the connection but never greets or signs in would hang the account.
-async fn connect(settings: &ImapSettings, password: &str) -> Result<ImapSession> {
-    tokio::time::timeout(CONNECT_WAIT, sign_in(settings, password))
+// async-imap ends its stream quietly when the server hangs up or an answer breaks, and then every command
+// "succeeds" with nothing; this marks that, so it is taken for the lost connection it is.
+#[derive(Debug)]
+struct Watched {
+    inner: Box<dyn Stream>,
+    ended: Arc<AtomicBool>,
+}
+
+impl AsyncRead for Watched {
+    fn poll_read(mut self: Pin<&mut Self>, cx: &mut Context<'_>, buf: &mut ReadBuf<'_>) -> Poll<io::Result<()>> {
+        let (before, room) = (buf.filled().len(), buf.remaining() > 0);
+        let read = Pin::new(&mut self.inner).poll_read(cx, buf);
+        let empty = room && buf.filled().len() == before;
+        if matches!(&read, Poll::Ready(Err(_))) || matches!(&read, Poll::Ready(Ok(())) if empty) {
+            self.ended.store(true, Ordering::Relaxed);
+        }
+        read
+    }
+}
+
+impl AsyncWrite for Watched {
+    fn poll_write(mut self: Pin<&mut Self>, cx: &mut Context<'_>, data: &[u8]) -> Poll<io::Result<usize>> {
+        Pin::new(&mut self.inner).poll_write(cx, data)
+    }
+
+    fn poll_flush(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<io::Result<()>> {
+        Pin::new(&mut self.inner).poll_flush(cx)
+    }
+
+    fn poll_shutdown(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<io::Result<()>> {
+        Pin::new(&mut self.inner).poll_shutdown(cx)
+    }
+}
+
+async fn connect(settings: &ImapSettings, password: &str, ended: Arc<AtomicBool>) -> Result<ImapSession> {
+    tokio::time::timeout(CONNECT_WAIT, sign_in(settings, password, ended))
         .await
         .unwrap_or_else(|_| Err(Error::Offline(format!("{} did not answer", settings.host))))
 }
@@ -123,7 +163,7 @@ pub async fn tls<S: Stream + 'static>(host: &str, plain: S) -> Result<Box<dyn St
     Ok(Box::new(TlsConnector::from(Arc::new(config)).connect(name, plain).await.map_err(other)?))
 }
 
-async fn sign_in(settings: &ImapSettings, password: &str) -> Result<ImapSession> {
+async fn sign_in(settings: &ImapSettings, password: &str, ended: Arc<AtomicBool>) -> Result<ImapSession> {
     let tcp = TcpStream::connect((settings.host.as_str(), settings.port))
         .await
         .map_err(|error| Error::Offline(format!("{}: {error}", settings.host)))?;
@@ -133,6 +173,7 @@ async fn sign_in(settings: &ImapSettings, password: &str) -> Result<ImapSession>
         true => tls(&settings.host, tcp).await?,
         false => Box::new(tcp),
     };
+    let stream: Box<dyn Stream> = Box::new(Watched { inner: stream, ended });
     let mut client = Client::new(stream);
     client
         .read_response()
@@ -559,6 +600,7 @@ impl ImapBackend {
             smtp: None,
             password: None,
             session: None,
+            ended: Arc::default(),
             heard: Instant::now(),
             open: None,
             exists: 0,
@@ -582,6 +624,10 @@ impl ImapBackend {
     }
 
     async fn session(&mut self) -> Result<&mut ImapSession> {
+        if self.ended.load(Ordering::Relaxed) {
+            self.session = None;
+            self.open = None;
+        }
         if let Some(session) = self.session.as_mut().filter(|_| self.heard.elapsed() > QUIET)
             && !matches!(tokio::time::timeout(NOOP_WAIT, session.noop()).await, Ok(Ok(())))
         {
@@ -592,7 +638,9 @@ impl ImapBackend {
         if self.session.is_none() {
             let password = self.password.as_deref().ok_or(Error::Auth(None))?;
             let host = &self.settings.host;
-            self.session = Some(timed(|| format!("{host} sign-in"), connect(&self.settings, password)).await?);
+            self.ended = Arc::default();
+            let signing_in = connect(&self.settings, password, self.ended.clone());
+            self.session = Some(timed(|| format!("{host} sign-in"), signing_in).await?);
         }
         Ok(self.session.as_mut().expect("connected above"))
     }
@@ -1107,6 +1155,13 @@ impl ImapBackend {
     }
 
     fn after<T>(&mut self, result: Result<T>) -> Result<T> {
+        let result = match result {
+            Ok(_) if self.ended.load(Ordering::Relaxed) => {
+                eprintln!("IMAP {}: the connection ended under a command", self.settings.host);
+                Err(Error::Offline(format!("{} closed the connection", self.settings.host)))
+            }
+            result => result,
+        };
         if result.is_err() {
             self.session = None;
             self.open = None;
