@@ -940,7 +940,10 @@ impl GraphBackend {
         };
         let draft = json!({
             "subject": message.subject,
-            "body": { "contentType": "text", "content": message.text },
+            "body": match &message.html {
+                Some(html) => json!({ "contentType": "html", "content": html }),
+                None => json!({ "contentType": "text", "content": message.text }),
+            },
             "toRecipients": recipients(&message.to),
             "ccRecipients": recipients(&message.cc),
             "bccRecipients": recipients(&message.bcc),

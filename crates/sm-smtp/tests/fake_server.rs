@@ -72,6 +72,7 @@ async fn sends_to_every_recipient_but_shows_none_of_bcc() {
         bcc: vec![mailbox("Dee", "dee@example.org")],
         subject: "Árlista for Lisbon".into(),
         text: "Hi Bob,\n\nthe prices are attached.\n.\nAda".into(),
+        html: Some("<html><body><div>Hi <b>Bob</b>,</div></body></html>".into()),
         files: Vec::new(),
         calendar: None,
         draft: None,
@@ -107,6 +108,7 @@ async fn sends_to_every_recipient_but_shows_none_of_bcc() {
     assert_eq!(parsed.cc().and_then(|cc| cc.first()).and_then(|cc| cc.address()), Some("cy@example.org"));
     assert!(parsed.bcc().is_none() && !received.data.contains("dee@"));
     assert_eq!(parsed.body_text(0).map(|text| text.replace("\r\n", "\n")), Some(message.text.clone()));
+    assert!(parsed.body_html(0).is_some_and(|html| html.contains("<b>Bob</b>")));
     let attachment = parsed.attachment(0).unwrap();
     assert_eq!((attachment.attachment_name(), attachment.contents()), (Some("árlista.pdf"), &b"%PDF-1.4"[..]));
 }

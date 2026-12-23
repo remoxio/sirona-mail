@@ -998,6 +998,39 @@
   "composer.field.to": {
     "message": "Címzett"
   },
+  "composer.format.bold": {
+    "message": "Félkövér"
+  },
+  "composer.format.bullets": {
+    "message": "Felsorolás"
+  },
+  "composer.format.clear": {
+    "message": "Formázás törlése"
+  },
+  "composer.format.italic": {
+    "message": "Dőlt"
+  },
+  "composer.format.link": {
+    "message": "Hivatkozás"
+  },
+  "composer.format.link.address": {
+    "message": "Hivatkozás ide:"
+  },
+  "composer.format.link.apply": {
+    "message": "Alkalmaz"
+  },
+  "composer.format.link.remove": {
+    "message": "Hivatkozás eltávolítása"
+  },
+  "composer.format.numbers": {
+    "message": "Számozott lista"
+  },
+  "composer.format.strike": {
+    "message": "Áthúzott"
+  },
+  "composer.format.underline": {
+    "message": "Aláhúzott"
+  },
   "composer.later": {
     "message": "Küldés később"
   },

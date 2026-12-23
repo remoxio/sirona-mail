@@ -23,6 +23,7 @@ pub mod outbox;
 pub mod preview;
 pub mod print;
 pub mod respond;
+pub mod rich;
 pub mod rules;
 pub mod search;
 pub mod snooze;
@@ -260,6 +261,8 @@ pub struct Outgoing {
     pub bcc: Vec<Mailbox>,
     pub subject: String,
     pub text: String,
+    // Formatted, beside `text`.
+    pub html: Option<String>,
     pub files: Vec<PathBuf>,
     pub original: Option<Original>,
     // An iMIP reply sent beside the text.

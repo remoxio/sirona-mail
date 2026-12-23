@@ -76,7 +76,10 @@ pub fn compose(message: &Outgoing, files: &[NewAttachment]) -> (Vec<u8>, String)
                 ),
             ],
         )),
-        None => builder.text_body(message.text.as_str()),
+        None => match &message.html {
+            Some(html) => builder.text_body(message.text.as_str()).html_body(html.as_str()),
+            None => builder.text_body(message.text.as_str()),
+        },
     };
     if !message.to.is_empty() {
         builder = builder.to(list(&message.to));

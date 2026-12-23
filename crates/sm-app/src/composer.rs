@@ -14,6 +14,7 @@ use gpui_kit::prelude::FluentBuilder;
 use gpui_kit::*;
 use gpui_look::dialogs::window::question;
 use sm_core::l10n::tr;
+use sm_core::rich::Mark;
 use sm_core::t;
 use sm_core::templates::{self, Template};
 use sm_core::{Attachment, FolderRole, Identity, Mailbox, MessageSummary, Original, Outgoing, Respond};
@@ -22,6 +23,9 @@ use sm_engine::{Appearance, Command};
 use crate::attachments_view::{icon_for, size_text};
 use crate::respond::Draft;
 use crate::{MailWindow, folder_tree};
+
+mod formatting;
+pub use formatting::{Bold, Italic, Underline};
 
 actions!(composer, [SendMail]);
 
@@ -72,6 +76,13 @@ pub struct Composer {
     recipients: [Entity<InputState>; 3],
     subject: Entity<InputState>,
     body: Entity<TextareaState>,
+    // The body's formatting, the text it was last seen with, and a style picked to type in.
+    rich: sm_core::rich::Rich,
+    last: String,
+    pending: Option<sm_core::rich::Style>,
+    // A link being written for this range of the body.
+    linking: Option<(std::ops::Range<usize>, Entity<InputState>)>,
+    _link: Option<Subscription>,
     files: Vec<(PathBuf, Attachment)>,
     bcc: bool,
     receipt: bool,
@@ -204,8 +215,10 @@ impl MailWindow {
         let Some(body) = self.bodies.get(&(self.selected.0, folder.to_string(), message.id.clone())) else { return };
         let body = body.clone();
         self.unschedule(&message.id, window, cx);
-        let text = body.html.as_deref().map_or_else(|| body.text.clone(), mail_parser::decoders::html::html_to_text);
+        let (text, rich) =
+            body.html.as_deref().map_or_else(|| (body.text.clone(), Default::default()), sm_core::rich::from_html);
         let draft = Draft {
+            rich,
             to: body.headers.to.clone(),
             cc: body.headers.cc.clone(),
             subject: message.subject.clone(),
@@ -322,6 +335,7 @@ impl Composer {
         }
         let (written, quote) =
             draft.as_ref().map_or_else(Default::default, |draft| (draft.text.clone(), draft.quote.clone()));
+        let rich = draft.as_ref().map(|draft| draft.rich.clone()).unwrap_or_default();
         let text = format!("{written}{signature}{quote}");
         if !text.is_empty() {
             body.update(cx, |body, cx| body.set_value(text, window, cx));
@@ -352,6 +366,11 @@ impl Composer {
                 }
             }),
         ];
+        subscriptions.push(cx.subscribe_in(&body, window, |this, _, event: &InputEvent, window, cx| {
+            if let InputEvent::Change = event {
+                this.body_changed(window, cx);
+            }
+        }));
         // The directory answers after the typing; its people join the suggestions then.
         if let Some(main) = mail.upgrade() {
             subscriptions.push(cx.observe(&main, |this: &mut Self, main, cx| {
@@ -426,7 +445,12 @@ impl Composer {
             appearance,
             recipients,
             subject,
+            last: body.read(cx).value().to_string(),
             body,
+            rich,
+            pending: None,
+            linking: None,
+            _link: None,
             files: Vec::new(),
             bcc: false,
             receipt: false,
@@ -453,6 +477,7 @@ impl Composer {
         };
         (composer.bcc, composer.receipt) = (bcc, receipt);
         composer.attach(files, cx);
+        composer.show_styles(cx);
         composer.untouched = composer.snapshot(cx);
         composer.saved = composer.untouched.clone();
         composer
@@ -460,7 +485,8 @@ impl Composer {
 
     fn snapshot(&self, cx: &App) -> String {
         let fields = self.recipients.iter().chain([&self.subject]).map(|input| input.read(cx).value().to_string());
-        fields.chain([self.body.read(cx).value().to_string()]).collect::<Vec<_>>().join("\u{1}")
+        let body = [self.body.read(cx).value().to_string(), format!("{:?}", self.rich.spans())];
+        fields.chain(body).collect::<Vec<_>>().join("\u{1}")
     }
 
     fn written(&self, cx: &App) -> bool {
@@ -475,6 +501,7 @@ impl Composer {
         if let Some(written) = text.strip_suffix(format!("{}{}", self.signature, self.quote).as_str()) {
             let text = format!("{written}{signature}{}", self.quote);
             self.body.update(cx, |body, cx| body.set_value(text, window, cx));
+            self.body_set(cx);
             self.signature = signature;
         }
         if fresh {
@@ -617,6 +644,7 @@ impl Composer {
             bcc,
             subject: self.subject.read(cx).value().trim().to_string(),
             text: self.body.read(cx).value().to_string(),
+            html: sm_core::rich::html_for(&self.body.read(cx).value(), &self.rich),
             files: self.files.iter().map(|(path, _)| path.clone()).collect(),
             original: self
                 .original
@@ -940,6 +968,9 @@ impl Render for Composer {
             .text_color(cx.theme().foreground)
             .key_context("Composer")
             .on_action(cx.listener(|composer, _: &SendMail, window, cx| composer.send(window, cx)))
+            .on_action(cx.listener(|composer, _: &Bold, window, cx| composer.toggle(Mark::Bold, window, cx)))
+            .on_action(cx.listener(|composer, _: &Italic, window, cx| composer.toggle(Mark::Italic, window, cx)))
+            .on_action(cx.listener(|composer, _: &Underline, window, cx| composer.toggle(Mark::Underline, window, cx)))
             .drag_over::<ExternalPaths>(move |style, _, _, _| style.bg(drop))
             .on_drop(cx.listener(|composer, paths: &ExternalPaths, _, cx| composer.attach(paths.paths().to_vec(), cx)))
             .children(gpui_look::frame::title_bar(title, window, cx))
@@ -956,6 +987,7 @@ impl Render for Composer {
             .children(self.problem.clone().map(|problem| {
                 div().px_3().py_1p5().text_sm().text_color(danger).border_b_1().border_color(border).child(problem)
             }))
+            .child(self.format_bar(cx))
             .child(
                 div()
                     .flex_1()
@@ -991,6 +1023,7 @@ impl Composer {
         let (subject, body) = templates::applied(template, &subject, &body);
         self.subject.update(cx, |input, cx| input.set_value(subject, window, cx));
         self.body.update(cx, |input, cx| input.set_value(body, window, cx));
+        self.body_set(cx);
     }
 
     fn save_template(&mut self, cx: &mut Context<Self>) {

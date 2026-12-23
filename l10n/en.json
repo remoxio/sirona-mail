@@ -1331,6 +1331,50 @@
     "message": "To",
     "description": "Field label"
   },
+  "composer.format.bold": {
+    "message": "Bold",
+    "description": "Composer formatting bar"
+  },
+  "composer.format.bullets": {
+    "message": "Bulleted list",
+    "description": "Composer formatting bar"
+  },
+  "composer.format.clear": {
+    "message": "Clear formatting",
+    "description": "Composer formatting bar"
+  },
+  "composer.format.italic": {
+    "message": "Italic",
+    "description": "Composer formatting bar"
+  },
+  "composer.format.link": {
+    "message": "Link",
+    "description": "Composer formatting bar"
+  },
+  "composer.format.link.address": {
+    "message": "Link to",
+    "description": "Composer formatting bar"
+  },
+  "composer.format.link.apply": {
+    "message": "Apply",
+    "description": "Composer formatting bar"
+  },
+  "composer.format.link.remove": {
+    "message": "Remove link",
+    "description": "Composer formatting bar"
+  },
+  "composer.format.numbers": {
+    "message": "Numbered list",
+    "description": "Composer formatting bar"
+  },
+  "composer.format.strike": {
+    "message": "Strikethrough",
+    "description": "Composer formatting bar"
+  },
+  "composer.format.underline": {
+    "message": "Underline",
+    "description": "Composer formatting bar"
+  },
   "composer.later": {
     "message": "Send later",
     "description": "Toolbar menu and dialog button"

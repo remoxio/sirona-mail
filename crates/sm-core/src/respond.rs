@@ -28,6 +28,8 @@ pub struct Draft {
     pub files: Vec<std::path::PathBuf>,
     pub receipt: bool,
     pub signed: bool,
+    // The formatting of `text`.
+    pub rich: crate::rich::Rich,
 }
 
 // Each address once, none in `skip`, which grows with them.
