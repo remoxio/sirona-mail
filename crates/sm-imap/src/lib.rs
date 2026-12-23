@@ -294,36 +294,41 @@ fn uid_set(ids: &[String]) -> Result<String> {
     Ok(ids.iter().map(|id| uid(id).map(|uid| uid.to_string())).collect::<Result<Vec<_>>>()?.join(","))
 }
 
+// A message whose headers don't come or don't parse still shows, from what the server told.
 fn summary(fetch: &Fetch) -> Option<MessageSummary> {
-    let header = MessageParser::default().parse_headers(fetch.header().unwrap_or_default())?;
-    let from = header.from().and_then(|address| address.first());
+    let uid = fetch.uid?;
+    let header = MessageParser::default().parse_headers(fetch.header().unwrap_or_default());
+    if header.is_none() {
+        eprintln!("IMAP message {uid}: the headers did not come or could not be read; shown without them");
+    }
+    let header = header.as_ref();
+    let from = header.and_then(|header| header.from()).and_then(|address| address.first());
+    let addresses = header.into_iter().flat_map(|header| [header.to(), header.cc()]).flatten();
     Some(MessageSummary {
-        id: fetch.uid?.to_string(),
+        id: uid.to_string(),
         from: from.and_then(|from| from.name().or(from.address())).unwrap_or_default().to_string(),
         from_address: from.and_then(|from| from.address()).unwrap_or_default().to_lowercase(),
-        subject: header.subject().unwrap_or_default().to_string(),
+        subject: header.and_then(|header| header.subject()).unwrap_or_default().to_string(),
         date: fetch
             .internal_date()
             .map(|date| date.timestamp())
-            .or_else(|| header.date().map(|date| date.to_timestamp()))
+            .or_else(|| header?.date().map(|date| date.to_timestamp()))
             .unwrap_or_default(),
         preview: String::new(),
         unread: !fetch.flags().any(|flag| flag == Flag::Seen),
         flagged: fetch.flags().any(|flag| flag == Flag::Flagged),
         categories: categories(fetch),
         // As most clients guess it: mixed parts are files beside the text.
-        attachments: header.content_type().is_some_and(|kind| {
+        attachments: header.and_then(|header| header.content_type()).is_some_and(|kind| {
             kind.ctype().eq_ignore_ascii_case("multipart")
                 && kind.subtype().is_some_and(|sub| sub.eq_ignore_ascii_case("mixed"))
         }),
-        to: [header.to(), header.cc()]
-            .into_iter()
-            .flatten()
+        to: addresses
             .flat_map(|list| list.iter())
             .filter_map(|address| address.address())
             .map(str::to_lowercase)
             .collect(),
-        thread: thread(&header),
+        thread: header.map(thread).unwrap_or_default(),
     })
 }
 
@@ -663,7 +668,21 @@ impl ImapBackend {
         self.session().await
     }
 
+    // A folder kept open counts on news heard since; an empty answer there may be a wrong count, so it is
+    // asked again afresh rather than shown as an empty folder.
     async fn latest(&mut self, folder: &str, limit: u32) -> Result<Vec<MessageSummary>> {
+        let assumed = self.open.as_ref().is_some_and(|(open, _)| open == folder);
+        let messages = self.listing(folder, limit).await?;
+        if !messages.is_empty() || !assumed || limit == 0 {
+            return Ok(messages);
+        }
+        self.open = None;
+        self.known.remove(folder);
+        self.modseq.remove(folder);
+        self.listing(folder, limit).await
+    }
+
+    async fn listing(&mut self, folder: &str, limit: u32) -> Result<Vec<MessageSummary>> {
         let host = self.settings.host.clone();
         let before = self.exists;
         let (mut exists, mut calm) = match self.open.as_ref().is_some_and(|(open, _)| open == folder) {
@@ -780,7 +799,11 @@ impl ImapBackend {
         let heard = timed(|| format!("{host} IDLE"), tokio::time::timeout(most, waiting)).await;
         drop(stop);
         self.session = Some(idle.done().await.map_err(lost)?);
-        self.open = Some(("INBOX".into(), false));
+        // IDLE took the news, so the kept count is stale: the next look opens the Inbox afresh.
+        self.open = match heard {
+            Ok(Ok(IdleResponse::NewData(_))) => None,
+            _ => Some(("INBOX".into(), false)),
+        };
         match heard {
             Ok(Ok(IdleResponse::NewData(_))) => Ok(true),
             Ok(Err(error)) => Err(other(error)),

@@ -90,12 +90,18 @@ fn respond(tag: &str, command: &str) -> String {
         "FETCH 1:* (UID FLAGS)" => format!("* 1 FETCH (UID 8 FLAGS (\\Seen))\r\n* 2 FETCH (UID 7 FLAGS ())\r\n{ok}"),
         "FETCH 2:* (UID FLAGS)" => format!("* 2 FETCH (UID 7 FLAGS (\\Seen))\r\n{ok}"),
         "UID SEARCH CHARSET UTF-8 TEXT {5+}\r\nCafé TEXT \"see\"" => format!("* SEARCH 7 8\r\n{ok}"),
-        fetch if fetch.starts_with("FETCH 1:*") || fetch.starts_with("UID FETCH 8,7 (UID FLAGS") => format!(
-            "* 1 FETCH (UID 8 FLAGS (\\Seen) INTERNALDATE \"30-Nov-2026 09:00:00 +0100\" BODY[HEADER.FIELDS (FROM TO CC SUBJECT DATE CONTENT-TYPE MESSAGE-ID IN-REPLY-TO REFERENCES)] {})\r\n\
+        fetch
+            if fetch.starts_with("FETCH 1:*")
+                || fetch.starts_with("UID FETCH 8,7 (UID FLAGS")
+                || fetch.starts_with("UID FETCH 7 (UID FLAGS INTERNALDATE") =>
+        {
+            format!(
+                "* 1 FETCH (UID 8 FLAGS (\\Seen) INTERNALDATE \"30-Nov-2026 09:00:00 +0100\" BODY[HEADER.FIELDS (FROM TO CC SUBJECT DATE CONTENT-TYPE MESSAGE-ID IN-REPLY-TO REFERENCES)] {})\r\n\
              * 2 FETCH (UID 7 FLAGS () INTERNALDATE \"01-Dec-2026 10:00:00 +0100\" BODY[HEADER.FIELDS (FROM TO CC SUBJECT DATE CONTENT-TYPE MESSAGE-ID IN-REPLY-TO REFERENCES)] {})\r\n{ok}",
-            headers("Build Server <ci@example.com>", "Build passed", "Mon, 30 Nov 2026 09:00:00 +0100"),
-            headers(ada, "=?UTF-8?Q?Caf=C3=A9?=", "Tue, 01 Dec 2026 10:00:00 +0100"),
-        ),
+                headers("Build Server <ci@example.com>", "Build passed", "Mon, 30 Nov 2026 09:00:00 +0100"),
+                headers(ada, "=?UTF-8?Q?Caf=C3=A9?=", "Tue, 01 Dec 2026 10:00:00 +0100"),
+            )
+        }
         "UID FETCH 7 BODYSTRUCTURE" => format!(
             "* 2 FETCH (UID 7 BODYSTRUCTURE ({related}{pdf} \"MIXED\" (\"BOUNDARY\" \"b1\") NIL NIL NIL))\r\n{ok}"
         ),
@@ -137,6 +143,7 @@ async fn serve(stream: TcpStream, log: Arc<Mutex<Vec<String>>>) {
     let (mut held, mut statuses, mut authenticating) = (String::new(), 0, None);
     let (mut idles, mut idling) = (0, String::new());
     let (mut mover, mut selected, mut modseq) = (false, String::new(), false);
+    let (mut stale, mut examined) = (false, 0);
     while let Ok(Some(mut line)) = lines.next_line().await {
         while line.ends_with("+}")
             && let Ok(Some(rest)) = lines.next_line().await
@@ -192,11 +199,22 @@ async fn serve(stream: TcpStream, log: Arc<Mutex<Vec<String>>>) {
         }
         mover |= command.starts_with("LOGIN \"mover\"");
         modseq |= command.starts_with("LOGIN \"modseq\"");
+        stale |= command.starts_with("LOGIN \"stale\"");
+        examined += usize::from(stale && command == "EXAMINE \"INBOX\"");
         if command.starts_with("SELECT ") || command.starts_with("EXAMINE ") {
             selected = command.split_once(' ').map(|(_, mailbox)| mailbox.to_string()).unwrap_or_default();
         }
         let reply = match command {
             "CAPABILITY" if mover => respond(tag, "CAPABILITY mover"),
+            // Mail went away unseen: the count first kept is too high, a fresh look tells the truth.
+            "EXAMINE \"INBOX\"" if stale && examined == 1 => {
+                format!("* 9 EXISTS\r\n* OK [UIDVALIDITY 1] ok\r\n{tag} OK done\r\n")
+            }
+            "NOOP" | "FETCH 9:* (UID FLAGS)" if stale => format!("{tag} OK done\r\n"),
+            // And headers the client can't read: the mail still shows.
+            fetch if stale && fetch.starts_with("UID FETCH 7 (UID FLAGS INTERNALDATE") => {
+                format!("* 2 FETCH (UID 7 FLAGS (\\Seen))\r\n{tag} OK done\r\n")
+            }
             // A CONDSTORE server where nothing comes or goes, and 7 is read elsewhere.
             "CAPABILITY" if modseq => format!("* CAPABILITY IMAP4rev1 CONDSTORE\r\n{tag} OK done\r\n"),
             "NOOP" if modseq => format!("{tag} OK done\r\n"),
@@ -472,7 +490,8 @@ async fn asks_for_counts_at_once_and_downloads_only_text() {
     let sent = |prefix: &str| {
         log.iter().filter(|line| line.split_once(' ').is_some_and(|(_, command)| command.starts_with(prefix))).count()
     };
-    assert_eq!((sent("EXAMINE"), sent("SELECT"), sent("UID STORE")), (3, 1, 2));
+    // The Inbox opens again after IDLE brought news.
+    assert_eq!((sent("EXAMINE"), sent("SELECT"), sent("UID STORE")), (4, 1, 2));
     assert_eq!((sent("NOOP"), sent("CAPABILITY"), sent("IDLE")), (1, 1, 2));
     assert_eq!(log.iter().filter(|line| *line == "DONE").count(), 2);
     assert_eq!(sent("APPEND \"Sent Messages\" (\\Seen)"), 1);
@@ -491,6 +510,16 @@ async fn puts_categories_on_as_keywords() {
     assert!(backend.categorize("INBOX", &["7".into()], "Two words", true).await.is_err());
     let stored: Vec<String> = changes(&log).into_iter().filter(|change| change.starts_with("UID STORE")).collect();
     assert_eq!(stored, ["UID STORE 7 +FLAGS.SILENT ($label4)", "UID STORE 7 -FLAGS.SILENT (Invoices)"]);
+}
+
+#[tokio::test]
+async fn a_wrong_kept_count_does_not_empty_the_list() {
+    let (mut backend, log) = fake_server_as("stale").await;
+    assert!(backend.messages("INBOX", 1).await.unwrap().is_empty());
+    let listed = backend.messages("INBOX", 1).await.unwrap();
+    assert_eq!(listed.iter().map(|message| (message.id.as_str(), message.unread)).collect::<Vec<_>>(), [("7", false)]);
+    let opened = log.lock().unwrap().iter().filter(|line| line.ends_with("EXAMINE \"INBOX\"")).count();
+    assert_eq!(opened, 2);
 }
 
 #[tokio::test]
