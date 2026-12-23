@@ -428,14 +428,7 @@ impl MailWindow {
         gpui_look::draw_toolkit_controls(window, cx);
         let password =
             cx.new(|cx| InputState::new(window, cx).masked(true).placeholder(t!("app.password.placeholder")));
-        let search = VIEWS.map(|(view, ..)| {
-            let text = match view {
-                View::Mail => t!("app.search.mail"),
-                View::Calendar => t!("app.search.calendar"),
-                View::People => t!("app.search.contacts"),
-            };
-            cx.new(|cx| InputState::new(window, cx).placeholder(text))
-        });
+        let search = VIEWS.map(|(view, ..)| cx.new(|cx| InputState::new(window, cx).placeholder(search_hint(view))));
         let mut subscriptions = vec![
             cx.observe_window_appearance(window, |this, window, cx| restyle(this.settings.appearance, window, cx)),
             cx.observe_window_bounds(window, |this, window, cx| this.keep_place(window, cx)),
@@ -751,14 +744,21 @@ impl MailWindow {
     }
 
     pub fn change_settings(&mut self, window: &mut Window, cx: &mut Context<Self>, edit: impl FnOnce(&mut Settings)) {
-        let (appearance, first_day, scale) =
-            (self.settings.appearance, self.settings.first_day, self.settings.text_scale);
+        let (appearance, first_day, scale, language) = (
+            self.settings.appearance,
+            self.settings.first_day,
+            self.settings.text_scale,
+            self.settings.language.clone(),
+        );
         edit(&mut self.settings);
         TEXT_SCALE.store(self.settings.text_scale, std::sync::atomic::Ordering::Relaxed);
         if self.settings.appearance != appearance || self.settings.text_scale != scale {
             restyle(self.settings.appearance, window, cx);
         }
-        sm_core::l10n::set_language(self.settings.language.as_deref());
+        if self.settings.language != language {
+            sm_core::l10n::set_language(self.settings.language.as_deref());
+            self.relabel(window, cx);
+        }
         if self.settings.first_day != first_day {
             dates::set_first_day(self.settings.first_day);
             self.set_span(self.span, cx);
@@ -768,6 +768,15 @@ impl MailWindow {
         }
         self.schedule_read(cx);
         cx.notify();
+    }
+
+    // Inputs made at start keep their hint text until told the new language.
+    fn relabel(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        for ((view, ..), search) in VIEWS.iter().zip(&self.search) {
+            search.update(cx, |input, cx| input.set_placeholder(search_hint(*view), window, cx));
+        }
+        self.password.update(cx, |input, cx| input.set_placeholder(t!("app.password.placeholder"), window, cx));
+        self.new_task.update(cx, |input, cx| input.set_placeholder(t!("app.task.add.placeholder"), window, cx));
     }
 
     fn summary(&self, id: &str) -> Option<&MessageSummary> {
@@ -1252,6 +1261,14 @@ fn notice(problem: String) {
         cx.on_window_closed(|cx, _| cx.quit()).detach();
         cx.activate(true);
     });
+}
+
+fn search_hint(view: View) -> String {
+    match view {
+        View::Mail => t!("app.search.mail"),
+        View::Calendar => t!("app.search.calendar"),
+        View::People => t!("app.search.contacts"),
+    }
 }
 
 // Samples when the profile has no accounts.
