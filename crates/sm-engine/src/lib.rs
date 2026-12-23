@@ -1299,9 +1299,17 @@ fn stored(store: &Store, address: &str, command: &Command) -> sm_store::Result<O
             .map(|(calendars, events)| Event::Calendar(*start, *end, calendars, events)),
         Command::Contacts => store.contacts(address)?.map(Event::Contacts),
         Command::Tasks => store.tasks(address)?.map(|tasks| Event::Tasks(Ok(tasks))),
-        Command::Search(..)
-        | Command::SearchFolders(..)
-        | Command::SaveContact(..)
+        // What is kept here shows at once, and stays when the server can't be reached.
+        Command::Search(folder, query) => {
+            let found = store.search(address, std::slice::from_ref(folder), &sm_core::search::parse(query))?;
+            let found: Vec<MessageSummary> = found.into_iter().map(|(_, message)| message).collect();
+            (!found.is_empty()).then(|| Event::Found(folder.clone(), query.clone(), found))
+        }
+        Command::SearchFolders(folders, query) => {
+            let found = store.search(address, folders, &sm_core::search::parse(query))?;
+            (!found.is_empty()).then(|| Event::FoundIn(query.clone(), found))
+        }
+        Command::SaveContact(..)
         | Command::DeleteContact(_)
         | Command::SaveEvent(..)
         | Command::DeleteEvent(..)

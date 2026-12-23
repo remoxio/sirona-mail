@@ -400,6 +400,25 @@ fn synced(connection: &Connection, account: i64, scope: &str) -> Result<bool> {
     Ok(connection.query_row(query, params![account, scope], |_| Ok(())).optional()?.is_some())
 }
 
+const MESSAGE_COLUMNS: &str = "message.id, sender, subject, date, preview, unread, flagged, attachments, recipients, thread, from_address, categories";
+
+fn summary(row: &rusqlite::Row) -> Result<MessageSummary> {
+    Ok(MessageSummary {
+        id: row.get(0)?,
+        from: row.get(1)?,
+        subject: row.get(2)?,
+        date: row.get(3)?,
+        preview: row.get(4)?,
+        unread: row.get(5)?,
+        flagged: row.get(6)?,
+        attachments: row.get(7)?,
+        to: row.get::<_, String>(8)?.split_whitespace().map(str::to_string).collect(),
+        thread: row.get(9)?,
+        from_address: row.get(10)?,
+        categories: row.get::<_, String>(11)?.split('\t').filter(|name| !name.is_empty()).map(str::to_string).collect(),
+    })
+}
+
 fn mark(connection: &Connection, account: i64, scope: &str) -> Result<()> {
     let query = "INSERT OR REPLACE INTO sync_state (account_id, scope, synced_at) VALUES (?1, ?2, unixepoch())";
     connection.execute(query, params![account, scope]).map(drop)
@@ -582,34 +601,40 @@ impl Store {
         if !synced(&connection, account, &format!("messages:{folder}"))? {
             return Ok(None);
         }
-        let query =
-            "SELECT id, sender, subject, date, preview, unread, flagged, attachments, recipients, thread, from_address, categories FROM message
-                     WHERE account_id = ?1 AND folder = ?2 ORDER BY date DESC, rowid";
-        let messages = connection
-            .prepare(query)?
-            .query_map(params![account, folder], |row| {
-                Ok(MessageSummary {
-                    id: row.get(0)?,
-                    from: row.get(1)?,
-                    subject: row.get(2)?,
-                    date: row.get(3)?,
-                    preview: row.get(4)?,
-                    unread: row.get(5)?,
-                    flagged: row.get(6)?,
-                    attachments: row.get(7)?,
-                    to: row.get::<_, String>(8)?.split_whitespace().map(str::to_string).collect(),
-                    thread: row.get(9)?,
-                    from_address: row.get(10)?,
-                    categories: row
-                        .get::<_, String>(11)?
-                        .split('\t')
-                        .filter(|name| !name.is_empty())
-                        .map(str::to_string)
-                        .collect(),
-                })
-            })?
-            .collect::<Result<Vec<_>>>()?;
+        let query = format!(
+            "SELECT {MESSAGE_COLUMNS} FROM message WHERE account_id = ?1 AND folder = ?2 ORDER BY date DESC, rowid"
+        );
+        let messages =
+            connection.prepare(&query)?.query_map(params![account, folder], summary)?.collect::<Result<Vec<_>>>()?;
         Ok(Some(messages))
+    }
+
+    // The mail kept here in `folders` (all when none) that `query` matches, the opened bodies too.
+    // shortcut: scans every kept message; an FTS5 index when the kept mail grows past tens of thousands.
+    pub fn search(
+        &self,
+        address: &str,
+        folders: &[String],
+        query: &sm_core::search::Query,
+    ) -> Result<Vec<(String, MessageSummary)>> {
+        let connection = self.lock();
+        let account = account(&connection, address)?;
+        let sql = format!(
+            "SELECT {MESSAGE_COLUMNS}, message.folder, coalesce(message_body.text, '') FROM message
+             LEFT JOIN message_body USING (account_id, folder, id)
+             WHERE account_id = ?1 ORDER BY date DESC, message.rowid"
+        );
+        let mut found = Vec::new();
+        let mut statement = connection.prepare(&sql)?;
+        let rows =
+            statement.query_map([account], |row| Ok((summary(row)?, row.get::<_, String>(12)?, row.get(13)?)))?;
+        for row in rows {
+            let (message, folder, body): (MessageSummary, String, String) = row?;
+            if (folders.is_empty() || folders.contains(&folder)) && query.matches_in(&message, &body) {
+                found.push((folder, message));
+            }
+        }
+        Ok(found)
     }
 
     pub fn set_messages(&self, address: &str, folder: &str, messages: &[MessageSummary]) -> Result<()> {
@@ -1195,6 +1220,29 @@ mod tests {
         assert_eq!(store.waiting("a@x").unwrap(), waiting[1..]);
         store.forget("b@x").unwrap();
         assert_eq!(store.waiting("b@x").unwrap(), []);
+    }
+
+    #[test]
+    fn searches_the_mail_kept_here() {
+        let store = Store::in_memory().unwrap();
+        let mail = |id: &str, subject: &str| MessageSummary {
+            id: id.into(),
+            subject: subject.into(),
+            from: "Ada".into(),
+            ..MessageSummary::default()
+        };
+        store.set_messages("a@x", "INBOX", &[mail("1", "Invoice"), mail("2", "Lunch")]).unwrap();
+        store.set_messages("a@x", "Archive", &[mail("3", "Old invoice")]).unwrap();
+        let body = MessageBody { text: "the PO number is 4711".into(), ..MessageBody::default() };
+        store.set_body("a@x", "INBOX", "2", &body).unwrap();
+        let ids = |folders: &[String], query: &str| -> Vec<String> {
+            let found = store.search("a@x", folders, &sm_core::search::parse(query)).unwrap();
+            found.into_iter().map(|(folder, message)| format!("{folder}/{}", message.id)).collect()
+        };
+        assert_eq!(ids(&[], "invoice"), ["INBOX/1", "Archive/3"]);
+        assert_eq!(ids(&["INBOX".into()], "invoice"), ["INBOX/1"]);
+        assert_eq!(ids(&[], "4711 from:ada"), ["INBOX/2"]);
+        assert!(ids(&[], "from:bob").is_empty());
     }
 
     #[test]

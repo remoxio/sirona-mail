@@ -69,9 +69,14 @@ impl Query {
 
     // For lists searched here: every part, words in the sender, subject or preview.
     pub fn matches(&self, message: &MessageSummary) -> bool {
+        self.matches_in(message, "")
+    }
+
+    // As `matches`, words also in the body kept here.
+    pub fn matches_in(&self, message: &MessageSummary, body: &str) -> bool {
         let has = |text: &str, part: &String| text.to_lowercase().contains(&part.to_lowercase());
         let from = format!("{} {}", message.from, message.from_address);
-        let all = format!("{from} {} {}", message.subject, message.preview);
+        let all = format!("{from} {} {} {body}", message.subject, message.preview);
         self.keeps(message)
             && self.words.iter().all(|word| has(&all, word))
             && self.from.iter().all(|part| has(&from, part))

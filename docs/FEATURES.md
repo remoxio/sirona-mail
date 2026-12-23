@@ -25,7 +25,7 @@ What other mail, calendar and contacts apps do, and where Sirona Mail stands. Th
 | Sorting the list (date, sender, size, subject) | OL, TB, AP, EM | Done (date, sender, subject, either way, for all folders; conversations only newest first; size not yet) | — |
 | Search across all folders and accounts | all | Done (This folder, All folders, All accounts beside the list title; Gmail by All Mail, others every folder but Junk and Trash, one at a time; results open in tabs) | — |
 | Search fields (from:, to:, has:attachment, dates) | all | Done (from:, to:, subject:, is:unread/read/flagged, has:attachment, after:, before:, "quoted words"; IMAP SEARCH keys, Outlook KQL, Gmail its own words; read, flag and attachment checked again on the results) | — |
-| Offline search (local index) | TB, AP, EM, OL | — (`tantivy` planned) | P2 |
+| Offline search (local index) | TB, AP, EM, OL | Done (the mail kept here, with the bodies already opened, is searched first and shows at once; the server's answer replaces it, and offline it stays; no index yet: a scan of what is kept) | — |
 | Saved searches / smart folders | TB, AP, OL, EM | — | P3 |
 | Unified inbox (all accounts) | TB, AP, SP, EM | Done (All inboxes on the rail with two or more mail accounts; search box and filter narrow it; opens in tabs; no conversations or sorting there yet) | — |
 | Folder create, rename, move, delete; empty Trash and Junk | all | Done (right-click and drag; delete goes to Trash first) | — |
