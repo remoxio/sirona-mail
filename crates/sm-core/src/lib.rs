@@ -334,6 +334,17 @@ pub struct Attendee {
     pub reply: Reply,
 }
 
+// Who is asked now: those asked before keep their answers, the new ones wait.
+pub fn asked(before: &[Attendee], typed: Vec<Mailbox>) -> Vec<Attendee> {
+    typed
+        .into_iter()
+        .map(|mailbox| {
+            let known = before.iter().find(|old| old.mailbox.address.eq_ignore_ascii_case(&mailbox.address));
+            Attendee { reply: known.map_or(Reply::Waiting, |old| old.reply), mailbox }
+        })
+        .collect()
+}
+
 #[derive(Clone, Copy, Debug, Default, PartialEq)]
 pub enum Repeat {
     #[default]
@@ -400,9 +411,10 @@ impl ShowAs {
 }
 
 impl CalendarEvent {
-    // Invitations wait for their own step: a change there reaches other people.
-    pub fn editable(&self) -> bool {
+    // Another's invitation is answered, not edited; the organizer's changes go out as updates.
+    pub fn editable(&self, me: &str) -> bool {
         self.attendees.is_empty()
+            || self.organizer.as_ref().is_some_and(|organizer| organizer.address.eq_ignore_ascii_case(me))
     }
 
     pub fn repeats(&self) -> bool {
@@ -794,6 +806,14 @@ pub trait ContactBackend: Send {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn keeps_the_answers_of_those_asked_before() {
+        let person = |address: &str| Mailbox { name: String::new(), address: address.into() };
+        let before = [Attendee { mailbox: person("ada@x"), reply: Reply::Accepted }];
+        let now = asked(&before, vec![person("ADA@x"), person("bob@x")]);
+        assert_eq!(now.iter().map(|attendee| attendee.reply).collect::<Vec<_>>(), [Reply::Accepted, Reply::Waiting]);
+    }
 
     #[test]
     fn puts_open_tasks_by_due_day_first() {

@@ -15,7 +15,7 @@ use gpui_kit::prelude::FluentBuilder;
 use gpui_kit::*;
 use gpui_look::dialogs::window::{self as dialog_window, Acting, Choice, Style};
 use gpui_look::dialogs::{Role, responses};
-use sm_core::{Attendee, Calendar, CalendarEvent, Mailbox, Repeat, Reply, ShowAs};
+use sm_core::{Calendar, CalendarEvent, Mailbox, Repeat, ShowAs};
 use sm_engine::Command;
 
 use crate::MailWindow;
@@ -374,7 +374,7 @@ pub struct EventDialog {
     // Moving the start moves the end with it.
     length: TimeDelta,
     location: Entity<InputState>,
-    // Only for a new event; changing who comes later is not offered.
+    // For events I organize; those asked before keep their answers.
     invite: Option<Entity<InputState>>,
     // The invited people's busy times on the start day, once asked.
     busy: Option<Result<Vec<sm_core::Busy>, String>>,
@@ -476,9 +476,17 @@ impl EventDialog {
             cx.new(|cx| InputState::new(window, cx).default_value(value))
         };
         let (title, location) = (text(&event.title, window, cx), text(&event.location, window, cx));
-        let invite = before
-            .is_none()
-            .then(|| cx.new(|cx| InputState::new(window, cx).placeholder(sm_core::t!("event.invite.placeholder"))));
+        // Those I organize, or no one does yet; one event of a series keeps the series' people.
+        let mine = event.organizer.as_ref().is_none_or(|organizer| organizer.address.eq_ignore_ascii_case(&address));
+        let asked: Vec<String> =
+            event.attendees.iter().map(|attendee| sm_core::respond::shown(&attendee.mailbox)).collect();
+        let invite = (mine && !one_of_series).then(|| {
+            cx.new(|cx| {
+                InputState::new(window, cx)
+                    .placeholder(sm_core::t!("event.invite.placeholder"))
+                    .default_value(asked.join(", "))
+            })
+        });
         let notes = cx.new(|cx| TextareaState::new(window, cx));
         notes.update(cx, |notes, cx| notes.set_value(event.notes.clone(), window, cx));
         title.update(cx, |input, cx| input.focus(window, cx));
@@ -612,7 +620,13 @@ impl EventDialog {
             },
         };
         let (attendees, organizer) = match invited.is_empty() {
+            true if self.invite.is_some() => {
+                (Vec::new(), self.event.organizer.clone().filter(|_| self.event.attendees.is_empty()))
+            }
             true => (self.event.attendees.clone(), self.event.organizer.clone()),
+            false if self.event.organizer.is_some() => {
+                (sm_core::asked(&self.event.attendees, invited), self.event.organizer.clone())
+            }
             false => {
                 let name = self.mail.upgrade().and_then(|mail| {
                     let configs = &mail.read(cx).configs;
@@ -622,8 +636,7 @@ impl EventDialog {
                         .and_then(|config| config.sender.clone())
                 });
                 let me = Mailbox { name: name.unwrap_or_default(), address: self.address.clone() };
-                let asked = invited.into_iter().map(|mailbox| Attendee { mailbox, reply: Reply::Waiting });
-                (asked.collect(), Some(me))
+                (sm_core::asked(&self.event.attendees, invited), Some(me))
             }
         };
         let chosen = self.calendar.read(cx).selected_index(cx).map_or(0, |index| index.row);

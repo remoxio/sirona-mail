@@ -467,7 +467,8 @@ impl MailWindow {
 
     fn can_change(&self, event: &CalendarEvent) -> bool {
         let mut calendars = self.calendars.get(&self.selected.0).into_iter().flatten();
-        calendars.any(|calendar| calendar.id == event.calendar && calendar.writable) && event.editable()
+        let me = &self.accounts[self.selected.0].address;
+        calendars.any(|calendar| calendar.id == event.calendar && calendar.writable) && event.editable(me)
     }
 
     fn event_chip(
