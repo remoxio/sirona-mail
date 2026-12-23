@@ -42,7 +42,7 @@ What other mail, calendar and contacts apps do, and where Sirona Mail stands. Th
 | Categories / tags in colours | OL, TB, EM, GM (labels) | Done (shown on rows: Outlook categories, IMAP and JMAP keywords, Thunderbird's tags by name; Gmail labels as folders; right-click › Categories puts one on or takes it off: Thunderbird's five and those already in the folder, as IMAP and JMAP keywords or Outlook categories; no new names typed in, no colours picked; not on Gmail or POP3) | — |
 | Focused inbox / sorting newsletters apart | OL, GM, SP | — | P3 |
 | Rules and filters (on the server: Sieve, Graph rules, Gmail filters) | all | Done for Outlook (Graph inbox rules) and Gmail (filters, own labels only); IMAP servers with ManageSieve (port 4190, STARTTLS) as a marked block at the end of the running Sieve script, the rest of it kept; other accounts run them in the app on new Inbox mail while it is open, kept in accounts.toml; from/to/subject contains, has an attachment → move, mark read, flag, delete, forward (forwarding only where the server keeps the rules; Outlook rules cannot flag; Gmail forwards only to an address confirmed in its settings); the order is changed with ↑ (not for Gmail, whose filters all run); rules doing more are shown but not edited; untested on the real services | — |
-| Automatic replies | OL, GM, EM | Done (Gmail API, Graph, Sieve vacation where the server has ManageSieve, JMAP VacationResponse; not POP3) | P2 |
+| Automatic replies | OL, GM, EM | Done (Gmail API, Graph, Sieve vacation where the server has ManageSieve, JMAP VacationResponse; not POP3) | — |
 | Templates and quick parts | OL, TB, GM, SP, EM | Done (composer › Templates: save the message as one, named by its subject, or start from one; removed in Settings › Mail; on this computer) | — |
 | Unsubscribe button (`List-Unsubscribe`) | GM, OL, AP, SP | Done (one click by RFC 8058 when offered, else a prefilled mail, else the list's page; not in Junk; DKIM not checked) | — |
 | Block a sender | OL, GM, AP, SP | Done (message menu; its mail goes to Junk as it arrives while the app runs, every account; Settings › Mail lists them with Forget; kept on this computer, not on the server) | — |
@@ -54,7 +54,7 @@ What other mail, calendar and contacts apps do, and where Sirona Mail stands. Th
 | Phishing hints (link text ≠ address, look-alike domains) | TB, OL | Partly (asks before opening a link whose text names another site; look-alike domains not yet) | P3 |
 | Sender pictures (contacts, BIMI) | OL, AP, GM, SP | Partly (the contact's own picture; no BIMI) | P3 |
 | Importance and read receipts | OL, TB, EM | Partly (read receipts: asked for from the composer, answered from a bar over the mail, each answer remembered; plain text, not RFC 8098 reports; importance not yet) | P3 |
-| Print a message | all | Done (right-click › Print… opens a print page in the browser; the message's scripts, remote pictures and redirects stay off) | P2 |
+| Print a message | all | Done (right-click › Print… opens a print page in the browser; the message's scripts, remote pictures and redirects stay off) | — |
 | Open and save `.eml`; drag mail out | OL, TB, AP, EM | Partly (right-click › Save as .eml…; folder menu › Import mail… takes .eml files; a mail dragged out of the window drops as .eml, fetched as the drag starts, so a quick drag of a large mail may drop nothing; Wayland only, untried in a real session) | P2 |
 | Attachments: preview, drag out, save all | OL, AP, TB, EM | Partly (a click shows pictures and plain text in the app, other files open in their app; save one, Save all… into a folder; a chip dragged out of the window drops the file, fetched when the pointer first rests on it; Wayland only, X11 and other systems not yet in GPUI; untried in a real session) | P2 |
 | Large files as cloud links (OneDrive, Nextcloud) | OL, TB, AP | — | P3 |
@@ -62,7 +62,7 @@ What other mail, calendar and contacts apps do, and where Sirona Mail stands. Th
 | Import mbox / PST; export | TB, EM, OL | Partly (folder menu › Import mail… takes .eml and mbox files into an IMAP or Gmail folder as read; Outlook.com not yet: Graph files MIME uploads as drafts; PST and export not yet) | P3 |
 | S/MIME | OL, TB, AP, EM | — | P3 |
 | OpenPGP (Autocrypt) | TB, EM | — | P3 |
-| `winmail.dat` (TNEF) | TB, AP, EM | Done (opening it puts its files in a folder and opens the folder; saving keeps it as it came) | P2 |
+| `winmail.dat` (TNEF) | TB, AP, EM | Done (opening it puts its files in a folder and opens the folder; saving keeps it as it came) | — |
 | Translate and summarize | OL, GM, SP, SH | — (needs an AI provider; privacy) | P3 |
 
 ## Calendar
@@ -70,25 +70,25 @@ What other mail, calendar and contacts apps do, and where Sirona Mail stands. Th
 | Feature | Who has it | Ours | Priority |
 |---|---|---|---|
 | Event details (time, place, people, notes, links) | all | Done | — |
-| Create, edit, delete events | all | Yes, without invited people; also moving to another calendar | P1 |
+| Create, edit, delete events | all | Done (also with invited people, and moving to another calendar) | — |
 | Repeating events and their exceptions | all | Done: every day, weekday, week, month or year, every so many of them, until a day; changed for one event or all; other rules (a count, several weekdays, "second Tuesday") kept as they are, not edited; EWS writes the rule of a new series, keeps an existing series' rule, and writes every n years as every year | — |
 | Drag to create, move and resize | all | Done: on the week grid in quarter hours; all-day events along the all-day row by whole days; not from the all-day row into the hours or back | — |
-| Day, work week, month views | all | Done (Day, Work week, Week, Month in the toolbar; a day number in Month opens that day; kept per account) | P1 |
-| Agenda / list and year views | OL, GM, TB, FX | Done (Agenda: two weeks as a list by day; Year: twelve months, days with events underlined, a click opens the day) | P2 |
-| Mini month in the side pane | OL, TB, AP | Done (above the calendars; shows what the view shows; a click goes to that day) | P2 |
+| Day, work week, month views | all | Done (Day, Work week, Week, Month in the toolbar; a day number in Month opens that day; kept per account) | — |
+| Agenda / list and year views | OL, GM, TB, FX | Done (Agenda: two weeks as a list by day; Year: twelve months, days with events underlined, a click opens the day) | — |
+| Mini month in the side pane | OL, TB, AP | Done (above the calendars; shows what the view shows; a click goes to that day) | — |
 | Show and hide calendars, remembered | all | Done | — |
 | Create, rename, recolour, delete calendars | all | Done (untested on real servers) | — |
 | Subscriptions (`.ics` links, holidays) | all | Done (kept on this computer, not on the server) | — |
-| Import and export `.ics` | all | Done (right-click a calendar › Import events… or Export…; export covers two years back and ahead; rules other apps write beyond ours import as single events) | P2 |
+| Import and export `.ics` | all | Done (right-click a calendar › Import events… or Export…; export covers two years back and ahead; rules other apps write beyond ours import as single events) | — |
 | Reminders with notifications | all | Done (CalDAV VALARM, Graph; while the app runs; Snooze 5 or 15 min on the notification) | — |
 | Invitations in mail: accept, tentative, decline (iMIP) | all | Done (untested on real servers); cancellations: Remove from calendar; replies shown | — |
 | Inviting people, their replies shown | all | Partly (Invite on a new event: Outlook and auto-scheduling CalDAV servers mail it, otherwise the app mails an iMIP REQUEST; replies show where the server merges them; the organizer's changes and deletions go out as updates and cancellations the same way, and one dropped occurrence goes out as an update of the series without that day; the organizer adds or takes off people later in the Invite field, those asked before keep their answers, the ones taken off get no cancellation) | P2 |
 | Free/busy and finding a time | OL, GM, EM | Partly (New event › Check availability: each invitee's busy times on the start day, 7–21, beside the event; CalDAV schedule outbox and Outlook work/school getSchedule; up to five start times free for everyone that day, from now on, a click moves the event there; other days only by asking again; Google and Outlook.com say they can't tell; untested on real servers) | P2 |
-| Online meeting link and a Join button (Teams, Meet, Zoom, Jitsi) | OL, GM, FX | Done (Join; Add meeting link puts a new Jitsi room in the place; Teams and Meet links come from their own apps) | P2 |
+| Online meeting link and a Join button (Teams, Meet, Zoom, Jitsi) | OL, GM, FX | Done (Join; Add meeting link puts a new Jitsi room in the place; Teams and Meet links come from their own apps) | — |
 | Time zone per event; a second time zone | OL, GM, AP, TB | Done (the event dialog's Time zone: times are typed on that zone's clock and written in it on CalDAV and Outlook; CalDAV events show the zone they were written in, Outlook and Exchange ones the computer's; Settings › Calendar › Second time zone: its hours beside the local ones in Day and Week views; availability bars stay on local time) | — |
-| Busy / free / away; private events | OL, GM | Done (Show as Busy, Free, Tentative or Away, and Private, in the event; CalDAV TRANSP, CLASS and Outlook's status; Graph showAs and sensitivity) | P2 |
+| Busy / free / away; private events | OL, GM | Done (Show as Busy, Free, Tentative or Away, and Private, in the event; CalDAV TRANSP, CLASS and Outlook's status; Graph showAs and sensitivity) | — |
 | Birthdays from contacts | OL, GM, AP | — | P3 |
-| Week numbers, first day of week, working hours | all | Done (Settings › Calendar: Monday, Sunday or Saturday first, and working hours; the rest and weekends are shaded; ISO week number in the corner) | P2 |
+| Week numbers, first day of week, working hours | all | Done (Settings › Calendar: Monday, Sunday or Saturday first, and working hours; the rest and weekends are shaded; ISO week number in the corner) | — |
 | Natural language ("lunch with Ana Friday 1pm") | FX | — | P3 |
 | Sharing a calendar | OL, GM, AP | — | P3 |
 | Booking pages (let others pick a time) | GM, OL, FX | — | P3 |
@@ -106,8 +106,8 @@ What other mail, calendar and contacts apps do, and where Sirona Mail stands. Th
 | Photos | all | Done (CardDAV pictures in the contacts list, the card and beside the sender's mail; Outlook's fetched with each listing, 20 to a request, untried on a real account; exported .vcf files and new CardDAV cards keep them; the contact dialog sets one, shrunk to a 256-pixel JPEG, written to CardDAV and uploaded to Outlook; Outlook keeps a removed picture; EWS contacts stay read-only) | — |
 | Several address books, shown or hidden | all | Done (CardDAV books listed under Contacts; picking one shows only it and new contacts go there; Outlook's top-level contact folders the same way, folders inside them not read, untried on a real account) | — |
 | Directory search (company address list, LDAP) | OL, TB, EM, AP | Done (the composer suggests people from an LDAP directory set in Settings › Mail, and from Outlook's People search; searching Contacts lists the directory's people under Directory, a click keeps one as a contact; Outlook needs a new sign-in for People.Read; LDAP tried on a public test server, Outlook untested) | — |
-| Collected addresses (people written to) | TB, GM, AP | Done (everyone sent to is kept in the profile, most written to first, and suggested after the contacts) | P2 |
-| Import and export vCard and CSV | all | Done (Contacts › Import… reads .vcf and Outlook's or Google's .csv; Export… writes .vcf) | P2 |
+| Collected addresses (people written to) | TB, GM, AP | Done (everyone sent to is kept in the profile, most written to first, and suggested after the contacts) | — |
+| Import and export vCard and CSV | all | Done (Contacts › Import… reads .vcf and Outlook's or Google's .csv; Export… writes .vcf) | — |
 | Merge duplicates | GM, AP, OL | — | P3 |
 | Favourites | OL, AP | — | P3 |
 
@@ -126,10 +126,10 @@ What other mail, calendar and contacts apps do, and where Sirona Mail stands. Th
 |---|---|---|---|
 | IMAP, SMTP, CalDAV, CardDAV | all | Done | — |
 | Microsoft 365 / Outlook.com through Graph | OL, TB | Outlook.com reads mail, calendar and contacts; writes and a Microsoft 365 work account untried | P1 |
-| Exchange on its own server and grommunio (EWS) | OL, TB, EM | Partly (Other account › Exchange: mail, folders, send, drafts and search; calendars and simple events; contacts read-only; the default Tasks folder; Basic sign-in only, no NTLM; repeating events written when made, an existing series keeps its rule; invitations answered on the server (found by their UID; one not in the calendar is answered by mail); only tried against a fake server) | P2 |
+| Exchange on its own server and grommunio (EWS) | OL, TB, EM | Partly (Other account › Exchange: mail, folders, send, drafts and search; calendars and simple events; contacts read-only; the default Tasks folder; Basic sign-in, or NTLMv2 when the server turns Basic down (each request signs in anew; no Kerberos); repeating events written when made, an existing series keeps its rule; invitations answered on the server (found by their UID; one not in the calendar is answered by mail); only tried against a fake server) | P2 |
 | JMAP (Fastmail, Stalwart) | few | Yes (Other account › Mail over JMAP: folders, mail, search, import, sending through the server; new mail looked for every 2 minutes; untested on a real server) | P3 |
 | POP3 | OL, TB, AP, EM | Yes (Other account › POP3 instead of IMAP: the Inbox, kept on the server; read and flag marks on this computer; no drafts or Sent copies) | P3 |
-| Several addresses per IMAP account (aliases) | TB, AP, OL, SP, EM | Done (account › More addresses to send from; picked in the composer's From) | P2 |
+| Several addresses per IMAP account (aliases) | TB, AP, OL, SP, EM | Done (account › More addresses to send from; picked in the composer's From) | — |
 | Shared mailboxes and acting for someone else | OL, EM | — | P3 |
 | Checking the servers before saving; Autodiscover | OL, TB, EM | Done (Save signs in to IMAP and SMTP first and says what failed; Save again keeps it anyway; settings looked up by autoconfig, then Exchange's Autodiscover v2, which picks Exchange and fills in its address, or Microsoft for Exchange Online; the older signed-in Autodiscover not asked; untested on a real server) | — |
 | How much mail the first sync brings | OL, TB, AP | — | P3 |
