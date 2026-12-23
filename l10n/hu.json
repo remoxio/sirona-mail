@@ -1025,6 +1025,12 @@
   "composer.format.numbers": {
     "message": "Számozott lista"
   },
+  "composer.format.picture": {
+    "message": "Kép beszúrása"
+  },
+  "composer.format.picture.not_image": {
+    "message": "A(z) {name} nem kép; csatold inkább fájlként."
+  },
   "composer.format.strike": {
     "message": "Áthúzott"
   },

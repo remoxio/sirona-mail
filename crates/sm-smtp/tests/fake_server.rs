@@ -72,7 +72,9 @@ async fn sends_to_every_recipient_but_shows_none_of_bcc() {
         bcc: vec![mailbox("Dee", "dee@example.org")],
         subject: "Árlista for Lisbon".into(),
         text: "Hi Bob,\n\nthe prices are attached.\n.\nAda".into(),
-        html: Some("<html><body><div>Hi <b>Bob</b>,</div></body></html>".into()),
+        html: Some(
+            "<html><body><div>Hi <b>Bob</b>,<img src=\"cid:logo.png\" alt=\"logo.png\"></div></body></html>".into(),
+        ),
         files: Vec::new(),
         calendar: None,
         draft: None,
@@ -87,11 +89,13 @@ async fn sends_to_every_recipient_but_shows_none_of_bcc() {
         }),
     };
     let pdf = NewAttachment { name: "árlista.pdf".into(), mime: "application/pdf".into(), data: b"%PDF-1.4".to_vec() };
-    let (mime, id) = sm_smtp::compose(&message, std::slice::from_ref(&pdf));
+    let logo = NewAttachment { name: "logo.png".into(), mime: "image/png".into(), data: b"\x89PNG".to_vec() };
+    let (mime, id) = sm_smtp::compose(&message, &[pdf, logo]);
     assert!(id.starts_with('<') && id.ends_with("@example.com>"), "{id}");
     let text = String::from_utf8_lossy(&mime);
     assert!(text.contains("In-Reply-To: <asked@example.org>"), "{text}");
     assert!(text.contains("References: <first@example.org> <asked@example.org>"), "{text}");
+    assert!(text.contains("Content-ID: <logo.png>") && text.contains("Content-Disposition: inline"), "{text}");
     assert!(text.contains("Disposition-Notification-To: \"Ada Weber\" <ada@example.com>"), "{text}");
     let settings = SmtpSettings { host: "127.0.0.1".into(), port, security: Security::None, username: None };
 

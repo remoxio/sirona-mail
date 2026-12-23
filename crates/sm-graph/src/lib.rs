@@ -809,7 +809,7 @@ impl GraphBackend {
         Ok(serde_json::from_str(&text).unwrap_or_default())
     }
 
-    async fn attach(&self, draft: &str, file: &NewAttachment) -> Result<()> {
+    async fn attach(&self, draft: &str, file: &NewAttachment, inline: bool) -> Result<()> {
         let attachments = ["me", "messages", draft, "attachments"];
         if file.data.len() < SMALL {
             let bytes = base64::engine::general_purpose::STANDARD.encode(&file.data);
@@ -818,11 +818,14 @@ impl GraphBackend {
                 "name": file.name,
                 "contentType": file.mime,
                 "contentBytes": bytes,
+                "isInline": inline,
+                "contentId": sm_core::rich::picture_id(&file.name),
             });
             return self.post(&attachments, body.to_string()).await.map(drop);
         }
         let item = json!({ "AttachmentItem": {
             "attachmentType": "file", "name": file.name, "size": file.data.len(), "contentType": file.mime,
+            "isInline": inline, "contentId": sm_core::rich::picture_id(&file.name),
         }});
         let session = self.post(&[&attachments[..], &["createUploadSession"]].concat(), item.to_string()).await?;
         let upload = session["uploadUrl"].as_str().ok_or_else(|| other("Microsoft Graph gave nowhere to upload to"))?;
@@ -968,7 +971,8 @@ impl GraphBackend {
                 self.keep_only(id, &original.attachments).await?;
             }
             for file in files {
-                self.attach(id, file).await?;
+                let inline = sm_core::rich::shows(message.html.as_deref(), &file.name);
+                self.attach(id, file, inline).await?;
             }
             Ok(())
         };

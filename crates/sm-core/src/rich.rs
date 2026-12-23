@@ -209,6 +209,11 @@ impl Rich {
         let mut out = String::new();
         let mut at = range.start;
         let piece = |out: &mut String, part: Range<usize>, style: &Style| {
+            if let Some(picture) = style.link.as_deref().filter(|link| link.starts_with("cid:")) {
+                let alt = text[part].trim_matches(['[', ']']);
+                out.push_str(&format!("<img src=\"{}\" alt=\"{}\">", escape(picture), escape(alt)));
+                return;
+            }
             let mut open = String::new();
             let mut close = Vec::new();
             if let Some(link) = &style.link {
@@ -373,6 +378,23 @@ impl History {
     }
 }
 
+// A picture's Content-ID: its file name in characters a URL keeps.
+pub fn picture_id(name: &str) -> String {
+    name.chars()
+        .map(|letter| if letter.is_ascii_alphanumeric() || ".-_".contains(letter) { letter } else { '_' })
+        .collect()
+}
+
+// The text and link that show a picture in place.
+pub fn picture(name: &str) -> (String, String) {
+    (format!("[{name}]"), format!("cid:{}", picture_id(name)))
+}
+
+// Whether the HTML shows the file in place, not as an attachment.
+pub fn shows(html: Option<&str>, name: &str) -> bool {
+    html.is_some_and(|html| html.contains(&format!("\"cid:{}\"", picture_id(name))))
+}
+
 // What a typed link points at: an address gets mailto:, a bare host https://.
 pub fn link_target(typed: &str) -> Option<String> {
     let typed = typed.trim();
@@ -455,6 +477,13 @@ pub fn from_html(html: &str) -> (String, Rich) {
             ("a", false) => style.link = attribute(tag, "href").map(|link| unescape(&link)),
             ("a", true) => style.link = None,
             ("br", _) => text.push('\n'),
+            ("img", false) => {
+                if let Some(src) = attribute(tag, "src").filter(|src| src.starts_with("cid:")) {
+                    let start = text.len();
+                    text.push_str(&format!("[{}]", unescape(&attribute(tag, "alt").unwrap_or_default())));
+                    rich.restyle(start..text.len(), |kept| kept.link = Some(unescape(&src)));
+                }
+            }
             ("div" | "p", true) => line_end(&mut text),
             ("ul", false) => numbers.push(None),
             ("ol", false) => numbers.push(Some(0)),
@@ -586,6 +615,18 @@ mod tests {
         history.keep("", &rich);
         history.edited(&mut rich, "", "bold", None);
         assert!(rich.style_at(0).bold);
+    }
+
+    #[test]
+    fn shows_pictures_in_place() {
+        let (shown, link) = picture("my logo.png");
+        let text = format!("See {shown}");
+        let mut rich = Rich::default();
+        rich.set_link(4..text.len(), Some(link));
+        let html = html_for(&text, &rich).unwrap();
+        assert!(html.contains("<img src=\"cid:my_logo.png\" alt=\"my logo.png\">"), "{html}");
+        assert!(shows(Some(&html), "my logo.png") && !shows(Some(&html), "other.png"));
+        assert_eq!(from_html(&html), (text, rich));
     }
 
     #[test]

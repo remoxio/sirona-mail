@@ -99,8 +99,12 @@ pub fn compose(message: &Outgoing, files: &[NewAttachment]) -> (Vec<u8>, String)
     if message.receipt {
         builder = builder.header("Disposition-Notification-To", address(&message.from));
     }
+    // shortcut: pictures sit beside the files (multipart/mixed), not in multipart/related; the big clients show them.
     for file in files {
-        builder = builder.attachment(file.mime.as_str(), file.name.as_str(), file.data.as_slice());
+        builder = match sm_core::rich::shows(message.html.as_deref(), &file.name) {
+            true => builder.inline(file.mime.as_str(), sm_core::rich::picture_id(&file.name), file.data.as_slice()),
+            false => builder.attachment(file.mime.as_str(), file.name.as_str(), file.data.as_slice()),
+        };
     }
     (builder.write_to_vec().expect("written to memory"), format!("<{id}>"))
 }

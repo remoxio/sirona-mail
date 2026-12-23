@@ -2,6 +2,7 @@
 
 use super::*;
 use std::ops::Range;
+use std::path::PathBuf;
 
 use gpui_kit::component::input::TextDecoration;
 use sm_core::rich::{self, Mark, Style};
@@ -163,6 +164,49 @@ impl Composer {
         });
     }
 
+    fn pick_pictures(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        let options = PathPromptOptions {
+            files: true,
+            directories: false,
+            multiple: true,
+            prompt: Some(t!("composer.format.picture").into()),
+        };
+        let picked = cx.prompt_for_paths(options);
+        cx.spawn_in(window, async move |composer, cx| {
+            if let Ok(Ok(Some(paths))) = picked.await {
+                let _ = composer.update_in(cx, |composer, window, cx| composer.insert_pictures(paths, window, cx));
+            }
+        })
+        .detach();
+    }
+
+    // Each picture is attached and shown in the text as its name, which the HTML turns into the picture.
+    fn insert_pictures(&mut self, paths: Vec<PathBuf>, window: &mut Window, cx: &mut Context<Self>) {
+        let (pictures, others): (Vec<_>, Vec<_>) = paths
+            .into_iter()
+            .partition(|path| mime_guess::from_path(path).first().is_some_and(|kind| kind.type_() == "image"));
+        if let Some(other) = others.first().and_then(|path| path.file_name()) {
+            self.problem = Some(t!("composer.format.picture.not_image", name = other.to_string_lossy()).into());
+        }
+        self.attach(pictures.clone(), cx);
+        let attached: Vec<PathBuf> =
+            pictures.into_iter().filter(|path| self.files.iter().any(|(known, _)| known == path)).collect();
+        let mut at = self.body.read(cx).selected_range();
+        for path in &attached {
+            let name = path.file_name().map(|name| name.to_string_lossy().into_owned()).unwrap_or_default();
+            let (shown, link) = rich::picture(&name);
+            self.edit_body(at.clone(), &shown, window, cx);
+            let range = at.start..at.start + shown.len();
+            self.rich.set_link(range.clone(), Some(link));
+            at = range.end..range.end;
+        }
+        self.show_styles(cx);
+        self.body.update(cx, |body, cx| {
+            body.set_selected_range(at, cx);
+            body.focus(window, cx);
+        });
+    }
+
     pub(super) fn format_bar(&self, cx: &mut Context<Self>) -> impl IntoElement {
         let style = self.current(cx);
         let border = cx.theme().border;
@@ -222,6 +266,14 @@ impl Composer {
                     .selected(style.link.is_some())
                     .tooltip(t!("composer.format.link"))
                     .on_click(cx.listener(|this, _, window, cx| this.start_link(window, cx))),
+            )
+            .child(
+                Button::new("picture")
+                    .ghost()
+                    .xsmall()
+                    .icon(IconName::ImagePlus)
+                    .tooltip(t!("composer.format.picture"))
+                    .on_click(cx.listener(|this, _, window, cx| this.pick_pictures(window, cx))),
             )
             .child(
                 Button::new("plain")

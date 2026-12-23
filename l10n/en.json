@@ -1367,6 +1367,14 @@
     "message": "Numbered list",
     "description": "Composer formatting bar"
   },
+  "composer.format.picture": {
+    "message": "Insert picture",
+    "description": "Composer formatting bar: button and file chooser title for putting a picture into the text"
+  },
+  "composer.format.picture.not_image": {
+    "message": "{name} is not a picture; attach it instead.",
+    "description": "Composer: a file picked as a picture is not an image"
+  },
   "composer.format.strike": {
     "message": "Strikethrough",
     "description": "Composer formatting bar"
