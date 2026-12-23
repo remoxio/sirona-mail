@@ -71,7 +71,7 @@ What other mail, calendar and contacts apps do, and where Sirona Mail stands. Th
 |---|---|---|---|
 | Event details (time, place, people, notes, links) | all | Done | — |
 | Create, edit, delete events | all | Yes, without invited people; also moving to another calendar | P1 |
-| Repeating events and their exceptions | all | Done: every day, weekday, week, month or year, every so many of them, until a day; changed for one event or all; other rules (a count, several weekdays, "second Tuesday") kept as they are, not edited; EWS writes no rules | — |
+| Repeating events and their exceptions | all | Done: every day, weekday, week, month or year, every so many of them, until a day; changed for one event or all; other rules (a count, several weekdays, "second Tuesday") kept as they are, not edited; EWS writes the rule of a new series, keeps an existing series' rule, and writes every n years as every year | — |
 | Drag to create, move and resize | all | Done: on the week grid in quarter hours; all-day events along the all-day row by whole days; not from the all-day row into the hours or back | — |
 | Day, work week, month views | all | Done (Day, Work week, Week, Month in the toolbar; a day number in Month opens that day; kept per account) | P1 |
 | Agenda / list and year views | OL, GM, TB, FX | Done (Agenda: two weeks as a list by day; Year: twelve months, days with events underlined, a click opens the day) | P2 |
@@ -126,7 +126,7 @@ What other mail, calendar and contacts apps do, and where Sirona Mail stands. Th
 |---|---|---|---|
 | IMAP, SMTP, CalDAV, CardDAV | all | Done | — |
 | Microsoft 365 / Outlook.com through Graph | OL, TB | Outlook.com reads mail, calendar and contacts; writes and a Microsoft 365 work account untried | P1 |
-| Exchange on its own server and grommunio (EWS) | OL, TB, EM | Partly (Other account › Exchange: mail, folders, send, drafts and search; calendars and simple events; contacts read-only; Basic sign-in only, no NTLM; no repeating events written, no answering invitations on the server; only tried against a fake server) | P2 |
+| Exchange on its own server and grommunio (EWS) | OL, TB, EM | Partly (Other account › Exchange: mail, folders, send, drafts and search; calendars and simple events; contacts read-only; Basic sign-in only, no NTLM; repeating events written when made, an existing series keeps its rule; no answering invitations on the server; only tried against a fake server) | P2 |
 | JMAP (Fastmail, Stalwart) | few | Yes (Other account › Mail over JMAP: folders, mail, search, import, sending through the server; new mail looked for every 2 minutes; untested on a real server) | P3 |
 | POP3 | OL, TB, AP, EM | Yes (Other account › POP3 instead of IMAP: the Inbox, kept on the server; read and flag marks on this computer; no drafts or Sent copies) | P3 |
 | Several addresses per IMAP account (aliases) | TB, AP, OL, SP, EM | Done (account › More addresses to send from; picked in the composer's From) | P2 |

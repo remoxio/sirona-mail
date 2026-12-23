@@ -4,7 +4,7 @@ use std::time::Duration;
 
 use base64::Engine;
 use base64::engine::general_purpose::STANDARD;
-use chrono::{DateTime, Local, NaiveDate, TimeZone, Utc};
+use chrono::{DateTime, Datelike, Local, NaiveDate, TimeZone, Utc};
 use reqwest::header::{CONTENT_TYPE, WWW_AUTHENTICATE};
 use reqwest::{Client, Response, StatusCode, Url};
 use roxmltree::{Document, Node};
@@ -392,8 +392,58 @@ fn event(calendar: &str, item: Node) -> Option<CalendarEvent> {
     })
 }
 
+// The rule of a new or single event; series read from EWS show Other and keep theirs.
+fn recurrence(event: &CalendarEvent) -> Option<String> {
+    const DAYS: [&str; 7] = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+    const MONTHS: [&str; 12] = [
+        "January",
+        "February",
+        "March",
+        "April",
+        "May",
+        "June",
+        "July",
+        "August",
+        "September",
+        "October",
+        "November",
+        "December",
+    ];
+    let day = Local.timestamp_opt(event.start, 0).earliest()?.date_naive();
+    let every = event.every.max(1);
+    let weekly = |days: &str| {
+        format!(
+            "<t:WeeklyRecurrence><t:Interval>{every}</t:Interval><t:DaysOfWeek>{days}</t:DaysOfWeek></t:WeeklyRecurrence>"
+        )
+    };
+    let pattern = match event.repeat {
+        Repeat::Never | Repeat::Other => return None,
+        Repeat::Daily => format!("<t:DailyRecurrence><t:Interval>{every}</t:Interval></t:DailyRecurrence>"),
+        Repeat::Weekdays => weekly(&DAYS[..5].join(" ")),
+        Repeat::Weekly => weekly(DAYS[day.weekday().num_days_from_monday() as usize]),
+        Repeat::Monthly => format!(
+            "<t:AbsoluteMonthlyRecurrence><t:Interval>{every}</t:Interval><t:DayOfMonth>{}</t:DayOfMonth></t:AbsoluteMonthlyRecurrence>",
+            day.day()
+        ),
+        // shortcut: EWS yearly rules have no interval, so every n years is written as every year.
+        Repeat::Yearly => format!(
+            "<t:AbsoluteYearlyRecurrence><t:DayOfMonth>{}</t:DayOfMonth><t:Month>{}</t:Month></t:AbsoluteYearlyRecurrence>",
+            day.day(),
+            MONTHS[day.month0() as usize]
+        ),
+    };
+    let start = day.format("%Y-%m-%d");
+    let range = match event.until {
+        Some(last) => format!(
+            "<t:EndDateRecurrence><t:StartDate>{start}</t:StartDate><t:EndDate>{}</t:EndDate></t:EndDateRecurrence>",
+            last.format("%Y-%m-%d")
+        ),
+        None => format!("<t:NoEndRecurrence><t:StartDate>{start}</t:StartDate></t:NoEndRecurrence>"),
+    };
+    Some(format!("<t:Recurrence>{pattern}{range}</t:Recurrence>"))
+}
+
 // What differs from `before` (all for a new one), in the schema's order, by field URI.
-// shortcut: Repeat is not written, so new events don't repeat; write a t:Recurrence when people ask.
 fn event_fields(before: Option<&CalendarEvent>, event: &CalendarEvent, times: bool) -> Vec<(&'static str, String)> {
     let before = before.cloned().unwrap_or_default();
     let mut fields = Vec::new();
@@ -442,6 +492,12 @@ fn event_fields(before: Option<&CalendarEvent>, event: &CalendarEvent, times: bo
             })
             .collect();
         fields.push(("calendar:RequiredAttendees", format!("<t:RequiredAttendees>{people}</t:RequiredAttendees>")));
+    }
+    if !before.repeats()
+        && !before.same_rule(event)
+        && let Some(rule) = recurrence(event)
+    {
+        fields.push(("calendar:Recurrence", rule));
     }
     fields
 }
@@ -976,5 +1032,20 @@ mod tests {
         assert_eq!(fields[0].1, "<t:Subject>Plan &amp; do</t:Subject>");
         let new: Vec<&str> = event_fields(None, &after, true).iter().map(|(uri, _)| *uri).collect();
         assert!(new.contains(&"calendar:Start") && new.contains(&"calendar:End"));
+    }
+
+    #[test]
+    fn writes_the_rule_of_a_new_series() {
+        let until = NaiveDate::from_ymd_opt(2027, 3, 1);
+        let event = CalendarEvent { repeat: Repeat::Weekly, every: 2, until, ..CalendarEvent::default() };
+        let rule = recurrence(&event).unwrap();
+        assert!(
+            rule.contains("<t:Interval>2</t:Interval>") && rule.contains("<t:EndDate>2027-03-01</t:EndDate>"),
+            "{rule}"
+        );
+        let fields = event_fields(None, &event, true);
+        assert_eq!(fields.last().map(|(uri, _)| *uri), Some("calendar:Recurrence"));
+        let occurrence = CalendarEvent { repeat: Repeat::Other, ..event.clone() };
+        assert!(event_fields(Some(&occurrence), &event, true).iter().all(|(uri, _)| *uri != "calendar:Recurrence"));
     }
 }
