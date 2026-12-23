@@ -144,7 +144,7 @@ async fn serve(stream: TcpStream, log: Arc<Mutex<Vec<String>>>) {
     let (mut idles, mut idling) = (0, String::new());
     let (mut mover, mut selected, mut modseq) = (false, String::new(), false);
     let (mut stale, mut examined) = (false, 0);
-    let (mut unlisted, mut hangup) = (false, false);
+    let (mut unlisted, mut hangup, mut refusing) = (false, false, false);
     while let Ok(Some(mut line)) = lines.next_line().await {
         while line.ends_with("+}")
             && let Ok(Some(rest)) = lines.next_line().await
@@ -204,6 +204,7 @@ async fn serve(stream: TcpStream, log: Arc<Mutex<Vec<String>>>) {
         examined += usize::from(stale && command == "EXAMINE \"INBOX\"");
         unlisted |= command.starts_with("LOGIN \"unlisted\"");
         hangup |= command.starts_with("LOGIN \"hangup\"");
+        refusing |= command.starts_with("LOGIN \"refusing\"");
         // The server hangs up in the middle of the first fetch.
         let fetches = log.lock().unwrap().iter().filter(|line| line.contains(" FETCH ")).count();
         if hangup && fetches == 1 && command.contains("FETCH ") {
@@ -221,6 +222,7 @@ async fn serve(stream: TcpStream, log: Arc<Mutex<Vec<String>>>) {
                 format!("* 9 EXISTS\r\n* OK [UIDVALIDITY 1] ok\r\n{tag} OK done\r\n")
             }
             // A confused session answers LIST with nothing once.
+            fetch if refusing && fetch.starts_with("FETCH ") => format!("{tag} NO [UNAVAILABLE] try later\r\n"),
             "LIST \"\" *" if unlisted && lists == 1 => format!("{tag} OK done\r\n"),
             "NOOP" | "FETCH 9:* (UID FLAGS)" if stale => format!("{tag} OK done\r\n"),
             // And headers the client can't read: the mail still shows.
@@ -547,6 +549,13 @@ async fn a_hang_up_is_not_taken_for_an_empty_folder() {
     let (mut backend, _) = fake_server_as("hangup").await;
     assert!(matches!(backend.messages("INBOX", 10).await, Err(Error::Offline(_))));
     assert!(!backend.messages("INBOX", 10).await.unwrap().is_empty());
+}
+
+#[tokio::test]
+async fn a_refused_fetch_is_not_taken_for_an_empty_folder() {
+    let (mut backend, _) = fake_server_as("refusing").await;
+    let refused = backend.messages("INBOX", 10).await;
+    assert!(matches!(&refused, Err(Error::Offline(why)) if why.contains("NO [UNAVAILABLE]")), "{refused:?}");
 }
 
 #[tokio::test]

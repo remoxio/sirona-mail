@@ -4,8 +4,8 @@ use std::collections::HashMap;
 use std::fmt::Debug;
 use std::io;
 use std::pin::Pin;
-use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::{Arc, Mutex, PoisonError};
 use std::task::{Context, Poll};
 use std::time::{Duration, Instant};
 
@@ -60,8 +60,7 @@ pub struct ImapBackend {
     smtp: Option<SmtpSettings>,
     password: Option<String>,
     session: Option<ImapSession>,
-    // The session's connection ended unseen.
-    ended: Arc<AtomicBool>,
+    wire: Arc<Wire>,
     // When the session last answered.
     heard: Instant,
     open: Option<(String, bool)>,
@@ -107,12 +106,44 @@ impl async_imap::Authenticator for XOAuth2 {
 }
 
 // A server that takes the connection but never greets or signs in would hang the account.
-// async-imap ends its stream quietly when the server hangs up or an answer breaks, and then every command
-// "succeeds" with nothing; this marks that, so it is taken for the lost connection it is.
+// async-imap ends a FETCH, LIST or SEARCH at the server's last line without reading it, and its stream
+// quietly when the server hangs up: a refusal or a lost connection then looks like an empty answer.
+// The connection is watched here so neither is taken for "nothing there".
+#[derive(Debug, Default)]
+struct Wire {
+    ended: AtomicBool,
+    tail: Mutex<Vec<u8>>,
+}
+
+impl Wire {
+    fn ended(&self) -> bool {
+        self.ended.load(Ordering::Relaxed)
+    }
+
+    // The server's last line, when it turned the command down.
+    fn refusal(&self) -> Option<String> {
+        let tail = self.tail.lock().unwrap_or_else(PoisonError::into_inner);
+        let text = String::from_utf8_lossy(&tail);
+        let line = text.trim_end().rsplit("\r\n").next()?;
+        let mut words = line.split(' ');
+        let tag = words.next()?;
+        (tag != "*" && tag != "+" && matches!(words.next(), Some("NO" | "BAD"))).then(|| line.to_string())
+    }
+
+    fn checked<T>(&self, host: &str, got: async_imap::error::Result<T>) -> Result<T> {
+        let got = got.map_err(lost)?;
+        match self.refusal() {
+            Some(line) => Err(Error::Offline(format!("{host} answered: {line}"))),
+            None if self.ended() => Err(Error::Offline(format!("{host} closed the connection"))),
+            None => Ok(got),
+        }
+    }
+}
+
 #[derive(Debug)]
 struct Watched {
     inner: Box<dyn Stream>,
-    ended: Arc<AtomicBool>,
+    wire: Arc<Wire>,
 }
 
 impl AsyncRead for Watched {
@@ -121,8 +152,13 @@ impl AsyncRead for Watched {
         let read = Pin::new(&mut self.inner).poll_read(cx, buf);
         let empty = room && buf.filled().len() == before;
         if matches!(&read, Poll::Ready(Err(_))) || matches!(&read, Poll::Ready(Ok(())) if empty) {
-            self.ended.store(true, Ordering::Relaxed);
+            self.wire.ended.store(true, Ordering::Relaxed);
         }
+        let mut tail = self.wire.tail.lock().unwrap_or_else(PoisonError::into_inner);
+        tail.extend_from_slice(&buf.filled()[before..]);
+        let over = tail.len().saturating_sub(TAIL);
+        tail.drain(..over);
+        drop(tail);
         read
     }
 }
@@ -141,8 +177,11 @@ impl AsyncWrite for Watched {
     }
 }
 
-async fn connect(settings: &ImapSettings, password: &str, ended: Arc<AtomicBool>) -> Result<ImapSession> {
-    tokio::time::timeout(CONNECT_WAIT, sign_in(settings, password, ended))
+// Enough for a tagged reply line.
+const TAIL: usize = 512;
+
+async fn connect(settings: &ImapSettings, password: &str, wire: Arc<Wire>) -> Result<ImapSession> {
+    tokio::time::timeout(CONNECT_WAIT, sign_in(settings, password, wire))
         .await
         .unwrap_or_else(|_| Err(Error::Offline(format!("{} did not answer", settings.host))))
 }
@@ -163,7 +202,7 @@ pub async fn tls<S: Stream + 'static>(host: &str, plain: S) -> Result<Box<dyn St
     Ok(Box::new(TlsConnector::from(Arc::new(config)).connect(name, plain).await.map_err(other)?))
 }
 
-async fn sign_in(settings: &ImapSettings, password: &str, ended: Arc<AtomicBool>) -> Result<ImapSession> {
+async fn sign_in(settings: &ImapSettings, password: &str, wire: Arc<Wire>) -> Result<ImapSession> {
     let tcp = TcpStream::connect((settings.host.as_str(), settings.port))
         .await
         .map_err(|error| Error::Offline(format!("{}: {error}", settings.host)))?;
@@ -173,7 +212,7 @@ async fn sign_in(settings: &ImapSettings, password: &str, ended: Arc<AtomicBool>
         true => tls(&settings.host, tcp).await?,
         false => Box::new(tcp),
     };
-    let stream: Box<dyn Stream> = Box::new(Watched { inner: stream, ended });
+    let stream: Box<dyn Stream> = Box::new(Watched { inner: stream, wire });
     let mut client = Client::new(stream);
     client
         .read_response()
@@ -587,9 +626,9 @@ fn newest(fetches: &[Fetch]) -> Vec<MessageSummary> {
     messages
 }
 
-async fn fetch_one(session: &mut ImapSession, host: &str, uid: u32, query: &str) -> Result<Fetch> {
+async fn fetch_one(session: &mut ImapSession, wire: &Wire, host: &str, uid: u32, query: &str) -> Result<Fetch> {
     let fetching = async { session.uid_fetch(uid.to_string(), query).await?.try_collect::<Vec<Fetch>>().await };
-    let fetches = timed(|| format!("{host} UID FETCH {uid} {query}"), fetching).await.map_err(lost)?;
+    let fetches = wire.checked(host, timed(|| format!("{host} UID FETCH {uid} {query}"), fetching).await)?;
     fetches.into_iter().find(|fetch| fetch.uid == Some(uid)).ok_or_else(|| other(format!("message {uid} is gone")))
 }
 
@@ -600,7 +639,7 @@ impl ImapBackend {
             smtp: None,
             password: None,
             session: None,
-            ended: Arc::default(),
+            wire: Arc::default(),
             heard: Instant::now(),
             open: None,
             exists: 0,
@@ -624,7 +663,7 @@ impl ImapBackend {
     }
 
     async fn session(&mut self) -> Result<&mut ImapSession> {
-        if self.ended.load(Ordering::Relaxed) {
+        if self.wire.ended() {
             self.session = None;
             self.open = None;
         }
@@ -638,8 +677,9 @@ impl ImapBackend {
         if self.session.is_none() {
             let password = self.password.as_deref().ok_or(Error::Auth(None))?;
             let host = &self.settings.host;
-            self.ended = Arc::default();
-            let signing_in = connect(&self.settings, password, self.ended.clone());
+            self.wire.ended.store(false, Ordering::Relaxed);
+            self.wire.tail.lock().unwrap_or_else(PoisonError::into_inner).clear();
+            let signing_in = connect(&self.settings, password, self.wire.clone());
             self.session = Some(timed(|| format!("{host} sign-in"), signing_in).await?);
         }
         Ok(self.session.as_mut().expect("connected above"))
@@ -658,12 +698,13 @@ impl ImapBackend {
     }
 
     async fn names(&mut self) -> Result<Vec<Folder>> {
+        let wire = self.wire.clone();
         let icloud = self.settings.host.ends_with("mail.me.com");
         let gmail = self.gmail();
         let host = self.settings.host.clone();
         let session = self.session().await?;
         let listing = async { session.list(Some(""), Some("*")).await?.try_collect::<Vec<Name>>().await };
-        let names = timed(|| format!("{host} LIST"), listing).await.map_err(lost)?;
+        let names = wire.checked(&host, timed(|| format!("{host} LIST"), listing).await)?;
         let names: Vec<&Name> = names.iter().filter(|name| !(icloud && name.name() == "Notes")).collect();
         // Count only what Gmail's web UI counts; big labels are slow.
         let counted = |name: &Name| !gmail || matches!(role(name), None | Some(Inbox | Drafts | Junk));
@@ -743,6 +784,7 @@ impl ImapBackend {
     }
 
     async fn listing(&mut self, folder: &str, limit: u32) -> Result<Vec<MessageSummary>> {
+        let wire = self.wire.clone();
         let host = self.settings.host.clone();
         let before = self.exists;
         let (mut exists, mut calm) = match self.open.as_ref().is_some_and(|(open, _)| open == folder) {
@@ -781,7 +823,8 @@ impl ImapBackend {
             Some(since) => {
                 let query = format!("(UID FLAGS) (CHANGEDSINCE {since})");
                 let fetching = async { session.uid_fetch("1:*", &query).await?.try_collect::<Vec<Fetch>>().await };
-                let changes = timed(|| format!("{host} UID FETCH changed since"), fetching).await.map_err(lost)?;
+                let changes =
+                    wire.checked(&host, timed(|| format!("{host} UID FETCH changed since"), fetching).await)?;
                 seen = Some(changes.iter().filter_map(|fetch| fetch.modseq).max().unwrap_or(since).max(since));
                 let (changed, _) = refreshed(&known, &changes);
                 let mut known = known;
@@ -792,16 +835,15 @@ impl ImapBackend {
                 let query = if condstore { "(UID FLAGS MODSEQ)" } else { "(UID FLAGS)" };
                 let fetching =
                     async { session.fetch(format!("{first}:*"), query).await?.try_collect::<Vec<Fetch>>().await };
-                let flags =
-                    timed(|| format!("{host} FETCH {} flags", exists - first + 1), fetching).await.map_err(lost)?;
+                let flags = timed(|| format!("{host} FETCH {} flags", exists - first + 1), fetching).await;
+                let flags = wire.checked(&host, flags)?;
                 seen = flags.iter().filter_map(|fetch| fetch.modseq).max();
                 let (mut messages, missing) = refreshed(&known, &flags);
                 if !missing.is_empty() {
                     let set = missing.iter().map(u32::to_string).collect::<Vec<_>>().join(",");
                     let fetching = async { session.uid_fetch(&set, SUMMARY).await?.try_collect::<Vec<Fetch>>().await };
-                    let fetches = timed(|| format!("{host} UID FETCH {} headers", missing.len()), fetching)
-                        .await
-                        .map_err(lost)?;
+                    let fetches = timed(|| format!("{host} UID FETCH {} headers", missing.len()), fetching).await;
+                    let fetches = wire.checked(&host, fetches)?;
                     messages.extend(fetches.iter().filter_map(summary));
                 }
                 messages
@@ -888,6 +930,7 @@ impl ImapBackend {
     }
 
     async fn erase(&mut self, folder: &str, set: &str) -> Result<()> {
+        let wire = self.wire.clone();
         let (host, (_, uidplus)) = (self.settings.host.clone(), self.moves().await?);
         self.store(folder, set, "+FLAGS.SILENT (\\Deleted)").await?;
         // Without UIDPLUS, EXPUNGE takes every deleted message: keep others' out of it meanwhile.
@@ -896,7 +939,7 @@ impl ImapBackend {
             false => {
                 let session = self.open_folder(folder, true).await?;
                 let searching = session.uid_search(format!("DELETED NOT UID {set}"));
-                let found = timed(|| format!("{host} UID SEARCH DELETED"), searching).await.map_err(lost)?;
+                let found = wire.checked(&host, timed(|| format!("{host} UID SEARCH DELETED"), searching).await)?;
                 found.iter().map(u32::to_string).collect::<Vec<_>>().join(",")
             }
         };
@@ -920,6 +963,7 @@ impl ImapBackend {
     }
 
     async fn reshape(&mut self, change: &FolderChange) -> Result<()> {
+        let wire = self.wire.clone();
         self.folders = None;
         if let FolderChange::Empty { id } = change {
             self.open_folder(id, true).await?;
@@ -933,7 +977,7 @@ impl ImapBackend {
         let session = self.session().await?;
         // LIST "" "" tells the hierarchy delimiter.
         let root = async { session.list(Some(""), Some("\"\"")).await?.try_collect::<Vec<Name>>().await };
-        let root = timed(|| format!("{host} LIST delimiter"), root).await.map_err(lost)?;
+        let root = wire.checked(&host, timed(|| format!("{host} LIST delimiter"), root).await)?;
         let delimiter = root.first().and_then(|name| name.delimiter()).unwrap_or("/").to_string();
         let named = |name: &str| match name.contains(delimiter.as_str()) || name.trim().is_empty() {
             true => Err(other(format!("A folder's name can't be empty or have {delimiter} in it."))),
@@ -964,7 +1008,7 @@ impl ImapBackend {
                 let pattern = format!("{id}{delimiter}*");
                 let inside =
                     async { session.list(Some(""), Some(&quote(&pattern))).await?.try_collect::<Vec<Name>>().await };
-                let inside = timed(|| format!("{host} LIST {pattern}"), inside).await.map_err(lost)?;
+                let inside = wire.checked(&host, timed(|| format!("{host} LIST {pattern}"), inside).await)?;
                 let mut ids: Vec<String> = inside.iter().map(|name| name.name().to_string()).collect();
                 // Deepest first; servers refuse a folder that still has folders.
                 ids.sort_by_key(|id| std::cmp::Reverse(id.len()));
@@ -992,11 +1036,12 @@ impl ImapBackend {
     }
 
     async fn find(&mut self, folder: &str, query: &str, limit: u32) -> Result<Vec<MessageSummary>> {
+        let wire = self.wire.clone();
         let host = self.settings.host.clone();
         let criteria = if self.gmail() { gmail_criteria(query) } else { criteria(query) };
         let session = self.open_folder(folder, false).await?;
         let searching = timed(|| format!("{host} UID SEARCH"), session.uid_search(criteria));
-        let mut uids: Vec<u32> = searching.await.map_err(lost)?.into_iter().collect();
+        let mut uids: Vec<u32> = wire.checked(&host, searching.await)?.into_iter().collect();
         uids.sort_unstable_by(|a, b| b.cmp(a));
         uids.truncate(limit as usize);
         if uids.is_empty() {
@@ -1004,17 +1049,19 @@ impl ImapBackend {
         }
         let set: Vec<String> = uids.iter().map(u32::to_string).collect();
         let fetching = async { session.uid_fetch(set.join(","), SUMMARY).await?.try_collect::<Vec<Fetch>>().await };
-        let fetches = timed(|| format!("{host} UID FETCH {} headers", set.len()), fetching).await.map_err(lost)?;
+        let fetches =
+            wire.checked(&host, timed(|| format!("{host} UID FETCH {} headers", set.len()), fetching).await)?;
         Ok(newest(&fetches))
     }
 
     async fn text(&mut self, folder: &str, uid: u32) -> Result<MessageBody> {
+        let wire = self.wire.clone();
         let host = self.settings.host.clone();
         let session = self.open_folder(folder, false).await?;
-        let structure = fetch_one(session, &host, uid, "BODYSTRUCTURE").await?;
+        let structure = fetch_one(session, &wire, &host, uid, "BODYSTRUCTURE").await?;
         let (text, leaves) = match structure.bodystructure().map(plan).unwrap_or(Plan::Whole) {
             Plan::Whole => {
-                return read(fetch_one(session, &host, uid, "BODY.PEEK[]").await?.body().unwrap_or_default());
+                return read(fetch_one(session, &wire, &host, uid, "BODY.PEEK[]").await?.body().unwrap_or_default());
             }
             Plan::Parts(text, leaves) => (text, leaves),
         };
@@ -1030,7 +1077,7 @@ impl ImapBackend {
             }
             query.push(format!("BODY.PEEK[{}.MIME]", dotted(&leaf.path)));
         }
-        let fetch = fetch_one(session, &host, uid, &format!("({})", query.join(" "))).await?;
+        let fetch = fetch_one(session, &wire, &host, uid, &format!("({})", query.join(" "))).await?;
         let section = |path: &[u32], mime: bool| {
             fetch.section(&SectionPath::Part(path.to_vec(), mime.then_some(MessageSection::Mime))).unwrap_or_default()
         };
@@ -1077,21 +1124,25 @@ impl ImapBackend {
     }
 
     async fn source(&mut self, folder: &str, uid: u32) -> Result<Vec<u8>> {
+        let wire = self.wire.clone();
         let host = self.settings.host.clone();
         let session = self.open_folder(folder, false).await?;
-        Ok(fetch_one(session, &host, uid, "BODY.PEEK[]").await?.body().unwrap_or_default().to_vec())
+        Ok(fetch_one(session, &wire, &host, uid, "BODY.PEEK[]").await?.body().unwrap_or_default().to_vec())
     }
 
     async fn part(&mut self, folder: &str, uid: u32, path: Vec<u32>) -> Result<Vec<u8>> {
+        let wire = self.wire.clone();
         let (part, host) = (dotted(&path), self.settings.host.clone());
         let session = self.open_folder(folder, false).await?;
-        let fetch = fetch_one(session, &host, uid, &format!("(BODY.PEEK[{part}.MIME] BODY.PEEK[{part}])")).await?;
+        let fetch =
+            fetch_one(session, &wire, &host, uid, &format!("(BODY.PEEK[{part}.MIME] BODY.PEEK[{part}])")).await?;
         let header = fetch.section(&SectionPath::Part(path.clone(), Some(MessageSection::Mime))).unwrap_or_default();
         let data = fetch.section(&SectionPath::Part(path, None)).ok_or_else(|| other("the attachment is gone"))?;
         decoded(header, data).ok_or_else(|| other("the attachment could not be decoded"))
     }
 
     async fn keep_draft(&mut self, message: &Outgoing, files: &[NewAttachment]) -> Result<String> {
+        let wire = self.wire.clone();
         let (drafts, host) = (self.with_role(FolderRole::Drafts).await?, self.settings.host.clone());
         let (mime, id) = sm_smtp::compose(message, files);
         let session = self.open_folder(&drafts, false).await?;
@@ -1101,7 +1152,7 @@ impl ImapBackend {
         self.open = None;
         let session = self.open_folder(&drafts, false).await?;
         let searching = session.uid_search(format!("HEADER Message-ID \"{id}\""));
-        let found = timed(|| format!("{host} UID SEARCH Message-ID"), searching).await.map_err(lost)?;
+        let found = wire.checked(&host, timed(|| format!("{host} UID SEARCH Message-ID"), searching).await)?;
         let saved = found.into_iter().max().ok_or_else(|| other("the draft was saved but could not be found"))?;
         if let Some(old) = message.draft.as_deref().and_then(|old| uid(old).ok()) {
             self.erase(&drafts, &old.to_string()).await?;
@@ -1110,12 +1161,13 @@ impl ImapBackend {
     }
 
     async fn keep_sent(&mut self, mime: &[u8], id: &str) -> Result<()> {
+        let wire = self.wire.clone();
         let sent = self.with_role(FolderRole::Sent).await?;
         let host = self.settings.host.clone();
         let session = self.open_folder(&sent, false).await?;
         // Skip if the server already filed it (Gmail, maybe iCloud).
         let searching = session.uid_search(format!("HEADER Message-ID \"{id}\""));
-        let found = timed(|| format!("{host} UID SEARCH Message-ID"), searching).await.map_err(lost)?;
+        let found = wire.checked(&host, timed(|| format!("{host} UID SEARCH Message-ID"), searching).await)?;
         if found.is_empty() {
             let appending = session.append(&sent, Some("(\\Seen)"), None, mime);
             timed(|| format!("{host} APPEND {} bytes", mime.len()), appending).await.map_err(lost)?;
@@ -1156,7 +1208,7 @@ impl ImapBackend {
 
     fn after<T>(&mut self, result: Result<T>) -> Result<T> {
         let result = match result {
-            Ok(_) if self.ended.load(Ordering::Relaxed) => {
+            Ok(_) if self.wire.ended() => {
                 eprintln!("IMAP {}: the connection ended under a command", self.settings.host);
                 Err(Error::Offline(format!("{} closed the connection", self.settings.host)))
             }
