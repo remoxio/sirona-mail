@@ -50,7 +50,8 @@ pub struct DavBackend {
     password: Option<String>,
     client: std::result::Result<Client, String>,
     home: Option<Url>,
-    invitation: Option<String>,
+    // Invitations, updates and cancellations for the app to mail, in order.
+    invitation: Vec<String>,
 }
 
 fn xml(root: &str, inner: &str) -> String {
@@ -318,6 +319,31 @@ pub fn cancel_text(mut ical: ICalendar) -> String {
     let method = entry(ICalendarProperty::Method, Vec::new(), ICalendarValue::Method(ICalendarMethod::Cancel));
     replace(&mut ical.components[0], &[ICalendarProperty::Method], [method]);
     ical.to_string()
+}
+
+// Those the organizer took off hear that the event is off for them.
+fn dropped_cancel(ical: &ICalendar, before: &CalendarEvent, event: &CalendarEvent) -> Option<String> {
+    let kept = |mailbox: &Mailbox| {
+        event.attendees.iter().any(|attendee| attendee.mailbox.address.eq_ignore_ascii_case(&mailbox.address))
+    };
+    let dropped: Vec<&Mailbox> =
+        before.attendees.iter().map(|attendee| &attendee.mailbox).filter(|m| !kept(m)).collect();
+    if dropped.is_empty() {
+        return None;
+    }
+    let mut ical = ical.clone();
+    for at in events(&ical).collect::<Vec<_>>() {
+        let lines = dropped.iter().map(|mailbox| {
+            let params = (!mailbox.name.is_empty()).then(|| ICalendarParameter::cn(mailbox.name.clone()));
+            entry(
+                ICalendarProperty::Attendee,
+                params.into_iter().collect(),
+                format!("mailto:{}", mailbox.address).into(),
+            )
+        });
+        replace(&mut ical.components[at], &[ICalendarProperty::Attendee], lines);
+    }
+    Some(cancel_text(ical))
 }
 
 // The invitation as kept in my calendar: my answer in it, without the mail's METHOD.
@@ -1350,7 +1376,7 @@ impl DavBackend {
             .timeout(Duration::from_secs(60))
             .build()
             .map_err(|error| error.to_string());
-        Self { settings, password: None, client, home: None, invitation: None }
+        Self { settings, password: None, client, home: None, invitation: Vec::new() }
     }
 
     pub fn set_secret(&mut self, secret: String) {
@@ -1845,7 +1871,7 @@ impl CalendarBackend for DavBackend {
             let url = in_calendar(&event.calendar, &format!("{uid}.ics"))?;
             self.send("PUT", url, &new, ical.to_string()).await?;
             if !event.attendees.is_empty() && !self.schedules().await {
-                self.invitation = Some(request_text(ical));
+                self.invitation = vec![request_text(ical)];
             }
             return Ok(());
         };
@@ -1855,11 +1881,12 @@ impl CalendarBackend for DavBackend {
         change(&mut ical, Some(before), event, series || moved, zone.as_deref())?;
         // The app mails it only when the account organizes the event.
         let update = (!event.attendees.is_empty()).then(|| request_text(ical.clone()));
+        let dropped = dropped_cancel(&ical, before, event);
         if !moved {
             let headers: Vec<_> = [(CONTENT_TYPE, ICS)].into_iter().chain(matching(before)).collect();
             self.send("PUT", url, &headers, ical.to_string()).await?;
-            if update.is_some() && !self.schedules().await {
-                self.invitation = update;
+            if (update.is_some() || dropped.is_some()) && !self.schedules().await {
+                self.invitation = update.into_iter().chain(dropped).collect();
             }
             return Ok(());
         }
@@ -1882,7 +1909,7 @@ impl CalendarBackend for DavBackend {
         if series || !event.repeats() {
             let cancel = if invited { self.read(url.clone()).await.ok().map(cancel_text) } else { None };
             self.send("DELETE", url, &headers, String::new()).await?;
-            self.invitation = cancel;
+            self.invitation = cancel.into_iter().collect();
             return Ok(());
         }
         let mut ical = self.read(url.clone()).await?;
@@ -1890,7 +1917,7 @@ impl CalendarBackend for DavBackend {
         headers.push((CONTENT_TYPE, ICS));
         self.send("PUT", url, &headers, ical.to_string()).await?;
         // The people get the series again without that day, as an update.
-        self.invitation = invited.then(|| request_text(ical));
+        self.invitation = invited.then(|| request_text(ical)).into_iter().collect();
         Ok(())
     }
 
@@ -1920,7 +1947,7 @@ impl CalendarBackend for DavBackend {
     }
 
     fn take_invitation(&mut self) -> Option<String> {
-        self.invitation.take()
+        (!self.invitation.is_empty()).then(|| self.invitation.remove(0))
     }
 
     async fn free_busy(&mut self, me: &Mailbox, addresses: &[String], start: i64, end: i64) -> Result<Vec<Busy>> {
@@ -2563,6 +2590,32 @@ SUMMARY:Daily\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n";
         let text = written(daily, |ical| skip(ical, starts[1]).unwrap());
         assert!(text.contains("EXDATE:20261202T090000Z"), "{text}");
         assert_eq!(occurrences("home", "/d.ics", "", &text, 0, i64::MAX).len(), 1);
+    }
+
+    #[test]
+    fn tells_those_taken_off_the_event_is_off_for_them() {
+        let person = |address: &str| Attendee {
+            mailbox: Mailbox { name: String::new(), address: address.into() },
+            reply: Reply::Waiting,
+        };
+        let start = utc("2027-01-15T09:00:00+01:00");
+        let me = Mailbox { name: String::new(), address: "me@x.com".into() };
+        let before = CalendarEvent {
+            title: "Plan".into(),
+            start,
+            end: start + 3600,
+            organizer: Some(me),
+            attendees: vec![person("ada@x.com"), person("bob@y.com")],
+            ..Default::default()
+        };
+        let after = CalendarEvent { attendees: vec![person("ada@x.com")], ..before.clone() };
+        let mut ical = new_calendar("plan").unwrap();
+        change(&mut ical, None, &before, false, None).unwrap();
+        change(&mut ical, Some(&before), &after, false, None).unwrap();
+        let cancel = dropped_cancel(&ical, &before, &after).unwrap();
+        assert!(cancel.contains("METHOD:CANCEL") && cancel.contains("ATTENDEE:mailto:bob@y.com"), "{cancel}");
+        assert!(!cancel.contains("ada@x.com"), "{cancel}");
+        assert_eq!(dropped_cancel(&ical, &after, &after), None);
     }
 
     #[test]

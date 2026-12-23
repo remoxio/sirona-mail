@@ -94,7 +94,11 @@ impl MailWindow {
                     self.load(true);
                 }
             }
-            Event::Invite(text) => self.invite(account, text, window, cx),
+            Event::Invite(texts) => {
+                for text in texts {
+                    self.invite(account, text, window, cx);
+                }
+            }
             Event::Tasks(loaded) => self.tasks_loaded(account, loaded),
             Event::Directory(query, found) => self.directory_found(account, query, found, cx),
             Event::FreeBusy(found) => {

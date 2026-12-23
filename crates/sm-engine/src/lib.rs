@@ -171,7 +171,7 @@ pub enum Event {
     CalendarFile(Result<String, String>),
     ContactsFile(Result<String, String>),
     // Saved; the invitation in it is for the app to mail, as the server will not.
-    Invite(String),
+    Invite(Vec<String>),
     Tasks(Result<sm_core::Tasks, String>),
     TaskChanged(Result<(), String>),
     FreeBusy(Result<Vec<sm_core::Busy>, String>),
@@ -1044,17 +1044,13 @@ impl<B: CalendarBackend + 'static> Worker for Calendars<B> {
             }
             Command::SaveEvent(before, event, series) => {
                 self.0.save_event(before.as_ref(), &event, series).await?;
-                Ok(match self.0.take_invitation() {
-                    Some(text) => Event::Invite(text),
-                    None => Event::EventChanged(Ok(())),
-                })
+                let texts: Vec<String> = std::iter::from_fn(|| self.0.take_invitation()).collect();
+                Ok(if texts.is_empty() { Event::EventChanged(Ok(())) } else { Event::Invite(texts) })
             }
             Command::DeleteEvent(event, series) => {
                 self.0.delete_event(&event, series).await?;
-                Ok(match self.0.take_invitation() {
-                    Some(text) => Event::Invite(text),
-                    None => Event::EventChanged(Ok(())),
-                })
+                let texts: Vec<String> = std::iter::from_fn(|| self.0.take_invitation()).collect();
+                Ok(if texts.is_empty() { Event::EventChanged(Ok(())) } else { Event::Invite(texts) })
             }
             Command::SaveCalendar(before, calendar) => {
                 self.0.save_calendar(before.as_ref(), &calendar).await?;
