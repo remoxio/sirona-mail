@@ -432,6 +432,23 @@ fn task_fields(before: Option<&Task>, task: &Task) -> Vec<(&'static str, Option<
 }
 
 // The rule of a new or single event; series read from EWS show Other and keep theirs.
+// Exchange finds a meeting by its clean global object ID: Outlook's UIDs are one, others' are wrapped in one.
+fn clean_goid(uid: &str) -> Vec<u8> {
+    const HEADER: [u8; 16] = [4, 0, 0, 0, 0x82, 0, 0xE0, 0, 0x74, 0xC5, 0xB7, 0x10, 0x1A, 0x82, 0xE0, 0x08];
+    let hex: Option<Vec<u8>> = uid
+        .len()
+        .is_multiple_of(2)
+        .then(|| (0..uid.len()).step_by(2).map(|at| u8::from_str_radix(uid.get(at..at + 2)?, 16).ok()).collect())
+        .flatten();
+    if let Some(mut bytes) = hex.filter(|bytes| bytes.len() >= 40 && bytes[..16] == HEADER) {
+        // Its instance date is left out.
+        bytes[16..20].fill(0);
+        return bytes;
+    }
+    let data = [b"vCal-Uid".as_slice(), &[1, 0, 0, 0], uid.as_bytes(), &[0]].concat();
+    [&HEADER[..], &[0; 20], &(data.len() as u32).to_le_bytes(), &data].concat()
+}
+
 fn recurrence(event: &CalendarEvent) -> Option<String> {
     const DAYS: [&str; 7] = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
     const MONTHS: [&str; 12] = [
@@ -1002,10 +1019,30 @@ impl CalendarBackend for EwsBackend {
         self.delete_items(&item(&task.id, ""), "MoveToDeletedItems").await
     }
 
-    // shortcut: the app mails the answer; Exchange already put the invitation in the calendar as tentative.
-    // AcceptItem / DeclineItem on the meeting request would also set the answer there.
-    async fn answer_invitation(&mut self, _: &str, _: Option<Reply>, _: &Mailbox) -> Result<bool> {
-        Ok(true)
+    // Exchange put the invitation in the calendar; answering there tells the organizer.
+    async fn answer_invitation(&mut self, invitation: &str, answer: Option<Reply>, _: &Mailbox) -> Result<bool> {
+        let uid = sm_core::ics_uid(invitation).ok_or_else(|| other("the invitation could not be read"))?;
+        let goid = STANDARD.encode(clean_goid(&uid));
+        let body = format!(
+            r#"<m:FindItem Traversal="Shallow"><m:ItemShape><t:BaseShape>IdOnly</t:BaseShape></m:ItemShape><m:Restriction><t:IsEqualTo><t:ExtendedFieldURI PropertySetId="6ED8DA90-450B-101B-98DA-00AA003F1305" PropertyId="35" PropertyType="Binary"/><t:FieldURIOrConstant><t:Constant Value="{goid}"/></t:FieldURIOrConstant></t:IsEqualTo></m:Restriction><m:ParentFolderIds>{}</m:ParentFolderIds></m:FindItem>"#,
+            distinguished("calendar")
+        );
+        let text = self.call("FindItem", &body).await?;
+        // Not in the calendar: the app mails the answer.
+        let Some((id, version)) = listed(&parse(&text)?).find_map(item_id) else { return Ok(answer.is_some()) };
+        let response = match answer {
+            None => return self.delete_items(&item(&id, ""), "MoveToDeletedItems").await.map(|_| false),
+            Some(Reply::Accepted) => "AcceptItem",
+            Some(Reply::Tentative) => "TentativelyAcceptItem",
+            Some(Reply::Declined | Reply::Waiting) => "DeclineItem",
+        };
+        let reference = format!(
+            r#"<t:{response}><t:ReferenceItemId Id="{}" ChangeKey="{}"/></t:{response}>"#,
+            escape(&id),
+            escape(&version)
+        );
+        self.create(r#"MessageDisposition="SendAndSaveCopy""#, &distinguished("sentitems"), &reference).await?;
+        Ok(false)
     }
 }
 
@@ -1140,6 +1177,16 @@ mod tests {
         let new: Vec<&str> =
             task_fields(None, &Task { title: "New".into(), ..Task::default() }).iter().map(|(uri, _)| *uri).collect();
         assert_eq!(new, ["item:Subject", "task:Status"]);
+    }
+
+    #[test]
+    fn finds_a_meeting_by_its_uid() {
+        let outlook = "040000008200E00074C5B7101A82E00807EA0C0F1234567800000000000000000000000000000000";
+        let clean = clean_goid(outlook);
+        assert_eq!((clean.len(), &clean[16..20]), (40, &[0, 0, 0, 0][..]));
+        let other = clean_goid("abc@example.com");
+        assert_eq!(&other[36..40], &28u32.to_le_bytes());
+        assert!(other.ends_with(b"vCal-Uid\x01\0\0\0abc@example.com\0"));
     }
 
     #[test]

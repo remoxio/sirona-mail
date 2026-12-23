@@ -110,7 +110,7 @@ fn answer(body: &str) -> String {
         get_folder()
     } else if body.contains("<m:FindFolder") {
         find_folder()
-    } else if body.contains("<m:CalendarView") {
+    } else if body.contains("<m:CalendarView") || body.contains(r#"PropertyId="35""#) {
         found_items(r#"<t:CalendarItem><t:ItemId Id="e1" ChangeKey="DwAA"/></t:CalendarItem>"#)
     } else if body.contains("<m:FindItem") && body.contains(r#"Id="contacts""#) {
         found_items(contact)
@@ -261,6 +261,19 @@ async fn reads_the_calendar_and_contacts() {
     assert!(update.contains(
         r#"<t:FieldURI FieldURI="item:Subject"/><t:CalendarItem><t:Subject>Review &lt;final&gt;</t:Subject>"#
     ));
+}
+
+#[tokio::test]
+async fn answers_an_invitation_in_the_calendar() {
+    let (base, log) = fake_server().await;
+    let mut backend = backend(&base, "/EWS/Exchange.asmx");
+    let invitation =
+        "BEGIN:VCALENDAR\r\nMETHOD:REQUEST\r\nBEGIN:VEVENT\r\nUID:abc@example.com\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n";
+    let me = Mailbox { name: String::new(), address: "me@example.com".into() };
+    assert!(!backend.answer_invitation(invitation, Some(Reply::Tentative), &me).await.unwrap());
+    let log = log.lock().unwrap();
+    let sent = log.iter().find(|body| body.contains("<m:CreateItem")).unwrap();
+    assert!(sent.contains(r#"<t:TentativelyAcceptItem><t:ReferenceItemId Id="e1" ChangeKey="DwAA"/>"#), "{sent}");
 }
 
 #[tokio::test]
