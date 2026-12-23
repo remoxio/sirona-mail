@@ -347,6 +347,10 @@
     "description": "File chooser's confirm button",
     "message": "Use"
   },
+  "account.lookup.exchange": {
+    "description": "source says where this was found",
+    "message": "{domain} runs Exchange ({source}): its address and your sign-in name are filled in."
+  },
   "account.lookup.found": {
     "description": "The servers were filled in; Next is the button",
     "message": "Found in {source}. Check them, then Next."

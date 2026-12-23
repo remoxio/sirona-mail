@@ -14,6 +14,8 @@ pub enum Found {
     Google,
     Microsoft,
     Servers { imap: ImapSettings, smtp: Option<SmtpSettings>, caldav: Option<String>, carddav: Option<String> },
+    // Exchange Web Services' address.
+    Exchange(String),
 }
 
 // Thunderbird's order: the domain's own file, its ISPDB entry, then its mail servers' domain.
@@ -34,6 +36,13 @@ pub async fn find(address: &str) -> Option<(Found, &'static str)> {
     }
     if let Some(found) = fetch(format!("{ISPDB}{domain}"), &[]).await {
         return Some((found, "Thunderbird's provider database"));
+    }
+    // Exchange's Autodiscover v2 answers without a sign-in.
+    let discover = format!("https://autodiscover.{domain}/autodiscover/autodiscover.json/v1.0/{address}");
+    if let Ok(reply) = client.get(discover).query(&[("Protocol", "EWS")]).send().await
+        && let Some(found) = reply.text().await.ok().as_deref().and_then(exchange)
+    {
+        return Some((found, "Exchange Autodiscover"));
     }
     let resolver = Resolver::builder_tokio().ok()?.build().ok()?;
     let lookup = tokio::time::timeout(WAIT, resolver.mx_lookup(domain.as_str())).await.ok()?.ok()?;
@@ -123,9 +132,27 @@ fn parse(xml: &str, address: &str) -> Option<Found> {
     Some(Found::Servers { imap, smtp, caldav, carddav })
 }
 
+fn exchange(json: &str) -> Option<Found> {
+    let reply: serde_json::Value = serde_json::from_str(json).ok()?;
+    let url = reply["Url"].as_str().filter(|url| url.starts_with("https://"))?;
+    match url.starts_with("https://outlook.office365.com/") {
+        true => Some(Found::Microsoft),
+        false => Some(Found::Exchange(url.to_string())),
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn reads_exchanges_autodiscover_answer() {
+        let own = r#"{"Protocol":"EWS","Url":"https://mail.example.com/EWS/Exchange.asmx"}"#;
+        assert_eq!(exchange(own), Some(Found::Exchange("https://mail.example.com/EWS/Exchange.asmx".into())));
+        let online = r#"{"Protocol":"EWS","Url":"https://outlook.office365.com/EWS/Exchange.asmx"}"#;
+        assert_eq!(exchange(online), Some(Found::Microsoft));
+        assert_eq!(exchange(r#"{"ErrorCode":"InvalidUser"}"#), None);
+    }
 
     #[test]
     fn fills_in_migadus_calendar_and_contacts_server() {

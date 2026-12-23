@@ -260,6 +260,9 @@
   "account.icon.use": {
     "message": "Használat"
   },
+  "account.lookup.exchange": {
+    "message": "A(z) {domain} Exchange-et használ ({source}): a címe és a bejelentkezési neve ki van töltve."
+  },
   "account.lookup.found": {
     "message": "Forrás: {source}. Ellenőrizd őket, aztán Tovább."
   },

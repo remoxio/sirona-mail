@@ -747,6 +747,16 @@ impl AccountDialog {
                 self.pick_kind(Kind::Outlook, window, cx);
                 t!("account.lookup.microsoft", domain = domain, source = source)
             }
+            Some((Found::Exchange(url), source)) => {
+                self.incoming = Incoming::Ews;
+                for (field, value) in [
+                    (Field::Imap, url),
+                    (Field::Username, self.input(Field::Address).read(cx).value().trim().to_string()),
+                ] {
+                    self.input(field).update(cx, |input, cx| input.set_value(value, window, cx));
+                }
+                t!("account.lookup.exchange", domain = domain, source = source)
+            }
             Some((Found::Servers { imap, smtp, caldav, carddav }, source)) => {
                 let mut put = |field: Field, value: String| {
                     self.input(field).update(cx, |input, cx| input.set_value(value, window, cx));
