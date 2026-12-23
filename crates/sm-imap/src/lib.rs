@@ -660,13 +660,16 @@ impl ImapBackend {
 
     async fn latest(&mut self, folder: &str, limit: u32) -> Result<Vec<MessageSummary>> {
         let host = self.settings.host.clone();
-        let exists = match self.open.as_ref().is_some_and(|(open, _)| open == folder) {
+        let mut exists = match self.open.as_ref().is_some_and(|(open, _)| open == folder) {
             true => self.noop(folder).await?,
-            false => {
-                self.open_folder(folder, false).await?;
-                self.exists
-            }
+            false => 0,
         };
+        // A kept count of 0 would empty the list: ask the server.
+        if exists == 0 {
+            self.open = None;
+            self.open_folder(folder, false).await?;
+            exists = self.exists;
+        }
         if exists == 0 || limit == 0 {
             return Ok(Vec::new());
         }
