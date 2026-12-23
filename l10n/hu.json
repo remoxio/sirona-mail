@@ -1133,6 +1133,9 @@
   "contacts.delete.title": {
     "message": "Törlöd ezt a névjegyet: {name}?"
   },
+  "contacts.directory": {
+    "message": "Címtár"
+  },
   "contacts.edit": {
     "message": "Szerkesztés"
   },

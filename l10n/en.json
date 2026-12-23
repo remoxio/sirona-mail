@@ -1511,6 +1511,10 @@
     "description": "Question title",
     "message": "Delete {name}?"
   },
+  "contacts.directory": {
+    "description": "Heading above people found in the company directory",
+    "message": "Directory"
+  },
   "contacts.edit": {
     "description": "Button tooltip",
     "message": "Edit"

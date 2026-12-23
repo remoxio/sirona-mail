@@ -10,6 +10,12 @@ impl MailWindow {
                 let _ = this.update(cx, |this, cx| this.search_mail(cx));
             }));
         }
+        if index == 2 {
+            self.typing = Some(cx.spawn(async move |this, cx| {
+                cx.background_executor().timer(std::time::Duration::from_millis(400)).await;
+                let _ = this.update(cx, |this, cx| this.ask_directory(&this.query[2].clone(), cx));
+            }));
+        }
         self.load(false);
         cx.notify();
     }

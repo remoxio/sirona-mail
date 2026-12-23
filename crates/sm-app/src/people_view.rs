@@ -84,6 +84,19 @@ impl MailWindow {
             }
             lines.push(Line::Contact(index));
         }
+        // The directory's people not already among the contacts, under their own heading.
+        let query = self.query[2].trim();
+        if query.chars().count() >= 3 && self.directory.query == query {
+            let known = |email: &String| {
+                contacts.iter().any(|contact| contact.emails.iter().any(|own| own.eq_ignore_ascii_case(email)))
+            };
+            let people: Vec<Contact> =
+                self.directory_people().into_iter().filter(|person| !person.emails.iter().any(known)).collect();
+            if !people.is_empty() {
+                lines.push(Line::Letter(sm_core::t!("contacts.directory")));
+                lines.extend(people.into_iter().map(Line::Person));
+            }
+        }
         if lines.is_empty() {
             return pane.child(placeholder(IconName::Users, sm_core::t!("contacts.none_match"), muted));
         }
@@ -122,6 +135,31 @@ impl MailWindow {
                     .into_any_element();
             }
             Line::Contact(index) => self.contacts.get(&self.selected.0).and_then(|contacts| contacts.get(*index)),
+            Line::Person(person) => {
+                let (account, start) = (self.selected.0, person.clone());
+                return h_flex()
+                    .id(SharedString::from(format!("person-{}", person.emails.first().cloned().unwrap_or_default())))
+                    .w_full()
+                    .h(line.height())
+                    .px_3()
+                    .gap_3()
+                    .cursor_pointer()
+                    .hover(|style| style.bg(hover))
+                    .child(Avatar::new().name(person.name.clone()).small())
+                    .child(
+                        v_flex().min_w_0().child(div().text_sm().truncate().child(person.name.clone())).child(
+                            div()
+                                .text_xs()
+                                .truncate()
+                                .text_color(muted)
+                                .child(person.emails.first().cloned().unwrap_or_default()),
+                        ),
+                    )
+                    .on_click(cx.listener(move |this, _, window, cx| {
+                        this.edit_contact(account, None, start.clone(), window, cx)
+                    }))
+                    .into_any_element();
+            }
         };
         let Some(contact) = found else { return div().into_any_element() };
         let selected = self.contact.as_deref() == Some(contact.id.as_str());
@@ -244,6 +282,8 @@ impl MailWindow {
 enum Line {
     Letter(String),
     Contact(usize),
+    // Found in the directory; a click keeps them as a contact.
+    Person(Contact),
 }
 
 impl Line {
@@ -251,7 +291,7 @@ impl Line {
     fn height(&self) -> Rems {
         match self {
             Line::Letter(_) => rems(2.25),
-            Line::Contact(_) => rems(3.375),
+            Line::Contact(_) | Line::Person(_) => rems(3.375),
         }
     }
 }

@@ -712,6 +712,25 @@ impl CalendarBackend for SampleBackend {
 impl ContactBackend for SampleBackend {
     fn set_secret(&mut self, _: String) {}
 
+    // A small company list, as Outlook's People search answers.
+    async fn directory(&mut self, query: &str) -> Result<Vec<Contact>> {
+        let staff = [
+            ("Lisa Schmidt", "lisa.schmidt@contoso.com", "Contoso"),
+            ("Lukas Meyer", "lukas.meyer@contoso.com", "Contoso"),
+        ];
+        let query = query.to_lowercase();
+        Ok(staff
+            .iter()
+            .filter(|(name, email, _)| name.to_lowercase().contains(&query) || email.contains(&query))
+            .map(|(name, email, organization)| Contact {
+                name: name.to_string(),
+                emails: vec![email.to_string()],
+                organization: organization.to_string(),
+                ..Contact::default()
+            })
+            .collect())
+    }
+
     async fn contacts(&mut self) -> Result<Vec<Contact>> {
         let mut people = self.people.lock().unwrap().clone();
         people.sort_by_key(|contact| contact.name.to_lowercase());
