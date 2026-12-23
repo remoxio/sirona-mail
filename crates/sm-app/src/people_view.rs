@@ -256,19 +256,22 @@ impl Line {
     }
 }
 
+pub fn photo(bytes: &[u8]) -> Option<Arc<Image>> {
+    let format = match sm_core::preview::picture_kind(bytes)? {
+        "png" => ImageFormat::Png,
+        "jpeg" => ImageFormat::Jpeg,
+        "gif" => ImageFormat::Gif,
+        "webp" => ImageFormat::Webp,
+        _ => ImageFormat::Bmp,
+    };
+    Some(Arc::new(Image::from_bytes(format, bytes.to_vec())))
+}
+
 // Each picture once, under its card's id and each of its addresses.
 pub fn photos<'a>(contacts: impl Iterator<Item = &'a Contact>) -> HashMap<String, Arc<Image>> {
     let mut photos = HashMap::new();
     for contact in contacts {
-        let format = match sm_core::preview::picture_kind(&contact.photo) {
-            Some("png") => ImageFormat::Png,
-            Some("jpeg") => ImageFormat::Jpeg,
-            Some("gif") => ImageFormat::Gif,
-            Some("webp") => ImageFormat::Webp,
-            Some("bmp") => ImageFormat::Bmp,
-            _ => continue,
-        };
-        let image = Arc::new(Image::from_bytes(format, contact.photo.clone()));
+        let Some(image) = photo(&contact.photo) else { continue };
         photos.insert(contact.id.clone(), image.clone());
         for email in &contact.emails {
             photos.entry(email.to_lowercase()).or_insert_with(|| image.clone());

@@ -19,7 +19,7 @@ pub use files::safe_name;
 pub use profile::{Profile, STORE_FILE, knock, write_atomic};
 use serde::{Deserialize, Serialize};
 pub use share::{Unpacked, missing, pack, qr_svg, share_code, unpack};
-pub use site_icon::icon_png;
+pub use site_icon::{contact_photo, icon_png};
 use sm_auth::Tokens;
 pub use sm_auth::{OAuthSettings, Provider};
 use sm_core::{

@@ -813,6 +813,18 @@ impl GraphBackend {
         self.get(url, Some(r#"outlook.timezone="UTC""#)).await
     }
 
+    // shortcut: Graph takes no contact photo away; an emptied picture stays on the server.
+    async fn put_photo(&self, contact: &str, photo: &[u8]) -> Result<()> {
+        let Some(kind) = sm_core::preview::picture_kind(photo) else { return Ok(()) };
+        let url = self.url(&["me", "contacts", contact, "photo", "$value"], &[])?;
+        self.call(|| {
+            let request = self.request(Method::PUT, url.clone())?.header(CONTENT_TYPE, format!("image/{kind}"));
+            Ok(request.body(photo.to_vec()))
+        })
+        .await
+        .map(drop)
+    }
+
     async fn post(&self, segments: &[&str], body: String) -> Result<Value> {
         let url = self.url(segments, &[])?;
         let response = self
@@ -1686,19 +1698,26 @@ impl ContactBackend for GraphBackend {
 
     async fn save_contact(&mut self, before: Option<&Contact>, contact: &Contact) -> Result<()> {
         let body = contact_changes(before, contact);
+        let photo_changed = before.map_or(!contact.photo.is_empty(), |before| before.photo != contact.photo);
         let Some(before) = before.filter(|before| !before.id.is_empty()) else {
-            return self.post(&["me", "contacts"], body.to_string()).await.map(drop);
+            let made = self.post(&["me", "contacts"], body.to_string()).await?;
+            return match (photo_changed, made["id"].as_str()) {
+                (true, Some(id)) => self.put_photo(id, &contact.photo).await,
+                _ => Ok(()),
+            };
         };
-        if body.as_object().is_some_and(serde_json::Map::is_empty) {
-            return Ok(());
+        if !body.as_object().is_some_and(serde_json::Map::is_empty) {
+            let (url, body) = (self.url(&["me", "contacts", &before.id], &[])?, body.to_string());
+            self.call(|| {
+                let request = self.request(Method::PATCH, url.clone())?.header(CONTENT_TYPE, "application/json");
+                Ok(guarded(request, &before.version).body(body.clone()))
+            })
+            .await?;
         }
-        let (url, body) = (self.url(&["me", "contacts", &before.id], &[])?, body.to_string());
-        self.call(|| {
-            let request = self.request(Method::PATCH, url.clone())?.header(CONTENT_TYPE, "application/json");
-            Ok(guarded(request, &before.version).body(body.clone()))
-        })
-        .await
-        .map(drop)
+        match photo_changed {
+            true => self.put_photo(&before.id, &contact.photo).await,
+            false => Ok(()),
+        }
     }
 
     async fn delete_contact(&mut self, contact: &Contact) -> Result<()> {

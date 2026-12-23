@@ -17,6 +17,17 @@ pub fn icon_png(bytes: &[u8]) -> Option<Vec<u8>> {
     Some(png)
 }
 
+// A contact's picture as a JPEG of at most 256 × 256, small enough for any address book.
+pub fn contact_photo(bytes: &[u8]) -> Option<Vec<u8>> {
+    let picture = image::load_from_memory(bytes).ok()?;
+    let picture = if picture.width().max(picture.height()) > 256 { picture.thumbnail(256, 256) } else { picture };
+    let mut jpeg = Vec::new();
+    image::DynamicImage::ImageRgb8(picture.to_rgb8())
+        .write_to(&mut Cursor::new(&mut jpeg), image::ImageFormat::Jpeg)
+        .ok()?;
+    Some(jpeg)
+}
+
 // The icon links a page names, the touch icon and the larger ones first.
 fn icon_links(page: &str) -> Vec<(u32, String)> {
     let attribute = |tag: &str, name: &str| {
@@ -98,5 +109,14 @@ mod tests {
         image::RgbaImage::new(300, 150).write_to(&mut Cursor::new(&mut big), image::ImageFormat::Png).unwrap();
         let small = image::load_from_memory(&icon_png(&big).unwrap()).unwrap();
         assert_eq!((small.width(), small.height()), (64, 32));
+    }
+
+    #[test]
+    fn shrinks_a_contact_photo_into_a_jpeg() {
+        let mut big = Vec::new();
+        image::RgbaImage::new(1000, 500).write_to(&mut Cursor::new(&mut big), image::ImageFormat::Png).unwrap();
+        let photo = contact_photo(&big).unwrap();
+        let small = image::load_from_memory(&photo).unwrap();
+        assert_eq!((sm_core::preview::picture_kind(&photo), small.width(), small.height()), (Some("jpeg"), 256, 128));
     }
 }

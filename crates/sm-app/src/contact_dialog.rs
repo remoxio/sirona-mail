@@ -1,6 +1,8 @@
+use gpui_kit::component::avatar::Avatar;
 use gpui_kit::component::button::{Button, ButtonVariants};
 use gpui_kit::component::input::{Input, InputState, Textarea, TextareaState};
-use gpui_kit::component::{ActiveTheme, h_flex, v_flex};
+use gpui_kit::component::{ActiveTheme, Sizable, h_flex, v_flex};
+use gpui_kit::prelude::FluentBuilder;
 use gpui_kit::*;
 use gpui_look::dialogs::window as dialog_window;
 use gpui_look::dialogs::{Role, responses};
@@ -59,7 +61,7 @@ impl MailWindow {
             view.update(cx, |this, cx| this.save(window, cx));
             false
         };
-        dialog_window::show(title, size(px(460.), px(420.)), parent, cx, build, save);
+        dialog_window::show(title, size(px(460.), px(480.)), parent, cx, build, save);
     }
 
     pub fn ask_delete_contact(
@@ -87,6 +89,7 @@ pub struct ContactDialog {
     organization: Entity<InputState>,
     emails: Entity<TextareaState>,
     phones: Entity<TextareaState>,
+    photo: Vec<u8>,
     problem: Option<SharedString>,
 }
 
@@ -122,6 +125,7 @@ impl ContactDialog {
             organization: input(&shown.organization, window, cx),
             emails: area(&shown.emails, window, cx),
             phones: area(&shown.phones, window, cx),
+            photo: shown.photo,
             name,
             problem: None,
         }
@@ -133,6 +137,7 @@ impl ContactDialog {
             name: self.name.read(cx).value().trim().to_string(),
             organization: self.organization.read(cx).value().trim().to_string(),
             phones: lines(&self.phones.read(cx).value()),
+            photo: self.photo.clone(),
             ..self.before.clone().unwrap_or_default()
         };
         let contact = Contact {
@@ -162,6 +167,32 @@ impl ContactDialog {
         }
         dialog_window::close(window, cx);
     }
+
+    fn pick_photo(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        let options = PathPromptOptions {
+            files: true,
+            directories: false,
+            multiple: false,
+            prompt: Some(sm_core::t!("contacts.photo.choose").into()),
+        };
+        let picked = cx.prompt_for_paths(options);
+        cx.spawn_in(window, async move |this, cx| {
+            let Ok(Ok(Some(mut files))) = picked.await else { return };
+            let Some(file) = files.pop() else { return };
+            let photo = cx
+                .background_executor()
+                .spawn(async move { std::fs::read(&file).ok().and_then(|bytes| sm_engine::contact_photo(&bytes)) })
+                .await;
+            let _ = this.update(cx, |this, cx| {
+                match photo {
+                    Some(photo) => (this.photo, this.problem) = (photo, None),
+                    None => this.problem = Some(sm_core::t!("contacts.photo.not_picture").into()),
+                }
+                cx.notify();
+            });
+        })
+        .detach();
+    }
 }
 
 fn row(label: impl Into<SharedString>, content: impl IntoElement) -> Div {
@@ -189,6 +220,34 @@ impl Render for ContactDialog {
             .p_4()
             .gap_3()
             .text_sm()
+            .child(row(
+                sm_core::t!("contacts.field.photo"),
+                h_flex()
+                    .gap_2()
+                    .child(match crate::people_view::photo(&self.photo) {
+                        Some(image) => Avatar::new().src(image),
+                        None => Avatar::new().name(self.name.read(cx).value().to_string()),
+                    })
+                    .child(
+                        Button::new("contact-photo")
+                            .outline()
+                            .small()
+                            .label(sm_core::t!("contacts.photo.choose"))
+                            .on_click(cx.listener(|this, _, window, cx| this.pick_photo(window, cx))),
+                    )
+                    .when(!self.photo.is_empty(), |row| {
+                        row.child(
+                            Button::new("contact-photo-remove")
+                                .ghost()
+                                .small()
+                                .label(sm_core::t!("contacts.photo.remove"))
+                                .on_click(cx.listener(|this, _, _, cx| {
+                                    this.photo.clear();
+                                    cx.notify();
+                                })),
+                        )
+                    }),
+            ))
             .child(row(sm_core::t!("contacts.field.name"), Input::new(&self.name)))
             .child(row(sm_core::t!("contacts.field.organization"), Input::new(&self.organization)))
             .child(area_row(

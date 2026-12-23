@@ -1539,6 +1539,10 @@
     "description": "Contact field label",
     "message": "Phone"
   },
+  "contacts.field.photo": {
+    "description": "Label of the contact picture row",
+    "message": "Picture"
+  },
   "contacts.group.people": {
     "description": "A contact group's member count",
     "message": "{count, plural, one {# person} other {# people}}"
@@ -1566,6 +1570,18 @@
   "contacts.none_match": {
     "description": "Search found no contact",
     "message": "No contacts match"
+  },
+  "contacts.photo.choose": {
+    "description": "Button that picks a picture file for the contact",
+    "message": "Choose picture…"
+  },
+  "contacts.photo.not_picture": {
+    "description": "Shown when the chosen file is not a picture",
+    "message": "That file is not a picture this app can read."
+  },
+  "contacts.photo.remove": {
+    "description": "Button that takes the contact's picture away",
+    "message": "Remove"
   },
   "contacts.save": {
     "description": "Button",

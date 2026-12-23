@@ -1299,9 +1299,13 @@ fn rewrite_card(text: &str, before: &Contact, contact: &Contact) -> String {
     let mut lines: Vec<String> = unfolded
         .lines()
         .filter(|line| !line.is_empty() && name(line) != "END" && !changed.contains(&name(line).as_str()))
+        .filter(|line| before.photo == contact.photo || name(line) != "PHOTO")
         .map(str::to_string)
         .collect();
     lines.extend(card_lines(contact, &changed));
+    if before.photo != contact.photo {
+        lines.extend(photo_line(&contact.photo));
+    }
     lines.push("END:VCARD".into());
     lines.join("\r\n") + "\r\n"
 }
@@ -2568,6 +2572,11 @@ item1.EMAIL;TYPE=INTERNET:nina@example.com\r\nTEL;TYPE=CELL:+36 30 123 4567\r\nN
         let photo = [b"\x89PNG\r\n\x1a\n".as_slice(), &[7; 90]].concat();
         let pictured = new_card("u4", &Contact { name: "P".into(), photo: photo.clone(), ..Contact::default() });
         assert!(pictured.lines().all(|line| line.len() <= 76), "{pictured}");
-        assert_eq!(contact("c".into(), String::new(), &pictured).map(|read| read.photo), Some(photo));
+        assert_eq!(contact("c".into(), String::new(), &pictured).map(|read| read.photo), Some(photo.clone()));
+        let read = contact("c".into(), String::new(), &pictured).unwrap();
+        let unpictured = rewrite_card(&pictured, &read, &Contact { photo: Vec::new(), ..read.clone() });
+        assert!(!unpictured.contains("PHOTO") && unpictured.contains("FN:P"), "{unpictured}");
+        let repictured = rewrite_card(card, &before, &Contact { photo: photo.clone(), ..before.clone() });
+        assert_eq!(contact("d".into(), String::new(), &repictured).map(|read| read.photo), Some(photo));
     }
 }

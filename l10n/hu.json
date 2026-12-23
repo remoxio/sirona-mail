@@ -1154,6 +1154,9 @@
   "contacts.field.phone": {
     "message": "Telefon"
   },
+  "contacts.field.photo": {
+    "message": "Kép"
+  },
   "contacts.group.people": {
     "message": "{count, plural, one {# személy} other {# személy}}"
   },
@@ -1174,6 +1177,15 @@
   },
   "contacts.none_match": {
     "message": "Nincs egyező névjegy"
+  },
+  "contacts.photo.choose": {
+    "message": "Kép választása…"
+  },
+  "contacts.photo.not_picture": {
+    "message": "Ez a fájl nem olyan kép, amelyet az alkalmazás be tud olvasni."
+  },
+  "contacts.photo.remove": {
+    "message": "Eltávolítás"
   },
   "contacts.save": {
     "message": "Mentés"
