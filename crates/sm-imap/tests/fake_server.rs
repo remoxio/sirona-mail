@@ -546,9 +546,11 @@ async fn an_empty_folder_list_is_asked_again() {
 
 #[tokio::test]
 async fn a_hang_up_is_not_taken_for_an_empty_folder() {
-    let (mut backend, _) = fake_server_as("hangup").await;
-    assert!(matches!(backend.messages("INBOX", 10).await, Err(Error::Offline(_))));
+    let (mut backend, log) = fake_server_as("hangup").await;
+    backend.folders().await.unwrap();
     assert!(!backend.messages("INBOX", 10).await.unwrap().is_empty());
+    let signed_in = log.lock().unwrap().iter().filter(|line| line.contains("LOGIN \"hangup\"")).count();
+    assert_eq!(signed_in, 2);
 }
 
 #[tokio::test]

@@ -1223,6 +1223,22 @@ impl ImapBackend {
     }
 }
 
+// A reused connection may have died unseen; a read is asked once more on a fresh one.
+macro_rules! read {
+    ($backend:ident, $job:expr) => {{
+        let reused = $backend.session.is_some();
+        let result = $job;
+        match $backend.after(result) {
+            Err(Error::Offline(why)) if reused => {
+                eprintln!("IMAP {}: {why}; asking again on a new connection", $backend.settings.host);
+                let result = $job;
+                $backend.after(result)
+            }
+            result => result,
+        }
+    }};
+}
+
 impl MailBackend for ImapBackend {
     fn set_secret(&mut self, secret: String) {
         self.password = Some(secret);
@@ -1231,26 +1247,20 @@ impl MailBackend for ImapBackend {
     }
 
     async fn folders(&mut self) -> Result<Vec<Folder>> {
-        let result = self.list().await;
-        self.after(result)
+        read!(self, self.list().await)
     }
 
     async fn messages(&mut self, folder: &str, limit: u32) -> Result<Vec<MessageSummary>> {
-        let result = self.latest(folder, limit).await;
-        self.after(result)
+        read!(self, self.latest(folder, limit).await)
     }
 
     async fn body(&mut self, folder: &str, id: &str) -> Result<MessageBody> {
-        let result = match uid(id) {
-            Ok(uid) => self.text(folder, uid).await,
-            Err(error) => Err(error),
-        };
-        self.after(result)
+        let uid = uid(id)?;
+        read!(self, self.text(folder, uid).await)
     }
 
     async fn search(&mut self, folder: &str, query: &str, limit: u32) -> Result<Vec<MessageSummary>> {
-        let result = self.find(folder, query, limit).await;
-        self.after(result)
+        read!(self, self.find(folder, query, limit).await)
     }
 
     async fn import(&mut self, folder: &str, messages: &[Vec<u8>]) -> Result<()> {
@@ -1270,11 +1280,14 @@ impl MailBackend for ImapBackend {
 
     async fn attachment(&mut self, folder: &str, id: &str, part: &str) -> Result<Vec<u8>> {
         let uid = uid(id)?;
-        let result = match part == sm_core::SOURCE {
-            true => self.source(folder, uid).await,
-            false => self.part(folder, uid, parse_part(part)?).await,
-        };
-        self.after(result)
+        let part = (part != sm_core::SOURCE).then(|| parse_part(part)).transpose()?;
+        read!(
+            self,
+            match &part {
+                None => self.source(folder, uid).await,
+                Some(part) => self.part(folder, uid, part.clone()).await,
+            }
+        )
     }
 
     async fn set_read(&mut self, folder: &str, id: &str, read: bool) -> Result<()> {
