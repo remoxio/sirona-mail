@@ -2951,6 +2951,10 @@
     "message": "Off",
     "description": "Under a rule that is off"
   },
+  "rules.raise": {
+    "message": "Move up: it is checked before the one above",
+    "description": "Rules list: button tooltip to move a rule up, as the first matching rule wins"
+  },
   "rules.read_failed": {
     "message": "The rules could not be read: {reason}",
     "description": "Error"

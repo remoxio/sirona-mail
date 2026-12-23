@@ -116,6 +116,28 @@ impl MailWindow {
         });
     }
 
+    // Gmail's filters all run, in no order.
+    fn ordered(&self, account: usize) -> bool {
+        !(self.engine.signs_in_with(account) == Some(sm_engine::Provider::Google.name())
+            && self.on_server(account) == Some(Ok(true)))
+    }
+
+    // `at` trades places with the one above it.
+    fn raise_rule(&mut self, account: usize, at: usize, window: &mut Window, cx: &mut Context<Self>) {
+        let rules = self.shown_rules(account);
+        let (Some(above), Some(rule)) = (at.checked_sub(1).and_then(|up| rules.get(up)), rules.get(at)) else {
+            return;
+        };
+        if self.on_server(account) == Some(Ok(true)) {
+            return self.engine.send(account, Command::SwapRules(above.clone(), rule.clone()));
+        }
+        self.change_app_rules(account, window, cx, |rules| {
+            if at < rules.len() {
+                rules.swap(at - 1, at);
+            }
+        });
+    }
+
     fn delete_rule(&mut self, account: usize, rule: Rule, window: &mut Window, cx: &mut Context<Self>) {
         if self.on_server(account) == Some(Ok(true)) {
             return self.engine.send(account, Command::DeleteRule(rule));
@@ -244,6 +266,7 @@ impl Render for RulesDialog {
             Some(Ok(true)) => None,
             Some(Ok(false)) => Some(t!("rules.local")),
         };
+        let ordered = mail.ordered(account);
         let rows = rules.iter().enumerate().map(|(at, rule)| {
             let text = sm_core::rules::summary(rule, |id| mail.rule_folder(account, id));
             let title = if rule.name.trim().is_empty() { text.clone() } else { rule.name.clone() };
@@ -265,6 +288,19 @@ impl Render for RulesDialog {
                         .when(!rule.on, |row| row.child(div().text_xs().text_color(muted).child(t!("rules.off"))))
                         .when(locked, |row| row.child(div().text_xs().text_color(muted).child(t!("rules.locked")))),
                 )
+                .when(ordered && at > 0, |row| {
+                    row.child(
+                        Button::new(("raise-rule", at))
+                            .ghost()
+                            .small()
+                            .icon(IconName::ArrowUp)
+                            .tooltip(t!("rules.raise"))
+                            .on_click(cx.listener(move |this, _, window, cx| {
+                                let account = this.account;
+                                let _ = this.mail.update(cx, |mail, cx| mail.raise_rule(account, at, window, cx));
+                            })),
+                    )
+                })
                 .child(
                     Button::new(("edit-rule", at))
                         .ghost()

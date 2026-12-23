@@ -1376,6 +1376,25 @@ impl MailBackend for GraphBackend {
         Ok(reply.clone())
     }
 
+    async fn swap_rules(&mut self, first: &Rule, second: &Rule) -> Result<()> {
+        let url = |rule: &Rule| self.url(&[&RULES[..], &[rule.id.as_str()]].concat(), &[]);
+        let (first_url, second_url) = (url(first)?, url(second)?);
+        let sequence = |found: Value| found["sequence"].as_i64().unwrap_or_default();
+        let (one, two) =
+            (sequence(self.get(first_url.clone(), None).await?), sequence(self.get(second_url.clone(), None).await?));
+        for (url, sequence) in [(first_url, two), (second_url, one)] {
+            let body = json!({ "sequence": sequence }).to_string();
+            self.call(|| {
+                Ok(self
+                    .request(Method::PATCH, url.clone())?
+                    .header(CONTENT_TYPE, "application/json")
+                    .body(body.clone()))
+            })
+            .await?;
+        }
+        Ok(())
+    }
+
     async fn delete_rule(&mut self, rule: &Rule) -> Result<()> {
         let url = self.url(&[&RULES[..], &[rule.id.as_str()]].concat(), &[])?;
         self.call(|| self.request(Method::DELETE, url.clone())).await.map(drop)

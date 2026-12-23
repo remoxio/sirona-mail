@@ -1228,6 +1228,17 @@ impl MailBackend for ImapBackend {
         .await
     }
 
+    async fn swap_rules(&mut self, first: &Rule, second: &Rule) -> Result<()> {
+        self.change_rules(|rules| {
+            if let (Ok(first), Ok(second)) = (first.id.parse::<usize>(), second.id.parse::<usize>())
+                && first.max(second) < rules.len()
+            {
+                rules.swap(first, second);
+            }
+        })
+        .await
+    }
+
     async fn delete_rule(&mut self, rule: &Rule) -> Result<()> {
         self.change_rules(|rules| {
             if let Ok(at) = rule.id.parse::<usize>()

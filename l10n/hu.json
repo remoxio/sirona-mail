@@ -2213,6 +2213,9 @@
   "rules.off": {
     "message": "Kikapcsolva"
   },
+  "rules.raise": {
+    "message": "Feljebb: előbb kerüljön sorra, mint a fölötte lévő"
+  },
   "rules.read_failed": {
     "message": "Nem sikerült beolvasni a szabályokat: {reason}"
   },

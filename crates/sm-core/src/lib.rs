@@ -651,6 +651,9 @@ pub trait MailBackend: Send {
     fn delete_rule(&mut self, _rule: &Rule) -> impl Future<Output = Result<()>> + Send {
         async { Err(Error::Other("this server keeps no rules".into())) }
     }
+    fn swap_rules(&mut self, _first: &Rule, _second: &Rule) -> impl Future<Output = Result<()>> + Send {
+        async { Err(Error::Other("this server keeps no rules in order".into())) }
+    }
     fn auto_reply(&mut self) -> impl Future<Output = Result<AutoReply>> + Send {
         async { Err(Error::Other("this server takes no automatic replies".into())) }
     }

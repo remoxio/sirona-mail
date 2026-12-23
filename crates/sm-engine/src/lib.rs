@@ -122,6 +122,8 @@ pub enum Command {
     // The rule as read, if changed, and as it is to be.
     SaveRule(Option<Rule>, Rule),
     DeleteRule(Rule),
+    // The two trade places; the first match wins.
+    SwapRules(Rule, Rule),
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -258,6 +260,7 @@ impl Handle {
             Command::Rules
             | Command::SaveRule(..)
             | Command::DeleteRule(_)
+            | Command::SwapRules(..)
             | Command::AutoReply
             | Command::SetAutoReply(_) => self.settings.as_ref().or(Some(&self.messages)),
         }
@@ -906,6 +909,10 @@ impl<B: MailBackend + 'static> Worker for Mail<B> {
                 self.0.delete_rule(&rule).await?;
                 Event::RuleChanged(Ok(()))
             }
+            Command::SwapRules(first, second) => {
+                self.0.swap_rules(&first, &second).await?;
+                Event::RuleChanged(Ok(()))
+            }
             Command::Messages(folder) => {
                 let messages = self.0.messages(&folder, LIMIT).await?;
                 Event::Messages(folder, messages)
@@ -1247,7 +1254,9 @@ fn answer(command: &Command, reason: String) -> Option<Event> {
         Command::Import(folder, _) => Some(Event::Imported(folder.clone(), Err(reason))),
         Command::ImportEvents(..) | Command::ExportEvents(..) => Some(Event::CalendarFile(Err(reason))),
         Command::ImportContacts(_) | Command::ExportContacts(_) => Some(Event::ContactsFile(Err(reason))),
-        Command::SaveRule(..) | Command::DeleteRule(_) => Some(Event::RuleChanged(Err(reason))),
+        Command::SaveRule(..) | Command::DeleteRule(_) | Command::SwapRules(..) => {
+            Some(Event::RuleChanged(Err(reason)))
+        }
         Command::SaveEvent(..) | Command::DeleteEvent(..) | Command::SaveCalendar(..) | Command::DeleteCalendar(..) => {
             Some(Event::EventChanged(Err(reason)))
         }
@@ -1324,6 +1333,7 @@ fn stored(store: &Store, address: &str, command: &Command) -> sm_store::Result<O
         | Command::Rules
         | Command::Import(..)
         | Command::SaveRule(..)
+        | Command::SwapRules(..)
         | Command::DeleteRule(_) => None,
     })
 }
