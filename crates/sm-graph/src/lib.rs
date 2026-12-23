@@ -813,6 +813,15 @@ impl GraphBackend {
         self.get(url, Some(r#"outlook.timezone="UTC""#)).await
     }
 
+    // shortcut: the top-level folders beside Contacts only, not folders inside them.
+    async fn contact_folders(&self) -> Result<Vec<(String, String)>> {
+        let url = self.url(&["me", "contactFolders"], &[("$select", "id,displayName"), ("$top", "999")])?;
+        let found: Vec<Value> = self.pages(url, None).await?;
+        let folder =
+            |found: &Value| Some((found["id"].as_str()?.to_string(), found["displayName"].as_str()?.to_string()));
+        Ok(found.iter().filter_map(folder).collect())
+    }
+
     // shortcut: Graph takes no contact photo away; an emptied picture stays on the server.
     async fn put_photo(&self, contact: &str, photo: &[u8]) -> Result<()> {
         let Some(kind) = sm_core::preview::picture_kind(photo) else { return Ok(()) };
@@ -1710,7 +1719,16 @@ impl ContactBackend for GraphBackend {
         let fields = "id,displayName,companyName,emailAddresses,businessPhones,homePhones,mobilePhone";
         let url = self.url(&["me", "contacts"], &[("$select", fields), ("$top", "999")])?;
         let found: Vec<GraphContact> = self.pages(url, None).await?;
-        let mut contacts: Vec<Contact> = found.into_iter().map(contact).collect();
+        let folders = self.contact_folders().await.unwrap_or_default();
+        let named = |book: &str| if folders.is_empty() { String::new() } else { book.to_string() };
+        let default = named(&sm_core::t!("contacts.book.default"));
+        let mut contacts: Vec<Contact> =
+            found.into_iter().map(|found| Contact { book: default.clone(), ..contact(found) }).collect();
+        for (id, name) in &folders {
+            let url = self.url(&["me", "contactFolders", id, "contacts"], &[("$select", fields), ("$top", "999")])?;
+            let found: Vec<GraphContact> = self.pages(url, None).await?;
+            contacts.extend(found.into_iter().map(|found| Contact { book: name.clone(), ..contact(found) }));
+        }
         contacts.sort_by_key(|contact| contact.name.to_lowercase());
         self.photos(&mut contacts).await;
         Ok(contacts)
@@ -1720,7 +1738,11 @@ impl ContactBackend for GraphBackend {
         let body = contact_changes(before, contact);
         let photo_changed = before.map_or(!contact.photo.is_empty(), |before| before.photo != contact.photo);
         let Some(before) = before.filter(|before| !before.id.is_empty()) else {
-            let made = self.post(&["me", "contacts"], body.to_string()).await?;
+            let folders = if contact.book.is_empty() { Vec::new() } else { self.contact_folders().await? };
+            let made = match folders.iter().find(|(_, name)| *name == contact.book) {
+                Some((id, _)) => self.post(&["me", "contactFolders", id, "contacts"], body.to_string()).await?,
+                None => self.post(&["me", "contacts"], body.to_string()).await?,
+            };
             return match (photo_changed, made["id"].as_str()) {
                 (true, Some(id)) => self.put_photo(id, &contact.photo).await,
                 _ => Ok(()),

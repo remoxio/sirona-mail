@@ -1475,6 +1475,10 @@
     "description": "Validation: not an e-mail address",
     "message": "“{address}” is not an address."
   },
+  "contacts.book.default": {
+    "description": "Outlook's default contact folder, shown beside its other folders",
+    "message": "My contacts"
+  },
   "contacts.cancel": {
     "description": "Button",
     "message": "Cancel"

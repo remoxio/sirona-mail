@@ -1106,6 +1106,9 @@
   "contacts.bad_address": {
     "message": "A(z) „{address}” nem e-mail-cím."
   },
+  "contacts.book.default": {
+    "message": "Saját névjegyek"
+  },
   "contacts.cancel": {
     "message": "Mégse"
   },
