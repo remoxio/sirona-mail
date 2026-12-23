@@ -184,16 +184,30 @@ pub fn with_rules(
                 tests.push(format!("header :contains {header} {}", quoted(text.trim())));
             }
         }
+        // As the list guesses it: mixed parts are files beside the text.
+        if rule.attachment {
+            tests.push(r#"header :contains "content-type" "multipart/mixed""#.into());
+        }
         let mut actions = Vec::new();
         if rule.read {
             actions.push(r#"addflag "\\Seen";"#.to_string());
+        }
+        if rule.flag {
+            actions.push(r#"addflag "\\Flagged";"#.to_string());
+        }
+        let forward = rule.forward.trim();
+        if !forward.is_empty() {
+            actions.push(format!("redirect {};", quoted(forward)));
         }
         let to = match rule.delete {
             true => Some(trash.ok_or_else(|| other("this account has no Trash folder to delete into"))?),
             false => Some(rule.move_to.as_str()).filter(|to| !to.is_empty()),
         };
-        if let Some(to) = to {
-            actions.push(format!("fileinto {};", quoted(&mailbox(to))));
+        match to {
+            Some(to) => actions.push(format!("fileinto {};", quoted(&mailbox(to)))),
+            // Redirecting alone would drop the mail here.
+            None if !forward.is_empty() => actions.push("keep;".into()),
+            None => {}
         }
         actions.push("stop;".into());
         block.push(format!("if allof ({}) {{\r\n  {}\r\n}}", tests.join(", "), actions.join("\r\n  ")));
@@ -250,6 +264,10 @@ mod tests {
         assert_eq!(again.matches(REQUIRE).count(), 1);
         assert_eq!(rules_in(&again).len(), 1);
         assert_eq!(with_rules(&again, &[], |id| id.to_string(), None).unwrap(), theirs);
+        let forwards = Rule { attachment: true, flag: true, forward: "a@x.org".into(), ..Rule::default() };
+        let script = with_rules("", &[forwards], |id| id.to_string(), None).unwrap();
+        let expected = "if allof (header :contains \"content-type\" \"multipart/mixed\") {\r\n  addflag \"\\\\Flagged\";\r\n  redirect \"a@x.org\";\r\n  keep;\r\n  stop;";
+        assert!(script.contains(expected), "{script}");
     }
 
     #[tokio::test]

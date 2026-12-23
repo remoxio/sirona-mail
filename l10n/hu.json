@@ -2132,6 +2132,12 @@
   "rules.account_read_failed": {
     "message": "Nem sikerült beolvasni a fiók szabályait: {reason}"
   },
+  "rules.attachment": {
+    "message": "Van melléklete"
+  },
+  "rules.bad_forward": {
+    "message": "A továbbításhoz e-mail-cím kell."
+  },
   "rules.cancel": {
     "message": "Mégse"
   },
@@ -2153,6 +2159,9 @@
   "rules.empty": {
     "message": "Még nincsenek szabályok."
   },
+  "rules.field.forward": {
+    "message": "Továbbítás ide"
+  },
   "rules.field.from": {
     "message": "Feladó tartalmazza"
   },
@@ -2167,6 +2176,12 @@
   },
   "rules.field.to": {
     "message": "Címzett tartalmazza"
+  },
+  "rules.flag": {
+    "message": "Megjelölés"
+  },
+  "rules.forward.local": {
+    "message": "A továbbítás a kiszolgálón tárolt szabályokkal működik; ennél a fióknál a szabályokat az app futtatja."
   },
   "rules.heading.then": {
     "message": "EZT TEDD"
@@ -2216,11 +2231,20 @@
   "rules.still_reading": {
     "message": "Még olvasom a fiók szabályait; próbáld újra egy pillanat múlva."
   },
+  "rules.summary.attachment": {
+    "message": "van melléklete"
+  },
   "rules.summary.delete": {
     "message": "törlés"
   },
   "rules.summary.every": {
     "message": "Minden e-mail"
+  },
+  "rules.summary.flag": {
+    "message": "megjelölés"
+  },
+  "rules.summary.forward": {
+    "message": "továbbítás ide: {to}"
   },
   "rules.summary.from": {
     "message": "Feladó tartalmazza: „{text}”"

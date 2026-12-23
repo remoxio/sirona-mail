@@ -1,17 +1,23 @@
 // Rules the app runs itself, and how one reads.
 use crate::{MessageSummary, Rule, t};
 
-// The first matching rule's reads and moves; deleting goes to Trash.
-pub fn planned(
-    rules: &[Rule],
-    messages: &[&MessageSummary],
-    trash: Option<&str>,
-) -> (Vec<String>, Vec<(String, Vec<String>)>) {
-    let (mut read, mut moves) = (Vec::new(), Vec::<(String, Vec<String>)>::new());
+// What the first matching rule of each message does here; deleting goes to Trash.
+#[derive(Debug, Default, PartialEq)]
+pub struct Planned {
+    pub read: Vec<String>,
+    pub flag: Vec<String>,
+    pub moves: Vec<(String, Vec<String>)>,
+}
+
+pub fn planned(rules: &[Rule], messages: &[&MessageSummary], trash: Option<&str>) -> Planned {
+    let mut planned = Planned::default();
     for message in messages {
         let Some(rule) = rules.iter().find(|rule| rule.matches(message)) else { continue };
         if rule.read && message.unread {
-            read.push(message.id.clone());
+            planned.read.push(message.id.clone());
+        }
+        if rule.flag && !message.flagged {
+            planned.flag.push(message.id.clone());
         }
         let to = match rule.delete {
             true => trash.unwrap_or_default(),
@@ -20,12 +26,12 @@ pub fn planned(
         if to.is_empty() {
             continue;
         }
-        match moves.iter_mut().find(|(target, _)| target == to) {
+        match planned.moves.iter_mut().find(|(target, _)| target == to) {
             Some((_, ids)) => ids.push(message.id.clone()),
-            None => moves.push((to.to_string(), vec![message.id.clone()])),
+            None => planned.moves.push((to.to_string(), vec![message.id.clone()])),
         }
     }
-    (read, moves)
+    planned
 }
 
 pub fn summary(rule: &Rule, folder_name: impl Fn(&str) -> String) -> String {
@@ -36,12 +42,21 @@ pub fn summary(rule: &Rule, folder_name: impl Fn(&str) -> String) -> String {
             .filter(|(_, text)| !text.trim().is_empty())
             .map(|(key, text)| contains(key, text))
             .collect();
+    if rule.attachment {
+        when.push(t!("rules.summary.attachment"));
+    }
     if when.is_empty() {
         when.push(t!("rules.summary.every"));
     }
     let mut then = Vec::new();
     if rule.read {
         then.push(t!("rules.summary.mark_read"));
+    }
+    if rule.flag {
+        then.push(t!("rules.summary.flag"));
+    }
+    if !rule.forward.trim().is_empty() {
+        then.push(t!("rules.summary.forward", to = rule.forward.trim()));
     }
     if rule.delete {
         then.push(t!("rules.summary.delete"));
@@ -77,21 +92,27 @@ mod tests {
             Rule { from: "NEWS@x.com".into(), move_to: "Feeds".into(), read: true, ..Rule::default() },
             Rule { subject: "win".into(), delete: true, ..Rule::default() },
             Rule { subject: "Weekly".into(), move_to: "Other".into(), ..Rule::default() },
+            Rule { attachment: true, flag: true, ..Rule::default() },
         ];
-        let list = [
+        let mut list = [
             message("1", "News", "Weekly"),
             message("2", "Ann", "You WIN"),
             message("3", "Bob", "Lunch"),
             message("4", "News", "Today"),
+            message("5", "Cy", "Invoice"),
         ];
+        list[4].attachments = true;
         let listed: Vec<&MessageSummary> = list.iter().collect();
-        let (read, moves) = planned(&rules, &listed, Some("Trash"));
-        assert_eq!(read, ["1", "4"]);
+        let planned_here = planned(&rules, &listed, Some("Trash"));
+        assert_eq!((planned_here.read, planned_here.flag), (vec!["1".to_string(), "4".into()], vec!["5".to_string()]));
         assert_eq!(
-            moves,
+            planned_here.moves,
             [("Feeds".to_string(), vec!["1".to_string(), "4".into()]), ("Trash".into(), vec!["2".into()])]
         );
-        assert!(planned(&rules[1..2], &listed, None).1.is_empty());
+        assert!(planned(&rules[1..2], &listed, None).moves.is_empty());
+        let forward = |to: &str| Rule { attachment: true, forward: to.into(), ..Rule::default() }.problem();
+        assert_eq!(forward("ada@x.org"), None);
+        assert!(forward("ada").is_some() && Rule::default().problem().is_some());
     }
 
     #[test]

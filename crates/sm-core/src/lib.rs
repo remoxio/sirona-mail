@@ -549,10 +549,14 @@ pub struct Rule {
     pub from: String,
     pub to: String,
     pub subject: String,
+    pub attachment: bool,
     // The account's folder id; empty leaves the mail where it is.
     pub move_to: String,
     pub read: bool,
     pub delete: bool,
+    pub flag: bool,
+    // Where the server sends a copy; the app does not forward by itself.
+    pub forward: String,
     #[serde(skip)]
     pub on: bool,
     // The server's rule does more than this app shows, so it is not edited here.
@@ -567,7 +571,26 @@ impl Rule {
         (self.from.trim().is_empty() || has(&from, &self.from))
             && (self.to.trim().is_empty() || message.to.iter().any(|to| has(to, &self.to)))
             && (self.subject.trim().is_empty() || has(&message.subject, &self.subject))
+            && (!self.attachment || message.attachments)
     }
+
+    // Why it can't be saved, if it can't.
+    pub fn problem(&self) -> Option<String> {
+        let when = [&self.from, &self.to, &self.subject].iter().any(|text| !text.trim().is_empty()) || self.attachment;
+        let forward = self.forward.trim();
+        let then = self.read || self.delete || self.flag || !self.move_to.is_empty() || !forward.is_empty();
+        match () {
+            _ if !when => Some(t!("rules.need_when")),
+            _ if !then => Some(t!("rules.need_then")),
+            _ if !forward.is_empty() && !address_like(forward) => Some(t!("rules.bad_forward")),
+            _ => None,
+        }
+    }
+}
+
+fn address_like(text: &str) -> bool {
+    !text.contains(char::is_whitespace)
+        && text.split_once('@').is_some_and(|(name, host)| !name.is_empty() && host.contains('.'))
 }
 
 // The part id that asks `attachment` for the whole message as received.

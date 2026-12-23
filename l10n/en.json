@@ -2843,6 +2843,14 @@
     "message": "The account's rules could not be read: {reason}",
     "description": "Problem"
   },
+  "rules.attachment": {
+    "message": "Has an attachment",
+    "description": "Rule dialog checkbox, condition"
+  },
+  "rules.bad_forward": {
+    "message": "Forward to needs an email address.",
+    "description": "Rule dialog: the forward-to field holds no address"
+  },
   "rules.cancel": {
     "message": "Cancel",
     "description": "Button"
@@ -2871,6 +2879,10 @@
     "message": "No rules yet.",
     "description": "Empty list"
   },
+  "rules.field.forward": {
+    "message": "Forward to",
+    "description": "Rule dialog field label: address the server forwards a copy to"
+  },
   "rules.field.from": {
     "message": "From contains",
     "description": "Field label"
@@ -2890,6 +2902,14 @@
   "rules.field.to": {
     "message": "To contains",
     "description": "Field label"
+  },
+  "rules.flag": {
+    "message": "Flag it",
+    "description": "Rule dialog checkbox, action"
+  },
+  "rules.forward.local": {
+    "message": "Forwarding needs rules kept on the server; this account's rules run in the app.",
+    "description": "Rule dialog note when the account's rules are run by the app"
   },
   "rules.heading.then": {
     "message": "DO THIS",
@@ -2955,6 +2975,10 @@
     "message": "Still reading this account's rules; try again in a moment.",
     "description": "Problem"
   },
+  "rules.summary.attachment": {
+    "message": "has an attachment",
+    "description": "Rule summary condition: the mail has a file attached"
+  },
   "rules.summary.delete": {
     "message": "delete",
     "description": "Rule summary action, lower case"
@@ -2962,6 +2986,14 @@
   "rules.summary.every": {
     "message": "Every message",
     "description": "Rule summary: no condition"
+  },
+  "rules.summary.flag": {
+    "message": "flag it",
+    "description": "Rule summary action"
+  },
+  "rules.summary.forward": {
+    "message": "forward to {to}",
+    "description": "Rule summary action; {to} is an email address"
   },
   "rules.summary.from": {
     "message": "From contains “{text}”",

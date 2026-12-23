@@ -87,7 +87,7 @@ impl MailWindow {
             view.update(cx, |this, cx| this.save(window, cx));
             false
         };
-        dialog_window::show(title, size(px(500.), px(440.)), parent, cx, build, save);
+        dialog_window::show(title, size(px(500.), px(520.)), parent, cx, build, save);
     }
 
     // From a message: its sender, the rest to fill in.
@@ -193,17 +193,20 @@ impl MailWindow {
             false => (Vec::new(), arrived),
         };
         let trash = folder_tree::with_role(folders, FolderRole::Trash).map(|trash| trash.id.as_str());
-        let (read, mut moves) = sm_core::rules::planned(&rules, &arrived, trash);
+        let mut planned = sm_core::rules::planned(&rules, &arrived, trash);
         if let Some(junk) = junk.filter(|_| !out.is_empty()) {
-            moves.push((junk, out));
+            planned.moves.push((junk, out));
         }
-        for id in &read {
+        for id in &planned.read {
             self.engine.send(account, Command::SetRead(folder.to_string(), id.clone(), true));
         }
-        for (to, ids) in moves.iter().cloned() {
+        if !planned.flag.is_empty() {
+            self.engine.send(account, Command::Flag(folder.to_string(), planned.flag.clone(), true));
+        }
+        for (to, ids) in planned.moves.iter().cloned() {
             self.engine.send(account, Command::Move(folder.to_string(), ids, to));
         }
-        if !read.is_empty() || !moves.is_empty() {
+        if planned != sm_core::rules::Planned::default() {
             self.engine.send(account, Command::Messages(folder.to_string()));
         }
     }
@@ -349,6 +352,7 @@ impl Render for RulesDialog {
 }
 
 pub struct RuleDialog {
+    _mail: Option<Subscription>,
     mail: WeakEntity<MailWindow>,
     account: usize,
     before: Option<Rule>,
@@ -357,10 +361,13 @@ pub struct RuleDialog {
     from: Entity<InputState>,
     to: Entity<InputState>,
     subject: Entity<InputState>,
+    attachment: bool,
     folders: Vec<String>,
     move_to: Entity<SelectState<Vec<SharedString>>>,
     read: bool,
     delete: bool,
+    flag: bool,
+    forward: Entity<InputState>,
     problem: Option<SharedString>,
 }
 
@@ -382,9 +389,13 @@ impl RuleDialog {
         let chosen = folders.iter().position(|(id, _)| *id == shown.move_to).unwrap_or(0);
         let (folders, names): (Vec<String>, Vec<SharedString>) = folders.into_iter().unzip();
         Self {
+            _mail: mail.upgrade().map(|mail| cx.observe(&mail, |_, _, cx| cx.notify())),
             mail,
             account,
             named,
+            attachment: shown.attachment,
+            flag: shown.flag,
+            forward: input(&shown.forward, window, cx),
             name: input(&shown.name, window, cx),
             from: input(&shown.from, window, cx),
             to: input(&shown.to, window, cx),
@@ -398,6 +409,11 @@ impl RuleDialog {
         }
     }
 
+    // Kept on the server, which alone forwards.
+    fn server(&self, cx: &App) -> bool {
+        self.mail.upgrade().is_some_and(|mail| mail.read(cx).on_server(self.account) == Some(Ok(true)))
+    }
+
     fn save(&mut self, window: &mut Window, cx: &mut Context<Self>) {
         let text = |input: &Entity<InputState>, cx: &App| input.read(cx).value().trim().to_string();
         let chosen = self.move_to.read(cx).selected_index(cx).map_or(0, |index| index.row);
@@ -409,15 +425,12 @@ impl RuleDialog {
             move_to: if self.delete { String::new() } else { self.folders.get(chosen).cloned().unwrap_or_default() },
             read: self.read,
             delete: self.delete,
+            attachment: self.attachment,
+            flag: self.flag,
+            forward: if self.server(cx) { text(&self.forward, cx) } else { String::new() },
             ..self.before.clone().unwrap_or(Rule { on: true, ..Rule::default() })
         };
-        self.problem = if rule.from.is_empty() && rule.to.is_empty() && rule.subject.is_empty() {
-            Some(t!("rules.need_when").into())
-        } else if !rule.read && !rule.delete && rule.move_to.is_empty() {
-            Some(t!("rules.need_then").into())
-        } else {
-            None
-        };
+        self.problem = rule.problem().map(Into::into);
         let known = self.mail.upgrade().map(|mail| mail.read(cx).on_server(self.account));
         self.problem = self.problem.take().or(match known.flatten() {
             None => Some(t!("rules.still_reading").into()),
@@ -457,6 +470,15 @@ impl Render for RuleDialog {
             .child(row(t!("rules.field.from"), Input::new(&self.from)))
             .child(row(t!("rules.field.to"), Input::new(&self.to)))
             .child(row(t!("rules.field.subject"), Input::new(&self.subject)))
+            .child(row(
+                "",
+                Checkbox::new("rule-attachment").label(t!("rules.attachment")).checked(self.attachment).on_click(
+                    cx.listener(|this, checked: &bool, _, cx| {
+                        this.attachment = *checked;
+                        cx.notify();
+                    }),
+                ),
+            ))
             .child(div().text_xs().text_color(muted).child(t!("rules.heading.then")))
             .child(row(t!("rules.field.move_to"), Select::new(&self.move_to).disabled(self.delete)))
             .child(row(
@@ -469,6 +491,12 @@ impl Render for RuleDialog {
                             cx.notify();
                         }),
                     ))
+                    .child(Checkbox::new("rule-flag").label(t!("rules.flag")).checked(self.flag).on_click(cx.listener(
+                        |this, checked: &bool, _, cx| {
+                            this.flag = *checked;
+                            cx.notify();
+                        },
+                    )))
                     .child(Checkbox::new("rule-delete").label(t!("rules.delete")).checked(self.delete).on_click(
                         cx.listener(|this, checked: &bool, _, cx| {
                             this.delete = *checked;
@@ -476,6 +504,12 @@ impl Render for RuleDialog {
                         }),
                     )),
             ))
+            .child(match self.server(cx) {
+                true => row(t!("rules.field.forward"), Input::new(&self.forward)),
+                false => {
+                    row("", div().text_xs().text_color(muted).whitespace_normal().child(t!("rules.forward.local")))
+                }
+            })
             .children(
                 self.problem
                     .clone()

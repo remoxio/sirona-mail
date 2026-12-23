@@ -627,7 +627,9 @@ fn rule(found: &Value) -> Rule {
             })
         })
     };
-    let condition_keys = RULE_CONDITIONS.map(|(key, _)| key);
+    let mut condition_keys = RULE_CONDITIONS.map(|(key, _)| key).to_vec();
+    condition_keys.push("hasAttachments");
+    let forward = actions["forwardTo"][0]["emailAddress"]["address"].as_str().unwrap_or_default();
     Rule {
         id: found["id"].as_str().unwrap_or_default().into(),
         name: found["displayName"].as_str().unwrap_or_default().into(),
@@ -637,9 +639,12 @@ fn rule(found: &Value) -> Rule {
         move_to: actions["moveToFolder"].as_str().unwrap_or_default().into(),
         read: actions["markAsRead"] == true,
         delete: actions["delete"] == true,
+        attachment: conditions["hasAttachments"] == true,
+        forward: forward.into(),
+        flag: false,
         on: found["isEnabled"] != false,
         locked: more(conditions, &condition_keys)
-            || more(actions, &["moveToFolder", "markAsRead", "delete", "stopProcessingRules"])
+            || more(actions, &["moveToFolder", "markAsRead", "delete", "stopProcessingRules", "forwardTo"])
             || more(&found["exceptions"], &[]),
     }
 }
@@ -664,6 +669,9 @@ fn rule_changes(mut found: Value, rule: &Rule) -> Value {
     put("actions", "moveToFolder", (!rule.move_to.is_empty()).then(|| rule.move_to.clone().into()));
     put("actions", "markAsRead", rule.read.then_some(true.into()));
     put("actions", "delete", rule.delete.then_some(true.into()));
+    put("conditions", "hasAttachments", rule.attachment.then_some(true.into()));
+    let forward = rule.forward.trim();
+    put("actions", "forwardTo", (!forward.is_empty()).then(|| json!([{ "emailAddress": { "address": forward } }])));
     json!({ "displayName": name, "conditions": found["conditions"], "actions": found["actions"] })
 }
 
@@ -1332,6 +1340,9 @@ impl MailBackend for GraphBackend {
     }
 
     async fn save_rule(&mut self, before: Option<&Rule>, rule: &Rule) -> Result<()> {
+        if rule.flag {
+            return Err(other("Outlook rules cannot flag mail"));
+        }
         let Some(before) = before else {
             let page: Page<Value> = self.get(self.url(&RULES, &[])?, None).await?;
             let last = page.value.iter().filter_map(|rule| rule["sequence"].as_i64()).max().unwrap_or_default();
@@ -1853,6 +1864,11 @@ mod tests {
         );
         let mut forwards = found;
         forwards["actions"]["forwardTo"] = json!([{ "emailAddress": { "address": "a@x" } }]);
+        forwards["conditions"]["hasAttachments"] = true.into();
+        let read = rule(&forwards);
+        assert_eq!((read.forward.as_str(), read.attachment, read.locked), ("a@x", true, false));
+        assert_eq!(rule_changes(forwards.clone(), &read)["actions"]["forwardTo"], forwards["actions"]["forwardTo"]);
+        forwards["actions"]["forwardTo"] = json!([{ "emailAddress": { "address": "a@x" } }, { "emailAddress": {} }]);
         assert!(rule(&forwards).locked);
     }
 

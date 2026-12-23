@@ -142,7 +142,7 @@ fn rule(filter: &Value, labels: &[Label]) -> Rule {
     let label =
         added.iter().find_map(|id| labels.iter().find(|label| label.id == *id && label.id.starts_with("Label_")));
     let text = |key: &str| criteria[key].as_str().unwrap_or_default().to_string();
-    let shown_criteria = ["from", "to", "subject"];
+    let shown_criteria = ["from", "to", "subject", "hasAttachment"];
     let more_criteria = criteria.as_object().is_some_and(|fields| {
         fields.iter().any(|(key, value)| {
             !shown_criteria.contains(&key.as_str())
@@ -151,7 +151,8 @@ fn rule(filter: &Value, labels: &[Label]) -> Rule {
         })
     });
     let moved = label.is_some() && removed.contains(&"INBOX");
-    let known_added = added.iter().all(|id| *id == "TRASH" || label.is_some_and(|label| label.id == *id));
+    let known_added =
+        added.iter().all(|id| ["TRASH", "STARRED"].contains(id) || label.is_some_and(|label| label.id == *id));
     let known_removed = removed.iter().all(|id| *id == "UNREAD" || (*id == "INBOX" && label.is_some()));
     Rule {
         id: filter["id"].as_str().unwrap_or_default().into(),
@@ -161,8 +162,11 @@ fn rule(filter: &Value, labels: &[Label]) -> Rule {
         move_to: label.filter(|_| moved).map(|label| label.name.clone()).unwrap_or_default(),
         read: removed.contains(&"UNREAD"),
         delete: added.contains(&"TRASH"),
+        attachment: criteria["hasAttachment"] == true,
+        flag: added.contains(&"STARRED"),
+        forward: action["forward"].as_str().unwrap_or_default().into(),
         on: true,
-        locked: more_criteria || !known_added || !known_removed || added.len() > 2 || action["forward"].is_string(),
+        locked: more_criteria || !known_added || !known_removed || added.len() > 3,
         ..Rule::default()
     }
 }
@@ -187,7 +191,18 @@ fn filter(rule: &Rule, labels: &[Label]) -> Result<Value> {
     if rule.read {
         removed.push("UNREAD".into());
     }
-    Ok(serde_json::json!({ "criteria": criteria, "action": { "addLabelIds": added, "removeLabelIds": removed } }))
+    if rule.flag {
+        added.push("STARRED".into());
+    }
+    if rule.attachment {
+        criteria.insert("hasAttachment".into(), true.into());
+    }
+    let mut action = serde_json::json!({ "addLabelIds": added, "removeLabelIds": removed });
+    // Gmail forwards only to an address confirmed in its settings, and says so otherwise.
+    if !rule.forward.trim().is_empty() {
+        action["forward"] = rule.forward.trim().into();
+    }
+    Ok(serde_json::json!({ "criteria": criteria, "action": action }))
 }
 
 impl GmailSettings {
@@ -356,6 +371,14 @@ mod tests {
             serde_json::from_str(r#"{"id":"f2","criteria":{"query":"big"},"action":{"addLabelIds":["STARRED"]}}"#)
                 .unwrap();
         assert!(rule(&stars, &labels).locked);
+        let starred: Value = serde_json::from_str(
+            r#"{"id":"f3","criteria":{"hasAttachment":true},"action":{"addLabelIds":["STARRED"],"removeLabelIds":[],"forward":"a@x.org"}}"#,
+        )
+        .unwrap();
+        let read = rule(&starred, &labels);
+        assert_eq!((read.flag, read.attachment, read.forward.as_str(), read.locked), (true, true, "a@x.org", false));
+        let written = filter(&read, &labels).unwrap();
+        assert_eq!((&written["criteria"], &written["action"]), (&starred["criteria"], &starred["action"]));
         let to_starred = Rule { move_to: "STARRED".into(), ..Rule::default() };
         assert!(filter(&to_starred, &labels).is_err());
     }
