@@ -34,13 +34,22 @@ pub fn calendar_text(message: &mail_parser::Message) -> Option<String> {
         calendar.then(|| String::from_utf8_lossy(part.contents()).into_owned())
     })
 }
+// The plain part, or the HTML one as text where there is none.
+fn text_of(message: &mail_parser::Message) -> String {
+    match message.text_part(0).map(|part| &part.body) {
+        Some(PartType::Text(text)) => text.to_string(),
+        Some(PartType::Html(html)) => text_of_html(html),
+        _ => message.body_text(0).map(|text| text.into_owned()).unwrap_or_default(),
+    }
+}
+
 pub fn read(raw: &[u8]) -> Result<MessageBody> {
     let message = MessageParser::default().parse(raw).ok_or_else(|| crate::other("the message could not be read"))?;
     let html = message.html_part(0).and_then(|part| match &part.body {
         PartType::Html(html) => Some(html.to_string()),
         _ => None,
     });
-    let text = message.body_text(0).map(|text| text.into_owned()).unwrap_or_default();
+    let text = text_of(&message);
     let invitation = calendar_text(&message);
     Ok(MessageBody { text, html, attachments: Vec::new(), headers: headers(&message), invitation })
 }
@@ -76,7 +85,7 @@ pub fn headers(message: &mail_parser::Message) -> Headers {
 pub fn summary(id: &str, raw: &[u8], date: i64) -> Option<MessageSummary> {
     let message = MessageParser::default().parse(raw)?;
     let from = message.from().and_then(|address| address.first());
-    let preview = message.body_text(0).unwrap_or_default();
+    let preview = text_of(&message);
     Some(MessageSummary {
         id: id.to_string(),
         from: from.and_then(|from| from.name().or(from.address())).unwrap_or_default().to_string(),
@@ -123,7 +132,28 @@ pub fn attachment(raw: &[u8], id: &str) -> Option<Vec<u8>> {
 }
 
 pub fn text_of_html(html: &str) -> String {
-    mail_parser::decoders::html::html_to_text(html).trim().to_string()
+    mail_parser::decoders::html::html_to_text(&inline_spaces(html)).trim().to_string()
+}
+
+// mail-parser drops the space after a closing tag ("<b>Bold</b> and" reads "Boldand"); kept as an entity.
+fn inline_spaces(html: &str) -> String {
+    const INLINE: [&str; 12] = ["b", "i", "u", "s", "a", "em", "strong", "span", "font", "code", "small", "strike"];
+    let mut out = String::with_capacity(html.len());
+    let mut rest = html;
+    while let Some(at) = rest.find("</") {
+        let (before, tag) = rest.split_at(at);
+        out.push_str(before);
+        let Some(end) = tag.find('>') else { break };
+        let name = tag[2..end].trim().to_ascii_lowercase();
+        out.push_str(&tag[..=end]);
+        rest = &tag[end + 1..];
+        if INLINE.contains(&name.as_str()) && rest.starts_with([' ', '\t', '\n', '\r']) {
+            out.push_str("&#32;");
+            rest = rest.trim_start();
+        }
+    }
+    out.push_str(rest);
+    out
 }
 
 pub fn html_of_text(text: &str) -> String {
@@ -134,6 +164,18 @@ pub fn html_of_text(text: &str) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn reads_an_html_only_part_as_text_with_its_spaces() {
+        let raw = b"Content-Type: text/html; charset=utf-8\r\n\r\n<p><b>Bold</b> and <i>italic</i></p>";
+        assert_eq!(read(raw).unwrap().text, "Bold and italic");
+    }
+
+    #[test]
+    fn keeps_the_space_after_formatting() {
+        assert_eq!(text_of_html("<p><b>Bold</b> and <i>italic</i> text</p>"), "Bold and italic text");
+        assert_eq!(text_of_html("<p>One</p><p>Two&nbsp;&amp; three</p>"), "One\nTwo\u{a0}& three");
+    }
 
     #[test]
     fn text_and_html_round_trip() {
