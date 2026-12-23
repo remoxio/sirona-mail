@@ -49,7 +49,8 @@ pub struct DavBackend {
     settings: DavSettings,
     password: Option<String>,
     client: std::result::Result<Client, String>,
-    home: Option<Url>,
+    // The calendar or address book home, by the property that named it.
+    home: Option<(String, Url)>,
     // Invitations, updates and cancellations for the app to mail, in order.
     invitation: Vec<String>,
 }
@@ -1447,11 +1448,11 @@ impl DavBackend {
     }
 
     async fn home(&mut self, namespace: &str, name: &str) -> Result<Url> {
-        if let Some(home) = &self.home {
+        if let Some((_, home)) = self.home.as_ref().filter(|(found, _)| found == name) {
             return Ok(home.clone());
         }
         let home = self.principal_href(namespace, name).await?;
-        self.home = Some(home.clone());
+        self.home = Some((name.to_string(), home.clone()));
         Ok(home)
     }
 
@@ -1760,7 +1761,6 @@ impl DavBackend {
             .collect())
     }
 
-    // A new contact goes into its book, else the first.
     // Every address in `book` with its card's UID, for a group's members.
     async fn card_uids(&self, book: Url) -> Result<HashMap<String, String>> {
         let props = xml("d:propfind", "<d:prop><d:getetag/></d:prop>");
@@ -1800,6 +1800,7 @@ impl DavBackend {
         self.send("PUT", url, &headers, rewrite_group(&text, before, contact, &lines)).await.map(drop)
     }
 
+    // A new contact goes into its book, else the first.
     async fn write_contact(&mut self, before: Option<&Contact>, contact: &Contact) -> Result<()> {
         if !contact.members.is_empty() || before.is_some_and(|before| !before.members.is_empty()) {
             return self.write_group(before, contact).await;
@@ -1932,7 +1933,10 @@ impl CalendarBackend for DavBackend {
             let only_events =
                 r#"<c:supported-calendar-component-set><c:comp name="VEVENT"/></c:supported-calendar-component-set>"#;
             let body = xml("c:mkcalendar", &format!("<d:set><d:prop>{props}{only_events}</d:prop></d:set>"));
-            return self.dav("MKCALENDAR", url, "0", body).await.map(drop);
+            self.dav("MKCALENDAR", url.clone(), "0", body).await?;
+            // grommunio names the new folder after its address, and takes the name only from a PROPPATCH.
+            let body = xml("d:propertyupdate", &format!("<d:set><d:prop>{props}</d:prop></d:set>"));
+            return self.dav("PROPPATCH", url, "0", body).await.map(drop);
         };
         if props.is_empty() {
             return Ok(());
