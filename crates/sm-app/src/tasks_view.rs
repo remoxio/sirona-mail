@@ -46,7 +46,7 @@ impl MailWindow {
         self.engine.send(account, Command::SaveTask(None, Task { list, title, ..Task::default() }));
     }
 
-    fn change_task(&mut self, before: Task, after: Option<Task>, cx: &mut Context<Self>) {
+    pub fn change_task(&mut self, before: Task, after: Option<Task>, cx: &mut Context<Self>) {
         let account = self.selected.0;
         // Shown at once; the server's answer replaces it.
         if let Some(Ok((_, tasks))) = self.tasks.get_mut(&account) {
@@ -100,7 +100,7 @@ impl MailWindow {
         }));
         let add = div().p_2().child(Input::new(&self.new_task).small());
         let rows = tasks.iter().filter(|task| task.list == chosen).enumerate().map(|(at, task)| {
-            let (toggled, deleted) = (task.clone(), task.clone());
+            let (toggled, deleted, edited) = (task.clone(), task.clone(), task.clone());
             let overdue = !task.done
                 && task
                     .due
@@ -129,10 +129,22 @@ impl MailWindow {
                                 .when(task.done, |title| title.line_through().text_color(muted))
                                 .child(task.title.clone()),
                         )
+                        .when(!task.notes.trim().is_empty(), |texts| {
+                            let first = task.notes.trim().lines().next().unwrap_or_default().to_string();
+                            texts.child(div().text_xs().text_color(muted).truncate().child(first))
+                        })
                         .children(task.due.as_ref().map(|due| {
                             let color = if overdue { cx.theme().danger } else { muted };
                             div().text_xs().text_color(color).child(sm_core::t!("tasks.due", due = due))
                         })),
+                )
+                .child(
+                    Button::new(("edit-task", at))
+                        .ghost()
+                        .xsmall()
+                        .icon(IconName::Pencil)
+                        .tooltip(sm_core::t!("tasks.edit"))
+                        .on_click(cx.listener(move |this, _, window, cx| this.edit_task(edited.clone(), window, cx))),
                 )
                 .child(
                     Button::new(("delete-task", at))

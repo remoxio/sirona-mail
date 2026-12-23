@@ -2618,20 +2618,44 @@
   "snooze.when": {
     "message": "%b %-d., %A %H:%M"
   },
+  "tasks.cancel": {
+    "message": "Mégse"
+  },
   "tasks.change_failed": {
     "message": "Nem sikerült módosítani a feladatot: {reason}"
   },
   "tasks.delete": {
     "message": "Törlés"
   },
+  "tasks.dialog.edit": {
+    "message": "Feladat szerkesztése"
+  },
   "tasks.due": {
     "message": "Határidő: {due}"
+  },
+  "tasks.edit": {
+    "message": "Szerkesztés"
+  },
+  "tasks.field.due": {
+    "message": "Határidő"
+  },
+  "tasks.field.notes": {
+    "message": "Jegyzetek"
+  },
+  "tasks.field.title": {
+    "message": "Cím"
   },
   "tasks.loading": {
     "message": "Betöltés…"
   },
+  "tasks.no_due": {
+    "message": "Nincs határidő"
+  },
   "tasks.no_lists": {
     "message": "Ennek a fióknak nincs feladatlistája."
+  },
+  "tasks.save": {
+    "message": "Mentés"
   },
   "tasks.title": {
     "message": "Feladatok"

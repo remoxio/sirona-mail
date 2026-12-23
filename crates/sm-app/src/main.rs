@@ -47,6 +47,7 @@ mod share_dialog;
 mod shortcuts_dialog;
 mod snooze;
 mod spelling;
+mod task_dialog;
 mod tasks_view;
 mod time_dialog;
 mod unsubscribe;

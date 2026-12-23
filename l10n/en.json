@@ -3491,6 +3491,10 @@
     "description": "strftime pattern for a snooze or send-later time",
     "message": "%a %-d %b, %H:%M"
   },
+  "tasks.cancel": {
+    "description": "Button in the task dialog",
+    "message": "Cancel"
+  },
   "tasks.change_failed": {
     "description": "Error; reason is the server's text",
     "message": "The task was not changed: {reason}"
@@ -3499,17 +3503,45 @@
     "description": "Tooltip of a task's delete button",
     "message": "Delete"
   },
+  "tasks.dialog.edit": {
+    "description": "Title of the task dialog",
+    "message": "Edit task"
+  },
   "tasks.due": {
     "description": "Under a task; due is a date like 2026-12-24",
     "message": "Due {due}"
+  },
+  "tasks.edit": {
+    "description": "Tooltip of the pencil button beside a task",
+    "message": "Edit"
+  },
+  "tasks.field.due": {
+    "description": "Field label in the task dialog: the day the task is due",
+    "message": "Due"
+  },
+  "tasks.field.notes": {
+    "description": "Field label in the task dialog",
+    "message": "Notes"
+  },
+  "tasks.field.title": {
+    "description": "Field label in the task dialog",
+    "message": "Title"
   },
   "tasks.loading": {
     "description": "Tasks pane while loading",
     "message": "Loading…"
   },
+  "tasks.no_due": {
+    "description": "Placeholder of an empty due day in the task dialog",
+    "message": "No due day"
+  },
   "tasks.no_lists": {
     "description": "Tasks pane, empty",
     "message": "This account has no task lists."
+  },
+  "tasks.save": {
+    "description": "Button in the task dialog",
+    "message": "Save"
   },
   "tasks.title": {
     "description": "Heading of the tasks pane",
