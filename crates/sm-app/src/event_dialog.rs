@@ -8,7 +8,7 @@ use gpui_kit::component::checkbox::Checkbox;
 use gpui_kit::component::date_picker::{DatePicker, DatePickerEvent, DatePickerState};
 use gpui_kit::component::input::{Input, InputState, Textarea, TextareaState};
 use gpui_kit::component::notification::Notification;
-use gpui_kit::component::select::{Select, SelectState};
+use gpui_kit::component::select::{Select, SelectEvent, SelectState};
 use gpui_kit::component::time_field::{TimeField, TimeFieldEvent, TimeFieldState, TimePrecision};
 use gpui_kit::component::{ActiveTheme, IndexPath, Sizable, WindowExt, h_flex, v_flex};
 use gpui_kit::prelude::FluentBuilder;
@@ -55,11 +55,36 @@ fn show_as_name(show_as: ShowAs) -> String {
     }
 }
 
-pub fn repeat_name(repeat: Repeat) -> String {
+fn rule_name(repeat: Repeat) -> String {
     match REPEATS.iter().find(|(known, _)| *known == repeat) {
         Some((_, key)) if repeat != Repeat::Other => sm_core::l10n::tr(key),
         _ => sm_core::t!("event.repeat.repeats"),
     }
+}
+
+fn unit(repeat: Repeat) -> String {
+    match repeat {
+        Repeat::Daily => sm_core::t!("event.repeat.unit.days"),
+        Repeat::Monthly => sm_core::t!("event.repeat.unit.months"),
+        Repeat::Yearly => sm_core::t!("event.repeat.unit.years"),
+        _ => sm_core::t!("event.repeat.unit.weeks"),
+    }
+}
+
+pub fn repeat_name(event: &CalendarEvent) -> String {
+    let mut name = match event.every > 1 && event.repeat != Repeat::Weekdays {
+        true => sm_core::t!("event.repeat.every_n", count = event.every, unit = unit(event.repeat)),
+        false => rule_name(event.repeat),
+    };
+    if event.every > 1 && event.repeat == Repeat::Weekdays {
+        name =
+            format!("{name}, {}", sm_core::t!("event.repeat.every_n", count = event.every, unit = unit(event.repeat)));
+    }
+    if let Some(last) = event.until {
+        let day = sm_core::dates::day(last, &sm_core::t!("calendar.date.short_year"));
+        name = format!("{name}, {}", sm_core::t!("event.repeat.until", day = day));
+    }
+    name
 }
 
 fn local(time: i64) -> NaiveDateTime {
@@ -319,6 +344,9 @@ pub struct EventDialog {
     calendar: Picker,
     // None for one event of a series: it keeps the series' rule.
     repeat: Option<(Vec<Repeat>, Picker)>,
+    every: Entity<InputState>,
+    // Cleared for no end.
+    until: Entity<DatePickerState>,
     reminder: (Vec<Option<i64>>, Picker),
     show_as: Picker,
     private: bool,
@@ -393,6 +421,15 @@ impl EventDialog {
         };
         let (start_day, start_time) = (day(start.date(), window, cx), time(start.time(), window, cx));
         let (end_day, end_time) = (day(last, window, cx), time(end.time(), window, cx));
+        let until = cx.new(|cx| {
+            let mut picker = DatePickerState::new(window, cx).first_day_of_week(jiff::civil::Weekday::Monday);
+            if let Some(last) = event.until {
+                picker.set_date(Date::Single(Some(kit_date(last))), window, cx);
+            }
+            picker
+        });
+        let every = event.every.max(1).to_string();
+        let every = cx.new(|cx| InputState::new(window, cx).default_value(every));
         let chosen = calendars.iter().position(|calendar| calendar.id == event.calendar).unwrap_or(0);
         let names: Vec<SharedString> = calendars.iter().map(|calendar| calendar.name.clone().into()).collect();
         let calendar = cx.new(|cx| SelectState::new(names, Some(IndexPath::new(chosen)), window, cx));
@@ -429,7 +466,7 @@ impl EventDialog {
         let notes = cx.new(|cx| TextareaState::new(window, cx));
         notes.update(cx, |notes, cx| notes.set_value(event.notes.clone(), window, cx));
         title.update(cx, |input, cx| input.focus(window, cx));
-        let _subscriptions = vec![
+        let mut _subscriptions = vec![
             cx.subscribe_in(&start_day, window, |this, _, _: &DatePickerEvent, window, cx| {
                 this.start_moved(window, cx)
             }),
@@ -439,6 +476,9 @@ impl EventDialog {
             cx.subscribe_in(&end_day, window, |this, _, _: &DatePickerEvent, _, cx| this.end_moved(cx)),
             cx.subscribe_in(&end_time, window, |this, _, _: &TimeFieldEvent, _, cx| this.end_moved(cx)),
         ];
+        if let Some((_, select)) = &repeat {
+            _subscriptions.push(cx.subscribe(select, |_, _, _: &SelectEvent<Vec<SharedString>>, cx| cx.notify()));
+        }
         let mut dialog = Self {
             mail,
             address,
@@ -450,6 +490,8 @@ impl EventDialog {
             title,
             calendar,
             repeat,
+            every,
+            until,
             reminder,
             show_as,
             private,
@@ -467,6 +509,18 @@ impl EventDialog {
         };
         dialog.end_moved(cx);
         dialog
+    }
+
+    fn chosen_repeat(&self, cx: &App) -> Repeat {
+        self.repeat.as_ref().map_or(self.event.repeat, |(offered, select)| {
+            let chosen = select.read(cx).selected_index(cx).map_or(0, |index| index.row);
+            offered.get(chosen).copied().unwrap_or(self.event.repeat)
+        })
+    }
+
+    // Only a plain rule picked here says how often and until when.
+    fn rule_end_shown(&self, cx: &App) -> bool {
+        self.repeat.is_some() && !matches!(self.chosen_repeat(cx), Repeat::Never | Repeat::Other)
     }
 
     fn start(&self, cx: &App) -> Option<NaiveDateTime> {
@@ -513,6 +567,23 @@ impl EventDialog {
             self.problem = Some(sm_core::t!("event.end_before_start").into());
             return cx.notify();
         }
+        let (every, until) = match self.rule_end_shown(cx) {
+            false => (self.event.every, self.event.until),
+            true => {
+                let every =
+                    self.every.read(cx).value().trim().parse::<u16>().ok().filter(|every| (1..100).contains(every));
+                let Some(every) = every else {
+                    self.problem = Some(sm_core::t!("event.repeat.bad_every").into());
+                    return cx.notify();
+                };
+                let until = picked(&self.until, cx);
+                if until.is_some_and(|last| self.start(cx).is_some_and(|start| last < start.date())) {
+                    self.problem = Some(sm_core::t!("event.repeat.until_before_start").into());
+                    return cx.notify();
+                }
+                (every, until)
+            }
+        };
         let invited = self.invite.as_ref().map(|input| input.read(cx).value().trim().to_string()).unwrap_or_default();
         let invited = match invited.is_empty() {
             true => Vec::new(),
@@ -550,10 +621,9 @@ impl EventDialog {
             start,
             end,
             all_day: self.all_day,
-            repeat: self.repeat.as_ref().map_or(self.event.repeat, |(offered, select)| {
-                let chosen = select.read(cx).selected_index(cx).map_or(0, |index| index.row);
-                offered.get(chosen).copied().unwrap_or(self.event.repeat)
-            }),
+            repeat: self.chosen_repeat(cx),
+            every,
+            until,
             reminder: {
                 let (offered, select) = &self.reminder;
                 let chosen = select.read(cx).selected_index(cx).map_or(0, |index| index.row);
@@ -633,6 +703,24 @@ impl Render for EventDialog {
             .children(self.repeat.as_ref().map(|(_, select)| {
                 row(sm_core::t!("event.field.repeat"), div().w(px(180.)).child(Select::new(select)))
             }))
+            .when(self.rule_end_shown(cx), |dialog| {
+                dialog.child(row(
+                    sm_core::t!("event.field.every"),
+                    h_flex()
+                        .gap_2()
+                        .child(div().w(px(56.)).child(Input::new(&self.every)))
+                        .child(unit(self.chosen_repeat(cx)))
+                        .child(div().w(px(16.)))
+                        .child(sm_core::t!("event.field.until"))
+                        .child(
+                            div().w(px(180.)).child(
+                                DatePicker::new(&self.until)
+                                    .cleanable(true)
+                                    .placeholder(sm_core::t!("event.repeat.no_end")),
+                            ),
+                        ),
+                ))
+            })
             .child(row(sm_core::t!("event.field.reminder"), div().w(px(180.)).child(Select::new(&self.reminder.1))))
             .child(row(
                 sm_core::t!("event.field.show_as"),

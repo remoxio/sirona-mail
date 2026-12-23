@@ -211,7 +211,7 @@ fn event_card(
     }
     let mut details = v_flex().gap_2().text_sm();
     if event.repeats() {
-        details = details.child(detail_row(IconName::Repeat, muted, div().child(repeat_name(event.repeat))));
+        details = details.child(detail_row(IconName::Repeat, muted, div().child(repeat_name(event))));
     }
     if !event.location.is_empty() {
         details = details.child(detail_row(IconName::MapPin, muted, div().min_w_0().child(event.location.clone())));

@@ -359,6 +359,10 @@ pub struct CalendarEvent {
     pub all_day: bool,
     // The series' rule, for each of its events.
     pub repeat: Repeat,
+    // Every this many days, weeks, months or years; 0 means 1.
+    pub every: u16,
+    // The series' last day; none for no end.
+    pub until: Option<chrono::NaiveDate>,
     pub notes: String,
     pub organizer: Option<Mailbox>,
     pub attendees: Vec<Attendee>,
@@ -403,6 +407,10 @@ impl CalendarEvent {
 
     pub fn repeats(&self) -> bool {
         self.repeat != Repeat::Never
+    }
+
+    pub fn same_rule(&self, other: &CalendarEvent) -> bool {
+        (self.repeat, self.every.max(1), self.until) == (other.repeat, other.every.max(1), other.until)
     }
 }
 

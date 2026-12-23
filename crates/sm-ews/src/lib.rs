@@ -387,6 +387,8 @@ fn event(calendar: &str, item: Node) -> Option<CalendarEvent> {
         location,
         notes,
         version,
+        every: 1,
+        until: None,
     })
 }
 

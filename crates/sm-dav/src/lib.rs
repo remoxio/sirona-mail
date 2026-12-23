@@ -11,7 +11,7 @@ use calcard::icalendar::{
     ICalendarTransparency, ICalendarValue, ICalendarValueType, ICalendarWeekday,
 };
 use calcard::vcard::{VCard, VCardProperty};
-use chrono::{DateTime, Local, NaiveDateTime, TimeZone};
+use chrono::{DateTime, Local, NaiveDate, NaiveDateTime, TimeZone};
 use reqwest::header::{CONTENT_TYPE, HeaderName, IF_MATCH, IF_NONE_MATCH, LOCATION};
 use reqwest::{Client, Method, StatusCode, Url};
 use roxmltree::{Document, Node};
@@ -343,17 +343,17 @@ const WEEKDAYS: [ICalendarWeekday; 5] = [
     ICalendarWeekday::Friday,
 ];
 
-// The plain rules the editor offers; anything more is kept as it is.
-fn repeat(rule: &ICalendarRecurrenceRule) -> Repeat {
-    let plain = rule.until.is_none()
-        && rule.count.is_none()
-        && rule.interval.unwrap_or(1) == 1
+// The rule, how often and its last day: the plain rules the editor offers; anything more is kept as it is.
+type Rule = (Repeat, u16, Option<NaiveDate>);
+
+fn repeat(rule: &ICalendarRecurrenceRule) -> Rule {
+    let plain = rule.count.is_none()
         && [rule.bysecond.len(), rule.byminute.len(), rule.byhour.len()].iter().all(|len| *len == 0)
         && [rule.byyearday.len(), rule.byweekno.len(), rule.bysetpos.len()].iter().all(|len| *len == 0)
         && rule.byday.iter().all(|day| day.ordwk.is_none());
     let days: Vec<ICalendarWeekday> = rule.byday.iter().map(|day| day.weekday).collect();
     let (month_days, months) = (rule.bymonthday.len(), rule.bymonth.len());
-    match rule.freq {
+    let repeat = match rule.freq {
         _ if !plain => Repeat::Other,
         ICalendarFrequency::Daily | ICalendarFrequency::Weekly if days == WEEKDAYS && month_days + months == 0 => {
             Repeat::Weekdays
@@ -363,11 +363,23 @@ fn repeat(rule: &ICalendarRecurrenceRule) -> Repeat {
         ICalendarFrequency::Monthly if days.is_empty() && month_days <= 1 && months == 0 => Repeat::Monthly,
         ICalendarFrequency::Yearly if days.is_empty() && month_days <= 1 && months <= 1 => Repeat::Yearly,
         _ => Repeat::Other,
+    };
+    match repeat {
+        Repeat::Other => (Repeat::Other, 1, None),
+        _ => (repeat, rule.interval.unwrap_or(1).max(1), rule.until.as_ref().and_then(last_day)),
     }
 }
 
-fn rule(repeat: Repeat) -> Option<ICalendarRecurrenceRule> {
-    let (freq, byday) = match repeat {
+// A UTC end is the local day it falls on; a date or a floating time is that day.
+fn last_day(until: &PartialDateTime) -> Option<NaiveDate> {
+    match until.has_time() && until.tz_hour.is_some() {
+        true => local(until.to_timestamp()?).map(|time| time.date()),
+        false => NaiveDate::from_ymd_opt(until.year?.into(), until.month?.into(), until.day?.into()),
+    }
+}
+
+fn rule(event: &CalendarEvent) -> Option<ICalendarRecurrenceRule> {
+    let (freq, byday) = match event.repeat {
         Repeat::Never | Repeat::Other => return None,
         Repeat::Daily => (ICalendarFrequency::Daily, Vec::new()),
         Repeat::Weekdays => {
@@ -377,7 +389,14 @@ fn rule(repeat: Repeat) -> Option<ICalendarRecurrenceRule> {
         Repeat::Monthly => (ICalendarFrequency::Monthly, Vec::new()),
         Repeat::Yearly => (ICalendarFrequency::Yearly, Vec::new()),
     };
-    Some(ICalendarRecurrenceRule { freq, byday, ..Default::default() })
+    let interval = (event.every > 1).then_some(event.every);
+    // A timed series ends at the last moment of its last local day, in UTC as RFC 5545 asks.
+    let until = event.until.and_then(|day| match event.all_day {
+        true => Some(PartialDateTime::from_date_timestamp(day.and_time(Default::default()).and_utc().timestamp())),
+        false => local_time(day.succ_opt()?.and_time(Default::default()))
+            .map(|next| PartialDateTime::from_utc_timestamp(next - 1)),
+    });
+    Some(ICalendarRecurrenceRule { freq, byday, interval, until, ..Default::default() })
 }
 
 // A subscribed feed's events: many UIDs in one file, each event its own id.
@@ -503,9 +522,9 @@ fn expand(
     let series = vevents.find_map(|component| match component.property(&ICalendarProperty::Rrule) {
         Some(entry) => match entry.values.first() {
             Some(ICalendarValue::RecurrenceRule(rule)) => Some(repeat(rule)),
-            _ => Some(Repeat::Other),
+            _ => Some((Repeat::Other, 1, None)),
         },
-        None => component.property(&ICalendarProperty::Rdate).map(|_| Repeat::Other),
+        None => component.property(&ICalendarProperty::Rdate).map(|_| (Repeat::Other, 1, None)),
     });
     ical.expand_dates(Tz::Floating, limit)
         .events
@@ -560,6 +579,10 @@ fn expand(
                 value(ICalendarProperty::Class),
                 Some(ICalendarValue::Classification(ICalendarClassification::Private | ICalendarClassification::Confidential))
             );
+            let (repeat, every, until) = match component.is_recurrent_or_override() {
+                true => own_rule.or(series).unwrap_or((Repeat::Other, 1, None)),
+                false => (Repeat::Never, 1, None),
+            };
             Some(CalendarEvent {
                 id,
                 calendar: calendar.into(),
@@ -567,10 +590,9 @@ fn expand(
                 start: from,
                 end: to,
                 all_day,
-                repeat: match component.is_recurrent_or_override() {
-                    true => own_rule.or(series).unwrap_or(Repeat::Other),
-                    false => Repeat::Never,
-                },
+                repeat,
+                every,
+                until,
                 organizer: component.property(&ICalendarProperty::Organizer).and_then(mailbox),
                 attendees: component.properties(&ICalendarProperty::Attendee).filter_map(attendee).collect(),
                 join: join.or_else(|| meeting_link([location.as_str(), notes.as_str(), url.as_str()])),
@@ -759,8 +781,8 @@ fn write_times(component: &mut ICalendarComponent, all_day: bool, start: i64, en
 }
 
 // A new rule drops the dates the old one added or left out.
-fn write_rule(component: &mut ICalendarComponent, repeat: Repeat) {
-    let rule = rule(repeat)
+fn write_rule(component: &mut ICalendarComponent, event: &CalendarEvent) {
+    let rule = rule(event)
         .map(|rule| entry(ICalendarProperty::Rrule, Vec::new(), ICalendarValue::RecurrenceRule(Box::new(rule))));
     replace(component, &[ICalendarProperty::Rrule, ICalendarProperty::Rdate, ICalendarProperty::Exdate], rule);
 }
@@ -815,7 +837,7 @@ fn change(
 ) -> Result<()> {
     let times = before
         .is_none_or(|before| (before.start, before.end, before.all_day) != (event.start, event.end, event.all_day));
-    let ruled = before.map_or(event.repeats(), |before| before.repeat != event.repeat);
+    let ruled = before.map_or(event.repeats(), |before| !before.same_rule(event));
     let master = master(ical)?;
     let repeating = events(ical).any(|at| ical.components[at].is_recurrent_or_override());
     match before {
@@ -862,7 +884,7 @@ fn change(
                 write_times(&mut ical.components[master], event.all_day, start, end, zone);
             }
             if event.repeat != Repeat::Other && (times || ruled) {
-                write_rule(&mut ical.components[master], event.repeat);
+                write_rule(&mut ical.components[master], event);
             }
         }
         _ => {
@@ -872,7 +894,7 @@ fn change(
                 write_times(component, event.all_day, event.start, event.end, zone);
             }
             if ruled {
-                write_rule(component, event.repeat);
+                write_rule(component, event);
             }
         }
     }
@@ -2345,14 +2367,35 @@ BEGIN:VALARM\r\nACTION:DISPLAY\r\nTRIGGER:-PT15M\r\nDESCRIPTION:Reminder\r\nEND:
     fn reads_the_plain_rules_only() {
         let read = |rule: &str| {
             let text = WEEKLY.replace("FREQ=WEEKLY;BYDAY=MO,WE", rule);
-            occurrences("home", "/w.ics", "", &text, 0, i64::MAX).remove(0).repeat
+            let event = occurrences("home", "/w.ics", "", &text, 0, i64::MAX).remove(0);
+            (event.repeat, event.every, event.until)
         };
-        assert_eq!(read("FREQ=WEEKLY;BYDAY=MO,WE"), Repeat::Other);
-        assert_eq!(read("FREQ=WEEKLY;BYDAY=MO"), Repeat::Weekly);
-        assert_eq!(read("FREQ=DAILY;BYDAY=MO,TU,WE,TH,FR"), Repeat::Weekdays);
-        assert_eq!(read("FREQ=MONTHLY;BYMONTHDAY=2"), Repeat::Monthly);
-        assert_eq!(read("FREQ=WEEKLY;INTERVAL=2"), Repeat::Other);
-        assert_eq!(read("FREQ=DAILY;COUNT=3"), Repeat::Other);
+        let new_year = NaiveDate::from_ymd_opt(2026, 12, 31);
+        assert_eq!(read("FREQ=WEEKLY;BYDAY=MO,WE").0, Repeat::Other);
+        assert_eq!(read("FREQ=WEEKLY;BYDAY=MO"), (Repeat::Weekly, 1, None));
+        assert_eq!(read("FREQ=DAILY;BYDAY=MO,TU,WE,TH,FR").0, Repeat::Weekdays);
+        assert_eq!(read("FREQ=MONTHLY;BYMONTHDAY=2").0, Repeat::Monthly);
+        assert_eq!(read("FREQ=WEEKLY;INTERVAL=2"), (Repeat::Weekly, 2, None));
+        assert_eq!(read("FREQ=WEEKLY;UNTIL=20261231"), (Repeat::Weekly, 1, new_year));
+        assert_eq!(read("FREQ=DAILY;COUNT=3").0, Repeat::Other);
+    }
+
+    #[test]
+    fn writes_how_often_and_until_when() {
+        let event = CalendarEvent {
+            repeat: Repeat::Weekly,
+            every: 2,
+            until: NaiveDate::from_ymd_opt(2026, 12, 31),
+            start: utc("2026-11-02T09:30:00+01:00"),
+            end: utc("2026-11-02T10:00:00+01:00"),
+            ..CalendarEvent::default()
+        };
+        let written = rule(&event).unwrap();
+        assert_eq!(written.interval, Some(2));
+        assert_eq!(last_day(written.until.as_ref().unwrap()), event.until);
+        let all_day = rule(&CalendarEvent { all_day: true, ..event.clone() }).unwrap();
+        assert!(!all_day.until.unwrap().has_time());
+        assert_eq!(rule(&CalendarEvent { every: 1, until: None, ..event }).unwrap().interval, None);
     }
 
     #[test]

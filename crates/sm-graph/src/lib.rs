@@ -431,6 +431,8 @@ fn event(calendar: &str, event: GraphEvent) -> Option<CalendarEvent> {
         notes,
         reminder: event.reminder_minutes_before_start.filter(|_| event.is_reminder_on),
         version: event.etag,
+        every: 1,
+        until: None,
     })
 }
 
@@ -494,8 +496,8 @@ fn event_changes(before: Option<&CalendarEvent>, event: &CalendarEvent, zone: Op
             body.insert("reminderMinutesBeforeStart".into(), json!(minutes));
         }
     }
-    if before.map_or(event.repeats(), |before| before.repeat != event.repeat) && event.repeat != Repeat::Other {
-        body.insert("recurrence".into(), recurrence(event.repeat, event.start));
+    if before.map_or(event.repeats(), |before| !before.same_rule(event)) && event.repeat != Repeat::Other {
+        body.insert("recurrence".into(), recurrence(event, event.start));
     }
     Value::Object(body)
 }
@@ -505,22 +507,28 @@ fn local(time: i64) -> Option<NaiveDateTime> {
 }
 
 // Null for none, which ends a series.
-fn recurrence(repeat: Repeat, start: i64) -> Value {
+fn recurrence(event: &CalendarEvent, start: i64) -> Value {
     const DAYS: [&str; 7] = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"];
     let Some(day) = local(start).map(|time| time.date()) else { return Value::Null };
-    let pattern = match repeat {
+    let interval = event.every.max(1);
+    let pattern = match event.repeat {
         Repeat::Never | Repeat::Other => return Value::Null,
-        Repeat::Daily => json!({ "type": "daily", "interval": 1 }),
-        Repeat::Weekdays => json!({ "type": "weekly", "interval": 1, "daysOfWeek": DAYS[..5] }),
-        Repeat::Weekly => {
-            json!({ "type": "weekly", "interval": 1, "daysOfWeek": [DAYS[day.weekday().num_days_from_monday() as usize]] })
-        }
-        Repeat::Monthly => json!({ "type": "absoluteMonthly", "interval": 1, "dayOfMonth": day.day() }),
+        Repeat::Daily => json!({ "type": "daily", "interval": interval }),
+        Repeat::Weekdays => json!({ "type": "weekly", "interval": interval, "daysOfWeek": DAYS[..5] }),
+        Repeat::Weekly => json!({
+            "type": "weekly", "interval": interval, "daysOfWeek": [DAYS[day.weekday().num_days_from_monday() as usize]]
+        }),
+        Repeat::Monthly => json!({ "type": "absoluteMonthly", "interval": interval, "dayOfMonth": day.day() }),
         Repeat::Yearly => {
-            json!({ "type": "absoluteYearly", "interval": 1, "dayOfMonth": day.day(), "month": day.month() })
+            json!({ "type": "absoluteYearly", "interval": interval, "dayOfMonth": day.day(), "month": day.month() })
         }
     };
-    json!({ "pattern": pattern, "range": { "type": "noEnd", "startDate": day.format("%Y-%m-%d").to_string() } })
+    let start = day.format("%Y-%m-%d").to_string();
+    let range = match event.until {
+        Some(last) => json!({ "type": "endDate", "startDate": start, "endDate": last.format("%Y-%m-%d").to_string() }),
+        None => json!({ "type": "noEnd", "startDate": start }),
+    };
+    json!({ "pattern": pattern, "range": range })
 }
 
 // All of a series: it moves as the shown event did, in local time, its rule's first day with it.
@@ -550,8 +558,8 @@ fn series_changes(
             changes["recurrence"] = rule;
         }
     }
-    if event.repeat != Repeat::Other && (times || before.repeat != event.repeat) {
-        changes["recurrence"] = recurrence(event.repeat, start);
+    if event.repeat != Repeat::Other && (times || !before.same_rule(event)) {
+        changes["recurrence"] = recurrence(event, start);
     }
     Ok(())
 }

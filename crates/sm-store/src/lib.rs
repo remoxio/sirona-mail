@@ -247,6 +247,15 @@ ALTER TABLE message ADD COLUMN from_address TEXT NOT NULL DEFAULT '';
 PRAGMA user_version = 16;
 COMMIT;";
 
+// How often a series repeats and its last day; events are fetched again to bring them.
+const EVENT_RULE_ENDS: &str = "BEGIN;
+ALTER TABLE event ADD COLUMN every INTEGER NOT NULL DEFAULT 1;
+ALTER TABLE event ADD COLUMN until TEXT;
+DELETE FROM event;
+DELETE FROM sync_state WHERE scope LIKE 'events:%';
+PRAGMA user_version = 21;
+COMMIT;";
+
 const REPEATS: [Repeat; 7] =
     [Repeat::Never, Repeat::Daily, Repeat::Weekdays, Repeat::Weekly, Repeat::Monthly, Repeat::Yearly, Repeat::Other];
 
@@ -469,6 +478,9 @@ impl Store {
         }
         if version < 20 {
             connection.execute_batch(BOOKS)?;
+        }
+        if version < 21 {
+            connection.execute_batch(EVENT_RULE_ENDS)?;
         }
         Ok(Self { connection: Mutex::new(connection) })
     }
@@ -792,7 +804,8 @@ impl Store {
             })?
             .collect::<Result<Vec<_>>>()?;
         let query =
-            "SELECT id, calendar, title, location, starts_at, ends_at, all_day, repeats, notes, people, join_link, version, reminder
+            "SELECT id, calendar, title, location, starts_at, ends_at, all_day, repeats, notes, people, join_link, version, reminder,
+                    every, until
                      FROM event
                      WHERE account_id = ?1 AND starts_at < ?3 AND max(ends_at, starts_at + 1) > ?2 ORDER BY starts_at";
         let events = connection
@@ -811,6 +824,8 @@ impl Store {
                     join: row.get(10)?,
                     version: row.get(11)?,
                     reminder: row.get(12)?,
+                    every: row.get(13)?,
+                    until: row.get::<_, Option<String>>(14)?.and_then(|day| day.parse().ok()),
                     ..CalendarEvent::default()
                 };
                 decode_people(&row.get::<_, String>(9)?, &mut event);
@@ -847,8 +862,8 @@ impl Store {
         {
             let mut insert = transaction.prepare(
                 "INSERT INTO event (account_id, id, calendar, title, location, starts_at, ends_at, all_day, repeats,
-                                    notes, people, join_link, version, reminder)
-                 VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14)",
+                                    notes, people, join_link, version, reminder, every, until)
+                 VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, ?15, ?16)",
             )?;
             for event in events {
                 insert.execute(params![
@@ -865,7 +880,9 @@ impl Store {
                     encode_people(event),
                     event.join,
                     event.version,
-                    event.reminder
+                    event.reminder,
+                    event.every,
+                    event.until.map(|day| day.to_string())
                 ])?;
             }
         }
@@ -1112,6 +1129,8 @@ mod tests {
         let detailed = CalendarEvent {
             id: "https://dav/home/r.ics".into(),
             repeat: Repeat::Weekdays,
+            every: 2,
+            until: "2027-01-31".parse().ok(),
             notes: "Bring\tthe slides\nand coffee".into(),
             organizer: Some(person("Ada\tW", "ada@x")),
             attendees: vec![

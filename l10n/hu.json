@@ -1256,6 +1256,9 @@
   "event.field.end": {
     "message": "Befejezés"
   },
+  "event.field.every": {
+    "message": "Gyakoriság"
+  },
   "event.field.invite": {
     "message": "Meghívás"
   },
@@ -1282,6 +1285,9 @@
   },
   "event.field.title": {
     "message": "Cím"
+  },
+  "event.field.until": {
+    "message": "Vége"
   },
   "event.invite.bad_addresses": {
     "message": "A meghívottak címei közül néhány hibás."
@@ -1325,8 +1331,14 @@
   "event.repeat.as_it_is": {
     "message": "Változatlanul"
   },
+  "event.repeat.bad_every": {
+    "message": "Az ismétlés gyakorisága 1 és 99 között lehet."
+  },
   "event.repeat.daily": {
     "message": "Naponta"
+  },
+  "event.repeat.every_n": {
+    "message": "{count} {unit}"
   },
   "event.repeat.monthly": {
     "message": "Havonta"
@@ -1334,8 +1346,29 @@
   "event.repeat.never": {
     "message": "Soha"
   },
+  "event.repeat.no_end": {
+    "message": "Nincs vége"
+  },
   "event.repeat.repeats": {
     "message": "Ismétlődik"
+  },
+  "event.repeat.unit.days": {
+    "message": "naponta"
+  },
+  "event.repeat.unit.months": {
+    "message": "havonta"
+  },
+  "event.repeat.unit.weeks": {
+    "message": "hetente"
+  },
+  "event.repeat.unit.years": {
+    "message": "évente"
+  },
+  "event.repeat.until": {
+    "message": "{day}-ig"
+  },
+  "event.repeat.until_before_start": {
+    "message": "Az ismétlés vége a kezdés előtt van."
   },
   "event.repeat.weekdays": {
     "message": "Minden hétköznap"
