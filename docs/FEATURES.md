@@ -11,7 +11,7 @@ What other mail, calendar and contacts apps do, and where Sirona Mail stands. Th
 | Feature | Who has it | Ours | Priority |
 |---|---|---|---|
 | Drafts (autosave, Drafts folder, resume) | all | Done (untested on real servers) | — |
-| Rich text composer (bold, lists, links, inline pictures) | all | Partly (formatting bar and Ctrl+B/I/U: bold, italic, underline, strikethrough, bulleted and numbered lists, links, clear formatting; inline pictures (shown in the text as [name], sent in place by Content-ID); undo keeps formatting; replies quote as HTML; sent as HTML beside the plain text only when something is formatted, listed or quoted; drafts keep it; no fonts, sizes or colours; pasted formatting is lost, as GPUI's clipboard holds plain text only) | P1 |
+| Rich text composer (bold, lists, links, inline pictures) | all | Partly (formatting bar and Ctrl+B/I/U: bold, italic, underline, strikethrough, text and highlight colours, bulleted and numbered lists, links, clear formatting; inline pictures (shown in the text as [name], sent in place by Content-ID); undo keeps formatting; replies quote as HTML; sent as HTML beside the plain text only when something is formatted, listed or quoted; drafts keep it; no fonts or sizes, as GPUI's text box draws one font and size; pasted formatting is lost, as GPUI's clipboard holds plain text only) | P1 |
 | Own signatures per account and address | all | Done per account, plain text (Gmail's per address when none is set) | — |
 | Recipient suggestions from contacts and sent mail | all | Done (contacts, then everyone in mail read here; no ranking by recent use) | — |
 | Choose the From account and alias in the composer | all | Done (other accounts, own aliases, Gmail send-as) | — |

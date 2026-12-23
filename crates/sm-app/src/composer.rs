@@ -84,6 +84,8 @@ pub struct Composer {
     // A link being written for this range of the body.
     linking: Option<(std::ops::Range<usize>, Entity<InputState>)>,
     _link: Option<Subscription>,
+    // The swatch row open under the bar.
+    painting: Option<sm_core::rich::Paint>,
     files: Vec<(PathBuf, Attachment)>,
     bcc: bool,
     receipt: bool,
@@ -453,6 +455,7 @@ impl Composer {
             history: Default::default(),
             linking: None,
             _link: None,
+            painting: None,
             files: Vec::new(),
             bcc: false,
             receipt: false,

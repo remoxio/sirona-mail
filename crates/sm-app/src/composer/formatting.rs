@@ -5,7 +5,7 @@ use std::ops::Range;
 use std::path::PathBuf;
 
 use gpui_kit::component::input::TextDecoration;
-use sm_core::rich::{self, Mark, Style};
+use sm_core::rich::{self, Mark, Paint, Style};
 
 actions!(composer, [Bold, Italic, Underline]);
 
@@ -16,7 +16,14 @@ fn highlight(style: &Style, link: Hsla) -> HighlightStyle {
         font_style: style.italic.then_some(FontStyle::Italic),
         underline: (style.underline || style.link.is_some()).then_some(line),
         strikethrough: style.strike.then_some(StrikethroughStyle { thickness: px(1.), color: None }),
-        color: style.link.is_some().then_some(link),
+        // On a highlight, text as the recipient sees it on white.
+        color: match (&style.link, style.color, style.highlight) {
+            (Some(_), _, _) => Some(link),
+            (_, Some(color), _) => Some(rgb(color).into()),
+            (_, None, Some(_)) => Some(rgb(0x000000).into()),
+            _ => None,
+        },
+        background_color: style.highlight.map(|color| rgb(color).into()),
         ..HighlightStyle::default()
     }
 }
@@ -90,6 +97,21 @@ impl Composer {
             self.rich.toggle(range, mark);
             self.show_styles(cx);
         }
+        self.body.update(cx, |body, cx| body.focus(window, cx));
+        cx.notify();
+    }
+
+    fn paint(&mut self, paint: Paint, color: Option<u32>, window: &mut Window, cx: &mut Context<Self>) {
+        let range = self.body.read(cx).selected_range();
+        if range.is_empty() {
+            let mut style = self.current(cx);
+            style.set_paint(paint, color);
+            self.pending = Some(style);
+        } else {
+            self.rich.set_paint(range, paint, color);
+            self.show_styles(cx);
+        }
+        self.painting = None;
         self.body.update(cx, |body, cx| body.focus(window, cx));
         cx.notify();
     }
@@ -267,6 +289,26 @@ impl Composer {
                     .tooltip(t!("composer.format.link"))
                     .on_click(cx.listener(|this, _, window, cx| this.start_link(window, cx))),
             )
+            .child(div().w(px(1.)).h(px(16.)).mx_1().bg(border))
+            .children(
+                [
+                    (Paint::Text, "text-color", IconName::Baseline, t!("composer.format.color")),
+                    (Paint::Highlight, "highlight", IconName::Highlighter, t!("composer.format.highlight")),
+                ]
+                .map(|(paint, id, icon, tip)| {
+                    Button::new(id)
+                        .ghost()
+                        .xsmall()
+                        .icon(icon)
+                        .selected(style.paint(paint).is_some() || self.painting == Some(paint))
+                        .tooltip(tip)
+                        .on_click(cx.listener(move |this, _, _, cx| {
+                            this.painting = if this.painting == Some(paint) { None } else { Some(paint) };
+                            cx.notify();
+                        }))
+                }),
+            )
+            .child(div().w(px(1.)).h(px(16.)).mx_1().bg(border))
             .child(
                 Button::new("picture")
                     .ghost()
@@ -313,6 +355,37 @@ impl Composer {
                     },
                 )))
         });
-        v_flex().child(bar).children(linking)
+        let painting = self.painting.map(|paint| {
+            let colors: &[u32] = match paint {
+                Paint::Text => &rich::TEXT_COLORS,
+                Paint::Highlight => &rich::HIGHLIGHTS,
+            };
+            h_flex()
+                .px_3()
+                .py_1()
+                .gap_1p5()
+                .border_b_1()
+                .border_color(border)
+                .children(colors.iter().map(|&color| {
+                    div()
+                        .id(("swatch", color))
+                        .size(px(18.))
+                        .rounded(px(3.))
+                        .border_1()
+                        .border_color(border)
+                        .bg(rgb(color))
+                        .cursor_pointer()
+                        .on_click(cx.listener(move |this, _, window, cx| this.paint(paint, Some(color), window, cx)))
+                }))
+                .child(
+                    Button::new("no-color")
+                        .ghost()
+                        .xsmall()
+                        .icon(IconName::Ban)
+                        .label(t!("composer.format.color.none"))
+                        .on_click(cx.listener(move |this, _, window, cx| this.paint(paint, None, window, cx))),
+                )
+        });
+        v_flex().child(bar).children(linking).children(painting)
     }
 }

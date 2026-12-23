@@ -1007,6 +1007,15 @@
   "composer.format.clear": {
     "message": "Formázás törlése"
   },
+  "composer.format.color": {
+    "message": "Betűszín"
+  },
+  "composer.format.color.none": {
+    "message": "Nincs"
+  },
+  "composer.format.highlight": {
+    "message": "Kiemelés"
+  },
   "composer.format.italic": {
     "message": "Dőlt"
   },

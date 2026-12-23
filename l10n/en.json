@@ -1343,6 +1343,18 @@
     "description": "Composer formatting bar",
     "message": "Clear formatting"
   },
+  "composer.format.color": {
+    "description": "Formatting bar button: colour of the selected text",
+    "message": "Text colour"
+  },
+  "composer.format.color.none": {
+    "description": "Removes the text or highlight colour in the composer",
+    "message": "None"
+  },
+  "composer.format.highlight": {
+    "description": "Formatting bar button: background colour behind the selected text",
+    "message": "Highlight"
+  },
   "composer.format.italic": {
     "description": "Composer formatting bar",
     "message": "Italic"

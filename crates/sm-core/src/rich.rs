@@ -10,7 +10,20 @@ pub struct Style {
     pub underline: bool,
     pub strike: bool,
     pub link: Option<String>,
+    // 0xRRGGBB.
+    pub color: Option<u32>,
+    pub highlight: Option<u32>,
 }
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Paint {
+    Text,
+    Highlight,
+}
+
+// The swatches offered, as Outlook's: dark enough on white, and light highlights.
+pub const TEXT_COLORS: [u32; 8] = [0xC00000, 0xE36C09, 0x00A651, 0x0070C0, 0x002060, 0x7030A0, 0x7F7F7F, 0x000000];
+pub const HIGHLIGHTS: [u32; 5] = [0xFFFF00, 0x92D050, 0x00B0F0, 0xFF99CC, 0xFFC000];
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Mark {
@@ -36,6 +49,20 @@ impl Style {
             Mark::Italic => self.italic = on,
             Mark::Underline => self.underline = on,
             Mark::Strike => self.strike = on,
+        }
+    }
+
+    pub fn paint(&self, paint: Paint) -> Option<u32> {
+        match paint {
+            Paint::Text => self.color,
+            Paint::Highlight => self.highlight,
+        }
+    }
+
+    pub fn set_paint(&mut self, paint: Paint, color: Option<u32>) {
+        match paint {
+            Paint::Text => self.color = color,
+            Paint::Highlight => self.highlight = color,
         }
     }
 
@@ -134,6 +161,10 @@ impl Rich {
         self.restyle(range, |style| style.link = link.clone());
     }
 
+    pub fn set_paint(&mut self, range: Range<usize>, paint: Paint, color: Option<u32>) {
+        self.restyle(range, |style| style.set_paint(paint, color));
+    }
+
     pub fn clear(&mut self, range: Range<usize>) {
         self.restyle(range, |style| *style = Style::default());
     }
@@ -219,6 +250,13 @@ impl Rich {
             if let Some(link) = &style.link {
                 open.push_str(&format!("<a href=\"{}\">", escape(link)));
                 close.push("</a>");
+            }
+            let colors = [("color", style.color), ("background-color", style.highlight)];
+            let colors: Vec<String> =
+                colors.iter().filter_map(|(name, color)| Some(format!("{name}:#{:06x}", (*color)?))).collect();
+            if !colors.is_empty() {
+                open.push_str(&format!("<span style=\"{}\">", colors.join(";")));
+                close.push("</span>");
             }
             for (on, tag) in [(style.bold, "b"), (style.italic, "i"), (style.underline, "u"), (style.strike, "s")] {
                 if on {
@@ -420,6 +458,7 @@ pub fn from_html(html: &str) -> (String, Rich) {
     let (mut text, mut rich) = (String::new(), Rich::default());
     let (mut style, mut counts) = (Style::default(), [0usize; 4]);
     let (mut numbers, mut quote): (Vec<Option<u32>>, bool) = (Vec::new(), false);
+    let mut painted: Vec<(Option<u32>, Option<u32>)> = Vec::new();
     let body = html.find("<body").and_then(|at| html[at..].find('>').map(|end| at + end + 1)).unwrap_or(0);
     let mut rest = &html[body..];
     let line_end = |text: &mut String| {
@@ -476,6 +515,21 @@ pub fn from_html(html: &str) -> (String, Rich) {
         match (name.as_str(), closing) {
             ("a", false) => style.link = attribute(tag, "href").map(|link| unescape(&link)),
             ("a", true) => style.link = None,
+            ("span", false) => {
+                painted.push((style.color, style.highlight));
+                let css = attribute(tag, "style").unwrap_or_default().to_ascii_lowercase();
+                for rule in css.split(';') {
+                    let Some((name, value)) = rule.split_once(':') else { continue };
+                    let hex = value.trim().strip_prefix('#').filter(|hex| hex.len() == 6);
+                    let Some(color) = hex.and_then(|hex| u32::from_str_radix(hex, 16).ok()) else { continue };
+                    match name.trim() {
+                        "color" => style.color = Some(color),
+                        "background-color" | "background" => style.highlight = Some(color),
+                        _ => {}
+                    }
+                }
+            }
+            ("span", true) => (style.color, style.highlight) = painted.pop().unwrap_or_default(),
             ("br", _) => text.push('\n'),
             ("img", false) => {
                 if let Some(src) = attribute(tag, "src").filter(|src| src.starts_with("cid:")) {
@@ -530,6 +584,19 @@ mod tests {
 
     fn bold() -> Style {
         Style { bold: true, ..Style::default() }
+    }
+
+    #[test]
+    fn paints_text_and_reads_it_back() {
+        let mut rich = Rich::default();
+        rich.set_paint(0..3, Paint::Text, Some(0xC00000));
+        rich.set_paint(2..6, Paint::Highlight, Some(0xFFFF00));
+        let html = rich.to_html("red yellow");
+        assert!(html.contains("<span style=\"color:#c00000\">re</span>"), "{html}");
+        assert!(html.contains("<span style=\"color:#c00000;background-color:#ffff00\">d</span>"), "{html}");
+        assert_eq!(from_html(&html), ("red yellow".to_string(), rich.clone()));
+        rich.set_paint(0..10, Paint::Text, None);
+        assert_eq!(rich.spans(), &[(2..6, Style { highlight: Some(0xFFFF00), ..Style::default() })]);
     }
 
     #[test]
