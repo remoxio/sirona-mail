@@ -28,7 +28,7 @@ impl Composer {
             return;
         }
         let old = std::mem::replace(&mut self.last, text.clone());
-        self.rich.edited(&old, &text, self.pending.take());
+        self.history.edited(&mut self.rich, &old, &text, self.pending.take());
         let cursor = self.body.read(cx).cursor();
         if text.len() == old.len() + 1
             && text[..cursor].ends_with('\n')
@@ -58,6 +58,7 @@ impl Composer {
     }
 
     pub(super) fn show_styles(&mut self, cx: &mut Context<Self>) {
+        self.history.keep(&self.last, &self.rich);
         let link = cx.theme().link;
         let decorations = self
             .rich

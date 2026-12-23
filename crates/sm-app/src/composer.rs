@@ -80,6 +80,7 @@ pub struct Composer {
     rich: sm_core::rich::Rich,
     last: String,
     pending: Option<sm_core::rich::Style>,
+    history: sm_core::rich::History,
     // A link being written for this range of the body.
     linking: Option<(std::ops::Range<usize>, Entity<InputState>)>,
     _link: Option<Subscription>,
@@ -449,6 +450,7 @@ impl Composer {
             body,
             rich,
             pending: None,
+            history: Default::default(),
             linking: None,
             _link: None,
             files: Vec::new(),

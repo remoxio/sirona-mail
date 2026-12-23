@@ -343,10 +343,34 @@ pub fn toggle_list(text: &str, range: Range<usize>, numbered: bool) -> Vec<(Rang
     edits
 }
 
-// HTML only when something is formatted; plain mail stays plain.
+// HTML only when something is formatted, listed or quoted; plain mail stays plain.
 pub fn html_for(text: &str, rich: &Rich) -> Option<String> {
-    let listed = text.lines().any(|line| list_mark(line).is_some());
-    (!rich.is_plain() || listed).then(|| rich.to_html(text))
+    let marked = text.lines().any(|line| list_mark(line).is_some() || line.starts_with('>'));
+    (!rich.is_plain() || marked).then(|| rich.to_html(text))
+}
+
+// Undo brings an earlier text back exactly: its formatting comes back with it.
+#[derive(Default)]
+pub struct History(std::collections::VecDeque<(String, Rich)>);
+
+impl History {
+    pub fn edited(&mut self, rich: &mut Rich, old: &str, new: &str, typing: Option<Style>) {
+        match self.0.iter().rev().find(|(text, _)| text == new) {
+            Some((_, earlier)) => *rich = earlier.clone(),
+            None => rich.edited(old, new, typing),
+        }
+    }
+
+    // After every change, formatting alone included.
+    pub fn keep(&mut self, text: &str, rich: &Rich) {
+        if self.0.back().is_some_and(|(last, _)| last == text) {
+            self.0.pop_back();
+        }
+        self.0.push_back((text.to_string(), rich.clone()));
+        if self.0.len() > 200 {
+            self.0.pop_front();
+        }
+    }
 }
 
 // What a typed link points at: an address gets mailto:, a bare host https://.
@@ -546,8 +570,22 @@ mod tests {
         assert_eq!(from_html(&html), (text.to_string(), rich.clone()));
         assert_eq!(html_for(text, &rich), Some(html));
         assert_eq!(html_for("plain", &Rich::default()), None);
+        assert!(html_for("Hi\n\nAda wrote:\n> hello", &Rich::default()).is_some());
         let other = "<html><head><style>p{}</style></head><body><style>b{}</style><p>One</p><p>Two</p></body></html>";
         assert_eq!(from_html(other).0, "One\nTwo");
+    }
+
+    #[test]
+    fn undo_brings_formatting_back() {
+        let (mut rich, mut history) = (Rich::default(), History::default());
+        history.keep("", &rich);
+        history.edited(&mut rich, "", "bold", None);
+        rich.toggle(0..4, Mark::Bold);
+        history.keep("bold", &rich);
+        history.edited(&mut rich, "bold", "", None);
+        history.keep("", &rich);
+        history.edited(&mut rich, "", "bold", None);
+        assert!(rich.style_at(0).bold);
     }
 
     #[test]
