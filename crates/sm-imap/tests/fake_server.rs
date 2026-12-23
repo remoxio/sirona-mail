@@ -1,7 +1,7 @@
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
-use sm_core::{Attachment, Error, Folder, FolderChange, MailBackend, Mailbox, Outgoing};
+use sm_core::{Attachment, Error, Folder, FolderChange, MailBackend, Mailbox, MessageSummary, Outgoing};
 use sm_imap::{ImapBackend, ImapSettings};
 use sm_smtp::{Security, SmtpSettings};
 use tokio::io::{AsyncBufReadExt, AsyncWriteExt, BufReader};
@@ -135,7 +135,7 @@ async fn serve(stream: TcpStream, log: Arc<Mutex<Vec<String>>>) {
     writer.write_all(b"* OK fake ready\r\n").await.unwrap();
     let (mut held, mut statuses, mut authenticating) = (String::new(), 0, None);
     let (mut idles, mut idling) = (0, String::new());
-    let (mut mover, mut selected) = (false, String::new());
+    let (mut mover, mut selected, mut modseq) = (false, String::new(), false);
     while let Ok(Some(mut line)) = lines.next_line().await {
         while line.ends_with("+}")
             && let Ok(Some(rest)) = lines.next_line().await
@@ -190,11 +190,21 @@ async fn serve(stream: TcpStream, log: Arc<Mutex<Vec<String>>>) {
             continue;
         }
         mover |= command.starts_with("LOGIN \"mover\"");
+        modseq |= command.starts_with("LOGIN \"modseq\"");
         if command.starts_with("SELECT ") || command.starts_with("EXAMINE ") {
             selected = command.split_once(' ').map(|(_, mailbox)| mailbox.to_string()).unwrap_or_default();
         }
         let reply = match command {
             "CAPABILITY" if mover => respond(tag, "CAPABILITY mover"),
+            // A CONDSTORE server where nothing comes or goes, and 7 is read elsewhere.
+            "CAPABILITY" if modseq => format!("* CAPABILITY IMAP4rev1 CONDSTORE\r\n{tag} OK done\r\n"),
+            "NOOP" if modseq => format!("{tag} OK done\r\n"),
+            "FETCH 1:* (UID FLAGS MODSEQ)" => format!(
+                "* 1 FETCH (UID 8 FLAGS (\\Seen) MODSEQ (5))\r\n* 2 FETCH (UID 7 FLAGS () MODSEQ (9))\r\n{tag} OK done\r\n"
+            ),
+            "UID FETCH 1:* (UID FLAGS) (CHANGEDSINCE 9)" => {
+                format!("* 2 FETCH (UID 7 FLAGS (\\Seen) MODSEQ (12))\r\n{tag} OK done\r\n")
+            }
             search if search.starts_with("UID SEARCH HEADER") && selected == "\"Drafts\"" => {
                 format!("* SEARCH 12\r\n{tag} OK done\r\n")
             }
@@ -245,6 +255,27 @@ fn changes(log: &Mutex<Vec<String>>) -> Vec<String> {
             false => command.to_string(),
         })
         .collect()
+}
+
+#[tokio::test]
+async fn asks_only_for_what_changed_on_a_condstore_server() {
+    let (mut backend, log) = fake_server_as("modseq").await;
+    let unread = |messages: Vec<MessageSummary>| messages.iter().map(|m| (m.id.clone(), m.unread)).collect::<Vec<_>>();
+    let first = unread(backend.messages("INBOX", 200).await.unwrap());
+    assert_eq!(first, [("7".to_string(), true), ("8".to_string(), false)]);
+    assert_eq!(unread(backend.messages("INBOX", 200).await.unwrap()), first);
+    let third = unread(backend.messages("INBOX", 200).await.unwrap());
+    assert_eq!(third, [("7".to_string(), false), ("8".to_string(), false)]);
+    let log = log.lock().unwrap();
+    let asked: Vec<&str> = log
+        .iter()
+        .filter_map(|line| line.split_once(' ').map(|(_, command)| command))
+        .filter(|command| command.contains("FETCH") && !command.contains("BODY.PEEK"))
+        .collect();
+    assert_eq!(
+        asked,
+        ["FETCH 1:* (UID FLAGS)", "FETCH 1:* (UID FLAGS MODSEQ)", "UID FETCH 1:* (UID FLAGS) (CHANGEDSINCE 9)"]
+    );
 }
 
 #[tokio::test]

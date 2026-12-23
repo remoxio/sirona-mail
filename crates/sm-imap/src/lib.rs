@@ -71,6 +71,9 @@ pub struct ImapBackend {
     validity: Option<u32>,
     // Headers already fetched, by folder and UIDVALIDITY, so a refresh asks only for flags.
     known: HashMap<String, (Option<u32>, HashMap<String, MessageSummary>)>,
+    // CONDSTORE support, once known, and each folder's highest MODSEQ seen.
+    condstore: Option<bool>,
+    modseq: HashMap<String, u64>,
 }
 
 // A server that does not answer is as unreachable as one that refuses.
@@ -559,6 +562,8 @@ impl ImapBackend {
             folders: None,
             validity: None,
             known: HashMap::new(),
+            condstore: None,
+            modseq: HashMap::new(),
         }
     }
 
@@ -660,15 +665,19 @@ impl ImapBackend {
 
     async fn latest(&mut self, folder: &str, limit: u32) -> Result<Vec<MessageSummary>> {
         let host = self.settings.host.clone();
-        let mut exists = match self.open.as_ref().is_some_and(|(open, _)| open == folder) {
-            true => self.noop(folder).await?,
-            false => 0,
+        let before = self.exists;
+        let (mut exists, mut calm) = match self.open.as_ref().is_some_and(|(open, _)| open == folder) {
+            true => {
+                let (exists, gone) = self.noop(folder).await?;
+                (exists, !gone && exists == before)
+            }
+            false => (0, false),
         };
         // A kept count of 0 would empty the list: ask the server.
         if exists == 0 {
             self.open = None;
             self.open_folder(folder, false).await?;
-            exists = self.exists;
+            (exists, calm) = (self.exists, false);
         }
         if exists == 0 || limit == 0 {
             return Ok(Vec::new());
@@ -678,18 +687,49 @@ impl ImapBackend {
             Some((seen, known)) if seen == validity => known,
             _ => HashMap::new(),
         };
-        let session = self.session().await?;
         let first = exists.saturating_sub(limit - 1).max(1);
-        let fetching =
-            async { session.fetch(format!("{first}:*"), "(UID FLAGS)").await?.try_collect::<Vec<Fetch>>().await };
-        let flags = timed(|| format!("{host} FETCH {} flags", exists - first + 1), fetching).await.map_err(lost)?;
-        let (mut messages, missing) = refreshed(&known, &flags);
-        if !missing.is_empty() {
-            let set = missing.iter().map(u32::to_string).collect::<Vec<_>>().join(",");
-            let fetching = async { session.uid_fetch(&set, SUMMARY).await?.try_collect::<Vec<Fetch>>().await };
-            let fetches =
-                timed(|| format!("{host} UID FETCH {} headers", missing.len()), fetching).await.map_err(lost)?;
-            messages.extend(fetches.iter().filter_map(summary));
+        let whole = known.len() == (exists - first + 1) as usize;
+        let since = self.modseq.remove(folder).filter(|_| calm && whole);
+        if calm && whole && self.condstore.is_none() {
+            let session = self.session().await?;
+            self.condstore = Some(session.capabilities().await.map_err(lost)?.has_str("CONDSTORE"));
+        }
+        let condstore = self.condstore == Some(true);
+        let seen;
+        let session = self.session().await?;
+        let mut messages = match since.filter(|_| condstore) {
+            // Nothing came or went while the folder stayed open: only what changed since is asked for.
+            Some(since) => {
+                let query = format!("(UID FLAGS) (CHANGEDSINCE {since})");
+                let fetching = async { session.uid_fetch("1:*", &query).await?.try_collect::<Vec<Fetch>>().await };
+                let changes = timed(|| format!("{host} UID FETCH changed since"), fetching).await.map_err(lost)?;
+                seen = Some(changes.iter().filter_map(|fetch| fetch.modseq).max().unwrap_or(since).max(since));
+                let (changed, _) = refreshed(&known, &changes);
+                let mut known = known;
+                known.extend(changed.into_iter().map(|message| (message.id.clone(), message)));
+                known.into_values().collect()
+            }
+            None => {
+                let query = if condstore { "(UID FLAGS MODSEQ)" } else { "(UID FLAGS)" };
+                let fetching =
+                    async { session.fetch(format!("{first}:*"), query).await?.try_collect::<Vec<Fetch>>().await };
+                let flags =
+                    timed(|| format!("{host} FETCH {} flags", exists - first + 1), fetching).await.map_err(lost)?;
+                seen = flags.iter().filter_map(|fetch| fetch.modseq).max();
+                let (mut messages, missing) = refreshed(&known, &flags);
+                if !missing.is_empty() {
+                    let set = missing.iter().map(u32::to_string).collect::<Vec<_>>().join(",");
+                    let fetching = async { session.uid_fetch(&set, SUMMARY).await?.try_collect::<Vec<Fetch>>().await };
+                    let fetches = timed(|| format!("{host} UID FETCH {} headers", missing.len()), fetching)
+                        .await
+                        .map_err(lost)?;
+                    messages.extend(fetches.iter().filter_map(summary));
+                }
+                messages
+            }
+        };
+        if let Some(top) = seen {
+            self.modseq.insert(folder.to_string(), top);
         }
         messages.sort_by_key(|message| std::cmp::Reverse(message.date));
         let known = messages.iter().map(|message| (message.id.clone(), message.clone())).collect();
@@ -697,16 +737,16 @@ impl ImapBackend {
         Ok(messages)
     }
 
-    // NOOP is cheaper than reopening; Gmail opens big labels slowly.
-    async fn noop(&mut self, folder: &str) -> Result<u32> {
-        let (host, mut exists) = (self.settings.host.clone(), self.exists);
+    // NOOP is cheaper than reopening; Gmail opens big labels slowly. Also whether mail went.
+    async fn noop(&mut self, folder: &str) -> Result<(u32, bool)> {
+        let (host, mut exists, mut gone) = (self.settings.host.clone(), self.exists, false);
         let session = self.session().await?;
         timed(|| format!("{host} NOOP"), session.noop()).await.map_err(lost)?;
         let full = session.unsolicited_responses.is_full();
         while let Ok(news) = session.unsolicited_responses.try_recv() {
             match news {
                 UnsolicitedResponse::Exists(count) => exists = count,
-                UnsolicitedResponse::Expunge(_) => exists = exists.saturating_sub(1),
+                UnsolicitedResponse::Expunge(_) => (exists, gone) = (exists.saturating_sub(1), true),
                 _ => {}
             }
         }
@@ -714,10 +754,10 @@ impl ImapBackend {
         if full {
             self.open = None;
             self.open_folder(folder, false).await?;
-            return Ok(self.exists);
+            return Ok((self.exists, true));
         }
         self.exists = exists;
-        Ok(exists)
+        Ok((exists, gone))
     }
 
     // IDLE on the inbox, or just sleep without IDLE.
