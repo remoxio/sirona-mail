@@ -597,7 +597,19 @@ impl ImapBackend {
         Ok(self.session.as_mut().expect("connected above"))
     }
 
+    // Every server has an Inbox, so no names means a confused session: ask again on a fresh one.
     async fn list(&mut self) -> Result<Vec<Folder>> {
+        let folders = self.names().await?;
+        if !folders.is_empty() {
+            return Ok(folders);
+        }
+        eprintln!("IMAP {}: LIST answered no folders; asking again on a new connection", self.settings.host);
+        self.session = None;
+        self.open = None;
+        self.names().await
+    }
+
+    async fn names(&mut self) -> Result<Vec<Folder>> {
         let icloud = self.settings.host.ends_with("mail.me.com");
         let gmail = self.gmail();
         let host = self.settings.host.clone();
