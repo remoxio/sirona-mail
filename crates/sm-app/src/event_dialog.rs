@@ -108,7 +108,7 @@ impl EventDialog {
             self.problem = Some(sm_core::t!("event.invite.none_yet").into());
             return cx.notify();
         }
-        let range = |hour| instant(day.and_time(NaiveTime::from_hms_opt(hour, 0, 0).unwrap_or_default()));
+        let range = |hour| self.moment(day.and_time(NaiveTime::from_hms_opt(hour, 0, 0).unwrap_or_default()));
         let (Some(start), Some(end)) = (range(BUSY_HOURS.0), range(BUSY_HOURS.1)) else { return };
         let (address, dialog) = (self.address.clone(), cx.weak_entity());
         let asked = self.mail.update(cx, |mail, _| {
@@ -143,7 +143,7 @@ impl EventDialog {
             Ok(people) => people,
         };
         let day = picked(&self.start_day, cx)?;
-        let at = |hour| instant(day.and_time(NaiveTime::from_hms_opt(hour, 0, 0).unwrap_or_default()));
+        let at = |hour| self.moment(day.and_time(NaiveTime::from_hms_opt(hour, 0, 0).unwrap_or_default()));
         let (from, to) = (at(BUSY_HOURS.0)?, at(BUSY_HOURS.1)?);
         let place = |start: i64, end: i64| {
             let width = (to - from) as f32;
@@ -151,7 +151,8 @@ impl EventDialog {
             let right = ((end.min(to) - from) as f32 / width).clamp(0., 1.);
             (left, (right - left).max(0.))
         };
-        let mine = self.start(cx).and_then(instant).zip(self.end(cx).and_then(instant));
+        let mine =
+            self.start(cx).and_then(|time| self.moment(time)).zip(self.end(cx).and_then(|time| self.moment(time)));
         let bars = people.iter().map(|(address, spans)| {
             let bar = div().relative().flex_1().h(px(14.)).rounded(px(3.)).bg(theme.muted);
             let bar = match spans {
@@ -181,7 +182,20 @@ impl EventDialog {
             }));
             h_flex().gap_2().child(div().w(px(150.)).flex_none().text_xs().truncate().child(address.clone())).child(bar)
         });
-        let hours = h_flex().gap_2().child(div().w(px(150.)).flex_none()).child(
+        let step = |id: &'static str, icon: IconName, tip: String, days: i64| {
+            Button::new(id)
+                .ghost()
+                .xsmall()
+                .icon(icon)
+                .tooltip(tip)
+                .on_click(cx.listener(move |this, _, window, cx| this.step_day(days, window, cx)))
+        };
+        let steps = h_flex()
+            .w(px(150.))
+            .flex_none()
+            .child(step("busy-earlier", IconName::ChevronLeft, sm_core::t!("event.availability.day_before"), -1))
+            .child(step("busy-later", IconName::ChevronRight, sm_core::t!("event.availability.day_after"), 1));
+        let hours = h_flex().gap_2().child(steps).child(
             h_flex().flex_1().justify_between().text_xs().text_color(muted).children(
                 [BUSY_HOURS.0, (BUSY_HOURS.0 + BUSY_HOURS.1) / 2, BUSY_HOURS.1].map(|hour| format!("{hour:02}:00")),
             ),
@@ -194,7 +208,7 @@ impl EventDialog {
                 false => sm_core::t!("event.availability.free_at"),
             });
         let free = free.children(starts.into_iter().map(|start| {
-            let at = local(start).time();
+            let at = self.clock(start).time();
             Button::new(("free-at", start as u64)).outline().xsmall().label(at.format("%H:%M").to_string()).on_click(
                 cx.listener(move |this, _, window, cx| {
                     this.start_time.update(cx, |field, cx| field.set_time(kit_time(at), window, cx));
@@ -203,6 +217,15 @@ impl EventDialog {
             )
         }));
         Some(row("", v_flex().gap_1().children(bars).child(hours).child(free)))
+    }
+
+    // The event a day earlier or later, and everyone's times for that day.
+    fn step_day(&mut self, days: i64, window: &mut Window, cx: &mut Context<Self>) {
+        let Some(day) = picked(&self.start_day, cx) else { return };
+        let Some(day) = day.checked_add_signed(chrono::TimeDelta::days(days)) else { return };
+        self.start_day.update(cx, |picker, cx| picker.set_date(Date::Single(Some(kit_date(day))), window, cx));
+        self.start_moved(window, cx);
+        self.ask_free_busy(cx);
     }
 }
 
@@ -598,15 +621,23 @@ impl EventDialog {
         cx.notify();
     }
 
+    // A clock time in the dialog as an instant: in the event's zone, or the computer's for a whole day.
+    fn moment(&self, time: NaiveDateTime) -> Option<i64> {
+        if self.all_day { instant(time) } else { sm_core::dates::instant(time, self.zone.as_deref()) }
+    }
+
+    fn clock(&self, time: i64) -> NaiveDateTime {
+        if self.all_day { local(time) } else { sm_core::dates::wall(time, self.zone.as_deref()) }
+    }
+
     fn set_all_day(&mut self, all_day: bool, cx: &mut Context<Self>) {
         self.all_day = all_day;
         self.end_moved(cx);
     }
 
     fn save(&mut self, window: &mut Window, cx: &mut Context<Self>) {
-        let zone = self.zone.as_deref();
-        let at = |time| if self.all_day { instant(time) } else { sm_core::dates::instant(time, zone) };
-        let (start, end) = (self.start(cx).and_then(at), self.end(cx).and_then(at));
+        let (start, end) =
+            (self.start(cx).and_then(|time| self.moment(time)), self.end(cx).and_then(|time| self.moment(time)));
         let (Some(start), Some(end)) = (start, end) else {
             self.problem = Some(sm_core::t!("event.no_days").into());
             return cx.notify();

@@ -1680,6 +1680,14 @@
     "description": "While availability is asked from the server",
     "message": "Asking…"
   },
+  "event.availability.day_after": {
+    "description": "Moves the event a day on and asks everyone again",
+    "message": "Day after"
+  },
+  "event.availability.day_before": {
+    "description": "Moves the event a day back and asks everyone again",
+    "message": "Day before"
+  },
   "event.availability.free_at": {
     "description": "Before the start times offered under the availability bars",
     "message": "Free for everyone at"

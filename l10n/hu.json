@@ -1262,6 +1262,12 @@
   "event.availability.asking": {
     "message": "Lekérdezés…"
   },
+  "event.availability.day_after": {
+    "message": "Következő nap"
+  },
+  "event.availability.day_before": {
+    "message": "Előző nap"
+  },
   "event.availability.free_at": {
     "message": "Mindenkinek szabad:"
   },
