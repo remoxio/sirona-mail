@@ -23,6 +23,10 @@ impl MailWindow {
     }
 
     pub fn tasks_loaded(&mut self, account: usize, loaded: Result<(Vec<sm_core::TaskList>, Vec<Task>), String>) {
+        // Offline the kept ones stay shown.
+        if loaded.is_err() && matches!(self.tasks.get(&account), Some(Ok(_))) {
+            return;
+        }
         self.tasks.insert(account, loaded);
     }
 

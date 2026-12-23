@@ -256,6 +256,27 @@ DELETE FROM sync_state WHERE scope LIKE 'events:%';
 PRAGMA user_version = 21;
 COMMIT;";
 
+const TASKS: &str = "BEGIN;
+CREATE TABLE task_list (
+    account_id INTEGER NOT NULL REFERENCES account (id) ON DELETE CASCADE,
+    id TEXT NOT NULL,
+    position INTEGER NOT NULL,
+    name TEXT NOT NULL
+);
+CREATE TABLE task (
+    account_id INTEGER NOT NULL REFERENCES account (id) ON DELETE CASCADE,
+    id TEXT NOT NULL,
+    position INTEGER NOT NULL,
+    list TEXT NOT NULL,
+    title TEXT NOT NULL,
+    notes TEXT NOT NULL,
+    due TEXT,
+    done INTEGER NOT NULL,
+    version TEXT NOT NULL
+);
+PRAGMA user_version = 22;
+COMMIT;";
+
 const REPEATS: [Repeat; 7] =
     [Repeat::Never, Repeat::Daily, Repeat::Weekdays, Repeat::Weekly, Repeat::Monthly, Repeat::Yearly, Repeat::Other];
 
@@ -481,6 +502,9 @@ impl Store {
         }
         if version < 21 {
             connection.execute_batch(EVENT_RULE_ENDS)?;
+        }
+        if version < 22 {
+            connection.execute_batch(TASKS)?;
         }
         Ok(Self { connection: Mutex::new(connection) })
     }
@@ -890,6 +914,70 @@ impl Store {
         transaction.commit()
     }
 
+    pub fn tasks(&self, address: &str) -> Result<Option<sm_core::Tasks>> {
+        let connection = self.lock();
+        let account = account(&connection, address)?;
+        if !synced(&connection, account, "tasks")? {
+            return Ok(None);
+        }
+        let lists = connection
+            .prepare("SELECT id, name FROM task_list WHERE account_id = ?1 ORDER BY position")?
+            .query_map([account], |row| Ok(sm_core::TaskList { id: row.get(0)?, name: row.get(1)? }))?
+            .collect::<Result<Vec<_>>>()?;
+        let query =
+            "SELECT id, list, title, notes, due, done, version FROM task WHERE account_id = ?1 ORDER BY position";
+        let tasks = connection
+            .prepare(query)?
+            .query_map([account], |row| {
+                Ok(sm_core::Task {
+                    id: row.get(0)?,
+                    list: row.get(1)?,
+                    title: row.get(2)?,
+                    notes: row.get(3)?,
+                    due: row.get(4)?,
+                    done: row.get(5)?,
+                    version: row.get(6)?,
+                })
+            })?
+            .collect::<Result<Vec<_>>>()?;
+        Ok(Some((lists, tasks)))
+    }
+
+    pub fn set_tasks(&self, address: &str, (lists, tasks): &sm_core::Tasks) -> Result<()> {
+        let mut connection = self.lock();
+        let account = account(&connection, address)?;
+        let transaction = connection.transaction()?;
+        transaction.execute("DELETE FROM task_list WHERE account_id = ?1", [account])?;
+        transaction.execute("DELETE FROM task WHERE account_id = ?1", [account])?;
+        for (position, list) in (0_i64..).zip(lists) {
+            transaction.execute(
+                "INSERT INTO task_list (account_id, id, position, name) VALUES (?1, ?2, ?3, ?4)",
+                params![account, list.id, position, list.name],
+            )?;
+        }
+        {
+            let mut insert = transaction.prepare(
+                "INSERT INTO task (account_id, id, position, list, title, notes, due, done, version)
+                 VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9)",
+            )?;
+            for (position, task) in (0_i64..).zip(tasks) {
+                insert.execute(params![
+                    account,
+                    task.id,
+                    position,
+                    task.list,
+                    task.title,
+                    task.notes,
+                    task.due,
+                    task.done,
+                    task.version
+                ])?;
+            }
+        }
+        mark(&transaction, account, "tasks")?;
+        transaction.commit()
+    }
+
     pub fn contacts(&self, address: &str) -> Result<Option<Vec<Contact>>> {
         let connection = self.lock();
         let account = account(&connection, address)?;
@@ -1107,6 +1195,24 @@ mod tests {
         assert_eq!(store.waiting("a@x").unwrap(), waiting[1..]);
         store.forget("b@x").unwrap();
         assert_eq!(store.waiting("b@x").unwrap(), []);
+    }
+
+    #[test]
+    fn keeps_tasks_for_offline() {
+        let store = Store::in_memory().unwrap();
+        assert_eq!(store.tasks("a@x").unwrap(), None);
+        let lists = vec![sm_core::TaskList { id: "w".into(), name: "Work".into() }];
+        let tasks = vec![sm_core::Task {
+            id: "t".into(),
+            list: "w".into(),
+            title: "Invoice".into(),
+            notes: "PO number".into(),
+            due: Some("2026-12-29".into()),
+            done: true,
+            version: "\"1\"".into(),
+        }];
+        store.set_tasks("a@x", &(lists.clone(), tasks.clone())).unwrap();
+        assert_eq!(store.tasks("a@x").unwrap(), Some((lists, tasks)));
     }
 
     #[test]

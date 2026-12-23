@@ -1298,6 +1298,7 @@ fn stored(store: &Store, address: &str, command: &Command) -> sm_store::Result<O
             .calendar(address, *start, *end)?
             .map(|(calendars, events)| Event::Calendar(*start, *end, calendars, events)),
         Command::Contacts => store.contacts(address)?.map(Event::Contacts),
+        Command::Tasks => store.tasks(address)?.map(|tasks| Event::Tasks(Ok(tasks))),
         Command::Search(..)
         | Command::SearchFolders(..)
         | Command::SaveContact(..)
@@ -1307,7 +1308,6 @@ fn stored(store: &Store, address: &str, command: &Command) -> sm_store::Result<O
         | Command::SaveCalendar(..)
         | Command::DeleteCalendar(..)
         | Command::CheckFeed(..)
-        | Command::Tasks
         | Command::FreeBusy(..)
         | Command::Directory(_)
         | Command::SaveTask(..)
@@ -1347,6 +1347,7 @@ fn save(store: &Store, address: &str, command: &Command, event: &Event) -> sm_st
             store.set_calendar(address, *start, *end, calendars, events)
         }
         (_, Event::Contacts(contacts)) => store.set_contacts(address, contacts),
+        (_, Event::Tasks(Ok(tasks))) => store.set_tasks(address, tasks),
         (_, Event::Read(folder, id, read)) => store.set_read(address, folder, id, *read),
         (_, Event::Flagged(folder, ids, flagged)) => store.set_flagged(address, folder, ids, *flagged),
         (_, Event::Moved(folder, ids, Ok(()))) => store.forget_messages(address, folder, ids),
