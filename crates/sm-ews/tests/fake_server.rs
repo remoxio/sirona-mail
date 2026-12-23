@@ -113,7 +113,12 @@ fn answer(body: &str) -> String {
     } else if body.contains("<m:CalendarView") || body.contains(r#"PropertyId="35""#) {
         found_items(r#"<t:CalendarItem><t:ItemId Id="e1" ChangeKey="DwAA"/></t:CalendarItem>"#)
     } else if body.contains("<m:FindItem") && body.contains(r#"Id="contacts""#) {
-        found_items(contact)
+        // As grommunio and Exchange list them: without the addresses.
+        found_items(
+            r#"<t:Contact><t:ItemId Id="p1" ChangeKey="EQ"/><t:DisplayName>Ada Weber</t:DisplayName></t:Contact><t:DistributionList><t:ItemId Id="g1"/><t:DisplayName>Team</t:DisplayName></t:DistributionList>"#,
+        )
+    } else if body.contains("<m:GetItem>") && body.contains("AllProperties") {
+        got_items(contact)
     } else if body.contains("<m:FindItem") {
         found_items(message)
     } else if body.contains("<t:IncludeMimeContent>true") {

@@ -59,8 +59,6 @@ const EVENT: [&str; 15] = [
     "calendar:RequiredAttendees",
     "calendar:OptionalAttendees",
 ];
-const CONTACT: [&str; 4] =
-    ["contacts:DisplayName", "contacts:CompanyName", "contacts:EmailAddresses", "contacts:PhoneNumbers"];
 // shortcut: one page of events and contacts; page with Offset when a mailbox holds more.
 const MOST: u32 = 1000;
 
@@ -1158,13 +1156,27 @@ impl ContactBackend for EwsBackend {
     async fn contacts(&mut self) -> Result<Vec<Contact>> {
         let body = format!(
             r#"<m:FindItem Traversal="Shallow"><m:ItemShape>{}</m:ItemShape><m:IndexedPageItemView MaxEntriesReturned="{MOST}" Offset="0" BasePoint="Beginning"/><m:ParentFolderIds>{}</m:ParentFolderIds></m:FindItem>"#,
-            shape("IdOnly", &CONTACT),
+            shape("IdOnly", &["contacts:DisplayName"]),
             distinguished("contacts")
         );
         let text = self.call("FindItem", &body).await?;
         let doc = parse(&text)?;
-        let mut contacts: Vec<Contact> =
-            listed(&doc).filter(|node| node.tag_name().name() == "Contact").filter_map(contact).collect();
+        let ids: Vec<String> = listed(&doc)
+            .filter(|node| node.tag_name().name() == "Contact")
+            .filter_map(item_id)
+            .map(|(id, _)| item(&id, ""))
+            .collect();
+        // Their addresses and phones only in GetItem's whole items: FindItem, and grommunio's named fields, leave them out.
+        let mut contacts = Vec::new();
+        for batch in ids.chunks(100) {
+            let body = format!(
+                "<m:GetItem><m:ItemShape><t:BaseShape>AllProperties</t:BaseShape></m:ItemShape><m:ItemIds>{}</m:ItemIds></m:GetItem>",
+                batch.concat()
+            );
+            let text = self.call("GetItem", &body).await?;
+            let doc = parse(&text)?;
+            contacts.extend(doc.descendants().filter(|node| node.tag_name().name() == "Contact").filter_map(contact));
+        }
         contacts.sort_by_key(|contact| contact.name.to_lowercase());
         Ok(contacts)
     }
