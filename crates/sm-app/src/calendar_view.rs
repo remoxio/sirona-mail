@@ -28,6 +28,8 @@ const SNAP: i64 = 900;
 enum Dragged {
     Move(CalendarEvent),
     Resize(CalendarEvent),
+    // An all-day event, by whole days along the all-day row, and the midnight of the day it was taken from.
+    Days(CalendarEvent, i64),
     Create,
 }
 
@@ -55,6 +57,10 @@ impl GridDrag {
                 (hold, start, start + event.end - event.start)
             }
             Dragged::Resize(event) => (0, event.start, snap(pointer).max(event.start + SNAP)),
+            Dragged::Days(event, taken) => {
+                let days = dates::days_between(*taken, pointer);
+                (0, dates::days_later(event.start, days), dates::days_later(event.end, days))
+            }
             Dragged::Create => {
                 let (hold, pointer) =
                     (hold.unwrap_or(pointer - pointer.rem_euclid(SNAP)), pointer - pointer.rem_euclid(SNAP));
@@ -314,7 +320,9 @@ impl MailWindow {
         let Some((_, start, end)) = drag.at.get() else { return };
         match &drag.what {
             Dragged::Create => self.new_event_at(start, Some(end), false, window, cx),
-            Dragged::Move(event) | Dragged::Resize(event) if (start, end) != (event.start, event.end) => {
+            Dragged::Move(event) | Dragged::Resize(event) | Dragged::Days(event, _)
+                if (start, end) != (event.start, event.end) =>
+            {
                 self.move_event(event.clone(), CalendarEvent { start, end, ..event.clone() }, window, cx);
             }
             _ => {}
@@ -457,6 +465,11 @@ impl MailWindow {
         self.account_pane(content, IconName::Calendar, cx)
     }
 
+    fn can_change(&self, event: &CalendarEvent) -> bool {
+        let mut calendars = self.calendars.get(&self.selected.0).into_iter().flatten();
+        calendars.any(|calendar| calendar.id == event.calendar && calendar.writable) && event.editable()
+    }
+
     fn event_chip(
         &self,
         index: usize,
@@ -475,9 +488,9 @@ impl MailWindow {
         let detail =
             [time.as_str(), event.location.as_str()].into_iter().filter(|part| !part.is_empty()).collect::<Vec<_>>();
         let tip: SharedString = format!("{}\n{}", event.title, detail.join("\n")).into();
+        let editable = self.can_change(event);
         let calendars = self.calendars.get(&self.selected.0).into_iter().flatten();
         let calendar = calendars.into_iter().find(|calendar| calendar.id == event.calendar);
-        let editable = calendar.is_some_and(|calendar| calendar.writable) && event.editable();
         let calendar = calendar.map(|calendar| calendar.name.clone()).unwrap_or_default();
         let element = v_flex()
             .id(("event", index))
@@ -785,12 +798,37 @@ impl MailWindow {
             for event in events.iter().filter(|event| self.visible(event)).filter(on_day) {
                 if event.all_day || event.end - event.start >= DAY {
                     chips += 1;
-                    cell = cell.child(div().h(px(20.)).child(self.event_chip(chips, event, 20., Anchor::TopLeft, cx)));
+                    let chip = div().id(("all-day", chips)).h(px(20.));
+                    let chip = match event.all_day && self.can_change(event) {
+                        true => chip.on_drag(GridDrag::new(Dragged::Days(event.clone(), day_start)), ghost),
+                        false => chip,
+                    };
+                    cell = cell.child(chip.child(self.event_chip(chips, event, 20., Anchor::TopLeft, cx)));
                 } else {
                     timed.push((event.start.max(day_start), event.end.min(day_end), event));
                 }
             }
             let double = |click: &ClickEvent| click.click_count() == 2;
+            if let Some((start, end, true)) = self.dragged.filter(|_| cx.has_active_drag())
+                && start < day_end
+                && end > day_start
+            {
+                cell = cell.bg(accent.opacity(0.18));
+            }
+            let cell = cell
+                .on_drag_move(cx.listener(move |this, moved: &DragMoveEvent<GridDrag>, _, cx| {
+                    let drag = moved.drag(cx).clone();
+                    if !moved.bounds.contains(&moved.event.position) || !matches!(drag.what, Dragged::Days(..)) {
+                        return;
+                    }
+                    let times = drag.times(day_start);
+                    drag.at.set(Some(times));
+                    if this.dragged != Some((times.1, times.2, true)) {
+                        this.dragged = Some((times.1, times.2, true));
+                        cx.notify();
+                    }
+                }))
+                .on_drop(cx.listener(|this, drag: &GridDrag, window, cx| this.dropped(drag, window, cx)));
             all_day = all_day.child(cell.child(div().id(("all-day-slot", column_at)).min_h(px(18.)).on_click(
                 cx.listener(move |this, click: &ClickEvent, window, cx| {
                     if double(click) {
@@ -825,15 +863,16 @@ impl MailWindow {
                         .on_drag(GridDrag::new(Dragged::Create), ghost)
                 }))
                 .on_drag_move(cx.listener(move |this, moved: &DragMoveEvent<GridDrag>, _, cx| {
-                    if !moved.bounds.contains(&moved.event.position) {
+                    if !moved.bounds.contains(&moved.event.position) || matches!(moved.drag(cx).what, Dragged::Days(..))
+                    {
                         return;
                     }
                     let offset = (moved.event.position.y - moved.bounds.top()) / px(HOUR) * 3600.;
                     let drag = moved.drag(cx).clone();
                     let times = drag.times(day_start + offset as i64);
                     drag.at.set(Some(times));
-                    if this.dragged != Some((times.1, times.2)) {
-                        this.dragged = Some((times.1, times.2));
+                    if this.dragged != Some((times.1, times.2, false)) {
+                        this.dragged = Some((times.1, times.2, false));
                         cx.notify();
                     }
                 }))
@@ -853,7 +892,7 @@ impl MailWindow {
                         .child(self.event_chip(chips, event, height, beside, cx)),
                 );
             }
-            if let Some((start, end)) = self.dragged.filter(|_| cx.has_active_drag())
+            if let Some((start, end, false)) = self.dragged.filter(|_| cx.has_active_drag())
                 && start < day_end
                 && end > day_start
             {

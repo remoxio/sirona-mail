@@ -195,6 +195,19 @@ pub fn midnight(date: NaiveDate) -> i64 {
     Local.from_local_datetime(&date.and_time(NaiveTime::MIN)).earliest().map_or(0, |time| time.timestamp())
 }
 
+// Whole local days later (or earlier), at the same clock time.
+pub fn days_later(time: i64, days: i64) -> i64 {
+    let Some(local) = Local.timestamp_opt(time, 0).earliest() else { return time + days * 86_400 };
+    let moved = local.naive_local() + chrono::TimeDelta::days(days);
+    Local.from_local_datetime(&moved).earliest().map_or(time + days * 86_400, |moved| moved.timestamp())
+}
+
+// The local days from one time's to the other's.
+pub fn days_between(from: i64, to: i64) -> i64 {
+    let day = |time| Local.timestamp_opt(time, 0).earliest().map(|time| time.date_naive());
+    day(from).zip(day(to)).map_or(0, |(from, to)| (to - from).num_days())
+}
+
 pub fn lanes(spans: &[(i64, i64)]) -> Vec<(usize, usize)> {
     let mut placed = vec![(0, 1); spans.len()];
     let mut ends: Vec<i64> = Vec::new();
@@ -248,6 +261,20 @@ pub fn woken<T>(snoozed: &mut Vec<(i64, T)>, now: i64) -> Vec<T> {
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn moves_by_whole_days() {
+        let monday = super::midnight(chrono::NaiveDate::from_ymd_opt(2027, 3, 22).unwrap()) + 9 * 3600;
+        let friday = super::days_later(monday, 4);
+        assert_eq!(super::days_between(monday, friday), 4);
+        // Across the change to summer time the clock time stays.
+        let next = super::days_later(monday, 14);
+        assert_eq!(
+            chrono::Local.timestamp_opt(next, 0).unwrap().time(),
+            chrono::NaiveTime::from_hms_opt(9, 0, 0).unwrap()
+        );
+        assert_eq!(super::days_later(friday, -4), monday);
+    }
+
     use super::*;
 
     #[test]

@@ -72,7 +72,7 @@ What other mail, calendar and contacts apps do, and where Sirona Mail stands. Th
 | Event details (time, place, people, notes, links) | all | Done | — |
 | Create, edit, delete events | all | Yes, without invited people; also moving to another calendar | P1 |
 | Repeating events and their exceptions | all | Done: every day, weekday, week, month or year, every so many of them, until a day; changed for one event or all; other rules (a count, several weekdays, "second Tuesday") kept as they are, not edited; EWS writes no rules | — |
-| Drag to create, move and resize | all | Yes, on the week grid in quarter hours (all-day events not yet) | P1 |
+| Drag to create, move and resize | all | Done: on the week grid in quarter hours; all-day events along the all-day row by whole days; not from the all-day row into the hours or back | — |
 | Day, work week, month views | all | Done (Day, Work week, Week, Month in the toolbar; a day number in Month opens that day; kept per account) | P1 |
 | Agenda / list and year views | OL, GM, TB, FX | Done (Agenda: two weeks as a list by day; Year: twelve months, days with events underlined, a click opens the day) | P2 |
 | Mini month in the side pane | OL, TB, AP | Done (above the calendars; shows what the view shows; a click goes to that day) | P2 |

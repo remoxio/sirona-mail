@@ -181,8 +181,8 @@ struct MailWindow {
     mini: Option<NaiveDate>,
     hidden: Vec<String>,
     grid: ScrollHandle,
-    // Where an event dragged on the week grid would go.
-    dragged: Option<(i64, i64)>,
+    // Where an event dragged on the week grid would go; true in the all-day row.
+    dragged: Option<(i64, i64, bool)>,
     // The event card open: opened on click, so a press can start a drag instead.
     card: Option<SharedString>,
     calendars: HashMap<usize, Vec<Calendar>>,
