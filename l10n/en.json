@@ -777,6 +777,9 @@
     "description": "Checkbox",
     "message": "Only reply to people in my contacts"
   },
+  "auto_reply.exchange.address": {
+    "message": "Automatic replies need the account's sign-in to be its email address."
+  },
   "auto_reply.first_day": {
     "description": "Field label",
     "message": "First day"

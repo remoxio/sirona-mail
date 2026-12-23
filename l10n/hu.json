@@ -587,6 +587,9 @@
   "auto_reply.contacts_only": {
     "message": "Csak a névjegyeim között szereplőknek válaszoljon"
   },
+  "auto_reply.exchange.address": {
+    "message": "Az automatikus válaszhoz a fiók bejelentkezési neve az e-mail-cím kell legyen."
+  },
   "auto_reply.first_day": {
     "message": "Első nap"
   },

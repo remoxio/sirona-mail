@@ -13,9 +13,9 @@ use reqwest::{Client, Response, StatusCode, Url};
 use roxmltree::{Document, Node};
 use serde::{Deserialize, Serialize};
 use sm_core::{
-    Attendee, Calendar, CalendarBackend, CalendarEvent, Contact, ContactBackend, Error, Folder, FolderChange,
-    FolderRole, MailBackend, Mailbox, MessageBody, MessageSummary, NewAttachment, Outgoing, Repeat, Reply, Respond,
-    Result, ShowAs, Task, TaskList, changed_elsewhere, meeting_link, mime, other, search, timed,
+    Attendee, AutoReply, Busy, Calendar, CalendarBackend, CalendarEvent, Contact, ContactBackend, Error, Folder,
+    FolderChange, FolderRole, MailBackend, Mailbox, MessageBody, MessageSummary, NewAttachment, Outgoing, Repeat,
+    Reply, Respond, Result, ShowAs, Task, TaskList, changed_elsewhere, meeting_link, mime, other, search, timed,
 };
 
 const NTLM: &str = "the server wants a sign-in other than Basic or NTLM, which Sirona Mail doesn't speak";
@@ -824,6 +824,15 @@ impl EwsBackend {
     }
 
     // The new item's id; none when sent.
+    // The account's own address, which the out-of-office calls name; a DOMAIN\\user sign-in has none.
+    fn mailbox(&self) -> Result<String> {
+        let address = self.settings.username.trim();
+        match address.contains('@') {
+            true => Ok(format!("<t:Mailbox><t:Address>{}</t:Address></t:Mailbox>", escape(address))),
+            false => Err(other(sm_core::t!("auto_reply.exchange.address"))),
+        }
+    }
+
     async fn create(&self, attributes: &str, folder: &str, items: &str) -> Result<String> {
         let body = format!(
             "<m:CreateItem {attributes}><m:SavedItemFolderId>{folder}</m:SavedItemFolderId><m:Items>{items}</m:Items></m:CreateItem>"
@@ -973,6 +982,133 @@ impl MailBackend for EwsBackend {
     async fn search(&mut self, folder_id: &str, query: &str, limit: u32) -> Result<Vec<MessageSummary>> {
         self.find_items(&folder(folder_id), limit, Some(&aqs(query))).await
     }
+
+    // Each item's list read and written whole, as Exchange keeps it.
+    async fn categorize(&mut self, _: &str, ids: &[String], name: &str, add: bool) -> Result<()> {
+        let body = format!(
+            r#"<m:GetItem><m:ItemShape><t:BaseShape>IdOnly</t:BaseShape><t:AdditionalProperties><t:FieldURI FieldURI="item:Categories"/></t:AdditionalProperties></m:ItemShape><m:ItemIds>{}</m:ItemIds></m:GetItem>"#,
+            items(ids)
+        );
+        let text = self.call("GetItem", &body).await?;
+        let doc = parse(&text)?;
+        let mut changes = String::new();
+        for found in listed(&doc) {
+            let Some((id, version)) = item_id(found) else { continue };
+            let names = child(found, "Categories").into_iter().flat_map(elements).filter_map(|name| name.text());
+            let mut names: Vec<&str> = names.filter(|kept| *kept != name).collect();
+            if add {
+                names.push(name);
+            }
+            let set = match names.is_empty() {
+                true => {
+                    r#"<t:DeleteItemField><t:FieldURI FieldURI="item:Categories"/></t:DeleteItemField>"#.to_string()
+                }
+                false => {
+                    let list: String =
+                        names.iter().map(|name| format!("<t:String>{}</t:String>", escape(name))).collect();
+                    set_field("item:Categories", "Message", &format!("<t:Categories>{list}</t:Categories>"))
+                }
+            };
+            changes += &format!("<t:ItemChange>{}<t:Updates>{set}</t:Updates></t:ItemChange>", item(&id, &version));
+        }
+        let body = format!(
+            r#"<m:UpdateItem MessageDisposition="SaveOnly" ConflictResolution="AlwaysOverwrite" SuppressReadReceipts="true"><m:ItemChanges>{changes}</m:ItemChanges></m:UpdateItem>"#
+        );
+        self.call("UpdateItem", &body).await.map(drop)
+    }
+
+    async fn import(&mut self, folder_id: &str, messages: &[Vec<u8>]) -> Result<()> {
+        // Read and sent (PidTagMessageFlags 1), as received mail is.
+        let flags = r#"<t:ExtendedProperty><t:ExtendedFieldURI PropertyTag="0x0E07" PropertyType="Integer"/><t:Value>1</t:Value></t:ExtendedProperty>"#;
+        for batch in messages.chunks(20) {
+            let items: String =
+                batch.iter().map(|raw| format!("<t:Message>{}{flags}</t:Message>", mime_content(raw))).collect();
+            self.create(r#"MessageDisposition="SaveOnly""#, &folder(folder_id), &items).await?;
+        }
+        Ok(())
+    }
+
+    async fn auto_reply(&mut self) -> Result<AutoReply> {
+        let body = format!("<m:GetUserOofSettingsRequest>{}</m:GetUserOofSettingsRequest>", self.mailbox()?);
+        let text = self.call("GetUserOofSettings", &body).await?;
+        read_oof(&parse(&text)?).ok_or_else(|| other("the server's automatic reply could not be read"))
+    }
+
+    async fn set_auto_reply(&mut self, reply: &AutoReply) -> Result<AutoReply> {
+        let body = format!(
+            "<m:SetUserOofSettingsRequest>{}{}</m:SetUserOofSettingsRequest>",
+            self.mailbox()?,
+            write_oof(reply)
+        );
+        self.call("SetUserOofSettings", &body).await?;
+        Ok(reply.clone())
+    }
+}
+
+// EWS's out-of-office settings as the app's automatic reply: Known is "my contacts", None "my organisation".
+fn read_oof(doc: &Document) -> Option<AutoReply> {
+    let settings = found(doc, "OofSettings").next()?;
+    let state = text(settings, "OofState");
+    let audience = text(settings, "ExternalAudience");
+    let duration = child(settings, "Duration");
+    let at = |name: &str| duration.and_then(|duration| instant(&text(duration, name)));
+    let message = child(settings, "InternalReply").map(|reply| text(reply, "Message")).unwrap_or_default();
+    let scheduled = state == "Scheduled";
+    Some(AutoReply {
+        on: state != "Disabled",
+        subject: String::new(),
+        text: if message.contains('<') { mime::text_of_html(&message) } else { message },
+        contacts_only: audience == "Known",
+        domain_only: audience == "None",
+        start: at("StartTime").filter(|_| scheduled),
+        end: at("EndTime").filter(|_| scheduled),
+    })
+}
+
+fn write_oof(reply: &AutoReply) -> String {
+    let state = match (reply.on, reply.start.zip(reply.end)) {
+        (false, _) => "Disabled",
+        (true, None) => "Enabled",
+        (true, Some(_)) => "Scheduled",
+    };
+    let audience = if reply.domain_only {
+        "None"
+    } else if reply.contacts_only {
+        "Known"
+    } else {
+        "All"
+    };
+    // Exchange wants a window even when the reply is simply on.
+    let (start, end) = reply.start.zip(reply.end).unwrap_or((Utc::now().timestamp(), Utc::now().timestamp() + 86_400));
+    let message = escape(&mime::html_of_text(&reply.text));
+    format!(
+        "<t:UserOofSettings><t:OofState>{state}</t:OofState><t:ExternalAudience>{audience}</t:ExternalAudience><t:Duration><t:StartTime>{}</t:StartTime><t:EndTime>{}</t:EndTime></t:Duration><t:InternalReply><t:Message>{message}</t:Message></t:InternalReply><t:ExternalReply><t:Message>{message}</t:Message></t:ExternalReply></t:UserOofSettings>",
+        ews_time(start, false),
+        ews_time(end, false)
+    )
+}
+
+// Busy spans from GetUserAvailability, in the UTC the request gave; none for a person the server could not tell about.
+fn read_busy(doc: &Document, addresses: &[String]) -> Vec<Busy> {
+    let answers = found(doc, "FreeBusyResponse");
+    let spans = answers.map(|answer| {
+        let failed =
+            found_in(answer, "ResponseMessage").any(|message| message.attribute("ResponseClass") == Some("Error"));
+        let events = found_in(answer, "CalendarEvent")
+            .filter(|event| !matches!(text(*event, "BusyType").as_str(), "Free" | "NoData"));
+        let utc = |text: String| {
+            chrono::NaiveDateTime::parse_from_str(text.trim_end_matches('Z'), "%Y-%m-%dT%H:%M:%S")
+                .ok()
+                .map(|time| time.and_utc().timestamp())
+        };
+        let spans = events.filter_map(|event| Some((utc(text(event, "StartTime"))?, utc(text(event, "EndTime"))?)));
+        (!failed).then(|| spans.collect())
+    });
+    addresses.iter().cloned().zip(spans.chain(std::iter::repeat(None))).collect()
+}
+
+fn found_in<'a, 'i>(node: Node<'a, 'i>, name: &'a str) -> impl Iterator<Item = Node<'a, 'i>> {
+    node.descendants().filter(move |found| found.tag_name().name() == name)
 }
 
 impl CalendarBackend for EwsBackend {
@@ -1069,6 +1205,22 @@ impl CalendarBackend for EwsBackend {
     }
 
     // shortcut: the default Tasks folder only, one page of it.
+    async fn free_busy(&mut self, _: &Mailbox, addresses: &[String], start: i64, end: i64) -> Result<Vec<Busy>> {
+        let zone = "<t:Bias>0</t:Bias><t:Time>00:00:00</t:Time><t:DayOrder>1</t:DayOrder><t:Month>1</t:Month><t:DayOfWeek>Sunday</t:DayOfWeek>";
+        let people: String = addresses
+            .iter()
+            .map(|address| format!("<t:MailboxData><t:Email><t:Address>{}</t:Address></t:Email><t:AttendeeType>Required</t:AttendeeType><t:ExcludeConflicts>false</t:ExcludeConflicts></t:MailboxData>", escape(address)))
+            .collect();
+        let at = |time: i64| ews_time(time, false).trim_end_matches('Z').to_string();
+        let body = format!(
+            "<m:GetUserAvailabilityRequest><t:TimeZone><t:Bias>0</t:Bias><t:StandardTime>{zone}</t:StandardTime><t:DaylightTime>{zone}</t:DaylightTime></t:TimeZone><m:MailboxDataArray>{people}</m:MailboxDataArray><t:FreeBusyViewOptions><t:TimeWindow><t:StartTime>{}</t:StartTime><t:EndTime>{}</t:EndTime></t:TimeWindow><t:MergedFreeBusyIntervalInMinutes>30</t:MergedFreeBusyIntervalInMinutes><t:RequestedView>FreeBusy</t:RequestedView></t:FreeBusyViewOptions></m:GetUserAvailabilityRequest>",
+            at(start),
+            at(end)
+        );
+        let text = self.call("GetUserAvailability", &body).await?;
+        Ok(read_busy(&parse(&text)?, addresses))
+    }
+
     async fn tasks(&mut self) -> Result<sm_core::Tasks> {
         let body = format!(
             r#"<m:FindItem Traversal="Shallow"><m:ItemShape><t:BaseShape>IdOnly</t:BaseShape></m:ItemShape><m:IndexedPageItemView MaxEntriesReturned="{MOST}" Offset="0" BasePoint="Beginning"/><m:ParentFolderIds>{}</m:ParentFolderIds></m:FindItem>"#,
@@ -1316,6 +1468,37 @@ mod tests {
         let new: Vec<&str> =
             task_fields(None, &Task { title: "New".into(), ..Task::default() }).iter().map(|(uri, _)| *uri).collect();
         assert_eq!(new, ["item:Subject", "task:Status"]);
+    }
+
+    #[test]
+    fn reads_and_writes_the_out_of_office_reply() {
+        let answer = wrapped(
+            r#"<m:ResponseMessage ResponseClass="Success"/><t:OofSettings><t:OofState>Scheduled</t:OofState><t:ExternalAudience>Known</t:ExternalAudience><t:Duration><t:StartTime>2027-01-04T08:00:00Z</t:StartTime><t:EndTime>2027-01-08T17:00:00Z</t:EndTime></t:Duration><t:InternalReply><t:Message>&lt;p&gt;Away &lt;b&gt;all&lt;/b&gt; week&lt;/p&gt;</t:Message></t:InternalReply></t:OofSettings>"#,
+        );
+        let reply = read_oof(&parse(&answer).unwrap()).unwrap();
+        assert!(reply.on && reply.contacts_only && !reply.domain_only);
+        assert_eq!(
+            (reply.text.as_str(), reply.start, reply.end),
+            ("Away all week", Some(1_799_049_600), Some(1_799_427_600))
+        );
+        let written = write_oof(&AutoReply { on: true, start: None, end: None, domain_only: true, ..reply });
+        assert!(
+            written.contains("<t:OofState>Enabled</t:OofState><t:ExternalAudience>None</t:ExternalAudience>"),
+            "{written}"
+        );
+        assert!(written.contains("<t:Message>Away all week</t:Message>"), "{written}");
+        assert!(write_oof(&AutoReply::default()).contains("<t:OofState>Disabled</t:OofState>"));
+    }
+
+    #[test]
+    fn reads_who_is_busy_when() {
+        let answer = wrapped(
+            r#"<m:FreeBusyResponseArray><m:FreeBusyResponse><m:ResponseMessage ResponseClass="Success"/><m:FreeBusyView><t:CalendarEventArray><t:CalendarEvent><t:StartTime>2027-01-04T09:00:00</t:StartTime><t:EndTime>2027-01-04T10:00:00</t:EndTime><t:BusyType>Busy</t:BusyType></t:CalendarEvent><t:CalendarEvent><t:StartTime>2027-01-04T11:00:00</t:StartTime><t:EndTime>2027-01-04T12:00:00</t:EndTime><t:BusyType>Free</t:BusyType></t:CalendarEvent></t:CalendarEventArray></m:FreeBusyView></m:FreeBusyResponse><m:FreeBusyResponse><m:ResponseMessage ResponseClass="Error"><m:MessageText>No mailbox</m:MessageText></m:ResponseMessage></m:FreeBusyResponse></m:FreeBusyResponseArray>"#,
+        );
+        let people = ["ada@x.com".to_string(), "who@y.com".to_string(), "third@z.com".to_string()];
+        let busy = read_busy(&parse(&answer).unwrap(), &people);
+        assert_eq!(busy[0], ("ada@x.com".to_string(), Some(vec![(1_799_053_200, 1_799_056_800)])));
+        assert_eq!((busy[1].1.clone(), busy[2].1.clone()), (None, None));
     }
 
     #[test]
