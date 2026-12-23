@@ -48,3 +48,22 @@ cargo test -p sm-engine --test live -- --ignored --nocapture
 `SIRONA_LIVE_IMAP_PORT`, `SIRONA_LIVE_SMTP_PORT` and `SIRONA_LIVE_HTTPS_PORT`
 point it at other ports. grommunio offers no ManageSieve, so IMAP's automatic
 reply is skipped there.
+
+## IMAP under stress: Dovecot in Docker
+
+`crates/sm-imap/tests/stress.rs` fills a folder with 120 messages, then has the
+server refuse a connection over its limit, cut the connection while idle and at
+several points into a fetch, stall for three seconds and restart. Each time the
+list must come back whole or as an error, never short or empty.
+
+```sh
+# ssl/tls.crt (full chain) and ssl/tls.key: the throwaway certificate above
+printf 'protocol imap {\n  mail_max_userip_connections = 3\n}\n' > limits.conf
+docker run -d --rm --name sirona-dovecot -p 127.0.0.1:19993:31993 -e USER_PASSWORD="$PASS" \
+    -v "$PWD/ssl:/etc/dovecot/ssl:ro,z" -v "$PWD/limits.conf:/etc/dovecot/conf.d/zz-limits.conf:ro,z" \
+    dovecot/dovecot:latest-dev
+SSL_CERT_FILE=certs/ca.pem SIRONA_STRESS_PORT=19993 SIRONA_STRESS_PASS="$PASS" SIRONA_STRESS_CONTAINER=sirona-dovecot \
+    cargo test -p sm-imap --test stress -- --ignored --nocapture
+```
+
+Any user name signs in with `USER_PASSWORD`; the test uses `stress@sirona.test`.

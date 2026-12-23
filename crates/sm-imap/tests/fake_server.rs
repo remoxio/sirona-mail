@@ -28,6 +28,9 @@ fn respond(tag: &str, command: &str) -> String {
     let related = format!(r#"({alternative}{logo} "RELATED" ("BOUNDARY" "b3") NIL NIL NIL)"#);
     let pdf = r#"("APPLICATION" "PDF" ("NAME" "a.pdf") NIL NIL "BASE64" 4000 NIL ("ATTACHMENT" ("FILENAME" "a.pdf")) NIL NIL)"#;
     match command {
+        login if login.starts_with("LOGIN \"crowded\"") => {
+            format!("{tag} NO [LIMIT] Maximum number of connections from user+IP exceeded\r\n")
+        }
         login if login.starts_with("LOGIN") && login.ends_with("\"pass\"") => ok,
         login if login.starts_with("LOGIN") => format!("{tag} NO [AUTHENTICATIONFAILED] wrong\r\n"),
         "LIST \"\" *" => {
@@ -558,6 +561,13 @@ async fn a_refused_fetch_is_not_taken_for_an_empty_folder() {
     let (mut backend, _) = fake_server_as("refusing").await;
     let refused = backend.messages("INBOX", 10).await;
     assert!(matches!(&refused, Err(Error::Offline(why)) if why.contains("NO [UNAVAILABLE]")), "{refused:?}");
+}
+
+#[tokio::test]
+async fn too_many_connections_is_not_a_wrong_password() {
+    let (mut backend, _) = fake_server_as("crowded").await;
+    let refused = backend.folders().await;
+    assert!(matches!(&refused, Err(Error::Offline(why)) if why.contains("Maximum number")), "{refused:?}");
 }
 
 #[tokio::test]

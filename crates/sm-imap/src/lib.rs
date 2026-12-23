@@ -226,6 +226,7 @@ async fn sign_in(settings: &ImapSettings, password: &str, wire: Arc<Wire>) -> Re
         client.login(&settings.username, password).await
     };
     signed_in.map_err(|(error, _)| match error {
+        async_imap::error::Error::No(reason) if passing(&reason) => Error::Offline(said(&reason)),
         async_imap::error::Error::No(_) | async_imap::error::Error::Bad(_) if settings.oauth => {
             Error::Auth(Some(format!("{} did not accept the sign-in", settings.host)))
         }
@@ -234,6 +235,11 @@ async fn sign_in(settings: &ImapSettings, password: &str, wire: Arc<Wire>) -> Re
         }
         error => other(error),
     })
+}
+
+// RFC 5530's refusals for now, not for the password: too many connections, the server busy or broken.
+fn passing(reason: &str) -> bool {
+    ["[LIMIT]", "[UNAVAILABLE]", "[INUSE]", "[SERVERBUG]"].iter().any(|code| reason.contains(code))
 }
 
 // async-imap hands over `code: None, info: Some("…")`; keep the server's words.
@@ -668,7 +674,7 @@ impl ImapBackend {
             self.open = None;
         }
         if let Some(session) = self.session.as_mut().filter(|_| self.heard.elapsed() > QUIET)
-            && !matches!(tokio::time::timeout(NOOP_WAIT, session.noop()).await, Ok(Ok(())))
+            && (!matches!(tokio::time::timeout(NOOP_WAIT, session.noop()).await, Ok(Ok(()))) || self.wire.ended())
         {
             self.session = None;
             self.open = None;
@@ -746,6 +752,8 @@ impl ImapBackend {
     }
 
     async fn open_folder(&mut self, folder: &str, write: bool) -> Result<&mut ImapSession> {
+        // A new connection has nothing open, so connect before asking what is.
+        self.session().await?;
         let ready = self.open.as_ref().is_some_and(|(open, writable)| open == folder && (*writable || !write));
         if !ready {
             self.open = None;
@@ -860,9 +868,16 @@ impl ImapBackend {
 
     // NOOP is cheaper than reopening; Gmail opens big labels slowly. Also whether mail went.
     async fn noop(&mut self, folder: &str) -> Result<(u32, bool)> {
+        // A new connection, made under it, has the folder to open again and its count to read anew.
+        self.session().await?;
+        if self.open.is_none() {
+            self.open_folder(folder, false).await?;
+            return Ok((self.exists, true));
+        }
         let (host, mut exists, mut gone) = (self.settings.host.clone(), self.exists, false);
+        let wire = self.wire.clone();
         let session = self.session().await?;
-        timed(|| format!("{host} NOOP"), session.noop()).await.map_err(lost)?;
+        wire.checked(&host, timed(|| format!("{host} NOOP"), session.noop()).await)?;
         let full = session.unsolicited_responses.is_full();
         while let Ok(news) = session.unsolicited_responses.try_recv() {
             match news {
