@@ -1,4 +1,4 @@
-use chrono::{DateTime, Datelike, Days, Local, Months, NaiveDate, NaiveTime, TimeZone, Timelike};
+use chrono::{DateTime, Datelike, Days, Local, Months, NaiveDate, NaiveDateTime, NaiveTime, TimeZone, Timelike};
 use serde::{Deserialize, Serialize};
 use std::collections::HashSet;
 use std::sync::atomic::{AtomicU8, Ordering};
@@ -178,6 +178,29 @@ pub fn zones() -> impl Iterator<Item = &'static str> {
     chrono_tz::TZ_VARIANTS.iter().map(|zone| zone.name())
 }
 
+// The computer's zone, as `Europe/Budapest`; none if not known.
+pub fn local_zone() -> Option<String> {
+    iana_time_zone::get_timezone().ok().filter(|zone| zone.parse::<chrono_tz::Tz>().is_ok())
+}
+
+// What the clock says at `time` in `zone`; the computer's zone when none or unknown.
+pub fn wall(time: i64, zone: Option<&str>) -> NaiveDateTime {
+    let shown = match zone.and_then(|zone| zone.parse::<chrono_tz::Tz>().ok()) {
+        Some(zone) => zone.timestamp_opt(time, 0).earliest().map(|time| time.naive_local()),
+        None => Local.timestamp_opt(time, 0).earliest().map(|time| time.naive_local()),
+    };
+    shown.unwrap_or_default()
+}
+
+// The moment a clock in `zone` shows `wall`; a time in a DST gap counts from the hour after it.
+pub fn instant(wall: NaiveDateTime, zone: Option<&str>) -> Option<i64> {
+    let at = |wall: NaiveDateTime| match zone.and_then(|zone| zone.parse::<chrono_tz::Tz>().ok()) {
+        Some(zone) => zone.from_local_datetime(&wall).earliest().map(|time| time.timestamp()),
+        None => Local.from_local_datetime(&wall).earliest().map(|time| time.timestamp()),
+    };
+    at(wall).or_else(|| at(wall + chrono::TimeDelta::hours(1)))
+}
+
 // What the clock says in `zone` at each local hour of `day`, and the zone's short name then.
 pub fn zone_hours(zone: &str, day: NaiveDate) -> Option<(String, Vec<String>)> {
     let zone: chrono_tz::Tz = zone.parse().ok()?;
@@ -277,6 +300,17 @@ pub fn woken<T>(snoozed: &mut Vec<(i64, T)>, now: i64) -> Vec<T> {
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn reads_and_writes_a_clock_in_another_zone() {
+        let wall = NaiveDate::from_ymd_opt(2027, 1, 15).unwrap().and_hms_opt(9, 0, 0).unwrap();
+        let at = super::instant(wall, Some("America/New_York")).unwrap();
+        assert_eq!(at, 1_768_485_600 + 365 * 86_400);
+        assert_eq!(super::wall(at, Some("America/New_York")), wall);
+        assert_eq!(super::wall(at, Some("Asia/Tokyo")).format("%H:%M").to_string(), "23:00");
+        let gap = NaiveDate::from_ymd_opt(2027, 3, 14).unwrap().and_hms_opt(2, 30, 0).unwrap();
+        assert!(super::instant(gap, Some("America/New_York")).is_some());
+    }
+
     #[test]
     fn finds_times_free_for_everyone() {
         let busy = vec![

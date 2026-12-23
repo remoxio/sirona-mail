@@ -1763,6 +1763,10 @@
     "description": "Label before the last day of a repeating event",
     "message": "Until"
   },
+  "event.field.zone": {
+    "description": "Label of the time zone picker in the event dialog",
+    "message": "Time zone"
+  },
   "event.invite.bad_addresses": {
     "description": "Error in the event dialog",
     "message": "Some of the addresses to invite are not right."

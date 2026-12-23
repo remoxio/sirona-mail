@@ -8,7 +8,7 @@ use gpui_kit::component::checkbox::Checkbox;
 use gpui_kit::component::date_picker::{DatePicker, DatePickerEvent, DatePickerState};
 use gpui_kit::component::input::{Input, InputState, Textarea, TextareaState};
 use gpui_kit::component::notification::Notification;
-use gpui_kit::component::select::{Select, SelectEvent, SelectState};
+use gpui_kit::component::select::{SearchableVec, Select, SelectEvent, SelectState};
 use gpui_kit::component::time_field::{TimeField, TimeFieldEvent, TimeFieldState, TimePrecision};
 use gpui_kit::component::{ActiveTheme, IndexPath, Sizable, WindowExt, h_flex, v_flex};
 use gpui_kit::prelude::FluentBuilder;
@@ -369,6 +369,9 @@ pub struct EventDialog {
     all_day: bool,
     start_day: Entity<DatePickerState>,
     start_time: Entity<TimeFieldState>,
+    // The clock the times are typed on; none when the computer's is not known.
+    zone: Option<String>,
+    zones: Entity<SelectState<SearchableVec<String>>>,
     end_day: Entity<DatePickerState>,
     end_time: Entity<TimeFieldState>,
     // Moving the start moves the end with it.
@@ -418,7 +421,18 @@ impl EventDialog {
         window: &mut Window,
         cx: &mut Context<Self>,
     ) -> Self {
-        let (start, end) = (local(event.start), local(event.end));
+        let zone = event.zone.clone().or_else(sm_core::dates::local_zone);
+        let (start, end) = match event.all_day {
+            true => (local(event.start), local(event.end)),
+            false => {
+                (sm_core::dates::wall(event.start, zone.as_deref()), sm_core::dates::wall(event.end, zone.as_deref()))
+            }
+        };
+        let names: Vec<String> = sm_core::dates::zones().map(str::to_string).collect();
+        let chosen = zone.as_ref().and_then(|zone| names.iter().position(|name| name == zone));
+        let zones = cx.new(|cx| {
+            SelectState::new(SearchableVec::new(names), chosen.map(IndexPath::new), window, cx).searchable(true)
+        });
         // An all-day event ends at the next midnight; the dialog shows its last day.
         let last = if event.all_day { local(event.end - 1).date() } else { end.date() };
         let day = |date: NaiveDate, window: &mut Window, cx: &mut Context<Self>| {
@@ -499,6 +513,12 @@ impl EventDialog {
             }),
             cx.subscribe_in(&end_day, window, |this, _, _: &DatePickerEvent, _, cx| this.end_moved(cx)),
             cx.subscribe_in(&end_time, window, |this, _, _: &TimeFieldEvent, _, cx| this.end_moved(cx)),
+            cx.subscribe(&zones, |this, _, event: &SelectEvent<SearchableVec<String>>, cx| {
+                if let SelectEvent::Confirm(Some(zone)) = event {
+                    this.zone = Some(zone.clone());
+                    cx.notify();
+                }
+            }),
         ];
         if let Some((_, select)) = &repeat {
             _subscriptions.push(cx.subscribe(select, |_, _, _: &SelectEvent<Vec<SharedString>>, cx| cx.notify()));
@@ -521,6 +541,8 @@ impl EventDialog {
             private,
             start_day,
             start_time,
+            zone,
+            zones,
             end_day,
             end_time,
             length: TimeDelta::zero(),
@@ -582,7 +604,9 @@ impl EventDialog {
     }
 
     fn save(&mut self, window: &mut Window, cx: &mut Context<Self>) {
-        let (start, end) = (self.start(cx).and_then(instant), self.end(cx).and_then(instant));
+        let zone = self.zone.as_deref();
+        let at = |time| if self.all_day { instant(time) } else { sm_core::dates::instant(time, zone) };
+        let (start, end) = (self.start(cx).and_then(at), self.end(cx).and_then(at));
         let (Some(start), Some(end)) = (start, end) else {
             self.problem = Some(sm_core::t!("event.no_days").into());
             return cx.notify();
@@ -664,6 +688,7 @@ impl EventDialog {
                 .selected_index(cx)
                 .map_or(self.event.show_as, |index| ShowAs::ALL[index.row]),
             private: self.private,
+            zone: if self.all_day { self.event.zone.clone() } else { self.zone.clone() },
             ..self.event.clone()
         };
         if self.before.as_ref() != Some(&event) {
@@ -729,6 +754,9 @@ impl Render for EventDialog {
             ))
             .child(row(sm_core::t!("event.field.start"), when(&self.start_day, &self.start_time)))
             .child(row(sm_core::t!("event.field.end"), when(&self.end_day, &self.end_time)))
+            .when(!self.all_day, |dialog| {
+                dialog.child(row(sm_core::t!("event.field.zone"), div().w(px(260.)).child(Select::new(&self.zones))))
+            })
             .children(self.repeat.as_ref().map(|(_, select)| {
                 row(sm_core::t!("event.field.repeat"), div().w(px(180.)).child(Select::new(select)))
             }))

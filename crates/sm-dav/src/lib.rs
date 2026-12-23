@@ -583,9 +583,12 @@ fn expand(
                 true => own_rule.or(series).unwrap_or((Repeat::Other, 1, None)),
                 false => (Repeat::Never, 1, None),
             };
+            let zone = component.property(&ICalendarProperty::Dtstart).and_then(|entry| entry.tz_id());
+            let zone = zone.filter(|zone| zone.parse::<Tz>().is_ok()).map(str::to_string);
             Some(CalendarEvent {
                 id,
                 calendar: calendar.into(),
+                zone,
                 title: text(ICalendarProperty::Summary),
                 start: from,
                 end: to,
@@ -649,11 +652,6 @@ fn write_reminder(ical: &mut ICalendar, at: usize, reminder: Option<i64>) {
     ical.components.push(alarm);
     let id = (ical.components.len() - 1) as u32;
     ical.components[at].component_ids.push(id);
-}
-
-// The computer's zone, so a weekly 9:00 stays at 9:00 across summer time; none if not known.
-fn local_zone() -> Option<String> {
-    iana_time_zone::get_timezone().ok().filter(|zone| zone.parse::<Tz>().is_ok())
 }
 
 fn local(time: i64) -> Option<NaiveDateTime> {
@@ -1760,7 +1758,9 @@ impl CalendarBackend for DavBackend {
     }
 
     async fn save_event(&mut self, before: Option<&CalendarEvent>, event: &CalendarEvent, series: bool) -> Result<()> {
-        let (zone, new) = (local_zone(), [(CONTENT_TYPE, ICS), (IF_NONE_MATCH, "*")]);
+        // A zone, so a weekly 9:00 stays at 9:00 across summer time.
+        let zone = event.zone.clone().or_else(sm_core::dates::local_zone);
+        let new = [(CONTENT_TYPE, ICS), (IF_NONE_MATCH, "*")];
         let Some(before) = before else {
             let uid = format!("{:016x}{:016x}", getrandom::u64().map_err(other)?, getrandom::u64().map_err(other)?);
             let mut ical = new_calendar(&uid)?;
@@ -2486,6 +2486,18 @@ SUMMARY:Daily\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n";
         let text = written(daily, |ical| skip(ical, starts[1]).unwrap());
         assert!(text.contains("EXDATE:20261202T090000Z"), "{text}");
         assert_eq!(occurrences("home", "/d.ics", "", &text, 0, i64::MAX).len(), 1);
+    }
+
+    #[test]
+    fn an_event_keeps_the_zone_it_is_written_in() {
+        let start = utc("2027-01-15T09:00:00-05:00");
+        let event = CalendarEvent { title: "Call".into(), start, end: start + 1800, ..Default::default() };
+        let mut ical = new_calendar("call").unwrap();
+        change(&mut ical, None, &event, false, Some("America/New_York")).unwrap();
+        let text = ical.to_string();
+        assert!(text.contains("DTSTART;TZID=America/New_York:20270115T090000"), "{text}");
+        let read = occurrences("home", "/c.ics", "", &text, start - 60, start + 60);
+        assert_eq!((read[0].start, read[0].zone.as_deref()), (start, Some("America/New_York")));
     }
 
     #[test]

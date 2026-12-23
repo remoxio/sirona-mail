@@ -405,9 +405,11 @@ fn event(calendar: &str, event: GraphEvent) -> Option<CalendarEvent> {
     let location = event.location.display_name.unwrap_or_default();
     let notes = event.body.map(|body| body.content.trim().to_string()).unwrap_or_default();
     let join = event.online_meeting.and_then(|meeting| meeting.join_url).or(event.online_meeting_url);
+    // shortcut: Outlook's zone is not read back (Windows names), so its events show the computer's.
     Some(CalendarEvent {
         id: event.id,
         calendar: calendar.into(),
+        zone: None,
         title: event.subject.unwrap_or_default(),
         start,
         end,
@@ -436,12 +438,12 @@ fn event(calendar: &str, event: GraphEvent) -> Option<CalendarEvent> {
     })
 }
 
-// Local times in the computer's zone, so Outlook keeps it; all-day ones at midnight.
+// Times on the event's clock, so Outlook keeps its zone; all-day ones at local midnight.
 fn graph_time(time: i64, all_day: bool, zone: Option<&str>) -> Value {
     let local = Local.timestamp_opt(time, 0).earliest();
     let shown = match (all_day, zone) {
         (true, _) => local.map(|time| time.date_naive().and_time(NaiveTime::MIN)),
-        (false, Some(_)) => local.map(|time| time.naive_local()),
+        (false, Some(zone)) => Some(sm_core::dates::wall(time, Some(zone))),
         (false, None) => DateTime::from_timestamp(time, 0).map(|time| time.naive_utc()),
     };
     let shown = shown.map(|time| time.format("%Y-%m-%dT%H:%M:%S").to_string());
@@ -1498,7 +1500,7 @@ impl CalendarBackend for GraphBackend {
     }
 
     async fn save_event(&mut self, before: Option<&CalendarEvent>, event: &CalendarEvent, series: bool) -> Result<()> {
-        let zone = iana_time_zone::get_timezone().ok();
+        let zone = event.zone.clone().or_else(sm_core::dates::local_zone);
         let Some(before) = before else {
             let body = event_changes(None, event, zone.as_deref()).to_string();
             return self.post(&["me", "calendars", &event.calendar, "events"], body).await.map(drop);

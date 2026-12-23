@@ -1322,6 +1322,9 @@
   "event.field.until": {
     "message": "Vége"
   },
+  "event.field.zone": {
+    "message": "Időzóna"
+  },
   "event.invite.bad_addresses": {
     "message": "A meghívottak címei közül néhány hibás."
   },

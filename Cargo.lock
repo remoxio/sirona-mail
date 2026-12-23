@@ -7838,6 +7838,7 @@ version = "0.1.0"
 dependencies = [
  "chrono",
  "chrono-tz",
+ "iana-time-zone",
  "icu_locale_core",
  "icu_plurals",
  "icu_provider",
@@ -7857,7 +7858,6 @@ dependencies = [
  "calcard",
  "chrono",
  "getrandom 0.3.4",
- "iana-time-zone",
  "reqwest",
  "roxmltree 0.21.2",
  "serde",
@@ -7938,7 +7938,6 @@ version = "0.1.0"
 dependencies = [
  "base64 0.22.1",
  "chrono",
- "iana-time-zone",
  "mail-parser",
  "reqwest",
  "serde",

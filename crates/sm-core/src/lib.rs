@@ -394,6 +394,8 @@ pub struct CalendarEvent {
     pub show_as: ShowAs,
     // Others who see the calendar see only that the time is taken.
     pub private: bool,
+    // The zone its times are written in, as `Europe/Budapest`; none for the computer's.
+    pub zone: Option<String>,
     // The server's version as read, so a change made elsewhere meanwhile is not overwritten.
     pub version: String,
 }

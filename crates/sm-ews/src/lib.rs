@@ -361,9 +361,11 @@ fn event(calendar: &str, item: Node) -> Option<CalendarEvent> {
     let (location, notes) = (text(item, "Location"), text(item, "Body").trim().to_string());
     let (id, version) = item_id(item)?;
     let reminder = text(item, "ReminderMinutesBeforeStart").parse().ok();
+    // Exchange is told UTC times; the zone stays as Outlook keeps it.
     Some(CalendarEvent {
         id,
         calendar: calendar.into(),
+        zone: None,
         title: text(item, "Subject"),
         start: time("Start")?,
         end: time("End")?,
