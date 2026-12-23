@@ -267,7 +267,9 @@ async fn calendar<B: CalendarBackend>(report: &mut Report, kind: &str, backend: 
             .count();
         report.check(&step("one fewer"), left + 1 == weekly.len(), format!("{left} left of {}", weekly.len()));
     }
-    if let Some(first) = weekly.first() {
+    // Taking one day out changed the series' version: as read now.
+    let now = backend.events(&home.id, from, to).await.unwrap_or_default();
+    if let Some(first) = now.iter().find(|found| found.title == series.title) {
         report.note(&step("delete series"), backend.delete_event(first, true).await);
     }
 
@@ -283,7 +285,8 @@ async fn calendar<B: CalendarBackend>(report: &mut Report, kind: &str, backend: 
     let busy = backend.free_busy(&mailbox(me), &[peer.to_string(), me.to_string()], start - 3600, start + 7200).await;
     report.note(&step("free/busy"), busy);
     let listed = backend.events(&home.id, from, to).await.unwrap_or_default();
-    for found in listed.iter().filter(|found| found.title.starts_with(&title)) {
+    let mut seen = std::collections::HashSet::new();
+    for found in listed.iter().filter(|found| found.title.starts_with(&title) && seen.insert(found.id.clone())) {
         report.note(
             &step(&format!("delete “{}”", found.title.trim_start_matches(&title).trim())),
             backend.delete_event(found, true).await,
