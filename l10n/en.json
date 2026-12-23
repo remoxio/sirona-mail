@@ -2819,6 +2819,10 @@
     "description": "Button tooltip: save the sender as a contact",
     "message": "Add to contacts"
   },
+  "reading.conversation": {
+    "description": "Heading above the other messages of a conversation in the reading pane",
+    "message": "Also in this conversation"
+  },
   "reading.copy": {
     "description": "Context menu in a mail",
     "message": "Copy"

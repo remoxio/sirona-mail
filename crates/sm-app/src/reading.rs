@@ -2,6 +2,63 @@
 use crate::*;
 
 impl MailWindow {
+    // The conversation's other mail in this folder, newest first, a click opens one.
+    fn conversation_stack(&self, message: &MessageSummary, cx: &mut Context<Self>) -> Option<Div> {
+        if self.tab != 0 || !self.threaded() {
+            return None;
+        }
+        let listed = self.listed()?;
+        let thread = listed.iter().find(|listed| listed.id == message.id).map(conversations::key)?;
+        let others: Vec<&MessageSummary> =
+            listed.iter().filter(|other| conversations::key(other) == thread && other.id != message.id).collect();
+        if others.is_empty() {
+            return None;
+        }
+        let theme = cx.theme();
+        let (muted, border, hover) = (theme.muted_foreground, theme.border, theme.list_hover);
+        let now = chrono::Local::now();
+        let cards =
+            others.into_iter().map(|other| {
+                let id = other.id.clone();
+                h_flex()
+                    .id(SharedString::from(format!("stacked-{}", other.id)))
+                    .px_3()
+                    .py_1p5()
+                    .gap_3()
+                    .rounded(px(4.))
+                    .border_1()
+                    .border_color(border)
+                    .cursor_pointer()
+                    .hover(|card| card.bg(hover))
+                    .child(
+                        div()
+                            .flex_none()
+                            .w(px(140.))
+                            .text_sm()
+                            .truncate()
+                            .when(other.unread, |name| name.font_semibold())
+                            .child(other.from.clone()),
+                    )
+                    .child(div().flex_1().min_w_0().text_xs().text_color(muted).truncate().child(other.preview.clone()))
+                    .child(
+                        div()
+                            .flex_none()
+                            .text_xs()
+                            .text_color(muted)
+                            .child(sm_core::dates::group_and_time(other.date, now).1),
+                    )
+                    .on_click(cx.listener(move |this, _, window, cx| {
+                        this.click_row(id.clone(), Modifiers::default(), window, cx)
+                    }))
+            });
+        Some(
+            v_flex()
+                .gap_1()
+                .child(div().text_xs().text_color(muted).child(sm_core::t!("reading.conversation")))
+                .children(cards),
+        )
+    }
+
     pub(crate) fn reading_pane(&self, window: &Window, cx: &mut Context<Self>) -> impl IntoElement {
         let content = self.message_view(cx);
         self.tabbed(content, window, cx)
@@ -30,6 +87,7 @@ impl MailWindow {
             .p_4()
             .gap_4()
             .child(div().text_xl().font_semibold().child(message.subject.clone()))
+            .children(self.conversation_stack(&message, cx))
             .child(
                 h_flex()
                     .gap_3()

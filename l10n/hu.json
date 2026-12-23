@@ -2114,6 +2114,9 @@
   "reading.add_contact": {
     "message": "Hozzáadás a névjegyekhez"
   },
+  "reading.conversation": {
+    "message": "A beszélgetés többi levele"
+  },
   "reading.copy": {
     "message": "Másolás"
   },
