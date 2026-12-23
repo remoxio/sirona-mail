@@ -607,6 +607,7 @@ impl MailWindow {
         let dragged = message_tabs::DraggedMessage { folder, message: message.clone(), ids };
         let (clicked, middle, menu) = (dragged.clone(), dragged.clone(), dragged.clone());
         let (mail, dragging) = (cx.weak_entity(), self.dragging.clone());
+        let (drag_mail, payload_mail) = (mail.clone(), mail.clone());
         let folding = match kind {
             Row::Head(_, _, true) => Some(conversations::key(message).to_string()),
             _ => None,
@@ -628,7 +629,13 @@ impl MailWindow {
         )
         .on_drag(dragged, move |dragged, _, _, cx| {
             dragging.set(true);
+            let (mail, folder, message) = (drag_mail.clone(), dragged.folder.clone(), dragged.message.clone());
+            cx.defer(move |cx| _ = mail.update(cx, |this, _| this.keep_source(folder, &message)));
             cx.new(|_| dragged.clone())
+        })
+        .external_drag_payload(move |dragged: &message_tabs::DraggedMessage, _, cx| {
+            let file = payload_mail.upgrade()?.read(cx).kept_source(&dragged.folder, &dragged.message.id)?;
+            Some(ExternalDragPayload::Files(FileDragPaths::new([(file, false)])))
         })
         .context_menu(move |popup, _, _| {
             let (mail, menu) = (mail.clone(), menu.clone());

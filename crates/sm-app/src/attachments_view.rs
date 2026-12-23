@@ -138,6 +138,18 @@ fn copy_out(from: &Path, to: &Path) -> std::io::Result<()> {
     std::io::copy(&mut std::fs::File::open(from)?, &mut std::fs::File::create(to)?).map(drop)
 }
 
+// The message as received, named by its subject.
+fn eml(message: &MessageSummary) -> Attachment {
+    let untitled = sm_core::t!("attachments.message_file");
+    let subject = Some(message.subject.trim()).filter(|subject| !subject.is_empty()).unwrap_or(&untitled);
+    Attachment {
+        id: sm_core::SOURCE.into(),
+        name: format!("{}.eml", sm_engine::safe_name(subject)),
+        mime: "message/rfc822".into(),
+        size: 0,
+    }
+}
+
 impl MailWindow {
     pub fn attachment_chips(
         &self,
@@ -300,15 +312,20 @@ impl MailWindow {
         window: &mut Window,
         cx: &mut Context<Self>,
     ) {
-        let untitled = sm_core::t!("attachments.message_file");
-        let subject = Some(message.subject.trim()).filter(|subject| !subject.is_empty()).unwrap_or(&untitled);
-        let source = Attachment {
-            id: sm_core::SOURCE.into(),
-            name: format!("{}.eml", sm_engine::safe_name(subject)),
-            mime: "message/rfc822".into(),
-            size: 0,
-        };
-        self.save_attachment((self.selected.0, folder, message.id.clone()), source, window, cx);
+        self.save_attachment((self.selected.0, folder, message.id.clone()), eml(message), window, cx);
+    }
+
+    // Fetched as a drag starts, so the drop outside the window finds it on disk.
+    pub fn keep_source(&mut self, folder: String, message: &MessageSummary) {
+        let key = (self.selected.0, folder.clone(), message.id.clone(), sm_core::SOURCE.to_string());
+        if !self.fetched.contains_key(&key) && !self.wanted.contains_key(&key) {
+            self.wanted.insert(key, Want::Keep);
+            self.engine.send(self.selected.0, Command::Attachment(folder, message.id.clone(), eml(message)));
+        }
+    }
+
+    pub fn kept_source(&self, folder: &str, id: &str) -> Option<PathBuf> {
+        self.fetched.get(&(self.selected.0, folder.to_string(), id.to_string(), sm_core::SOURCE.to_string())).cloned()
     }
 
     // The message as received, opened as text.
