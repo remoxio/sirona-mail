@@ -186,7 +186,23 @@ impl EventDialog {
                 [BUSY_HOURS.0, (BUSY_HOURS.0 + BUSY_HOURS.1) / 2, BUSY_HOURS.1].map(|hour| format!("{hour:02}:00")),
             ),
         );
-        Some(row("", v_flex().gap_1().children(bars).child(hours)))
+        let length = mine.map_or(3600, |(start, end)| end - start);
+        let starts = sm_core::dates::free_starts(people, from.max(Local::now().timestamp()), to, length, 1800, 5);
+        let free =
+            h_flex().gap_1().flex_wrap().items_center().text_xs().text_color(muted).child(match starts.is_empty() {
+                true => sm_core::t!("event.availability.no_free_time"),
+                false => sm_core::t!("event.availability.free_at"),
+            });
+        let free = free.children(starts.into_iter().map(|start| {
+            let at = local(start).time();
+            Button::new(("free-at", start as u64)).outline().xsmall().label(at.format("%H:%M").to_string()).on_click(
+                cx.listener(move |this, _, window, cx| {
+                    this.start_time.update(cx, |field, cx| field.set_time(kit_time(at), window, cx));
+                    this.start_moved(window, cx);
+                }),
+            )
+        }));
+        Some(row("", v_flex().gap_1().children(bars).child(hours).child(free)))
     }
 }
 

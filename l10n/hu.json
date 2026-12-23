@@ -1217,6 +1217,12 @@
   "event.availability.asking": {
     "message": "Lekérdezés…"
   },
+  "event.availability.free_at": {
+    "message": "Mindenkinek szabad:"
+  },
+  "event.availability.no_free_time": {
+    "message": "7:00 és 21:00 között nincs mindenkinek szabad időpont."
+  },
   "event.availability.unknown": {
     "message": "nem ismert"
   },

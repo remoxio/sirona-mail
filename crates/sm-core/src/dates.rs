@@ -195,6 +195,22 @@ pub fn midnight(date: NaiveDate) -> i64 {
     Local.from_local_datetime(&date.and_time(NaiveTime::MIN)).earliest().map_or(0, |time| time.timestamp())
 }
 
+// Starts from `from`, every `step`, where an event of `length` before `to` meets no one's busy time;
+// people whose times are not known don't count.
+pub fn free_starts(busy: &[crate::Busy], from: i64, to: i64, length: i64, step: i64, most: usize) -> Vec<i64> {
+    let taken = |start: i64| {
+        let spans = busy.iter().filter_map(|(_, spans)| spans.as_ref()).flatten();
+        spans.into_iter().any(|&(busy_from, busy_to)| busy_from < start + length && busy_to > start)
+    };
+    let first = from + (step - from.rem_euclid(step)) % step;
+    (0..)
+        .map(|at| first + at * step)
+        .take_while(|start| start + length <= to)
+        .filter(|start| !taken(*start))
+        .take(most)
+        .collect()
+}
+
 // Whole local days later (or earlier), at the same clock time.
 pub fn days_later(time: i64, days: i64) -> i64 {
     let Some(local) = Local.timestamp_opt(time, 0).earliest() else { return time + days * 86_400 };
@@ -261,6 +277,18 @@ pub fn woken<T>(snoozed: &mut Vec<(i64, T)>, now: i64) -> Vec<T> {
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn finds_times_free_for_everyone() {
+        let busy = vec![
+            ("a@x".to_string(), Some(vec![(1000, 3000)])),
+            ("b@x".to_string(), Some(vec![(3600, 5400)])),
+            ("c@x".to_string(), None),
+        ];
+        assert_eq!(super::free_starts(&busy, 0, 9000, 900, 900, 3), [0, 5400, 6300]);
+        assert_eq!(super::free_starts(&busy, 100, 1000, 900, 900, 3), Vec::<i64>::new());
+        assert_eq!(super::free_starts(&[], 100, 2800, 900, 900, 5), [900, 1800]);
+    }
+
     #[test]
     fn moves_by_whole_days() {
         let monday = super::midnight(chrono::NaiveDate::from_ymd_opt(2027, 3, 22).unwrap()) + 9 * 3600;

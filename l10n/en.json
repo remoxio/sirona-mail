@@ -1623,6 +1623,14 @@
     "description": "While availability is asked from the server",
     "message": "Asking…"
   },
+  "event.availability.free_at": {
+    "description": "Before the start times offered under the availability bars",
+    "message": "Free for everyone at"
+  },
+  "event.availability.no_free_time": {
+    "description": "Under the availability bars when no start time fits",
+    "message": "No time between 7:00 and 21:00 is free for everyone."
+  },
   "event.availability.unknown": {
     "description": "On a person's availability bar",
     "message": "not known"
