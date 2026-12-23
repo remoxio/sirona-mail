@@ -68,6 +68,7 @@ fn respond(tag: &str, command: &str) -> String {
         search if search.starts_with("UID SEARCH HEADER Message-ID \"<") => format!("* SEARCH\r\n{ok}"),
         "UID STORE 7 +FLAGS.SILENT (\\Seen)" | "UID STORE 7 -FLAGS.SILENT (\\Seen)" => ok,
         store if store.starts_with("UID STORE ") && store.contains("(\\Deleted)") => ok,
+        "UID STORE 7 +FLAGS.SILENT ($label4)" | "UID STORE 7 -FLAGS.SILENT (Invoices)" => ok,
         // Another app's deleted mail, which must outlive ours.
         search if search.starts_with("UID SEARCH DELETED NOT UID ") => format!("* SEARCH 3\r\n{ok}"),
         change if ["UID COPY ", "UID MOVE ", "UID EXPUNGE ", "EXPUNGE"].iter().any(|verb| change.starts_with(verb)) => {
@@ -480,6 +481,16 @@ async fn asks_for_counts_at_once_and_downloads_only_text() {
     // A refresh asks for flags; headers only of mail not seen before.
     assert_eq!((sent("FETCH 2:* (UID FLAGS)"), sent("FETCH 2:* (UID FLAGS INTERNALDATE")), (1, 0));
     assert!(log.iter().all(|line| !line.contains("BODY.PEEK[HEADER]")));
+}
+
+#[tokio::test]
+async fn puts_categories_on_as_keywords() {
+    let (mut backend, log) = fake_server().await;
+    backend.categorize("INBOX", &["7".into()], "To Do", true).await.unwrap();
+    backend.categorize("INBOX", &["7".into()], "Invoices", false).await.unwrap();
+    assert!(backend.categorize("INBOX", &["7".into()], "Two words", true).await.is_err());
+    let stored: Vec<String> = changes(&log).into_iter().filter(|change| change.starts_with("UID STORE")).collect();
+    assert_eq!(stored, ["UID STORE 7 +FLAGS.SILENT ($label4)", "UID STORE 7 -FLAGS.SILENT (Invoices)"]);
 }
 
 #[tokio::test]

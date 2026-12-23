@@ -106,6 +106,8 @@ pub enum Command {
     Delete(String, Vec<String>),
     // Gmail: folder, messages, the label's folder, add or take away.
     Label(String, Vec<String>, String, bool),
+    // A category put on the mail, or taken off.
+    Categorize(String, Vec<String>, String, bool),
     Attachment(String, String, Attachment),
     // Composer number for routing the answer.
     Send(u64, Outgoing),
@@ -234,7 +236,8 @@ impl Handle {
             | Command::Flag(..)
             | Command::Move(..)
             | Command::Delete(..)
-            | Command::Label(..) => Some(&self.messages),
+            | Command::Label(..)
+            | Command::Categorize(..) => Some(&self.messages),
             Command::Send(..) | Command::SaveDraft(..) | Command::DeleteDraft(_) => Some(&self.outbox),
             Command::Calendar(..)
             | Command::SaveEvent(..)
@@ -965,6 +968,10 @@ impl<B: MailBackend + 'static> Worker for Mail<B> {
                 self.0.label(&folder, &ids, &label, add).await?;
                 Event::Labelled(folder, ids, Ok(()))
             }
+            Command::Categorize(folder, ids, name, add) => {
+                self.0.categorize(&folder, &ids, &name, add).await?;
+                Event::Labelled(folder, ids, Ok(()))
+            }
             Command::Attachment(folder, id, attachment) => {
                 let Some((files, address)) = &self.1 else {
                     return Err(misrouted(Command::Attachment(folder, id, attachment)));
@@ -1248,7 +1255,9 @@ fn answer(command: &Command, reason: String) -> Option<Event> {
         Command::Move(folder, ids, _) | Command::Delete(folder, ids) => {
             Some(Event::Moved(folder.clone(), ids.clone(), Err(reason)))
         }
-        Command::Label(folder, ids, ..) => Some(Event::Labelled(folder.clone(), ids.clone(), Err(reason))),
+        Command::Label(folder, ids, ..) | Command::Categorize(folder, ids, ..) => {
+            Some(Event::Labelled(folder.clone(), ids.clone(), Err(reason)))
+        }
         Command::AutoReply | Command::SetAutoReply(_) => Some(Event::AutoReply(Err(reason))),
         Command::Rules => Some(Event::Rules(Err(reason))),
         Command::Import(folder, _) => Some(Event::Imported(folder.clone(), Err(reason))),
@@ -1330,6 +1339,7 @@ fn stored(store: &Store, address: &str, command: &Command) -> sm_store::Result<O
         | Command::Move(..)
         | Command::Delete(..)
         | Command::Label(..)
+        | Command::Categorize(..)
         | Command::Attachment(..)
         | Command::Send(..)
         | Command::SaveDraft(..)
@@ -1428,6 +1438,10 @@ fn change(command: &Command) -> Option<(Waiting, Event)> {
             let kind = if *add { "label" } else { "unlabel" };
             (kept(kind, folder, ids, label.clone()), Event::Labelled(folder.clone(), ids.clone(), Ok(())))
         }
+        Command::Categorize(folder, ids, name, add) => {
+            let kind = if *add { "category" } else { "uncategory" };
+            (kept(kind, folder, ids, name.clone()), Event::Labelled(folder.clone(), ids.clone(), Ok(())))
+        }
         _ => return None,
     })
 }
@@ -1440,6 +1454,7 @@ fn waited(waiting: Waiting) -> Option<Command> {
         "move" => Command::Move(folder, ids, value),
         "delete" => Command::Delete(folder, ids),
         "label" | "unlabel" => Command::Label(folder, ids, value, kind == "label"),
+        "category" | "uncategory" => Command::Categorize(folder, ids, value, kind == "category"),
         _ => return None,
     })
 }

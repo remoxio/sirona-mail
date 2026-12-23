@@ -2287,6 +2287,14 @@
     "description": "Keyboard shortcuts list",
     "message": "Mail, calendar, contacts"
   },
+  "mail.categories.bad_name": {
+    "description": "Error when a category name cannot be an IMAP keyword",
+    "message": "“{name}” cannot be kept as a category here."
+  },
+  "mail.categories.unsupported": {
+    "description": "Error when the account cannot set categories",
+    "message": "This account keeps no categories."
+  },
   "mail.code.copied": {
     "description": "Notification after copying a one-time code",
     "message": "Copied {code}."
@@ -2438,6 +2446,10 @@
   "mail.menu.block_sender": {
     "description": "Mail context menu",
     "message": "Block sender"
+  },
+  "mail.menu.categories": {
+    "description": "Context menu submenu that puts categories on mail",
+    "message": "Categories"
   },
   "mail.menu.create_rule": {
     "description": "Mail context menu",

@@ -641,8 +641,24 @@ impl MailWindow {
             let file = payload_mail.upgrade()?.read(cx).kept_source(&dragged.folder, &dragged.message.id)?;
             Some(ExternalDragPayload::Files(FileDragPaths::new([(file, false)])))
         })
-        .context_menu(move |popup, _, _| {
+        .context_menu(move |popup, window, cx| {
             let (mail, menu) = (mail.clone(), menu.clone());
+            let names = mail.upgrade().map(|mail| mail.read(cx).known_categories()).unwrap_or_default();
+            let on = menu.message.categories.clone();
+            let categories = {
+                let (mail, menu) = (mail.clone(), menu.clone());
+                move |popup: PopupMenu, _: &mut Window, _: &mut Context<PopupMenu>| {
+                    names.iter().fold(popup, |popup, name| {
+                        let (mail, menu, name) = (mail.clone(), menu.clone(), name.clone());
+                        let item = PopupMenuItem::new(name.clone()).checked(on.contains(&name));
+                        popup.item(item.on_click(move |_, _, cx| {
+                            let (folder, ids, name) = (menu.folder.clone(), menu.ids.clone(), name.clone());
+                            let _ = mail.update(cx, |this, cx| this.categorize(folder, ids, name, cx));
+                        }))
+                    })
+                }
+            };
+            let categorizes = mail.upgrade().is_some_and(|mail| !mail.read(cx).labels());
             let item = |label: String, icon: IconName, act: Option<Act>| {
                 let (mail, menu) = (mail.clone(), menu.clone());
                 PopupMenuItem::new(label).icon(icon).on_click(move |_, window, cx| {
@@ -702,6 +718,15 @@ impl MailWindow {
                 ))
                 .item(item(sm_core::t!("mail.menu.archive"), IconName::Archive, Some(Act::Archive)))
                 .item(item(sm_core::t!("mail.menu.delete"), IconName::Trash, Some(Act::Delete)))
+                .when(categorizes, |popup| {
+                    popup.submenu_with_icon(
+                        Some(Icon::new(IconName::Tag)),
+                        sm_core::t!("mail.menu.categories"),
+                        window,
+                        cx,
+                        categories,
+                    )
+                })
                 .when(single, |popup| popup.separator().item(rule).item(block).item(print).item(save).item(source))
         })
         .into_any_element()

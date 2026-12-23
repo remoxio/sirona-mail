@@ -417,6 +417,12 @@ impl MailBackend for JmapBackend {
         self.keywords(ids, "$flagged", flagged).await
     }
 
+    async fn categorize(&mut self, _: &str, ids: &[String], name: &str, add: bool) -> Result<()> {
+        let keyword =
+            sm_core::keyword(name).ok_or_else(|| other(sm_core::t!("mail.categories.bad_name", name = name)))?;
+        self.keywords(ids, &keyword, add).await
+    }
+
     async fn move_to(&mut self, folder: &str, ids: &[String], to: &str) -> Result<()> {
         let patch: Map<String, Value> = ids
             .iter()

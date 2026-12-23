@@ -1715,6 +1715,12 @@
   "keys.views": {
     "message": "Levelek, naptár, névjegyek"
   },
+  "mail.categories.bad_name": {
+    "message": "A(z) „{name}” itt nem tárolható kategóriaként."
+  },
+  "mail.categories.unsupported": {
+    "message": "Ez a fiók nem tárol kategóriákat."
+  },
   "mail.code.copied": {
     "message": "{code} kimásolva."
   },
@@ -1828,6 +1834,9 @@
   },
   "mail.menu.block_sender": {
     "message": "Feladó letiltása"
+  },
+  "mail.menu.categories": {
+    "message": "Kategóriák"
   },
   "mail.menu.create_rule": {
     "message": "Szabály létrehozása…"

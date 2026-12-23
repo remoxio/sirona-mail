@@ -347,6 +347,7 @@ struct SampleBackend {
     inbox: &'static [Message],
     read: Arc<Mutex<HashMap<u32, bool>>>,
     flagged: Arc<Mutex<HashMap<u32, bool>>>,
+    categories: Arc<Mutex<HashMap<u32, Vec<String>>>>,
     // Where a sample went; empty once deleted.
     moved: Arc<Mutex<HashMap<u32, String>>>,
     people: Arc<Mutex<Vec<Contact>>>,
@@ -419,9 +420,10 @@ impl MailBackend for SampleBackend {
                 },
                 thread: message.subject.trim_start_matches("Re: ").into(),
                 from_address: sender_address(message.from),
-                categories: match message.from {
-                    "Ada Weber" => vec!["Work".into()],
-                    "Northwind Travel" => vec!["Travel".into(), "Personal".into()],
+                categories: match (self.categories.lock().unwrap().get(&number), message.from) {
+                    (Some(set), _) => set.clone(),
+                    (_, "Ada Weber") => vec!["Work".into()],
+                    (_, "Northwind Travel") => vec!["Travel".into(), "Personal".into()],
                     _ => Vec::new(),
                 },
             })
@@ -496,6 +498,20 @@ impl MailBackend for SampleBackend {
 
     async fn set_flagged(&mut self, _: &str, ids: &[String], flagged: bool) -> Result<()> {
         self.flagged.lock().unwrap().extend(numbers(ids).map(|number| (number, flagged)));
+        Ok(())
+    }
+
+    async fn categorize(&mut self, folder: &str, ids: &[String], name: &str, add: bool) -> Result<()> {
+        let listed = self.messages(folder, u32::MAX).await?;
+        let mut categories = self.categories.lock().unwrap();
+        for message in listed.into_iter().filter(|message| ids.contains(&message.id)) {
+            let mut set = message.categories;
+            set.retain(|kept| kept != name);
+            if add {
+                set.push(name.to_string());
+            }
+            categories.insert(message.id.parse().unwrap_or_default(), set);
+        }
         Ok(())
     }
 
@@ -765,6 +781,7 @@ pub fn start(engine: &mut Engine) -> Vec<Account> {
                 inbox,
                 read: Arc::default(),
                 flagged: Arc::default(),
+                categories: Arc::default(),
                 moved: Arc::new(Mutex::new(moved)),
                 people: Arc::new(Mutex::new(people())),
                 rules: Arc::default(),

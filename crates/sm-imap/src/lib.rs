@@ -1153,6 +1153,18 @@ impl MailBackend for ImapBackend {
         self.after(result)
     }
 
+    async fn categorize(&mut self, folder: &str, ids: &[String], name: &str, add: bool) -> Result<()> {
+        let Some(keyword) = sm_core::keyword(name) else {
+            return Err(other(sm_core::t!("mail.categories.bad_name", name = name)));
+        };
+        let change = format!("{}FLAGS.SILENT ({keyword})", if add { '+' } else { '-' });
+        let result = match uid_set(ids) {
+            Ok(set) => self.store(folder, &set, &change).await,
+            Err(error) => Err(error),
+        };
+        self.after(result)
+    }
+
     async fn move_to(&mut self, folder: &str, ids: &[String], to: &str) -> Result<()> {
         let result = match uid_set(ids) {
             Ok(set) => self.relocate(folder, &set, to).await,

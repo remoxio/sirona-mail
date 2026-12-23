@@ -1275,6 +1275,26 @@ impl MailBackend for GraphBackend {
         self.each(ids, |id| json!({ "method": "PATCH", "url": relative(&["me", "messages", id]), "body": body })).await
     }
 
+    // Outlook keeps the whole list, so each message's own is read first.
+    async fn categorize(&mut self, _: &str, ids: &[String], name: &str, add: bool) -> Result<()> {
+        let mut lists = Vec::new();
+        for id in ids {
+            let url = self.url(&["me", "messages", id], &[("$select", "categories")])?;
+            let found: Value = self.get(url, None).await?;
+            let mut list: Vec<String> = serde_json::from_value(found["categories"].clone()).unwrap_or_default();
+            list.retain(|kept| kept != name);
+            if add {
+                list.push(name.to_string());
+            }
+            lists.push((id.clone(), list));
+        }
+        let lists: HashMap<String, Vec<String>> = lists.into_iter().collect();
+        self.each(ids, |id| {
+            json!({ "method": "PATCH", "url": relative(&["me", "messages", id]), "body": { "categories": lists[id] } })
+        })
+        .await
+    }
+
     async fn move_to(&mut self, _: &str, ids: &[String], to: &str) -> Result<()> {
         let body = json!({ "destinationId": to });
         self.each(ids, |id| json!({ "method": "POST", "url": relative(&["me", "messages", id, "move"]), "body": body }))

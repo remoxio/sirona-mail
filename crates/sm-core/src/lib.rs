@@ -134,15 +134,26 @@ pub struct MessageSummary {
     pub categories: Vec<String>,
 }
 
+// Thunderbird's tags, $label1 to $label5.
+pub const TAGS: [&str; 5] = ["Important", "Work", "Personal", "To Do", "Later"];
+
 // An IMAP or JMAP keyword's name, if it is one people set: Thunderbird's tags get their names.
 pub fn category(keyword: &str) -> Option<String> {
-    const TAGS: [&str; 5] = ["Important", "Work", "Personal", "To Do", "Later"];
     const SYSTEM: [&str; 6] = ["junk", "nonjunk", "notjunk", "forwarded", "redirected", "nonphishing"];
     if let Some(number) = keyword.strip_prefix("$label").or_else(|| keyword.strip_prefix("$Label")) {
         return number.parse::<usize>().ok().and_then(|at| TAGS.get(at.checked_sub(1)?)).map(|name| name.to_string());
     }
     let system = keyword.starts_with(['$', '\\']) || SYSTEM.contains(&keyword.to_ascii_lowercase().as_str());
     (!system && !keyword.is_empty()).then(|| keyword.to_string())
+}
+
+// The keyword a category is kept under; None for a name no keyword can carry.
+pub fn keyword(name: &str) -> Option<String> {
+    if let Some(at) = TAGS.iter().position(|tag| *tag == name) {
+        return Some(format!("$label{}", at + 1));
+    }
+    let atom = |c: char| c.is_ascii_graphic() && !"(){%*\"]\\".contains(c);
+    (!name.is_empty() && name.chars().all(atom) && category(name).is_some()).then(|| name.to_string())
 }
 
 // One of a few steady colours for a category, from its name.
@@ -636,6 +647,16 @@ pub trait MailBackend: Send {
     ) -> impl Future<Output = Result<()>> + Send {
         async { Err(Error::Other(crate::t!("mail.labels_gmail_only"))) }
     }
+    // Puts a category on the mail, or takes it off.
+    fn categorize(
+        &mut self,
+        _folder: &str,
+        _ids: &[String],
+        _name: &str,
+        _add: bool,
+    ) -> impl Future<Output = Result<()>> + Send {
+        async { Err(Error::Other(crate::t!("mail.categories.unsupported"))) }
+    }
     fn attachment(&mut self, folder: &str, id: &str, part: &str) -> impl Future<Output = Result<Vec<u8>>> + Send;
     // Keeps the message in Drafts in place of its `draft`; its id there.
     fn save_draft(
@@ -839,6 +860,15 @@ mod tests {
         let in_book = |book: &str| Contact { book: book.into(), ..Contact::default() };
         let contacts = [in_book("Work"), in_book("Home"), in_book("Work"), in_book("")];
         assert_eq!(books(&contacts), [("Work".to_string(), 2), ("Home".to_string(), 1)]);
+    }
+
+    #[test]
+    fn keeps_a_category_under_a_keyword_that_reads_back() {
+        assert_eq!(keyword("To Do").as_deref(), Some("$label4"));
+        assert_eq!(keyword("Invoices").as_deref(), Some("Invoices"));
+        assert_eq!(keyword("Two words"), None);
+        assert_eq!(keyword("Junk"), None);
+        assert_eq!(keyword("To Do").and_then(|kw| category(&kw)).as_deref(), Some("To Do"));
     }
 
     #[test]

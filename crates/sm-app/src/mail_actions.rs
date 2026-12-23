@@ -405,6 +405,34 @@ impl MailWindow {
         cx.notify();
     }
 
+    // Thunderbird's tags and those already on this folder's mail; Gmail has labels instead.
+    pub fn known_categories(&self) -> Vec<String> {
+        if self.labels() {
+            return Vec::new();
+        }
+        let mut names: Vec<String> = sm_core::TAGS.iter().map(|tag| tag.to_string()).collect();
+        for message in self.unfiltered().into_iter().flatten() {
+            names.extend(message.categories.iter().filter(|name| !names.contains(name)).cloned().collect::<Vec<_>>());
+        }
+        names
+    }
+
+    pub fn categorize(&mut self, folder: String, ids: Vec<String>, name: String, cx: &mut Context<Self>) {
+        let add =
+            !ids.iter().all(|id| self.known(&folder, id).is_some_and(|message| message.categories.contains(&name)));
+        let account = self.selected.0;
+        let found = self.found.as_mut().filter(|((at, open, _), _)| *at == account && *open == folder);
+        let lists = self.messages.get_mut(&(account, folder.clone())).into_iter().chain(found.map(|(_, list)| list));
+        for message in lists.flatten().filter(|message| ids.contains(&message.id)) {
+            message.categories.retain(|kept| *kept != name);
+            if add {
+                message.categories.push(name.clone());
+            }
+        }
+        self.engine.send(account, Command::Categorize(folder, ids, name, add));
+        cx.notify();
+    }
+
     pub fn click_row(&mut self, id: String, modifiers: Modifiers, window: &mut Window, cx: &mut Context<Self>) {
         window.focus(&self.list_focus, cx);
         match () {
