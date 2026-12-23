@@ -115,7 +115,7 @@ What other mail, calendar and contacts apps do, and where Sirona Mail stands. Th
 
 | Feature | Who has it | Ours | Priority |
 |---|---|---|---|
-| Tasks with due dates (CalDAV `VTODO`, Microsoft To Do, Google Tasks) | OL, TB, AP, GM, EM | Partly (Calendar › Tasks pane: CalDAV task lists, Microsoft To Do and Google Tasks; add, tick off, delete; the pencil sets the title, due day and notes; due days shown, overdue in red; kept for offline, changed only online; Outlook and Google need a new sign-in for the tasks permission; untested on real servers) | P2 |
+| Tasks with due dates (CalDAV `VTODO`, Microsoft To Do, Google Tasks) | OL, TB, AP, GM, EM | Partly (Calendar › Tasks pane: CalDAV task lists, Microsoft To Do, Google Tasks and the Exchange (EWS) Tasks folder; add, tick off, delete; the pencil sets the title, due day and notes; due days shown, overdue in red; kept for offline, changed only online; Outlook and Google need a new sign-in for the tasks permission; untested on real servers) | P2 |
 | Mail flagged into a task | OL, GM | — | P3 |
 | Notes (Exchange and grommunio notes over EWS) | OL, EM | — | P3 |
 | Google Keep notes | GM | — (Google's Keep API is for Workspace admins only, not personal accounts) | — |
@@ -126,7 +126,7 @@ What other mail, calendar and contacts apps do, and where Sirona Mail stands. Th
 |---|---|---|---|
 | IMAP, SMTP, CalDAV, CardDAV | all | Done | — |
 | Microsoft 365 / Outlook.com through Graph | OL, TB | Outlook.com reads mail, calendar and contacts; writes and a Microsoft 365 work account untried | P1 |
-| Exchange on its own server and grommunio (EWS) | OL, TB, EM | Partly (Other account › Exchange: mail, folders, send, drafts and search; calendars and simple events; contacts read-only; Basic sign-in only, no NTLM; repeating events written when made, an existing series keeps its rule; no answering invitations on the server; only tried against a fake server) | P2 |
+| Exchange on its own server and grommunio (EWS) | OL, TB, EM | Partly (Other account › Exchange: mail, folders, send, drafts and search; calendars and simple events; contacts read-only; the default Tasks folder; Basic sign-in only, no NTLM; repeating events written when made, an existing series keeps its rule; no answering invitations on the server; only tried against a fake server) | P2 |
 | JMAP (Fastmail, Stalwart) | few | Yes (Other account › Mail over JMAP: folders, mail, search, import, sending through the server; new mail looked for every 2 minutes; untested on a real server) | P3 |
 | POP3 | OL, TB, AP, EM | Yes (Other account › POP3 instead of IMAP: the Inbox, kept on the server; read and flag marks on this computer; no drafts or Sent copies) | P3 |
 | Several addresses per IMAP account (aliases) | TB, AP, OL, SP, EM | Done (account › More addresses to send from; picked in the composer's From) | P2 |
@@ -156,7 +156,7 @@ What other mail, calendar and contacts apps do, and where Sirona Mail stands. Th
 
 1. The calendar plan already proposed: details, create/edit/delete, repeats, managing calendars, subscriptions; then reminders and invitations.
 2. ~~A Notes tab for Apple Notes kept in an IMAP `Notes` folder.~~ Built, then dropped (not needed).
-3. EWS, which brings on-prem Exchange and grommunio (started: mail, calendar, read-only contacts), then tasks and notes.
+3. EWS, which brings on-prem Exchange and grommunio (started: mail, calendar, read-only contacts, the Tasks folder), then notes.
 4. Composer: drafts, signatures, recipient suggestions, From choice, spell check; rich text (own editor in GPUI, started).
 5. Desktop presence: notifications, unread badge, `mailto:`.
 6. Mail list: conversations, filters and sorting, search everywhere, folder management.

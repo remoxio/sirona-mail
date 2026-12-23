@@ -12,7 +12,7 @@ use serde::{Deserialize, Serialize};
 use sm_core::{
     Attendee, Calendar, CalendarBackend, CalendarEvent, Contact, ContactBackend, Error, Folder, FolderChange,
     FolderRole, MailBackend, Mailbox, MessageBody, MessageSummary, NewAttachment, Outgoing, Repeat, Reply, Respond,
-    Result, ShowAs, changed_elsewhere, meeting_link, mime, other, search, timed,
+    Result, ShowAs, Task, TaskList, changed_elsewhere, meeting_link, mime, other, search, timed,
 };
 
 const NTLM: &str = "the server wants NTLM sign-in, which Sirona Mail doesn't speak yet";
@@ -390,6 +390,43 @@ fn event(calendar: &str, item: Node) -> Option<CalendarEvent> {
         every: 1,
         until: None,
     })
+}
+
+const TASK: [&str; 4] = ["item:Subject", "item:Body", "task:DueDate", "task:Status"];
+
+fn task(list: &str, item: Node) -> Option<Task> {
+    let (id, version) = item_id(item)?;
+    let due = DateTime::parse_from_rfc3339(&text(item, "DueDate")).ok();
+    Some(Task {
+        id,
+        list: list.into(),
+        title: text(item, "Subject"),
+        notes: text(item, "Body").trim().to_string(),
+        due: due.map(|due| due.with_timezone(&Local).format("%Y-%m-%d").to_string()),
+        done: text(item, "Status") == "Completed",
+        version,
+    })
+}
+
+// What differs, in the schema's order; None takes the field off.
+fn task_fields(before: Option<&Task>, task: &Task) -> Vec<(&'static str, Option<String>)> {
+    let before = before.cloned().unwrap_or_default();
+    let element = |name: &str, value: &str| format!("<t:{name}>{}</t:{name}>", escape(value));
+    let mut fields = Vec::new();
+    if before.title != task.title {
+        fields.push(("item:Subject", Some(element("Subject", &task.title))));
+    }
+    if before.notes != task.notes {
+        fields.push(("item:Body", Some(format!(r#"<t:Body BodyType="Text">{}</t:Body>"#, escape(&task.notes)))));
+    }
+    if before.due != task.due {
+        // Noon UTC stays on the same day in every zone.
+        fields.push(("task:DueDate", task.due.as_ref().map(|day| element("DueDate", &format!("{day}T12:00:00Z")))));
+    }
+    if before.done != task.done || before.id.is_empty() {
+        fields.push(("task:Status", Some(element("Status", if task.done { "Completed" } else { "NotStarted" }))));
+    }
+    fields
 }
 
 // The rule of a new or single event; series read from EWS show Other and keep theirs.
@@ -911,6 +948,58 @@ impl CalendarBackend for EwsBackend {
         self.delete_folder(&calendar.id).await
     }
 
+    // shortcut: the default Tasks folder only, one page of it.
+    async fn tasks(&mut self) -> Result<sm_core::Tasks> {
+        let body = format!(
+            r#"<m:FindItem Traversal="Shallow"><m:ItemShape><t:BaseShape>IdOnly</t:BaseShape></m:ItemShape><m:IndexedPageItemView MaxEntriesReturned="{MOST}" Offset="0" BasePoint="Beginning"/><m:ParentFolderIds>{}</m:ParentFolderIds></m:FindItem>"#,
+            distinguished("tasks")
+        );
+        let text = self.call("FindItem", &body).await?;
+        let ids: Vec<String> = listed(&parse(&text)?).filter_map(|found| item_id(found).map(|(id, _)| id)).collect();
+        let list = TaskList { id: "tasks".into(), name: sm_core::t!("tasks.title") };
+        if ids.is_empty() {
+            return Ok((vec![list], Vec::new()));
+        }
+        // FindItem gives no bodies.
+        let fields: String = TASK.iter().map(|uri| format!(r#"<t:FieldURI FieldURI="{uri}"/>"#)).collect();
+        let body = format!(
+            "<m:GetItem><m:ItemShape><t:BaseShape>IdOnly</t:BaseShape><t:BodyType>Text</t:BodyType><t:AdditionalProperties>{fields}</t:AdditionalProperties></m:ItemShape><m:ItemIds>{}</m:ItemIds></m:GetItem>",
+            items(&ids)
+        );
+        let text = self.call("GetItem", &body).await?;
+        let doc = parse(&text)?;
+        let tasks = listed(&doc).filter(|node| node.tag_name().name() == "Task");
+        let tasks = tasks.filter_map(|found| task(&list.id, found)).collect();
+        Ok((vec![list], tasks))
+    }
+
+    async fn save_task(&mut self, before: Option<&Task>, task: &Task) -> Result<()> {
+        let fields = task_fields(before, task);
+        let Some(before) = before else {
+            let fields: String = fields.into_iter().filter_map(|(_, element)| element).collect();
+            return self.create("", &distinguished("tasks"), &format!("<t:Task>{fields}</t:Task>")).await.map(drop);
+        };
+        let sets: String = fields
+            .into_iter()
+            .map(|(uri, element)| match element {
+                Some(element) => set_field(uri, "Task", &element),
+                None => format!(r#"<t:DeleteItemField><t:FieldURI FieldURI="{uri}"/></t:DeleteItemField>"#),
+            })
+            .collect();
+        if sets.is_empty() {
+            return Ok(());
+        }
+        let body = format!(
+            r#"<m:UpdateItem ConflictResolution="NeverOverwrite">{}</m:UpdateItem>"#,
+            update(&item(&before.id, &before.version), &sets)
+        );
+        self.call("UpdateItem", &body).await.map(drop)
+    }
+
+    async fn delete_task(&mut self, task: &Task) -> Result<()> {
+        self.delete_items(&item(&task.id, ""), "MoveToDeletedItems").await
+    }
+
     // shortcut: the app mails the answer; Exchange already put the invitation in the calendar as tentative.
     // AcceptItem / DeclineItem on the meeting request would also set the answer there.
     async fn answer_invitation(&mut self, _: &str, _: Option<Reply>, _: &Mailbox) -> Result<bool> {
@@ -1032,6 +1121,23 @@ mod tests {
         assert_eq!(fields[0].1, "<t:Subject>Plan &amp; do</t:Subject>");
         let new: Vec<&str> = event_fields(None, &after, true).iter().map(|(uri, _)| *uri).collect();
         assert!(new.contains(&"calendar:Start") && new.contains(&"calendar:End"));
+    }
+
+    #[test]
+    fn reads_and_writes_tasks() {
+        let xml = r#"<Task xmlns:t="t"><t:ItemId Id="T1" ChangeKey="K"/><t:Subject>Pay</t:Subject><t:Body>rent</t:Body><t:DueDate>2027-01-05T12:00:00Z</t:DueDate><t:Status>Completed</t:Status></Task>"#;
+        let doc = Document::parse(xml).unwrap();
+        let read = task("tasks", doc.root_element()).unwrap();
+        assert_eq!(
+            (read.title.as_str(), read.notes.as_str(), read.due.as_deref(), read.done),
+            ("Pay", "rent", Some("2027-01-05"), true)
+        );
+        let undated = Task { due: None, done: false, ..read.clone() };
+        let fields = task_fields(Some(&read), &undated);
+        assert_eq!(fields, [("task:DueDate", None), ("task:Status", Some("<t:Status>NotStarted</t:Status>".into()))]);
+        let new: Vec<&str> =
+            task_fields(None, &Task { title: "New".into(), ..Task::default() }).iter().map(|(uri, _)| *uri).collect();
+        assert_eq!(new, ["item:Subject", "task:Status"]);
     }
 
     #[test]
