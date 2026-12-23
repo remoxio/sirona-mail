@@ -1,11 +1,14 @@
 // Exchange Web Services: one SOAP API for mail, calendar and contacts on Exchange servers and grommunio.
+mod ntlm;
+
 use std::collections::HashMap;
+use std::sync::atomic::Ordering;
 use std::time::Duration;
 
 use base64::Engine;
 use base64::engine::general_purpose::STANDARD;
 use chrono::{DateTime, Datelike, Local, NaiveDate, TimeZone, Utc};
-use reqwest::header::{CONTENT_TYPE, WWW_AUTHENTICATE};
+use reqwest::header::{AUTHORIZATION, CONTENT_TYPE, WWW_AUTHENTICATE};
 use reqwest::{Client, Response, StatusCode, Url};
 use roxmltree::{Document, Node};
 use serde::{Deserialize, Serialize};
@@ -15,7 +18,7 @@ use sm_core::{
     Result, ShowAs, Task, TaskList, changed_elsewhere, meeting_link, mime, other, search, timed,
 };
 
-const NTLM: &str = "the server wants NTLM sign-in, which Sirona Mail doesn't speak yet";
+const NTLM: &str = "the server wants a sign-in other than Basic or NTLM, which Sirona Mail doesn't speak";
 // The first is the tree's root; a missing one answers with its own error.
 const WELL_KNOWN: [(&str, Option<FolderRole>); 7] = [
     ("msgfolderroot", None),
@@ -76,6 +79,8 @@ pub struct EwsBackend {
     secret: Option<String>,
     // Folder ids by role, from the last listing.
     roles: HashMap<FolderRole, String>,
+    // The server turned Basic down for NTLM.
+    ntlm: std::sync::Arc<std::sync::atomic::AtomicBool>,
 }
 
 impl EwsSettings {
@@ -217,14 +222,17 @@ fn failed(error: reqwest::Error) -> Error {
 }
 
 // NTLM and Negotiate need a handshake over one connection; only Basic is spoken here.
+fn offers_raw(response: &Response) -> Vec<String> {
+    let values = response.headers().get_all(WWW_AUTHENTICATE).iter();
+    values.filter_map(|value| value.to_str().ok()).map(|value| value.trim().to_string()).collect()
+}
+
+fn offers(response: &Response) -> Vec<String> {
+    offers_raw(response).into_iter().map(|offer| offer.to_ascii_lowercase()).collect()
+}
+
 fn sign_in_refused(response: &Response) -> Error {
-    let offers: Vec<String> = response
-        .headers()
-        .get_all(WWW_AUTHENTICATE)
-        .iter()
-        .filter_map(|value| value.to_str().ok())
-        .map(|value| value.trim().to_ascii_lowercase())
-        .collect();
+    let offers = offers(response);
     match offers.is_empty() || offers.iter().any(|offer| offer.starts_with("basic")) {
         true => Error::Auth(None),
         false => Error::Auth(Some(NTLM.into())),
@@ -579,7 +587,7 @@ fn contact(item: Node) -> Option<Contact> {
 impl EwsBackend {
     pub fn new(settings: EwsSettings) -> Self {
         let client = Client::builder().timeout(Duration::from_secs(60)).build().unwrap_or_default();
-        Self { settings, client, secret: None, roles: HashMap::new() }
+        Self { settings, client, secret: None, roles: HashMap::new(), ntlm: Default::default() }
     }
 
     // The password goes along with every request, so only encrypted; plain http is for tests on this computer.
@@ -595,14 +603,46 @@ impl EwsBackend {
     // The answer's text, refused only for a failed request or a SOAP fault.
     async fn soap(&self, operation: &str, body: &str) -> Result<String> {
         let secret = self.secret.as_deref().ok_or(Error::Auth(None))?;
-        let request = self
-            .client
-            .post(self.url()?)
-            .basic_auth(&self.settings.username, Some(secret))
-            .header(CONTENT_TYPE, "text/xml; charset=utf-8")
-            .body(envelope(body));
-        let response = timed(|| format!("ews {operation}"), request.send()).await.map_err(failed)?;
+        let post = |authorization: String| {
+            let request = self.client.post(self.url()?).header(AUTHORIZATION, authorization);
+            Ok::<_, Error>(request.header(CONTENT_TYPE, "text/xml; charset=utf-8").body(envelope(body)))
+        };
+        let ntlm = &self.ntlm;
+        let mut response = match ntlm.load(Ordering::Relaxed) {
+            true => None,
+            false => {
+                let basic = format!("Basic {}", STANDARD.encode(format!("{}:{secret}", self.settings.username)));
+                let response = timed(|| format!("ews {operation}"), post(basic)?.send()).await.map_err(failed)?;
+                if response.status() == StatusCode::UNAUTHORIZED
+                    && offers(&response).iter().any(|offer| offer == "ntlm")
+                {
+                    ntlm.store(true, Ordering::Relaxed);
+                    // Read out, so the connection is free for the handshake.
+                    let _ = response.bytes().await;
+                    None
+                } else {
+                    Some(response)
+                }
+            }
+        };
+        // shortcut: NTLM signs in each request anew (two round trips); keep an authenticated connection if slow.
+        if response.is_none() {
+            let negotiate = format!("NTLM {}", STANDARD.encode(ntlm::negotiate()));
+            let asked = timed(|| format!("ews {operation} NTLM"), post(negotiate)?.send()).await.map_err(failed)?;
+            let challenge = offers_raw(&asked)
+                .into_iter()
+                .find_map(|offer| STANDARD.decode(offer.strip_prefix("NTLM ")?.trim()).ok())
+                .ok_or_else(|| Error::Auth(Some(NTLM.into())))?;
+            let _ = asked.bytes().await;
+            let client = getrandom::u64().map_err(other)?.to_le_bytes();
+            let answer = ntlm::authenticate(&self.settings.username, secret, &challenge, client, ntlm::now())
+                .ok_or_else(|| Error::Auth(Some(NTLM.into())))?;
+            let answer = format!("NTLM {}", STANDARD.encode(answer));
+            response = Some(timed(|| format!("ews {operation}"), post(answer)?.send()).await.map_err(failed)?);
+        }
+        let response = response.expect("sent above");
         match response.status() {
+            StatusCode::UNAUTHORIZED if self.ntlm.load(Ordering::Relaxed) => return Err(Error::Auth(None)),
             StatusCode::UNAUTHORIZED => return Err(sign_in_refused(&response)),
             StatusCode::FORBIDDEN => return Err(Error::Auth(None)),
             _ => {}

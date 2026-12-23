@@ -143,22 +143,53 @@ async fn fake_server() -> (String, Arc<Mutex<Vec<String>>>) {
             let (mut stream, _) = listener.accept().await.unwrap();
             let (seen, signed) = (seen.clone(), signed.clone());
             tokio::spawn(async move {
+                // NTLM signs in a connection: the answer must come on the one challenged.
+                let mut challenged = false;
                 while let Some((head, target, body)) = request(&mut stream).await {
+                    let ntlm = head
+                        .lines()
+                        .find_map(|line| {
+                            line.to_lowercase()
+                                .starts_with("authorization: ntlm ")
+                                .then(|| line[20..].trim().to_string())
+                        })
+                        .and_then(|token| STANDARD.decode(token).ok());
+                    let challenge = {
+                        let info = b"\x02\x00\x02\x00D\x00\x00\x00\x00\x00";
+                        let mut message = [&b"NTLMSSP\0"[..], &2u32.to_le_bytes(), &[0; 12], &[7; 8], &[0; 8]].concat();
+                        message.extend([(info.len() as u16).to_le_bytes(), (info.len() as u16).to_le_bytes()].concat());
+                        message.extend(48u32.to_le_bytes());
+                        message.extend(info);
+                        format!("WWW-Authenticate: NTLM {}\r\n", STANDARD.encode(message))
+                    };
                     let (status, extra, reply) = match target.as_str() {
-                        "/ntlm/EWS/Exchange.asmx" => (
+                        "/ntlm2/EWS/Exchange.asmx" => match ntlm.as_ref().map(|token| token.get(8)) {
+                            None => ("401 Unauthorized", "WWW-Authenticate: NTLM\r\n".to_string(), String::new()),
+                            Some(Some(1)) => {
+                                challenged = true;
+                                ("401 Unauthorized", challenge, String::new())
+                            }
+                            Some(Some(3)) if challenged => {
+                                challenged = false;
+                                seen.lock().unwrap().push(body.clone());
+                                ("200 OK", String::new(), envelope(&answer(&body)))
+                            }
+                            _ => ("401 Unauthorized", String::new(), String::new()),
+                        },
+                        "/ntlm/EWS/Exchange.asmx" => {
+                            ("401 Unauthorized", "WWW-Authenticate: Negotiate\r\n".to_string(), String::new())
+                        }
+                        _ if !head.contains(&signed) => (
                             "401 Unauthorized",
-                            "WWW-Authenticate: Negotiate\r\nWWW-Authenticate: NTLM\r\n",
+                            "WWW-Authenticate: Basic realm=\"mail\"\r\n".to_string(),
                             String::new(),
                         ),
-                        _ if !head.contains(&signed) => {
-                            ("401 Unauthorized", "WWW-Authenticate: Basic realm=\"mail\"\r\n", String::new())
-                        }
                         "/EWS/Exchange.asmx" => {
                             assert!(body.contains(r#"<t:RequestServerVersion Version="Exchange2013_SP1"/>"#));
                             seen.lock().unwrap().push(body.clone());
-                            ("200 OK", "", envelope(&answer(&body)))
+                            ("200 OK", String::new(), envelope(&answer(&body)))
                         }
-                        _ => ("404 Not Found", "", String::new()),
+                        _ => ("404 Not Found", String::new(), String::new()),
                     };
                     let reply = format!(
                         "HTTP/1.1 {status}\r\n{extra}Content-Type: text/xml; charset=utf-8\r\nContent-Length: {}\r\n\r\n{reply}",
@@ -277,13 +308,24 @@ async fn answers_an_invitation_in_the_calendar() {
 }
 
 #[tokio::test]
-async fn says_when_the_server_wants_ntlm() {
+async fn says_when_the_server_wants_a_sign_in_it_cannot_do() {
     let (base, _) = fake_server().await;
     let mut backend = backend(&base, "/ntlm/EWS/Exchange.asmx");
     match backend.folders().await {
         Err(Error::Auth(Some(reason))) => assert!(reason.contains("NTLM"), "{reason}"),
         other => panic!("{other:?}"),
     }
+}
+
+#[tokio::test]
+async fn signs_in_with_ntlm_when_basic_is_off() {
+    let (base, log) = fake_server().await;
+    let mut backend = backend(&base, "/ntlm2/EWS/Exchange.asmx");
+    let folders = backend.folders().await.unwrap();
+    assert!(!folders.is_empty());
+    // Learned once: the next request goes straight to NTLM.
+    backend.folders().await.unwrap();
+    assert!(log.lock().unwrap().len() >= 2);
 }
 
 #[tokio::test]
