@@ -67,3 +67,26 @@ SSL_CERT_FILE=certs/ca.pem SIRONA_STRESS_PORT=19993 SIRONA_STRESS_PASS="$PASS" S
 ```
 
 Any user name signs in with `USER_PASSWORD`; the test uses `stress@sirona.test`.
+
+## NTLM against Windows
+
+`crates/sm-ews/tests/windows_ntlm.rs` signs in to IIS with Windows Authentication
+only (Negotiate and NTLM, as Exchange offers them when Basic is off), as `user`
+and as `DOMAIN\user`, and checks that a wrong password is refused. IIS serves no
+EWS, so getting past its 401 is the pass. On a Windows Server, in a separate site
+so other sites stay as they are:
+
+```powershell
+Install-WindowsFeature Web-Server, Web-Windows-Auth
+New-LocalUser ntlmtest -Password (Read-Host -AsSecureString) -PasswordNeverExpires
+New-Item C:\sirona-ntlm\EWS -ItemType Directory; Set-Content C:\sirona-ntlm\EWS\Exchange.asmx ok
+New-Website -Name sirona-ntlm -PhysicalPath C:\sirona-ntlm -Port 9443 -Ssl
+Set-WebConfigurationProperty -PSPath IIS:\ -Location sirona-ntlm -Filter /system.webServer/security/authentication/anonymousAuthentication -Name enabled -Value $false
+Set-WebConfigurationProperty -PSPath IIS:\ -Location sirona-ntlm -Filter /system.webServer/security/authentication/windowsAuthentication -Name enabled -Value $true
+$cert = New-SelfSignedCertificate -Subject "CN=$env:COMPUTERNAME" -TextExtension @("2.5.29.17={text}IPAddress=$ip&DNS=$env:COMPUTERNAME") -CertStoreLocation Cert:\LocalMachine\My
+(Get-WebBinding -Name sirona-ntlm -Protocol https).AddSslCertificate($cert.Thumbprint, "My")
+New-NetFirewallRule -Name SironaNtlmTest -DisplayName "Sirona Mail NTLM test" -Direction Inbound -Protocol TCP -LocalPort 9443 -Action Allow
+```
+
+The certificate, base64 between PEM lines, is what `SSL_CERT_FILE` names. The
+Security log's event 4624 shows each sign-in as NTLM V2.
