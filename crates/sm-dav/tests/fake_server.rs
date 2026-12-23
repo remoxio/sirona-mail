@@ -58,6 +58,7 @@ DTSTART:20261201T090000Z\r\nDTEND:20261201T100000Z\r\nSUMMARY:Review &amp; plan\
             &format!("<d:getetag>\"7\"</d:getetag><c:calendar-data>{WEEKLY}</c:calendar-data>"),
         ),
         ["DELETE", "/dav/cal/work/w.ics"] => return ("400 Bad Request", String::new()),
+        ["GET", "/dav/cal/work/w.ics"] => return ("200 OK", WEEKLY.to_string()),
         ["PUT", "/dav/cal/work/w.ics"] if lower.contains("if-match: \"7\"") => {
             let one_skipped = request.contains("EXDATE") && request.contains("RRULE");
             let moved_and_accepted =
@@ -246,4 +247,21 @@ SEQUENCE:1\r\nSTATUS:CANCELLED\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n";
         .replace("DTSTART:20261216T090000\r\nDTEND:20261216T100000", "DTSTART:20261230T140000\r\nDTEND:20261230T150000")
         .replace("SEQUENCE:0", "SEQUENCE:2");
     assert_eq!(calendars.answer_invitation(&moved, Some(sm_core::Reply::Accepted), &me).await, Ok(true));
+    // One week dropped from a series with people in it: they get the series again without it.
+    let week = chrono::NaiveDate::from_ymd_opt(2026, 12, 23).unwrap().and_hms_opt(9, 0, 0).unwrap();
+    let start = week.and_local_timezone(chrono::Local).unwrap().timestamp();
+    let attendee = sm_core::Attendee { mailbox: me.clone(), reply: sm_core::Reply::Waiting };
+    let dropped = CalendarEvent {
+        id: format!("http://127.0.0.1:{port}/dav/cal/work/w.ics"),
+        version: "\"7\"".into(),
+        start,
+        end: start + 3600,
+        repeat: sm_core::Repeat::Weekly,
+        attendees: vec![attendee],
+        ..CalendarEvent::default()
+    };
+    calendars.take_invitation();
+    calendars.delete_event(&dropped, false).await.unwrap();
+    let update = calendars.take_invitation().unwrap_or_default();
+    assert!(["METHOD:REQUEST", "EXDATE", "SEQUENCE:1"].iter().all(|part| update.contains(part)), "{update}");
 }

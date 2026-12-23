@@ -1797,9 +1797,8 @@ impl CalendarBackend for DavBackend {
     async fn delete_event(&mut self, event: &CalendarEvent, series: bool) -> Result<()> {
         let url = Url::parse(&event.id).map_err(other)?;
         let mut headers: Vec<_> = matching(event).collect();
+        let invited = !event.attendees.is_empty() && !self.schedules().await;
         if series || !event.repeats() {
-            // shortcut: a whole event's cancellation only; one dropped occurrence tells nobody.
-            let invited = !event.attendees.is_empty() && !self.schedules().await;
             let cancel = if invited { self.read(url.clone()).await.ok().map(cancel_text) } else { None };
             self.send("DELETE", url, &headers, String::new()).await?;
             self.invitation = cancel;
@@ -1808,7 +1807,10 @@ impl CalendarBackend for DavBackend {
         let mut ical = self.read(url.clone()).await?;
         skip(&mut ical, event.start)?;
         headers.push((CONTENT_TYPE, ICS));
-        self.send("PUT", url, &headers, ical.to_string()).await.map(drop)
+        self.send("PUT", url, &headers, ical.to_string()).await?;
+        // The people get the series again without that day, as an update.
+        self.invitation = invited.then(|| request_text(ical));
+        Ok(())
     }
 
     async fn save_calendar(&mut self, before: Option<&Calendar>, calendar: &Calendar) -> Result<()> {
