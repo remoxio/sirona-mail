@@ -1166,8 +1166,29 @@
   "contacts.field.photo": {
     "message": "Kép"
   },
+  "contacts.group.edit.title": {
+    "message": "Csoport szerkesztése"
+  },
+  "contacts.group.empty": {
+    "message": "Adjon legalább egy tagot a csoporthoz."
+  },
+  "contacts.group.members": {
+    "message": "Tagok"
+  },
+  "contacts.group.members_hint": {
+    "message": "Soronként egy: Név <cím>"
+  },
+  "contacts.group.new.title": {
+    "message": "Új csoport"
+  },
+  "contacts.group.no_card": {
+    "message": "Az Apple csak névjeggyel rendelkezőket tart csoportban; előbb vegyen fel névjegyet nekik: {addresses}"
+  },
   "contacts.group.people": {
     "message": "{count, plural, one {# személy} other {# személy}}"
+  },
+  "contacts.group.unsupported": {
+    "message": "Ebben a fiókban nem lehet csoportot létrehozni vagy módosítani."
   },
   "contacts.import.button": {
     "message": "Importálás"
@@ -2773,6 +2794,9 @@
   },
   "toolbar.new_event": {
     "message": "Új esemény"
+  },
+  "toolbar.new_group": {
+    "message": "Új csoport"
   },
   "toolbar.new_mail": {
     "message": "Új e-mail"

@@ -1308,6 +1308,41 @@ fn rewrite_card(text: &str, before: &Contact, contact: &Contact) -> String {
     lines.join("\r\n") + "\r\n"
 }
 
+// A group's member lines: each person's card by its UID where one has the address, else the address.
+// Apple's groups hold cards only; the addresses without one come back as the error.
+fn member_lines(apple: bool, members: &[Mailbox], uids: &HashMap<String, String>) -> Result<Vec<String>> {
+    let (mut lines, mut cardless) = (Vec::new(), Vec::new());
+    for member in members {
+        match (apple, uids.get(&member.address.to_lowercase())) {
+            (true, Some(uid)) => lines.push(format!("X-ADDRESSBOOKSERVER-MEMBER:urn:uuid:{uid}")),
+            (true, None) => cardless.push(member.address.clone()),
+            (false, Some(uid)) => lines.push(format!("MEMBER:urn:uuid:{uid}")),
+            (false, None) => lines.push(format!("MEMBER:mailto:{}", member.address)),
+        }
+    }
+    match cardless.is_empty() {
+        true => Ok(lines),
+        false => Err(other(sm_core::t!("contacts.group.no_card", addresses = cardless.join(", ")))),
+    }
+}
+
+fn new_group(uid: &str, contact: &Contact, apple: bool, members: &[String]) -> String {
+    let (version, kind) = if apple { ("3.0", "X-ADDRESSBOOKSERVER-KIND") } else { ("4.0", "KIND") };
+    let lines = [card_lines(contact, &["FN", "N"]), members.to_vec()].concat().join("\r\n");
+    format!("BEGIN:VCARD\r\nVERSION:{version}\r\nUID:{uid}\r\n{kind}:group\r\n{lines}\r\nEND:VCARD\r\n")
+}
+
+// The name as for a person; the member lines all written anew.
+fn rewrite_group(text: &str, before: &Contact, contact: &Contact, members: &[String]) -> String {
+    let member = |line: &str| {
+        let name = line.split([';', ':']).next().unwrap_or_default().to_ascii_uppercase();
+        name == "MEMBER" || name == "X-ADDRESSBOOKSERVER-MEMBER" || name == "END"
+    };
+    let kept = rewrite_card(text, before, contact);
+    let lines = kept.lines().filter(|line| !member(line)).map(str::to_string);
+    lines.chain(members.iter().cloned()).chain(["END:VCARD".to_string()]).collect::<Vec<_>>().join("\r\n") + "\r\n"
+}
+
 impl DavBackend {
     pub fn new(settings: DavSettings) -> Self {
         let client = Client::builder()
@@ -1700,7 +1735,49 @@ impl DavBackend {
     }
 
     // A new contact goes into its book, else the first.
+    // Every address in `book` with its card's UID, for a group's members.
+    async fn card_uids(&self, book: Url) -> Result<HashMap<String, String>> {
+        let props = xml("d:propfind", "<d:prop><d:getetag/></d:prop>");
+        let (url, text) = self.dav("PROPFIND", book, "1", props).await?;
+        let mut uids = HashMap::new();
+        for batch in members(&text)?.chunks(BATCH) {
+            let text = self.multiget(&url, "r:addressbook-multiget", "<r:address-data/>", batch).await?;
+            for (_, _, card) in data(&text, CARDDAV, "address-data")? {
+                let (Some(uid), Some(person)) = (card_uid(&card), contact(String::new(), String::new(), &card)) else {
+                    continue;
+                };
+                uids.extend(person.emails.iter().map(|email| (email.to_lowercase(), uid.clone())));
+            }
+        }
+        Ok(uids)
+    }
+
+    async fn write_group(&mut self, before: Option<&Contact>, contact: &Contact) -> Result<()> {
+        let Some(before) = before.filter(|before| !before.id.is_empty()) else {
+            let books = self.address_books().await?;
+            let named = books.iter().find(|(_, name)| !contact.book.is_empty() && *name == contact.book);
+            let book = named.or(books.first()).map(|(url, _)| url.clone());
+            let book = book.ok_or_else(|| other("there is no address book to add the group to"))?;
+            let apple = book.host_str().is_some_and(|host| host.ends_with("icloud.com"));
+            let lines = member_lines(apple, &contact.members, &self.card_uids(book.clone()).await?)?;
+            let uid = format!("{:016x}{:016x}", getrandom::u64().map_err(other)?, getrandom::u64().map_err(other)?);
+            let url = in_calendar(book.as_str(), &format!("{uid}.vcf"))?;
+            let headers = [(CONTENT_TYPE, VCF), (IF_NONE_MATCH, "*")];
+            return self.send("PUT", url, &headers, new_group(&uid, contact, apple, &lines)).await.map(drop);
+        };
+        let url = Url::parse(&before.id).map_err(other)?;
+        let (_, text) = self.send("GET", url.clone(), &[], String::new()).await?;
+        let apple = text.to_ascii_uppercase().contains("X-ADDRESSBOOKSERVER-KIND");
+        let lines = member_lines(apple, &contact.members, &self.card_uids(url.join(".").map_err(other)?).await?)?;
+        let version = (!before.version.is_empty()).then_some((IF_MATCH, before.version.as_str()));
+        let headers: Vec<_> = [(CONTENT_TYPE, VCF)].into_iter().chain(version).collect();
+        self.send("PUT", url, &headers, rewrite_group(&text, before, contact, &lines)).await.map(drop)
+    }
+
     async fn write_contact(&mut self, before: Option<&Contact>, contact: &Contact) -> Result<()> {
+        if !contact.members.is_empty() || before.is_some_and(|before| !before.members.is_empty()) {
+            return self.write_group(before, contact).await;
+        }
         let Some(before) = before.filter(|before| !before.id.is_empty()) else {
             let books = self.address_books().await?;
             let named = books.iter().find(|(_, name)| !contact.book.is_empty() && *name == contact.book);
@@ -2486,6 +2563,26 @@ SUMMARY:Daily\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n";
         let text = written(daily, |ical| skip(ical, starts[1]).unwrap());
         assert!(text.contains("EXDATE:20261202T090000Z"), "{text}");
         assert_eq!(occurrences("home", "/d.ics", "", &text, 0, i64::MAX).len(), 1);
+    }
+
+    #[test]
+    fn writes_groups_as_standard_or_apple_cards() {
+        let ada = Mailbox { name: "Ada".into(), address: "Ada@x.com".into() };
+        let bob = Mailbox { name: String::new(), address: "bob@y.com".into() };
+        let uids = HashMap::from([("ada@x.com".to_string(), "ada-1".to_string())]);
+        let lines = member_lines(false, &[ada.clone(), bob.clone()], &uids).unwrap();
+        assert_eq!(lines, ["MEMBER:urn:uuid:ada-1", "MEMBER:mailto:bob@y.com"]);
+        assert!(member_lines(true, &[ada.clone(), bob.clone()], &uids).is_err());
+        let team = Contact { name: "Team".into(), members: vec![ada.clone(), bob], ..Contact::default() };
+        let card = new_group("t1", &team, false, &lines);
+        let (name, read) = group(&card).unwrap();
+        assert_eq!((name.as_str(), read.len()), ("Team", 2));
+        let apple = new_group("t2", &team, true, &member_lines(true, std::slice::from_ref(&ada), &uids).unwrap());
+        assert!(apple.contains("X-ADDRESSBOOKSERVER-KIND:group") && apple.contains("VERSION:3.0"), "{apple}");
+        let renamed = Contact { name: "Core team".into(), members: vec![ada], ..team.clone() };
+        let rewritten = rewrite_group(&card, &team, &renamed, &["MEMBER:urn:uuid:ada-1".to_string()]);
+        assert_eq!(group(&rewritten), Some(("Core team".to_string(), vec!["urn:uuid:ada-1".to_string()])));
+        assert!(rewritten.contains("UID:t1") && rewritten.ends_with("END:VCARD\r\n"), "{rewritten}");
     }
 
     #[test]

@@ -217,7 +217,7 @@ impl MailWindow {
                         })),
                 )
             })
-            .when(!group, |actions| {
+            .when(!group || self.writes_groups(account), |actions| {
                 actions.child(
                     Button::new("edit-contact")
                         .ghost()

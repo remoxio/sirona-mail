@@ -51,11 +51,39 @@ impl MailWindow {
         parent: &mut Window,
         cx: &mut Context<Self>,
     ) {
-        let title =
-            if before.is_some() { sm_core::t!("contacts.edit.title") } else { sm_core::t!("contacts.new.title") };
+        let group = !start.members.is_empty();
+        self.show_contact(account, before, start, group, parent, cx);
+    }
+
+    pub fn new_group(&mut self, account: usize, book: String, parent: &mut Window, cx: &mut Context<Self>) {
+        self.show_contact(account, None, Contact { book, ..Contact::default() }, true, parent, cx);
+    }
+
+    // CardDAV writes groups; the other services keep them read only. The samples keep them too.
+    pub fn writes_groups(&self, account: usize) -> bool {
+        let address = self.address(account);
+        self.configs.is_empty()
+            || self.configs.iter().any(|config| config.address == address && config.carddav.is_some())
+    }
+
+    fn show_contact(
+        &mut self,
+        account: usize,
+        before: Option<Contact>,
+        start: Contact,
+        group: bool,
+        parent: &mut Window,
+        cx: &mut Context<Self>,
+    ) {
+        let title = match (before.is_some(), group) {
+            (true, true) => sm_core::t!("contacts.group.edit.title"),
+            (false, true) => sm_core::t!("contacts.group.new.title"),
+            (true, false) => sm_core::t!("contacts.edit.title"),
+            (false, false) => sm_core::t!("contacts.new.title"),
+        };
         let (mail, address) = (cx.weak_entity(), self.address(account));
         let build = move |_, window: &mut Window, cx: &mut App| {
-            cx.new(|cx| ContactDialog::new(mail, address, before, start, window, cx))
+            cx.new(|cx| ContactDialog::new(mail, address, before, start, group, window, cx))
         };
         let save = |view: &Entity<ContactDialog>, window: &mut Window, cx: &mut App| {
             view.update(cx, |this, cx| this.save(window, cx));
@@ -89,6 +117,8 @@ pub struct ContactDialog {
     organization: Entity<InputState>,
     emails: Entity<TextareaState>,
     phones: Entity<TextareaState>,
+    // A group's people, one a line; none for a person.
+    members: Option<Entity<TextareaState>>,
     photo: Vec<u8>,
     problem: Option<SharedString>,
 }
@@ -104,10 +134,12 @@ impl ContactDialog {
         address: String,
         before: Option<Contact>,
         start: Contact,
+        group: bool,
         window: &mut Window,
         cx: &mut Context<Self>,
     ) -> Self {
         let shown = before.clone().unwrap_or(start);
+        let members: Vec<String> = shown.members.iter().map(sm_core::respond::shown).collect();
         let input = |value: &str, window: &mut Window, cx: &mut Context<Self>| {
             let value = value.to_string();
             cx.new(|cx| InputState::new(window, cx).default_value(value))
@@ -125,13 +157,50 @@ impl ContactDialog {
             organization: input(&shown.organization, window, cx),
             emails: area(&shown.emails, window, cx),
             phones: area(&shown.phones, window, cx),
+            members: group.then(|| area(&members, window, cx)),
             photo: shown.photo,
             name,
             problem: None,
         }
     }
 
+    fn save_group(&mut self, members: &Entity<TextareaState>, window: &mut Window, cx: &mut Context<Self>) {
+        let mut people = Vec::new();
+        for line in lines(&members.read(cx).value()) {
+            match sm_core::parse_addresses(&line) {
+                Ok(found) if !found.is_empty() => people.extend(found),
+                _ => self.problem = Some(sm_core::t!("contacts.bad_address", address = line).into()),
+            }
+        }
+        let name = self.name.read(cx).value().trim().to_string();
+        if name.is_empty() {
+            self.problem = Some(sm_core::t!("contacts.missing_name").into());
+        } else if people.is_empty() && self.problem.is_none() {
+            self.problem = Some(sm_core::t!("contacts.group.empty").into());
+        }
+        if self.problem.is_some() {
+            return cx.notify();
+        }
+        let group = Contact { name, members: people, ..self.before.clone().unwrap_or_default() };
+        self.send(group, window, cx);
+    }
+
+    fn send(&mut self, contact: Contact, window: &mut Window, cx: &mut Context<Self>) {
+        if self.before.as_ref() != Some(&contact) {
+            let command = Command::SaveContact(self.before.clone(), contact);
+            if self.mail.update(cx, |mail, _| mail.send_to(&self.address, command)).is_err() {
+                self.problem = Some(sm_core::t!("contacts.window_closed").into());
+                return cx.notify();
+            }
+        }
+        dialog_window::close(window, cx);
+    }
+
     fn save(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        self.problem = None;
+        if let Some(members) = self.members.clone() {
+            return self.save_group(&members, window, cx);
+        }
         let emails = lines(&self.emails.read(cx).value());
         let contact = Contact {
             name: self.name.read(cx).value().trim().to_string(),
@@ -158,14 +227,7 @@ impl ContactDialog {
         if self.problem.is_some() {
             return cx.notify();
         }
-        if self.before.as_ref() != Some(&contact) {
-            let command = Command::SaveContact(self.before.clone(), contact);
-            if self.mail.update(cx, |mail, _| mail.send_to(&self.address, command)).is_err() {
-                self.problem = Some(sm_core::t!("contacts.window_closed").into());
-                return cx.notify();
-            }
-        }
-        dialog_window::close(window, cx);
+        self.send(contact, window, cx);
     }
 
     fn pick_photo(&mut self, window: &mut Window, cx: &mut Context<Self>) {
@@ -215,53 +277,67 @@ fn area_row(label: String, hint: String, area: &Entity<TextareaState>, muted: Hs
 impl Render for ContactDialog {
     fn render(&mut self, _: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
         let muted = cx.theme().muted_foreground;
+        let person = self.members.is_none();
         v_flex()
             .size_full()
             .p_4()
             .gap_3()
             .text_sm()
-            .child(row(
-                sm_core::t!("contacts.field.photo"),
-                h_flex()
-                    .gap_2()
-                    .child(match crate::people_view::photo(&self.photo) {
-                        Some(image) => Avatar::new().src(image),
-                        None => Avatar::new().name(self.name.read(cx).value().to_string()),
-                    })
-                    .child(
-                        Button::new("contact-photo")
-                            .outline()
-                            .small()
-                            .label(sm_core::t!("contacts.photo.choose"))
-                            .on_click(cx.listener(|this, _, window, cx| this.pick_photo(window, cx))),
-                    )
-                    .when(!self.photo.is_empty(), |row| {
-                        row.child(
-                            Button::new("contact-photo-remove")
-                                .ghost()
+            .when(person, |dialog| {
+                dialog.child(row(
+                    sm_core::t!("contacts.field.photo"),
+                    h_flex()
+                        .gap_2()
+                        .child(match crate::people_view::photo(&self.photo) {
+                            Some(image) => Avatar::new().src(image),
+                            None => Avatar::new().name(self.name.read(cx).value().to_string()),
+                        })
+                        .child(
+                            Button::new("contact-photo")
+                                .outline()
                                 .small()
-                                .label(sm_core::t!("contacts.photo.remove"))
-                                .on_click(cx.listener(|this, _, _, cx| {
-                                    this.photo.clear();
-                                    cx.notify();
-                                })),
+                                .label(sm_core::t!("contacts.photo.choose"))
+                                .on_click(cx.listener(|this, _, window, cx| this.pick_photo(window, cx))),
                         )
-                    }),
-            ))
+                        .when(!self.photo.is_empty(), |row| {
+                            row.child(
+                                Button::new("contact-photo-remove")
+                                    .ghost()
+                                    .small()
+                                    .label(sm_core::t!("contacts.photo.remove"))
+                                    .on_click(cx.listener(|this, _, _, cx| {
+                                        this.photo.clear();
+                                        cx.notify();
+                                    })),
+                            )
+                        }),
+                ))
+            })
             .child(row(sm_core::t!("contacts.field.name"), Input::new(&self.name)))
-            .child(row(sm_core::t!("contacts.field.organization"), Input::new(&self.organization)))
-            .child(area_row(
-                sm_core::t!("contacts.field.email"),
-                sm_core::t!("contacts.field.one_per_line"),
-                &self.emails,
-                muted,
-            ))
-            .child(area_row(
-                sm_core::t!("contacts.field.phone"),
-                sm_core::t!("contacts.field.one_per_line"),
-                &self.phones,
-                muted,
-            ))
+            .children(self.members.as_ref().map(|members| {
+                area_row(
+                    sm_core::t!("contacts.group.members"),
+                    sm_core::t!("contacts.group.members_hint"),
+                    members,
+                    muted,
+                )
+            }))
+            .when(person, |dialog| {
+                dialog
+                    .child(row(sm_core::t!("contacts.field.organization"), Input::new(&self.organization)))
+                    .child(area_row(
+                        sm_core::t!("contacts.field.email"),
+                        sm_core::t!("contacts.field.one_per_line"),
+                        &self.emails,
+                        muted,
+                    ))
+                    .child(area_row(
+                        sm_core::t!("contacts.field.phone"),
+                        sm_core::t!("contacts.field.one_per_line"),
+                        &self.phones,
+                        muted,
+                    ))
+            })
             .children(
                 self.problem
                     .clone()

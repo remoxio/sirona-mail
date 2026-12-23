@@ -1737,6 +1737,9 @@ impl ContactBackend for GraphBackend {
     }
 
     async fn save_contact(&mut self, before: Option<&Contact>, contact: &Contact) -> Result<()> {
+        if !contact.members.is_empty() {
+            return Err(other(sm_core::t!("contacts.group.unsupported")));
+        }
         let body = contact_changes(before, contact);
         let photo_changed = before.map_or(!contact.photo.is_empty(), |before| before.photo != contact.photo);
         let Some(before) = before.filter(|before| !before.id.is_empty()) else {

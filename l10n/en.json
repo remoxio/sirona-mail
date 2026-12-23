@@ -1555,9 +1555,35 @@
     "description": "Label of the contact picture row",
     "message": "Picture"
   },
+  "contacts.group.edit.title": {
+    "description": "Dialog title",
+    "message": "Edit group"
+  },
+  "contacts.group.empty": {
+    "message": "Add at least one person to the group."
+  },
+  "contacts.group.members": {
+    "description": "Label of the group members field",
+    "message": "People"
+  },
+  "contacts.group.members_hint": {
+    "description": "Hint under the group members label",
+    "message": "One a line: Name <address>"
+  },
+  "contacts.group.new.title": {
+    "description": "Dialog title",
+    "message": "New group"
+  },
+  "contacts.group.no_card": {
+    "description": "addresses: comma-separated list",
+    "message": "Apple keeps only people with a contact card in a group; add one first for: {addresses}"
+  },
   "contacts.group.people": {
     "description": "A contact group's member count",
     "message": "{count, plural, one {# person} other {# people}}"
+  },
+  "contacts.group.unsupported": {
+    "message": "Groups can't be made or changed on this account."
   },
   "contacts.import.button": {
     "description": "File picker's confirm button for a .vcf file",
@@ -3698,6 +3724,10 @@
   "toolbar.new_event": {
     "description": "Calendar toolbar button",
     "message": "New event"
+  },
+  "toolbar.new_group": {
+    "description": "Contacts toolbar button",
+    "message": "New group"
   },
   "toolbar.new_mail": {
     "description": "Mail toolbar button",

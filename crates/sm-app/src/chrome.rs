@@ -385,6 +385,19 @@ impl MailWindow {
                             this.edit_contact(account, None, Contact { book, ..Contact::default() }, window, cx)
                         })),
                 )
+                .when(self.writes_groups(account), |bar| {
+                    bar.child(
+                        Button::new("new-group")
+                            .ghost()
+                            .small()
+                            .icon(IconName::Users)
+                            .label(sm_core::t!("toolbar.new_group"))
+                            .on_click(cx.listener(move |this, _, window, cx| {
+                                let book = this.book.clone().unwrap_or_default();
+                                this.new_group(account, book, window, cx)
+                            })),
+                    )
+                })
                 .child(divider())
                 .child(
                     Button::new("import-contacts")
