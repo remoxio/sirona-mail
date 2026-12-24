@@ -1,7 +1,7 @@
 use gpui_kit::assets::IconName;
 use gpui_kit::component::button::{Button, ButtonVariants};
 use gpui_kit::component::checkbox::Checkbox;
-use gpui_kit::component::menu::{DropdownMenu, PopupMenuItem};
+use gpui_kit::component::menu::{DropdownMenu, PopupMenu, PopupMenuItem};
 use gpui_kit::component::tooltip::Tooltip;
 use gpui_kit::component::{ActiveTheme, Disableable, Sizable, StyledExt, h_flex, v_flex};
 use gpui_kit::prelude::FluentBuilder;
@@ -20,13 +20,49 @@ const CHECK: f32 = 68.;
 const STATUS: f32 = 124.;
 const MORE: f32 = 36.;
 
+type Run = fn(&WeakEntity<MailWindow>, &str, &mut Window, &mut App);
+
+// An account's actions, in its row's menu and its rail button's.
+fn actions(menu: PopupMenu, item: impl Fn(String, Run) -> PopupMenuItem) -> PopupMenu {
+    menu.item(item(t!("account.manager.edit"), edit))
+        .item(item(t!("account.manager.rules"), rules))
+        .item(item(t!("account.manager.auto_reply"), auto_reply))
+        .separator()
+        .item(item(t!("account.manager.remove"), remove))
+}
+
 impl MailWindow {
     pub fn manage_accounts(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        self.open_manager(None, window, cx);
+    }
+
+    // With `then`, its account chosen and its action open over the manager.
+    fn open_manager(&mut self, then: Option<(String, Run)>, window: &mut Window, cx: &mut Context<Self>) {
         let mail = cx.weak_entity();
-        let picked = self.accounts.get(self.selected.0).map(|account| account.address.clone());
-        let build =
-            move |owner, _: &mut Window, cx: &mut App| cx.new(|cx| AccountManager::new(mail, owner, picked, cx));
+        let picked = match &then {
+            Some((address, _)) => Some(address.clone()),
+            None => self.accounts.get(self.selected.0).map(|account| account.address.clone()),
+        };
+        let build = move |owner, window: &mut Window, cx: &mut App| {
+            if let Some((address, run)) = then {
+                let mail = mail.clone();
+                window.defer(cx, move |window, cx| run(&mail, &address, window, cx));
+            }
+            cx.new(|cx| AccountManager::new(mail, owner, picked, cx))
+        };
         dialog_window::show(t!("account.manager.title"), size(px(WIDTH), px(380.)), window, cx, build, |_, _, _| true);
+    }
+
+    // Right click on an account in the rail.
+    pub fn account_menu(&self, index: usize, menu: PopupMenu, mail: WeakEntity<Self>) -> PopupMenu {
+        let Some(address) = self.accounts.get(index).map(|account| account.address.clone()) else { return menu };
+        actions(menu, |label, run| {
+            let (mail, address) = (mail.clone(), address.clone());
+            PopupMenuItem::new(label).on_click(move |_, window, cx| {
+                let then = Some((address.clone(), run));
+                let _ = mail.update(cx, |mail, cx| mail.open_manager(then, window, cx));
+            })
+        })
     }
 }
 
@@ -170,21 +206,23 @@ impl AccountManager {
                 .when_some(why, |cell, why| {
                     cell.tooltip(move |window, cx| Tooltip::new(why.clone()).build(window, cx))
                 });
-            let (owner, menu_address) = (self.mail.clone(), address.clone());
+            let (owner, manager, menu_address) = (self.mail.clone(), cx.weak_entity(), address.clone());
             let more = Button::new(("account-more", at))
                 .ghost()
                 .small()
                 .icon(IconName::EllipsisVertical)
                 .dropdown_menu_with_anchor(Anchor::TopRight, move |menu, _, _| {
-                    let item = |label: String, run: fn(&WeakEntity<MailWindow>, &str, &mut Window, &mut App)| {
-                        let (mail, address) = (owner.clone(), menu_address.clone());
-                        PopupMenuItem::new(label).on_click(move |_, window, cx| run(&mail, &address, window, cx))
-                    };
-                    menu.item(item(t!("account.manager.edit"), edit))
-                        .item(item(t!("account.manager.rules"), rules))
-                        .item(item(t!("account.manager.auto_reply"), auto_reply))
-                        .separator()
-                        .item(item(t!("account.manager.remove"), remove))
+                    actions(menu, |label, run| {
+                        let (mail, manager, address) = (owner.clone(), manager.clone(), menu_address.clone());
+                        PopupMenuItem::new(label).on_click(move |_, window, cx| {
+                            // The row acted on becomes the chosen one.
+                            let _ = manager.update(cx, |manager, cx| {
+                                manager.picked = Some(address.clone());
+                                cx.notify();
+                            });
+                            run(&mail, &address, window, cx)
+                        })
+                    })
                 });
             let picked_here = picked == Some(address.as_str());
             let row = h_flex()

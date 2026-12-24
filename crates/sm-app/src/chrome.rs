@@ -153,7 +153,14 @@ impl MailWindow {
                         )
                     })
                     .tooltip(move |window, cx| Tooltip::new(tip.clone()).build(window, cx))
-                    .on_click(cx.listener(move |this, _, _, cx| this.switch(index, cx))),
+                    .on_click(cx.listener(move |this, _, _, cx| this.switch(index, cx)))
+                    .context_menu({
+                        let mail = cx.weak_entity();
+                        move |menu, _, cx| match mail.upgrade() {
+                            Some(this) => this.read(cx).account_menu(index, menu, mail.clone()),
+                            None => menu,
+                        }
+                    }),
             )
     }
 

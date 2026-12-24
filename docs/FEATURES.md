@@ -136,6 +136,7 @@ What other mail, calendar and contacts apps do, and where Sirona Mail stands. Th
 | Graph delta sync, IMAP CONDSTORE / QRESYNC | — (inside) | Done (IMAP: a refresh asks only for flags and fetches headers of new mail alone, per folder and UIDVALIDITY, kept while the app runs; on CONDSTORE servers, when nothing came or went while the folder stayed open, only the flags changed since are asked for (no QRESYNC); Outlook lists a folder in one request, and Graph delta would walk the whole folder on first sync, so it stays so) | — |
 | Account icon: letters, provider logo, picture, the site's own icon in colour or as a one-colour mark in the account colour, the photo of a Google or Microsoft account (not tried on real accounts) | OL, SP | Done | — |
 | Sharing accounts to another device (QR code, file, text; with a one-time code; adds only the missing ones) | SP | Done (Accounts › Share… makes a code, the text and a QR code; Accounts › From another device… takes the text or file and the code and adds the missing accounts; Argon2id + XChaCha20; Google and Microsoft sign-ins never travel) | — |
+| An account's menu on the rail (right click: Edit, Rules, Automatic replies, Remove, each over the Accounts dialog with that account chosen) | SP, TB | Done | — |
 
 ## The app
 
