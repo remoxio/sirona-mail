@@ -248,6 +248,18 @@
   "account.icon.not_picture": {
     "message": "Ezt a fájlt az alkalmazás nem tudja képként beolvasni."
   },
+  "account.icon.photo": {
+    "message": "Fiók képe"
+  },
+  "account.icon.photo.looking": {
+    "message": "A fiók képének lekérése…"
+  },
+  "account.icon.photo.none": {
+    "message": "Nem jött kép. Az e verzió előtt bejelentkezett Google-fióknak újra be kell jelentkeznie, hogy engedélyezze."
+  },
+  "account.icon.photo.tooltip": {
+    "message": "Annak a fióknak a fényképe, amellyel bejelentkezel"
+  },
   "account.icon.picture": {
     "message": "Kép…"
   },

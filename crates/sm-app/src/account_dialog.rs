@@ -1019,6 +1019,17 @@ impl AccountDialog {
                     .tooltip(t!("account.icon.site.tooltip"))
                     .on_click(cx.listener(|this, _, window, cx| this.fetch_site_icon(window, cx))),
             );
+        let signs_in = self.editing.as_ref().is_some_and(|account| account.oauth.is_some());
+        let own = own.when(signs_in, |own| {
+            own.child(
+                Button::new("icon-photo")
+                    .small()
+                    .outline()
+                    .label(t!("account.icon.photo"))
+                    .tooltip(t!("account.icon.photo.tooltip"))
+                    .on_click(cx.listener(|this, _, window, cx| this.fetch_account_photo(window, cx))),
+            )
+        });
         v_flex().gap_2().child(h_flex().gap_1().flex_wrap().children(slots)).child(own).children(
             self.icon_note.clone().map(|note| div().text_xs().text_color(cx.theme().muted_foreground).child(note)),
         )
@@ -1058,6 +1069,18 @@ impl AccountDialog {
             let missing = t!("account.icon.none", domain = domain);
             let mark = png.as_deref().and_then(sm_engine::icon_mark);
             let _ = this.update(cx, |this, cx| this.use_picture(png, mark, &missing, cx));
+        })
+        .detach();
+    }
+
+    fn fetch_account_photo(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        let Some(address) = self.editing.as_ref().map(|account| account.address.clone()) else { return };
+        let Ok(Some(task)) = self.mail.update(cx, |mail, _| mail.engine.find_account_photo(&address)) else { return };
+        self.icon_note = Some(t!("account.icon.photo.looking").into());
+        cx.notify();
+        cx.spawn_in(window, async move |this, cx| {
+            let png = task.await.ok().flatten();
+            let _ = this.update(cx, |this, cx| this.use_picture(png, None, &t!("account.icon.photo.none"), cx));
         })
         .detach();
     }

@@ -571,6 +571,16 @@ impl Engine {
         self.runtime.spawn(async move { site_icon::site_icon(&domain).await })
     }
 
+    // The photo the account signs in with (Google, Microsoft), as a small PNG.
+    pub fn find_account_photo(&self, address: &str) -> Option<tokio::task::JoinHandle<Option<Vec<u8>>>> {
+        let handle = self.accounts.iter().find(|handle| handle.address.as_deref() == Some(address))?;
+        let login = handle.login.clone()?;
+        Some(self.runtime.spawn(async move {
+            let token = login.token(false).await.ok()?;
+            site_icon::account_photo(login.client.provider, &token).await
+        }))
+    }
+
     pub fn send(&self, account: usize, command: Command) {
         let Some(handle) = self.accounts.get(account) else { return };
         let calendar = matches!(

@@ -331,6 +331,22 @@
     "description": "Add or edit account dialog",
     "message": "That file is not a picture this app can read."
   },
+  "account.icon.photo": {
+    "description": "Button: the account's own photo from Google or Microsoft as its icon",
+    "message": "Account picture"
+  },
+  "account.icon.photo.looking": {
+    "description": "Account icon note while the photo is fetched",
+    "message": "Getting the account's picture…"
+  },
+  "account.icon.photo.none": {
+    "description": "Account icon note: no photo came back",
+    "message": "No picture came back. A Google account signed in before this version must sign in again to allow it."
+  },
+  "account.icon.photo.tooltip": {
+    "description": "Add or edit account dialog",
+    "message": "The photo of the account you sign in with"
+  },
   "account.icon.picture": {
     "description": "Button: choose a picture file as the account's icon",
     "message": "Picture…"

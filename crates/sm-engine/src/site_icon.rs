@@ -172,6 +172,26 @@ pub async fn site_icon(domain: &str) -> Option<Vec<u8>> {
     None
 }
 
+// Google names the picture in its user info (the `profile` scope); Microsoft serves it.
+pub async fn account_photo(provider: sm_auth::Provider, token: &str) -> Option<Vec<u8>> {
+    let client = Client::builder().timeout(Duration::from_secs(20)).build().ok()?;
+    let ask = |url: &str| client.get(url).bearer_auth(token).send();
+    let bytes = match provider {
+        sm_auth::Provider::Microsoft => {
+            let response = ask("https://graph.microsoft.com/v1.0/me/photo/$value").await.ok()?;
+            response.error_for_status().ok()?.bytes().await.ok()?.to_vec()
+        }
+        sm_auth::Provider::Google => {
+            let response = ask("https://openidconnect.googleapis.com/v1/userinfo").await.ok()?;
+            let info: serde_json::Value =
+                serde_json::from_slice(&response.error_for_status().ok()?.bytes().await.ok()?).ok()?;
+            // A public address: the token stays with Google's API.
+            fetch(&client, Url::parse(info["picture"].as_str()?).ok()?).await?.1
+        }
+    };
+    (bytes.len() <= MOST).then(|| icon_png(&bytes))?
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
