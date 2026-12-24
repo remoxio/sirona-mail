@@ -966,13 +966,12 @@ impl AccountDialog {
             let (.., path, _) = self.kind.shown();
             format!("logo:{}", path.trim_start_matches("logos/").trim_end_matches(".svg"))
         });
-        // The built-in ones, the provider's logo, and a picture once one is chosen.
-        let choices: Vec<String> = ICONS
-            .iter()
-            .map(|name| name.to_string())
-            .chain(logo)
-            .chain(account_icon::picture(&self.icon).map(|_| self.icon.clone()))
-            .collect();
+        // The built-in ones, the provider's logo, and a picture once one is chosen, with its one-colour mark.
+        let kept = account_icon::pair(&self.icon).map(|(picture, mark)| [picture, mark]).into_iter().flatten();
+        let kept = kept.filter(|icon| {
+            account_icon::picture(icon).or_else(|| account_icon::mark(icon)).is_some_and(|path| path.exists())
+        });
+        let choices: Vec<String> = ICONS.iter().map(|name| name.to_string()).chain(logo).chain(kept).collect();
         let slots = choices.into_iter().enumerate().map(|(at, name)| {
             let chosen = name == self.icon;
             let picture = account_icon::picture(&name).is_some();
@@ -1039,7 +1038,7 @@ impl AccountDialog {
             let png = cx
                 .background_spawn(async move { std::fs::read(path).ok().and_then(|bytes| sm_engine::icon_png(&bytes)) })
                 .await;
-            let _ = this.update(cx, |this, cx| this.use_picture(png, &t!("account.icon.not_picture"), cx));
+            let _ = this.update(cx, |this, cx| this.use_picture(png, None, &t!("account.icon.not_picture"), cx));
         })
         .detach();
     }
@@ -1057,21 +1056,27 @@ impl AccountDialog {
         cx.spawn_in(window, async move |this, cx| {
             let png = task.await.ok().flatten();
             let missing = t!("account.icon.none", domain = domain);
-            let _ = this.update(cx, |this, cx| this.use_picture(png, &missing, cx));
+            let mark = png.as_deref().and_then(sm_engine::icon_mark);
+            let _ = this.update(cx, |this, cx| this.use_picture(png, mark, &missing, cx));
         })
         .detach();
     }
 
     // Kept in the profile under its content's hash, so a new one is never an old one cached.
-    fn use_picture(&mut self, png: Option<Vec<u8>>, missing: &str, cx: &mut Context<Self>) {
+    fn use_picture(&mut self, png: Option<Vec<u8>>, mark: Option<String>, missing: &str, cx: &mut Context<Self>) {
         use std::hash::{DefaultHasher, Hash, Hasher};
         let kept = png.and_then(|png| {
             let folder = account_icon::pictures()?;
             let mut hasher = DefaultHasher::new();
             png.hash(&mut hasher);
-            let name = format!("{:016x}.png", hasher.finish());
-            std::fs::create_dir_all(folder).and_then(|()| std::fs::write(folder.join(&name), png)).ok()?;
-            Some(format!("picture:{name}"))
+            let stem = format!("{:016x}", hasher.finish());
+            std::fs::create_dir_all(folder)
+                .and_then(|()| std::fs::write(folder.join(format!("{stem}.png")), png))
+                .ok()?;
+            if let Some(mark) = mark {
+                let _ = std::fs::write(folder.join(format!("{stem}.svg")), mark);
+            }
+            Some(format!("picture:{stem}.png"))
         });
         match kept {
             Some(icon) => (self.icon, self.icon_note) = (icon, None),

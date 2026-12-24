@@ -17,6 +17,87 @@ pub fn icon_png(bytes: &[u8]) -> Option<Vec<u8>> {
     Some(png)
 }
 
+// The icon in one colour, as an SVG whose opacity is the shape: drawn in any colour, on dark or light.
+// A tile (opaque edges) gives what stands out from it; a shape on its own gives its outline,
+// with a white or black detail on it cut out (a letter on a disc).
+pub fn icon_mark(png: &[u8]) -> Option<String> {
+    let picture = image::load_from_memory(png).ok()?.to_rgba8();
+    let (width, height) = picture.dimensions();
+    let solid = |pixel: &image::Rgba<u8>| pixel[3] > 128;
+    let edge: Vec<_> = picture
+        .enumerate_pixels()
+        .filter(|(x, y, _)| *x == 0 || *y == 0 || *x + 1 == width || *y + 1 == height)
+        .map(|(.., pixel)| pixel)
+        .collect();
+    let tile = edge.iter().filter(|pixel| solid(pixel)).count() * 2 > edge.len();
+    let average = |pixels: &mut dyn Iterator<Item = &image::Rgba<u8>>| {
+        let (mut sum, mut count) = ([0f32; 3], 0.);
+        for pixel in pixels.filter(|pixel| solid(pixel)) {
+            (0..3).for_each(|at| sum[at] += pixel[at] as f32);
+            count += 1.;
+        }
+        (count > 0.).then(|| sum.map(|part| part / count))
+    };
+    let light = |pixel: &[f32]| 0.3 * pixel[0] + 0.59 * pixel[1] + 0.11 * pixel[2];
+    let spread = |pixel: &image::Rgba<u8>| {
+        let rgb = &pixel.0[..3];
+        (rgb.iter().max().unwrap() - rgb.iter().min().unwrap()) as f32
+    };
+    let grey = |pixel: &image::Rgba<u8>| spread(pixel) < 48.;
+    // How much of a pixel shows, 0 to 1, past a margin for shading and gradients.
+    let step = |difference: f32, from: f32| ((difference - from) / 48.).clamp(0., 1.);
+    let detail = |pixel: &image::Rgba<u8>, fill: f32| match grey(pixel) {
+        true => step((light(&pixel.0.map(f32::from)) - fill).abs(), 64.),
+        false => 0.,
+    };
+    // A tile's colour; or, for a shape, the lightness its white or black details are cut out from,
+    // or that it is mostly white or grey under a coloured mark (a letter on a white disc).
+    let (back, cut, colourful) = if tile {
+        (Some(average(&mut edge.iter().copied())?), None, false)
+    } else {
+        let fill = light(&average(&mut picture.pixels())?);
+        let solids = picture.pixels().filter(|pixel| solid(pixel)).count().max(1);
+        let share = |test: &dyn Fn(&image::Rgba<u8>) -> bool| {
+            picture.pixels().filter(|pixel| solid(pixel) && test(pixel)).count() * 100 / solids
+        };
+        let details = share(&|pixel| detail(pixel, fill) >= 1.);
+        let greys = share(&|pixel| grey(pixel));
+        (None, (3..50).contains(&details).then_some(fill), (50..97).contains(&greys))
+    };
+    let shown = |pixel: &image::Rgba<u8>| match (back, cut) {
+        (Some(back), _) => step((0..3).map(|at| (pixel[at] as f32 - back[at]).powi(2)).sum::<f32>().sqrt(), 40.),
+        _ if colourful => step(spread(pixel), 32.),
+        (_, Some(fill)) => 1. - detail(pixel, fill),
+        _ => 1.,
+    };
+    let coverage = |pixel: &image::Rgba<u8>| pixel[3] as f32 / 255. * shown(pixel);
+    // One path per opacity step, each row's runs as rectangles.
+    let mut steps = vec![String::new(); 16];
+    for y in 0..height {
+        let mut x = 0;
+        while x < width {
+            let step = (coverage(picture.get_pixel(x, y)) * 15.).round() as usize;
+            let start = x;
+            while x < width && (coverage(picture.get_pixel(x, y)) * 15.).round() as usize == step {
+                x += 1;
+            }
+            if step > 0 {
+                steps[step] += &format!("M{start} {y}h{}v1h-{}z", x - start, x - start);
+            }
+        }
+    }
+    if steps.iter().all(String::is_empty) {
+        return None;
+    }
+    let paths: String = steps
+        .iter()
+        .enumerate()
+        .filter(|(_, path)| !path.is_empty())
+        .map(|(step, path)| format!("<path fill-opacity=\"{:.2}\" d=\"{path}\"/>", step as f32 / 15.))
+        .collect();
+    Some(format!("<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 {width} {height}\">{paths}</svg>"))
+}
+
 // A contact's picture as a JPEG of at most 256 × 256, small enough for any address book.
 pub fn contact_photo(bytes: &[u8]) -> Option<Vec<u8>> {
     let picture = image::load_from_memory(bytes).ok()?;
@@ -109,6 +190,25 @@ mod tests {
         image::RgbaImage::new(300, 150).write_to(&mut Cursor::new(&mut big), image::ImageFormat::Png).unwrap();
         let small = image::load_from_memory(&icon_png(&big).unwrap()).unwrap();
         assert_eq!((small.width(), small.height()), (64, 32));
+    }
+
+    #[test]
+    fn makes_a_one_colour_mark_of_what_stands_out_from_a_tile() {
+        let navy = image::Rgba([20, 20, 60, 255]);
+        let mut tile = image::RgbaImage::from_pixel(8, 8, navy);
+        tile.put_pixel(3, 4, image::Rgba([240, 60, 160, 255]));
+        let mut png = Vec::new();
+        tile.write_to(&mut Cursor::new(&mut png), image::ImageFormat::Png).unwrap();
+        let mark = icon_mark(&png).unwrap();
+        assert!(mark.ends_with(r#"<path fill-opacity="1.00" d="M3 4h1v1h-1z"/></svg>"#), "{mark}");
+        let mut disc = image::RgbaImage::new(8, 8);
+        for (x, y) in [(2, 2), (2, 3), (3, 2), (3, 3), (4, 3)] {
+            disc.put_pixel(x, y, if (x, y) == (3, 3) { image::Rgba([255, 255, 255, 255]) } else { navy });
+        }
+        png.clear();
+        disc.write_to(&mut Cursor::new(&mut png), image::ImageFormat::Png).unwrap();
+        let mark = icon_mark(&png).unwrap();
+        assert!(mark.contains(r#"d="M2 2h2v1h-2zM2 3h1v1h-1zM4 3h1v1h-1z""#), "the white is cut out: {mark}");
     }
 
     #[test]
