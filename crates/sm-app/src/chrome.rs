@@ -178,28 +178,28 @@ impl MailWindow {
             rail = rail.child(self.account_button(index, account, cx));
         }
         let focus = self.focus.clone();
-        rail.child(
-            Button::new("add-account")
-                .ghost()
-                .icon(IconName::Plus)
-                .tooltip(sm_core::t!("rail.add_account"))
-                .on_click(cx.listener(|this, _, window, cx| this.edit_account(None, window, cx))),
-        )
-        .child(div().flex_1())
-        .child(Button::new("rail-settings").ghost().icon(IconName::Settings).dropdown_menu_with_anchor(
-            Anchor::BottomLeft,
-            move |menu, _, _| {
-                menu.action_context(focus.clone())
-                    .menu(sm_core::t!("rail.menu.accounts"), Box::new(ManageAccounts))
-                    .menu(sm_core::t!("rail.menu.add_account"), Box::new(AddAccount))
-                    .separator()
-                    .menu(sm_core::t!("rail.menu.rules"), Box::new(EditRules))
-                    .menu(sm_core::t!("rail.menu.settings"), Box::new(OpenSettings))
-                    .separator()
-                    .menu(sm_core::t!("rail.menu.shortcuts"), Box::new(ShowShortcuts))
-                    .menu(sm_core::t!("rail.menu.about"), Box::new(AboutApp))
-            },
-        ))
+        rail.child(div().flex_1())
+            .child(
+                Button::new("add-account")
+                    .ghost()
+                    .icon(IconName::Plus)
+                    .tooltip(sm_core::t!("rail.add_account"))
+                    .on_click(cx.listener(|this, _, window, cx| this.edit_account(None, window, cx))),
+            )
+            .child(Button::new("rail-settings").ghost().icon(IconName::Settings).dropdown_menu_with_anchor(
+                Anchor::BottomLeft,
+                move |menu, _, _| {
+                    menu.action_context(focus.clone())
+                        .menu(sm_core::t!("rail.menu.accounts"), Box::new(ManageAccounts))
+                        .menu(sm_core::t!("rail.menu.add_account"), Box::new(AddAccount))
+                        .separator()
+                        .menu(sm_core::t!("rail.menu.rules"), Box::new(EditRules))
+                        .menu(sm_core::t!("rail.menu.settings"), Box::new(OpenSettings))
+                        .separator()
+                        .menu(sm_core::t!("rail.menu.shortcuts"), Box::new(ShowShortcuts))
+                        .menu(sm_core::t!("rail.menu.about"), Box::new(AboutApp))
+                },
+            ))
     }
 
     // Only the views the open account has, as the desktop's own view switcher looks.
