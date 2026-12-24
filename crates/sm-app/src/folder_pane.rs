@@ -192,7 +192,7 @@ impl MailWindow {
                 Status::Ready => sm_core::t!("folder.loading"),
                 _ => sm_core::t!("folder.connecting"),
             };
-            return pane.child(placeholder(icon, text, muted)).children(footer);
+            return pane.child(loading("folders-loading", icon, text, muted)).children(footer);
         };
         pane.child(content).children(footer)
     }

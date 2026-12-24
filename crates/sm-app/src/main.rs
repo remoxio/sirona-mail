@@ -387,6 +387,15 @@ fn restyle(appearance: Appearance, window: &mut Window, cx: &mut App) {
     cx.refresh_windows();
 }
 
+// Shows only when loading takes a while: a quick load goes straight to the content.
+fn loading(id: &'static str, icon: IconName, text: impl Into<SharedString>, color: Hsla) -> AnyElement {
+    placeholder(icon, text, color)
+        .with_animation(id, Animation::new(std::time::Duration::from_millis(700)), |note, t| {
+            note.opacity(((t - 0.55) / 0.45).clamp(0., 1.))
+        })
+        .into_any_element()
+}
+
 fn placeholder(icon: IconName, text: impl Into<SharedString>, color: Hsla) -> Div {
     v_flex()
         .flex_1()

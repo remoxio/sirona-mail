@@ -149,7 +149,7 @@ impl MailWindow {
             .child(div().h_px().flex_none().bg(cx.theme().border))
             .child(match body {
                 Some(_) => self.html_body(key.clone(), cx).into_any_element(),
-                None => div().text_sm().text_color(muted).child(sm_core::t!("reading.loading")).into_any_element(),
+                None => loading("body-loading", IconName::Mail, sm_core::t!("reading.loading"), muted),
             })
             .into_any_element()
     }

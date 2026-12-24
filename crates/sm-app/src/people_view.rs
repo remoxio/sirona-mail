@@ -12,7 +12,7 @@ use std::sync::Arc;
 
 use sm_core::Contact;
 
-use crate::{MailWindow, Status, placeholder};
+use crate::{MailWindow, Status, loading, placeholder};
 
 impl MailWindow {
     pub fn people_pane(&self, cx: &mut Context<Self>) -> impl IntoElement {
@@ -64,7 +64,7 @@ impl MailWindow {
             } else {
                 sm_core::t!("contacts.loading")
             };
-            return pane.child(placeholder(IconName::Users, text, muted));
+            return pane.child(loading("contacts-loading", IconName::Users, text, muted));
         };
         if contacts.is_empty() {
             return pane.child(placeholder(IconName::Users, sm_core::t!("contacts.none"), muted));

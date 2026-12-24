@@ -15,7 +15,7 @@ use gpui_look::dialogs::window::question;
 use image::{Frame, RgbaImage};
 use sm_html::{Link, Options};
 
-use crate::{MailWindow, placeholder};
+use crate::{MailWindow, glide, loading};
 
 pub type BodyKey = (usize, String, String);
 
@@ -364,8 +364,12 @@ impl MailWindow {
                 }))
         });
         let content = match page {
-            Some(page) => self.page_view(page, cx).into_any_element(),
-            None => placeholder(IconName::Mail, sm_core::t!("reading.loading"), muted).into_any_element(),
+            Some(page) => div()
+                .size_full()
+                .child(self.page_view(page, cx))
+                .with_animation("body-in", glide::animation(glide::ARRIVE), |body, t| body.opacity(t))
+                .into_any_element(),
+            None => loading("body-loading", IconName::Mail, sm_core::t!("reading.loading"), muted),
         };
         let measured = self.html.width.clone();
         let entity = cx.entity().downgrade();

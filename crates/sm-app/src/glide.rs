@@ -10,6 +10,7 @@ pub const VIEW: Duration = Duration::from_millis(160);
 pub const MARK: Duration = Duration::from_millis(165);
 pub const LIST: Duration = Duration::from_millis(135);
 pub const ICON: Duration = Duration::from_millis(130);
+pub const ARRIVE: Duration = Duration::from_millis(120);
 
 // cubic-bezier(0.2, 0.8, 0.2, 1.0)
 pub fn ease(t: f32) -> f32 {

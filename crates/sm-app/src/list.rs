@@ -231,7 +231,7 @@ impl MailWindow {
                 (_, true) => sm_core::t!("mail.list.loading"),
                 (_, false) => sm_core::t!("mail.list.searching"),
             };
-            return pane.child(placeholder(IconName::Inbox, text, muted));
+            return pane.child(loading("list-loading", IconName::Inbox, text, muted));
         };
         if messages.is_empty() {
             let text = match (query.is_empty(), self.filter) {

@@ -11,7 +11,7 @@ use gpui_kit::*;
 use sm_core::Task;
 use sm_engine::Command;
 
-use crate::{MailWindow, placeholder};
+use crate::{MailWindow, loading, placeholder};
 
 impl MailWindow {
     pub fn toggle_tasks(&mut self, cx: &mut Context<Self>) {
@@ -81,7 +81,9 @@ impl MailWindow {
             .child(div().flex_1().text_base().font_semibold().child(sm_core::t!("tasks.title")));
         let pane = v_flex().size_full().border_l_1().border_color(border).child(header);
         let (lists, tasks) = match self.tasks.get(&self.selected.0) {
-            None => return pane.child(placeholder(IconName::ListTodo, sm_core::t!("tasks.loading"), muted)),
+            None => {
+                return pane.child(loading("tasks-loading", IconName::ListTodo, sm_core::t!("tasks.loading"), muted));
+            }
             Some(Err(reason)) => return pane.child(placeholder(IconName::ListTodo, reason, muted)),
             Some(Ok((lists, _))) if lists.is_empty() => {
                 return pane.child(placeholder(IconName::ListTodo, sm_core::t!("tasks.no_lists"), muted));

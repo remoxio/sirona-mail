@@ -16,7 +16,7 @@ use sm_engine::{Command, SUBSCRIBED};
 
 use crate::calendar_dialog::Adding;
 use crate::event_dialog::repeat_name;
-use crate::{MailWindow, Status, dates, placeholder};
+use crate::{MailWindow, Status, dates, loading, placeholder};
 
 pub const HOUR: f32 = 44.;
 const GUTTER: f32 = 56.;
@@ -590,7 +590,7 @@ impl MailWindow {
         let (border, muted, hover) = (theme.border, theme.muted_foreground, theme.list_hover);
         let (start, end) = search_window();
         let Some(events) = self.events.get(&(self.selected.0, start, end)) else {
-            return div().size_full().child(placeholder(IconName::Calendar, self.waiting(), muted));
+            return div().size_full().child(loading("calendar-loading", IconName::Calendar, self.waiting(), muted));
         };
         let mut found: Vec<&CalendarEvent> = events
             .iter()
@@ -668,7 +668,7 @@ impl MailWindow {
         let (border, muted, hover, accent) = (theme.border, theme.muted_foreground, theme.list_hover, theme.primary);
         let (start, end) = self.week_bounds();
         let Some(events) = self.events.get(&(self.selected.0, start, end)) else {
-            return div().size_full().child(placeholder(IconName::Calendar, self.waiting(), muted));
+            return div().size_full().child(loading("calendar-loading", IconName::Calendar, self.waiting(), muted));
         };
         let today = Local::now().date_naive();
         let mut list = v_flex().id("agenda").size_full().overflow_y_scroll();
@@ -759,7 +759,7 @@ impl MailWindow {
         let view = v_flex().size_full().child(header);
         let (start, end) = self.week_bounds();
         let Some(events) = self.events.get(&(self.selected.0, start, end)) else {
-            return view.child(placeholder(IconName::Calendar, self.waiting(), muted));
+            return view.child(loading("calendar-loading", IconName::Calendar, self.waiting(), muted));
         };
 
         let mut all_day = h_flex()
@@ -1072,7 +1072,7 @@ impl MailWindow {
         let view = v_flex().size_full().child(header);
         let (start, end) = self.week_bounds();
         let Some(events) = self.events.get(&(self.selected.0, start, end)) else {
-            return view.child(placeholder(IconName::Calendar, self.waiting(), muted));
+            return view.child(loading("calendar-loading", IconName::Calendar, self.waiting(), muted));
         };
         let mut chips = 0;
         let mut weeks = v_flex().flex_1().min_h_0();
