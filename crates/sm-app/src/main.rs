@@ -758,6 +758,11 @@ impl MailWindow {
         self.search_mail(cx);
     }
 
+    fn show_badge(&self, cx: &App) {
+        let count = if self.settings.unread_badge { badge::unread(&self.accounts) } else { 0 };
+        cx.global::<badge::Badge>().show(count);
+    }
+
     pub fn change_settings(&mut self, window: &mut Window, cx: &mut Context<Self>, edit: impl FnOnce(&mut Settings)) {
         let (appearance, first_day, scale, language) = (
             self.settings.appearance,
@@ -774,6 +779,7 @@ impl MailWindow {
             sm_core::l10n::set_language(self.settings.language.as_deref());
             self.relabel(window, cx);
         }
+        self.show_badge(cx);
         if self.settings.first_day != first_day {
             dates::set_first_day(self.settings.first_day);
             self.set_span(self.span, cx);

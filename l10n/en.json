@@ -3225,6 +3225,14 @@
     "description": "Button",
     "message": "Apply"
   },
+  "settings.badge": {
+    "description": "Settings group title",
+    "message": "App icon"
+  },
+  "settings.badge.show": {
+    "description": "Checkbox",
+    "message": "Show the unread count on the taskbar icon"
+  },
   "settings.blocked": {
     "description": "Settings group",
     "message": "Blocked senders"

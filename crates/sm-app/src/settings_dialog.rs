@@ -275,6 +275,13 @@ impl SettingsDialog {
                 this.draft.check_updates = *checked;
                 cx.notify();
             }));
+        let badge = Checkbox::new("unread-badge")
+            .label(t!("settings.badge.show"))
+            .checked(self.draft.unread_badge)
+            .on_click(cx.listener(|this, checked: &bool, _, cx| {
+                this.draft.unread_badge = *checked;
+                cx.notify();
+            }));
         let languages = sm_core::l10n::languages();
         let chosen =
             self.draft.language.as_ref().and_then(|tag| languages.iter().position(|language| language.tag == *tag));
@@ -291,6 +298,7 @@ impl SettingsDialog {
             group(t!("settings.language"), language),
             group(t!("settings.text_size"), sizes),
             group(t!("settings.density"), densities),
+            group(t!("settings.badge"), badge),
             group(t!("settings.updates"), updates),
         ]
     }

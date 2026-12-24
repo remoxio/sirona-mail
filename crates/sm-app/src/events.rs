@@ -14,7 +14,7 @@ impl MailWindow {
                 *status = Status::Ready;
                 let selected = self.current().map(|folder| folder.id.clone());
                 self.accounts[account].folders = folders;
-                cx.global::<badge::Badge>().show(badge::unread(&self.accounts));
+                self.show_badge(cx);
                 self.snooze_waiting(account, window, cx);
                 if self.selected.0 == account {
                     match selected.and_then(|id| folder_tree::path(&self.accounts[account].folders, &id)) {

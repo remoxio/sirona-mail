@@ -2426,6 +2426,12 @@
   "settings.apply": {
     "message": "Alkalmaz"
   },
+  "settings.badge": {
+    "message": "Alkalmazásikon"
+  },
+  "settings.badge.show": {
+    "message": "Olvasatlan levelek száma a tálca ikonján"
+  },
   "settings.blocked": {
     "message": "Letiltott feladók"
   },

@@ -19,7 +19,7 @@ What other mail, calendar and contacts apps do, and where Sirona Mail stands. Th
 | Spell check while writing | all | Partly (Hunspell dictionaries of the own language and English: the system's on Linux, LibreOffice's on every system, or any put in the profile's dictionaries folder; macOS and Windows' own spell checkers not used; untried on those systems) | P2 |
 | Conversation view / threads | OL, GM, AP, SP, TB | Done in the list (IMAP by References, else a reply's subject; Outlook by `conversationId`; own replies from Sent shown in it; a click folds it; filter menu's Show as conversations); the reading pane lists the conversation's other mail in the folder above the opened one, a click opens it (one opened at a time; own replies from Sent not in that list) | — |
 | Desktop notifications for new mail | all | Done (Inboxes; one summary over three; click opens the message) | — |
-| Unread count on the dock / taskbar icon | all | Done on Linux (Unity launcher entry: KDE, GNOME docks); macOS/Windows not yet | P2 |
+| Unread count on the dock / taskbar icon | all | Done on Linux (Unity launcher entry: KDE, GNOME docks; Settings › Appearance › App icon turns it off); macOS/Windows not yet | P2 |
 | Default mail app, `mailto:` links | all | Done on Linux (desktop file; a second launch hands the link over); macOS/Windows registration not yet | P2 |
 | List filters: unread, flagged, with attachments, to me | OL, TB, AP, SP, EM | Done (one at a time; files guessed from multipart/mixed on IMAP) | — |
 | Sorting the list (date, sender, size, subject) | OL, TB, AP, EM | Done (date, sender, subject, either way, for all folders; conversations only newest first; size not yet) | — |

@@ -117,6 +117,8 @@ pub struct Settings {
     pub density: Density,
     // Asks GitHub for the newest release at start.
     pub check_updates: bool,
+    // The Inboxes' unread count on the taskbar or dock icon.
+    pub unread_badge: bool,
     // Its hours shown beside the local ones in the calendar.
     pub second_zone: Option<String>,
     // A language tag; the system's when none.
@@ -146,6 +148,7 @@ impl Default for Settings {
             text_scale: 100,
             density: Density::Normal,
             check_updates: true,
+            unread_badge: true,
             second_zone: None,
             language: None,
             directory: None,
