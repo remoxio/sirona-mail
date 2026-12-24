@@ -1178,6 +1178,8 @@ impl Render for MailWindow {
                             }))
                             .child({
                                 let (count, x, length) = self.entering;
+                                // Without the 6 px slide a deeper fade reads as a blink.
+                                let dim = if x == 0. { 0.85 } else { 0.4 };
                                 let panes = div().relative().size_full().child(self.panes(window, cx));
                                 let panes = match count == 0 || cx.reduce_motion() {
                                     true => panes.into_any_element(),
@@ -1185,7 +1187,7 @@ impl Render for MailWindow {
                                         .with_animation(
                                             ("entering", count),
                                             glide::animation(length),
-                                            move |panes, t| panes.opacity(0.4 + 0.6 * t).left(px(x * (1. - t))),
+                                            move |panes, t| panes.opacity(dim + (1. - dim) * t).left(px(x * (1. - t))),
                                         )
                                         .into_any_element(),
                                 };
