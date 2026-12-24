@@ -10,6 +10,7 @@ mod chrome;
 mod cleanup;
 mod events;
 mod folder_pane;
+mod glide;
 mod list;
 mod reading;
 use sm_core::{conversations, dates, folder_tree, list_filter, respond, t, wide_search};
@@ -217,7 +218,10 @@ struct MailWindow {
     settings: Settings,
     marking: Option<Task<()>>,
     settings_page: usize,
-    entering: (usize, f32, f32),
+    // Content coming in: count, from how far left, for how long.
+    entering: (usize, f32, std::time::Duration),
+    tab_glide: Rc<glide::Glide>,
+    rail_glide: Rc<glide::Glide>,
     placed: usize,
     password: Entity<InputState>,
     // The form is shared by all accounts: the account the password was typed for.
@@ -573,7 +577,9 @@ impl MailWindow {
             settings,
             marking: None,
             settings_page: 0,
-            entering: (0, 0., 0.),
+            entering: (0, 0., glide::VIEW),
+            tab_glide: glide::Glide::new(glide::TAB),
+            rail_glide: glide::Glide::new(glide::MARK),
             placed: 0,
             password,
             typed_for: 0,
@@ -837,7 +843,7 @@ impl MailWindow {
         if account == self.selected.0 || account >= self.accounts.len() {
             return;
         }
-        self.slide_from(0., if account > self.selected.0 { -32. } else { 32. });
+        self.entering = (self.entering.0 + 1, 0., glide::LIST);
         self.resume = None;
         self.book = None;
         self.task_list = None;
@@ -958,7 +964,8 @@ impl MailWindow {
 
     fn show(&mut self, view: View, cx: &mut Context<Self>) {
         if view != self.view {
-            self.slide_from(if view as usize > self.view as usize { 48. } else { -48. }, 0.);
+            self.entering =
+                (self.entering.0 + 1, if view as usize > self.view as usize { 6. } else { -6. }, glide::VIEW);
         }
         self.view = view;
         self.load(false);
@@ -978,24 +985,6 @@ impl MailWindow {
             });
         })
         .detach();
-    }
-
-    fn slide_from(&mut self, x: f32, y: f32) {
-        self.entering = (self.entering.0 + 1, x, y);
-    }
-
-    fn animated<E: Styled + IntoElement + 'static>(
-        &self,
-        name: &'static str,
-        element: E,
-        cx: &App,
-        step: impl Fn(E, f32) -> E + 'static,
-    ) -> AnyElement {
-        if self.entering.0 == 0 || cx.reduce_motion() {
-            return element.into_any_element();
-        }
-        let motion = Animation::new(std::time::Duration::from_millis(240)).with_easing(|t: f32| 1. - (1. - t).powi(3));
-        element.with_animation((name, self.entering.0), motion, step).into_any_element()
     }
 
     fn move_week(&mut self, week: NaiveDate, cx: &mut Context<Self>) {
@@ -1188,17 +1177,19 @@ impl Render for MailWindow {
                                     .child(text)
                             }))
                             .child({
-                                let (_, x, y) = self.entering;
+                                let (count, x, length) = self.entering;
                                 let panes = div().relative().size_full().child(self.panes(window, cx));
-                                div().flex_1().min_h_0().overflow_hidden().child(self.animated(
-                                    "entering",
-                                    panes,
-                                    cx,
-                                    move |panes, delta| {
-                                        let rest = 1. - delta;
-                                        panes.opacity(0.3 + 0.7 * delta).left(px(x * rest)).top(px(y * rest))
-                                    },
-                                ))
+                                let panes = match count == 0 || cx.reduce_motion() {
+                                    true => panes.into_any_element(),
+                                    false => panes
+                                        .with_animation(
+                                            ("entering", count),
+                                            glide::animation(length),
+                                            move |panes, t| panes.opacity(0.4 + 0.6 * t).left(px(x * (1. - t))),
+                                        )
+                                        .into_any_element(),
+                                };
+                                div().flex_1().min_h_0().overflow_hidden().child(panes)
                             })
                             .into_any_element(),
                     }),

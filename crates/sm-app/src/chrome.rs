@@ -88,80 +88,61 @@ impl MailWindow {
 
     pub(crate) fn account_button(&self, index: usize, account: &Account, cx: &mut Context<Self>) -> impl IntoElement {
         let theme = cx.theme();
-        let selected = index == self.selected.0 && !self.unified;
         let unread = folder_tree::inbox_unread(account);
         let mut tip = format!("{}\n{}", account.name, account.address);
         if unread > 0 {
             tip += &format!("\n{}", sm_core::t!("rail.account.unread", count = unread));
         }
         let tip = SharedString::from(tip);
-        h_flex()
-            .relative()
-            .w_full()
-            .h(px(44.))
-            .justify_center()
-            .when(selected, |slot| {
-                let mark = div().absolute().left_0().top(px(8.)).bottom(px(8.)).w(px(3.)).bg(theme.foreground);
-                if self.entering.2 == 0. {
-                    return slot.child(mark);
-                }
-                slot.child(self.animated("rail-mark", mark, cx, |mark, delta| {
-                    mark.top(px(22. - 14. * delta)).bottom(px(22. - 14. * delta))
-                }))
-            })
-            .child(
-                div()
-                    .id(("account", index))
-                    .relative()
-                    .size(px(36.))
-                    .flex()
-                    .items_center()
-                    .justify_center()
-                    .rounded(px(8.))
-                    // A picture on a light tile: a red icon on a red one would vanish.
-                    .bg(if account_icon::picture(&account.icon).is_some() {
-                        white()
-                    } else {
-                        rgb(account.color).into()
-                    })
-                    .text_color(white())
-                    .cursor_pointer()
-                    .child(account_icon::draw(
-                        &account.icon,
-                        px(if account_icon::picture(&account.icon).is_some() { 26. } else { 16. }),
-                    ))
-                    .when(unread > 0, |button| {
-                        button.child(
-                            div()
-                                .absolute()
-                                .right(px(-6.))
-                                .bottom(px(-4.))
-                                .h(px(18.))
-                                .min_w(px(18.))
-                                .px_1()
-                                .flex()
-                                .items_center()
-                                .justify_center()
-                                .rounded_full()
-                                .border_2()
-                                .border_color(theme.title_bar)
-                                .bg(theme.foreground)
-                                .text_color(theme.background)
-                                .text_size(px(10.))
-                                .font_semibold()
-                                .child(compact(unread)),
-                        )
-                    })
-                    .tooltip(move |window, cx| Tooltip::new(tip.clone()).build(window, cx))
-                    .on_click(cx.listener(move |this, _, _, cx| this.switch(index, cx)))
-                    .context_menu({
-                        let mail = cx.weak_entity();
-                        move |menu, _, cx| match mail.upgrade() {
-                            Some(this) => this.read(cx).account_menu(index, menu, mail.clone()),
-                            None => menu,
-                        }
-                    }),
-            )
+        h_flex().relative().w_full().h(px(44.)).justify_center().child(self.rail_glide.slot(index)).child(
+            div()
+                .id(("account", index))
+                .relative()
+                .size(px(36.))
+                .flex()
+                .items_center()
+                .justify_center()
+                .rounded(px(8.))
+                // A picture on a light tile: a red icon on a red one would vanish.
+                .bg(if account_icon::picture(&account.icon).is_some() { white() } else { rgb(account.color).into() })
+                .text_color(white())
+                .cursor_pointer()
+                .child(account_icon::draw(
+                    &account.icon,
+                    px(if account_icon::picture(&account.icon).is_some() { 26. } else { 16. }),
+                ))
+                .when(unread > 0, |button| {
+                    button.child(
+                        div()
+                            .absolute()
+                            .right(px(-6.))
+                            .bottom(px(-4.))
+                            .h(px(18.))
+                            .min_w(px(18.))
+                            .px_1()
+                            .flex()
+                            .items_center()
+                            .justify_center()
+                            .rounded_full()
+                            .border_2()
+                            .border_color(theme.title_bar)
+                            .bg(theme.foreground)
+                            .text_color(theme.background)
+                            .text_size(px(10.))
+                            .font_semibold()
+                            .child(compact(unread)),
+                    )
+                })
+                .tooltip(move |window, cx| Tooltip::new(tip.clone()).build(window, cx))
+                .on_click(cx.listener(move |this, _, _, cx| this.switch(index, cx)))
+                .context_menu({
+                    let mail = cx.weak_entity();
+                    move |menu, _, cx| match mail.upgrade() {
+                        Some(this) => this.read(cx).account_menu(index, menu, mail.clone()),
+                        None => menu,
+                    }
+                }),
+        )
     }
 
     pub(crate) fn app_rail(&self, cx: &mut Context<Self>) -> impl IntoElement {
@@ -174,6 +155,15 @@ impl MailWindow {
             .bg(cx.theme().title_bar)
             .border_r_1()
             .border_color(cx.theme().border);
+        let picked = (!self.unified && self.on_rail(self.selected.0)).then_some(self.selected.0);
+        let ink = cx.theme().foreground;
+        rail = rail.relative().child(self.rail_glide.mark(picked, cx, move |slot, window| {
+            let top = slot.origin.y + px(8.);
+            window.paint_quad(fill(
+                Bounds::new(point(slot.origin.x, top), size(px(3.), slot.size.height - px(16.))),
+                ink,
+            ));
+        }));
         if (0..self.accounts.len()).filter(|at| self.offers(*at, View::Mail)).count() > 1 {
             rail = rail.child(
                 Button::new("all-inboxes")
@@ -221,9 +211,9 @@ impl MailWindow {
             .map(|(view, icon, _)| (view, icon, SharedString::from(crate::view_title(view))))
             .collect();
         let theme = cx.theme();
-        let (accent, fill, text) = (theme.primary, theme.title_bar, theme.foreground);
+        let (accent, shade, text) = (theme.primary, theme.title_bar, theme.foreground);
         let style = desktop_look::theme::control_style().filter(|_| gpui_look::mac_tabs(cx).is_none());
-        let bar = h_flex().py_1p5().px_2().bg(fill).border_b_1().border_color(theme.border);
+        let bar = h_flex().py_1p5().px_2().bg(shade).border_b_1().border_color(theme.border);
         let selected = views.iter().position(|(view, ..)| *view == self.view).unwrap_or_default();
         let shown: Vec<View> = views.iter().map(|(view, ..)| *view).collect();
         let kit_tabs = |bar: TabBar| {
@@ -255,35 +245,38 @@ impl MailWindow {
                 .items_center()
                 .text_color(text)
                 .cursor_pointer()
+                .child(self.tab_glide.slot(view as usize))
                 .on_click(cx.listener(move |this, _, _, cx| this.show(view, cx)));
             match style {
                 // Windows 11: a recessed fill and a short accent bar under the label.
                 ControlStyle::Fluent => item
                     .rounded(px(4.))
-                    .when(on, |item| {
-                        item.bg(text.opacity(0.06)).font_semibold().child(
-                            div()
-                                .absolute()
-                                .bottom(px(2.))
-                                .left_0()
-                                .right_0()
-                                .flex()
-                                .justify_center()
-                                .child(div().w(px(16.)).h(px(3.)).rounded(px(1.5)).bg(accent)),
-                        )
-                    })
+                    .when(on, |item| item.bg(text.opacity(0.06)).font_semibold())
                     .when(!on, |item| item.hover(|item| item.bg(text.opacity(0.04))))
                     .child(label),
                 // libadwaita's view switcher: rounded, the open one shaded.
                 _ => item
                     .rounded(px(8.))
-                    .when(on, |item| item.bg(text.opacity(0.1)).font_semibold())
+                    .when(on, |item| item.font_semibold())
                     .when(!on, |item| item.hover(|item| item.bg(text.opacity(0.05))))
                     .child(label),
             }
         });
-        let bar = if style == ControlStyle::Fluent { bar.justify_start() } else { bar.justify_center() };
-        bar.gap_1().children(items)
+        let fluent = style == ControlStyle::Fluent;
+        // Windows 11 slides a short accent bar under the label; libadwaita slides the shade.
+        let mark = self.tab_glide.mark(Some(self.view as usize), cx, move |tab, window| {
+            let quad = match fluent {
+                true => fill(
+                    Bounds::new(point(tab.center().x - px(8.), tab.bottom() - px(5.)), size(px(16.), px(3.))),
+                    accent,
+                )
+                .corner_radii(px(1.5)),
+                false => fill(tab, text.opacity(0.1)).corner_radii(px(8.)),
+            };
+            window.paint_quad(quad);
+        });
+        let bar = if fluent { bar.justify_start() } else { bar.justify_center() };
+        bar.relative().gap_1().child(mark).children(items)
     }
 
     // Labels beside the mail buttons when the window has room for them in this language.

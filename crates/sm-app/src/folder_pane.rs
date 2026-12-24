@@ -137,7 +137,20 @@ impl MailWindow {
             .gap_2()
             .border_b_1()
             .border_color(theme.border)
-            .child(div().text_color(rgb(account.color)).child(account_icon::draw(&account.icon, px(16.))))
+            .child({
+                let icon = div().size(px(16.)).flex().items_center().justify_center().text_color(rgb(account.color));
+                let (count, x, _) = self.entering;
+                match count == 0 || x != 0. || cx.reduce_motion() {
+                    true => icon.child(account_icon::draw(&account.icon, px(16.))).into_any_element(),
+                    false => {
+                        let name = account.icon.clone();
+                        icon.with_animation(("header-icon", count), glide::animation(glide::ICON), move |icon, t| {
+                            icon.child(account_icon::draw(&name, px(14. + 2. * t)))
+                        })
+                        .into_any_element()
+                    }
+                }
+            })
             .child(
                 v_flex()
                     .min_w_0()
