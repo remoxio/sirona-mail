@@ -52,9 +52,13 @@ pub fn sorted(mut list: Vec<MessageSummary>, sort: Sort, reversed: bool) -> Vec<
     list
 }
 
-// Unread and not in the list before.
+// Unread, not in the list before, and newer than its oldest: a list holds only the newest few hundred,
+// so an old message moving up into it when another leaves is not new mail.
 pub fn fresh<'a>(old: &[MessageSummary], new: &'a [MessageSummary]) -> Vec<&'a MessageSummary> {
-    new.iter().filter(|message| message.unread && !old.iter().any(|seen| seen.id == message.id)).collect()
+    let oldest = old.iter().map(|message| message.date).min().unwrap_or(i64::MIN);
+    new.iter()
+        .filter(|message| message.unread && message.date > oldest && !old.iter().any(|seen| seen.id == message.id))
+        .collect()
 }
 
 #[cfg(test)]
@@ -96,10 +100,16 @@ mod tests {
 
     #[test]
     fn tells_only_unread_mail_not_seen_before() {
-        let message = |id: &str, unread| MessageSummary { id: id.into(), unread, ..MessageSummary::default() };
-        let old = [message("1", true)];
-        let new = [message("1", true), message("2", false), message("3", true)];
+        let message = |id: &str, unread| MessageSummary {
+            id: id.into(),
+            unread,
+            date: id.parse().unwrap(),
+            ..MessageSummary::default()
+        };
+        let old = [message("5", true), message("6", true)];
+        let new = [message("4", true), message("6", true), message("7", false), message("8", true)];
         let ids: Vec<&str> = super::fresh(&old, &new).iter().map(|m| m.id.as_str()).collect();
-        assert_eq!(ids, ["3"]);
+        assert_eq!(ids, ["8"], "4 moved up into the list as 5 left it");
+        assert_eq!(super::fresh(&[], &new).len(), 3);
     }
 }

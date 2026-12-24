@@ -21,6 +21,9 @@ impl MailWindow {
         }
         let fresh = crate::list_filter::fresh(old, new);
         let name = self.accounts[account].name.clone();
+        for message in &fresh {
+            eprintln!("new mail: account {account}, {folder} {} of {}", message.id, message.date);
+        }
         if fresh.len() > MOST_SHOWN {
             cx.show_system_notification(SystemNotification {
                 tag: format!("mail:{account}:").into(),
