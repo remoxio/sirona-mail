@@ -83,7 +83,8 @@ use sm_core::{
     MessageSummary, Respond,
 };
 use sm_engine::{
-    AccountConfig, Appearance, Command, Engine, Event, Events, Opened, Profile, Settings, Sort, SystemKeys, Vault,
+    AccountConfig, Appearance, Command, Engine, Event, Events, Opened, Profile, Settings, Sort, SystemKeys,
+    ToolbarStyle, Vault,
 };
 
 use folder_tree::FolderKey;

@@ -21,7 +21,9 @@ impl MailWindow {
             .ghost()
             .tool_button()
             .small()
-            .icon(Icon::default().path("icons/folder-input.svg"))
+            .when(self.toolbar_style() != ToolbarStyle::Text, |button| {
+                button.icon(Icon::default().path("icons/folder-input.svg"))
+            })
             .when(roomy, |button| button.label(sm_core::t!("toolbar.move")))
             .tooltip(sm_core::t!("toolbar.move"))
             .disabled(here.is_none())
@@ -54,7 +56,9 @@ impl MailWindow {
             .ghost()
             .tool_button()
             .small()
-            .icon(Icon::default().path("icons/tag.svg"))
+            .when(self.toolbar_style() != ToolbarStyle::Text, |button| {
+                button.icon(Icon::default().path("icons/tag.svg"))
+            })
             .when(roomy, |button| button.label(sm_core::t!("toolbar.label")))
             .tooltip(sm_core::t!("toolbar.label"))
             .disabled(here.is_none())
@@ -299,16 +303,59 @@ impl MailWindow {
         window.viewport_size().width >= px(letters as f32 * 7. + 10. * button + 360.)
     }
 
+    // The styles offered: none on GNOME, whose apps show icons alone.
+    fn toolbar_styles() -> Vec<(ToolbarStyle, String)> {
+        if desktop_look::theme::on_desktop("GNOME") {
+            return Vec::new();
+        }
+        let mut styles = vec![
+            (ToolbarStyle::Icons, sm_core::t!("toolbar.style.icons")),
+            (ToolbarStyle::IconsAndText, sm_core::t!("toolbar.style.icons_text")),
+        ];
+        if cfg!(target_os = "macos") {
+            styles.push((ToolbarStyle::Text, sm_core::t!("toolbar.style.text")));
+        }
+        styles
+    }
+
+    // One not offered here, as text alone set on macOS, shows as the default.
+    pub(crate) fn toolbar_style(&self) -> ToolbarStyle {
+        let style = self.settings.toolbar;
+        match Self::toolbar_styles().iter().any(|(offered, _)| *offered == style) {
+            true => style,
+            false => ToolbarStyle::default(),
+        }
+    }
+
     pub(crate) fn toolbar(&self, window: &Window, cx: &mut Context<Self>) -> impl IntoElement {
-        let roomy = self.roomy(window, cx);
+        let style = self.toolbar_style();
+        let roomy = match style {
+            ToolbarStyle::Icons => false,
+            ToolbarStyle::IconsAndText => self.roomy(window, cx),
+            ToolbarStyle::Text => true,
+        };
+        let icons = style != ToolbarStyle::Text;
         let action = move |id: &'static str, icon: IconName, label: String| {
-            let button = Button::new(id).ghost().tool_button().small().icon(icon).tooltip(label.clone());
+            let button = Button::new(id).ghost().tool_button().small().when(icons, |button| button.icon(icon));
+            let button = button.tooltip(label.clone());
             if roomy { button.label(label) } else { button }
         };
         let (border, fill) = (cx.theme().border, cx.theme().title_bar);
         let divider = || div().w_px().h(px(20.)).mx_1().bg(border);
         let junk = self.targets().and_then(|(folder, _)| self.role_of(&folder)) == Some(FolderRole::Junk);
-        let bar = h_flex().h(px(44.)).px_2().gap_1().bg(fill).border_b_1().border_color(border).child(
+        let mail = cx.weak_entity();
+        let bar = h_flex().id("toolbar").h(px(44.)).px_2().gap_1().bg(fill).border_b_1().border_color(border);
+        let bar = bar.context_menu(move |menu, _, cx| {
+            let current = mail.upgrade().map(|this| this.read(cx).toolbar_style());
+            Self::toolbar_styles().into_iter().fold(menu, |menu, (style, label)| {
+                let mail = mail.clone();
+                menu.item(PopupMenuItem::new(label).checked(current == Some(style)).on_click(move |_, window, cx| {
+                    let _ = mail
+                        .update(cx, |this, cx| this.change_settings(window, cx, |settings| settings.toolbar = style));
+                }))
+            })
+        });
+        let bar = bar.child(
             Button::new("folder-pane")
                 .ghost()
                 .tool_button()
@@ -335,6 +382,7 @@ impl MailWindow {
                 .child(
                     Button::new("new-event")
                         .primary()
+                        .tool_button()
                         .small()
                         .icon(IconName::CalendarPlus)
                         .label(sm_core::t!("toolbar.new_event"))
@@ -386,6 +434,7 @@ impl MailWindow {
                 bar.child(
                     Button::new("new-contact")
                         .primary()
+                        .tool_button()
                         .small()
                         .icon(IconName::UserPlus)
                         .label(sm_core::t!("toolbar.new_contact"))
@@ -434,6 +483,7 @@ impl MailWindow {
                 .child(
                     Button::new("new-mail")
                         .primary()
+                        .tool_button()
                         .small()
                         .icon(IconName::SquarePen)
                         .label(sm_core::t!("toolbar.new_mail"))

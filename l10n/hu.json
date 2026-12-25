@@ -2876,6 +2876,15 @@
   "toolbar.side_pane": {
     "message": "Oldalsáv megjelenítése vagy elrejtése"
   },
+  "toolbar.style.icons": {
+    "message": "Csak ikonok"
+  },
+  "toolbar.style.icons_text": {
+    "message": "Ikonok és szöveg"
+  },
+  "toolbar.style.text": {
+    "message": "Csak szöveg"
+  },
   "toolbar.tasks": {
     "message": "Feladatok"
   },

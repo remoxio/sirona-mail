@@ -133,7 +133,7 @@ impl MailWindow {
             .ghost()
             .tool_button()
             .small()
-            .icon(IconName::AlarmClock)
+            .when(self.toolbar_style() != sm_engine::ToolbarStyle::Text, |button| button.icon(IconName::AlarmClock))
             .when(roomy, |button| button.label(t!("snooze.button")))
             .tooltip(t!("snooze.button"))
             .disabled(self.targets().is_none())

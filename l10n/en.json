@@ -3825,6 +3825,18 @@
     "description": "Toolbar button tooltip",
     "message": "Show or hide the side pane"
   },
+  "toolbar.style.icons": {
+    "description": "Toolbar right-click menu",
+    "message": "Icons only"
+  },
+  "toolbar.style.icons_text": {
+    "description": "Toolbar right-click menu",
+    "message": "Icons and text"
+  },
+  "toolbar.style.text": {
+    "description": "Toolbar right-click menu, macOS",
+    "message": "Text only"
+  },
   "toolbar.tasks": {
     "description": "Calendar toolbar button: show the task list",
     "message": "Tasks"
