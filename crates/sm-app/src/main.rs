@@ -221,6 +221,9 @@ struct MailWindow {
     // Content coming in: count, from how far left, for how long.
     entering: (usize, f32, std::time::Duration),
     tab_glide: Rc<glide::Glide>,
+    // The last mail drawn whole, kept up while the next one lays out.
+    last_read: RefCell<Option<(String, MessageSummary)>>,
+    holding: Cell<Option<std::time::Instant>>,
     rail_glide: Rc<glide::Glide>,
     placed: usize,
     password: Entity<InputState>,
@@ -588,6 +591,8 @@ impl MailWindow {
             settings_page: 0,
             entering: (0, 0., glide::VIEW),
             tab_glide: glide::Glide::new(glide::TAB),
+            last_read: RefCell::default(),
+            holding: Cell::default(),
             rail_glide: glide::Glide::new(glide::MARK),
             placed: 0,
             password,

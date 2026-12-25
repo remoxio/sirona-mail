@@ -64,6 +64,29 @@ impl MailWindow {
         self.tabbed(content, window, cx)
     }
 
+    // Swaps to the next mail once its body is laid out, so the pane never shows half of one.
+    fn held(&self, folder: String, message: MessageSummary, cx: &mut Context<Self>) -> (String, MessageSummary) {
+        const HOLD: std::time::Duration = std::time::Duration::from_millis(400);
+        let drawn = |folder: &str, id: &str| self.laid_out(&(self.selected.0, folder.to_string(), id.to_string()));
+        if drawn(&folder, &message.id) {
+            self.holding.set(None);
+            *self.last_read.borrow_mut() = Some((folder.clone(), message.clone()));
+            return (folder, message);
+        }
+        let last = self.last_read.borrow().clone().filter(|(folder, last)| drawn(folder, &last.id));
+        let Some(last) = last else { return (folder, message) };
+        let since = self.holding.get().unwrap_or_else(|| {
+            cx.spawn(async move |this, cx| {
+                cx.background_executor().timer(HOLD).await;
+                let _ = this.update(cx, |_, cx| cx.notify());
+            })
+            .detach();
+            std::time::Instant::now()
+        });
+        self.holding.set(Some(since));
+        if since.elapsed() < HOLD { last } else { (folder, message) }
+    }
+
     pub(crate) fn message_view(&self, cx: &mut Context<Self>) -> AnyElement {
         let muted = cx.theme().muted_foreground;
         let account = self.selected.0;
@@ -74,6 +97,7 @@ impl MailWindow {
         let Some((folder, message)) = self.shown() else {
             return placeholder(IconName::Mail, sm_core::t!("reading.none"), muted).into_any_element();
         };
+        let (folder, message) = self.held(folder, message, cx);
         let key = (account, folder, message.id.clone());
         let body = self.bodies.get(&key);
         let to = sm_core::t!("reading.to", address = self.accounts[account].address);

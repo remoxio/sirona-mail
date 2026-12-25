@@ -160,7 +160,11 @@ impl MailWindow {
     }
 
     pub fn mail_shown(&self) -> bool {
-        self.open_key().is_some_and(|key| self.html.page.as_ref().is_some_and(|page| page.spec.key == key))
+        self.open_key().is_some_and(|key| self.laid_out(&key))
+    }
+
+    pub fn laid_out(&self, key: &BodyKey) -> bool {
+        self.html.page.as_ref().is_some_and(|page| page.spec.key == *key)
     }
 
     fn sender_of(&self, key: &BodyKey) -> String {
