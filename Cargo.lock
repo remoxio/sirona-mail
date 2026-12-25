@@ -1845,7 +1845,7 @@ dependencies = [
 [[package]]
 name = "desktop-look"
 version = "0.1.0"
-source = "git+https://github.com/remoxio/gpui-helper?rev=545ccb764dfa7c30bb47d69213da4573f83e1d77#545ccb764dfa7c30bb47d69213da4573f83e1d77"
+source = "git+https://github.com/remoxio/gpui-helper?rev=a08c8196f57a759169f4b1493b6d6c67e5eb489a#a08c8196f57a759169f4b1493b6d6c67e5eb489a"
 dependencies = [
  "dirs 6.0.0",
  "flate2",
@@ -2767,7 +2767,7 @@ dependencies = [
 [[package]]
 name = "gpui-base"
 version = "0.12.0"
-source = "git+https://github.com/remoxio/gpui-helper?rev=545ccb764dfa7c30bb47d69213da4573f83e1d77#545ccb764dfa7c30bb47d69213da4573f83e1d77"
+source = "git+https://github.com/remoxio/gpui-helper?rev=a08c8196f57a759169f4b1493b6d6c67e5eb489a#a08c8196f57a759169f4b1493b6d6c67e5eb489a"
 dependencies = [
  "aho-corasick",
  "anyhow",
@@ -2809,7 +2809,7 @@ dependencies = [
 [[package]]
 name = "gpui-component"
 version = "0.12.0"
-source = "git+https://github.com/remoxio/gpui-helper?rev=545ccb764dfa7c30bb47d69213da4573f83e1d77#545ccb764dfa7c30bb47d69213da4573f83e1d77"
+source = "git+https://github.com/remoxio/gpui-helper?rev=a08c8196f57a759169f4b1493b6d6c67e5eb489a#a08c8196f57a759169f4b1493b6d6c67e5eb489a"
 dependencies = [
  "anyhow",
  "core-text",
@@ -3223,7 +3223,7 @@ dependencies = [
 [[package]]
 name = "gpui-look"
 version = "0.1.0"
-source = "git+https://github.com/remoxio/gpui-helper?rev=545ccb764dfa7c30bb47d69213da4573f83e1d77#545ccb764dfa7c30bb47d69213da4573f83e1d77"
+source = "git+https://github.com/remoxio/gpui-helper?rev=a08c8196f57a759169f4b1493b6d6c67e5eb489a#a08c8196f57a759169f4b1493b6d6c67e5eb489a"
 dependencies = [
  "block2 0.6.2",
  "desktop-look",
@@ -3407,7 +3407,7 @@ dependencies = [
 [[package]]
 name = "gpui-pre-linux"
 version = "0.3.15"
-source = "git+https://github.com/remoxio/gpui-helper?rev=545ccb764dfa7c30bb47d69213da4573f83e1d77#545ccb764dfa7c30bb47d69213da4573f83e1d77"
+source = "git+https://github.com/remoxio/gpui-helper?rev=a08c8196f57a759169f4b1493b6d6c67e5eb489a#a08c8196f57a759169f4b1493b6d6c67e5eb489a"
 dependencies = [
  "accesskit 0.25.2",
  "accesskit_unix 0.24.2",

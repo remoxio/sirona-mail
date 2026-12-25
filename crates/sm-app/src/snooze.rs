@@ -131,6 +131,7 @@ impl MailWindow {
         let mail = cx.weak_entity();
         Button::new("snooze")
             .ghost()
+            .tool_button()
             .small()
             .icon(IconName::AlarmClock)
             .when(roomy, |button| button.label(t!("snooze.button")))

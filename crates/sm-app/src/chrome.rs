@@ -19,6 +19,7 @@ impl MailWindow {
         let mail = cx.weak_entity();
         Button::new("move")
             .ghost()
+            .tool_button()
             .small()
             .icon(Icon::default().path("icons/folder-input.svg"))
             .when(roomy, |button| button.label(sm_core::t!("toolbar.move")))
@@ -51,6 +52,7 @@ impl MailWindow {
         let mail = cx.weak_entity();
         Button::new("label")
             .ghost()
+            .tool_button()
             .small()
             .icon(Icon::default().path("icons/tag.svg"))
             .when(roomy, |button| button.label(sm_core::t!("toolbar.label")))
@@ -280,7 +282,7 @@ impl MailWindow {
     }
 
     // Labels beside the mail buttons when the window has room for them in this language.
-    fn roomy(&self, window: &Window) -> bool {
+    fn roomy(&self, window: &Window, cx: &App) -> bool {
         let keys = ["toolbar.delete", "toolbar.archive", "toolbar.move", "snooze.button", "toolbar.report_junk"];
         let keys = keys.iter().chain(&[
             "toolbar.reply",
@@ -290,14 +292,17 @@ impl MailWindow {
             "toolbar.flag",
         ]);
         let letters: usize = keys.map(|key| sm_core::l10n::tr(key).chars().count()).sum();
-        // shortcut: about 7 px a letter and 34 a button; the rest of the bar takes 360.
-        window.viewport_size().width >= px(letters as f32 * 7. + 10. * 34. + 360.)
+        // A button as wide as the Qt style's tool button, where it draws them.
+        let tool = cx.try_global::<gpui_kit::component::ToolkitControls>().and_then(|qt| qt.tool.as_ref());
+        let button = tool.map_or(34., |tool| f32::from(tool.icon + tool.inset * 2.) + 8.);
+        // shortcut: about 7 px a letter; the rest of the bar takes 360.
+        window.viewport_size().width >= px(letters as f32 * 7. + 10. * button + 360.)
     }
 
     pub(crate) fn toolbar(&self, window: &Window, cx: &mut Context<Self>) -> impl IntoElement {
-        let roomy = self.roomy(window);
+        let roomy = self.roomy(window, cx);
         let action = move |id: &'static str, icon: IconName, label: String| {
-            let button = Button::new(id).ghost().small().icon(icon).tooltip(label.clone());
+            let button = Button::new(id).ghost().tool_button().small().icon(icon).tooltip(label.clone());
             if roomy { button.label(label) } else { button }
         };
         let (border, fill) = (cx.theme().border, cx.theme().title_bar);
@@ -306,6 +311,7 @@ impl MailWindow {
         let bar = h_flex().h(px(44.)).px_2().gap_1().bg(fill).border_b_1().border_color(border).child(
             Button::new("folder-pane")
                 .ghost()
+                .tool_button()
                 .small()
                 .icon(IconName::Menu)
                 .tooltip(sm_core::t!("toolbar.side_pane"))
@@ -318,6 +324,7 @@ impl MailWindow {
         let step = |id: &'static str, icon: IconName, tip: String, target: NaiveDate| {
             Button::new(id)
                 .ghost()
+                .tool_button()
                 .small()
                 .icon(icon)
                 .tooltip(tip)
@@ -357,6 +364,7 @@ impl MailWindow {
                 .children(sm_core::dates::Span::ALL.into_iter().map(|span| {
                     Button::new(span.name())
                         .ghost()
+                        .tool_button()
                         .small()
                         .label(span.title())
                         .selected(self.span == span)
@@ -366,6 +374,7 @@ impl MailWindow {
                 .child(
                     Button::new("tasks")
                         .ghost()
+                        .tool_button()
                         .small()
                         .icon(IconName::ListTodo)
                         .label(sm_core::t!("toolbar.tasks"))
@@ -389,6 +398,7 @@ impl MailWindow {
                     bar.child(
                         Button::new("new-group")
                             .ghost()
+                            .tool_button()
                             .small()
                             .icon(IconName::Users)
                             .label(sm_core::t!("toolbar.new_group"))
@@ -402,6 +412,7 @@ impl MailWindow {
                 .child(
                     Button::new("import-contacts")
                         .ghost()
+                        .tool_button()
                         .small()
                         .icon(IconName::FolderOpen)
                         .label(sm_core::t!("toolbar.import_contacts"))
@@ -411,6 +422,7 @@ impl MailWindow {
                 .child(
                     Button::new("export-contacts")
                         .ghost()
+                        .tool_button()
                         .small()
                         .icon(IconName::Download)
                         .label(sm_core::t!("toolbar.export_contacts"))
