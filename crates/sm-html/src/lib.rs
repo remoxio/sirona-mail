@@ -166,6 +166,82 @@ fn web_font(url: &Url) -> bool {
         || [".woff", ".woff2", ".ttf", ".otf", ".eot"].iter().any(|extension| path.ends_with(extension))
 }
 
+// A font list ending in a font this computer lacks falls back to serif here, but browsers ask
+// the system for a like one: so lists without a generic family get the likely one.
+fn with_generic_fonts(html: &str) -> String {
+    let lower = html.to_ascii_lowercase();
+    let (mut out, mut from) = (String::with_capacity(html.len() + 256), 0);
+    let mut search = 0;
+    while let Some(at) = lower[search..].find("font-family").map(|at| search + at) {
+        search = at + 11;
+        let rest = &lower[search..];
+        let Some(colon) = rest.find(|c: char| !c.is_ascii_whitespace()).filter(|&i| rest[i..].starts_with(':')) else {
+            continue;
+        };
+        let start = search + colon + 1;
+        let (names, end) = font_names(&lower[start..]);
+        let generic = ["serif", "sans-serif", "monospace", "cursive", "fantasy", "system-ui", "emoji", "math"];
+        let keyword = ["inherit", "initial", "unset", "revert", "revert-layer"];
+        let skip = names.is_empty()
+            || names.iter().any(|name| generic.contains(&name.as_str()) || keyword.contains(&name.as_str()))
+            || names.iter().any(|name| name.starts_with("ui-") || name.starts_with("var(") || name.starts_with("-"));
+        if skip {
+            continue;
+        }
+        let like = |words: &[&str]| names.iter().any(|name| words.iter().any(|word| name.contains(word)));
+        let family = match () {
+            _ if like(&["mono", "courier", "consolas", "menlo", "monaco"]) => "monospace",
+            _ if like(&["sans", "arial", "helvetica", "verdana", "tahoma", "segoe", "roboto"]) => "sans-serif",
+            _ if like(&["serif", "times", "georgia", "garamond", "palatino", "cambria", "baskerville", "book"]) => {
+                "serif"
+            }
+            _ => "sans-serif",
+        };
+        out.push_str(&html[from..start + end]);
+        out.push_str(", ");
+        out.push_str(family);
+        from = start + end;
+        search = from;
+    }
+    out.push_str(&html[from..]);
+    out
+}
+
+// The names of a font-family value, lowercased and unquoted, and where the last one ends.
+fn font_names(value: &str) -> (Vec<String>, usize) {
+    let (bytes, mut names, mut at, mut end) = (value.as_bytes(), Vec::new(), 0, 0);
+    loop {
+        while bytes.get(at).is_some_and(u8::is_ascii_whitespace) {
+            at += 1;
+        }
+        let name = match bytes.get(at) {
+            Some(&quote @ (b'"' | b'\'')) => {
+                let Some(close) = value[at + 1..].find(quote as char) else { return (Vec::new(), 0) };
+                let name = &value[at + 1..at + 1 + close];
+                at += close + 2;
+                name.trim()
+            }
+            Some(c) if c.is_ascii_alphanumeric() || *c == b'-' || *c == b'_' => {
+                let length = value[at..].find([',', ';', '}', '"', '\'', '<', '>', '!', '\n']);
+                let length = length.unwrap_or(value.len() - at);
+                let name = value[at..at + length].trim_end();
+                at += name.len();
+                name
+            }
+            _ => return (names, end),
+        };
+        names.push(name.to_string());
+        end = at;
+        while bytes.get(at).is_some_and(|c| *c == b' ' || *c == b'\t') {
+            at += 1;
+        }
+        if bytes.get(at) != Some(&b',') {
+            return (names, end);
+        }
+        at += 1;
+    }
+}
+
 // Like Gmail: drop <link>.
 fn without_links(html: &str) -> String {
     let (lower, mut kept, mut from) = (html.to_ascii_lowercase(), String::with_capacity(html.len()), 0);
@@ -450,7 +526,7 @@ fn pixels(value: &str, base: f32) -> Option<String> {
 
 fn cell_style(style: &str, width: Option<&str>, base: f32) -> Option<String> {
     let sized = ["width", "padding", "padding-top", "padding-bottom", "padding-left", "padding-right"];
-    let mut changed = false;
+    let (mut changed, mut percent_width) = (false, false);
     let mut declarations: Vec<String> = style
         .split(';')
         .map(|declaration| {
@@ -461,6 +537,7 @@ fn cell_style(style: &str, width: Option<&str>, base: f32) -> Option<String> {
             let fixed: Vec<String> =
                 value.split_whitespace().map(|part| pixels(part, base).unwrap_or_else(|| part.to_string())).collect();
             changed = true;
+            percent_width |= name.trim().eq_ignore_ascii_case("width");
             format!("{}:{}", name.trim(), fixed.join(" "))
         })
         .collect();
@@ -468,6 +545,11 @@ fn cell_style(style: &str, width: Option<&str>, base: f32) -> Option<String> {
     if let Some(width) = width.filter(|_| !styled_width).and_then(|width| pixels(width, base)) {
         declarations.push(format!("width:{width}"));
         changed = true;
+        percent_width = true;
+    }
+    // A column's share of the table holds its padding too, as browsers lay it out.
+    if percent_width {
+        declarations.push("box-sizing:border-box".into());
     }
     changed.then(|| declarations.join(";"))
 }
@@ -507,12 +589,33 @@ fn fix_cell_percentages(document: &mut BaseDocument) -> bool {
     !changes.is_empty()
 }
 
-// Blitz keeps a cell's height fixed, but in HTML it is a minimum the row grows past.
+// Blitz skips the align attribute's centring of a table, which browsers do with auto margins.
+fn center_tables(document: &mut BaseDocument) {
+    let changes: Vec<(NodeId, String)> = document
+        .tree()
+        .iter()
+        .filter(|(_, node)| node.element_data().is_some_and(|element| element.name.local == local_name!("table")))
+        .filter(|(_, node)| {
+            node.attr(local_name!("align")).is_some_and(|align| align.trim().eq_ignore_ascii_case("center"))
+        })
+        .map(|(id, node)| {
+            (id, format!("margin-left:auto;margin-right:auto;{}", node.attr(local_name!("style")).unwrap_or_default()))
+        })
+        .collect();
+    let mut mutator = document.mutate();
+    for (id, style) in &changes {
+        mutator.set_attribute(*id, QualName::new(None, ns!(), local_name!("style")), style);
+    }
+}
+
+// Blitz keeps a cell's or table's height fixed, but in HTML it is a minimum the content grows past.
 fn fix_cell_heights(document: &mut BaseDocument) -> bool {
     let changes: Vec<(NodeId, String)> = document
         .tree()
         .iter()
-        .filter(|(_, node)| node.element_data().is_some_and(|element| matches!(&*element.name.local, "td" | "th")))
+        .filter(|(_, node)| {
+            node.element_data().is_some_and(|element| matches!(&*element.name.local, "td" | "th" | "table"))
+        })
         .filter_map(|(id, node)| {
             let height = match &node.primary_styles()?.get_position().height {
                 Size::LengthPercentage(length) => length.0.to_length()?.px(),
@@ -571,7 +674,7 @@ pub fn render(html: &str, options: &Options) -> Page {
         ..DocumentConfig::default()
     };
     // Keeps blitz from parsing XHTML as XML.
-    let mut document = HtmlDocument::from_html(&format!("<!---->{}", without_links(html)), config);
+    let mut document = HtmlDocument::from_html(&format!("<!---->{}", without_links(&with_generic_fonts(html))), config);
     if let (true, text) = depth_and_text(&document) {
         return render(&plain(&text, "Arial", color, background), options);
     }
@@ -579,6 +682,7 @@ pub fn render(html: &str, options: &Options) -> Page {
     let viewport = |zoom: f32, height: f32| {
         Viewport::new(width, (height * options.scale * zoom).ceil() as u32, options.scale * zoom, scheme)
     };
+    center_tables(&mut document);
     document.set_viewport(viewport(1., 600.));
     document.resolve(0.);
     let (deadline, mut loading) = (Instant::now() + FIRST_PAINT, None);
@@ -733,9 +837,18 @@ mod tests {
         assert_eq!(pixel(&page, 300, 430), [255, 255, 255, 255]);
         assert_eq!(
             cell_style("width:0.01%;padding:2% 10px", Some("50%"), 600.).as_deref(),
-            Some("width:0.06px;padding:12px 10px")
+            Some("width:0.06px;padding:12px 10px;box-sizing:border-box")
         );
         assert_eq!(cell_style("color:red", Some("120"), 600.), None);
+    }
+
+    #[test]
+    fn gives_font_lists_a_generic_family() {
+        let html = r#"<p style="font-family:Helvetica">a</p><style>p{font-family: 'Georgia' , Times;color:red} b{font-family:Arial, sans-serif} i{font-family:inherit}</style><td style='font-family:"Courier New"'>"#;
+        assert_eq!(
+            with_generic_fonts(html),
+            r#"<p style="font-family:Helvetica, sans-serif">a</p><style>p{font-family: 'Georgia' , Times, serif;color:red} b{font-family:Arial, sans-serif} i{font-family:inherit}</style><td style='font-family:"Courier New", monospace'>"#
+        );
     }
 
     fn serve(slow: Duration) -> (String, Arc<std::sync::atomic::AtomicUsize>) {
