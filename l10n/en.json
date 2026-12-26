@@ -3753,6 +3753,30 @@
     "description": "Mail toolbar button: forward the mail",
     "message": "Forward"
   },
+  "toolbar.icon_size": {
+    "description": "Toolbar menu: submenu choosing the toolbar icon size",
+    "message": "Icon size"
+  },
+  "toolbar.icon_size.default": {
+    "description": "Toolbar icon size: the icon theme's",
+    "message": "Default"
+  },
+  "toolbar.icon_size.huge": {
+    "description": "Toolbar icon size",
+    "message": "Huge (48×48)"
+  },
+  "toolbar.icon_size.large": {
+    "description": "Toolbar icon size",
+    "message": "Large (32×32)"
+  },
+  "toolbar.icon_size.medium": {
+    "description": "Toolbar icon size",
+    "message": "Medium (22×22)"
+  },
+  "toolbar.icon_size.small": {
+    "description": "Toolbar icon size",
+    "message": "Small (16×16)"
+  },
   "toolbar.import_contacts": {
     "description": "Contacts toolbar button",
     "message": "Import…"
@@ -3837,9 +3861,17 @@
     "description": "Toolbar right-click menu, macOS",
     "message": "Text only"
   },
+  "toolbar.style.text_under": {
+    "description": "Toolbar style: each button's name under its icon",
+    "message": "Text under icons"
+  },
   "toolbar.tasks": {
     "description": "Calendar toolbar button: show the task list",
     "message": "Tasks"
+  },
+  "toolbar.text_position": {
+    "description": "Toolbar menu: submenu choosing where button names go",
+    "message": "Text position"
   },
   "toolbar.today": {
     "description": "Calendar toolbar button: go to today",

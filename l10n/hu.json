@@ -2822,6 +2822,24 @@
   "toolbar.forward_mail": {
     "message": "Továbbítás"
   },
+  "toolbar.icon_size": {
+    "message": "Ikonméret"
+  },
+  "toolbar.icon_size.default": {
+    "message": "Alapértelmezett"
+  },
+  "toolbar.icon_size.huge": {
+    "message": "Óriási (48×48)"
+  },
+  "toolbar.icon_size.large": {
+    "message": "Nagy (32×32)"
+  },
+  "toolbar.icon_size.medium": {
+    "message": "Közepes (22×22)"
+  },
+  "toolbar.icon_size.small": {
+    "message": "Kicsi (16×16)"
+  },
   "toolbar.import_contacts": {
     "message": "Importálás…"
   },
@@ -2885,8 +2903,14 @@
   "toolbar.style.text": {
     "message": "Csak szöveg"
   },
+  "toolbar.style.text_under": {
+    "message": "Szöveg az ikonok alatt"
+  },
   "toolbar.tasks": {
     "message": "Feladatok"
+  },
+  "toolbar.text_position": {
+    "message": "Szöveg helyzete"
   },
   "toolbar.today": {
     "message": "Ma"

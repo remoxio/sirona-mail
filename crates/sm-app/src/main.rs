@@ -441,6 +441,7 @@ impl MailWindow {
         }
         TEXT_SCALE.store(settings.text_scale, std::sync::atomic::Ordering::Relaxed);
         restyle(settings.appearance, window, cx);
+        cx.set_global(Self::toolbar_layout(&settings));
         #[cfg(any(target_os = "linux", target_os = "freebsd"))]
         gpui_look::draw_toolkit_controls(window, cx);
         let password =
@@ -770,6 +771,7 @@ impl MailWindow {
     }
 
     pub fn change_settings(&mut self, window: &mut Window, cx: &mut Context<Self>, edit: impl FnOnce(&mut Settings)) {
+        let toolbar = Self::toolbar_layout(&self.settings);
         let (appearance, first_day, scale, language) = (
             self.settings.appearance,
             self.settings.first_day,
@@ -786,6 +788,11 @@ impl MailWindow {
             self.relabel(window, cx);
         }
         self.show_badge(cx);
+        if Self::toolbar_layout(&self.settings) != toolbar {
+            cx.set_global(Self::toolbar_layout(&self.settings));
+            #[cfg(any(target_os = "linux", target_os = "freebsd"))]
+            gpui_look::draw_toolkit_controls(window, cx);
+        }
         if self.settings.first_day != first_day {
             dates::set_first_day(self.settings.first_day);
             self.set_span(self.span, cx);

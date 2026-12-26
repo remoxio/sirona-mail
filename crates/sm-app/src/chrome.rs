@@ -285,8 +285,8 @@ impl MailWindow {
         bar.relative().gap_1().child(mark).children(items)
     }
 
-    // Labels beside the mail buttons when the window has room for them in this language.
-    fn roomy(&self, window: &Window, cx: &App) -> bool {
+    // Labels with the mail buttons when the window has room for them in this language.
+    fn roomy(&self, style: ToolbarStyle, window: &Window, cx: &App) -> bool {
         let keys = ["toolbar.delete", "toolbar.archive", "toolbar.move", "snooze.button", "toolbar.report_junk"];
         let keys = keys.iter().chain(&[
             "toolbar.reply",
@@ -295,43 +295,127 @@ impl MailWindow {
             "toolbar.read_unread",
             "toolbar.flag",
         ]);
-        let letters: usize = keys.map(|key| sm_core::l10n::tr(key).chars().count()).sum();
-        // A button as wide as the Qt style's tool button, where it draws them.
+        // Sized as the Qt style's tool button, where it draws them.
         let tool = cx.try_global::<gpui_kit::component::ToolkitControls>().and_then(|qt| qt.tool.as_ref());
-        let button = tool.map_or(34., |tool| f32::from(tool.icon + tool.inset * 2.) + 8.);
+        let (icon, inset) = tool.map_or((16., 9.), |tool| (f32::from(tool.icon), f32::from(tool.inset)));
         // shortcut: about 7 px a letter; the rest of the bar takes 360.
-        window.viewport_size().width >= px(letters as f32 * 7. + 10. * button + 360.)
+        let buttons: f32 = keys
+            .map(|key| sm_core::l10n::tr(key).chars().count() as f32 * 7.)
+            .map(|text| match style {
+                ToolbarStyle::TextUnder => text.max(icon),
+                _ => icon + 4. + text,
+            })
+            .map(|width| width + inset * 2. + 4.)
+            .sum();
+        window.viewport_size().width >= px(buttons + 360.)
     }
 
-    // The styles offered: none on GNOME, whose apps show icons alone.
+    fn kde() -> bool {
+        desktop_look::theme::on_desktop("KDE")
+    }
+
+    // The styles offered, in KDE's order there: none on GNOME, whose apps show icons alone.
     fn toolbar_styles() -> Vec<(ToolbarStyle, String)> {
-        if desktop_look::theme::on_desktop("GNOME") {
-            return Vec::new();
+        let label = |style| match style {
+            ToolbarStyle::Icons => sm_core::t!("toolbar.style.icons"),
+            ToolbarStyle::Text => sm_core::t!("toolbar.style.text"),
+            ToolbarStyle::IconsAndText => sm_core::t!("toolbar.style.icons_text"),
+            ToolbarStyle::TextUnder => sm_core::t!("toolbar.style.text_under"),
+        };
+        let styles = match () {
+            _ if desktop_look::theme::on_desktop("GNOME") => vec![],
+            _ if Self::kde() => {
+                vec![ToolbarStyle::Icons, ToolbarStyle::Text, ToolbarStyle::IconsAndText, ToolbarStyle::TextUnder]
+            }
+            _ if cfg!(target_os = "macos") => vec![ToolbarStyle::Icons, ToolbarStyle::IconsAndText, ToolbarStyle::Text],
+            _ => vec![ToolbarStyle::Icons, ToolbarStyle::IconsAndText],
+        };
+        styles.into_iter().map(|style| (style, label(style))).collect()
+    }
+
+    // KDE's choice for its apps' toolbars, from System Settings.
+    fn desktop_toolbar() -> ToolbarStyle {
+        let kde = Self::kde().then(|| desktop_look::desktop::kde_setting("Toolbar style", "ToolButtonStyle")).flatten();
+        match kde.as_deref() {
+            Some("NoText") => ToolbarStyle::Icons,
+            Some("TextOnly") => ToolbarStyle::Text,
+            Some("TextUnderIcon") => ToolbarStyle::TextUnder,
+            _ => ToolbarStyle::IconsAndText,
         }
-        let mut styles = vec![
-            (ToolbarStyle::Icons, sm_core::t!("toolbar.style.icons")),
-            (ToolbarStyle::IconsAndText, sm_core::t!("toolbar.style.icons_text")),
-        ];
-        if cfg!(target_os = "macos") {
-            styles.push((ToolbarStyle::Text, sm_core::t!("toolbar.style.text")));
-        }
-        styles
     }
 
     // One not offered here, as text alone set on macOS, shows as the default.
-    pub(crate) fn toolbar_style(&self) -> ToolbarStyle {
-        let style = self.settings.toolbar;
+    fn style_of(settings: &Settings) -> ToolbarStyle {
+        let style = settings.toolbar.unwrap_or_else(Self::desktop_toolbar);
         match Self::toolbar_styles().iter().any(|(offered, _)| *offered == style) {
             true => style,
             false => ToolbarStyle::default(),
         }
     }
 
+    pub(crate) fn toolbar_style(&self) -> ToolbarStyle {
+        Self::style_of(&self.settings)
+    }
+
+    // What Qt's tool buttons are drawn for.
+    pub(crate) fn toolbar_layout(settings: &Settings) -> gpui_look::ToolbarLayout {
+        let icon = settings.toolbar_icons.filter(|_| Self::kde());
+        gpui_look::ToolbarLayout { icon, under: Self::style_of(settings) == ToolbarStyle::TextUnder }
+    }
+
+    fn toolbar_menu(
+        menu: PopupMenu,
+        mail: WeakEntity<Self>,
+        window: &mut Window,
+        cx: &mut Context<PopupMenu>,
+    ) -> PopupMenu {
+        let settings = mail.upgrade().map(|this| this.read(cx).settings.clone()).unwrap_or_default();
+        let current = Self::style_of(&settings);
+        let set = |mail: &WeakEntity<Self>, change: Box<dyn Fn(&mut Settings)>| {
+            let mail = mail.clone();
+            move |_: &ClickEvent, window: &mut Window, cx: &mut App| {
+                let _ = mail.update(cx, |this, cx| this.change_settings(window, cx, |settings| change(settings)));
+            }
+        };
+        let styles = {
+            let mail = mail.clone();
+            move |menu: PopupMenu, _: &mut Window, _: &mut Context<PopupMenu>| {
+                Self::toolbar_styles().into_iter().fold(menu, |menu, (style, label)| {
+                    let click = set(&mail, Box::new(move |settings| settings.toolbar = Some(style)));
+                    menu.item(PopupMenuItem::new(label).checked(current == style).on_click(click))
+                })
+            }
+        };
+        if !Self::kde() {
+            return styles(menu, window, cx);
+        }
+        let icons = settings.toolbar_icons;
+        let sizes = move |menu: PopupMenu, _: &mut Window, _: &mut Context<PopupMenu>| {
+            let sizes = [
+                (None, sm_core::t!("toolbar.icon_size.default")),
+                (Some(16), sm_core::t!("toolbar.icon_size.small")),
+                (Some(22), sm_core::t!("toolbar.icon_size.medium")),
+                (Some(32), sm_core::t!("toolbar.icon_size.large")),
+                (Some(48), sm_core::t!("toolbar.icon_size.huge")),
+            ];
+            sizes.into_iter().fold(menu, |menu, (size, label)| {
+                let click = set(&mail, Box::new(move |settings| settings.toolbar_icons = size));
+                menu.item(PopupMenuItem::new(label).checked(icons == size).on_click(click))
+            })
+        };
+        menu.submenu(sm_core::t!("toolbar.text_position"), window, cx, styles).submenu(
+            sm_core::t!("toolbar.icon_size"),
+            window,
+            cx,
+            sizes,
+        )
+    }
+
     pub(crate) fn toolbar(&self, window: &Window, cx: &mut Context<Self>) -> impl IntoElement {
         let style = self.toolbar_style();
         let roomy = match style {
             ToolbarStyle::Icons => false,
-            ToolbarStyle::IconsAndText => self.roomy(window, cx),
+            ToolbarStyle::IconsAndText | ToolbarStyle::TextUnder => self.roomy(style, window, cx),
             ToolbarStyle::Text => true,
         };
         let icons = style != ToolbarStyle::Text;
@@ -344,17 +428,9 @@ impl MailWindow {
         let divider = || div().w_px().h(px(20.)).mx_1().bg(border);
         let junk = self.targets().and_then(|(folder, _)| self.role_of(&folder)) == Some(FolderRole::Junk);
         let mail = cx.weak_entity();
-        let bar = h_flex().id("toolbar").h(px(44.)).px_2().gap_1().bg(fill).border_b_1().border_color(border);
-        let bar = bar.context_menu(move |menu, _, cx| {
-            let current = mail.upgrade().map(|this| this.read(cx).toolbar_style());
-            Self::toolbar_styles().into_iter().fold(menu, |menu, (style, label)| {
-                let mail = mail.clone();
-                menu.item(PopupMenuItem::new(label).checked(current == Some(style)).on_click(move |_, window, cx| {
-                    let _ = mail
-                        .update(cx, |this, cx| this.change_settings(window, cx, |settings| settings.toolbar = style));
-                }))
-            })
-        });
+        let bar =
+            h_flex().id("toolbar").min_h(px(44.)).py(px(3.)).px_2().gap_1().bg(fill).border_b_1().border_color(border);
+        let bar = bar.context_menu(move |menu, window, cx| Self::toolbar_menu(menu, mail.clone(), window, cx));
         let bar = bar.child(
             Button::new("folder-pane")
                 .ghost()

@@ -74,7 +74,7 @@ pub enum Appearance {
     Dark,
 }
 
-// What the mail toolbar's buttons show; text alone only on macOS, as Finder's.
+// What the mail toolbar's buttons show: text alone on macOS and KDE, under the icons on KDE.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum ToolbarStyle {
@@ -83,6 +83,7 @@ pub enum ToolbarStyle {
     #[default]
     IconsAndText,
     Text,
+    TextUnder,
 }
 
 // Room around each mail in the list.
@@ -130,7 +131,10 @@ pub struct Settings {
     pub check_updates: bool,
     // The Inboxes' unread count on the taskbar or dock icon.
     pub unread_badge: bool,
-    pub toolbar: ToolbarStyle,
+    // The desktop's when none.
+    pub toolbar: Option<ToolbarStyle>,
+    // Toolbar icons in px, KDE's; the icon theme's when none.
+    pub toolbar_icons: Option<u32>,
     // Its hours shown beside the local ones in the calendar.
     pub second_zone: Option<String>,
     // A language tag; the system's when none.
@@ -161,7 +165,8 @@ impl Default for Settings {
             density: Density::Normal,
             check_updates: true,
             unread_badge: true,
-            toolbar: ToolbarStyle::IconsAndText,
+            toolbar: None,
+            toolbar_icons: None,
             second_zone: None,
             language: None,
             directory: None,
