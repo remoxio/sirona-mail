@@ -15,6 +15,7 @@ use blitz_traits::net::{Bytes, NetHandler, NetProvider, Request, Url};
 use blitz_traits::shell::{ColorScheme, Viewport};
 use parley::PositionedLayoutItem;
 use sha2::{Digest, Sha256};
+use style::computed_values::border_collapse::T as BorderCollapse;
 use style::values::computed::Size;
 
 const MAX_HEIGHT: f32 = 30_000.;
@@ -608,6 +609,115 @@ fn center_tables(document: &mut BaseDocument) {
     }
 }
 
+// A row's `border-top`/`border-bottom` shorthands as inset shadows for its cells.
+// shortcut: shorthands only, side borders and longhands on rows are rare in mail.
+fn row_shadow(style: &str) -> Option<String> {
+    let shadows: Vec<String> = style
+        .split(';')
+        .filter_map(|declaration| {
+            let (name, value) = declaration.split_once(':')?;
+            let sign = match name.trim().to_ascii_lowercase().as_str() {
+                "border-top" => "",
+                "border-bottom" => "-",
+                _ => return None,
+            };
+            let (mut width, mut color, mut depth) = ("1px", Vec::new(), 0);
+            for part in value.split_whitespace() {
+                // Inside rgb(…) and the like every part is the colour's.
+                let inside = depth > 0;
+                depth += part.matches('(').count() as i32 - part.matches(')').count() as i32;
+                if inside || depth > 0 {
+                    color.push(part);
+                    continue;
+                }
+                match part.to_ascii_lowercase().as_str() {
+                    "none" | "hidden" => return None,
+                    "solid" | "dashed" | "dotted" | "double" | "groove" | "ridge" | "inset" | "outset" => {}
+                    "thin" => width = "1px",
+                    "medium" => width = "3px",
+                    "thick" => width = "5px",
+                    _ if part.starts_with(|c: char| c.is_ascii_digit() || c == '.') => width = part,
+                    _ => color.push(part),
+                }
+            }
+            let color = if color.is_empty() { "currentcolor".to_string() } else { color.join(" ") };
+            Some(format!("inset 0 {sign}{width} 0 {color}"))
+        })
+        .collect();
+    (!shadows.is_empty()).then(|| shadows.join(","))
+}
+
+// Blitz skips a row's borders, which collapsed tables draw. Cell borders would turn into
+// Blitz's uniform gutters between all rows, so they are painted as shadows instead.
+fn row_borders(document: &mut BaseDocument) -> bool {
+    let mut changes: Vec<(NodeId, String)> = Vec::new();
+    for (_, row) in document.tree().iter() {
+        if !row.element_data().is_some_and(|element| element.name.local == local_name!("tr")) {
+            continue;
+        }
+        let collapsed = row
+            .primary_styles()
+            .is_some_and(|style| style.get_inherited_table().border_collapse == BorderCollapse::Collapse);
+        let Some(shadow) = row_shadow(row.attr(local_name!("style")).unwrap_or_default()).filter(|_| collapsed) else {
+            continue;
+        };
+        for &cell in &row.children {
+            let Some(node) = document.get_node(cell) else { continue };
+            if node.element_data().is_some_and(|element| matches!(&*element.name.local, "td" | "th")) {
+                let style = node.attr(local_name!("style")).unwrap_or_default();
+                changes.push((cell, format!("{style};box-shadow:{shadow}")));
+            }
+        }
+    }
+    let mut mutator = document.mutate();
+    for (id, style) in &changes {
+        mutator.set_attribute(*id, QualName::new(None, ns!(), local_name!("style")), style);
+    }
+    !changes.is_empty()
+}
+
+// Blitz holds a cell to its pixel width, browsers shrink an auto-width table to fit its container.
+fn fit_wide_cells(document: &mut BaseDocument) -> bool {
+    // The width the cell's table may take; none when the table's own width is set, as browsers keep that.
+    let room = |document: &BaseDocument, cell: &Node| {
+        let (mut node, mut own_table) = (cell, true);
+        loop {
+            node = document.get_node(node.parent?)?;
+            let element = node.element_data()?;
+            if own_table && element.name.local == local_name!("table") {
+                own_table = false;
+                if !node.primary_styles()?.get_position().width.is_auto() {
+                    return None;
+                }
+            }
+            if !matches!(&*element.name.local, "table" | "tbody" | "thead" | "tfoot" | "tr" | "td" | "th") {
+                return Some(node.final_layout().content_box_width());
+            }
+        }
+    };
+    let changes: Vec<(NodeId, String)> = document
+        .tree()
+        .iter()
+        .filter(|(_, node)| node.element_data().is_some_and(|element| matches!(&*element.name.local, "td" | "th")))
+        .filter_map(|(id, node)| {
+            let width = match &node.primary_styles()?.get_position().width {
+                Size::LengthPercentage(length) => length.0.to_length()?.px(),
+                _ => return None,
+            };
+            let room = room(document, node).filter(|room| *room > 0.)?;
+            (width > room + 1.).then(|| {
+                let style = node.attr(local_name!("style")).unwrap_or_default();
+                (id, format!("{style};width:{room}px !important;box-sizing:border-box"))
+            })
+        })
+        .collect();
+    let mut mutator = document.mutate();
+    for (id, style) in &changes {
+        mutator.set_attribute(*id, QualName::new(None, ns!(), local_name!("style")), style);
+    }
+    !changes.is_empty()
+}
+
 // Blitz keeps a cell's or table's height fixed, but in HTML it is a minimum the content grows past.
 fn fix_cell_heights(document: &mut BaseDocument) -> bool {
     let changes: Vec<(NodeId, String)> = document
@@ -692,6 +802,9 @@ pub fn render(html: &str, options: &Options) -> Page {
             break;
         }
         loading = loading.or(fetch_all(pending, deadline));
+        document.resolve(0.);
+    }
+    if row_borders(&mut document) | fit_wide_cells(&mut document) {
         document.resolve(0.);
     }
     let natural = natural_width(&document);
@@ -840,6 +953,27 @@ mod tests {
             Some("width:0.06px;padding:12px 10px;box-sizing:border-box")
         );
         assert_eq!(cell_style("color:red", Some("120"), 600.), None);
+    }
+
+    #[test]
+    fn fits_a_wide_cell_into_its_container() {
+        let html = r#"<body style="margin:0"><div style="width:200px"><table cellspacing="0" cellpadding="0">
+            <tr><td width="800" style="background:#00f;height:10px"></td></tr></table></div>
+            <table width="300" cellspacing="0" cellpadding="0"><tr><td width="300" style="background:#f00;height:10px"></td></tr></table></body>"#;
+        let page = render(html, &Options { width: 400., scale: 1., dark: false, remote: false });
+        assert_eq!(pixel(&page, 100, 5), [0, 0, 255, 255]);
+        assert_eq!(pixel(&page, 300, 5), [255, 255, 255, 255], "the auto table shrinks to its 200px container");
+        assert_eq!(pixel(&page, 250, 15), [255, 0, 0, 255], "a table with its own width keeps it");
+    }
+
+    #[test]
+    fn turns_row_borders_into_shadows() {
+        assert_eq!(row_shadow("border-top:solid 1px #e5e5e5;").as_deref(), Some("inset 0 1px 0 #e5e5e5"));
+        assert_eq!(
+            row_shadow("color:red; border-bottom: 2px dashed rgb(1, 2, 3); border-top:thin solid").as_deref(),
+            Some("inset 0 -2px 0 rgb(1, 2, 3),inset 0 1px 0 currentcolor")
+        );
+        assert_eq!(row_shadow("border-top:none; border-left:1px solid red"), None);
     }
 
     #[test]
