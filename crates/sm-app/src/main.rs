@@ -389,6 +389,9 @@ fn restyle(appearance: Appearance, window: &mut Window, cx: &mut App) {
         kit.title_bar = color(palette.bar);
     });
     cx.refresh_windows();
+    // Qt draws its controls for the look now.
+    #[cfg(any(target_os = "linux", target_os = "freebsd"))]
+    gpui_look::draw_toolkit_controls(window, cx);
 }
 
 // Shows only when loading takes a while: a quick load goes straight to the content.
@@ -440,10 +443,8 @@ impl MailWindow {
             Opened::Open => {}
         }
         TEXT_SCALE.store(settings.text_scale, std::sync::atomic::Ordering::Relaxed);
-        restyle(settings.appearance, window, cx);
         cx.set_global(Self::toolbar_layout(&settings));
-        #[cfg(any(target_os = "linux", target_os = "freebsd"))]
-        gpui_look::draw_toolkit_controls(window, cx);
+        restyle(settings.appearance, window, cx);
         let password =
             cx.new(|cx| InputState::new(window, cx).masked(true).placeholder(t!("app.password.placeholder")));
         let search = VIEWS.map(|(view, ..)| cx.new(|cx| InputState::new(window, cx).placeholder(search_hint(view))));

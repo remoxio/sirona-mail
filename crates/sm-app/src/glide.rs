@@ -52,7 +52,11 @@ impl Glide {
     // Goes inside an item to measure it.
     pub fn slot(self: &Rc<Self>, key: usize) -> impl IntoElement {
         let this = self.clone();
-        canvas(move |bounds, _, _| this.slots.borrow_mut().push((key, bounds)), |_, _, _, _| {}).absolute().size_full()
+        canvas(move |bounds, _, _| this.slots.borrow_mut().push((key, bounds)), |_, _, _, _| {})
+            .absolute()
+            .top_0()
+            .left_0()
+            .size_full()
     }
 
     // Goes first in the items' parent, so it paints under them.

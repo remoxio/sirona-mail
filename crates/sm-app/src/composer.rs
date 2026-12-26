@@ -317,8 +317,6 @@ impl Composer {
         cx: &mut Context<Self>,
     ) -> Self {
         crate::restyle(appearance, window, cx);
-        #[cfg(any(target_os = "linux", target_os = "freebsd"))]
-        gpui_look::draw_toolkit_controls(window, cx);
         let recipients = FIELDS.map(|_| cx.new(|cx| InputState::new(window, cx)));
         let speller = cx.global::<crate::spelling::Speller>().clone();
         let subject = cx.new(|cx| InputState::new(window, cx).spell_checker(speller.clone()));
