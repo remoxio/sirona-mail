@@ -231,57 +231,73 @@ impl MailWindow {
                         .child(h_flex().px_1().gap_1p5().child(Icon::new(*icon).small()).child(title.clone()))
                 }))
         };
-        // KDE: the kit's tabs, which the user's Qt style draws (gpui-helper's desktop-look-qt).
-        if style == Some(ControlStyle::Breeze) {
-            return bar.py_0().pt_1().justify_center().child(kit_tabs(TabBar::new("views").large()));
-        }
-        let Some(style) = style else {
+        if style.is_none() {
             // macOS and the rest: a compact segmented control.
             return bar.justify_center().child(kit_tabs(TabBar::new("views").segmented()));
-        };
+        }
+        // Breeze, Fluent and libadwaita switch views with a flat strip and an accent line under the open one.
+        let muted = theme.muted_foreground;
+        let (badge_fill, badge_text) = (theme.primary, theme.primary_foreground);
+        let account = self.selected.0;
+        let unread: u32 = self.accounts[account]
+            .folders
+            .iter()
+            .filter(|folder| folder.role == Some(FolderRole::Inbox))
+            .map(|folder| folder.unread)
+            .sum();
+        let now = chrono::Local::now();
+        let midnight = (now.date_naive() + chrono::Days::new(1))
+            .and_hms_opt(0, 0, 0)
+            .and_then(|t| t.and_local_timezone(chrono::Local).earliest());
+        let (now, midnight) = (now.timestamp(), midnight.map_or(i64::MAX, |t| t.timestamp()));
+        let today = self
+            .events
+            .iter()
+            .filter(|((at, ..), _)| *at == account)
+            .flat_map(|(_, events)| events)
+            .any(|event| !event.all_day && event.end > now && event.start < midnight);
         let items = views.into_iter().map(|(view, icon, title)| {
             let on = view == self.view;
-            let label = h_flex().gap_1p5().child(Icon::new(icon).small()).child(title);
-            let item = div()
+            let badge = match view {
+                View::Mail if unread > 0 => Some(
+                    div()
+                        .px(px(6.))
+                        .rounded_full()
+                        .bg(badge_fill)
+                        .text_color(badge_text)
+                        .text_xs()
+                        .font_semibold()
+                        .child(if unread > 999 { "999+".to_string() } else { unread.to_string() })
+                        .into_any_element(),
+                ),
+                View::Calendar if today => Some(div().size(px(6.)).rounded_full().bg(badge_fill).into_any_element()),
+                _ => None,
+            };
+            let label = h_flex().gap_2().child(Icon::new(icon).size(px(16.))).child(div().child(title)).children(badge);
+            div()
                 .id(("view", view as usize))
                 .relative()
-                .h(px(34.))
+                .h(px(38.))
                 .px_3()
                 .flex()
                 .items_center()
-                .text_color(text)
+                .font_medium()
+                .text_color(if on { text } else { muted })
                 .cursor_pointer()
                 .child(self.tab_glide.slot(view as usize))
-                .on_click(cx.listener(move |this, _, _, cx| this.show(view, cx)));
-            match style {
-                // Windows 11: a recessed fill and a short accent bar under the label.
-                ControlStyle::Fluent => item
-                    .rounded(px(4.))
-                    .when(on, |item| item.bg(text.opacity(0.06)).font_semibold())
-                    .when(!on, |item| item.hover(|item| item.bg(text.opacity(0.04))))
-                    .child(label),
-                // libadwaita's view switcher: rounded, the open one shaded.
-                _ => item
-                    .rounded(px(8.))
-                    .when(on, |item| item.font_semibold())
-                    .when(!on, |item| item.hover(|item| item.bg(text.opacity(0.05))))
-                    .child(label),
-            }
+                .when(!on, |item| item.hover(|item| item.text_color(text).bg(text.opacity(0.04))))
+                .rounded_t(px(6.))
+                .child(label)
+                .on_click(cx.listener(move |this, _, _, cx| this.show(view, cx)))
         });
-        let fluent = style == ControlStyle::Fluent;
-        // Windows 11 slides a short accent bar under the label; libadwaita slides the shade.
+        // The line slides from the last view's label to the new one's.
         let mark = self.tab_glide.mark(Some(self.view as usize), cx, move |tab, window| {
-            let quad = match fluent {
-                true => fill(
-                    Bounds::new(point(tab.center().x - px(8.), tab.bottom() - px(5.)), size(px(16.), px(3.))),
-                    accent,
-                )
-                .corner_radii(px(1.5)),
-                false => fill(tab, text.opacity(0.1)).corner_radii(px(8.)),
-            };
-            window.paint_quad(quad);
+            let width = (tab.size.width - px(24.)).max(px(16.));
+            let line = Bounds::new(point(tab.center().x - width / 2., tab.bottom() - px(3.)), size(width, px(3.)));
+            window.paint_quad(fill(line, accent).corner_radii(px(1.5)));
         });
-        let bar = if fluent { bar.justify_start() } else { bar.justify_center() };
+        let bar = bar.py_0();
+        let bar = if style == Some(ControlStyle::Fluent) { bar.justify_start() } else { bar.justify_center() };
         bar.relative().gap_1().child(mark).children(items)
     }
 
