@@ -298,15 +298,8 @@ impl MailWindow {
                 .into_iter()
                 .find(|motion| group.iter().all(|row| row.2 == *motion))
                 .unwrap_or(Motion::Stays);
-            // Groups, not rows, are ruled off.
-            let heading = div()
-                .px_4()
-                .pt_3()
-                .pb_1()
-                .when(!keys.is_empty(), |heading| heading.border_t_1().border_color(border))
-                .text_xs()
-                .text_color(muted)
-                .child(name.clone());
+            // Every row is ruled off, the heading takes the line above from the row before it.
+            let heading = div().px_4().pt_3().pb_1().text_xs().text_color(muted).child(name.clone());
             keys.push(format!("group-{name}"));
             list = list.child(place(format!("group-{name}"), motion, heading.into_any_element()));
             for ((_, time), message, motion) in group {
@@ -445,13 +438,13 @@ impl MailWindow {
 
     // Rows of other folders or accounts under date headings, each opening in a tab.
     pub(crate) fn elsewhere_list(&self, rows: &[(usize, &str, &MessageSummary)], cx: &mut Context<Self>) -> AnyElement {
-        let (muted, border) = (cx.theme().muted_foreground, cx.theme().border);
+        let muted = cx.theme().muted_foreground;
         let now = chrono::Local::now();
         let group = |message: &MessageSummary| dates::group_and_time(message.date, now).0;
         let mut list = v_flex();
-        for (at, rows) in rows.chunk_by(|a, b| group(a.2) == group(b.2)).enumerate() {
-            let heading = div().px_4().pt_3().pb_1().text_xs().text_color(muted).child(group_label(group(rows[0].2)));
-            list = list.child(heading.when(at > 0, |heading| heading.border_t_1().border_color(border)));
+        for rows in rows.chunk_by(|a, b| group(a.2) == group(b.2)) {
+            list =
+                list.child(div().px_4().pt_3().pb_1().text_xs().text_color(muted).child(group_label(group(rows[0].2))));
             for &(account, folder, message) in rows {
                 let time = dates::group_and_time(message.date, now).1;
                 let kind = Row::Elsewhere { account, folder, member: false };
@@ -471,8 +464,8 @@ impl MailWindow {
         cx: &mut Context<Self>,
     ) -> AnyElement {
         let theme = cx.theme();
-        let (muted, unread, active, hover) =
-            (theme.muted_foreground, theme.primary, theme.list_active, theme.list_hover);
+        let (muted, unread, active, hover, border) =
+            (theme.muted_foreground, theme.primary, theme.list_active, theme.list_hover, theme.border);
         let (folder, elsewhere) = match kind {
             Row::Elsewhere { account, folder, .. } => (folder.to_string(), Some(account)),
             _ => (self.current().map(|folder| folder.id.clone()).unwrap_or_default(), None),
@@ -575,6 +568,8 @@ impl MailWindow {
                 sm_engine::Density::Roomy => 14.,
             }))
             .gap(px(if self.settings.density == sm_engine::Density::Compact { 1. } else { 3. }))
+            .border_b_1()
+            .border_color(border)
             .cursor_pointer()
             .map(|item| if selected { item.bg(active) } else { item.hover(|style| style.bg(hover)) })
             .when(unread_row, |item| item.child(dot))
