@@ -237,43 +237,9 @@ impl MailWindow {
         }
         // Breeze, Fluent and libadwaita switch views with a flat strip and an accent line under the open one.
         let muted = theme.muted_foreground;
-        let (badge_fill, badge_text) = (theme.primary, theme.primary_foreground);
-        let account = self.selected.0;
-        let unread: u32 = self.accounts[account]
-            .folders
-            .iter()
-            .filter(|folder| folder.role == Some(FolderRole::Inbox))
-            .map(|folder| folder.unread)
-            .sum();
-        let now = chrono::Local::now();
-        let midnight = (now.date_naive() + chrono::Days::new(1))
-            .and_hms_opt(0, 0, 0)
-            .and_then(|t| t.and_local_timezone(chrono::Local).earliest());
-        let (now, midnight) = (now.timestamp(), midnight.map_or(i64::MAX, |t| t.timestamp()));
-        let today = self
-            .events
-            .iter()
-            .filter(|((at, ..), _)| *at == account)
-            .flat_map(|(_, events)| events)
-            .any(|event| !event.all_day && event.end > now && event.start < midnight);
         let items = views.into_iter().map(|(view, icon, title)| {
             let on = view == self.view;
-            let badge = match view {
-                View::Mail if unread > 0 => Some(
-                    div()
-                        .px(px(6.))
-                        .rounded_full()
-                        .bg(badge_fill)
-                        .text_color(badge_text)
-                        .text_xs()
-                        .font_semibold()
-                        .child(if unread > 999 { "999+".to_string() } else { unread.to_string() })
-                        .into_any_element(),
-                ),
-                View::Calendar if today => Some(div().size(px(6.)).rounded_full().bg(badge_fill).into_any_element()),
-                _ => None,
-            };
-            let label = h_flex().gap_2().child(Icon::new(icon).size(px(16.))).child(div().child(title)).children(badge);
+            let label = h_flex().gap_2().child(Icon::new(icon).size(px(16.))).child(title);
             div()
                 .id(("view", view as usize))
                 .relative()
