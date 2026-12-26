@@ -396,14 +396,16 @@ impl MailWindow {
             .relative()
             .flex_1()
             .min_h_0()
-            .w_full()
+            // Over the pane's padding, so the scrollbar sits at the edge as in the list.
+            .mr(px(-16.))
+            .mb(px(-16.))
             .key_context("Message")
             .track_focus(&self.reading)
             .on_action(cx.listener(Self::copy))
             .on_action(cx.listener(Self::select_all))
             // Fill the whole area, not just the mail's height.
             .when(light, |area| area.bg(white()))
-            .child(measure.absolute().size_full())
+            .child(measure.absolute().top_0().left_0().bottom_0().right(px(16.)))
             .child(self.smooth_scroll(v_flex().children(banner).child(content), cx))
             // Spark Commander's viewer menu.
             .context_menu(move |menu, _, cx| {
