@@ -282,6 +282,21 @@ impl SettingsDialog {
                 this.draft.unread_badge = *checked;
                 cx.notify();
             }));
+        let tray = Checkbox::new("tray").label(t!("settings.tray.show")).checked(self.draft.tray).on_click(
+            cx.listener(|this, checked: &bool, _, cx| {
+                this.draft.tray = *checked;
+                cx.notify();
+            }),
+        );
+        let autostart = Checkbox::new("autostart")
+            .label(t!("settings.autostart"))
+            .checked(self.draft.autostart)
+            .on_click(cx.listener(|this, checked: &bool, _, cx| {
+                this.draft.autostart = *checked;
+                cx.notify();
+            }));
+        let badge =
+            v_flex().gap_2().child(badge).when(cfg!(target_os = "linux"), |group| group.child(tray).child(autostart));
         let languages = sm_core::l10n::languages();
         let chosen =
             self.draft.language.as_ref().and_then(|tag| languages.iter().position(|language| language.tag == *tag));

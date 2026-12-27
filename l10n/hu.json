@@ -2429,6 +2429,12 @@
   "settings.apply": {
     "message": "Alkalmaz"
   },
+  "settings.autostart": {
+    "message": "Indítás a rendszerrel"
+  },
+  "settings.autostart.failed": {
+    "message": "Az automatikus indítás nem állítható be: {reason}"
+  },
   "settings.badge": {
     "message": "Alkalmazásikon"
   },
@@ -2617,6 +2623,9 @@
   },
   "settings.title": {
     "message": "Beállítások"
+  },
+  "settings.tray.show": {
+    "message": "Ikon a tálca értesítési területén"
   },
   "settings.undo_send": {
     "message": "Küldés visszavonása"
@@ -2917,6 +2926,21 @@
   },
   "toolbar.today": {
     "message": "Ma"
+  },
+  "tray.new_mail": {
+    "message": "Új levél"
+  },
+  "tray.no_unread": {
+    "message": "Nincs olvasatlan levél"
+  },
+  "tray.open": {
+    "message": "Sirona Mail megnyitása"
+  },
+  "tray.quit": {
+    "message": "Kilépés"
+  },
+  "tray.unread": {
+    "message": "{count} olvasatlan"
   },
   "unsubscribe.button": {
     "message": "Leiratkozás"

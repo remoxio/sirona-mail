@@ -131,6 +131,10 @@ pub struct Settings {
     pub check_updates: bool,
     // The Inboxes' unread count on the taskbar or dock icon.
     pub unread_badge: bool,
+    // An icon in the system tray.
+    pub tray: bool,
+    // Starts at sign-in, by the desktop's autostart entry.
+    pub autostart: bool,
     // The desktop's when none.
     pub toolbar: Option<ToolbarStyle>,
     // Toolbar icons in px, KDE's; the icon theme's when none.
@@ -165,6 +169,8 @@ impl Default for Settings {
             density: Density::Normal,
             check_updates: true,
             unread_badge: true,
+            tray: false,
+            autostart: false,
             toolbar: None,
             toolbar_icons: None,
             second_zone: None,

@@ -3229,6 +3229,14 @@
     "description": "Button",
     "message": "Apply"
   },
+  "settings.autostart": {
+    "description": "Settings › Appearance › App icon",
+    "message": "Start with the system"
+  },
+  "settings.autostart.failed": {
+    "description": "Error; {reason} is the system's",
+    "message": "Starting with the system could not be set: {reason}"
+  },
   "settings.badge": {
     "description": "Settings group title",
     "message": "App icon"
@@ -3480,6 +3488,10 @@
   "settings.title": {
     "description": "Title of the settings window",
     "message": "Settings"
+  },
+  "settings.tray.show": {
+    "description": "Settings › Appearance › App icon",
+    "message": "Show an icon in the system tray"
   },
   "settings.undo_send": {
     "description": "Settings group",
@@ -3880,6 +3892,26 @@
   "toolbar.today": {
     "description": "Calendar toolbar button: go to today",
     "message": "Today"
+  },
+  "tray.new_mail": {
+    "description": "Tray icon menu",
+    "message": "New mail"
+  },
+  "tray.no_unread": {
+    "description": "Tray icon tooltip",
+    "message": "No unread mail"
+  },
+  "tray.open": {
+    "description": "Tray icon menu",
+    "message": "Open Sirona Mail"
+  },
+  "tray.quit": {
+    "description": "Tray icon menu",
+    "message": "Quit"
+  },
+  "tray.unread": {
+    "description": "Tray icon tooltip; {count} is a number",
+    "message": "{count} unread"
   },
   "unsubscribe.button": {
     "description": "Button",

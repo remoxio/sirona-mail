@@ -53,6 +53,7 @@ mod spelling;
 mod task_dialog;
 mod tasks_view;
 mod time_dialog;
+mod tray;
 mod unsubscribe;
 mod updates;
 mod window_place;
@@ -772,8 +773,16 @@ impl MailWindow {
     }
 
     fn show_badge(&self, cx: &App) {
-        let count = if self.settings.unread_badge { badge::unread(&self.accounts) } else { 0 };
-        cx.global::<badge::Badge>().show(count);
+        let unread = badge::unread(&self.accounts);
+        cx.global::<badge::Badge>().show(if self.settings.unread_badge { unread } else { 0 });
+        cx.global::<tray::Tray>().show(Self::tray_tip(unread));
+    }
+
+    fn tray_tip(unread: u32) -> String {
+        match unread {
+            0 => t!("tray.no_unread"),
+            count => t!("tray.unread", count = count),
+        }
     }
 
     pub fn change_settings(&mut self, window: &mut Window, cx: &mut Context<Self>, edit: impl FnOnce(&mut Settings)) {
@@ -784,7 +793,24 @@ impl MailWindow {
             self.settings.text_scale,
             self.settings.language.clone(),
         );
+        let (tray, autostart) = (self.settings.tray, self.settings.autostart);
         edit(&mut self.settings);
+        if self.settings.tray != tray {
+            let tip = Self::tray_tip(badge::unread(&self.accounts));
+            cx.global_mut::<tray::Tray>().set(self.settings.tray, tip);
+        }
+        if self.settings.autostart != autostart {
+            let set = match (dirs::config_dir(), std::env::current_exe()) {
+                (Some(config), Ok(exe)) => {
+                    sm_core::autostart::set(&config.join("autostart"), &exe, self.settings.autostart)
+                }
+                (_, Err(error)) => Err(error),
+                (None, _) => Err(std::io::Error::other("no config folder")),
+            };
+            if let Err(error) = set {
+                window.push_notification(Notification::error(t!("settings.autostart.failed", reason = error)), cx);
+            }
+        }
         TEXT_SCALE.store(self.settings.text_scale, std::sync::atomic::Ordering::Relaxed);
         if self.settings.appearance != appearance || self.settings.text_scale != scale {
             restyle(self.settings.appearance, window, cx);
@@ -1370,6 +1396,8 @@ fn main() {
         gpui_kit::init(cx);
         cx.set_global(spelling::Speller::start(words));
         cx.set_global(badge::Badge::start());
+        let (tray, tray_acts) = tray::Tray::new();
+        cx.set_global(tray);
         let icon = include_bytes!("../../../assets/icons/sirona-mail-64.png");
         cx.set_global(gpui_kit::component::AlertIcon(ImageSource::Image(Arc::new(Image::from_bytes(
             ImageFormat::Png,
@@ -1451,6 +1479,11 @@ fn main() {
         if let Some(link) = link {
             let _ = window.update(cx, |_, window, cx| main.update(cx, |mail, cx| mail.open_link(&link, window, cx)));
         }
+        let shown = main.read(cx).settings.tray.then(|| MailWindow::tray_tip(badge::unread(&main.read(cx).accounts)));
+        if let Some(tip) = shown {
+            cx.global_mut::<tray::Tray>().set(true, tip);
+        }
+        tray::listen(tray_acts, window, main.downgrade(), cx);
         if let Some(door) = door {
             mailto::listen(door, window, main.downgrade(), cx);
         }
