@@ -33,6 +33,7 @@ mod invitation;
 mod list_changes;
 mod mail_actions;
 mod mailto;
+mod menus;
 mod message_tabs;
 mod message_window;
 mod mock;
@@ -207,6 +208,7 @@ struct MailWindow {
     // The task list shown; the first when none.
     task_list: Option<String>,
     new_task: Entity<InputState>,
+    menu_bar: Entity<gpui_kit::component::menu::AppMenuBar>,
     notes: HashMap<usize, Result<Vec<sm_core::Note>, String>>,
     // The note open: its id, empty for a new one.
     note: Option<String>,
@@ -497,6 +499,7 @@ impl MailWindow {
             ));
         }
         let focus = cx.focus_handle();
+        let menu_bar = menus::menu_bar(cx.weak_entity(), focus.clone(), cx);
         window.focus(&focus, cx);
         let grid = ScrollHandle::new();
         grid.set_offset(point(px(0.), px(-7.5 * calendar_view::HOUR)));
@@ -602,6 +605,7 @@ impl MailWindow {
             tasks: HashMap::new(),
             task_list: None,
             new_task,
+            menu_bar,
             notes: HashMap::new(),
             note: None,
             note_editor,
@@ -1210,6 +1214,10 @@ impl Render for MailWindow {
     fn render(&mut self, window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
         self.sync_html(window, cx);
         self.step_scroll(window);
+        #[cfg(target_os = "macos")]
+        if window.is_window_active() {
+            menus::show(self, cx);
+        }
         v_flex()
             .size_full()
             .bg(cx.theme().background)
@@ -1240,6 +1248,7 @@ impl Render for MailWindow {
             .on_action(cx.listener(|this, _: &AddAccount, window, cx| this.edit_account(None, window, cx)))
             .on_action(cx.listener(|this, _: &EditRules, window, cx| this.edit_rules(this.selected.0, window, cx)))
             .on_action(cx.listener(|_, _: &AboutApp, window, cx| about_dialog::open(window, cx)))
+            .on_action(cx.listener(|this, menus::Run(command): &menus::Run, window, cx| this.run(*command, window, cx)))
             .on_action(cx.listener(|_, _: &ShowShortcuts, window, cx| shortcuts_dialog::open(window, cx)))
             .when(self.view == View::Mail, |this| {
                 this.on_action(cx.listener(|this, _: &DeleteMail, window, cx| this.act(Act::Delete, window, cx)))
@@ -1256,6 +1265,15 @@ impl Render for MailWindow {
                     .on_action(cx.listener(|this, _: &PreviousTab, _, cx| this.step_tab(false, cx)))
             })
             .when(matches!(window.window_decorations(), Decorations::Client { .. }), |this| this.child(TitleBar::new()))
+            .when(self.settings.menu_bar && !cfg!(target_os = "macos"), |this| {
+                let bar = self.menu_bar.clone();
+                this.on_key_down(move |event, window, cx| {
+                    if bar.update(cx, |bar, cx| bar.open_by_key(&event.keystroke, window, cx)) {
+                        cx.stop_propagation();
+                    }
+                })
+                .child(div().px_1().border_t_1().border_color(cx.theme().border).child(self.menu_bar.clone()))
+            })
             .child(
                 // A line under the title bar, wall to wall; the accounts over their modules.
                 v_flex()
@@ -1453,6 +1471,7 @@ fn main() {
             .map(|icon| Arc::new(icon.into_rgba8()));
         cx.set_global(gpui_look::frame::AppWindow { app_id: "sironamail".into(), icon: window_icon.clone() });
         gpui_look::dialogs::window::bind_keys(cx);
+        menus::init(cx);
         if desktop_look::theme::button_order() != desktop_look::theme::ButtonOrder::MainLast {
             cx.set_global(gpui_kit::component::dialog::MainButtonFirst);
         }
@@ -1463,6 +1482,11 @@ fn main() {
             KeyBinding::new(secondary!("1"), ShowMail, None),
             KeyBinding::new(secondary!("2"), ShowCalendar, None),
             KeyBinding::new(secondary!("3"), ShowContacts, None),
+            KeyBinding::new(secondary!("4"), menus::Run(sm_core::commands::Command::ShowTasks), None),
+            KeyBinding::new(secondary!("5"), menus::Run(sm_core::commands::Command::ShowNotes), None),
+            KeyBinding::new(secondary!("="), menus::Run(sm_core::commands::Command::ZoomIn), None),
+            KeyBinding::new(secondary!("-"), menus::Run(sm_core::commands::Command::ZoomOut), None),
+            KeyBinding::new(secondary!("0"), menus::Run(sm_core::commands::Command::ZoomReset), None),
             KeyBinding::new(secondary!("r"), ReplyMail, None),
             KeyBinding::new(secondary!("shift-r"), ReplyAllMail, None),
             KeyBinding::new(secondary!("shift-f"), ForwardMail, None),

@@ -308,8 +308,16 @@ impl SettingsDialog {
                 this.draft.language = at.checked_sub(1).map(|at| sm_core::l10n::languages()[at].tag.clone());
                 cx.notify();
             }));
+        let menu_bar = Checkbox::new("menu-bar").label(t!("settings.menu_bar")).checked(self.draft.menu_bar).on_click(
+            cx.listener(|this, checked: &bool, _, cx| {
+                this.draft.menu_bar = *checked;
+                cx.notify();
+            }),
+        );
+        let commands = v_flex().gap_2().when(!cfg!(target_os = "macos"), |group| group.child(menu_bar));
         vec![
             group(t!("settings.theme"), themes),
+            group(t!("settings.commands"), commands),
             group(t!("settings.language"), language),
             group(t!("settings.text_size"), sizes),
             group(t!("settings.density"), densities),

@@ -140,6 +140,7 @@ What other mail, calendar and contacts apps do, and where Sirona Mail stands. Th
 | An account's menu on its tab (right click: Edit, Rules, Automatic replies, Remove, each over the Accounts dialog with that account chosen) | SP, TB | Done | — |
 | Accounts as tabs, modules on the rail | OL | Done (one tab an account, with its tile and unread count, + after them; the rail holds the open account's modules, only those turned on and offered, Mail with its unread count; each account comes back to the module it was left in) | — |
 | Tasks module | OL, TB, EM | Done (its own module on the rail: the lists at the side with their open tasks counted, the open tasks then the completed, the search box narrows them; CalDAV, Microsoft To Do and Exchange/grommunio; turned on or off per account; still beside the calendar too) | — |
+| Menu bar (File, Edit, View, Message, Go, Tools, Help) | OL, TB, AP, EM | Done (from one list of commands in sm-core, each with its shortcut and greyed out where it can't run; Settings › Appearance › Show the menu bar on Linux and Windows; macOS gets them in its own menu bar with the app menu (About, Settings, Services, Hide, Quit) and Window; Ctrl+4 and Ctrl+5 open Tasks and Notes, Ctrl+= Ctrl+- Ctrl+0 zoom the mail; macOS untested) | — |
 
 ## The app
 

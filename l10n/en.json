@@ -1332,6 +1332,74 @@
     "description": "An event within one day",
     "message": "{day} · {from} – {to}"
   },
+  "command.ahead": {
+    "description": "Menu bar",
+    "message": "Forward"
+  },
+  "command.back": {
+    "description": "Menu bar",
+    "message": "Back"
+  },
+  "command.close_tab": {
+    "description": "Menu bar",
+    "message": "Close tab"
+  },
+  "command.find": {
+    "description": "Menu bar",
+    "message": "Search"
+  },
+  "command.new_contact": {
+    "description": "Menu bar",
+    "message": "New contact"
+  },
+  "command.new_event": {
+    "description": "Menu bar",
+    "message": "New event"
+  },
+  "command.new_mail": {
+    "description": "Menu bar",
+    "message": "New mail"
+  },
+  "command.new_note": {
+    "description": "Menu bar",
+    "message": "New note"
+  },
+  "command.new_task": {
+    "description": "Menu bar",
+    "message": "New task"
+  },
+  "command.next_mail": {
+    "description": "Menu bar",
+    "message": "Next mail"
+  },
+  "command.next_tab": {
+    "description": "Menu bar",
+    "message": "Next tab"
+  },
+  "command.previous_mail": {
+    "description": "Menu bar",
+    "message": "Previous mail"
+  },
+  "command.previous_tab": {
+    "description": "Menu bar",
+    "message": "Previous tab"
+  },
+  "command.quit": {
+    "description": "Menu bar",
+    "message": "Quit"
+  },
+  "command.select_all": {
+    "description": "Menu bar",
+    "message": "Select all mail"
+  },
+  "command.settings": {
+    "description": "Menu bar",
+    "message": "Settings…"
+  },
+  "command.zoom_reset": {
+    "description": "Menu bar",
+    "message": "Actual size"
+  },
   "composer.account_gone": {
     "description": "Problem",
     "message": "{address} was removed from the accounts, so it cannot send."
@@ -2725,6 +2793,58 @@
     "description": "Button in the notification after moving or deleting mail",
     "message": "Undo"
   },
+  "menu.edit": {
+    "description": "Menu bar",
+    "message": "Edit"
+  },
+  "menu.file": {
+    "description": "Menu bar",
+    "message": "File"
+  },
+  "menu.go": {
+    "description": "Menu bar",
+    "message": "Go"
+  },
+  "menu.help": {
+    "description": "Menu bar",
+    "message": "Help"
+  },
+  "menu.hide_app": {
+    "description": "Menu bar",
+    "message": "Hide Sirona Mail"
+  },
+  "menu.hide_others": {
+    "description": "Menu bar",
+    "message": "Hide Others"
+  },
+  "menu.message": {
+    "description": "Menu bar",
+    "message": "Message"
+  },
+  "menu.minimize": {
+    "description": "Menu bar",
+    "message": "Minimize"
+  },
+  "menu.services": {
+    "description": "Menu bar",
+    "message": "Services"
+  },
+  "menu.show_all": {
+    "description": "Menu bar",
+    "message": "Show All"
+  },
+  "menu.tools": {
+    "description": "Menu bar",
+    "message": "Tools"
+  },
+  "menu.view": {
+    "description": "Menu bar",
+    "message": "View"
+  },
+  "menu.zoom": {
+    "description": "Menu bar",
+    "message": "Zoom"
+  },
   "notes.change_failed": {
     "description": "reason: the server's answer",
     "message": "The note could not be saved: {reason}"
@@ -3305,6 +3425,10 @@
     "description": "Button",
     "message": "Cancel"
   },
+  "settings.commands": {
+    "description": "Settings › Appearance",
+    "message": "Commands"
+  },
   "settings.density": {
     "description": "Settings group: room around each mail in the list",
     "message": "Density"
@@ -3440,6 +3564,10 @@
   "settings.master.unlock": {
     "description": "Button",
     "message": "Unlock…"
+  },
+  "settings.menu_bar": {
+    "description": "Settings › Appearance",
+    "message": "Show the menu bar"
   },
   "settings.ok": {
     "description": "Button",

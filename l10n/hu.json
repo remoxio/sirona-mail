@@ -1004,6 +1004,57 @@
   "calendar.when.times": {
     "message": "{day} · {from} – {to}"
   },
+  "command.ahead": {
+    "message": "Előre"
+  },
+  "command.back": {
+    "message": "Vissza"
+  },
+  "command.close_tab": {
+    "message": "Lap bezárása"
+  },
+  "command.find": {
+    "message": "Keresés"
+  },
+  "command.new_contact": {
+    "message": "Új névjegy"
+  },
+  "command.new_event": {
+    "message": "Új esemény"
+  },
+  "command.new_mail": {
+    "message": "Új levél"
+  },
+  "command.new_note": {
+    "message": "Új jegyzet"
+  },
+  "command.new_task": {
+    "message": "Új feladat"
+  },
+  "command.next_mail": {
+    "message": "Következő levél"
+  },
+  "command.next_tab": {
+    "message": "Következő lap"
+  },
+  "command.previous_mail": {
+    "message": "Előző levél"
+  },
+  "command.previous_tab": {
+    "message": "Előző lap"
+  },
+  "command.quit": {
+    "message": "Kilépés"
+  },
+  "command.select_all": {
+    "message": "Összes levél kijelölése"
+  },
+  "command.settings": {
+    "message": "Beállítások…"
+  },
+  "command.zoom_reset": {
+    "message": "Eredeti méret"
+  },
   "composer.account_gone": {
     "message": "A(z) {address} fiókot eltávolították, így nem tud küldeni."
   },
@@ -2051,6 +2102,45 @@
   "mail.undo": {
     "message": "Visszavonás"
   },
+  "menu.edit": {
+    "message": "Szerkesztés"
+  },
+  "menu.file": {
+    "message": "Fájl"
+  },
+  "menu.go": {
+    "message": "Ugrás"
+  },
+  "menu.help": {
+    "message": "Súgó"
+  },
+  "menu.hide_app": {
+    "message": "Sirona Mail elrejtése"
+  },
+  "menu.hide_others": {
+    "message": "Többi elrejtése"
+  },
+  "menu.message": {
+    "message": "Üzenet"
+  },
+  "menu.minimize": {
+    "message": "Kis méret"
+  },
+  "menu.services": {
+    "message": "Szolgáltatások"
+  },
+  "menu.show_all": {
+    "message": "Összes mutatása"
+  },
+  "menu.tools": {
+    "message": "Eszközök"
+  },
+  "menu.view": {
+    "message": "Nézet"
+  },
+  "menu.zoom": {
+    "message": "Nagyítás"
+  },
   "notes.change_failed": {
     "message": "A jegyzet nem menthető: {reason}"
   },
@@ -2486,6 +2576,9 @@
   "settings.cancel": {
     "message": "Mégse"
   },
+  "settings.commands": {
+    "message": "Parancsok"
+  },
   "settings.density": {
     "message": "Sűrűség"
   },
@@ -2587,6 +2680,9 @@
   },
   "settings.master.unlock": {
     "message": "Feloldás…"
+  },
+  "settings.menu_bar": {
+    "message": "Menüsor megjelenítése"
   },
   "settings.ok": {
     "message": "OK"
