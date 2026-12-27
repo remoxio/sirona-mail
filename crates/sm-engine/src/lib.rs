@@ -179,6 +179,8 @@ pub enum Event {
     Tasks(Result<sm_core::Tasks, String>),
     TaskChanged(Result<(), String>),
     Notes(Result<Vec<Note>, String>),
+    // "tasks" or "notes": the server doesn't offer it to this account.
+    Unoffered(&'static str),
     NoteChanged(Result<(), String>),
     FreeBusy(Result<Vec<sm_core::Busy>, String>),
     Rules(Result<Option<Vec<Rule>>, String>),
@@ -727,7 +729,9 @@ impl Engine {
             let event = match login.authorize(&hint, open).await {
                 Ok(()) => Event::SignedIn,
                 Err(Error::Auth(reason)) => Event::SecretNeeded(reason),
-                Err(error @ (Error::Other(_) | Error::Offline(_))) => Event::SecretNeeded(Some(error.to_string())),
+                Err(error @ (Error::Other(_) | Error::Offline(_) | Error::Unoffered(_))) => {
+                    Event::SecretNeeded(Some(error.to_string()))
+                }
             };
             let _ = events.send((account, event));
         }));
@@ -1122,6 +1126,9 @@ impl<B: CalendarBackend + 'static> Worker for Calendars<B> {
             }
             Command::Tasks => {
                 let (lists, mut tasks) = self.0.tasks().await?;
+                if lists.is_empty() {
+                    return Err(Error::Unoffered("no task lists".into()));
+                }
                 sm_core::task_order(&mut tasks);
                 Ok(Event::Tasks(Ok((lists, tasks))))
             }
@@ -1259,6 +1266,15 @@ impl Worker for GmailWorker {
             }
             command => return Err(misrouted(command)),
         })
+    }
+}
+
+// The module a command belongs to, for those a server may not offer.
+fn module_of(command: &Command) -> Option<&'static str> {
+    match command {
+        Command::Tasks | Command::SaveTask(..) | Command::DeleteTask(_) => Some("tasks"),
+        Command::Notes | Command::SaveNote(..) | Command::DeleteNote(_) => Some("notes"),
+        _ => None,
     }
 }
 
@@ -1499,7 +1515,7 @@ async fn send_kept<W: Worker>(worker: &mut W, shared: &Shared, bearer: &mut Opti
         if let Some(command) = waited(waiting) {
             match perform(worker, shared, bearer, &command).await {
                 Ok(_) => sent = true,
-                Err(Error::Other(reason)) => {
+                Err(Error::Other(reason) | Error::Unoffered(reason)) => {
                     if let Some(answer) = answer(&command, reason) {
                         let _ = shared.events.send((shared.account, answer));
                     }
@@ -1571,6 +1587,9 @@ async fn run<W: Worker>(mut worker: W, shared: Shared, duty: Duty, mut inputs: U
                     (Some(kept), _, _) => {
                         held = true;
                         kept
+                    }
+                    (None, _, Error::Unoffered(_)) if module_of(&command).is_some() => {
+                        Event::Unoffered(module_of(&command).unwrap_or_default())
                     }
                     (None, answer, Error::Auth(reason)) => {
                         if let Some(answer) = answer {

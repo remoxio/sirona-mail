@@ -452,6 +452,9 @@
   "account.service.tasks.about": {
     "message": "A feladatlistái, a Feladatok modulban."
   },
+  "account.service.unoffered": {
+    "message": "A kiszolgáló ezt nem kínálja ennek a fióknak, ezért ki lett kapcsolva. A fiók szerkesztése és mentése után újra megkérdezzük."
+  },
   "account.status.connected": {
     "message": "Kapcsolódva"
   },
@@ -532,6 +535,12 @@
   },
   "app.task.add.placeholder": {
     "message": "Feladat hozzáadása"
+  },
+  "app.unoffered.notes": {
+    "message": "{account} fióknál nincsenek elérhető jegyzetek, ezért a Jegyzetek modulja ki lett kapcsolva."
+  },
+  "app.unoffered.tasks": {
+    "message": "{account} fióknál nincsenek elérhető feladatok, ezért a Feladatok modulja ki lett kapcsolva."
   },
   "app.update.available": {
     "message": "Megjelent a(z) {name} {version}."

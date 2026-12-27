@@ -176,6 +176,8 @@ fn fill(table: &mut Table, account: &AccountConfig) {
     set(table, "contacts", (!account.contacts).then(|| value(false)));
     set(table, "tasks", (!account.tasks).then(|| value(false)));
     set(table, "notes", (!account.notes).then(|| value(false)));
+    let unoffered = (!account.unoffered.is_empty()).then(|| value(account.unoffered.iter().collect::<Array>()));
+    set(table, "unoffered", unoffered);
     let subscriptions = account.subscriptions.iter().map(|subscription| {
         let color = subscription.color.and_then(|color| format!("0x{color:06X}").parse::<Value>().ok());
         Value::InlineTable(inline_table([

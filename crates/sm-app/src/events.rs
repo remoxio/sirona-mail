@@ -109,6 +109,7 @@ impl MailWindow {
             }
             Event::TaskChanged(result) => self.task_changed(account, result, window, cx),
             Event::Notes(loaded) => self.notes_loaded(account, loaded, window, cx),
+            Event::Unoffered(module) => self.unoffered(account, module, window, cx),
             Event::NoteChanged(result) => {
                 self.note_sending = false;
                 self.note_changed(account, result, window, cx)

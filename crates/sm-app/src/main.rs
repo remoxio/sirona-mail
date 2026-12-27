@@ -736,6 +736,24 @@ impl MailWindow {
         self.changed(saved, window, cx);
     }
 
+    // The server refused a module: off, and its switch greyed out until the account is edited.
+    fn unoffered(&mut self, account: usize, module: &'static str, window: &mut Window, cx: &mut Context<Self>) {
+        let Some(address) = self.accounts.get(account).map(|account| account.address.clone()) else { return };
+        let Some(at) = self.configs.iter().position(|config| config.address == address) else { return };
+        if self.configs[at].unoffered.iter().any(|off| off == module) {
+            return;
+        }
+        let mut config = self.configs[at].clone();
+        config.unoffered.push(module.into());
+        let saved = sm_engine::put_account(&self.profile, &config).map(|()| self.configs[at] = config);
+        let text = match module {
+            "notes" => t!("app.unoffered.notes", account = address),
+            _ => t!("app.unoffered.tasks", account = address),
+        };
+        window.push_notification(Notification::info(text), cx);
+        self.changed(saved, window, cx);
+    }
+
     pub fn move_account(&mut self, address: &str, down: bool, window: &mut Window, cx: &mut Context<Self>) {
         let Some(at) = self.configs.iter().position(|config| config.address == address) else { return };
         let Some(other) =

@@ -437,6 +437,14 @@ fn task_fields(before: Option<&Task>, task: &Task) -> Vec<(&'static str, Option<
     fields
 }
 
+// A mailbox or server without the folder refuses: the module goes off.
+fn unoffered(error: Error) -> Error {
+    match error {
+        Error::Other(reason) => Error::Unoffered(reason),
+        error => error,
+    }
+}
+
 const NOTE: [&str; 3] = ["item:ItemClass", "item:Body", "item:LastModifiedTime"];
 
 fn note(item: Node) -> Option<Note> {
@@ -1251,7 +1259,7 @@ impl CalendarBackend for EwsBackend {
             r#"<m:FindItem Traversal="Shallow"><m:ItemShape><t:BaseShape>IdOnly</t:BaseShape></m:ItemShape><m:IndexedPageItemView MaxEntriesReturned="{MOST}" Offset="0" BasePoint="Beginning"/><m:ParentFolderIds>{}</m:ParentFolderIds></m:FindItem>"#,
             distinguished("tasks")
         );
-        let text = self.call("FindItem", &body).await?;
+        let text = self.call("FindItem", &body).await.map_err(unoffered)?;
         let ids: Vec<String> = listed(&parse(&text)?).filter_map(|found| item_id(found).map(|(id, _)| id)).collect();
         let list = TaskList { id: "tasks".into(), name: sm_core::t!("tasks.title") };
         if ids.is_empty() {
@@ -1302,7 +1310,7 @@ impl CalendarBackend for EwsBackend {
             r#"<m:FindItem Traversal="Shallow"><m:ItemShape><t:BaseShape>IdOnly</t:BaseShape></m:ItemShape><m:IndexedPageItemView MaxEntriesReturned="{MOST}" Offset="0" BasePoint="Beginning"/><m:ParentFolderIds>{}</m:ParentFolderIds></m:FindItem>"#,
             distinguished("notes")
         );
-        let text = self.call("FindItem", &body).await?;
+        let text = self.call("FindItem", &body).await.map_err(unoffered)?;
         let ids: Vec<String> = listed(&parse(&text)?).filter_map(|found| item_id(found).map(|(id, _)| id)).collect();
         if ids.is_empty() {
             return Ok(Vec::new());

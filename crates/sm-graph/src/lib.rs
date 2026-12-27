@@ -1620,7 +1620,11 @@ impl CalendarBackend for GraphBackend {
     // shortcut: every task, done ones too; filter on status if lists grow long.
     async fn tasks(&mut self) -> Result<sm_core::Tasks> {
         let url = self.url(&["me", "todo", "lists"], &[("$select", "id,displayName")])?;
-        let lists: Vec<Value> = self.pages(url, None).await?;
+        // Accounts without To Do (some work and school ones) get a refusal.
+        let lists: Vec<Value> = self.pages(url, None).await.map_err(|error| match error {
+            Error::Other(reason) => Error::Unoffered(reason),
+            error => error,
+        })?;
         let lists: Vec<TaskList> = lists
             .iter()
             .filter_map(|list| {

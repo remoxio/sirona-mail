@@ -518,6 +518,8 @@ pub enum Error {
     Auth(Option<String>),
     // The server could not be reached; worth trying again later.
     Offline(String),
+    // The server doesn't offer this to the account, or wasn't allowed to: the module goes off.
+    Unoffered(String),
     Other(String),
 }
 
@@ -527,7 +529,7 @@ impl fmt::Display for Error {
             Error::Auth(None) => f.write_str("sign-in needed"),
             Error::Auth(Some(reason)) => write!(f, "sign-in failed: {reason}"),
             Error::Offline(reason) => write!(f, "the server cannot be reached: {reason}"),
-            Error::Other(reason) => f.write_str(reason),
+            Error::Other(reason) | Error::Unoffered(reason) => f.write_str(reason),
         }
     }
 }

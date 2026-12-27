@@ -603,6 +603,10 @@
     "description": "What the Tasks switch brings",
     "message": "Its task lists, in the Tasks module."
   },
+  "account.service.unoffered": {
+    "description": "Why a module's switch is greyed out",
+    "message": "The server doesn't offer this to the account, so it was turned off. Edit and save the account to ask again."
+  },
   "account.status.connected": {
     "description": "Account status",
     "message": "Connected"
@@ -710,6 +714,14 @@
   "app.task.add.placeholder": {
     "description": "Main window",
     "message": "Add a task"
+  },
+  "app.unoffered.notes": {
+    "description": "account: the account's address",
+    "message": "{account} has no notes Sirona Mail can reach, so its Notes module is turned off."
+  },
+  "app.unoffered.tasks": {
+    "description": "account: the account's address",
+    "message": "{account} has no tasks Sirona Mail can reach, so its Tasks module is turned off."
   },
   "app.update.available": {
     "description": "A new version; name is the app's",

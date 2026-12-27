@@ -36,6 +36,9 @@ pub struct AccountConfig {
     pub tasks: bool,
     #[serde(default = "on")]
     pub notes: bool,
+    // Modules the server refused ("tasks", "notes"); asked again after the account is edited.
+    #[serde(default)]
+    pub unoffered: Vec<String>,
     // `.ics` links shown with the account's calendars, read only.
     #[serde(default)]
     pub subscriptions: Vec<Subscription>,

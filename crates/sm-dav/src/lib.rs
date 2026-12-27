@@ -1571,12 +1571,16 @@ impl DavBackend {
             }
         }
         // Calendars that don't say what they take count when they hold tasks.
-        let kept = |list: &Calendar| said.contains(list) || tasks.iter().any(|task| task.list == list.id);
-        let lists = lists
+        // iCloud marks lists moved to the new Reminders with ⚠ and leaves only a note in them.
+        let upgraded = |list: &Calendar| list.name.trim_end().ends_with('⚠');
+        let kept =
+            |list: &Calendar| !upgraded(list) && (said.contains(list) || tasks.iter().any(|task| task.list == list.id));
+        let lists: Vec<TaskList> = lists
             .iter()
             .filter(|list| kept(list))
-            .map(|list| TaskList { id: list.id.clone(), name: list.name.clone() });
-        let lists = lists.collect();
+            .map(|list| TaskList { id: list.id.clone(), name: list.name.clone() })
+            .collect();
+        let tasks = tasks.into_iter().filter(|task| lists.iter().any(|list| list.id == task.list)).collect();
         Ok((lists, tasks))
     }
 
@@ -1764,7 +1768,7 @@ impl DavBackend {
             StatusCode::UNAUTHORIZED => Err(Error::Auth(Some("Google did not accept the sign-in".into()))),
             // Signed in before tasks needed their scope.
             StatusCode::FORBIDDEN if api == GOOGLE_TASKS => {
-                Err(Error::Auth(Some("Sign in with Google again to let Sirona Mail see your tasks".into())))
+                Err(Error::Unoffered("Google did not allow the tasks".into()))
             }
             _ => Err(other(format!("Google: {}", reply["error"]["message"].as_str().unwrap_or(status.as_str())))),
         }

@@ -194,6 +194,15 @@ fn described(view: View) -> String {
     }
 }
 
+// How a module is named in `AccountConfig::unoffered`.
+pub fn module_name(view: View) -> Option<&'static str> {
+    match view {
+        View::Tasks => Some("tasks"),
+        View::Notes => Some("notes"),
+        _ => None,
+    }
+}
+
 // Why the account's module can't be on, if it can't.
 pub fn lacks(account: &AccountConfig, view: View) -> Option<String> {
     let kind = Kind::of(account);
@@ -207,6 +216,9 @@ pub fn lacks(account: &AccountConfig, view: View) -> Option<String> {
     };
     match () {
         _ if !kind.offers(view) => Some(t!("account.service.not_offered")),
+        _ if module_name(view).is_some_and(|name| account.unoffered.iter().any(|off| off == name)) => {
+            Some(t!("account.service.unoffered"))
+        }
         _ if kind == Kind::Other && !server => Some(t!("account.service.no_server")),
         _ => None,
     }
@@ -558,6 +570,7 @@ impl AccountDialog {
             contacts: true,
             tasks: true,
             notes: true,
+            unoffered: Vec::new(),
             subscriptions: Vec::new(),
             signature: String::new(),
             aliases: Vec::new(),
@@ -568,6 +581,8 @@ impl AccountDialog {
         (account.color, account.icon) = (self.color, self.icon.clone());
         account.sender = some(self.text(Field::Sender, cx));
         set_switches(&mut account, self.services);
+        // Edited, perhaps signed in again: the server is asked once more.
+        account.unoffered.clear();
         let dav =
             |url: &str, username: &str| Some(DavSettings { url: url.into(), username: username.into(), oauth: false });
         let imap = |host: &str, port: u16, username: &str| {
@@ -1239,7 +1254,10 @@ impl AccountDialog {
         let muted = cx.theme().muted_foreground;
         let about = |text: SharedString| div().pl(px(24.)).text_xs().text_color(muted).whitespace_normal().child(text);
         let rows = VIEWS.into_iter().map(|(view, ..)| {
-            let offered = self.kind.offers(view) && (view != View::Notes || self.incoming == Incoming::Ews);
+            let refused = self.editing.as_ref().is_some_and(|account| {
+                module_name(view).is_some_and(|name| account.unoffered.iter().any(|off| off == name))
+            });
+            let offered = self.kind.offers(view) && (view != View::Notes || self.incoming == Incoming::Ews) && !refused;
             let check = Checkbox::new(("service", view as usize))
                 .label(crate::view_title(view))
                 .checked(self.usable(view) && offered)
@@ -1249,6 +1267,7 @@ impl AccountDialog {
                     cx.notify();
                 }));
             let text: SharedString = match offered {
+                false if refused => t!("account.service.unoffered").into(),
                 false => t!("account.service.not_offered").into(),
                 true => described(view).into(),
             };
