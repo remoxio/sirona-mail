@@ -149,6 +149,8 @@ struct MailWindow {
     scroll_to: Cell<Option<String>>,
     // The open message's conversation, folded by a click on it.
     folded: Option<String>,
+    // Group headings folded away in the list.
+    folded_groups: HashSet<SharedString>,
     bodies: HashMap<(usize, String, String), MessageBody>,
     wanted: HashMap<attachments_view::AttachmentKey, attachments_view::Want>,
     // Attachments on disk, ready to be dragged out.
@@ -543,6 +545,7 @@ impl MailWindow {
             heights: Rc::default(),
             scroll_to: Cell::default(),
             folded: None,
+            folded_groups: HashSet::new(),
             bodies: HashMap::new(),
             wanted: HashMap::new(),
             fetched: HashMap::new(),

@@ -298,10 +298,11 @@ impl MailWindow {
                 .into_iter()
                 .find(|motion| group.iter().all(|row| row.2 == *motion))
                 .unwrap_or(Motion::Stays);
-            // Every row is ruled off, the heading takes the line above from the row before it.
-            let heading = div().px_4().pt_3().pb_1().text_xs().text_color(muted).child(name.clone());
             keys.push(format!("group-{name}"));
-            list = list.child(place(format!("group-{name}"), motion, heading.into_any_element()));
+            list = list.child(place(format!("group-{name}"), motion, self.group_heading(name.clone(), cx)));
+            if self.folded_groups.contains(&name) {
+                continue;
+            }
             for ((_, time), message, motion) in group {
                 let gone = *motion == Motion::Leaves;
                 let mut after: Vec<&MessageSummary> = Vec::new();
@@ -438,13 +439,15 @@ impl MailWindow {
 
     // Rows of other folders or accounts under date headings, each opening in a tab.
     pub(crate) fn elsewhere_list(&self, rows: &[(usize, &str, &MessageSummary)], cx: &mut Context<Self>) -> AnyElement {
-        let muted = cx.theme().muted_foreground;
         let now = chrono::Local::now();
         let group = |message: &MessageSummary| dates::group_and_time(message.date, now).0;
         let mut list = v_flex();
         for rows in rows.chunk_by(|a, b| group(a.2) == group(b.2)) {
-            list =
-                list.child(div().px_4().pt_3().pb_1().text_xs().text_color(muted).child(group_label(group(rows[0].2))));
+            let name = SharedString::from(group_label(group(rows[0].2)));
+            list = list.child(self.group_heading(name.clone(), cx));
+            if self.folded_groups.contains(&name) {
+                continue;
+            }
             for &(account, folder, message) in rows {
                 let time = dates::group_and_time(message.date, now).1;
                 let kind = Row::Elsewhere { account, folder, member: false };
@@ -452,6 +455,37 @@ impl MailWindow {
             }
         }
         div().flex_1().min_h_0().child(list.id("elsewhere").size_full().overflow_y_scroll()).into_any_element()
+    }
+
+    // A shaded bar that folds its group away on a click.
+    fn group_heading(&self, name: SharedString, cx: &mut Context<Self>) -> AnyElement {
+        let theme = cx.theme();
+        let open = !self.folded_groups.contains(&name);
+        h_flex()
+            .id(SharedString::from(format!("group-{name}")))
+            .h(px(30.))
+            .px_3()
+            .gap_2()
+            .bg(theme.muted)
+            .border_b_1()
+            .border_color(theme.border)
+            .text_sm()
+            .font_medium()
+            .cursor_pointer()
+            .hover(|style| style.bg(theme.list_hover))
+            .child(
+                Icon::new(if open { IconName::ChevronDown } else { IconName::ChevronRight })
+                    .xsmall()
+                    .text_color(theme.muted_foreground),
+            )
+            .child(div().truncate().child(name.clone()))
+            .on_click(cx.listener(move |this, _, _, cx| {
+                if !this.folded_groups.remove(&name) {
+                    this.folded_groups.insert(name.clone());
+                }
+                cx.notify();
+            }))
+            .into_any_element()
     }
 
     // Gone rows are inert.
