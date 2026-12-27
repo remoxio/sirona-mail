@@ -119,7 +119,8 @@ impl MailWindow {
 
     fn contact_line(&self, line: &Line, cx: &mut Context<Self>) -> AnyElement {
         let theme = cx.theme();
-        let (muted, active, hover) = (theme.muted_foreground, theme.list_active, theme.list_hover);
+        let (muted, active, hover, border) =
+            (theme.muted_foreground, theme.list_active, theme.list_hover, theme.border);
         let found = match line {
             Line::Letter(letter) => {
                 return div()
@@ -143,6 +144,8 @@ impl MailWindow {
                     .h(line.height())
                     .px_3()
                     .gap_3()
+                    .border_b_1()
+                    .border_color(border)
                     .cursor_pointer()
                     .hover(|style| style.bg(hover))
                     .child(Avatar::new().name(person.name.clone()).small())
@@ -174,6 +177,8 @@ impl MailWindow {
             .h(line.height())
             .px_3()
             .gap_3()
+            .border_b_1()
+            .border_color(border)
             .cursor_pointer()
             .map(|row| if selected { row.bg(active) } else { row.hover(|style| style.bg(hover)) })
             .child(self.contact_avatar(contact).small())
