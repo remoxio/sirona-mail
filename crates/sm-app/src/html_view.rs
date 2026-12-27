@@ -12,6 +12,8 @@ use gpui_kit::prelude::FluentBuilder;
 use gpui_kit::*;
 use gpui_look::dialogs::window::question;
 use image::{Frame, RgbaImage};
+use sm_core::MessageBody;
+use sm_engine::Settings;
 use sm_html::{Link, Options};
 
 use crate::{MailWindow, glide, loading};
@@ -93,48 +95,58 @@ fn spring(mut at: f32, mut speed: f32, target: f32, elapsed: f32) -> (f32, f32) 
     (at, speed)
 }
 
-impl MailWindow {
-    pub fn scroll_to_top(&self) {
-        self.html.target.set(None);
-        self.html.speed.set(0.);
-        self.html.restore.set(None);
-        self.html.scroll.set_offset(point(px(0.), px(0.)));
+pub trait HtmlHost: Sized + 'static {
+    fn html(&self) -> &HtmlState;
+    fn html_mut(&mut self) -> &mut HtmlState;
+    fn reading(&self) -> &FocusHandle;
+    fn settings(&self) -> &Settings;
+    fn body(&self, key: &BodyKey) -> Option<&MessageBody>;
+    // The body to lay out, if any.
+    fn open_key(&self) -> Option<BodyKey>;
+    fn page_shown(&mut self, cx: &mut Context<Self>);
+    fn always_pictures(&mut self, sender: String, window: &mut Window, cx: &mut Context<Self>);
+
+    fn scroll_to_top(&self) {
+        self.html().target.set(None);
+        self.html().speed.set(0.);
+        self.html().restore.set(None);
+        self.html().scroll.set_offset(point(px(0.), px(0.)));
     }
 
     fn wheel(&mut self, event: &ScrollEvent, window: &mut Window, cx: &mut Context<Self>) {
         let ScrollDelta::Lines(lines) = event.delta else {
-            self.html.target.set(None);
-            self.html.speed.set(0.);
+            self.html().target.set(None);
+            self.html().speed.set(0.);
             return;
         };
         if cx.reduce_motion() {
             return;
         }
-        let max = f32::from(self.html.scroll.max_offset().y);
-        let from = self.html.target.get().unwrap_or_else(|| f32::from(self.html.scroll.offset().y));
-        self.html.target.set(Some((from + lines.y * f32::from(window.line_height())).clamp(-max, 0.)));
+        let max = f32::from(self.html().scroll.max_offset().y);
+        let from = self.html().target.get().unwrap_or_else(|| f32::from(self.html().scroll.offset().y));
+        self.html().target.set(Some((from + lines.y * f32::from(window.line_height())).clamp(-max, 0.)));
         cx.stop_propagation();
         cx.notify();
     }
 
-    pub fn step_scroll(&self, window: &Window) {
-        let Some(target) = self.html.target.get() else { return };
+    fn step_scroll(&self, window: &Window) {
+        let Some(target) = self.html().target.get() else { return };
         let now = Instant::now();
-        let elapsed = self.html.tick.replace(Some(now)).map_or(1. / 60., |last| (now - last).as_secs_f32()).min(0.05);
-        let offset = self.html.scroll.offset();
-        let (next, speed) = spring(f32::from(offset.y), self.html.speed.get(), target, elapsed);
+        let elapsed = self.html().tick.replace(Some(now)).map_or(1. / 60., |last| (now - last).as_secs_f32()).min(0.05);
+        let offset = self.html().scroll.offset();
+        let (next, speed) = spring(f32::from(offset.y), self.html().speed.get(), target, elapsed);
         let done = (target - next).abs() < 0.5 && speed.abs() < 20.;
-        self.html.scroll.set_offset(point(offset.x, px(if done { target } else { next })));
-        self.html.speed.set(if done { 0. } else { speed });
+        self.html().scroll.set_offset(point(offset.x, px(if done { target } else { next })));
+        self.html().speed.set(if done { 0. } else { speed });
         if done {
-            self.html.target.set(None);
-            self.html.tick.set(None);
+            self.html().target.set(None);
+            self.html().tick.set(None);
         } else {
             window.request_animation_frame();
         }
     }
 
-    pub fn smooth_scroll(&self, content: impl IntoElement, cx: &mut Context<Self>) -> impl IntoElement {
+    fn smooth_scroll(&self, content: impl IntoElement, cx: &mut Context<Self>) -> impl IntoElement {
         let wheel = cx.listener(|this, event: &ScrollEvent, window, cx| this.wheel(event, window, cx));
         div()
             .relative()
@@ -144,54 +156,44 @@ impl MailWindow {
                     .id("message-scroll")
                     .size_full()
                     .overflow_y_scroll()
-                    .track_scroll(&self.html.scroll)
+                    .track_scroll(&self.html().scroll)
                     .child(div().w_full().on_scroll(wheel).child(content)),
             )
-            .vertical_scrollbar(&self.html.scroll)
+            .vertical_scrollbar(&self.html().scroll)
     }
 
     fn forced_light(&self, cx: &App) -> bool {
-        self.settings.light_mail && cx.theme().is_dark()
+        self.settings().light_mail && cx.theme().is_dark()
     }
 
-    fn open_key(&self) -> Option<BodyKey> {
-        let (folder, message) = self.shown()?;
-        let key = (self.selected.0, folder, message.id);
-        self.bodies.contains_key(&key).then_some(key)
-    }
-
-    pub fn mail_shown(&self) -> bool {
-        self.open_key().is_some_and(|key| self.laid_out(&key))
-    }
-
-    pub fn laid_out(&self, key: &BodyKey) -> bool {
-        self.html.page.as_ref().is_some_and(|page| page.spec.key == *key)
+    fn laid_out(&self, key: &BodyKey) -> bool {
+        self.html().page.as_ref().is_some_and(|page| page.spec.key == *key)
     }
 
     fn sender_of(&self, key: &BodyKey) -> String {
-        let from = self.bodies.get(key).and_then(|body| body.headers.from.first());
+        let from = self.body(key).and_then(|body| body.headers.from.first());
         from.map(|from| from.address.clone()).unwrap_or_default()
     }
 
-    pub fn sync_html(&mut self, window: &Window, cx: &mut Context<Self>) {
-        let Some(key) = self.open_key().filter(|_| self.view == crate::View::Mail) else { return };
-        let width = self.html.width.get().round() as u32;
+    fn sync_html(&mut self, window: &Window, cx: &mut Context<Self>) {
+        let Some(key) = self.open_key() else { return };
+        let width = self.html().width.get().round() as u32;
         if width < 80 {
             return;
         }
         let spec = Spec {
-            remote: self.settings.show_pictures
-                || self.html.remote.contains(&key)
-                || sm_core::checks::listed(&self.settings.picture_senders, &self.sender_of(&key)),
+            remote: self.settings().show_pictures
+                || self.html().remote.contains(&key)
+                || sm_core::checks::listed(&self.settings().picture_senders, &self.sender_of(&key)),
             key,
             width,
             scale: window.scale_factor(),
-            dark: cx.theme().is_dark() && !self.settings.light_mail,
+            dark: cx.theme().is_dark() && !self.settings().light_mail,
         };
-        if self.html.wanted.as_ref() == Some(&spec) {
+        if self.html().wanted.as_ref() == Some(&spec) {
             return;
         }
-        let Some(body) = self.bodies.get(&spec.key) else { return };
+        let Some(body) = self.body(&spec.key) else { return };
         let html = body.html.clone().unwrap_or_else(|| {
             let theme = cx.theme();
             let css = |color: Hsla| {
@@ -203,9 +205,9 @@ impl MailWindow {
             };
             sm_html::plain(&body.text, &theme.font_family, &color, &background)
         });
-        self.html.wanted = Some(spec.clone());
-        let resizing = self.html.page.as_ref().is_some_and(|page| page.spec.key == spec.key);
-        self.html.task = Some(cx.spawn(async move |this, cx| {
+        self.html_mut().wanted = Some(spec.clone());
+        let resizing = self.html().page.as_ref().is_some_and(|page| page.spec.key == spec.key);
+        self.html_mut().task = Some(cx.spawn(async move |this, cx| {
             if resizing {
                 cx.background_executor().timer(Duration::from_millis(150)).await;
             }
@@ -218,19 +220,19 @@ impl MailWindow {
                 })
                 .await;
             let _ = this.update(cx, |this, cx| {
-                let first = this.html.page.as_ref().is_none_or(|old| old.spec.key != page.spec.key);
+                let first = this.html_mut().page.as_ref().is_none_or(|old| old.spec.key != page.spec.key);
                 if first {
-                    this.html.selection = None;
-                    this.html.hovered = None;
+                    this.html_mut().selection = None;
+                    this.html_mut().hovered = None;
                 }
-                if let Some(old) = this.html.page.replace(page) {
+                if let Some(old) = this.html_mut().page.replace(page) {
                     old.tiles.into_iter().for_each(|(image, _)| cx.drop_image(image, None));
                 }
                 if first {
-                    if let Some(y) = this.html.restore.take() {
-                        this.html.scroll.set_offset(point(px(0.), px(y)));
+                    if let Some(y) = this.html_mut().restore.take() {
+                        this.html_mut().scroll.set_offset(point(px(0.), px(y)));
                     }
-                    this.schedule_read(cx);
+                    this.page_shown(cx);
                 }
                 cx.notify();
             });
@@ -238,7 +240,7 @@ impl MailWindow {
                 cx.background_executor().timer(Duration::from_millis(400)).await;
                 cx.background_spawn(async move { sm_html::wait_for_pictures(drawn, Duration::from_secs(20)) }).await;
                 let _ = this.update(cx, |this, cx| {
-                    this.html.wanted = None;
+                    this.html_mut().wanted = None;
                     cx.notify();
                 });
             }
@@ -246,17 +248,17 @@ impl MailWindow {
     }
 
     fn caret(&self, position: Point<Pixels>) -> Option<usize> {
-        let at = position - self.html.origin.get();
-        Some(self.html.page.as_ref()?.text.caret(f32::from(at.x), f32::from(at.y)))
+        let at = position - self.html().origin.get();
+        Some(self.html().page.as_ref()?.text.caret(f32::from(at.x), f32::from(at.y)))
     }
 
     fn word(&self, position: Point<Pixels>) -> Option<(usize, usize)> {
-        let at = position - self.html.origin.get();
-        Some(self.html.page.as_ref()?.text.word(f32::from(at.x), f32::from(at.y)))
+        let at = position - self.html().origin.get();
+        Some(self.html().page.as_ref()?.text.word(f32::from(at.x), f32::from(at.y)))
     }
 
     fn copy(&mut self, _: &Copy, _: &mut Window, cx: &mut Context<Self>) {
-        let Some(((from, to), page)) = self.html.selection.zip(self.html.page.as_ref()) else { return };
+        let Some(((from, to), page)) = self.html().selection.zip(self.html().page.as_ref()) else { return };
         let text = page.text.selected(from, to);
         if !text.is_empty() {
             cx.write_to_clipboard(ClipboardItem::new_string(text));
@@ -264,18 +266,19 @@ impl MailWindow {
     }
 
     fn select_all(&mut self, _: &SelectAll, _: &mut Window, cx: &mut Context<Self>) {
-        self.html.selection = self.html.page.as_ref().map(|page| (0, page.text.glyphs.len()));
+        let all = self.html().page.as_ref().map(|page| (0, page.text.glyphs.len()));
+        self.html_mut().selection = all;
         cx.notify();
     }
 
     fn page_view(&self, page: &HtmlPage, cx: &mut Context<Self>) -> Div {
         let tiles = page.tiles.iter().map(|(image, height)| img(image.clone()).w(px(page.width)).h(px(*height)));
         let shade = cx.theme().selection.opacity(0.5);
-        let marks = self.html.selection.map(|(from, to)| page.text.marks(from, to)).unwrap_or_default();
+        let marks = self.html().selection.map(|(from, to)| page.text.marks(from, to)).unwrap_or_default();
         let marks = marks.into_iter().map(move |mark| {
             div().absolute().left(px(mark.x)).top(px(mark.y)).w(px(mark.width)).h(px(mark.height)).bg(shade)
         });
-        let origin = self.html.origin.clone();
+        let origin = self.html().origin.clone();
         let links = page.links.iter().enumerate().map(|(index, link)| {
             let url = sm_core::links::cleaned(&link.url);
             let misleading = sm_core::links::misleading(&link.text, &url);
@@ -290,14 +293,14 @@ impl MailWindow {
                 .cursor_pointer()
                 .on_hover(cx.listener(move |this, inside: &bool, _, cx| {
                     if *inside {
-                        this.html.hovered = Some(tip.clone());
-                    } else if this.html.hovered.as_ref() == Some(&tip) {
-                        this.html.hovered = None;
+                        this.html_mut().hovered = Some(tip.clone());
+                    } else if this.html_mut().hovered.as_ref() == Some(&tip) {
+                        this.html_mut().hovered = None;
                     }
                     cx.notify();
                 }))
                 .on_click(cx.listener(move |this, _, window, cx| {
-                    if this.html.selection.is_some_and(|(from, to)| from != to) {
+                    if this.html_mut().selection.is_some_and(|(from, to)| from != to) {
                         return;
                     }
                     let Some((named, real)) = misleading.clone() else { return cx.open_url(&url) };
@@ -317,21 +320,22 @@ impl MailWindow {
             .on_mouse_down(
                 MouseButton::Left,
                 cx.listener(|this, event: &MouseDownEvent, window, cx| {
-                    this.html.selection = match event.click_count {
+                    this.html_mut().selection = match event.click_count {
                         2 => this.word(event.position),
                         _ => this.caret(event.position).map(|caret| (caret, caret)),
                     };
-                    window.focus(&this.reading, cx);
+                    window.focus(&this.reading().clone(), cx);
                     cx.notify();
                 }),
             )
             .on_mouse_move(cx.listener(|this, event: &MouseMoveEvent, _, cx| {
-                let Some((anchor, _)) = this.html.selection.filter(|_| event.pressed_button == Some(MouseButton::Left))
+                let Some((anchor, _)) =
+                    this.html_mut().selection.filter(|_| event.pressed_button == Some(MouseButton::Left))
                 else {
                     return;
                 };
                 if let Some(caret) = this.caret(event.position) {
-                    this.html.selection = Some((anchor, caret));
+                    this.html_mut().selection = Some((anchor, caret));
                     cx.notify();
                 }
             }))
@@ -341,10 +345,10 @@ impl MailWindow {
             .children(links)
     }
 
-    pub fn html_body(&self, key: BodyKey, cx: &mut Context<Self>) -> impl IntoElement {
+    fn html_body(&self, key: BodyKey, cx: &mut Context<Self>) -> impl IntoElement {
         let theme = cx.theme();
         let (muted, panel) = (theme.muted_foreground, theme.muted);
-        let page = self.html.page.as_ref().filter(|page| page.spec.key == key);
+        let page = self.html().page.as_ref().filter(|page| page.spec.key == key);
         let banner = page.filter(|page| page.blocked && !page.spec.remote).map(|_| {
             h_flex()
                 .flex_none()
@@ -362,7 +366,7 @@ impl MailWindow {
                     cx.listener({
                         let key = key.clone();
                         move |this, _, _, cx| {
-                            this.html.remote.insert(key.clone());
+                            this.html_mut().remote.insert(key.clone());
                             cx.notify();
                         }
                     }),
@@ -370,8 +374,7 @@ impl MailWindow {
                 .children(Some(self.sender_of(&key)).filter(|sender| !sender.is_empty()).map(|sender| {
                     Button::new("always-pictures").small().label(sm_core::t!("reading.pictures.always")).on_click(
                         cx.listener(move |this, _, window, cx| {
-                            let sender = sender.to_lowercase();
-                            this.change_settings(window, cx, |settings| settings.picture_senders.push(sender.clone()));
+                            this.always_pictures(sender.to_lowercase(), window, cx);
                         }),
                     )
                 }))
@@ -384,7 +387,7 @@ impl MailWindow {
                 .into_any_element(),
             None => loading("body-loading", IconName::Mail, sm_core::t!("reading.loading"), muted),
         };
-        let measured = self.html.width.clone();
+        let measured = self.html().width.clone();
         let entity = cx.entity().downgrade();
         let measure = canvas(
             move |bounds, _, cx| {
@@ -398,7 +401,7 @@ impl MailWindow {
             },
             |_, _, _, _| {},
         );
-        let (mail, reading) = (cx.entity().downgrade(), self.reading.clone());
+        let (mail, reading) = (cx.entity().downgrade(), self.reading().clone());
         let light = self.forced_light(cx);
         div()
             .id("message")
@@ -409,17 +412,17 @@ impl MailWindow {
             .mr(px(-16.))
             .mb(px(-16.))
             .key_context("Message")
-            .track_focus(&self.reading)
+            .track_focus(self.reading())
             .on_action(cx.listener(Self::copy))
             .on_action(cx.listener(Self::select_all))
             // Fill the whole area, not just the mail's height.
             .when(light, |area| area.bg(white()))
             .child(measure.absolute().top_0().left_0().bottom_0().right(px(16.)))
             .child(self.smooth_scroll(v_flex().children(banner).child(content), cx))
-            .children(self.html.hovered.clone().map(|url| {
+            .children(self.html().hovered.clone().map(|url| {
                 let theme = cx.theme();
                 // About 6.5px a character at the small size, so it fits the viewer.
-                let fits = ((self.html.width.get() - 8.) / 6.5).max(20.) as usize;
+                let fits = ((self.html().width.get() - 8.) / 6.5).max(20.) as usize;
                 div()
                     .absolute()
                     .left_0()
@@ -439,13 +442,55 @@ impl MailWindow {
             }))
             // Spark Commander's viewer menu.
             .context_menu(move |menu, _, cx| {
-                let none = mail.read_with(cx, |this, _| this.html.selection.is_none_or(|(from, to)| from == to));
+                let none = mail.read_with(cx, |this, _| this.html().selection.is_none_or(|(from, to)| from == to));
                 menu.action_context(reading.clone()).menu_with_disabled(
                     sm_core::t!("reading.copy"),
                     Box::new(Copy),
                     none.unwrap_or(true),
                 )
             })
+    }
+}
+
+impl HtmlHost for MailWindow {
+    fn html(&self) -> &HtmlState {
+        &self.html
+    }
+
+    fn html_mut(&mut self) -> &mut HtmlState {
+        &mut self.html
+    }
+
+    fn reading(&self) -> &FocusHandle {
+        &self.reading
+    }
+
+    fn settings(&self) -> &Settings {
+        &self.settings
+    }
+
+    fn body(&self, key: &BodyKey) -> Option<&MessageBody> {
+        self.bodies.get(key)
+    }
+
+    fn open_key(&self) -> Option<BodyKey> {
+        let (folder, message) = self.shown().filter(|_| self.view == crate::View::Mail)?;
+        let key = (self.selected.0, folder, message.id);
+        self.bodies.contains_key(&key).then_some(key)
+    }
+
+    fn page_shown(&mut self, cx: &mut Context<Self>) {
+        self.schedule_read(cx);
+    }
+
+    fn always_pictures(&mut self, sender: String, window: &mut Window, cx: &mut Context<Self>) {
+        self.change_settings(window, cx, |settings| settings.picture_senders.push(sender));
+    }
+}
+
+impl MailWindow {
+    pub fn mail_shown(&self) -> bool {
+        self.open_key().is_some_and(|key| self.laid_out(&key))
     }
 }
 

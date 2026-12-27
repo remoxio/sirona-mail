@@ -1934,6 +1934,9 @@
   "mail.menu.open_tab": {
     "message": "Megnyitás új lapon"
   },
+  "mail.menu.open_window": {
+    "message": "Megnyitás új ablakban"
+  },
   "mail.menu.print": {
     "message": "Nyomtatás…"
   },

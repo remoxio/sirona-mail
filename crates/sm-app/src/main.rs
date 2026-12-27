@@ -13,6 +13,7 @@ mod folder_pane;
 mod glide;
 mod list;
 mod reading;
+use crate::html_view::HtmlHost;
 use sm_core::{conversations, dates, folder_tree, list_filter, respond, t, wide_search};
 mod account_dialog;
 mod account_icon;
@@ -33,6 +34,7 @@ mod list_changes;
 mod mail_actions;
 mod mailto;
 mod message_tabs;
+mod message_window;
 mod mock;
 mod new_mail;
 mod outbox;
@@ -1027,16 +1029,27 @@ impl MailWindow {
     }
 
     fn respond(&mut self, respond: Respond, window: &mut Window, cx: &mut Context<Self>) {
-        let account = self.selected.0;
         let Some((folder, message)) = self.shown() else { return };
-        let Some(body) = self.bodies.get(&(account, folder.clone(), message.id.clone())) else { return };
+        self.respond_to(respond, self.selected.0, &folder, &message, window, cx);
+    }
+
+    pub fn respond_to(
+        &mut self,
+        respond: Respond,
+        account: usize,
+        folder: &str,
+        message: &MessageSummary,
+        window: &mut Window,
+        cx: &mut Context<Self>,
+    ) {
+        let Some(body) = self.bodies.get(&(account, folder.to_string(), message.id.clone())) else { return };
         let own: Vec<String> = self
             .senders(account)
             .into_iter()
             .filter(|(of, _)| *of == account)
             .map(|(_, identity)| identity.address)
             .collect();
-        let draft = respond::draft(respond, &folder, &message, body, &own);
+        let draft = respond::draft(respond, folder, message, body, &own);
         self.compose(Some(draft), window, cx);
     }
 

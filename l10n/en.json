@@ -2569,6 +2569,10 @@
     "description": "Mail context menu",
     "message": "Open in new tab"
   },
+  "mail.menu.open_window": {
+    "description": "Mail context menu",
+    "message": "Open in new window"
+  },
   "mail.menu.print": {
     "description": "Mail context menu",
     "message": "Print…"

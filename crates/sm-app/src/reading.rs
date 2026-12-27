@@ -1,4 +1,5 @@
 // The reading pane beside or below the list.
+use crate::html_view::HtmlHost;
 use crate::*;
 
 impl MailWindow {

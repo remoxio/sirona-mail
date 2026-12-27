@@ -58,7 +58,7 @@ What other mail, calendar and contacts apps do, and where Sirona Mail stands. Th
 | Open and save `.eml`; drag mail out | OL, TB, AP, EM | Partly (right-click › Save as .eml…; folder menu › Import mail… takes .eml files; a mail dragged out of the window drops as .eml, fetched as the drag starts, so a quick drag of a large mail may drop nothing; Wayland only, untried in a real session) | P2 |
 | Attachments: preview, drag out, save all | OL, AP, TB, EM | Partly (a click shows pictures and plain text in the app, other files open in their app; save one, Save all… into a folder; a chip dragged out of the window drops the file, fetched when the pointer first rests on it; Wayland only, X11 and other systems not yet in GPUI; untried in a real session) | P2 |
 | Large files as cloud links (OneDrive, Nextcloud) | OL, TB, AP | — | P3 |
-| Message in its own window | OL, TB, AP, EM | — | P3 |
+| Message in its own window | OL, TB, AP, EM | Done (right-click › Open in new window: the mail with Reply, Reply all and Forward; marked read when shown; no attachments there yet) | — |
 | Import mbox / PST; export | TB, EM, OL | Partly (folder menu › Import mail… takes .eml and mbox files into an IMAP or Gmail folder as read; Outlook.com not yet: Graph files MIME uploads as drafts; PST and export not yet) | P3 |
 | S/MIME | OL, TB, AP, EM | — | P3 |
 | OpenPGP (Autocrypt) | TB, EM | — | P3 |

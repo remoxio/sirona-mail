@@ -725,6 +725,14 @@ impl MailWindow {
                         let _ = mail.update(cx, |this, cx| this.open_tab(menu.folder.clone(), &menu.message, true, cx));
                     }
                 });
+            let open_window =
+                PopupMenuItem::new(sm_core::t!("mail.menu.open_window")).icon(IconName::AppWindow).on_click({
+                    let (mail, menu) = (mail.clone(), menu.clone());
+                    move |_, window, cx| {
+                        let (folder, message) = (menu.folder.clone(), menu.message.clone());
+                        let _ = mail.update(cx, |this, cx| this.open_window(folder, message, window, cx));
+                    }
+                });
             let rule = PopupMenuItem::new(sm_core::t!("mail.menu.create_rule")).icon(IconName::ListFilter).on_click({
                 let (mail, message) = (mail.clone(), menu.message.clone());
                 move |_, window, cx| {
@@ -758,7 +766,7 @@ impl MailWindow {
                 }
             });
             popup
-                .when(single, |popup| popup.item(open).separator())
+                .when(single, |popup| popup.item(open).item(open_window).separator())
                 .item(item(
                     if flagged { sm_core::t!("mail.menu.unflag") } else { sm_core::t!("mail.menu.flag") },
                     IconName::Flag,
