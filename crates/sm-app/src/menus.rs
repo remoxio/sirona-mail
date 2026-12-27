@@ -92,6 +92,7 @@ pub fn icon(command: Command) -> IconName {
         Command::ShowTasks => IconName::ListTodo,
         Command::ShowNotes => IconName::StickyNote,
         Command::FolderPane => IconName::PanelLeft,
+        Command::CollapseRibbon => IconName::ChevronUp,
         Command::ZoomIn => IconName::ZoomIn,
         Command::ZoomOut => IconName::ZoomOut,
         Command::ZoomReset => IconName::Search,
@@ -120,13 +121,13 @@ pub fn icon(command: Command) -> IconName {
 
 // What a window's menus are built into: GPUI Kit's popups or macOS's menu items.
 pub trait Entries: Sized {
-    fn entry(self, label: String, action: Box<dyn Action>, disabled: bool) -> Self;
+    fn entry(self, label: String, action: Box<dyn Action>, disabled: bool, checked: bool) -> Self;
     fn separator(self) -> Self;
 }
 
 impl Entries for PopupMenu {
-    fn entry(self, label: String, action: Box<dyn Action>, disabled: bool) -> Self {
-        self.menu_with_disabled(label, action, disabled)
+    fn entry(self, label: String, action: Box<dyn Action>, disabled: bool, checked: bool) -> Self {
+        self.menu_with_check_and_disabled(label, checked, action, disabled)
     }
 
     fn separator(self) -> Self {
@@ -135,9 +136,9 @@ impl Entries for PopupMenu {
 }
 
 impl Entries for Vec<MenuItem> {
-    fn entry(mut self, label: String, action: Box<dyn Action>, disabled: bool) -> Self {
+    fn entry(mut self, label: String, action: Box<dyn Action>, disabled: bool, checked: bool) -> Self {
         // macOS writes "…" and greys out what it can't run.
-        self.push(MenuItem::Action { name: label.into(), action, os_action: None, checked: false, disabled });
+        self.push(MenuItem::Action { name: label.into(), action, os_action: None, checked, disabled });
         self
     }
 
@@ -168,7 +169,22 @@ impl MailWindow {
             Command::ZoomIn | Command::ZoomOut | Command::ZoomReset => mail,
             Command::Today | Command::Back | Command::Ahead => calendar,
             Command::Rules => offered(View::Mail),
+            Command::CollapseRibbon => self.settings.command_bar != sm_engine::CommandBar::Toolbar,
             _ => true,
+        }
+    }
+
+    // Shown as on: the open module, the side pane, the collapsed ribbon.
+    pub(crate) fn checked(&self, command: Command) -> bool {
+        match command {
+            Command::ShowMail => self.view == View::Mail,
+            Command::ShowCalendar => self.view == View::Calendar,
+            Command::ShowContacts => self.view == View::People,
+            Command::ShowTasks => self.view == View::Tasks,
+            Command::ShowNotes => self.view == View::Notes,
+            Command::FolderPane => self.folder_pane,
+            Command::CollapseRibbon => self.settings.ribbon_collapsed,
+            _ => false,
         }
     }
 
@@ -201,6 +217,11 @@ impl MailWindow {
                 self.folder_pane = !self.folder_pane;
                 cx.notify();
             }
+            Command::CollapseRibbon => {
+                self.ribbon_peek = false;
+                let collapsed = !self.settings.ribbon_collapsed;
+                self.change_settings(window, cx, |settings| settings.ribbon_collapsed = collapsed)
+            }
             Command::ZoomIn => self.set_zoom(sm_core::zoom::step(zoom, 1), cx),
             Command::ZoomOut => self.set_zoom(sm_core::zoom::step(zoom, -1), cx),
             Command::ZoomReset => self.set_zoom(100, cx),
@@ -228,7 +249,8 @@ impl MailWindow {
                     if std::mem::take(&mut gap) {
                         entries = entries.separator();
                     }
-                    entries = entries.entry(commands::label(*command), action(*command), !self.can(*command));
+                    let (disabled, checked) = (!self.can(*command), self.checked(*command));
+                    entries = entries.entry(commands::label(*command), action(*command), disabled, checked);
                 }
             }
         }
@@ -268,8 +290,8 @@ pub fn show(mail: &MailWindow, cx: &mut App) {
     for menu in &menus {
         menu.name.hash(&mut state);
         for item in &menu.items {
-            if let MenuItem::Action { name, disabled, .. } = item {
-                (name, disabled).hash(&mut state);
+            if let MenuItem::Action { name, disabled, checked, .. } = item {
+                (name, disabled, checked).hash(&mut state);
             }
         }
     }

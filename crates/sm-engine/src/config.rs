@@ -169,6 +169,8 @@ pub struct Settings {
     pub toolbar: Option<ToolbarStyle>,
     // The toolbar, or a ribbon in its place.
     pub command_bar: CommandBar,
+    // Only the ribbon's tabs; a tab click shows it until a click elsewhere.
+    pub ribbon_collapsed: bool,
     // Toolbar icons in px, KDE's; the icon theme's when none.
     pub toolbar_icons: Option<u32>,
     // Its hours shown beside the local ones in the calendar.
@@ -207,6 +209,7 @@ impl Default for Settings {
             autostart: false,
             toolbar: None,
             command_bar: CommandBar::default(),
+            ribbon_collapsed: false,
             toolbar_icons: None,
             second_zone: None,
             language: None,

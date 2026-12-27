@@ -314,11 +314,7 @@ impl SettingsDialog {
                 cx.notify();
             }),
         );
-        const BARS: [(sm_engine::CommandBar, &str); 3] = [
-            (sm_engine::CommandBar::Toolbar, "settings.command_bar.toolbar"),
-            (sm_engine::CommandBar::Ribbon, "settings.command_bar.ribbon"),
-            (sm_engine::CommandBar::Simplified, "settings.command_bar.simplified"),
-        ];
+        use crate::ribbon::BARS;
         let bars = RadioGroup::horizontal("command-bar")
             .children(BARS.map(|(_, label)| tr(label)))
             .selected_index(BARS.iter().position(|(bar, _)| *bar == self.draft.command_bar))

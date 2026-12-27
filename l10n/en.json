@@ -1356,6 +1356,10 @@
     "description": "Menu bar",
     "message": "Close tab"
   },
+  "command.collapse_ribbon": {
+    "description": "View menu and ribbon button: shows only the ribbon's tab names (Ctrl+F1).",
+    "message": "Collapse the ribbon"
+  },
   "command.find": {
     "description": "Menu bar",
     "message": "Search"
@@ -3268,6 +3272,10 @@
   "ribbon.options": {
     "description": "A ribbon tab or a group's caption under its buttons",
     "message": "Options"
+  },
+  "ribbon.pin": {
+    "description": "Button on a collapsed ribbon shown for a moment: keeps it open.",
+    "message": "Always show the ribbon"
   },
   "ribbon.reading": {
     "description": "A ribbon tab or a group's caption under its buttons",

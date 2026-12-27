@@ -214,6 +214,8 @@ struct MailWindow {
     menu_bar: Entity<gpui_kit::component::menu::AppMenuBar>,
     // The ribbon's open tab, Home first.
     ribbon_tab: usize,
+    // The collapsed ribbon shown for a while.
+    ribbon_peek: bool,
     notes: HashMap<usize, Result<Vec<sm_core::Note>, String>>,
     // The note open: its id, empty for a new one.
     note: Option<String>,
@@ -613,6 +615,7 @@ impl MailWindow {
             new_task,
             menu_bar,
             ribbon_tab: 0,
+            ribbon_peek: false,
             notes: HashMap::new(),
             note: None,
             note_editor,
@@ -1524,6 +1527,7 @@ fn main() {
             KeyBinding::new(secondary!("="), menus::Run(sm_core::commands::Command::ZoomIn), None),
             KeyBinding::new(secondary!("-"), menus::Run(sm_core::commands::Command::ZoomOut), None),
             KeyBinding::new(secondary!("0"), menus::Run(sm_core::commands::Command::ZoomReset), None),
+            KeyBinding::new("ctrl-f1", menus::Run(sm_core::commands::Command::CollapseRibbon), None),
             KeyBinding::new(secondary!("r"), ReplyMail, None),
             KeyBinding::new(secondary!("shift-r"), ReplyAllMail, None),
             KeyBinding::new(secondary!("shift-f"), ForwardMail, None),

@@ -1022,6 +1022,9 @@
   "command.close_tab": {
     "message": "Lap bezárása"
   },
+  "command.collapse_ribbon": {
+    "message": "Menüszalag összecsukása"
+  },
   "command.find": {
     "message": "Keresés"
   },
@@ -2458,6 +2461,9 @@
   },
   "ribbon.options": {
     "message": "Beállítások"
+  },
+  "ribbon.pin": {
+    "message": "Menüszalag rögzítése"
   },
   "ribbon.reading": {
     "message": "Olvasás"
