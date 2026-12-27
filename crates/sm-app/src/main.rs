@@ -219,7 +219,6 @@ struct MailWindow {
     // A wider search's query and scope, and each account's folders and results as they come.
     found_wide: Option<((String, wide_search::Scope), wide_search::Results)>,
     // All inboxes in one list.
-    unified: bool,
     typing: Option<Task<()>>,
     settings: Settings,
     marking: Option<Task<()>>,
@@ -593,7 +592,6 @@ impl MailWindow {
             found: None,
             scope: wide_search::Scope::Folder,
             found_wide: None,
-            unified: false,
             typing: None,
             settings,
             marking: None,
@@ -753,7 +751,6 @@ impl MailWindow {
     }
 
     fn select(&mut self, key: FolderKey, cx: &mut Context<Self>) {
-        self.unified = false;
         if let Some(folder) = folder_tree::folder(&self.accounts, &key) {
             self.engine.send(key.0, Command::Messages(folder.id.clone()));
             if let Some(sent) = self.sent_beside(key.0, &folder.id)

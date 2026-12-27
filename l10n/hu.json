@@ -1889,9 +1889,6 @@
   "mail.labels_gmail_only": {
     "message": "címkék csak a Gmailben vannak"
   },
-  "mail.list.all_inboxes": {
-    "message": "Összes beérkezett üzenet"
-  },
   "mail.list.conversations": {
     "message": "Megjelenítés beszélgetésekként"
   },
@@ -1909,9 +1906,6 @@
   },
   "mail.list.empty.unread": {
     "message": "Nincs olvasatlan e-mail itt: {folder}"
-  },
-  "mail.list.inboxes_empty": {
-    "message": "A beérkezett üzenetek mappái üresek"
   },
   "mail.list.loading": {
     "message": "Betöltés…"
@@ -2204,14 +2198,8 @@
   "profile.working": {
     "message": "Folyamatban…"
   },
-  "rail.account.unread": {
-    "message": "{count, plural, one {# olvasatlan} other {# olvasatlan}}"
-  },
   "rail.add_account": {
     "message": "Fiók hozzáadása"
-  },
-  "rail.all_inboxes": {
-    "message": "Összes beérkezett üzenet"
   },
   "rail.menu.about": {
     "message": "A Sirona Mail névjegye"

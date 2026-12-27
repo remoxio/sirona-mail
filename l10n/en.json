@@ -2509,10 +2509,6 @@
     "description": "Error reason; follows a colon, lower case",
     "message": "only Gmail has labels"
   },
-  "mail.list.all_inboxes": {
-    "description": "Mail list title: every account's inbox together",
-    "message": "All inboxes"
-  },
   "mail.list.conversations": {
     "description": "Filter menu toggle: group mails into threads",
     "message": "Show as conversations"
@@ -2536,10 +2532,6 @@
   "mail.list.empty.unread": {
     "description": "Empty folder under the Unread filter",
     "message": "Nothing unread in {folder}"
-  },
-  "mail.list.inboxes_empty": {
-    "description": "Empty unified inbox",
-    "message": "Nothing in the inboxes"
   },
   "mail.list.loading": {
     "description": "Mail list while it loads",
@@ -2929,17 +2921,9 @@
     "description": "Button while busy",
     "message": "Working…"
   },
-  "rail.account.unread": {
-    "description": "Account button tooltip: unread mails in the inbox",
-    "message": "{count, plural, one {# unread} other {# unread}}"
-  },
   "rail.add_account": {
     "description": "Side rail button tooltip",
     "message": "Add account"
-  },
-  "rail.all_inboxes": {
-    "description": "Side rail button: every account's inbox in one list",
-    "message": "All inboxes"
   },
   "rail.menu.about": {
     "description": "Settings menu: the about box",

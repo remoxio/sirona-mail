@@ -113,13 +113,7 @@ impl MailWindow {
         let theme = cx.theme();
         let (ink, muted, accent, shade) = (theme.foreground, theme.muted_foreground, theme.primary, theme.title_bar);
         let account = self.selected.0;
-        let unread = match self.unified {
-            true => (0..self.accounts.len())
-                .filter(|at| self.offers(*at, View::Mail))
-                .map(|at| folder_tree::inbox_unread(&self.accounts[at]))
-                .sum(),
-            false => self.accounts.get(account).map_or(0, folder_tree::inbox_unread),
-        };
+        let unread = self.accounts.get(account).map_or(0, folder_tree::inbox_unread);
         let mut rail = v_flex()
             .w(px(64.))
             .h_full()
@@ -176,12 +170,7 @@ impl MailWindow {
                     )
                 })
                 .tooltip(move |window, cx| Tooltip::new(title.clone()).build(window, cx))
-                .on_click(cx.listener(move |this, _, _, cx| {
-                    if this.unified && view != View::Mail {
-                        this.leave_unified(cx);
-                    }
-                    this.show(view, cx);
-                }));
+                .on_click(cx.listener(move |this, _, _, cx| this.show(view, cx)));
             rail = rail.child(
                 h_flex().relative().w_full().justify_center().child(self.rail_glide.slot(view as usize)).child(item),
             );
@@ -205,25 +194,16 @@ impl MailWindow {
         )
     }
 
-    // One tab an account, as the desktop's own tab bar looks; All inboxes first when there are two.
+    // One tab an account, as the desktop's own tab bar looks.
     pub(crate) fn account_tabs(&self, cx: &mut Context<Self>) -> impl IntoElement {
-        use desktop_look::theme::ControlStyle;
-        // 0 is All inboxes, an account its index + 1.
-        let mut tabs: Vec<(usize, AnyElement, SharedString, u32)> = Vec::new();
-        if (0..self.accounts.len()).filter(|at| self.offers(*at, View::Mail)).count() > 1 {
-            let unread = (0..self.accounts.len())
-                .filter(|at| self.offers(*at, View::Mail))
-                .map(|at| folder_tree::inbox_unread(&self.accounts[at]))
-                .sum();
-            let icon = Icon::new(IconName::Inbox).size(px(16.)).into_any_element();
-            tabs.push((0, icon, sm_core::t!("rail.all_inboxes").into(), unread));
-        }
+        // An account's key is its index + 1, so 0 is none.
+        let mut tabs: Vec<(usize, AnyElement, SharedString, u32, SharedString)> = Vec::new();
         for (index, account) in self.accounts.iter().enumerate().filter(|(index, _)| self.on_rail(*index)) {
             let unread = if self.offers(index, View::Mail) { folder_tree::inbox_unread(account) } else { 0 };
             let tile = Self::account_tile(account, px(18.)).into_any_element();
-            tabs.push((index + 1, tile, account.name.clone().into(), unread));
+            tabs.push((index + 1, tile, account.name.clone().into(), unread, account.address.clone().into()));
         }
-        let open = if self.unified { 0 } else { self.selected.0 + 1 };
+        let open = self.selected.0 + 1;
         let theme = cx.theme();
         let (accent, shade, text, muted) = (theme.primary, theme.title_bar, theme.foreground, theme.muted_foreground);
         let pill = move |count: u32, on: bool| {
@@ -277,7 +257,7 @@ impl MailWindow {
                 .segmented()
                 .selected_index(selected)
                 .on_click(cx.listener(move |this, at: &usize, _, cx| this.open_tab_of(keys[*at], cx)))
-                .children(tabs.into_iter().map(|(key, tile, name, unread)| {
+                .children(tabs.into_iter().map(|(key, tile, name, unread, _)| {
                     Tab::new().aria_label(name.clone()).child(div().px_1().child(label(
                         tile,
                         name,
@@ -285,12 +265,12 @@ impl MailWindow {
                         key == open,
                     )))
                 }));
-            return bar.py_1p5().justify_center().child(segmented).child(add);
+            return bar.py_1p5().child(segmented).child(div().flex_1()).child(add);
         }
         // Breeze, Fluent and libadwaita: a flat strip with an accent line under the open tab.
         let items: Vec<_> = tabs
             .into_iter()
-            .map(|(key, tile, name, unread)| {
+            .map(|(key, tile, name, unread, address)| {
                 let on = key == open;
                 let item = div()
                     .id(("account-tab", key))
@@ -308,6 +288,7 @@ impl MailWindow {
                     .when(!on, |item| item.hover(|item| item.text_color(text).bg(text.opacity(0.04))))
                     .rounded_t(px(6.))
                     .child(label(tile, name, unread, on))
+                    .tooltip(move |window, cx| Tooltip::new(address.clone()).build(window, cx))
                     .on_click(cx.listener(move |this, _, _, cx| this.open_tab_of(key, cx)));
                 menu(key, item, cx)
             })
@@ -318,17 +299,11 @@ impl MailWindow {
             let line = Bounds::new(point(tab.center().x - width / 2., tab.bottom() - px(3.)), size(width, px(3.)));
             window.paint_quad(fill(line, accent).corner_radii(px(1.5)));
         });
-        let bar = if style == Some(ControlStyle::Fluent) { bar } else { bar.justify_center() };
-        bar.relative().overflow_x_hidden().child(mark).children(items).child(add)
+        bar.relative().overflow_x_hidden().child(mark).children(items).child(div().flex_1()).child(add)
     }
 
-    // A tab's key: 0 is All inboxes, an account its index + 1.
     fn open_tab_of(&mut self, key: usize, cx: &mut Context<Self>) {
-        match key {
-            0 => self.show_unified(cx),
-            _ if self.unified && key - 1 == self.selected.0 => self.leave_unified(cx),
-            _ => self.switch(key - 1, cx),
-        }
+        self.switch(key - 1, cx);
     }
 
     // Labels with the mail buttons when the window has room for them in this language.

@@ -31,7 +31,7 @@ impl MailWindow {
         cx: &mut Context<Self>,
     ) -> impl IntoElement {
         let theme = cx.theme();
-        let selected = *key == self.selected && !self.unified;
+        let selected = *key == self.selected;
         let (active, accent, hover, muted) =
             (theme.sidebar_accent, theme.primary, theme.sidebar_accent.opacity(0.5), theme.muted_foreground);
         let drop = theme.drop_target;

@@ -103,7 +103,6 @@ impl MailWindow {
         let messages = self.listed();
         let query = &self.query[0];
         let title = match self.scope {
-            _ if self.unified => sm_core::t!("mail.list.all_inboxes"),
             _ if query.is_empty() => name.clone(),
             wide_search::Scope::Folder => sm_core::t!("mail.search.in_folder", query = query, folder = name),
             wide_search::Scope::Account => sm_core::t!("mail.search.in_all_folders", query = query),
@@ -119,7 +118,7 @@ impl MailWindow {
             .border_b_1()
             .border_color(border)
             .child(div().flex_1().min_w_0().text_base().font_semibold().truncate().child(title))
-            .when(!query.is_empty() && !self.unified, |header| {
+            .when(!query.is_empty(), |header| {
                 let (mail, scope) = (cx.weak_entity(), self.scope);
                 header.child(Button::new("scope").ghost().small().label(scope_name(scope)).dropdown_menu(
                     move |menu, _, _| {
@@ -137,52 +136,47 @@ impl MailWindow {
                     },
                 ))
             })
-            .when(!self.unified, |header| {
-                header.child({
-                    let (mail, sort, reversed) = (cx.weak_entity(), self.settings.sort, self.settings.sort_reversed);
-                    let sorts = [
-                        (Sort::Date, sm_core::t!("mail.sort.date")),
-                        (Sort::From, sm_core::t!("mail.sort.from")),
-                        (Sort::Subject, sm_core::t!("mail.sort.subject")),
-                    ];
-                    let button = Button::new("sort")
-                        .ghost()
-                        .small()
-                        .icon(IconName::ChevronsUpDown)
-                        .tooltip(sm_core::t!("mail.sort"));
-                    let button = match (sort, reversed) {
-                        (Sort::Date, false) => button,
-                        _ => button.label(
-                            sorts.iter().find(|(of, _)| *of == sort).map_or(String::new(), |(_, name)| name.clone()),
-                        ),
+            .child({
+                let (mail, sort, reversed) = (cx.weak_entity(), self.settings.sort, self.settings.sort_reversed);
+                let sorts = [
+                    (Sort::Date, sm_core::t!("mail.sort.date")),
+                    (Sort::From, sm_core::t!("mail.sort.from")),
+                    (Sort::Subject, sm_core::t!("mail.sort.subject")),
+                ];
+                let button = Button::new("sort")
+                    .ghost()
+                    .small()
+                    .icon(IconName::ChevronsUpDown)
+                    .tooltip(sm_core::t!("mail.sort"));
+                let button = match (sort, reversed) {
+                    (Sort::Date, false) => button,
+                    _ => button.label(
+                        sorts.iter().find(|(of, _)| *of == sort).map_or(String::new(), |(_, name)| name.clone()),
+                    ),
+                };
+                button.dropdown_menu(move |menu, _, _| {
+                    let item = |label: String, checked: bool, change: Box<dyn Fn(&mut Settings)>| {
+                        let mail = mail.clone();
+                        PopupMenuItem::new(label).checked(checked).on_click(move |_, window, cx| {
+                            let _ = mail
+                                .update(cx, |mail, cx| mail.change_settings(window, cx, |settings| change(settings)));
+                        })
                     };
-                    button.dropdown_menu(move |menu, _, _| {
-                        let item = |label: String, checked: bool, change: Box<dyn Fn(&mut Settings)>| {
-                            let mail = mail.clone();
-                            PopupMenuItem::new(label).checked(checked).on_click(move |_, window, cx| {
-                                let _ = mail.update(cx, |mail, cx| {
-                                    mail.change_settings(window, cx, |settings| change(settings))
-                                });
-                            })
-                        };
-                        let menu = sorts.iter().fold(menu, |menu, (of, name)| {
-                            let of = *of;
-                            menu.item(item(
-                                name.clone(),
-                                of == sort,
-                                Box::new(move |settings| (settings.sort, settings.sort_reversed) = (of, false)),
-                            ))
-                        });
-                        let (top, bottom) = match sort {
-                            Sort::Date => {
-                                (sm_core::t!("mail.sort.newest_first"), sm_core::t!("mail.sort.oldest_first"))
-                            }
-                            _ => (sm_core::t!("mail.sort.a_first"), sm_core::t!("mail.sort.z_first")),
-                        };
-                        menu.separator()
-                            .item(item(top, !reversed, Box::new(|settings| settings.sort_reversed = false)))
-                            .item(item(bottom, reversed, Box::new(|settings| settings.sort_reversed = true)))
-                    })
+                    let menu = sorts.iter().fold(menu, |menu, (of, name)| {
+                        let of = *of;
+                        menu.item(item(
+                            name.clone(),
+                            of == sort,
+                            Box::new(move |settings| (settings.sort, settings.sort_reversed) = (of, false)),
+                        ))
+                    });
+                    let (top, bottom) = match sort {
+                        Sort::Date => (sm_core::t!("mail.sort.newest_first"), sm_core::t!("mail.sort.oldest_first")),
+                        _ => (sm_core::t!("mail.sort.a_first"), sm_core::t!("mail.sort.z_first")),
+                    };
+                    menu.separator()
+                        .item(item(top, !reversed, Box::new(|settings| settings.sort_reversed = false)))
+                        .item(item(bottom, reversed, Box::new(|settings| settings.sort_reversed = true)))
                 })
             })
             .child({
@@ -215,13 +209,6 @@ impl MailWindow {
                 })
             });
         let pane = v_flex().size_full().track_focus(&self.list_focus).key_context("MessageList").child(header);
-        if self.unified {
-            let rows = self.unified_rows();
-            if rows.is_empty() {
-                return pane.child(placeholder(IconName::Inbox, sm_core::t!("mail.list.inboxes_empty"), muted));
-            }
-            return pane.child(self.elsewhere_list(&rows, cx));
-        }
         if self.wide() {
             return pane.child(self.wide_results(cx));
         }
@@ -406,40 +393,6 @@ impl MailWindow {
         }
         rows.sort_by_key(|(_, _, message)| std::cmp::Reverse(message.date));
         self.elsewhere_list(&rows, cx)
-    }
-
-    pub(crate) fn show_unified(&mut self, cx: &mut Context<Self>) {
-        for (at, account) in self.accounts.iter().enumerate().filter(|(at, _)| self.offers(*at, View::Mail)) {
-            if let Some(inbox) = folder_tree::with_role(&account.folders, FolderRole::Inbox)
-                && !self.messages.contains_key(&(at, inbox.id.clone()))
-            {
-                self.engine.send(at, Command::Messages(inbox.id.clone()));
-            }
-        }
-        (self.unified, self.view) = (true, View::Mail);
-        cx.notify();
-    }
-
-    pub(crate) fn leave_unified(&mut self, cx: &mut Context<Self>) {
-        self.select(self.selected.clone(), cx);
-        cx.notify();
-    }
-
-    // Every mail account's Inbox, narrowed by the search box and the filter.
-    pub(crate) fn unified_rows(&self) -> Vec<(usize, &str, &MessageSummary)> {
-        let own: Vec<String> = self.accounts.iter().map(|account| account.address.to_lowercase()).collect();
-        let query = sm_core::search::parse(&self.query[0]);
-        let mut rows = Vec::new();
-        for (at, account) in self.accounts.iter().enumerate().filter(|(at, _)| self.offers(*at, View::Mail)) {
-            let Some(inbox) = folder_tree::with_role(&account.folders, FolderRole::Inbox) else { continue };
-            for message in self.messages.get(&(at, inbox.id.clone())).into_iter().flatten() {
-                if query.matches(message) && list_filter::keeps(self.filter, message, &own) {
-                    rows.push((at, inbox.id.as_str(), message));
-                }
-            }
-        }
-        rows.sort_by_key(|(_, _, message)| std::cmp::Reverse(message.date));
-        rows
     }
 
     // Rows of other folders or accounts under date headings, each opening in a tab.
@@ -647,9 +600,7 @@ impl MailWindow {
         if let Some(account) = elsewhere {
             let message = message.clone();
             let open = cx.listener(move |this, _: &ClickEvent, _, cx| {
-                let unified = this.unified;
                 this.switch(account, cx);
-                this.unified = unified;
                 this.open_tab(folder.clone(), &message, true, cx)
             });
             return row.on_click(open).into_any_element();
