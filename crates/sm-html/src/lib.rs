@@ -16,7 +16,7 @@ use blitz_traits::shell::{ColorScheme, Viewport};
 use parley::PositionedLayoutItem;
 use sha2::{Digest, Sha256};
 use style::computed_values::border_collapse::T as BorderCollapse;
-use style::values::computed::Size;
+use style::values::computed::{Display, Size};
 
 const MAX_HEIGHT: f32 = 30_000.;
 const MIN_ZOOM: f32 = 0.4;
@@ -718,6 +718,39 @@ fn fit_wide_cells(document: &mut BaseDocument) -> bool {
     !changes.is_empty()
 }
 
+// Blitz lays out `display: table-cell` only inside tables; HubSpot's columns are such divs side by side.
+fn loose_cells(document: &mut BaseDocument) -> bool {
+    let display = |node: &Node| node.primary_styles().map(|style| style.get_box().display);
+    let mut changes: Vec<(NodeId, String)> = Vec::new();
+    for (id, node) in document.tree().iter() {
+        if node.element_data().is_none() || display(node) == Some(Display::TableRow) {
+            continue;
+        }
+        let cells: Vec<&Node> = node
+            .children
+            .iter()
+            .filter_map(|child| document.get_node(*child))
+            .filter(|child| child.element_data().is_some())
+            .collect();
+        if cells.is_empty() || !cells.iter().all(|cell| display(cell) == Some(Display::TableCell)) {
+            continue;
+        }
+        let style = node.attr(local_name!("style")).unwrap_or_default();
+        changes.push((id, format!("{style};display:flex !important;flex-wrap:nowrap")));
+        for cell in cells {
+            let auto = cell.primary_styles().is_some_and(|style| style.get_position().width.is_auto());
+            let flex = if auto { "1 1 auto" } else { "0 1 auto" };
+            let style = cell.attr(local_name!("style")).unwrap_or_default();
+            changes.push((cell.id, format!("{style};display:block !important;flex:{flex}")));
+        }
+    }
+    let mut mutator = document.mutate();
+    for (id, style) in &changes {
+        mutator.set_attribute(*id, QualName::new(None, ns!(), local_name!("style")), style);
+    }
+    !changes.is_empty()
+}
+
 // Blitz keeps a cell's or table's height fixed, but in HTML it is a minimum the content grows past.
 fn fix_cell_heights(document: &mut BaseDocument) -> bool {
     let changes: Vec<(NodeId, String)> = document
@@ -795,6 +828,9 @@ pub fn render(html: &str, options: &Options) -> Page {
     center_tables(&mut document);
     document.set_viewport(viewport(1., 600.));
     document.resolve(0.);
+    if loose_cells(&mut document) {
+        document.resolve(0.);
+    }
     let (deadline, mut loading) = (Instant::now() + FIRST_PAINT, None);
     for _ in 0..FETCH_ROUNDS {
         let pending = mem::take(&mut *fetcher.pending.lock().unwrap_or_else(PoisonError::into_inner));
@@ -953,6 +989,17 @@ mod tests {
             Some("width:0.06px;padding:12px 10px;box-sizing:border-box")
         );
         assert_eq!(cell_style("color:red", Some("120"), 600.), None);
+    }
+
+    #[test]
+    fn puts_loose_table_cells_side_by_side() {
+        let html = r#"<html><body style="margin:0"><div style="width:600px">
+            <div style="display:table-cell;width:200px;height:50px;background:#ff0000"></div>
+            <div style="display:table-cell;width:400px;height:50px;background:#0000ff"></div>
+            </div></body></html>"#;
+        let page = render(html, &Options { width: 600., scale: 1., dark: false, remote: false });
+        assert_eq!(pixel(&page, 100, 10)[..3], [255, 0, 0]);
+        assert_eq!(pixel(&page, 300, 10)[..3], [0, 0, 255]);
     }
 
     #[test]
