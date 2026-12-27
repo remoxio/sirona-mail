@@ -745,6 +745,10 @@ impl MailWindow {
         }
         let mut config = self.configs[at].clone();
         config.unoffered.push(module.into());
+        match module {
+            "notes" => config.notes = false,
+            _ => config.tasks = false,
+        }
         let saved = sm_engine::put_account(&self.profile, &config).map(|()| self.configs[at] = config);
         let text = match module {
             "notes" => t!("app.unoffered.notes", account = address),
