@@ -68,6 +68,17 @@ impl MailWindow {
         let mail = cx.weak_entity();
         let bar = h_flex().px_2().gap_1().bg(fill).border_b_1().border_color(border);
         let divider = || div().w_px().h(px(20.)).mx_1().bg(border);
+        // The side pane's button, first in every command bar.
+        let pane = Button::new("folder-pane")
+            .ghost()
+            .tool_button()
+            .small()
+            .icon(IconName::Menu)
+            .tooltip(sm_core::t!("toolbar.side_pane"))
+            .on_click(cx.listener(|this, _, _, cx| {
+                this.folder_pane = !this.folder_pane;
+                cx.notify();
+            }));
         match self.settings.command_bar {
             CommandBar::Toolbar => {
                 let style = self.toolbar_style();
@@ -77,16 +88,6 @@ impl MailWindow {
                     ToolbarStyle::Text => true,
                 };
                 let look = Look::Bar { icons: style != ToolbarStyle::Text, labels };
-                let pane = Button::new("folder-pane")
-                    .ghost()
-                    .tool_button()
-                    .small()
-                    .icon(IconName::Menu)
-                    .tooltip(sm_core::t!("toolbar.side_pane"))
-                    .on_click(cx.listener(|this, _, _, cx| {
-                        this.folder_pane = !this.folder_pane;
-                        cx.notify();
-                    }));
                 let mut bar = bar
                     .id("toolbar")
                     .min_h(px(44.))
@@ -145,7 +146,8 @@ impl MailWindow {
                         cx.notify();
                     }));
                 let collapsed = self.settings.ribbon_collapsed;
-                let head = h_flex().px_2().pt_1().gap_2().bg(fill).child(tabs).child(div().flex_1()).child(search);
+                let head =
+                    h_flex().px_2().pt_1().gap_2().bg(fill).child(pane).child(tabs).child(div().flex_1()).child(search);
                 let head = head.when(collapsed, |head| head.pb_1().border_b_1().border_color(border));
                 let mail_of_row = mail.clone();
                 let ribbon = v_flex()
@@ -165,7 +167,7 @@ impl MailWindow {
                 let key = (self.view as usize, open, level);
                 let measure = canvas(
                     move |bounds, window, cx| {
-                        let room = window.viewport_size().width - bounds.left() - px(40.);
+                        let room = window.viewport_size().width - bounds.left() - px(56.);
                         let changed = mail_of_row.update(cx, |this, _| {
                             let known = this.ribbon_widths.insert(key, bounds.size.width) == Some(bounds.size.width);
                             !known || this.ribbon_room.replace(room) != Some(room)
@@ -205,11 +207,19 @@ impl MailWindow {
                     .icon(icon)
                     .tooltip_with_action(tip, &menus::Run(Command::CollapseRibbon), None)
                     .on_click(cx.listener(|this, _, window, cx| this.run(Command::CollapseRibbon, window, cx)));
-                let row = bar
+                // A card on the bar, as Outlook's.
+                let card = h_flex()
+                    .px_2()
                     .py_1()
+                    .gap_1()
                     .items_stretch()
+                    .rounded(cx.theme().radius * 2.)
+                    .border_1()
+                    .border_color(border)
+                    .bg(cx.theme().background)
                     .child(div().flex().flex_1().min_w_0().overflow_hidden().child(row))
                     .child(div().flex().items_end().child(fold));
+                let row = div().px_2().pt_0p5().pb_1p5().bg(fill).border_b_1().border_color(border).child(card);
                 match self.ribbon_peek {
                     // Over the window's content, as a menu.
                     true => {
