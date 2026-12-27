@@ -74,6 +74,50 @@ pub fn action(command: Command) -> Box<dyn Action> {
     }
 }
 
+pub fn icon(command: Command) -> IconName {
+    match command {
+        Command::NewMail => IconName::SquarePen,
+        Command::NewEvent => IconName::CalendarPlus,
+        Command::NewContact => IconName::UserPlus,
+        Command::NewTask => IconName::ListTodo,
+        Command::NewNote => IconName::StickyNote,
+        Command::CloseTab => IconName::X,
+        Command::Settings => IconName::Settings,
+        Command::Quit => IconName::LogOut,
+        Command::Find => IconName::Search,
+        Command::SelectAll => IconName::ListChecks,
+        Command::ShowMail => IconName::Mail,
+        Command::ShowCalendar => IconName::Calendar,
+        Command::ShowContacts => IconName::Users,
+        Command::ShowTasks => IconName::ListTodo,
+        Command::ShowNotes => IconName::StickyNote,
+        Command::FolderPane => IconName::PanelLeft,
+        Command::ZoomIn => IconName::ZoomIn,
+        Command::ZoomOut => IconName::ZoomOut,
+        Command::ZoomReset => IconName::Search,
+        Command::Reply => IconName::Reply,
+        Command::ReplyAll => IconName::ReplyAll,
+        Command::Forward => IconName::Forward,
+        Command::Delete => IconName::Trash,
+        Command::Archive => IconName::Archive,
+        Command::Junk => IconName::ShieldAlert,
+        Command::ReadUnread => IconName::MailOpen,
+        Command::Flag => IconName::Flag,
+        Command::NextMail => IconName::ChevronDown,
+        Command::PreviousMail => IconName::ChevronUp,
+        Command::NextTab => IconName::ChevronRight,
+        Command::PreviousTab => IconName::ChevronLeft,
+        Command::Today => IconName::CalendarCheck,
+        Command::Back => IconName::ChevronLeft,
+        Command::Ahead => IconName::ChevronRight,
+        Command::Accounts => IconName::CircleUser,
+        Command::AddAccount => IconName::UserPlus,
+        Command::Rules => IconName::Funnel,
+        Command::Shortcuts => IconName::Keyboard,
+        Command::About => IconName::Info,
+    }
+}
+
 // What a window's menus are built into: GPUI Kit's popups or macOS's menu items.
 pub trait Entries: Sized {
     fn entry(self, label: String, action: Box<dyn Action>, disabled: bool) -> Self;

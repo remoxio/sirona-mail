@@ -89,6 +89,17 @@ pub enum Appearance {
     Dark,
 }
 
+#[derive(Clone, Copy, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum CommandBar {
+    #[default]
+    Toolbar,
+    // Office's: tabs of large buttons in captioned groups.
+    Ribbon,
+    // One row of buttons under the tabs.
+    Simplified,
+}
+
 // What the mail toolbar's buttons show: text alone on macOS and KDE, under the icons on KDE.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
@@ -156,6 +167,8 @@ pub struct Settings {
     pub autostart: bool,
     // The desktop's when none.
     pub toolbar: Option<ToolbarStyle>,
+    // The toolbar, or a ribbon in its place.
+    pub command_bar: CommandBar,
     // Toolbar icons in px, KDE's; the icon theme's when none.
     pub toolbar_icons: Option<u32>,
     // Its hours shown beside the local ones in the calendar.
@@ -193,6 +206,7 @@ impl Default for Settings {
             mail_zoom: 100,
             autostart: false,
             toolbar: None,
+            command_bar: CommandBar::default(),
             toolbar_icons: None,
             second_zone: None,
             language: None,

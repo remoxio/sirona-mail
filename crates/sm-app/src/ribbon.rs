@@ -1,0 +1,316 @@
+// The command bar: the toolbar, or a ribbon in its place, from one set of buttons per module.
+use gpui_kit::component::tab::{Tab, TabBar};
+use sm_core::commands::{self, Command, RIBBON};
+use sm_engine::CommandBar;
+
+use crate::*;
+
+// How a command bar's button is drawn.
+#[derive(Clone, Copy, PartialEq)]
+pub enum Look {
+    Bar { icons: bool, labels: bool },
+    // The classic ribbon's: the icon over the label.
+    Large,
+    // The simplified ribbon's: icon and label in one row.
+    Simple,
+}
+
+impl Look {
+    pub fn button(self, button: Button, icon: impl Into<Icon>, label: String) -> Button {
+        let button = button.ghost().tooltip(label.clone());
+        match self {
+            Look::Bar { icons, labels } => button
+                .tool_button()
+                .small()
+                .when(icons, |button| button.icon(icon.into()))
+                .when(labels, |button| button.label(label)),
+            Look::Large => button.stacked(px(24.)).icon(icon.into()).label(label).h(px(56.)).min_w(px(48.)).px_1p5(),
+            Look::Simple => button.small().icon(icon.into()).label(label),
+        }
+    }
+
+    // A module's New button: the toolbar's stands out.
+    fn main(self, button: Button, icon: impl Into<Icon>, label: String) -> Button {
+        match self {
+            Look::Bar { .. } => button.primary().tool_button().small().icon(icon.into()).label(label),
+            _ => self.button(button, icon, label),
+        }
+    }
+}
+
+pub struct Group {
+    caption: String,
+    items: Vec<AnyElement>,
+    // Pushed to the toolbar's far end.
+    apart: bool,
+}
+
+fn group(caption: String, items: impl IntoIterator<Item = AnyElement>) -> Group {
+    Group { caption, items: items.into_iter().collect(), apart: false }
+}
+
+impl MailWindow {
+    pub(crate) fn command_bar(&self, window: &Window, cx: &mut Context<Self>) -> AnyElement {
+        let search = Input::new(&self.search[self.view as usize])
+            .small()
+            .prefix(Icon::new(IconName::Search).small())
+            .when_some(Kbd::global_binding_for_action(&FocusSearch, window), Input::suffix);
+        let search = div().w(px(280.)).min_w(px(140.)).child(search);
+        let (border, fill) = (cx.theme().border, cx.theme().title_bar);
+        let mail = cx.weak_entity();
+        let bar = h_flex().px_2().gap_1().bg(fill).border_b_1().border_color(border);
+        let divider = || div().w_px().h(px(20.)).mx_1().bg(border);
+        match self.settings.command_bar {
+            CommandBar::Toolbar => {
+                let style = self.toolbar_style();
+                let labels = match style {
+                    ToolbarStyle::Icons => false,
+                    ToolbarStyle::IconsAndText | ToolbarStyle::TextUnder => self.roomy(style, window, cx),
+                    ToolbarStyle::Text => true,
+                };
+                let look = Look::Bar { icons: style != ToolbarStyle::Text, labels };
+                let pane = Button::new("folder-pane")
+                    .ghost()
+                    .tool_button()
+                    .small()
+                    .icon(IconName::Menu)
+                    .tooltip(sm_core::t!("toolbar.side_pane"))
+                    .on_click(cx.listener(|this, _, _, cx| {
+                        this.folder_pane = !this.folder_pane;
+                        cx.notify();
+                    }));
+                let mut bar = bar
+                    .id("toolbar")
+                    .min_h(px(44.))
+                    .py(px(3.))
+                    .context_menu(move |menu, window, cx| Self::toolbar_menu(menu, mail.clone(), window, cx))
+                    .child(pane);
+                for group in self.home(look, cx) {
+                    bar = match group.apart {
+                        true => bar.child(div().flex_1()),
+                        false => bar.child(divider()),
+                    };
+                    bar = bar.children(group.items);
+                }
+                bar.child(div().flex_1()).child(search).into_any_element()
+            }
+            CommandBar::Ribbon | CommandBar::Simplified => {
+                let large = self.settings.command_bar == CommandBar::Ribbon;
+                let look = if large { Look::Large } else { Look::Simple };
+                let groups = match self.ribbon_tab.checked_sub(1).and_then(|at| RIBBON.get(at)) {
+                    Some((_, groups)) => groups
+                        .iter()
+                        .map(|(caption, list)| {
+                            group(sm_core::l10n::tr(caption), list.iter().map(|c| self.command_button(*c, look, cx)))
+                        })
+                        .collect(),
+                    None => self.home(look, cx),
+                };
+                let names = std::iter::once(sm_core::t!("ribbon.home"))
+                    .chain(RIBBON.iter().map(|(name, _)| sm_core::l10n::tr(name)));
+                let tabs = TabBar::new("ribbon-tabs")
+                    .underline()
+                    .small()
+                    .selected_index(self.ribbon_tab)
+                    .children(names.map(|name| Tab::new().label(name)))
+                    .on_click(cx.listener(|this, at: &usize, _, cx| {
+                        this.ribbon_tab = *at;
+                        cx.notify();
+                    }));
+                let head = h_flex().px_2().pt_1().gap_2().bg(fill).child(tabs).child(div().flex_1()).child(search);
+                let muted = cx.theme().muted_foreground;
+                let mut row = bar.id("ribbon").py_1().items_stretch();
+                for (at, group) in groups.into_iter().enumerate() {
+                    if at > 0 {
+                        row = row.child(div().w_px().my_1().mx_1().bg(border));
+                    }
+                    row = match large {
+                        true => row.child(
+                            v_flex()
+                                .items_center()
+                                .child(h_flex().gap_0p5().items_start().children(group.items))
+                                .child(div().text_xs().text_color(muted).child(group.caption)),
+                        ),
+                        false => row.child(h_flex().gap_0p5().children(group.items)),
+                    };
+                }
+                v_flex().child(head).child(row).into_any_element()
+            }
+        }
+    }
+
+    fn command_button(&self, command: Command, look: Look, cx: &mut Context<Self>) -> AnyElement {
+        let button = Button::new(("command", command as usize));
+        let selected = match command {
+            Command::ShowMail => self.view == View::Mail,
+            Command::ShowCalendar => self.view == View::Calendar,
+            Command::ShowContacts => self.view == View::People,
+            Command::ShowTasks => self.view == View::Tasks,
+            Command::ShowNotes => self.view == View::Notes,
+            Command::FolderPane => self.folder_pane,
+            _ => false,
+        };
+        look.button(button, menus::icon(command), commands::label(command))
+            .selected(selected)
+            .disabled(!self.can(command))
+            .on_click(cx.listener(move |this, _, window, cx| this.run(command, window, cx)))
+            .into_any_element()
+    }
+
+    // The open module's own buttons.
+    fn home(&self, look: Look, cx: &mut Context<Self>) -> Vec<Group> {
+        let t = |key: &str| sm_core::l10n::tr(key);
+        match self.view {
+            View::Notes => vec![group(
+                t("ribbon.new"),
+                [look
+                    .main(Button::new("new-note"), IconName::Plus, t("toolbar.new_note"))
+                    .on_click(cx.listener(|this, _, window, cx| this.new_note(window, cx)))
+                    .into_any_element()],
+            )],
+            View::Tasks => {
+                let input = self.new_task.clone();
+                vec![group(
+                    t("ribbon.new"),
+                    [look
+                        .main(Button::new("new-task"), IconName::Plus, t("toolbar.new_task"))
+                        .on_click(move |_, window, cx| input.update(cx, |input, cx| input.focus(window, cx)))
+                        .into_any_element()],
+                )]
+            }
+            View::Calendar => {
+                let week = self.week;
+                let step = |id: &'static str, icon: IconName, tip: String, target: NaiveDate| {
+                    look.button(Button::new(id), icon, tip)
+                        .on_click(cx.listener(move |this, _, _, cx| this.move_week(target, cx)))
+                        .into_any_element()
+                };
+                let today = chrono::Local::now().date_naive();
+                let go = [
+                    step("today", IconName::CalendarCheck, t("toolbar.today"), today),
+                    step("previous-week", IconName::ChevronLeft, t("toolbar.back"), self.span.step(week, false)),
+                    step("next-week", IconName::ChevronRight, t("toolbar.forward"), self.span.step(week, true)),
+                    div().ml_2().text_sm().font_semibold().self_center().child(self.week_label()).into_any_element(),
+                ];
+                let spans = sm_core::dates::Span::ALL.into_iter().map(|span| {
+                    look.button(Button::new(span.name()), IconName::Calendar, span.title())
+                        .selected(self.span == span)
+                        .on_click(cx.listener(move |this, _, _, cx| this.set_span(span, cx)))
+                        .into_any_element()
+                });
+                let tasks = look
+                    .button(Button::new("tasks"), IconName::ListTodo, t("toolbar.tasks"))
+                    .selected(self.tasks_shown)
+                    .on_click(cx.listener(|this, _, _, cx| this.toggle_tasks(cx)))
+                    .into_any_element();
+                let new = look
+                    .main(Button::new("new-event"), IconName::CalendarPlus, t("toolbar.new_event"))
+                    .on_click(cx.listener(|this, _, window, cx| this.new_event(window, cx)));
+                vec![
+                    group(t("ribbon.new"), [new.into_any_element()]),
+                    group(t("ribbon.go_to"), go),
+                    Group { apart: true, ..group(t("ribbon.arrange"), spans) },
+                    group(t("ribbon.show"), [tasks]),
+                ]
+            }
+            View::People => {
+                let account = self.selected.0;
+                let new = look.main(Button::new("new-contact"), IconName::UserPlus, t("toolbar.new_contact")).on_click(
+                    cx.listener(move |this, _, window, cx| {
+                        let book = this.book.clone().unwrap_or_default();
+                        this.edit_contact(account, None, Contact { book, ..Contact::default() }, window, cx)
+                    }),
+                );
+                let group_button = self.writes_groups(account).then(|| {
+                    look.button(Button::new("new-group"), IconName::Users, t("toolbar.new_group"))
+                        .on_click(cx.listener(move |this, _, window, cx| {
+                            let book = this.book.clone().unwrap_or_default();
+                            this.new_group(account, book, window, cx)
+                        }))
+                        .into_any_element()
+                });
+                let import = look
+                    .button(Button::new("import-contacts"), IconName::FolderOpen, t("toolbar.import_contacts"))
+                    .tooltip(t("toolbar.import_contacts.tip"))
+                    .on_click(cx.listener(|this, _, window, cx| this.contacts_file(false, window, cx)));
+                let export = look
+                    .button(Button::new("export-contacts"), IconName::Download, t("toolbar.export_contacts"))
+                    .tooltip(t("toolbar.export_contacts.tip"))
+                    .on_click(cx.listener(|this, _, window, cx| this.contacts_file(true, window, cx)));
+                vec![
+                    group(t("ribbon.new"), std::iter::once(new.into_any_element()).chain(group_button)),
+                    group(t("ribbon.share"), [import.into_any_element(), export.into_any_element()]),
+                ]
+            }
+            View::Mail => self.mail_home(look, cx),
+        }
+    }
+
+    fn mail_home(&self, look: Look, cx: &mut Context<Self>) -> Vec<Group> {
+        let t = |key: &str| sm_core::l10n::tr(key);
+        let junk = self.targets().and_then(|(folder, _)| self.role_of(&folder)) == Some(FolderRole::Junk);
+        let new = look
+            .main(Button::new("new-mail"), IconName::SquarePen, t("toolbar.new_mail"))
+            .tooltip_with_action(t("toolbar.new_mail"), &NewMail, None)
+            .on_click(cx.listener(|this, _, window, cx| this.compose(None, window, cx)));
+        let report = match junk {
+            true => look.button(Button::new("report"), IconName::ShieldCheck, t("toolbar.not_junk")),
+            false => look.button(Button::new("report"), IconName::ShieldAlert, t("toolbar.report_junk")),
+        };
+        let delete = [
+            self.act_button(look.button(Button::new("delete"), IconName::Trash, t("toolbar.delete")), Act::Delete, cx)
+                .into_any_element(),
+            self.act_button(
+                look.button(Button::new("archive"), IconName::Archive, t("toolbar.archive")),
+                Act::Archive,
+                cx,
+            )
+            .into_any_element(),
+            self.act_button(report, Act::Junk, cx).into_any_element(),
+        ];
+        let mut sort =
+            vec![self.move_button(look, cx).into_any_element(), self.snooze_button(look, cx).into_any_element()];
+        if self.labels() {
+            sort.push(self.label_button(look, cx).into_any_element());
+        }
+        let mut respond = |id: &'static str, icon: IconName, key: &str, respond: Respond| {
+            self.respond_button(look.button(Button::new(id), icon, t(key)), respond, cx).into_any_element()
+        };
+        let respond = [
+            respond("reply", IconName::Reply, "toolbar.reply", Respond::Reply),
+            respond("reply-all", IconName::ReplyAll, "toolbar.reply_all", Respond::ReplyAll),
+            respond("forward", IconName::Forward, "toolbar.forward_mail", Respond::Forward),
+        ];
+        let tags = [
+            look.button(Button::new("read"), IconName::MailOpen, t("toolbar.read_unread"))
+                .disabled(self.shown().is_none())
+                .on_click(cx.listener(|this, _, _, cx| this.toggle_read(cx)))
+                .into_any_element(),
+            look.button(Button::new("flag"), IconName::Flag, t("toolbar.flag"))
+                .selected(self.all_flagged())
+                .disabled(self.targets().is_none())
+                .on_click(cx.listener(|this, _, _, cx| this.flag(cx)))
+                .into_any_element(),
+        ];
+        let mut groups = vec![
+            group(t("ribbon.new"), [new.into_any_element()]),
+            group(t("ribbon.delete"), delete),
+            group(t("ribbon.move"), sort),
+            group(t("ribbon.respond"), respond),
+            group(t("ribbon.tags"), tags),
+        ];
+        if cx.theme().is_dark() {
+            let light = self.settings.light_mail;
+            let tip = if light { t("toolbar.light_mail.off") } else { t("toolbar.light_mail.on") };
+            let button = look
+                .button(Button::new("light-mail"), IconName::Sun, t("toolbar.light_mail"))
+                .selected(light)
+                .tooltip(tip)
+                .on_click(cx.listener(move |this, _, window, cx| {
+                    this.change_settings(window, cx, |settings| settings.light_mail = !light)
+                }));
+            groups.push(group(t("ribbon.reading"), [button.into_any_element()]));
+        }
+        groups
+    }
+}

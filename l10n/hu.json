@@ -1061,6 +1061,9 @@
   "command.settings": {
     "message": "Beállítások…"
   },
+  "command.side_pane": {
+    "message": "Oldalsáv"
+  },
   "command.zoom_reset": {
     "message": "Eredeti méret"
   },
@@ -2423,6 +2426,57 @@
   "respond.quote.header": {
     "message": "{from} ezt írta (időpont: {date}):"
   },
+  "ribbon.accounts": {
+    "message": "Fiókok"
+  },
+  "ribbon.arrange": {
+    "message": "Elrendezés"
+  },
+  "ribbon.delete": {
+    "message": "Törlés"
+  },
+  "ribbon.go_to": {
+    "message": "Ugrás"
+  },
+  "ribbon.home": {
+    "message": "Kezdőlap"
+  },
+  "ribbon.layout": {
+    "message": "Elrendezés"
+  },
+  "ribbon.mail": {
+    "message": "Levelek"
+  },
+  "ribbon.modules": {
+    "message": "Modulok"
+  },
+  "ribbon.move": {
+    "message": "Áthelyezés"
+  },
+  "ribbon.new": {
+    "message": "Új"
+  },
+  "ribbon.options": {
+    "message": "Beállítások"
+  },
+  "ribbon.reading": {
+    "message": "Olvasás"
+  },
+  "ribbon.respond": {
+    "message": "Válasz"
+  },
+  "ribbon.share": {
+    "message": "Megosztás"
+  },
+  "ribbon.show": {
+    "message": "Megjelenítés"
+  },
+  "ribbon.tags": {
+    "message": "Címkék"
+  },
+  "ribbon.zoom": {
+    "message": "Nagyítás"
+  },
   "rules.account_read_failed": {
     "message": "Nem sikerült beolvasni a fiók szabályait: {reason}"
   },
@@ -2584,6 +2638,15 @@
   },
   "settings.cancel": {
     "message": "Mégse"
+  },
+  "settings.command_bar.ribbon": {
+    "message": "Menüszalag"
+  },
+  "settings.command_bar.simplified": {
+    "message": "Egyszerűsített menüszalag"
+  },
+  "settings.command_bar.toolbar": {
+    "message": "Eszköztár"
   },
   "settings.commands": {
     "message": "Parancsok"

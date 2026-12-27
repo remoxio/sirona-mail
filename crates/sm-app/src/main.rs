@@ -34,6 +34,8 @@ mod list_changes;
 mod mail_actions;
 mod mailto;
 mod menus;
+mod ribbon;
+use ribbon::Look;
 mod message_tabs;
 mod message_window;
 mod mock;
@@ -209,6 +211,8 @@ struct MailWindow {
     task_list: Option<String>,
     new_task: Entity<InputState>,
     menu_bar: Entity<gpui_kit::component::menu::AppMenuBar>,
+    // The ribbon's open tab, Home first.
+    ribbon_tab: usize,
     notes: HashMap<usize, Result<Vec<sm_core::Note>, String>>,
     // The note open: its id, empty for a new one.
     note: Option<String>,
@@ -606,6 +610,7 @@ impl MailWindow {
             task_list: None,
             new_task,
             menu_bar,
+            ribbon_tab: 0,
             notes: HashMap::new(),
             note: None,
             note_editor,
@@ -1316,7 +1321,7 @@ impl Render for MailWindow {
                                     .flex_1()
                                     .min_w_0()
                                     .h_full()
-                                    .child(self.toolbar(window, cx))
+                                    .child(self.command_bar(window, cx))
                                     .children(self.banner.clone().map(|text| {
                                         div()
                                             .px_3()

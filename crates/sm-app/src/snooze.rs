@@ -1,11 +1,10 @@
 // Snooze: mail waits in a "Snoozed" folder on the server; this app moves it back on time.
 use chrono::{DateTime, Local, TimeZone};
 use gpui_kit::assets::IconName;
-use gpui_kit::component::button::{Button, ButtonVariants};
+use gpui_kit::component::button::Button;
 use gpui_kit::component::menu::{DropdownMenu, PopupMenuItem};
 use gpui_kit::component::notification::Notification;
-use gpui_kit::component::{Disableable, Sizable, WindowExt};
-use gpui_kit::prelude::FluentBuilder;
+use gpui_kit::component::{Disableable, WindowExt};
 use gpui_kit::*;
 use sm_core::snooze::{self, FOLDER, Snoozed};
 use sm_core::t;
@@ -127,15 +126,9 @@ impl MailWindow {
         }
     }
 
-    pub fn snooze_button(&self, roomy: bool, cx: &mut Context<Self>) -> impl IntoElement {
+    pub fn snooze_button(&self, look: crate::ribbon::Look, cx: &mut Context<Self>) -> impl IntoElement + use<> {
         let mail = cx.weak_entity();
-        Button::new("snooze")
-            .ghost()
-            .tool_button()
-            .small()
-            .when(self.toolbar_style() != sm_engine::ToolbarStyle::Text, |button| button.icon(IconName::AlarmClock))
-            .when(roomy, |button| button.label(t!("snooze.button")))
-            .tooltip(t!("snooze.button"))
+        look.button(Button::new("snooze"), IconName::AlarmClock, t!("snooze.button"))
             .disabled(self.targets().is_none())
             .dropdown_menu(move |mut menu, _, _| {
                 for (name, at) in snooze::presets(Local::now()) {

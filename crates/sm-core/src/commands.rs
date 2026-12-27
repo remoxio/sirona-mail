@@ -115,6 +115,25 @@ pub const MENUS: [(&str, Items); 7] = [
     ("menu.help", &[Some(Shortcuts), Some(About)]),
 ];
 
+// The ribbon's tabs after Home, which holds the open module's own buttons.
+pub type Group = (&'static str, &'static [Command]);
+
+pub const RIBBON: [(&str, &[Group]); 3] = [
+    (
+        "menu.view",
+        &[
+            ("ribbon.modules", &[ShowMail, ShowCalendar, ShowContacts, ShowTasks, ShowNotes]),
+            ("ribbon.layout", &[FolderPane]),
+            ("ribbon.zoom", &[ZoomIn, ZoomOut, ZoomReset]),
+        ],
+    ),
+    (
+        "menu.tools",
+        &[("ribbon.accounts", &[Accounts, AddAccount]), ("ribbon.mail", &[Rules]), ("ribbon.options", &[Settings])],
+    ),
+    ("menu.help", &[("menu.help", &[Shortcuts, About])]),
+];
+
 // Kept by macOS's application menu, not in the app's own.
 pub const APP_MENU: [Command; 4] = [About, Settings, Shortcuts, Quit];
 
@@ -135,7 +154,7 @@ pub fn label(command: Command) -> String {
         ShowContacts => crate::t!("app.view.contacts"),
         ShowTasks => crate::t!("app.view.tasks"),
         ShowNotes => crate::t!("app.view.notes"),
-        FolderPane => crate::t!("toolbar.side_pane"),
+        FolderPane => crate::t!("command.side_pane"),
         ZoomIn => crate::t!("viewer.zoom.in"),
         ZoomOut => crate::t!("viewer.zoom.out"),
         ZoomReset => crate::t!("command.zoom_reset"),

@@ -314,7 +314,19 @@ impl SettingsDialog {
                 cx.notify();
             }),
         );
-        let commands = v_flex().gap_2().when(!cfg!(target_os = "macos"), |group| group.child(menu_bar));
+        const BARS: [(sm_engine::CommandBar, &str); 3] = [
+            (sm_engine::CommandBar::Toolbar, "settings.command_bar.toolbar"),
+            (sm_engine::CommandBar::Ribbon, "settings.command_bar.ribbon"),
+            (sm_engine::CommandBar::Simplified, "settings.command_bar.simplified"),
+        ];
+        let bars = RadioGroup::horizontal("command-bar")
+            .children(BARS.map(|(_, label)| tr(label)))
+            .selected_index(BARS.iter().position(|(bar, _)| *bar == self.draft.command_bar))
+            .on_click(cx.listener(|this, at: &usize, _, cx| {
+                this.draft.command_bar = BARS[*at].0;
+                cx.notify();
+            }));
+        let commands = v_flex().gap_2().child(bars).when(!cfg!(target_os = "macos"), |group| group.child(menu_bar));
         vec![
             group(t!("settings.theme"), themes),
             group(t!("settings.commands"), commands),

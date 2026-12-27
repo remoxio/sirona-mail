@@ -1408,6 +1408,10 @@
     "description": "Menu bar",
     "message": "Settings…"
   },
+  "command.side_pane": {
+    "description": "Menu bar and ribbon: the folder pane on or off",
+    "message": "Side pane"
+  },
   "command.zoom_reset": {
     "description": "Menu bar",
     "message": "Actual size"
@@ -3221,6 +3225,74 @@
     "description": "Line above the quoted original in a reply; written into the mail",
     "message": "On {date}, {from} wrote:"
   },
+  "ribbon.accounts": {
+    "description": "A ribbon tab or a group's caption under its buttons",
+    "message": "Accounts"
+  },
+  "ribbon.arrange": {
+    "description": "A ribbon tab or a group's caption under its buttons",
+    "message": "Arrange"
+  },
+  "ribbon.delete": {
+    "description": "A ribbon tab or a group's caption under its buttons",
+    "message": "Delete"
+  },
+  "ribbon.go_to": {
+    "description": "A ribbon tab or a group's caption under its buttons",
+    "message": "Go to"
+  },
+  "ribbon.home": {
+    "description": "A ribbon tab or a group's caption under its buttons",
+    "message": "Home"
+  },
+  "ribbon.layout": {
+    "description": "A ribbon tab or a group's caption under its buttons",
+    "message": "Layout"
+  },
+  "ribbon.mail": {
+    "description": "A ribbon tab or a group's caption under its buttons",
+    "message": "Mail"
+  },
+  "ribbon.modules": {
+    "description": "A ribbon tab or a group's caption under its buttons",
+    "message": "Modules"
+  },
+  "ribbon.move": {
+    "description": "A ribbon tab or a group's caption under its buttons",
+    "message": "Move"
+  },
+  "ribbon.new": {
+    "description": "A ribbon tab or a group's caption under its buttons",
+    "message": "New"
+  },
+  "ribbon.options": {
+    "description": "A ribbon tab or a group's caption under its buttons",
+    "message": "Options"
+  },
+  "ribbon.reading": {
+    "description": "A ribbon tab or a group's caption under its buttons",
+    "message": "Reading"
+  },
+  "ribbon.respond": {
+    "description": "A ribbon tab or a group's caption under its buttons",
+    "message": "Respond"
+  },
+  "ribbon.share": {
+    "description": "A ribbon tab or a group's caption under its buttons",
+    "message": "Share"
+  },
+  "ribbon.show": {
+    "description": "A ribbon tab or a group's caption under its buttons",
+    "message": "Show"
+  },
+  "ribbon.tags": {
+    "description": "A ribbon tab or a group's caption under its buttons",
+    "message": "Tags"
+  },
+  "ribbon.zoom": {
+    "description": "A ribbon tab or a group's caption under its buttons",
+    "message": "Zoom"
+  },
   "rules.account_read_failed": {
     "description": "Problem",
     "message": "The account's rules could not be read: {reason}"
@@ -3436,6 +3508,18 @@
   "settings.cancel": {
     "description": "Button",
     "message": "Cancel"
+  },
+  "settings.command_bar.ribbon": {
+    "description": "Settings › Appearance › Commands",
+    "message": "Ribbon"
+  },
+  "settings.command_bar.simplified": {
+    "description": "Settings › Appearance › Commands",
+    "message": "Simplified ribbon"
+  },
+  "settings.command_bar.toolbar": {
+    "description": "Settings › Appearance › Commands",
+    "message": "Toolbar"
   },
   "settings.commands": {
     "description": "Settings › Appearance",
