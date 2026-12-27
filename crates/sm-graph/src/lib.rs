@@ -533,6 +533,30 @@ fn recurrence(event: &CalendarEvent, start: i64) -> Value {
     json!({ "pattern": pattern, "range": range })
 }
 
+// A rule kept as Graph gave it, moved by `days`: its weekdays go with it, a day of the month or year
+// becomes `first`'s.
+fn shift_pattern(pattern: &mut Value, days: i64, first: NaiveDate) {
+    const DAYS: [&str; 7] = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"];
+    if let Some(weekdays) = pattern["daysOfWeek"].as_array_mut() {
+        for weekday in weekdays {
+            if let Some(at) =
+                weekday.as_str().and_then(|name| DAYS.iter().position(|day| day.eq_ignore_ascii_case(name)))
+            {
+                *weekday = json!(DAYS[(at as i64 + days).rem_euclid(7) as usize]);
+            }
+        }
+    }
+    match pattern["type"].as_str() {
+        Some("absoluteMonthly") => pattern["dayOfMonth"] = json!(first.day()),
+        Some("absoluteYearly") => {
+            pattern["dayOfMonth"] = json!(first.day());
+            pattern["month"] = json!(first.month());
+        }
+        Some("relativeYearly") => pattern["month"] = json!(first.month()),
+        _ => {}
+    }
+}
+
 // All of a series: it moves as the shown event did, in local time, its rule's first day with it.
 fn series_changes(
     changes: &mut Value,
@@ -556,7 +580,13 @@ fn series_changes(
         changes["end"] = graph_time(start + (event.end - event.start), event.all_day, zone);
         if event.repeat == Repeat::Other && master.recurrence.is_object() {
             let mut rule = master.recurrence.clone();
-            rule["range"]["startDate"] = json!(local(start).map(|time| time.date().format("%Y-%m-%d").to_string()));
+            let first = local(start).map(|time| time.date());
+            rule["range"]["startDate"] = json!(first.map(|day| day.format("%Y-%m-%d").to_string()));
+            let days =
+                local(event.start).zip(local(before.start)).map(|(to, from)| (to.date() - from.date()).num_days());
+            if let (Some(first), Some(days)) = (first, days) {
+                shift_pattern(&mut rule["pattern"], days, first);
+            }
             changes["recurrence"] = rule;
         }
     }
@@ -1827,6 +1857,16 @@ fn replies_setting(reply: &AutoReply) -> Value {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn moves_a_kept_rule_with_its_series() {
+        let mut weekly = json!({ "type": "weekly", "interval": 1, "daysOfWeek": ["thursday", "Sunday"] });
+        shift_pattern(&mut weekly, -2, NaiveDate::from_ymd_opt(2026, 12, 1).unwrap());
+        assert_eq!(weekly["daysOfWeek"], json!(["tuesday", "friday"]));
+        let mut monthly = json!({ "type": "absoluteYearly", "interval": 1, "dayOfMonth": 3, "month": 12 });
+        shift_pattern(&mut monthly, 30, NaiveDate::from_ymd_opt(2027, 1, 2).unwrap());
+        assert_eq!((monthly["dayOfMonth"].clone(), monthly["month"].clone()), (json!(2), json!(1)));
+    }
 
     #[test]
     fn reads_a_batched_photo() {

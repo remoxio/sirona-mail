@@ -6,12 +6,13 @@ use calcard::common::timezone::Tz;
 use calcard::icalendar::dates::TimeOrDelta;
 use calcard::icalendar::{
     ICalendar, ICalendarAction, ICalendarClassification, ICalendarComponent, ICalendarComponentType, ICalendarDay,
-    ICalendarDuration, ICalendarEntry, ICalendarFrequency, ICalendarMethod, ICalendarParameter, ICalendarParameterName,
-    ICalendarParameterValue, ICalendarParticipationStatus, ICalendarProperty, ICalendarRecurrenceRule, ICalendarStatus,
-    ICalendarTransparency, ICalendarValue, ICalendarValueType, ICalendarWeekday,
+    ICalendarDuration, ICalendarEntry, ICalendarFrequency, ICalendarMethod, ICalendarMonth, ICalendarParameter,
+    ICalendarParameterName, ICalendarParameterValue, ICalendarParticipationStatus, ICalendarProperty,
+    ICalendarRecurrenceRule, ICalendarStatus, ICalendarTransparency, ICalendarValue, ICalendarValueType,
+    ICalendarWeekday,
 };
 use calcard::vcard::{VCard, VCardProperty};
-use chrono::{DateTime, Local, NaiveDate, NaiveDateTime, TimeZone};
+use chrono::{DateTime, Datelike, Local, NaiveDate, NaiveDateTime, TimeZone};
 use reqwest::header::{CONTENT_TYPE, HeaderName, IF_MATCH, IF_NONE_MATCH, LOCATION};
 use reqwest::{Client, Method, StatusCode, Url};
 use roxmltree::{Document, Node};
@@ -806,6 +807,34 @@ fn write_times(component: &mut ICalendarComponent, all_day: bool, start: i64, en
 }
 
 // A new rule drops the dates the old one added or left out.
+// A rule kept as it was, moved by `days`: its weekdays go with it, a single day of the month and month
+// become `first`'s.
+fn shift_rule(component: &mut ICalendarComponent, days: i64, first: NaiveDate) {
+    const ORDER: [ICalendarWeekday; 7] = [
+        ICalendarWeekday::Sunday,
+        ICalendarWeekday::Monday,
+        ICalendarWeekday::Tuesday,
+        ICalendarWeekday::Wednesday,
+        ICalendarWeekday::Thursday,
+        ICalendarWeekday::Friday,
+        ICalendarWeekday::Saturday,
+    ];
+    let Some(entry) = component.property_mut(&ICalendarProperty::Rrule) else { return };
+    let Some(ICalendarValue::RecurrenceRule(rule)) = entry.values.first_mut() else { return };
+    for day in &mut rule.byday {
+        let at = ORDER.iter().position(|weekday| *weekday == day.weekday).unwrap_or(0) as i64;
+        day.weekday = ORDER[(at + days).rem_euclid(7) as usize];
+    }
+    if let [day] = rule.bymonthday.as_mut_slice()
+        && *day > 0
+    {
+        *day = first.day() as i8;
+    }
+    if let [month] = rule.bymonth.as_mut_slice() {
+        *month = ICalendarMonth::new(first.month() as u8, false);
+    }
+}
+
 fn write_rule(component: &mut ICalendarComponent, event: &CalendarEvent) {
     let rule = rule(event)
         .map(|rule| entry(ICalendarProperty::Rrule, Vec::new(), ICalendarValue::RecurrenceRule(Box::new(rule))));
@@ -907,6 +936,11 @@ fn change(
                 let start = start.ok_or_else(changed_elsewhere)?;
                 let end = start + (event.end - event.start);
                 write_times(&mut ical.components[master], event.all_day, start, end, zone);
+                let days =
+                    local(event.start).zip(local(before.start)).map(|(to, from)| (to.date() - from.date()).num_days());
+                if let (Repeat::Other, Some(days), Some(first)) = (event.repeat, days, local(start)) {
+                    shift_rule(&mut ical.components[master], days, first.date());
+                }
             }
             if event.repeat != Repeat::Other && (times || ruled) {
                 write_rule(&mut ical.components[master], event);
@@ -2561,6 +2595,11 @@ BEGIN:VALARM\r\nACTION:DISPLAY\r\nTRIGGER:-PT15M\r\nDESCRIPTION:Reminder\r\nEND:
             week(&text, "2026-11-30"),
             [(monday, monday + 900, "Stand-up".into()), (wednesday, wednesday + 900, "Stand-up".into())]
         );
+        // A day later: the kept rule's weekdays go with it.
+        let next_day = CalendarEvent { start: longer.start + 86_400, end: longer.end + 86_400, ..longer.clone() };
+        let text = written(WEEKLY, |ical| change(ical, Some(&longer), &next_day, true, zone).unwrap());
+        assert!(text.contains("DTSTART;TZID=Europe/Budapest:20261103T093000"), "{text}");
+        assert!(text.contains("RRULE:FREQ=WEEKLY;BYDAY=TU,TH"), "{text}");
         // A plain rule picked takes the weekday of the new start.
         let weekly = CalendarEvent { repeat: Repeat::Weekly, ..later };
         let text = written(WEEKLY, |ical| change(ical, Some(&longer), &weekly, true, zone).unwrap());
