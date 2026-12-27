@@ -718,12 +718,14 @@ fn fit_wide_cells(document: &mut BaseDocument) -> bool {
     !changes.is_empty()
 }
 
-// Blitz lays out `display: table-cell` only inside tables; HubSpot's columns are such divs side by side.
+// Blitz lays out cells only where both the row and the cell say so; browsers make up what is missing.
+// Divs with `display: table-cell` (HubSpot's columns) go side by side; a row's child of another display
+// (`<td style="display:flex">`) stays a cell.
 fn loose_cells(document: &mut BaseDocument) -> bool {
     let display = |node: &Node| node.primary_styles().map(|style| style.get_box().display);
     let mut changes: Vec<(NodeId, String)> = Vec::new();
     for (id, node) in document.tree().iter() {
-        if node.element_data().is_none() || display(node) == Some(Display::TableRow) {
+        if node.element_data().is_none() {
             continue;
         }
         let cells: Vec<&Node> = node
@@ -732,6 +734,14 @@ fn loose_cells(document: &mut BaseDocument) -> bool {
             .filter_map(|child| document.get_node(*child))
             .filter(|child| child.element_data().is_some())
             .collect();
+        if display(node) == Some(Display::TableRow) {
+            let odd = cells.iter().filter(|cell| !matches!(display(cell), Some(Display::TableCell | Display::None)));
+            for cell in odd {
+                let style = cell.attr(local_name!("style")).unwrap_or_default();
+                changes.push((cell.id, format!("{style};display:table-cell !important")));
+            }
+            continue;
+        }
         if cells.is_empty() || !cells.iter().all(|cell| display(cell) == Some(Display::TableCell)) {
             continue;
         }
@@ -742,6 +752,98 @@ fn loose_cells(document: &mut BaseDocument) -> bool {
             let flex = if auto { "1 1 auto" } else { "0 1 auto" };
             let style = cell.attr(local_name!("style")).unwrap_or_default();
             changes.push((cell.id, format!("{style};display:block !important;flex:{flex}")));
+        }
+    }
+    let mut mutator = document.mutate();
+    for (id, style) in &changes {
+        mutator.set_attribute(*id, QualName::new(None, ns!(), local_name!("style")), style);
+    }
+    !changes.is_empty()
+}
+
+// A cell's pixel width is a preference in browsers: cells shrink when a row overflows its table's room.
+// Blitz keeps them fixed and widens the table, so they are scaled down here.
+fn fit_rows(document: &mut BaseDocument) -> bool {
+    let name = |node: &Node| node.element_data().map(|element| element.name.local.to_string()).unwrap_or_default();
+    let width = |node: &Node| match &node.primary_styles()?.get_position().width {
+        Size::LengthPercentage(length) => match length.0.to_length() {
+            Some(px) => Some(Ok(px.px())),
+            None => length.0.to_percentage().map(|share| Err(share.0)),
+        },
+        _ => None,
+    };
+    let max_width = |node: &Node| match &node.primary_styles()?.get_position().max_width {
+        style::values::computed::MaxSize::LengthPercentage(length) => length.0.to_length().map(|px| px.px()),
+        _ => None,
+    };
+    let children = |node: &Node| -> Vec<NodeId> {
+        node.children.iter().copied().filter(|child| document.get_node(*child).is_some_and(Node::is_element)).collect()
+    };
+    // What the layout would give the table if its cells gave in, and whether that passes through a cell.
+    let room = |table: &Node| -> Option<(f32, bool)> {
+        let share = match width(table) {
+            Some(Ok(px)) => return Some((px, false)),
+            Some(Err(share)) => share,
+            None => 1.,
+        };
+        let (mut node, mut boxes, mut in_cell) = (table, 0., false);
+        loop {
+            node = document.get_node(node.parent?)?;
+            if let Some(most) = max_width(node) {
+                return Some(((most - boxes) * share, in_cell));
+            }
+            match name(node).as_str() {
+                "td" | "th" | "table" => {
+                    if let Some(Ok(px)) = width(node) {
+                        return Some(((px - boxes) * share, true));
+                    }
+                    if name(node) != "table" {
+                        let layout = node.final_layout();
+                        boxes += layout.padding.left + layout.padding.right + layout.border.left + layout.border.right;
+                        in_cell = true;
+                    }
+                }
+                "tr" | "tbody" | "thead" | "tfoot" => {}
+                _ => return Some(((node.final_layout().content_box_width() - boxes) * share, in_cell)),
+            }
+        }
+    };
+    let mut changes: Vec<(NodeId, String)> = Vec::new();
+    for (_, table) in document.tree().iter().filter(|(_, node)| name(node) == "table") {
+        let Some((room, in_cell)) = room(table).filter(|(room, _)| *room > 0.) else { continue };
+        // Blitz takes a percentage inside a cell from the wrong box, past the cells' padding.
+        if in_cell && matches!(width(table), Some(Err(_))) && room < table.final_layout().size.width - 1. {
+            let style = table.attr(local_name!("style")).unwrap_or_default();
+            changes.push((table.id, format!("{style};width:{room}px !important")));
+        }
+        let rows: Vec<NodeId> = children(table)
+            .into_iter()
+            .flat_map(|child| match document.get_node(child).map(name).as_deref() {
+                Some("tr") => vec![child],
+                Some("tbody" | "thead" | "tfoot") => document.get_node(child).map(children).unwrap_or_default(),
+                _ => Vec::new(),
+            })
+            .collect();
+        let mut factor: f32 = 1.;
+        let mut fixed: Vec<(NodeId, f32)> = Vec::new();
+        for row in rows.iter().filter_map(|row| document.get_node(*row)) {
+            let (mut widths, mut boxes) = (0., 0.);
+            for cell in children(row).into_iter().filter_map(|cell| document.get_node(cell)) {
+                let Some(Ok(px)) = width(cell) else { continue };
+                let layout = cell.final_layout();
+                boxes += layout.padding.left + layout.padding.right + layout.border.left + layout.border.right;
+                widths += px;
+                fixed.push((cell.id, px));
+            }
+            if widths > 0. && widths + boxes > room + 1. {
+                factor = factor.min(((room - boxes) / widths).max(0.1));
+            }
+        }
+        if factor < 1. {
+            for (id, px) in fixed {
+                let style = document.get_node(id).and_then(|cell| cell.attr(local_name!("style"))).unwrap_or_default();
+                changes.push((id, format!("{style};width:{}px !important", px * factor)));
+            }
         }
     }
     let mut mutator = document.mutate();
@@ -840,7 +942,7 @@ pub fn render(html: &str, options: &Options) -> Page {
         loading = loading.or(fetch_all(pending, deadline));
         document.resolve(0.);
     }
-    if row_borders(&mut document) | fit_wide_cells(&mut document) {
+    if row_borders(&mut document) | fit_wide_cells(&mut document) | fit_rows(&mut document) {
         document.resolve(0.);
     }
     let natural = natural_width(&document);
@@ -1000,6 +1102,41 @@ mod tests {
         let page = render(html, &Options { width: 600., scale: 1., dark: false, remote: false });
         assert_eq!(pixel(&page, 100, 10)[..3], [255, 0, 0]);
         assert_eq!(pixel(&page, 300, 10)[..3], [0, 0, 255]);
+    }
+
+    #[test]
+    fn shrinks_cells_that_overflow_their_table() {
+        let html = r#"<!DOCTYPE html><body style="margin:0"><table cellpadding="0" cellspacing="0" style="width:300px"><tr>
+            <td style="width:200px;height:20px;background:#ff0000"></td><td style="width:200px;background:#0000ff"></td>
+            </tr></table></body></html>"#;
+        let page = render(html, &Options { width: 600., scale: 1., dark: false, remote: false });
+        assert_eq!(pixel(&page, 140, 10)[..3], [255, 0, 0]);
+        assert_eq!(pixel(&page, 160, 10)[..3], [0, 0, 255]);
+        assert_eq!(pixel(&page, 310, 10)[..3], [255, 255, 255], "the table keeps its 300px");
+    }
+
+    #[test]
+    fn fits_a_full_width_table_inside_a_padded_cell() {
+        let html = r#"<!DOCTYPE html><body style="margin:0"><table cellpadding="0" cellspacing="0" style="width:300px">
+            <tr><td style="height:10px;background:#ff0000"></td></tr>
+            <tr><td style="padding:0 30px"><table cellpadding="0" cellspacing="0" style="width:100%"><tr>
+            <td style="height:10px;background:#0000ff"></td></tr></table></td></tr></table></body></html>"#;
+        let page = render(html, &Options { width: 600., scale: 1., dark: false, remote: false });
+        assert_eq!(pixel(&page, 295, 5)[..3], [255, 0, 0]);
+        assert_eq!(pixel(&page, 305, 5)[..3], [255, 255, 255], "the outer table keeps its 300px");
+        assert_eq!(pixel(&page, 265, 15)[..3], [0, 0, 255]);
+        assert_eq!(pixel(&page, 275, 15)[..3], [255, 255, 255], "the inner one stops at the padding");
+    }
+
+    #[test]
+    fn keeps_a_flex_cell_in_its_row() {
+        let html = format!(
+            r#"<html><body style="margin:0"><table cellpadding="0" cellspacing="0" style="width:200px"><tr>
+            <td style="display:flex"><img src="{DOT}" width="200" height="40"></td></tr>
+            <tr><td style="height:20px;background:#0000ff"></td></tr></table></body></html>"#
+        );
+        let page = render(&html, &Options { width: 400., scale: 1., dark: false, remote: false });
+        assert_eq!(pixel(&page, 10, 50)[..3], [0, 0, 255], "the blue row comes under the picture");
     }
 
     #[test]
