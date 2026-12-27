@@ -150,14 +150,7 @@ pub const RIBBON: [(&str, &[Group]); 4] = [
             ("ribbon.import", &[ImportMail]),
         ],
     ),
-    (
-        "menu.view",
-        &[
-            ("ribbon.modules", &[ShowMail, ShowCalendar, ShowContacts, ShowTasks, ShowNotes]),
-            ("ribbon.layout", &[FolderPane]),
-            ("ribbon.zoom", &[ZoomIn, ZoomOut, ZoomReset]),
-        ],
-    ),
+    ("menu.view", &[("ribbon.zoom", &[ZoomIn, ZoomOut, ZoomReset])]),
     (
         "menu.tools",
         &[

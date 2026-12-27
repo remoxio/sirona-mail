@@ -3293,17 +3293,9 @@
     "description": "Ribbon group caption on the Folder tab.",
     "message": "Import"
   },
-  "ribbon.layout": {
-    "description": "A ribbon tab or a group's caption under its buttons",
-    "message": "Layout"
-  },
   "ribbon.mail": {
     "description": "A ribbon tab or a group's caption under its buttons",
     "message": "Mail"
-  },
-  "ribbon.modules": {
-    "description": "A ribbon tab or a group's caption under its buttons",
-    "message": "Modules"
   },
   "ribbon.move": {
     "description": "A ribbon tab or a group's caption under its buttons",

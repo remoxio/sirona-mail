@@ -313,8 +313,11 @@ impl MailWindow {
         Self::style_of(&self.settings)
     }
 
-    // What Qt's tool buttons are drawn for.
+    // What Qt's tool buttons are drawn for; the simplified ribbon's as a toolbar's with small icons.
     pub(crate) fn toolbar_layout(settings: &Settings) -> gpui_look::ToolbarLayout {
+        if settings.command_bar == sm_engine::CommandBar::Simplified {
+            return gpui_look::ToolbarLayout { icon: Self::kde().then_some(16), under: false };
+        }
         let icon = settings.toolbar_icons.filter(|_| Self::kde());
         gpui_look::ToolbarLayout { icon, under: Self::style_of(settings) == ToolbarStyle::TextUnder }
     }

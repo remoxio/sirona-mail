@@ -2477,14 +2477,8 @@
   "ribbon.import": {
     "message": "Importálás"
   },
-  "ribbon.layout": {
-    "message": "Elrendezés"
-  },
   "ribbon.mail": {
     "message": "Levelek"
-  },
-  "ribbon.modules": {
-    "message": "Modulok"
   },
   "ribbon.move": {
     "message": "Áthelyezés"

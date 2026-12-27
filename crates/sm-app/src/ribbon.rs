@@ -25,7 +25,7 @@ impl Look {
                 .when(icons, |button| button.icon(icon.into()))
                 .when(labels, |button| button.label(label)),
             Look::Large => button.stacked(px(24.)).icon(icon.into()).label(label).h(px(56.)).min_w(px(48.)).px_1p5(),
-            Look::Simple => button.small().icon(icon.into()).label(label),
+            Look::Simple => button.tool_button().small().icon(icon.into()).label(label),
         }
     }
 
@@ -60,10 +60,9 @@ fn group(caption: String, items: impl IntoIterator<Item = AnyElement>) -> Group 
 impl MailWindow {
     pub(crate) fn command_bar(&self, window: &Window, cx: &mut Context<Self>) -> AnyElement {
         let search = Input::new(&self.search[self.view as usize])
-            .small()
             .prefix(Icon::new(IconName::Search).small())
             .when_some(Kbd::global_binding_for_action(&FocusSearch, window), Input::suffix);
-        let search = div().w(px(280.)).min_w(px(140.)).child(search);
+        let search = div().w(px(400.)).min_w(px(160.)).child(search);
         let (border, fill) = (cx.theme().border, cx.theme().title_bar);
         let mail = cx.weak_entity();
         let bar = h_flex().px_2().gap_1().bg(fill).border_b_1().border_color(border);
@@ -146,8 +145,15 @@ impl MailWindow {
                         cx.notify();
                     }));
                 let collapsed = self.settings.ribbon_collapsed;
-                let head =
-                    h_flex().px_2().pt_1().gap_2().bg(fill).child(pane).child(tabs).child(div().flex_1()).child(search);
+                let head = h_flex()
+                    .px_2()
+                    .pt_0p5()
+                    .gap_2()
+                    .bg(fill)
+                    .child(pane)
+                    .child(tabs)
+                    .child(div().flex_1())
+                    .child(search);
                 let head = head.when(collapsed, |head| head.pb_1().border_b_1().border_color(border));
                 let mail_of_row = mail.clone();
                 let ribbon = v_flex()
