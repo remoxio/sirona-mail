@@ -420,6 +420,11 @@ impl MailWindow {
         cx.notify();
     }
 
+    pub(crate) fn leave_unified(&mut self, cx: &mut Context<Self>) {
+        self.select(self.selected.clone(), cx);
+        cx.notify();
+    }
+
     // Every mail account's Inbox, narrowed by the search box and the filter.
     pub(crate) fn unified_rows(&self) -> Vec<(usize, &str, &MessageSummary)> {
         let own: Vec<String> = self.accounts.iter().map(|account| account.address.to_lowercase()).collect();

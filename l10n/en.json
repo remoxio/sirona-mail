@@ -389,7 +389,7 @@
   },
   "account.manager.about": {
     "description": "Accounts dialog",
-    "message": "Turn each account's tabs on or off. The side bar shows the accounts in this order."
+    "message": "Turn each account's modules on or off. The tab bar shows the accounts in this order."
   },
   "account.manager.add": {
     "description": "Accounts dialog",
@@ -657,7 +657,7 @@
   },
   "app.no_tabs": {
     "description": "Main window",
-    "message": "No account has a tab turned on. Turn them on in Accounts, on the cog's menu."
+    "message": "No account has a module turned on. Turn them on in Accounts, on the cog's menu."
   },
   "app.password.placeholder": {
     "description": "Sign-in password field",
@@ -669,7 +669,7 @@
   },
   "app.samples.banner": {
     "description": "Main window",
-    "message": "Sample accounts. Add your own with + in the side bar."
+    "message": "Sample accounts. Add your own with + after the account tabs."
   },
   "app.samples.failed": {
     "description": "reason: why the accounts could not be read",

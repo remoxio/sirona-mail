@@ -291,7 +291,7 @@
     "message": "Nem található beállítás ehhez: {domain}. Add meg a kiszolgálóit."
   },
   "account.manager.about": {
-    "message": "Kapcsold be vagy ki a fiókok lapjait. Az oldalsáv ebben a sorrendben mutatja a fiókokat."
+    "message": "Kapcsold be vagy ki a fiókok moduljait. A lapsor ebben a sorrendben mutatja a fiókokat."
   },
   "account.manager.add": {
     "message": "Fiók hozzáadása…"
@@ -492,7 +492,7 @@
     "message": "Szolgáltatások"
   },
   "app.no_tabs": {
-    "message": "Egyik fióknak sincs bekapcsolt lapja. Kapcsold be őket a Fiókok részen, a fogaskerék menüjében."
+    "message": "Egyik fióknak sincs bekapcsolt modulja. Kapcsold be őket a Fiókok ablakban, a fogaskerék menüjében."
   },
   "app.password.placeholder": {
     "message": "Jelszó"
@@ -501,7 +501,7 @@
     "message": "Kilépés"
   },
   "app.samples.banner": {
-    "message": "Mintafiókok. A sajátodat az oldalsáv + gombjával adhatod hozzá."
+    "message": "Mintafiókok. A sajátodat a fióklapok utáni + gombbal adhatod hozzá."
   },
   "app.samples.failed": {
     "message": "Mintafiókok: {reason}"

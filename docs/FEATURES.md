@@ -27,7 +27,7 @@ What other mail, calendar and contacts apps do, and where Sirona Mail stands. Th
 | Search fields (from:, to:, has:attachment, dates) | all | Done (from:, to:, subject:, is:unread/read/flagged, has:attachment, after:, before:, "quoted words"; IMAP SEARCH keys, Outlook KQL, Gmail its own words; read, flag and attachment checked again on the results) | — |
 | Offline search (local index) | TB, AP, EM, OL | Done (the mail kept here, with the bodies already opened, is searched first and shows at once; the server's answer replaces it, and offline it stays; no index yet: a scan of what is kept) | — |
 | Saved searches / smart folders | TB, AP, OL, EM | — | P3 |
-| Unified inbox (all accounts) | TB, AP, SP, EM | Done (All inboxes on the rail with two or more mail accounts; search box and filter narrow it; opens in tabs; no conversations or sorting there yet) | — |
+| Unified inbox (all accounts) | TB, AP, SP, EM | Done (All inboxes as the first account tab with two or more mail accounts; search box and filter narrow it; opens in tabs; no conversations or sorting there yet) | — |
 | Folder create, rename, move, delete; empty Trash and Junk | all | Done (right-click and drag; delete goes to Trash first) | — |
 | Read, flag, move, delete, archive, junk with undo | all | Done | — |
 | Offline changes queued | all | Done | — |
@@ -137,7 +137,8 @@ What other mail, calendar and contacts apps do, and where Sirona Mail stands. Th
 | Graph delta sync, IMAP CONDSTORE / QRESYNC | — (inside) | Done (IMAP: a refresh asks only for flags and fetches headers of new mail alone, per folder and UIDVALIDITY, kept while the app runs; on CONDSTORE servers, when nothing came or went while the folder stayed open, only the flags changed since are asked for (no QRESYNC); Outlook lists a folder in one request, and Graph delta would walk the whole folder on first sync, so it stays so) | — |
 | Account icon: letters, provider logo, picture, the site's own icon in colour or as a one-colour mark in the account colour, the photo of a Google or Microsoft account (not tried on real accounts) | OL, SP | Done | — |
 | Sharing accounts to another device (QR code, file, text; with a one-time code; adds only the missing ones) | SP | Done (Accounts › Share… makes a code, the text and a QR code; Accounts › From another device… takes the text or file and the code and adds the missing accounts; Argon2id + XChaCha20; Google and Microsoft sign-ins never travel) | — |
-| An account's menu on the rail (right click: Edit, Rules, Automatic replies, Remove, each over the Accounts dialog with that account chosen) | SP, TB | Done | — |
+| An account's menu on its tab (right click: Edit, Rules, Automatic replies, Remove, each over the Accounts dialog with that account chosen) | SP, TB | Done | — |
+| Accounts as tabs, modules on the rail | OL | Done (one tab an account, with its tile and unread count, + after them; the rail holds the open account's modules, only those turned on and offered, Mail with its unread count; each account comes back to the module it was left in) | — |
 
 ## The app
 

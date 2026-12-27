@@ -19,6 +19,8 @@ pub enum View {
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct Place {
+    // The module it was left in.
+    pub view: Option<View>,
     pub folder: Option<String>,
     pub message: Option<String>,
     pub list: f32,

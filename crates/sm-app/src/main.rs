@@ -909,7 +909,12 @@ impl MailWindow {
         self.task_list = None;
         self.places.insert(self.selected.0, self.place_here());
         let place = self.places.get(&account).cloned().unwrap_or_default();
+        let view = place.view.filter(|view| self.offers(account, *view));
         self.enter(account, place, cx);
+        let first = VIEWS.into_iter().map(|(view, ..)| view).find(|view| self.offers(account, *view));
+        if let Some(view) = view.or_else(|| first.filter(|_| !self.offers(account, self.view))) {
+            self.show(view, cx);
+        }
     }
 
     fn place_here(&self) -> Place {
@@ -922,6 +927,7 @@ impl MailWindow {
             None => y,
         };
         Place {
+            view: Some(self.view),
             folder: self.current().map(|folder| folder.id.clone()),
             message: self.message.clone(),
             list: f32::from(self.list_scroll.offset().y),
@@ -1220,52 +1226,58 @@ impl Render for MailWindow {
             })
             .when(matches!(window.window_decorations(), Decorations::Client { .. }), |this| this.child(TitleBar::new()))
             .child(
-                // A line under the title bar, wall to wall.
-                h_flex()
+                // A line under the title bar, wall to wall; the accounts over their modules.
+                v_flex()
                     .flex_1()
                     .min_h_0()
                     .border_t_1()
                     .border_color(cx.theme().border)
-                    .child(self.app_rail(cx))
-                    .child(match self.on_rail(self.selected.0) {
-                        false => {
-                            let text = t!("app.no_tabs");
-                            placeholder(IconName::CircleUser, text, cx.theme().muted_foreground).into_any_element()
-                        }
-                        true => v_flex()
-                            .flex_1()
-                            .min_w_0()
-                            .h_full()
-                            .child(self.view_tabs(cx))
-                            .child(self.toolbar(window, cx))
-                            .children(self.banner.clone().map(|text| {
-                                div()
-                                    .px_3()
-                                    .py_1p5()
-                                    .text_xs()
-                                    .bg(cx.theme().muted)
-                                    .text_color(cx.theme().muted_foreground)
-                                    .child(text)
-                            }))
-                            .child({
-                                let (count, x, length) = self.entering;
-                                // Without the 6 px slide a deeper fade reads as a blink.
-                                let dim = if x == 0. { 0.85 } else { 0.4 };
-                                let panes = div().relative().size_full().child(self.panes(window, cx));
-                                let panes = match count == 0 || cx.reduce_motion() {
-                                    true => panes.into_any_element(),
-                                    false => panes
-                                        .with_animation(
-                                            ("entering", count),
-                                            glide::animation(length),
-                                            move |panes, t| panes.opacity(dim + (1. - dim) * t).left(px(x * (1. - t))),
-                                        )
-                                        .into_any_element(),
-                                };
-                                div().flex_1().min_h_0().overflow_hidden().child(panes)
-                            })
-                            .into_any_element(),
-                    }),
+                    .child(self.account_tabs(cx))
+                    .child(
+                        h_flex().flex_1().min_h_0().child(self.module_rail(cx)).child(
+                            match self.on_rail(self.selected.0) {
+                                false => {
+                                    let text = t!("app.no_tabs");
+                                    placeholder(IconName::CircleUser, text, cx.theme().muted_foreground)
+                                        .into_any_element()
+                                }
+                                true => v_flex()
+                                    .flex_1()
+                                    .min_w_0()
+                                    .h_full()
+                                    .child(self.toolbar(window, cx))
+                                    .children(self.banner.clone().map(|text| {
+                                        div()
+                                            .px_3()
+                                            .py_1p5()
+                                            .text_xs()
+                                            .bg(cx.theme().muted)
+                                            .text_color(cx.theme().muted_foreground)
+                                            .child(text)
+                                    }))
+                                    .child({
+                                        let (count, x, length) = self.entering;
+                                        // Without the 6 px slide a deeper fade reads as a blink.
+                                        let dim = if x == 0. { 0.85 } else { 0.4 };
+                                        let panes = div().relative().size_full().child(self.panes(window, cx));
+                                        let panes = match count == 0 || cx.reduce_motion() {
+                                            true => panes.into_any_element(),
+                                            false => panes
+                                                .with_animation(
+                                                    ("entering", count),
+                                                    glide::animation(length),
+                                                    move |panes, t| {
+                                                        panes.opacity(dim + (1. - dim) * t).left(px(x * (1. - t)))
+                                                    },
+                                                )
+                                                .into_any_element(),
+                                        };
+                                        div().flex_1().min_h_0().overflow_hidden().child(panes)
+                                    })
+                                    .into_any_element(),
+                            },
+                        ),
+                    ),
             )
     }
 }
