@@ -4,9 +4,10 @@ use std::sync::Arc;
 use std::time::{Duration, Instant};
 
 use gpui_kit::assets::IconName;
-use gpui_kit::component::button::Button;
+use gpui_kit::component::button::{Button, ButtonVariants};
 use gpui_kit::component::menu::ContextMenuExt;
 use gpui_kit::component::scroll::ScrollableElement;
+use gpui_kit::component::slider::{Slider, SliderEvent, SliderState};
 use gpui_kit::component::{ActiveTheme, Icon, Sizable, h_flex, v_flex};
 use gpui_kit::prelude::FluentBuilder;
 use gpui_kit::*;
@@ -29,6 +30,7 @@ pub struct Spec {
     scale: f32,
     dark: bool,
     remote: bool,
+    zoom: u32,
 }
 
 pub struct HtmlPage {
@@ -39,6 +41,7 @@ pub struct HtmlPage {
     links: Vec<Link>,
     text: sm_html::Text,
     blocked: bool,
+    fit: f32,
 }
 
 #[derive(Default)]
@@ -57,7 +60,12 @@ pub struct HtmlState {
     origin: Rc<Cell<Point<Pixels>>>,
     // The link under the pointer, shown at the viewer's foot.
     hovered: Option<SharedString>,
+    // The status bar's zoom slider, made when first drawn, and the zoom it last showed.
+    zoom: std::cell::RefCell<Option<(Entity<SliderState>, Subscription)>>,
+    zoomed: Cell<u32>,
 }
+
+const ZOOMS: (f32, f32) = (50., 200.);
 
 fn prepare(spec: Spec, page: sm_html::Page) -> HtmlPage {
     let tiles = page
@@ -78,6 +86,7 @@ fn prepare(spec: Spec, page: sm_html::Page) -> HtmlPage {
         links: page.links,
         text: page.text,
         blocked: page.blocked,
+        fit: page.fit,
     }
 }
 
@@ -105,6 +114,7 @@ pub trait HtmlHost: Sized + 'static {
     fn open_key(&self) -> Option<BodyKey>;
     fn page_shown(&mut self, cx: &mut Context<Self>);
     fn always_pictures(&mut self, sender: String, window: &mut Window, cx: &mut Context<Self>);
+    fn set_zoom(&mut self, zoom: u32, cx: &mut Context<Self>);
 
     fn scroll_to_top(&self) {
         self.html().target.set(None);
@@ -114,6 +124,13 @@ pub trait HtmlHost: Sized + 'static {
     }
 
     fn wheel(&mut self, event: &ScrollEvent, window: &mut Window, cx: &mut Context<Self>) {
+        if event.modifiers.secondary(cx) {
+            let up = event.delta.pixel_delta(window.line_height()).y > px(0.);
+            let zoom = self.settings().mail_zoom as f32 + if up { 10. } else { -10. };
+            self.set_zoom(zoom.clamp(ZOOMS.0, ZOOMS.1) as u32, cx);
+            cx.stop_propagation();
+            return;
+        }
         let ScrollDelta::Lines(lines) = event.delta else {
             self.html().target.set(None);
             self.html().speed.set(0.);
@@ -189,6 +206,7 @@ pub trait HtmlHost: Sized + 'static {
             width,
             scale: window.scale_factor(),
             dark: cx.theme().is_dark() && !self.settings().light_mail,
+            zoom: self.settings().mail_zoom,
         };
         if self.html().wanted.as_ref() == Some(&spec) {
             return;
@@ -211,7 +229,9 @@ pub trait HtmlHost: Sized + 'static {
             if resizing {
                 cx.background_executor().timer(Duration::from_millis(150)).await;
             }
-            let options = Options { width: spec.width as f32, scale: spec.scale, dark: spec.dark, remote: spec.remote };
+            let zoom = spec.zoom as f32 / 100.;
+            let options =
+                Options { width: spec.width as f32, scale: spec.scale, dark: spec.dark, remote: spec.remote, zoom };
             let (page, loading) = cx
                 .background_spawn(async move {
                     let page = sm_html::render(&html, &options);
@@ -345,7 +365,108 @@ pub trait HtmlHost: Sized + 'static {
             .children(links)
     }
 
-    fn html_body(&self, key: BodyKey, cx: &mut Context<Self>) -> impl IntoElement {
+    // The link under the pointer, or what the mail is; the zoom on the right.
+    fn status_bar(&self, key: &BodyKey, window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
+        let zoom = self.settings().mail_zoom;
+        let slider = self
+            .html()
+            .zoom
+            .borrow_mut()
+            .get_or_insert_with(|| {
+                let state =
+                    cx.new(|_| SliderState::new().min(ZOOMS.0).max(ZOOMS.1).step(10.).default_value(zoom as f32));
+                let changed = cx.subscribe(&state, |this, _, event: &SliderEvent, cx| {
+                    if let SliderEvent::Release(value) = event {
+                        this.set_zoom(value.end().round() as u32, cx);
+                    }
+                });
+                (state, changed)
+            })
+            .0
+            .clone();
+        // Changed elsewhere: the other window, Ctrl+wheel.
+        if self.html().zoomed.replace(zoom) != zoom {
+            slider.update(cx, |slider, cx| slider.set_value(zoom as f32, window, cx));
+        }
+        let shown = slider.read(cx).value().end().round() as u32;
+        let theme = cx.theme();
+        let (muted, border, background) = (theme.muted_foreground, theme.border, theme.background);
+        let left = match self.html().hovered.clone() {
+            Some(url) => {
+                // About 6.5px a character at the small size, so it fits beside the zoom.
+                let fits = ((self.html().width.get() - 220.) / 6.5).max(20.) as usize;
+                h_flex()
+                    .gap_1()
+                    .min_w_0()
+                    .child(Icon::new(IconName::Link).xsmall().text_color(muted))
+                    .child(div().truncate().child(sm_core::links::shortened(&url, fits)))
+            }
+            None => {
+                let body = self.body(key);
+                let page = self.html().page.as_ref().filter(|page| page.spec.key == *key);
+                let mut facts = Vec::new();
+                if let Some(body) = body {
+                    facts.push(match body.html {
+                        Some(_) => sm_core::t!("viewer.status.html"),
+                        None => sm_core::t!("viewer.status.plain"),
+                    });
+                    if !body.attachments.is_empty() {
+                        facts.push(sm_core::t!("viewer.status.attachments", count = body.attachments.len()));
+                    }
+                }
+                if let Some(page) = page {
+                    if page.blocked && !page.spec.remote {
+                        facts.push(sm_core::t!("viewer.status.pictures_blocked"));
+                    } else if page.spec.remote && body.is_some_and(|body| body.html.is_some()) {
+                        facts.push(sm_core::t!("viewer.status.pictures_shown"));
+                    }
+                    if page.fit < 0.99 {
+                        facts.push(sm_core::t!("viewer.status.fitted", percent = (page.fit * 100.).round() as u32));
+                    }
+                }
+                h_flex().min_w_0().text_color(muted).child(div().truncate().child(facts.join("  ·  ")))
+            }
+        };
+        h_flex()
+            .flex_none()
+            .h(px(26.))
+            // Out over the pane's padding to both edges, the text kept in line with the mail.
+            .ml(px(-16.))
+            .pl(px(28.))
+            .pr(px(16.))
+            .gap_3()
+            .border_t_1()
+            .border_color(border)
+            .bg(background)
+            .text_xs()
+            .child(left.flex_1())
+            .child(
+                h_flex()
+                    .flex_none()
+                    .gap_2()
+                    .child(Icon::new(IconName::ZoomOut).xsmall().text_color(muted))
+                    .child(
+                        div().w(px(110.)).child(Slider::new(&slider).accessibility_label(sm_core::t!("viewer.zoom"))),
+                    )
+                    .child(Icon::new(IconName::ZoomIn).xsmall().text_color(muted))
+                    .child(
+                        Button::new("zoom-reset")
+                            .ghost()
+                            .xsmall()
+                            .w(px(44.))
+                            .label(format!("{shown}%"))
+                            .tooltip(sm_core::t!("viewer.zoom.reset"))
+                            .on_click(cx.listener(move |this, _, window, cx| {
+                                if let Some((slider, _)) = this.html().zoom.borrow().as_ref() {
+                                    slider.update(cx, |slider, cx| slider.set_value(100., window, cx));
+                                }
+                                this.set_zoom(100, cx);
+                            })),
+                    ),
+            )
+    }
+
+    fn html_body(&self, key: BodyKey, window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
         let theme = cx.theme();
         let (muted, panel) = (theme.muted_foreground, theme.muted);
         let page = self.html().page.as_ref().filter(|page| page.spec.key == key);
@@ -403,7 +524,7 @@ pub trait HtmlHost: Sized + 'static {
         );
         let (mail, reading) = (cx.entity().downgrade(), self.reading().clone());
         let light = self.forced_light(cx);
-        div()
+        v_flex()
             .id("message")
             .relative()
             .flex_1()
@@ -417,29 +538,15 @@ pub trait HtmlHost: Sized + 'static {
             .on_action(cx.listener(Self::select_all))
             // Fill the whole area, not just the mail's height.
             .when(light, |area| area.bg(white()))
-            .child(measure.absolute().top_0().left_0().bottom_0().right(px(16.)))
-            .child(self.smooth_scroll(v_flex().children(banner).child(content), cx))
-            .children(self.html().hovered.clone().map(|url| {
-                let theme = cx.theme();
-                // About 6.5px a character at the small size, so it fits the viewer.
-                let fits = ((self.html().width.get() - 8.) / 6.5).max(20.) as usize;
+            .child(
                 div()
-                    .absolute()
-                    .left_0()
-                    .bottom_0()
-                    .max_w_full()
-                    .px_2()
-                    .py(px(3.))
-                    .rounded_tr(theme.radius)
-                    .border_t_1()
-                    .border_r_1()
-                    .border_color(theme.border)
-                    .bg(theme.popover)
-                    .text_xs()
-                    .text_color(theme.popover_foreground)
-                    .truncate()
-                    .child(sm_core::links::shortened(&url, fits))
-            }))
+                    .relative()
+                    .flex_1()
+                    .min_h_0()
+                    .child(measure.absolute().top_0().left_0().bottom_0().right(px(16.)))
+                    .child(self.smooth_scroll(v_flex().children(banner).child(content), cx)),
+            )
+            .child(self.status_bar(&key, window, cx))
             // Spark Commander's viewer menu.
             .context_menu(move |menu, _, cx| {
                 let none = mail.read_with(cx, |this, _| this.html().selection.is_none_or(|(from, to)| from == to));
@@ -485,6 +592,14 @@ impl HtmlHost for MailWindow {
 
     fn always_pictures(&mut self, sender: String, window: &mut Window, cx: &mut Context<Self>) {
         self.change_settings(window, cx, |settings| settings.picture_senders.push(sender));
+    }
+
+    fn set_zoom(&mut self, zoom: u32, cx: &mut Context<Self>) {
+        self.settings.mail_zoom = zoom;
+        if let Err(problem) = sm_engine::save_settings(&self.profile, &self.settings) {
+            eprintln!("the zoom could not be kept: {problem}");
+        }
+        cx.notify();
     }
 }
 

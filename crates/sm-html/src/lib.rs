@@ -35,6 +35,8 @@ pub struct Options {
     pub scale: f32,
     pub dark: bool,
     pub remote: bool,
+    // The reader's zoom: the mail is laid out in `width / zoom` and drawn that much larger.
+    pub zoom: f32,
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -149,6 +151,8 @@ pub struct Page {
     pub text: Text,
     pub blocked: bool,
     pub loading: Option<u64>,
+    // Below 1 when the mail was shrunk to fit the width.
+    pub fit: f32,
 }
 
 type Pending = Vec<(Url, Box<dyn NetHandler>)>;
@@ -515,7 +519,7 @@ fn text(document: &BaseDocument, zoom: f32) -> Text {
 pub fn plain(text: &str, font: &str, color: &str, background: &str) -> String {
     let text = text.replace('&', "&amp;").replace('<', "&lt;").replace('>', "&gt;");
     format!(
-        "<html style=\"background:{background}\"><body style=\"margin:0;color:{color};font:14px/20px '{font}',sans-serif;white-space:pre-wrap;overflow-wrap:anywhere\">{text}</body></html>"
+        "<html style=\"background:{background}\"><body style=\"margin:12px 24px;color:{color};font:14px/20px '{font}',sans-serif;white-space:pre-wrap;overflow-wrap:anywhere\">{text}</body></html>"
     )
 }
 
@@ -942,8 +946,9 @@ pub fn render(html: &str, options: &Options) -> Page {
     let viewport = |zoom: f32, height: f32| {
         Viewport::new(width, (height * options.scale * zoom).ceil() as u32, options.scale * zoom, scheme)
     };
+    let user = options.zoom.clamp(0.25, 4.);
     center_tables(&mut document);
-    document.set_viewport(viewport(1., 600.));
+    document.set_viewport(viewport(user, 600.));
     document.resolve(0.);
     if loose_cells(&mut document) {
         document.resolve(0.);
@@ -960,9 +965,10 @@ pub fn render(html: &str, options: &Options) -> Page {
     if row_borders(&mut document) | fit_wide_cells(&mut document) | fit_rows(&mut document) {
         document.resolve(0.);
     }
-    let natural = natural_width(&document);
-    let zoom = if natural > options.width + 1. { (options.width / natural).max(MIN_ZOOM) } else { 1. };
-    if zoom < 1. {
+    let (natural, room) = (natural_width(&document), options.width / user);
+    let fit = if natural > room + 1. { (room / natural).max(MIN_ZOOM) } else { 1. };
+    let zoom = user * fit;
+    if fit < 1. {
         document.set_viewport(viewport(zoom, 600.));
         document.resolve(0.);
     }
@@ -994,7 +1000,7 @@ pub fn render(html: &str, options: &Options) -> Page {
         })
         .collect();
     let blocked = fetcher.blocked.load(Ordering::Relaxed);
-    Page { width, height, scale: options.scale, tiles, links, text, blocked, loading }
+    Page { width, height, scale: options.scale, tiles, links, text, blocked, loading, fit }
 }
 
 #[cfg(test)]
@@ -1017,7 +1023,7 @@ mod tests {
             <img src="https://tracker.example/pixel.gif" width="1" height="1"><img src="{DOT}" width="20" height="20">
             <p style="height:2000px">Hi Roland,</p><a href="javascript:alert(1)">bad</a></body></html>"#
         );
-        let page = render(&html, &Options { width: 400., scale: 2., dark: true, remote: false });
+        let page = render(&html, &Options { width: 400., scale: 2., dark: true, remote: false, zoom: 1. });
         assert_eq!(page.width, 800);
         assert!(page.height >= 4000, "the whole page is drawn: {}", page.height);
         assert_eq!(page.tiles.iter().map(|tile| tile.height).sum::<u32>(), page.height);
@@ -1042,7 +1048,7 @@ mod tests {
     fn shrinks_wide_mail_to_fit() {
         let html = r#"<body style="margin:0"><a href="https://example.com" style="display:block;width:800px;height:40px;background:#00f">x</a>
             <div style="width:800px;height:400px"></div></body>"#;
-        let page = render(html, &Options { width: 400., scale: 2., dark: false, remote: false });
+        let page = render(html, &Options { width: 400., scale: 2., dark: false, remote: false, zoom: 1. });
         assert_eq!(page.width, 800);
         assert_eq!(page.height, 440);
         assert_eq!(
@@ -1061,7 +1067,7 @@ mod tests {
             <p style="margin:0;padding:10px 20px">Hello <b>world</b><br>again</p>
             <div style="display:none">hidden</div><div style="max-height:0;overflow:hidden">preheader</div>
             <p style="margin:0">Second</p></body>"#;
-        let page = render(html, &Options { width: 400., scale: 2., dark: false, remote: false });
+        let page = render(html, &Options { width: 400., scale: 2., dark: false, remote: false, zoom: 1. });
         let text = &page.text;
         let first = &text.glyphs[0];
         assert!(
@@ -1086,7 +1092,7 @@ mod tests {
 
         let plain = render(
             &plain("a < b & c\n\nnext", "sans-serif", "#eee", "#123456"),
-            &Options { width: 400., scale: 1., dark: true, remote: false },
+            &Options { width: 400., scale: 1., dark: true, remote: false, zoom: 1. },
         );
         assert_eq!(plain.text.selected(0, plain.text.glyphs.len()), "a < b & c\n\nnext");
         assert_eq!(pixel(&plain, 1, 1), [0x12, 0x34, 0x56, 255]);
@@ -1098,7 +1104,7 @@ mod tests {
             <td style="width:0.01%;padding-bottom:70%;"></td>
             <td style="background:#0000ff;padding:auto"><div style="padding:24px">logo</div></td>
             <td style="width:0.01%;padding-bottom:70% !important;"></td></tr></table></div><p>after</p></body>"#;
-        let page = render(html, &Options { width: 600., scale: 1., dark: false, remote: false });
+        let page = render(html, &Options { width: 600., scale: 1., dark: false, remote: false, zoom: 1. });
         assert_eq!(pixel(&page, 300, 400), [0, 0, 255, 255]);
         assert_eq!(pixel(&page, 300, 430), [255, 255, 255, 255]);
         assert_eq!(
@@ -1114,7 +1120,7 @@ mod tests {
             <div style="display:table-cell;width:200px;height:50px;background:#ff0000"></div>
             <div style="display:table-cell;width:400px;height:50px;background:#0000ff"></div>
             </div></body></html>"#;
-        let page = render(html, &Options { width: 600., scale: 1., dark: false, remote: false });
+        let page = render(html, &Options { width: 600., scale: 1., dark: false, remote: false, zoom: 1. });
         assert_eq!(pixel(&page, 100, 10)[..3], [255, 0, 0]);
         assert_eq!(pixel(&page, 300, 10)[..3], [0, 0, 255]);
     }
@@ -1124,7 +1130,7 @@ mod tests {
         let html = r#"<!DOCTYPE html><body style="margin:0"><table cellpadding="0" cellspacing="0" style="width:300px"><tr>
             <td style="width:200px;height:20px;background:#ff0000"></td><td style="width:200px;background:#0000ff"></td>
             </tr></table></body></html>"#;
-        let page = render(html, &Options { width: 600., scale: 1., dark: false, remote: false });
+        let page = render(html, &Options { width: 600., scale: 1., dark: false, remote: false, zoom: 1. });
         assert_eq!(pixel(&page, 140, 10)[..3], [255, 0, 0]);
         assert_eq!(pixel(&page, 160, 10)[..3], [0, 0, 255]);
         assert_eq!(pixel(&page, 310, 10)[..3], [255, 255, 255], "the table keeps its 300px");
@@ -1136,11 +1142,21 @@ mod tests {
             <tr><td style="height:10px;background:#ff0000"></td></tr>
             <tr><td style="padding:0 30px"><table cellpadding="0" cellspacing="0" style="width:100%"><tr>
             <td style="height:10px;background:#0000ff"></td></tr></table></td></tr></table></body></html>"#;
-        let page = render(html, &Options { width: 600., scale: 1., dark: false, remote: false });
+        let page = render(html, &Options { width: 600., scale: 1., dark: false, remote: false, zoom: 1. });
         assert_eq!(pixel(&page, 295, 5)[..3], [255, 0, 0]);
         assert_eq!(pixel(&page, 305, 5)[..3], [255, 255, 255], "the outer table keeps its 300px");
         assert_eq!(pixel(&page, 265, 15)[..3], [0, 0, 255]);
         assert_eq!(pixel(&page, 275, 15)[..3], [255, 255, 255], "the inner one stops at the padding");
+    }
+
+    #[test]
+    fn zooms_the_drawing_and_the_links() {
+        let html = r#"<!DOCTYPE html><body style="margin:0"><a href="https://example.com/" style="display:block;width:100px;height:20px;background:#ff0000">x</a></body>"#;
+        let page = render(html, &Options { width: 400., scale: 1., dark: false, remote: false, zoom: 2. });
+        assert_eq!(page.width, 400);
+        assert_eq!(pixel(&page, 190, 30)[..3], [255, 0, 0]);
+        assert_eq!(pixel(&page, 210, 30)[..3], [255, 255, 255]);
+        assert_eq!((page.links[0].width, page.links[0].height), (200., 40.));
     }
 
     #[test]
@@ -1150,7 +1166,7 @@ mod tests {
             <td style="display:flex;background:#ff0000"><img src="{DOT}" width="200" height="40"></td></tr>
             <tr><td style="height:20px;background:#0000ff"></td></tr></table></body></html>"#
         );
-        let page = render(&html, &Options { width: 400., scale: 1., dark: false, remote: false });
+        let page = render(&html, &Options { width: 400., scale: 1., dark: false, remote: false, zoom: 1. });
         assert_eq!(pixel(&page, 10, 50)[..3], [0, 0, 255], "the blue row comes under the picture");
         assert_eq!(pixel(&page, 10, 41)[..3], [0, 0, 255], "no gap under the picture");
     }
@@ -1160,7 +1176,7 @@ mod tests {
         let html = r#"<body style="margin:0"><div style="width:200px"><table cellspacing="0" cellpadding="0">
             <tr><td width="800" style="background:#00f;height:10px"></td></tr></table></div>
             <table width="300" cellspacing="0" cellpadding="0"><tr><td width="300" style="background:#f00;height:10px"></td></tr></table></body>"#;
-        let page = render(html, &Options { width: 400., scale: 1., dark: false, remote: false });
+        let page = render(html, &Options { width: 400., scale: 1., dark: false, remote: false, zoom: 1. });
         assert_eq!(pixel(&page, 100, 5), [0, 0, 255, 255]);
         assert_eq!(pixel(&page, 300, 5), [255, 255, 255, 255], "the auto table shrinks to its 200px container");
         assert_eq!(pixel(&page, 250, 15), [255, 0, 0, 255], "a table with its own width keeps it");
@@ -1221,7 +1237,7 @@ mod tests {
         let html = format!(
             r#"<body style="margin:0;background:#0000ff"><img src="{base}/fast.gif" width="20" height="20"><img src="{base}/slow.gif" width="1" height="1"></body>"#
         );
-        let options = Options { width: 200., scale: 1., dark: false, remote: true };
+        let options = Options { width: 200., scale: 1., dark: false, remote: true, zoom: 1. };
         let start = Instant::now();
         let mut page = render(&html, &options);
         assert!(page.loading.is_some() && start.elapsed() < Duration::from_millis(1800), "{:?}", start.elapsed());
@@ -1261,7 +1277,7 @@ mod tests {
             <div style="height:100px;background:#ff0000"></div>
             <!doctype html><html><head><meta charset="utf-8"><title>Untitled</title></head><body></body></html>
             <div style="height:100px;background:#0000ff"></div><p style="height:300px;margin:0">after</p></body></html>"#;
-        let page = render(html, &Options { width: 200., scale: 1., dark: false, remote: false });
+        let page = render(html, &Options { width: 200., scale: 1., dark: false, remote: false, zoom: 1. });
         assert_eq!(pixel(&page, 10, 50), [255, 0, 0, 255]);
         assert_eq!(pixel(&page, 2, 102), [0, 0, 255, 255]);
         assert_eq!(page.height, 500);
@@ -1284,7 +1300,7 @@ mod tests {
         assert!(!wants_dark(plain, true));
         assert!(wants_dark(aware, true));
         assert!(!wants_dark(aware, false));
-        let page = render(aware, &Options { width: 200., scale: 1., dark: true, remote: false });
+        let page = render(aware, &Options { width: 200., scale: 1., dark: true, remote: false, zoom: 1. });
         assert_eq!(pixel(&page, 1, 1), [0x1f, 0x1f, 0x1f, 255]);
         assert!(!page.blocked);
     }
@@ -1292,7 +1308,7 @@ mod tests {
     #[test]
     fn shows_too_deeply_nested_mail_as_text_instead_of_crashing() {
         let html = format!("{}deep text{}", "<div>".repeat(2000), "</div>".repeat(2000));
-        let page = render(&html, &Options { width: 400., scale: 1., dark: false, remote: false });
+        let page = render(&html, &Options { width: 400., scale: 1., dark: false, remote: false, zoom: 1. });
         assert!(page.text.text.contains("deep text"));
     }
 
@@ -1301,7 +1317,7 @@ mod tests {
         let html = r#"<style>td.content { height: 100px; }</style><body style="margin:0"><table width="300" cellpadding="0" cellspacing="0">
             <tr><td class="content"><div style="height:300px"></div><p style="margin:0;background:#ff0000">after</p></td></tr>
             <tr><td style="background:#000000;height:50px">bottom</td></tr></table></body>"#;
-        let page = render(html, &Options { width: 400., scale: 1., dark: false, remote: false });
+        let page = render(html, &Options { width: 400., scale: 1., dark: false, remote: false, zoom: 1. });
         assert!(page.height >= 350, "{}", page.height);
     }
 
@@ -1310,7 +1326,7 @@ mod tests {
         let html = r#"<body style="margin:0"><table width="100%" cellspacing="0" cellpadding="0">
             <tr><td width="100%" colspan="4"><table width="100%"></table></td></tr>
             <tr><td style="width:5%"></td><td style="width:90%;height:40px;background:#ff0000"></td></tr></table></body>"#;
-        let page = render(html, &Options { width: 400., scale: 1., dark: false, remote: false });
+        let page = render(html, &Options { width: 400., scale: 1., dark: false, remote: false, zoom: 1. });
         let y = page.height - 20;
         let at = ((y * page.width + 200) * 4) as usize;
         assert_eq!(page.tiles[0].rgba[at..at + 4], [255, 0, 0, 255]);
@@ -1322,7 +1338,7 @@ mod tests {
             r#"<body style="margin:0"><div style="height:{}px"></div><div style="height:50px;background:#ff0000"></div></body>"#,
             MAX_TILE + 100
         );
-        let page = render(&html, &Options { width: 50., scale: 1., dark: false, remote: false });
+        let page = render(&html, &Options { width: 50., scale: 1., dark: false, remote: false, zoom: 1. });
         assert_eq!(page.tiles.len(), 2);
         let tile = &page.tiles[1];
         let at = |y: u32| ((y * page.width + 10) * 4) as usize;

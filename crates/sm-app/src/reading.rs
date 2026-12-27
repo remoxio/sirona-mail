@@ -60,8 +60,8 @@ impl MailWindow {
         )
     }
 
-    pub(crate) fn reading_pane(&self, window: &Window, cx: &mut Context<Self>) -> impl IntoElement {
-        let content = self.message_view(cx);
+    pub(crate) fn reading_pane(&self, window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
+        let content = self.message_view(window, cx);
         self.tabbed(content, window, cx)
     }
 
@@ -88,7 +88,7 @@ impl MailWindow {
         if since.elapsed() < HOLD { last } else { (folder, message) }
     }
 
-    pub(crate) fn message_view(&self, cx: &mut Context<Self>) -> AnyElement {
+    pub(crate) fn message_view(&self, window: &mut Window, cx: &mut Context<Self>) -> AnyElement {
         let muted = cx.theme().muted_foreground;
         let account = self.selected.0;
         if self.tab == 0 && self.selection.len() > 1 {
@@ -173,7 +173,7 @@ impl MailWindow {
             })
             .child(div().h_px().flex_none().bg(cx.theme().border))
             .child(match body {
-                Some(_) => self.html_body(key.clone(), cx).into_any_element(),
+                Some(_) => self.html_body(key.clone(), window, cx).into_any_element(),
                 None => loading("body-loading", IconName::Mail, sm_core::t!("reading.loading"), muted),
             })
             .into_any_element()

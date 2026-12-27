@@ -2971,5 +2971,29 @@
   },
   "unsubscribe.title": {
     "message": "Leiratkozol innen: {sender}?"
+  },
+  "viewer.status.attachments": {
+    "message": "{count} melléklet"
+  },
+  "viewer.status.fitted": {
+    "message": "Kicsinyítve a szélességhez ({percent}%)"
+  },
+  "viewer.status.html": {
+    "message": "HTML"
+  },
+  "viewer.status.pictures_blocked": {
+    "message": "Távoli képek letiltva"
+  },
+  "viewer.status.pictures_shown": {
+    "message": "Távoli képek megjelenítve"
+  },
+  "viewer.status.plain": {
+    "message": "Egyszerű szöveg"
+  },
+  "viewer.zoom": {
+    "message": "Nagyítás"
+  },
+  "viewer.zoom.reset": {
+    "message": "Vissza 100%-ra"
   }
 }

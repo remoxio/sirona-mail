@@ -106,6 +106,12 @@ impl HtmlHost for MessageWindow {
         });
     }
 
+    fn set_zoom(&mut self, zoom: u32, cx: &mut Context<Self>) {
+        self.settings.mail_zoom = zoom;
+        let _ = self.main.update(cx, |main, cx| main.set_zoom(zoom, cx));
+        cx.notify();
+    }
+
     fn always_pictures(&mut self, sender: String, window: &mut Window, cx: &mut Context<Self>) {
         let _ = self
             .main
@@ -126,7 +132,7 @@ impl Render for MessageWindow {
             })
             .unwrap_or_default();
         let content = match self.body {
-            Some(_) => self.html_body(self.key.clone(), cx).into_any_element(),
+            Some(_) => self.html_body(self.key.clone(), window, cx).into_any_element(),
             None => loading("window-body-loading", IconName::Mail, sm_core::t!("reading.loading"), muted),
         };
         v_flex()

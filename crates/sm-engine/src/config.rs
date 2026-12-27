@@ -133,6 +133,8 @@ pub struct Settings {
     pub unread_badge: bool,
     // An icon in the system tray.
     pub tray: bool,
+    // The mail viewer's zoom in percent.
+    pub mail_zoom: u32,
     // Starts at sign-in, by the desktop's autostart entry.
     pub autostart: bool,
     // The desktop's when none.
@@ -170,6 +172,7 @@ impl Default for Settings {
             check_updates: true,
             unread_badge: true,
             tray: false,
+            mail_zoom: 100,
             autostart: false,
             toolbar: None,
             toolbar_icons: None,

@@ -1141,7 +1141,7 @@ impl MailWindow {
 }
 
 impl MailWindow {
-    fn panes(&self, window: &Window, cx: &mut Context<Self>) -> impl IntoElement {
+    fn panes(&self, window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
         let side = |pane: AnyElement| {
             resizable_panel().visible(self.folder_pane).size(px(260.)).size_range(px(180.)..px(420.)).child(pane)
         };

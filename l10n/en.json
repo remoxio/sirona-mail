@@ -3952,5 +3952,37 @@
   "unsubscribe.title": {
     "description": "Question title",
     "message": "Unsubscribe from {sender}?"
+  },
+  "viewer.status.attachments": {
+    "description": "Mail viewer status bar",
+    "message": "{count, plural, one {# attachment} other {# attachments}}"
+  },
+  "viewer.status.fitted": {
+    "description": "Mail viewer status bar; {percent} is a number",
+    "message": "Shrunk to fit ({percent}%)"
+  },
+  "viewer.status.html": {
+    "description": "Mail viewer status bar: the mail is HTML",
+    "message": "HTML"
+  },
+  "viewer.status.pictures_blocked": {
+    "description": "Mail viewer status bar",
+    "message": "Remote pictures blocked"
+  },
+  "viewer.status.pictures_shown": {
+    "description": "Mail viewer status bar",
+    "message": "Remote pictures shown"
+  },
+  "viewer.status.plain": {
+    "description": "Mail viewer status bar: the mail is plain text",
+    "message": "Plain text"
+  },
+  "viewer.zoom": {
+    "description": "Accessible name of the mail viewer's zoom slider",
+    "message": "Zoom"
+  },
+  "viewer.zoom.reset": {
+    "description": "Tooltip of the zoom percentage button",
+    "message": "Back to 100%"
   }
 }

@@ -10,7 +10,8 @@ const WIDTH: f32 = 680.;
 const TOLERANCE: u8 = 24;
 
 fn draw(html: &str) -> RgbaImage {
-    let page = sm_html::render(html, &sm_html::Options { width: WIDTH, scale: 1., dark: false, remote: false });
+    let page =
+        sm_html::render(html, &sm_html::Options { width: WIDTH, scale: 1., dark: false, remote: false, zoom: 1. });
     let rgba: Vec<u8> = page.tiles.into_iter().flat_map(|tile| tile.rgba).collect();
     ImageBuffer::from_raw(page.width, page.height, rgba).expect("the tiles fill the page")
 }
