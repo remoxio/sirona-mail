@@ -25,7 +25,9 @@ sm-engine = { path = "crates/sm-engine" }
 tokio = { version = "1", features = ["rt-multi-thread", "net", "sync", "macros", "time"] }
 desktop-look = { git = "https://github.com/remoxio/gpui-helper", rev = "38742d706ae7c42ef7426a72c2283f44555aa61d" }
 gpui-look = { git = "https://github.com/remoxio/gpui-helper", rev = "38742d706ae7c42ef7426a72c2283f44555aa61d" }
-file-icons = { git = "https://github.com/remoxio/remoxio-shared", rev = "e8ceccd097b990a0aacbaa59862b91248b356b85" }
+file-icons = { git = "https://github.com/remoxio/remoxio-shared", rev = "b7186336f767e0565d92a045953cc53981779def" }
+file-viewer = { git = "https://github.com/remoxio/remoxio-shared", rev = "b7186336f767e0565d92a045953cc53981779def" }
+file-viewer-gpui = { git = "https://github.com/remoxio/remoxio-shared", rev = "b7186336f767e0565d92a045953cc53981779def" }
 
 [patch.crates-io]
 gpui-component = { git = "https://github.com/remoxio/gpui-helper", rev = "38742d706ae7c42ef7426a72c2283f44555aa61d" }

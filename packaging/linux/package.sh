@@ -35,6 +35,12 @@ for helper in desktop-look-qt:Qt6Widgets desktop-look-gtk:gtk+-3.0 desktop-look-
         echo "No $name (no ${helper#*:} development files): the app draws those controls itself." >&2
     fi
 done
+# PDF previews: vendor/pdfium/fetch.sh; without it PDFs open in the system's app.
+if [ -e "vendor/pdfium/linux-$ARCH/libpdfium.so" ]; then
+    cp -R "vendor/pdfium/linux-$ARCH" "$DIR/pdfium"
+else
+    echo "No PDFium (vendor/pdfium/fetch.sh): PDFs open in the system's app." >&2
+fi
 cp LICENSE "$DIR/"
 cp packaging/linux/sironamail.desktop "$DIR/share/applications/"
 cp -R packaging/linux/hicolor "$DIR/share/icons/"

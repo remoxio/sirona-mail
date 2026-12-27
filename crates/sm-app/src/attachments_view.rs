@@ -343,7 +343,7 @@ impl MailWindow {
         if risky(&attachment.name) {
             return self.save_attachment((account, folder, id), attachment, window, cx);
         }
-        let preview = sm_core::preview::preview(&attachment.name, &attachment.mime);
+        let preview = crate::viewer::preview(&attachment.name, &attachment.mime);
         let want = match preview {
             _ if sm_core::tnef::is_tnef(&attachment.name, &attachment.mime) => Want::Unpack,
             Some(kind) => Want::Preview(kind, attachment.name.clone()),

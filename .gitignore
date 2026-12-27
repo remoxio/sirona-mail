@@ -1,3 +1,5 @@
 /target
 /secrets
 /.cargo/local.toml
+# Fetched by vendor/pdfium/fetch.sh or fetch.bat.
+/vendor/pdfium/*/

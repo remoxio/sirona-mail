@@ -3,6 +3,8 @@
 pub enum Preview {
     Picture,
     Text,
+    Pdf,
+    Media,
 }
 
 // A picture's kind from its first bytes, for the ones the app draws.
@@ -28,6 +30,8 @@ pub fn preview(name: &str, mime: &str) -> Option<Preview> {
         "png" | "jpg" | "jpeg" | "gif" | "webp" | "bmp" => Some(Preview::Picture),
         "txt" | "log" | "csv" | "md" | "json" | "xml" | "ics" | "vcf" | "ini" | "toml" | "yaml" | "yml" | "diff"
         | "patch" => Some(Preview::Text),
+        "pdf" => Some(Preview::Pdf),
+        "" if mime == "application/pdf" => Some(Preview::Pdf),
         "" if ["image/png", "image/jpeg", "image/gif", "image/webp", "image/bmp"].contains(&mime.as_str()) => {
             Some(Preview::Picture)
         }
@@ -50,11 +54,13 @@ mod tests {
     use super::*;
 
     #[test]
-    fn shows_pictures_and_plain_text_only() {
+    fn shows_pictures_plain_text_and_pdf() {
         assert_eq!(preview("Scan.JPG", "application/octet-stream"), Some(Preview::Picture));
         assert_eq!(preview("notes.txt", ""), Some(Preview::Text));
         assert_eq!(preview("image", "image/png"), Some(Preview::Picture));
-        for other in [("page.html", "text/html"), ("logo.svg", "image/svg+xml"), ("doc.pdf", "")] {
+        assert_eq!(preview("Invoice.PDF", ""), Some(Preview::Pdf));
+        assert_eq!(preview("invoice", "application/pdf"), Some(Preview::Pdf));
+        for other in [("page.html", "text/html"), ("logo.svg", "image/svg+xml"), ("song.mp3", "audio/mpeg")] {
             assert_eq!(preview(other.0, other.1), None, "{other:?}");
         }
         assert_eq!(picture_kind(&[0xFF, 0xD8, 0xFF, 0xE0]), Some("jpeg"));

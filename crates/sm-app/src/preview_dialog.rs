@@ -1,7 +1,8 @@
-// An attachment's picture or text, with a way to open it in another app.
+// An attachment's picture, text, PDF or video and sound, with a way to open it in another app.
 
 use std::path::PathBuf;
 
+use file_viewer_gpui::{media_view::MediaView, pdf_view::PdfView};
 use gpui_kit::component::button::{Button, ButtonVariants};
 use gpui_kit::component::{ActiveTheme, StyledExt, h_flex, v_flex};
 use gpui_kit::*;
@@ -10,9 +11,17 @@ use gpui_look::dialogs::window as dialog_window;
 use sm_core::preview::Preview;
 
 pub fn open(name: String, file: PathBuf, kind: Preview, text: Option<String>, window: &mut Window, cx: &mut App) {
-    let size = size(px(820.), px(640.));
+    let size = match kind {
+        Preview::Pdf => size(px(900.), px(700.)),
+        _ => size(px(820.), px(640.)),
+    };
     let build = move |_, _: &mut Window, cx: &mut App| {
-        cx.new(|_| PreviewDialog { file: file.clone(), kind, text: text.clone() })
+        let view = match kind {
+            Preview::Pdf => Some(cx.new(|cx| PdfView::new(file.clone(), cx)).into()),
+            Preview::Media => Some(cx.new(|cx| MediaView::new(file.clone(), false, cx)).into()),
+            _ => None,
+        };
+        cx.new(|_| PreviewDialog { file, kind, text, view })
     };
     dialog_window::show(name, size, window, cx, build, |_, _, _| false);
 }
@@ -21,11 +30,16 @@ struct PreviewDialog {
     file: PathBuf,
     kind: Preview,
     text: Option<String>,
+    // The PDF or media view.
+    view: Option<AnyView>,
 }
 
 impl Render for PreviewDialog {
     fn render(&mut self, _: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
         let shown = match (self.kind, &self.text) {
+            (Preview::Pdf | Preview::Media, _) => {
+                div().h(px(if self.kind == Preview::Pdf { 540. } else { 480. })).w_full().children(self.view.clone())
+            }
             (Preview::Picture, _) => div()
                 .size_full()
                 .flex()

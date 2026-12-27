@@ -60,6 +60,7 @@ mod time_dialog;
 mod tray;
 mod unsubscribe;
 mod updates;
+mod viewer;
 mod window_place;
 
 use std::borrow::Cow;
@@ -451,6 +452,7 @@ impl MailWindow {
         });
         dates::set_first_day(settings.first_day);
         sm_core::l10n::set_language(settings.language.as_deref());
+        viewer::relabel();
         match opened {
             Opened::Locked => {
                 let vault = vault.clone();
@@ -868,6 +870,7 @@ impl MailWindow {
         }
         if self.settings.language != language {
             sm_core::l10n::set_language(self.settings.language.as_deref());
+            viewer::relabel();
             self.relabel(window, cx);
         }
         self.show_badge(cx);
@@ -1383,8 +1386,11 @@ struct Assets;
 
 impl AssetSource for Assets {
     fn load(&self, path: &str) -> Result<Option<std::borrow::Cow<'static, [u8]>>> {
-        match account_dialog::LOGOS.iter().find(|(name, _)| *name == path) {
-            Some((_, bytes)) => Ok(Some(std::borrow::Cow::Borrowed(bytes))),
+        let media = path.strip_prefix("media/").and_then(|name| {
+            file_viewer_gpui::media_view::ICONS.iter().find(|(icon, _)| *icon == name).map(|(_, bytes)| *bytes)
+        });
+        match account_dialog::LOGOS.iter().find(|(name, _)| *name == path).map(|(_, bytes)| *bytes).or(media) {
+            Some(bytes) => Ok(Some(std::borrow::Cow::Borrowed(bytes))),
             None => match file_icons::load(path) {
                 Some(svg) => Ok(Some(svg)),
                 None => AllAssets.load(path),
@@ -1482,6 +1488,7 @@ fn main() {
     // Before the sample banner is worded.
     sm_core::l10n::set_language(settings.as_ref().ok().and_then(|settings| settings.language.as_deref()));
     sm_html::keep_pictures_in(profile.file("pictures"));
+    viewer::init(profile.file("cache"));
     account_icon::keep_pictures_in(profile.file("icons"));
     let words = profile.file("words.txt");
     let (engine, events, accounts, configs, banner) = start_accounts(&profile, vault.clone());

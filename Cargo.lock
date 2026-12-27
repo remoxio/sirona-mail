@@ -1428,6 +1428,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "console_log"
+version = "1.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "86919cef3e37b9356ccf54d4421208c17ecfda01beae61393e7ffd72916c0ef1"
+dependencies = [
+ "log",
+ "web-sys",
+]
+
+[[package]]
 name = "const-oid"
 version = "0.10.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2270,9 +2280,48 @@ dependencies = [
 [[package]]
 name = "file-icons"
 version = "0.1.0"
-source = "git+https://github.com/remoxio/remoxio-shared?rev=e8ceccd097b990a0aacbaa59862b91248b356b85#e8ceccd097b990a0aacbaa59862b91248b356b85"
+source = "git+https://github.com/remoxio/remoxio-shared?rev=b7186336f767e0565d92a045953cc53981779def#b7186336f767e0565d92a045953cc53981779def"
 dependencies = [
  "serde_json",
+]
+
+[[package]]
+name = "file-viewer"
+version = "0.1.0"
+source = "git+https://github.com/remoxio/remoxio-shared?rev=b7186336f767e0565d92a045953cc53981779def#b7186336f767e0565d92a045953cc53981779def"
+dependencies = [
+ "base64 0.22.1",
+ "dirs 6.0.0",
+ "encoding_rs",
+ "flate2",
+ "glow",
+ "html5ever 0.27.0",
+ "icu_locale_core",
+ "icu_plurals",
+ "icu_provider",
+ "khronos-egl",
+ "libc",
+ "libloading",
+ "markup5ever_rcdom",
+ "memchr",
+ "pdfium-render",
+ "regex",
+ "ring",
+ "roxmltree 0.21.2",
+ "serde",
+ "serde_json",
+ "windows 0.62.2",
+]
+
+[[package]]
+name = "file-viewer-gpui"
+version = "0.1.0"
+source = "git+https://github.com/remoxio/remoxio-shared?rev=b7186336f767e0565d92a045953cc53981779def#b7186336f767e0565d92a045953cc53981779def"
+dependencies = [
+ "file-viewer",
+ "futures",
+ "gpui-kit",
+ "image",
 ]
 
 [[package]]
@@ -5167,6 +5216,12 @@ dependencies = [
 ]
 
 [[package]]
+name = "maybe-owned"
+version = "0.3.4"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "4facc753ae494aeb6e3c22f839b158aebd4f9270f55cd3c79906c45476c47ab4"
+
+[[package]]
 name = "maybe-rayon"
 version = "0.1.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -6228,6 +6283,30 @@ dependencies = [
 ]
 
 [[package]]
+name = "pdfium-render"
+version = "0.9.8"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "f47347da074ecde615df259c123f1c3251ba5f5b518fbf4b011e28174320efa0"
+dependencies = [
+ "bitflags 2.13.2",
+ "bytemuck",
+ "bytes",
+ "console_error_panic_hook",
+ "console_log",
+ "itertools 0.11.0",
+ "js-sys",
+ "libloading",
+ "log",
+ "maybe-owned",
+ "once_cell",
+ "utf16string",
+ "vecmath",
+ "wasm-bindgen",
+ "wasm-bindgen-futures",
+ "web-sys",
+]
+
+[[package]]
 name = "peniko"
 version = "0.6.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -6457,6 +6536,12 @@ dependencies = [
  "fastrand",
  "futures-io",
 ]
+
+[[package]]
+name = "piston-float"
+version = "1.0.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "ad78bf43dcf80e8f950c92b84f938a0fc7590b7f6866fbcbeca781609c115590"
 
 [[package]]
 name = "pkg-config"
@@ -7841,6 +7926,8 @@ dependencies = [
  "desktop-look",
  "dirs 6.0.0",
  "file-icons",
+ "file-viewer",
+ "file-viewer-gpui",
  "gpui-kit",
  "gpui-look",
  "image",
@@ -7848,6 +7935,7 @@ dependencies = [
  "mail-parser",
  "mime_guess",
  "serde",
+ "serde_json",
  "sm-core",
  "sm-engine",
  "sm-html",
@@ -9346,6 +9434,15 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "09cc8ee72d2a9becf2f2febe0205bbed8fc6615b7cb429ad062dc7b7ddd036a9"
 
 [[package]]
+name = "utf16string"
+version = "0.2.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "0b62a1e85e12d5d712bf47a85f426b73d303e2d00a90de5f3004df3596e9d216"
+dependencies = [
+ "byteorder",
+]
+
+[[package]]
 name = "utf7-imap"
 version = "0.3.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -9400,6 +9497,15 @@ name = "vcpkg"
 version = "0.2.15"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "accd4ea62f7bb7a82fe23066fb0957d48ef677f6eeb8215f372f52e48bb32426"
+
+[[package]]
+name = "vecmath"
+version = "1.0.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "956ae1e0d85bca567dee1dcf87fb1ca2e792792f66f87dced8381f99cd91156a"
+dependencies = [
+ "piston-float",
+]
 
 [[package]]
 name = "vello_common"
