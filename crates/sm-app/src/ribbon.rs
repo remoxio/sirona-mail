@@ -44,6 +44,8 @@ pub const BARS: [(CommandBar, &str); 3] = [
     (CommandBar::Simplified, "settings.command_bar.simplified"),
 ];
 
+const LOOKS: [Look; 3] = [Look::Large, Look::Simple, Look::Bar { icons: true, labels: false }];
+
 pub struct Group {
     caption: String,
     items: Vec<AnyElement>,
@@ -104,8 +106,6 @@ impl MailWindow {
                 bar.child(div().flex_1()).child(search).into_any_element()
             }
             CommandBar::Ribbon | CommandBar::Simplified => {
-                let large = self.settings.command_bar == CommandBar::Ribbon;
-                let look = if large { Look::Large } else { Look::Simple };
                 // Home, then the tabs with something to run here: Folder only in Mail.
                 let shown: Vec<usize> = std::iter::once(0)
                     .chain((1..=RIBBON.len()).filter(|at| {
@@ -113,6 +113,14 @@ impl MailWindow {
                     }))
                     .collect();
                 let open = if shown.contains(&self.ribbon_tab) { self.ribbon_tab } else { 0 };
+                // Narrowed as the window is, as Outlook's: large buttons, small ones, icons alone.
+                let first = if self.settings.command_bar == CommandBar::Ribbon { 0 } else { 1 };
+                let fits = |level: usize| {
+                    let width = self.ribbon_widths.get(&(self.view as usize, open, level));
+                    level == LOOKS.len() - 1 || self.ribbon_room.zip(width).is_none_or(|(room, width)| *width <= room)
+                };
+                let level = (first..LOOKS.len()).find(|level| fits(*level)).unwrap_or(first);
+                let (look, large) = (LOOKS[level], level == 0);
                 let groups = match open.checked_sub(1).and_then(|at| RIBBON.get(at)) {
                     Some((_, groups)) => groups
                         .iter()
@@ -139,6 +147,7 @@ impl MailWindow {
                 let collapsed = self.settings.ribbon_collapsed;
                 let head = h_flex().px_2().pt_1().gap_2().bg(fill).child(tabs).child(div().flex_1()).child(search);
                 let head = head.when(collapsed, |head| head.pb_1().border_b_1().border_color(border));
+                let mail_of_row = mail.clone();
                 let ribbon = v_flex()
                     .id("ribbon")
                     .when(self.ribbon_peek, |ribbon| {
@@ -153,7 +162,24 @@ impl MailWindow {
                     return ribbon.into_any_element();
                 }
                 let muted = cx.theme().muted_foreground;
-                let mut row = bar.py_1().items_stretch();
+                let key = (self.view as usize, open, level);
+                let measure = canvas(
+                    move |bounds, window, cx| {
+                        let room = window.viewport_size().width - bounds.left() - px(40.);
+                        let changed = mail_of_row.update(cx, |this, _| {
+                            let known = this.ribbon_widths.insert(key, bounds.size.width) == Some(bounds.size.width);
+                            !known || this.ribbon_room.replace(room) != Some(room)
+                        });
+                        // A notify while drawing is dropped; the next frame draws the right look.
+                        if changed.unwrap_or(false) {
+                            window.on_next_frame(|window, _| window.refresh());
+                        }
+                    },
+                    |_, _, _, _| {},
+                )
+                .absolute()
+                .size_full();
+                let mut row = h_flex().relative().flex_none().gap_1().items_stretch().child(measure);
                 for (at, group) in groups.into_iter().enumerate() {
                     if at > 0 {
                         row = row.child(div().w_px().my_1().mx_1().bg(border));
@@ -179,7 +205,11 @@ impl MailWindow {
                     .icon(icon)
                     .tooltip_with_action(tip, &menus::Run(Command::CollapseRibbon), None)
                     .on_click(cx.listener(|this, _, window, cx| this.run(Command::CollapseRibbon, window, cx)));
-                let row = row.child(div().flex_1()).child(div().flex().items_end().child(fold));
+                let row = bar
+                    .py_1()
+                    .items_stretch()
+                    .child(div().flex().flex_1().min_w_0().overflow_hidden().child(row))
+                    .child(div().flex().items_end().child(fold));
                 match self.ribbon_peek {
                     // Over the window's content, as a menu.
                     true => {

@@ -216,6 +216,9 @@ struct MailWindow {
     ribbon_tab: usize,
     // The collapsed ribbon shown for a while.
     ribbon_peek: bool,
+    // The ribbon's row by (module, tab, look), and the room it has; measured as drawn.
+    ribbon_widths: HashMap<(usize, usize, usize), Pixels>,
+    ribbon_room: Option<Pixels>,
     notes: HashMap<usize, Result<Vec<sm_core::Note>, String>>,
     // The note open: its id, empty for a new one.
     note: Option<String>,
@@ -616,6 +619,8 @@ impl MailWindow {
             menu_bar,
             ribbon_tab: 0,
             ribbon_peek: false,
+            ribbon_widths: HashMap::new(),
+            ribbon_room: None,
             notes: HashMap::new(),
             note: None,
             note_editor,
@@ -874,6 +879,7 @@ impl MailWindow {
         if self.settings.language != language {
             sm_core::l10n::set_language(self.settings.language.as_deref());
             viewer::relabel();
+            self.ribbon_widths.clear();
             self.relabel(window, cx);
         }
         self.show_badge(cx);
