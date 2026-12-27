@@ -2990,8 +2990,11 @@
   "viewer.status.plain": {
     "message": "Egyszerű szöveg"
   },
-  "viewer.zoom": {
+  "viewer.zoom.in": {
     "message": "Nagyítás"
+  },
+  "viewer.zoom.out": {
+    "message": "Kicsinyítés"
   },
   "viewer.zoom.reset": {
     "message": "Vissza 100%-ra"

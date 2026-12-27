@@ -32,6 +32,7 @@ pub mod snooze;
 pub mod templates;
 pub mod tnef;
 pub mod wide_search;
+pub mod zoom;
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]

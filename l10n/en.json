@@ -3977,9 +3977,13 @@
     "description": "Mail viewer status bar: the mail is plain text",
     "message": "Plain text"
   },
-  "viewer.zoom": {
-    "description": "Accessible name of the mail viewer's zoom slider",
-    "message": "Zoom"
+  "viewer.zoom.in": {
+    "description": "Zoom-in button of the mail viewer",
+    "message": "Zoom in"
+  },
+  "viewer.zoom.out": {
+    "description": "Zoom-out button of the mail viewer",
+    "message": "Zoom out"
   },
   "viewer.zoom.reset": {
     "description": "Tooltip of the zoom percentage button",

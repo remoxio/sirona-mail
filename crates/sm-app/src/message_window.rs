@@ -132,7 +132,7 @@ impl Render for MessageWindow {
             })
             .unwrap_or_default();
         let content = match self.body {
-            Some(_) => self.html_body(self.key.clone(), window, cx).into_any_element(),
+            Some(_) => self.html_body(self.key.clone(), cx).into_any_element(),
             None => loading("window-body-loading", IconName::Mail, sm_core::t!("reading.loading"), muted),
         };
         v_flex()

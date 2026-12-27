@@ -7,8 +7,7 @@ use gpui_kit::assets::IconName;
 use gpui_kit::component::button::{Button, ButtonVariants};
 use gpui_kit::component::menu::ContextMenuExt;
 use gpui_kit::component::scroll::ScrollableElement;
-use gpui_kit::component::slider::{Slider, SliderEvent, SliderState};
-use gpui_kit::component::{ActiveTheme, Icon, Sizable, h_flex, v_flex};
+use gpui_kit::component::{ActiveTheme, Disableable, Icon, Sizable, h_flex, v_flex};
 use gpui_kit::prelude::FluentBuilder;
 use gpui_kit::*;
 use gpui_look::dialogs::window::question;
@@ -60,12 +59,7 @@ pub struct HtmlState {
     origin: Rc<Cell<Point<Pixels>>>,
     // The link under the pointer, shown at the viewer's foot.
     hovered: Option<SharedString>,
-    // The status bar's zoom slider, made when first drawn, and the zoom it last showed.
-    zoom: std::cell::RefCell<Option<(Entity<SliderState>, Subscription)>>,
-    zoomed: Cell<u32>,
 }
-
-const ZOOMS: (f32, f32) = (50., 200.);
 
 fn prepare(spec: Spec, page: sm_html::Page) -> HtmlPage {
     let tiles = page
@@ -104,6 +98,24 @@ fn spring(mut at: f32, mut speed: f32, target: f32, elapsed: f32) -> (f32, f32) 
     (at, speed)
 }
 
+fn zoom_step<T: HtmlHost>(
+    id: &'static str,
+    icon: IconName,
+    tip: String,
+    steps: i32,
+    zoom: u32,
+    cx: &mut Context<T>,
+) -> Button {
+    let to = sm_core::zoom::step(zoom, steps);
+    Button::new(id)
+        .ghost()
+        .xsmall()
+        .icon(icon)
+        .tooltip(tip)
+        .disabled(to == zoom)
+        .on_click(cx.listener(move |this, _, _, cx| this.set_zoom(to, cx)))
+}
+
 pub trait HtmlHost: Sized + 'static {
     fn html(&self) -> &HtmlState;
     fn html_mut(&mut self) -> &mut HtmlState;
@@ -126,8 +138,7 @@ pub trait HtmlHost: Sized + 'static {
     fn wheel(&mut self, event: &ScrollEvent, window: &mut Window, cx: &mut Context<Self>) {
         if event.modifiers.secondary(cx) {
             let up = event.delta.pixel_delta(window.line_height()).y > px(0.);
-            let zoom = self.settings().mail_zoom as f32 + if up { 10. } else { -10. };
-            self.set_zoom(zoom.clamp(ZOOMS.0, ZOOMS.1) as u32, cx);
+            self.set_zoom(sm_core::zoom::step(self.settings().mail_zoom, if up { 1 } else { -1 }), cx);
             cx.stop_propagation();
             return;
         }
@@ -366,29 +377,8 @@ pub trait HtmlHost: Sized + 'static {
     }
 
     // The link under the pointer, or what the mail is; the zoom on the right.
-    fn status_bar(&self, key: &BodyKey, window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
+    fn status_bar(&self, key: &BodyKey, cx: &mut Context<Self>) -> impl IntoElement {
         let zoom = self.settings().mail_zoom;
-        let slider = self
-            .html()
-            .zoom
-            .borrow_mut()
-            .get_or_insert_with(|| {
-                let state =
-                    cx.new(|_| SliderState::new().min(ZOOMS.0).max(ZOOMS.1).step(10.).default_value(zoom as f32));
-                let changed = cx.subscribe(&state, |this, _, event: &SliderEvent, cx| {
-                    if let SliderEvent::Release(value) = event {
-                        this.set_zoom(value.end().round() as u32, cx);
-                    }
-                });
-                (state, changed)
-            })
-            .0
-            .clone();
-        // Changed elsewhere: the other window, Ctrl+wheel.
-        if self.html().zoomed.replace(zoom) != zoom {
-            slider.update(cx, |slider, cx| slider.set_value(zoom as f32, window, cx));
-        }
-        let shown = slider.read(cx).value().end().round() as u32;
         let theme = cx.theme();
         let (muted, border, background) = (theme.muted_foreground, theme.border, theme.background);
         let left = match self.html().hovered.clone() {
@@ -429,7 +419,7 @@ pub trait HtmlHost: Sized + 'static {
         };
         h_flex()
             .flex_none()
-            .h(px(26.))
+            .py(px(2.))
             // Out over the pane's padding to both edges, the text kept in line with the mail.
             .ml(px(-16.))
             .pl(px(28.))
@@ -443,30 +433,22 @@ pub trait HtmlHost: Sized + 'static {
             .child(
                 h_flex()
                     .flex_none()
-                    .gap_2()
-                    .child(Icon::new(IconName::ZoomOut).xsmall().text_color(muted))
-                    .child(
-                        div().w(px(110.)).child(Slider::new(&slider).accessibility_label(sm_core::t!("viewer.zoom"))),
-                    )
-                    .child(Icon::new(IconName::ZoomIn).xsmall().text_color(muted))
+                    .gap_0p5()
+                    .child(zoom_step("zoom-out", IconName::Minus, sm_core::t!("viewer.zoom.out"), -1, zoom, cx))
                     .child(
                         Button::new("zoom-reset")
                             .ghost()
                             .xsmall()
-                            .w(px(44.))
-                            .label(format!("{shown}%"))
+                            .min_w(px(44.))
+                            .label(format!("{zoom}%"))
                             .tooltip(sm_core::t!("viewer.zoom.reset"))
-                            .on_click(cx.listener(move |this, _, window, cx| {
-                                if let Some((slider, _)) = this.html().zoom.borrow().as_ref() {
-                                    slider.update(cx, |slider, cx| slider.set_value(100., window, cx));
-                                }
-                                this.set_zoom(100, cx);
-                            })),
-                    ),
+                            .on_click(cx.listener(|this, _, _, cx| this.set_zoom(100, cx))),
+                    )
+                    .child(zoom_step("zoom-in", IconName::Plus, sm_core::t!("viewer.zoom.in"), 1, zoom, cx)),
             )
     }
 
-    fn html_body(&self, key: BodyKey, window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
+    fn html_body(&self, key: BodyKey, cx: &mut Context<Self>) -> impl IntoElement {
         let theme = cx.theme();
         let (muted, panel) = (theme.muted_foreground, theme.muted);
         let page = self.html().page.as_ref().filter(|page| page.spec.key == key);
@@ -546,7 +528,7 @@ pub trait HtmlHost: Sized + 'static {
                     .child(measure.absolute().top_0().left_0().bottom_0().right(px(16.)))
                     .child(self.smooth_scroll(v_flex().children(banner).child(content), cx)),
             )
-            .child(self.status_bar(&key, window, cx))
+            .child(self.status_bar(&key, cx))
             // Spark Commander's viewer menu.
             .context_menu(move |menu, _, cx| {
                 let none = mail.read_with(cx, |this, _| this.html().selection.is_none_or(|(from, to)| from == to));
