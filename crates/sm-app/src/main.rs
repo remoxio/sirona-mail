@@ -1373,14 +1373,17 @@ impl Render for Notice {
     }
 }
 
-// Provider logos over GPUI Kit's icons.
+// Provider logos and file icons over GPUI Kit's icons.
 struct Assets;
 
 impl AssetSource for Assets {
     fn load(&self, path: &str) -> Result<Option<std::borrow::Cow<'static, [u8]>>> {
         match account_dialog::LOGOS.iter().find(|(name, _)| *name == path) {
             Some((_, bytes)) => Ok(Some(std::borrow::Cow::Borrowed(bytes))),
-            None => AllAssets.load(path),
+            None => match file_icons::load(path) {
+                Some(svg) => Ok(Some(svg)),
+                None => AllAssets.load(path),
+            },
         }
     }
 

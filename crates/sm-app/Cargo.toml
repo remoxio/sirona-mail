@@ -15,6 +15,7 @@ jiff = "1"
 spellbook = "0.4"
 desktop-look.workspace = true
 gpui-look.workspace = true
+file-icons.workspace = true
 sm-core.workspace = true
 sm-engine.workspace = true
 sm-html.workspace = true

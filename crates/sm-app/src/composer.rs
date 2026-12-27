@@ -9,7 +9,7 @@ use gpui_kit::component::input::{Input, InputEvent, InputState, Position, Textar
 use gpui_kit::component::menu::{DropdownMenu, PopupMenuItem};
 use gpui_kit::component::notification::Notification;
 use gpui_kit::component::select::{Select, SelectEvent, SelectState};
-use gpui_kit::component::{ActiveTheme, Disableable, Icon, IndexPath, Selectable, Sizable, WindowExt, h_flex, v_flex};
+use gpui_kit::component::{ActiveTheme, Disableable, IndexPath, Selectable, Sizable, WindowExt, h_flex, v_flex};
 use gpui_kit::prelude::FluentBuilder;
 use gpui_kit::*;
 use gpui_look::dialogs::window::question;
@@ -852,7 +852,7 @@ impl Composer {
                     .rounded(radius)
                     .border_1()
                     .border_color(border)
-                    .child(Icon::new(icon_for(file)).text_color(muted))
+                    .child(icon_for(file, cx))
                     .child(
                         v_flex()
                             .min_w_0()

@@ -103,19 +103,13 @@ pub fn size_text(bytes: u64) -> String {
     }
 }
 
-pub fn icon_for(attachment: &Attachment) -> IconName {
-    let (kind, subtype) = attachment.mime.split_once('/').unwrap_or_default();
-    match (kind, subtype) {
-        ("image", _) => IconName::FileImage,
-        ("audio", _) => IconName::FileMusic,
-        ("message", _) => IconName::Mail,
-        ("text", "csv") | (_, "vnd.ms-excel") => IconName::FileSpreadsheet,
-        (_, subtype) if subtype.contains("spreadsheet") => IconName::FileSpreadsheet,
-        (_, "zip" | "x-zip-compressed" | "gzip" | "x-7z-compressed" | "x-rar-compressed") => IconName::FileArchive,
-        ("text", _) | (_, "pdf") => IconName::FileText,
-        (_, subtype) if subtype.contains("word") => IconName::FileText,
-        _ => IconName::File,
-    }
+// Spark Commander's file icons, by the file's name; a type's when the name has no extension.
+pub fn icon_for(attachment: &Attachment, cx: &App) -> impl IntoElement + use<> {
+    let name = match Path::new(&attachment.name).extension() {
+        Some(_) => attachment.name.clone(),
+        None => format!("file.{}", attachment.mime.rsplit('/').next().unwrap_or_default()),
+    };
+    img(file_icons::asset(&name, false, cx.theme().is_dark())).size(px(20.)).flex_none()
 }
 
 // Plain copy: drop the cache's read-only flag.
@@ -211,7 +205,7 @@ impl MailWindow {
                         let file = mail.upgrade()?.read(cx).fetched.get(&file_key).cloned()?;
                         Some(ExternalDragPayload::Files(FileDragPaths::new([(file, false)])))
                     })
-                    .child(Icon::new(icon_for(attachment)).text_color(muted))
+                    .child(icon_for(attachment, cx))
                     .child(
                         v_flex()
                             .min_w_0()
