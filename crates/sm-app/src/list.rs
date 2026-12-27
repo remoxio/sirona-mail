@@ -524,7 +524,7 @@ impl MailWindow {
         };
         let indent = if matches!(kind, Row::Member | Row::Elsewhere { member: true, .. }) { 16. } else { 0. };
         // Outlook's: every row's text in the same place, an unread one with a bar at its edge,
-        // a bold sender and a bold accent subject and time.
+        // a semibold sender and a semibold accent subject and time.
         let text = theme.foreground;
         let bar = div().absolute().left_0().top_0().bottom_0().w(px(3.)).bg(unread);
         let row_id = match kind {
@@ -616,7 +616,7 @@ impl MailWindow {
                 h_flex()
                     .justify_between()
                     .gap_2()
-                    .child(div().text_base().truncate().when(unread_row, |from| from.font_bold()).child(from))
+                    .child(div().text_base().truncate().when(unread_row, |from| from.font_semibold()).child(from))
                     .child(
                         h_flex()
                             .flex_none()
