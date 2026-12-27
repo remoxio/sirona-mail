@@ -1025,14 +1025,29 @@
   "command.collapse_ribbon": {
     "message": "Menüszalag összecsukása"
   },
+  "command.delete_folder": {
+    "message": "Mappa törlése…"
+  },
+  "command.empty_folder": {
+    "message": "Mappa ürítése…"
+  },
   "command.find": {
     "message": "Keresés"
+  },
+  "command.import_mail": {
+    "message": "Levelek importálása…"
+  },
+  "command.mark_all_read": {
+    "message": "Az összes olvasottnak jelölése"
   },
   "command.new_contact": {
     "message": "Új névjegy"
   },
   "command.new_event": {
     "message": "Új esemény"
+  },
+  "command.new_folder": {
+    "message": "Új mappa…"
   },
   "command.new_mail": {
     "message": "Új levél"
@@ -1058,8 +1073,14 @@
   "command.quit": {
     "message": "Kilépés"
   },
+  "command.rename_folder": {
+    "message": "Mappa átnevezése…"
+  },
   "command.select_all": {
     "message": "Összes levél kijelölése"
+  },
+  "command.send_receive": {
+    "message": "Új levelek ellenőrzése"
   },
   "command.settings": {
     "message": "Beállítások…"
@@ -2123,6 +2144,9 @@
   "menu.file": {
     "message": "Fájl"
   },
+  "menu.folder": {
+    "message": "Mappa"
+  },
   "menu.go": {
     "message": "Ugrás"
   },
@@ -2432,8 +2456,14 @@
   "ribbon.accounts": {
     "message": "Fiókok"
   },
+  "ribbon.actions": {
+    "message": "Műveletek"
+  },
   "ribbon.arrange": {
     "message": "Elrendezés"
+  },
+  "ribbon.clean_up": {
+    "message": "Takarítás"
   },
   "ribbon.delete": {
     "message": "Törlés"
@@ -2443,6 +2473,9 @@
   },
   "ribbon.home": {
     "message": "Kezdőlap"
+  },
+  "ribbon.import": {
+    "message": "Importálás"
   },
   "ribbon.layout": {
     "message": "Elrendezés"
@@ -2470,6 +2503,9 @@
   },
   "ribbon.respond": {
     "message": "Válasz"
+  },
+  "ribbon.send_receive": {
+    "message": "Küldés/fogadás"
   },
   "ribbon.share": {
     "message": "Megosztás"

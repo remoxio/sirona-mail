@@ -104,6 +104,13 @@ pub fn icon(command: Command) -> IconName {
         Command::Junk => IconName::ShieldAlert,
         Command::ReadUnread => IconName::MailOpen,
         Command::Flag => IconName::Flag,
+        Command::NewFolder => IconName::FolderPlus,
+        Command::RenameFolder => IconName::FolderPen,
+        Command::DeleteFolder => IconName::FolderX,
+        Command::MarkAllRead => IconName::CheckCheck,
+        Command::EmptyFolder => IconName::BrushCleaning,
+        Command::ImportMail => IconName::FolderInput,
+        Command::SendReceive => IconName::RefreshCw,
         Command::NextMail => IconName::ChevronDown,
         Command::PreviousMail => IconName::ChevronUp,
         Command::NextTab => IconName::ChevronRight,
@@ -169,6 +176,14 @@ impl MailWindow {
             Command::ZoomIn | Command::ZoomOut | Command::ZoomReset => mail,
             Command::Today | Command::Back | Command::Ahead => calendar,
             Command::Rules => offered(View::Mail),
+            Command::NewFolder | Command::ImportMail => mail && self.current().is_some(),
+            Command::RenameFolder | Command::DeleteFolder => {
+                mail && self.current().is_some_and(folder_actions::own_folder)
+            }
+            Command::EmptyFolder => {
+                mail && self.current().is_some_and(|f| matches!(f.role, Some(FolderRole::Trash | FolderRole::Junk)))
+            }
+            Command::MarkAllRead => mail && self.current().is_some_and(|folder| folder.unread > 0),
             Command::CollapseRibbon => self.settings.command_bar != sm_engine::CommandBar::Toolbar,
             _ => true,
         }
@@ -217,6 +232,13 @@ impl MailWindow {
                 self.folder_pane = !self.folder_pane;
                 cx.notify();
             }
+            Command::NewFolder
+            | Command::RenameFolder
+            | Command::DeleteFolder
+            | Command::MarkAllRead
+            | Command::EmptyFolder
+            | Command::ImportMail => self.on_open_folder(command, window, cx),
+            Command::SendReceive => self.send_receive(cx),
             Command::CollapseRibbon => {
                 self.ribbon_peek = false;
                 let collapsed = !self.settings.ribbon_collapsed;

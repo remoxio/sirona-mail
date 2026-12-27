@@ -1360,9 +1360,25 @@
     "description": "View menu and ribbon button: shows only the ribbon's tab names (Ctrl+F1).",
     "message": "Collapse the ribbon"
   },
+  "command.delete_folder": {
+    "description": "Folder menu: deletes the open folder, after asking.",
+    "message": "Delete folder…"
+  },
+  "command.empty_folder": {
+    "description": "Folder menu: empties Trash or Junk, after asking.",
+    "message": "Empty folder…"
+  },
   "command.find": {
     "description": "Menu bar",
     "message": "Search"
+  },
+  "command.import_mail": {
+    "description": "Folder menu: .eml or mbox files into the open folder.",
+    "message": "Import mail…"
+  },
+  "command.mark_all_read": {
+    "description": "Folder menu: every listed mail of the open folder marked read.",
+    "message": "Mark all as read"
   },
   "command.new_contact": {
     "description": "Menu bar",
@@ -1371,6 +1387,10 @@
   "command.new_event": {
     "description": "Menu bar",
     "message": "New event"
+  },
+  "command.new_folder": {
+    "description": "Folder menu: a folder inside the open one.",
+    "message": "New folder…"
   },
   "command.new_mail": {
     "description": "Menu bar",
@@ -1404,9 +1424,17 @@
     "description": "Menu bar",
     "message": "Quit"
   },
+  "command.rename_folder": {
+    "description": "Folder menu: renames the open folder.",
+    "message": "Rename folder…"
+  },
   "command.select_all": {
     "description": "Menu bar",
     "message": "Select all mail"
+  },
+  "command.send_receive": {
+    "description": "Tools menu and ribbon button (F9): every account checked now.",
+    "message": "Check for new mail"
   },
   "command.settings": {
     "description": "Menu bar",
@@ -2821,6 +2849,10 @@
     "description": "Menu bar",
     "message": "File"
   },
+  "menu.folder": {
+    "description": "Menu bar menu and ribbon tab with the open folder's commands.",
+    "message": "Folder"
+  },
   "menu.go": {
     "description": "Menu bar",
     "message": "Go"
@@ -3233,9 +3265,17 @@
     "description": "A ribbon tab or a group's caption under its buttons",
     "message": "Accounts"
   },
+  "ribbon.actions": {
+    "description": "Ribbon group caption on the Folder tab: rename and delete.",
+    "message": "Actions"
+  },
   "ribbon.arrange": {
     "description": "A ribbon tab or a group's caption under its buttons",
     "message": "Arrange"
+  },
+  "ribbon.clean_up": {
+    "description": "Ribbon group caption on the Folder tab: mark all read, empty.",
+    "message": "Clean up"
   },
   "ribbon.delete": {
     "description": "A ribbon tab or a group's caption under its buttons",
@@ -3248,6 +3288,10 @@
   "ribbon.home": {
     "description": "A ribbon tab or a group's caption under its buttons",
     "message": "Home"
+  },
+  "ribbon.import": {
+    "description": "Ribbon group caption on the Folder tab.",
+    "message": "Import"
   },
   "ribbon.layout": {
     "description": "A ribbon tab or a group's caption under its buttons",
@@ -3284,6 +3328,10 @@
   "ribbon.respond": {
     "description": "A ribbon tab or a group's caption under its buttons",
     "message": "Respond"
+  },
+  "ribbon.send_receive": {
+    "description": "Ribbon group caption on the Tools tab.",
+    "message": "Send / Receive"
   },
   "ribbon.share": {
     "description": "A ribbon tab or a group's caption under its buttons",

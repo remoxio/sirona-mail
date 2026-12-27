@@ -106,7 +106,14 @@ impl MailWindow {
             CommandBar::Ribbon | CommandBar::Simplified => {
                 let large = self.settings.command_bar == CommandBar::Ribbon;
                 let look = if large { Look::Large } else { Look::Simple };
-                let groups = match self.ribbon_tab.checked_sub(1).and_then(|at| RIBBON.get(at)) {
+                // Home, then the tabs with something to run here: Folder only in Mail.
+                let shown: Vec<usize> = std::iter::once(0)
+                    .chain((1..=RIBBON.len()).filter(|at| {
+                        RIBBON[at - 1].1.iter().flat_map(|(_, list)| list.iter()).any(|command| self.can(*command))
+                    }))
+                    .collect();
+                let open = if shown.contains(&self.ribbon_tab) { self.ribbon_tab } else { 0 };
+                let groups = match open.checked_sub(1).and_then(|at| RIBBON.get(at)) {
                     Some((_, groups)) => groups
                         .iter()
                         .map(|(caption, list)| {
@@ -115,15 +122,17 @@ impl MailWindow {
                         .collect(),
                     None => self.home(look, cx),
                 };
-                let names = std::iter::once(sm_core::t!("ribbon.home"))
-                    .chain(RIBBON.iter().map(|(name, _)| sm_core::l10n::tr(name)));
+                let names = shown.iter().map(|at| match at {
+                    0 => sm_core::t!("ribbon.home"),
+                    at => sm_core::l10n::tr(RIBBON[at - 1].0),
+                });
                 let tabs = TabBar::new("ribbon-tabs")
                     .underline()
                     .small()
-                    .selected_index(self.ribbon_tab)
+                    .selected_index(shown.iter().position(|at| *at == open).unwrap_or(0))
                     .children(names.map(|name| Tab::new().label(name)))
-                    .on_click(cx.listener(|this, at: &usize, _, cx| {
-                        this.ribbon_tab = *at;
+                    .on_click(cx.listener(move |this, at: &usize, _, cx| {
+                        this.ribbon_tab = shown[*at];
                         this.ribbon_peek = this.settings.ribbon_collapsed;
                         cx.notify();
                     }));
@@ -213,7 +222,9 @@ impl MailWindow {
 
     fn command_button(&self, command: Command, look: Look, cx: &mut Context<Self>) -> AnyElement {
         let button = Button::new(("command", command as usize));
-        look.button(button, menus::icon(command), commands::label(command))
+        // Menus mark a dialog with "…", buttons don't.
+        let label = commands::label(command).trim_end_matches('…').to_string();
+        look.button(button, menus::icon(command), label)
             .selected(self.checked(command))
             .disabled(!self.can(command))
             .on_click(cx.listener(move |this, _, window, cx| this.run(command, window, cx)))

@@ -30,6 +30,12 @@ pub enum Command {
     Junk,
     ReadUnread,
     Flag,
+    NewFolder,
+    RenameFolder,
+    DeleteFolder,
+    MarkAllRead,
+    EmptyFolder,
+    ImportMail,
     NextMail,
     PreviousMail,
     NextTab,
@@ -37,6 +43,7 @@ pub enum Command {
     Today,
     Back,
     Ahead,
+    SendReceive,
     Accounts,
     AddAccount,
     Rules,
@@ -49,7 +56,7 @@ use Command::*;
 // None is a separator.
 pub type Items = &'static [Option<Command>];
 
-pub const MENUS: [(&str, Items); 7] = [
+pub const MENUS: [(&str, Items); 8] = [
     (
         "menu.file",
         &[
@@ -100,6 +107,19 @@ pub const MENUS: [(&str, Items); 7] = [
         ],
     ),
     (
+        "menu.folder",
+        &[
+            Some(NewFolder),
+            Some(RenameFolder),
+            Some(DeleteFolder),
+            None,
+            Some(MarkAllRead),
+            Some(EmptyFolder),
+            None,
+            Some(ImportMail),
+        ],
+    ),
+    (
         "menu.go",
         &[
             Some(NextMail),
@@ -113,14 +133,23 @@ pub const MENUS: [(&str, Items); 7] = [
             Some(Ahead),
         ],
     ),
-    ("menu.tools", &[Some(Accounts), Some(AddAccount), None, Some(Rules)]),
+    ("menu.tools", &[Some(SendReceive), None, Some(Accounts), Some(AddAccount), None, Some(Rules)]),
     ("menu.help", &[Some(Shortcuts), Some(About)]),
 ];
 
 // The ribbon's tabs after Home, which holds the open module's own buttons.
 pub type Group = (&'static str, &'static [Command]);
 
-pub const RIBBON: [(&str, &[Group]); 3] = [
+pub const RIBBON: [(&str, &[Group]); 4] = [
+    (
+        "menu.folder",
+        &[
+            ("ribbon.new", &[NewFolder]),
+            ("ribbon.actions", &[RenameFolder, DeleteFolder]),
+            ("ribbon.clean_up", &[MarkAllRead, EmptyFolder]),
+            ("ribbon.import", &[ImportMail]),
+        ],
+    ),
     (
         "menu.view",
         &[
@@ -131,7 +160,12 @@ pub const RIBBON: [(&str, &[Group]); 3] = [
     ),
     (
         "menu.tools",
-        &[("ribbon.accounts", &[Accounts, AddAccount]), ("ribbon.mail", &[Rules]), ("ribbon.options", &[Settings])],
+        &[
+            ("ribbon.send_receive", &[SendReceive]),
+            ("ribbon.accounts", &[Accounts, AddAccount]),
+            ("ribbon.mail", &[Rules]),
+            ("ribbon.options", &[Settings]),
+        ],
     ),
     ("menu.help", &[("menu.help", &[Shortcuts, About])]),
 ];
@@ -169,6 +203,13 @@ pub fn label(command: Command) -> String {
         Junk => crate::t!("toolbar.report_junk"),
         ReadUnread => crate::t!("toolbar.read_unread"),
         Flag => crate::t!("toolbar.flag"),
+        NewFolder => crate::t!("command.new_folder"),
+        RenameFolder => crate::t!("command.rename_folder"),
+        DeleteFolder => crate::t!("command.delete_folder"),
+        MarkAllRead => crate::t!("command.mark_all_read"),
+        EmptyFolder => crate::t!("command.empty_folder"),
+        ImportMail => crate::t!("command.import_mail"),
+        SendReceive => crate::t!("command.send_receive"),
         NextMail => crate::t!("command.next_mail"),
         PreviousMail => crate::t!("command.previous_mail"),
         NextTab => crate::t!("command.next_tab"),

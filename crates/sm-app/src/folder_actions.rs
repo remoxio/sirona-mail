@@ -8,6 +8,7 @@ use gpui_kit::component::{ActiveTheme, Icon, Sizable, WindowExt, h_flex, v_flex}
 use gpui_kit::*;
 use gpui_look::dialogs::window as dialog_window;
 use gpui_look::dialogs::{Role, responses};
+use sm_core::commands::Command as Do;
 use sm_core::{Folder, FolderChange, FolderRole};
 use sm_engine::Command;
 
@@ -134,6 +135,36 @@ impl MailWindow {
         window.push_notification(note, cx);
         self.engine.send(account, Command::Messages(folder));
         self.engine.send(account, Command::Refresh);
+    }
+
+    // The menu bar's and the ribbon's Folder commands, on the open folder.
+    pub(crate) fn on_open_folder(&mut self, command: Do, window: &mut Window, cx: &mut Context<Self>) {
+        let account = self.selected.0;
+        let Some((id, name)) = self.current().map(|folder| (folder.id.clone(), folder.name.clone())) else {
+            return;
+        };
+        match command {
+            Do::NewFolder => self.ask_folder_name(account, Naming::New(Some(id)), String::new(), window, cx),
+            Do::RenameFolder => self.ask_folder_name(account, Naming::Rename(id), name, window, cx),
+            Do::DeleteFolder => self.ask_delete_folder(account, &id, &name, window, cx),
+            Do::EmptyFolder => self.ask_empty_folder(account, &id, &name, window, cx),
+            Do::ImportMail => self.import_into(account, id, window, cx),
+            Do::MarkAllRead => {
+                // shortcut: only the loaded messages, as no backend marks a whole folder yet; a command when one does.
+                let unread: Vec<String> = self
+                    .messages
+                    .get(&(account, id.clone()))
+                    .into_iter()
+                    .flatten()
+                    .filter(|message| message.unread)
+                    .map(|message| message.id.clone())
+                    .collect();
+                for message in unread {
+                    self.set_read(&id, &message, true, cx);
+                }
+            }
+            _ => {}
+        }
     }
 
     pub fn new_top_folder(&mut self, window: &mut Window, cx: &mut Context<Self>) {

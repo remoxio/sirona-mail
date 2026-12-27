@@ -1187,6 +1187,17 @@ impl MailWindow {
         self.retry(account, cx);
     }
 
+    // F9: every account checked now, the open folder listed again.
+    fn send_receive(&mut self, cx: &mut Context<Self>) {
+        for account in 0..self.accounts.len() {
+            self.engine.send(account, Command::Refresh);
+        }
+        if let Some(folder) = self.current().map(|folder| folder.id.clone()) {
+            self.engine.send(self.selected.0, Command::Messages(folder));
+        }
+        cx.notify();
+    }
+
     fn retry(&mut self, account: usize, cx: &mut Context<Self>) {
         let Some(status) = self.status.get_mut(account) else { return };
         *status = Status::Connecting;
@@ -1527,6 +1538,7 @@ fn main() {
             KeyBinding::new(secondary!("="), menus::Run(sm_core::commands::Command::ZoomIn), None),
             KeyBinding::new(secondary!("-"), menus::Run(sm_core::commands::Command::ZoomOut), None),
             KeyBinding::new(secondary!("0"), menus::Run(sm_core::commands::Command::ZoomReset), None),
+            KeyBinding::new("f9", menus::Run(sm_core::commands::Command::SendReceive), None),
             KeyBinding::new("ctrl-f1", menus::Run(sm_core::commands::Command::CollapseRibbon), None),
             KeyBinding::new(secondary!("r"), ReplyMail, None),
             KeyBinding::new(secondary!("shift-r"), ReplyAllMail, None),
