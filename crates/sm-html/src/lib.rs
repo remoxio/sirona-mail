@@ -739,6 +739,21 @@ fn loose_cells(document: &mut BaseDocument) -> bool {
             for cell in odd {
                 let style = cell.attr(local_name!("style")).unwrap_or_default();
                 changes.push((cell.id, format!("{style};display:table-cell !important")));
+                // A flex box's children are blocks, with no gap under a picture's baseline.
+                if matches!(display(cell), Some(Display::Flex | Display::InlineFlex)) {
+                    let items: Vec<&Node> = cell
+                        .children
+                        .iter()
+                        .filter_map(|child| document.get_node(*child))
+                        .filter(|child| child.is_element())
+                        .collect();
+                    let shown =
+                        if items.len() == 1 { "display:block" } else { "display:inline-block;vertical-align:top" };
+                    for item in items {
+                        let style = item.attr(local_name!("style")).unwrap_or_default();
+                        changes.push((item.id, format!("{style};{shown}")));
+                    }
+                }
             }
             continue;
         }
@@ -1132,11 +1147,12 @@ mod tests {
     fn keeps_a_flex_cell_in_its_row() {
         let html = format!(
             r#"<html><body style="margin:0"><table cellpadding="0" cellspacing="0" style="width:200px"><tr>
-            <td style="display:flex"><img src="{DOT}" width="200" height="40"></td></tr>
+            <td style="display:flex;background:#ff0000"><img src="{DOT}" width="200" height="40"></td></tr>
             <tr><td style="height:20px;background:#0000ff"></td></tr></table></body></html>"#
         );
         let page = render(&html, &Options { width: 400., scale: 1., dark: false, remote: false });
         assert_eq!(pixel(&page, 10, 50)[..3], [0, 0, 255], "the blue row comes under the picture");
+        assert_eq!(pixel(&page, 10, 41)[..3], [0, 0, 255], "no gap under the picture");
     }
 
     #[test]
