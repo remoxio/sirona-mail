@@ -463,14 +463,15 @@ impl MailWindow {
         let open = !self.folded_groups.contains(&name);
         h_flex()
             .id(SharedString::from(format!("group-{name}")))
-            .h(px(30.))
+            .flex_none()
+            .h(px(36.))
             .px_3()
             .gap_2()
             .bg(theme.muted)
             .border_b_1()
             .border_color(theme.border)
             .text_sm()
-            .font_medium()
+            .font_bold()
             .cursor_pointer()
             .hover(|style| style.bg(theme.list_hover))
             .child(
