@@ -87,7 +87,7 @@ What other mail, calendar and contacts apps do, and where Sirona Mail stands. Th
 | Online meeting link and a Join button (Teams, Meet, Zoom, Jitsi) | OL, GM, FX | Done (Join; Add meeting link puts a new Jitsi room in the place; Teams and Meet links come from their own apps) | — |
 | Time zone per event; a second time zone | OL, GM, AP, TB | Done (the event dialog's Time zone: times are typed on that zone's clock and written in it on CalDAV and Outlook; CalDAV events show the zone they were written in, Outlook and Exchange ones the computer's; Settings › Calendar › Second time zone: its hours beside the local ones in Day and Week views; availability bars stay on local time) | — |
 | Busy / free / away; private events | OL, GM | Done (Show as Busy, Free, Tentative or Away, and Private, in the event; CalDAV TRANSP, CLASS and Outlook's status; Graph showAs and sensitivity) | — |
-| Birthdays from contacts | OL, GM, AP | — | P3 |
+| Birthdays from contacts | OL, GM, AP | Done (vCard BDAY, Outlook's and Exchange's birthday; a read-only Birthdays calendar beside the account's own, with the age when the year is known; shown on the contact card; not editable in the contact dialog yet) | — |
 | Week numbers, first day of week, working hours | all | Done (Settings › Calendar: Monday, Sunday or Saturday first, and working hours; the rest and weekends are shaded; ISO week number in the corner) | — |
 | Natural language ("lunch with Ana Friday 1pm") | FX | — | P3 |
 | Sharing a calendar | OL, GM, AP | — | P3 |

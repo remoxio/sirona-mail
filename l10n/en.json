@@ -872,6 +872,18 @@
     "description": "An all-day event's time",
     "message": "All day"
   },
+  "calendar.birthday": {
+    "description": "Calendar entry; {name} is a contact",
+    "message": "{name}'s birthday"
+  },
+  "calendar.birthday.age": {
+    "description": "Calendar entry; {name} is a contact, {age} the age turned",
+    "message": "{name}'s birthday ({age})"
+  },
+  "calendar.birthdays": {
+    "description": "Calendar list: the contacts' birthdays",
+    "message": "Birthdays"
+  },
   "calendar.card.accepted": {
     "description": "Beside an invited person's name",
     "message": "Accepted"
@@ -1535,6 +1547,10 @@
   "contacts.cancel": {
     "description": "Button",
     "message": "Cancel"
+  },
+  "contacts.card.birthday": {
+    "description": "Contact card section",
+    "message": "Birthday"
   },
   "contacts.card.email": {
     "description": "Contact card section heading, upper case",

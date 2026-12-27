@@ -641,6 +641,7 @@ fn contact(item: Node) -> Option<Contact> {
         organization: text(item, "CompanyName"),
         emails: entries("EmailAddresses"),
         phones: entries("PhoneNumbers"),
+        birthday: sm_core::birthdays::from_utc(&text(item, "Birthday")),
         ..Contact::default()
     })
 }

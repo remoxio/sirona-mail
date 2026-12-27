@@ -71,6 +71,7 @@ impl MailWindow {
                 }
                 self.calendars.insert(account, calendars);
                 self.events.insert((account, start, end), events);
+                self.add_birthdays(account);
             }
             Event::EventChanged(result) => {
                 if let Err(reason) = result {
@@ -145,6 +146,7 @@ impl MailWindow {
                 }
                 self.contacts.insert(account, contacts);
                 self.photos = people_view::photos(self.contacts.values().flatten());
+                self.add_birthdays(account);
             }
             Event::SecretNeeded(reason) => *status = Status::SignIn(reason),
             Event::Browse(url) => {
@@ -182,5 +184,31 @@ impl MailWindow {
             }
         }
         cx.notify();
+    }
+}
+
+impl MailWindow {
+    // The contacts' birthdays as a calendar of their own, in every span fetched.
+    fn add_birthdays(&mut self, account: usize) {
+        use sm_core::birthdays::{self, CALENDAR};
+        let contacts = self.contacts.get(&account).map(Vec::as_slice).unwrap_or_default();
+        let any = contacts.iter().any(|contact| birthdays::parse(&contact.birthday).is_some());
+        if let Some(calendars) = self.calendars.get_mut(&account) {
+            calendars.retain(|calendar| calendar.id != CALENDAR);
+            if any {
+                calendars.push(birthdays::calendar(t!("calendar.birthdays")));
+            }
+        }
+        let title = |name: &str, age: Option<i32>| match age {
+            Some(age) => t!("calendar.birthday.age", name = name, age = age),
+            None => t!("calendar.birthday", name = name),
+        };
+        for ((_, start, end), events) in self.events.iter_mut().filter(|((at, ..), _)| *at == account) {
+            events.retain(|event| event.calendar != CALENDAR);
+            if any {
+                events.extend(birthdays::events(contacts, *start, *end, title));
+                events.sort_by_key(|event| event.start);
+            }
+        }
     }
 }

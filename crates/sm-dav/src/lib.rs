@@ -1200,6 +1200,19 @@ fn contact(id: String, version: String, text: &str) -> Option<Contact> {
         calcard::vcard::VCardValue::Binary(data) => Some(data.data.clone()),
         _ => None,
     });
+    let birthday = card.properties(&VCardProperty::Bday).find_map(|entry| match entry.values.first()? {
+        calcard::vcard::VCardValue::PartialDateTime(date) => {
+            let (month, day) = (date.month?, date.day?);
+            Some(match date.year {
+                Some(year) => format!("{year:04}-{month:02}-{day:02}"),
+                None => format!("--{month:02}-{day:02}"),
+            })
+        }
+        value => value.as_text().and_then(sm_core::birthdays::parse).map(|(year, month, day)| match year {
+            Some(year) => format!("{year:04}-{month:02}-{day:02}"),
+            None => format!("--{month:02}-{day:02}"),
+        }),
+    });
     Some(Contact {
         id,
         name,
@@ -1210,6 +1223,7 @@ fn contact(id: String, version: String, text: &str) -> Option<Contact> {
         photo: photo.unwrap_or_default(),
         members: Vec::new(),
         book: String::new(),
+        birthday: birthday.unwrap_or_default(),
     })
 }
 
@@ -2724,7 +2738,7 @@ SUMMARY:Daily\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n";
     #[test]
     fn reads_cards_and_skips_groups() {
         let person = "BEGIN:VCARD\r\nVERSION:3.0\r\nN:Kovács;Nina;;;\r\nFN:Nina Kovács\r\nORG:Wide World Importers;\r\n\
-EMAIL;TYPE=INTERNET:nina@example.com\r\nTEL;TYPE=CELL:+36 30 123 4567\r\nEND:VCARD\r\n";
+EMAIL;TYPE=INTERNET:nina@example.com\r\nTEL;TYPE=CELL:+36 30 123 4567\r\nBDAY:1988-04-12\r\nEND:VCARD\r\n";
         let group = "BEGIN:VCARD\r\nVERSION:3.0\r\nFN:Family\r\nX-ADDRESSBOOKSERVER-KIND:group\r\nEND:VCARD\r\n";
         let unnamed = "BEGIN:VCARD\r\nVERSION:4.0\r\nTEL;VALUE=uri:tel:+1-555-0100\r\nEND:VCARD\r\n";
         assert_eq!(
@@ -2739,9 +2753,12 @@ EMAIL;TYPE=INTERNET:nina@example.com\r\nTEL;TYPE=CELL:+36 30 123 4567\r\nEND:VCA
                 photo: Vec::new(),
                 members: Vec::new(),
                 book: String::new(),
+                birthday: "1988-04-12".into(),
             })
         );
         assert_eq!(contact("b".into(), String::new(), group), None);
+        let yearless = "BEGIN:VCARD\r\nVERSION:4.0\r\nFN:Y\r\nBDAY:--0412\r\nEND:VCARD\r\n";
+        assert_eq!(contact("y".into(), String::new(), yearless).unwrap().birthday, "--04-12");
         let pictured = "BEGIN:VCARD\r\nVERSION:4.0\r\nFN:P\r\nPHOTO:data:image/png;base64,iVBORw==\r\nEND:VCARD\r\n";
         let old = "BEGIN:VCARD\r\nVERSION:3.0\r\nFN:P\r\nPHOTO;ENCODING=b;TYPE=JPEG:/9j/\r\nEND:VCARD\r\n";
         assert_eq!(contact("p".into(), String::new(), pictured).unwrap().photo, [0x89, b'P', b'N', b'G']);

@@ -8,6 +8,7 @@ use serde::{Deserialize, Serialize};
 
 pub mod about;
 pub mod autostart;
+pub mod birthdays;
 pub mod checks;
 pub mod cleanup;
 pub mod collected;
@@ -494,7 +495,8 @@ pub struct Contact {
     // A group's people; a group has no addresses of its own.
     pub members: Vec<Mailbox>,
     // Its address book's name; empty when the account has one book.
-    pub book: String,
+    pub book: String, // `YYYY-MM-DD`, or `--MM-DD` without the year; empty when unknown.
+    pub birthday: String,
 }
 
 // The address books among `contacts`, in the order met, with how many each holds.

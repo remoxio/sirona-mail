@@ -94,7 +94,7 @@ impl MailWindow {
                 self.directory_people().into_iter().filter(|person| !person.emails.iter().any(known)).collect();
             if !people.is_empty() {
                 lines.push(Line::Letter(sm_core::t!("contacts.directory")));
-                lines.extend(people.into_iter().map(Line::Person));
+                lines.extend(people.into_iter().map(|person| Line::Person(Box::new(person))));
             }
         }
         if lines.is_empty() {
@@ -159,7 +159,7 @@ impl MailWindow {
                         ),
                     )
                     .on_click(cx.listener(move |this, _, window, cx| {
-                        this.edit_contact(account, None, start.clone(), window, cx)
+                        this.edit_contact(account, None, (*start).clone(), window, cx)
                     }))
                     .into_any_element();
             }
@@ -277,6 +277,16 @@ impl MailWindow {
             .when(!contact.phones.is_empty(), |card| {
                 card.child(section(sm_core::t!("contacts.card.phone"), IconName::Phone, &contact.phones))
             })
+            .children(sm_core::birthdays::parse(&contact.birthday).and_then(|(year, month, day)| {
+                let date = chrono::NaiveDate::from_ymd_opt(year.unwrap_or(2000), month, day)?;
+                let pattern = if year.is_some() {
+                    sm_core::t!("calendar.date.short_year")
+                } else {
+                    sm_core::t!("calendar.date.short")
+                };
+                let shown = sm_core::dates::day(date, &pattern);
+                Some(section(sm_core::t!("contacts.card.birthday"), IconName::Calendar, &[shown]))
+            }))
             .when(group, |card| {
                 let people: Vec<String> = contact.members.iter().map(sm_core::respond::shown).collect();
                 card.child(section(sm_core::t!("contacts.card.people"), IconName::User, &people))
@@ -288,7 +298,7 @@ enum Line {
     Letter(String),
     Contact(usize),
     // Found in the directory; a click keeps them as a contact.
-    Person(Contact),
+    Person(Box<Contact>),
 }
 
 impl Line {

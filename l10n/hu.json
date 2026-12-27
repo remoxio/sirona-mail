@@ -659,6 +659,15 @@
   "calendar.all_day": {
     "message": "Egész napos"
   },
+  "calendar.birthday": {
+    "message": "{name} születésnapja"
+  },
+  "calendar.birthday.age": {
+    "message": "{name} születésnapja ({age})"
+  },
+  "calendar.birthdays": {
+    "message": "Születésnapok"
+  },
   "calendar.card.accepted": {
     "message": "Elfogadta"
   },
@@ -1156,6 +1165,9 @@
   },
   "contacts.cancel": {
     "message": "Mégse"
+  },
+  "contacts.card.birthday": {
+    "message": "Születésnap"
   },
   "contacts.card.email": {
     "message": "E-MAIL"

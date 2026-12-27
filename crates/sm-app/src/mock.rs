@@ -774,6 +774,11 @@ fn people() -> Vec<Contact> {
             },
             members: Vec::new(),
             book: if name == "Ada Weber" || name == "Marco Rossi" { "Work" } else { "Personal" }.into(),
+            // Two days from now, so the samples' calendar shows one.
+            birthday: match name {
+                "Ada Weber" => (chrono::Local::now() + chrono::Days::new(2)).format("1990-%m-%d").to_string(),
+                _ => String::new(),
+            },
         })
         .chain(std::iter::once(Contact {
             id: "team".into(),

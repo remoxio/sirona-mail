@@ -312,6 +312,7 @@ struct GraphContact {
     #[serde(default)]
     home_phones: Vec<String>,
     mobile_phone: Option<String>,
+    birthday: Option<String>,
     #[serde(rename = "@odata.etag", default)]
     etag: String,
 }
@@ -636,6 +637,7 @@ fn contact(contact: GraphContact) -> Contact {
         photo: Vec::new(),
         members: Vec::new(),
         book: String::new(),
+        birthday: contact.birthday.map(|day| sm_core::birthdays::from_utc(&day)).unwrap_or_default(),
     }
 }
 
@@ -1748,7 +1750,7 @@ impl ContactBackend for GraphBackend {
 
     // shortcut: default contacts folder only; walk contactFolders if needed.
     async fn contacts(&mut self) -> Result<Vec<Contact>> {
-        let fields = "id,displayName,companyName,emailAddresses,businessPhones,homePhones,mobilePhone";
+        let fields = "id,displayName,companyName,emailAddresses,businessPhones,homePhones,mobilePhone,birthday";
         let url = self.url(&["me", "contacts"], &[("$select", fields), ("$top", "999")])?;
         let found: Vec<GraphContact> = self.pages(url, None).await?;
         let folders = self.contact_folders().await.unwrap_or_default();
