@@ -5,7 +5,6 @@ use std::time::{Duration, Instant};
 
 use gpui_kit::*;
 
-pub const TAB: Duration = Duration::from_millis(180);
 pub const VIEW: Duration = Duration::from_millis(160);
 pub const MARK: Duration = Duration::from_millis(165);
 pub const LIST: Duration = Duration::from_millis(135);

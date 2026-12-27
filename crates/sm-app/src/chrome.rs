@@ -178,18 +178,10 @@ impl MailWindow {
         )
     }
 
-    // One tab an account, as the desktop's own tab bar looks.
+    // One tab an account, as the desktop's own tab bar looks (gpui-helper's: Breeze's, Finder's…).
     pub(crate) fn account_tabs(&self, cx: &mut Context<Self>) -> impl IntoElement {
-        // An account's key is its index + 1, so 0 is none.
-        let mut tabs: Vec<(usize, AnyElement, SharedString, u32, SharedString)> = Vec::new();
-        for (index, account) in self.accounts.iter().enumerate().filter(|(index, _)| self.on_rail(*index)) {
-            let unread = if self.offers(index, View::Mail) { folder_tree::inbox_unread(account) } else { 0 };
-            let tile = Self::account_tile(account, px(18.)).into_any_element();
-            tabs.push((index + 1, tile, account.name.clone().into(), unread, account.address.clone().into()));
-        }
-        let open = self.selected.0 + 1;
         let theme = cx.theme();
-        let (accent, shade, text, muted) = (theme.primary, theme.title_bar, theme.foreground, theme.muted_foreground);
+        let (accent, text, muted) = (theme.primary, theme.foreground, theme.muted_foreground);
         let pill = move |count: u32, on: bool| {
             div()
                 .h(px(16.))
@@ -205,85 +197,44 @@ impl MailWindow {
                 .font_semibold()
                 .child(compact(count))
         };
-        let label = move |tile: AnyElement, name: SharedString, unread: u32, on: bool| {
-            h_flex()
+        // The right-clicked tab's account, for the bar's menu.
+        let clicked = Rc::new(Cell::new(self.selected.0));
+        let mut keys = Vec::new();
+        let mut tabs = Vec::new();
+        for (index, account) in self.accounts.iter().enumerate().filter(|(index, _)| self.on_rail(*index)) {
+            let unread = if self.offers(index, View::Mail) { folder_tree::inbox_unread(account) } else { 0 };
+            let on = index == self.selected.0;
+            let address = SharedString::from(account.address.clone());
+            let label = h_flex()
                 .gap_2()
                 .min_w_0()
-                .child(tile)
-                .child(div().max_w(px(180.)).truncate().child(name))
-                .when(unread > 0, |label| label.child(pill(unread, on)))
-        };
-        let menu = |key: usize, element: Stateful<Div>, cx: &mut Context<Self>| {
-            let mail = cx.weak_entity();
-            if key == 0 {
-                return element.into_any_element();
-            }
-            element
-                .context_menu(move |menu, _, cx| match mail.upgrade() {
-                    Some(this) => this.read(cx).account_menu(key - 1, menu, mail.clone()),
-                    None => menu,
-                })
-                .into_any_element()
-        };
+                .child(Self::account_tile(account, px(18.)))
+                .child(div().max_w(px(180.)).truncate().child(account.name.clone()))
+                .when(unread > 0, |label| label.child(pill(unread, on)));
+            let right = clicked.clone();
+            tabs.push(
+                Tab::new()
+                    .aria_label(account.name.clone())
+                    .child(div().px_1().child(label))
+                    .tooltip(move |window, cx| Tooltip::new(address.clone()).build(window, cx))
+                    .on_mouse_down(MouseButton::Right, move |_, _, _| right.set(index)),
+            );
+            keys.push(index);
+        }
+        let selected = keys.iter().position(|index| *index == self.selected.0).unwrap_or_default();
+        let bar = TabBar::new("accounts")
+            .selected_index(selected)
+            .children(tabs)
+            .on_click(cx.listener(move |this, at: &usize, _, cx| this.open_tab_of(keys[*at] + 1, cx)));
         let add = Button::new("add-account")
-            .ghost()
-            .small()
             .icon(IconName::Plus)
             .tooltip(sm_core::t!("rail.add_account"))
             .on_click(cx.listener(|this, _, window, cx| this.edit_account(None, window, cx)));
-        let bar = h_flex().px_2().gap_1().bg(shade).border_b_1().border_color(theme.border);
-        let style = desktop_look::theme::control_style().filter(|_| gpui_look::mac_tabs(cx).is_none());
-        if style.is_none() {
-            // macOS and the rest: a compact segmented control.
-            let selected = tabs.iter().position(|(key, ..)| *key == open).unwrap_or_default();
-            let keys: Vec<usize> = tabs.iter().map(|(key, ..)| *key).collect();
-            let segmented = TabBar::new("accounts")
-                .segmented()
-                .selected_index(selected)
-                .on_click(cx.listener(move |this, at: &usize, _, cx| this.open_tab_of(keys[*at], cx)))
-                .children(tabs.into_iter().map(|(key, tile, name, unread, _)| {
-                    Tab::new().aria_label(name.clone()).child(div().px_1().child(label(
-                        tile,
-                        name,
-                        unread,
-                        key == open,
-                    )))
-                }));
-            return bar.py_1p5().child(segmented).child(div().flex_1()).child(add);
-        }
-        // Breeze, Fluent and libadwaita: a flat strip with an accent line under the open tab.
-        let items: Vec<_> = tabs
-            .into_iter()
-            .map(|(key, tile, name, unread, address)| {
-                let on = key == open;
-                let item = div()
-                    .id(("account-tab", key))
-                    .relative()
-                    .h(px(38.))
-                    .px_3()
-                    .flex()
-                    .flex_shrink(1.)
-                    .min_w(px(48.))
-                    .items_center()
-                    .font_medium()
-                    .text_color(if on { text } else { muted })
-                    .cursor_pointer()
-                    .child(self.tab_glide.slot(key))
-                    .when(!on, |item| item.hover(|item| item.text_color(text).bg(text.opacity(0.04))))
-                    .rounded_t(px(6.))
-                    .child(label(tile, name, unread, on))
-                    .tooltip(move |window, cx| Tooltip::new(address.clone()).build(window, cx))
-                    .on_click(cx.listener(move |this, _, _, cx| this.open_tab_of(key, cx)));
-                menu(key, item, cx)
-            })
-            .collect();
-        // The line slides from the last tab's label to the new one's.
-        let mark = self.tab_glide.mark(Some(open), cx, move |tab, window| {
-            let width = (tab.size.width - px(24.)).max(px(16.));
-            let line = Bounds::new(point(tab.center().x - width / 2., tab.bottom() - px(3.)), size(width, px(3.)));
-            window.paint_quad(fill(line, accent).corner_radii(px(1.5)));
-        });
-        bar.relative().overflow_x_hidden().child(mark).children(items).child(div().flex_1()).child(add)
+        let mail = cx.weak_entity();
+        div().child(gpui_look::tab_bar_with_new(bar, add, cx)).context_menu(move |menu, _, cx| match mail.upgrade() {
+            Some(this) => this.read(cx).account_menu(clicked.get(), menu, mail.clone()),
+            None => menu,
+        })
     }
 
     fn open_tab_of(&mut self, key: usize, cx: &mut Context<Self>) {
