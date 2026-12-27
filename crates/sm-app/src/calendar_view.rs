@@ -983,8 +983,8 @@ impl MailWindow {
         cx: &mut Context<Self>,
     ) -> Vec<Div> {
         let theme = cx.theme();
-        let (muted, accent, on_accent, hover, chosen) =
-            (theme.muted_foreground, theme.primary, theme.primary_foreground, theme.list_hover, theme.list_active);
+        let (muted, accent, on_accent, chosen) =
+            (theme.muted_foreground, theme.primary, theme.primary_foreground, theme.list_active);
         let (today, shown) = (Local::now().date_naive(), self.span.days(self.week));
         let days = dates::Span::Month.days(dates::Span::Month.first(month));
         // Monday first; a translated list, as two-letter cuts of names can clash (Hungarian sz).
@@ -1008,7 +1008,9 @@ impl MailWindow {
                     .rounded(px(4.))
                     .cursor_pointer()
                     .text_xs()
-                    .hover(|cell| cell.bg(hover))
+                    .border_1()
+                    .border_color(transparent_black())
+                    .hover(|cell| cell.border_color(accent))
                     .when(outside, |cell| cell.text_color(muted))
                     .when(!year && self.span != dates::Span::Year && shown.contains(&day), |cell| cell.bg(chosen))
                     .when(!outside && busy.is_some_and(|busy| busy.contains(&day)), |cell| {
