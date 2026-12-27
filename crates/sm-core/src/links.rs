@@ -65,9 +65,29 @@ pub fn misleading(text: &str, url: &str) -> Option<(String, String)> {
     (!same).then_some((named, real))
 }
 
+// A link cut in the middle to `max` characters, as browsers' status bars show it.
+pub fn shortened(url: &str, max: usize) -> String {
+    let chars: Vec<char> = url.chars().collect();
+    if chars.len() <= max {
+        return url.to_string();
+    }
+    let kept = max.saturating_sub(1);
+    let head = kept - kept / 2;
+    let tail: String = chars[chars.len() - kept / 2..].iter().collect();
+    format!("{}…{tail}", chars[..head].iter().collect::<String>())
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn shortens_in_the_middle() {
+        assert_eq!(shortened("https://a.example/x", 40), "https://a.example/x");
+        assert_eq!(shortened("abcdefghij", 5), "ab…ij");
+        assert_eq!(shortened("abcdefghij", 6), "abc…ij");
+        assert_eq!(shortened("ő".repeat(20).as_str(), 3), "ő…ő");
+    }
 
     #[test]
     fn takes_tracking_off() {

@@ -7,7 +7,6 @@ use gpui_kit::assets::IconName;
 use gpui_kit::component::button::Button;
 use gpui_kit::component::menu::ContextMenuExt;
 use gpui_kit::component::scroll::ScrollableElement;
-use gpui_kit::component::tooltip::Tooltip;
 use gpui_kit::component::{ActiveTheme, Icon, Sizable, h_flex, v_flex};
 use gpui_kit::prelude::FluentBuilder;
 use gpui_kit::*;
@@ -54,6 +53,8 @@ pub struct HtmlState {
     speed: Cell<f32>,
     selection: Option<(usize, usize)>,
     origin: Rc<Cell<Point<Pixels>>>,
+    // The link under the pointer, shown at the viewer's foot.
+    hovered: Option<SharedString>,
 }
 
 fn prepare(spec: Spec, page: sm_html::Page) -> HtmlPage {
@@ -220,6 +221,7 @@ impl MailWindow {
                 let first = this.html.page.as_ref().is_none_or(|old| old.spec.key != page.spec.key);
                 if first {
                     this.html.selection = None;
+                    this.html.hovered = None;
                 }
                 if let Some(old) = this.html.page.replace(page) {
                     old.tiles.into_iter().for_each(|(image, _)| cx.drop_image(image, None));
@@ -286,7 +288,14 @@ impl MailWindow {
                 .w(px(link.width))
                 .h(px(link.height))
                 .cursor_pointer()
-                .tooltip(move |window, cx| Tooltip::new(tip.clone()).build(window, cx))
+                .on_hover(cx.listener(move |this, inside: &bool, _, cx| {
+                    if *inside {
+                        this.html.hovered = Some(tip.clone());
+                    } else if this.html.hovered.as_ref() == Some(&tip) {
+                        this.html.hovered = None;
+                    }
+                    cx.notify();
+                }))
                 .on_click(cx.listener(move |this, _, window, cx| {
                     if this.html.selection.is_some_and(|(from, to)| from != to) {
                         return;
@@ -407,6 +416,27 @@ impl MailWindow {
             .when(light, |area| area.bg(white()))
             .child(measure.absolute().top_0().left_0().bottom_0().right(px(16.)))
             .child(self.smooth_scroll(v_flex().children(banner).child(content), cx))
+            .children(self.html.hovered.clone().map(|url| {
+                let theme = cx.theme();
+                // About 6.5px a character at the small size, so it fits the viewer.
+                let fits = ((self.html.width.get() - 8.) / 6.5).max(20.) as usize;
+                div()
+                    .absolute()
+                    .left_0()
+                    .bottom_0()
+                    .max_w_full()
+                    .px_2()
+                    .py(px(3.))
+                    .rounded_tr(theme.radius)
+                    .border_t_1()
+                    .border_r_1()
+                    .border_color(theme.border)
+                    .bg(theme.popover)
+                    .text_xs()
+                    .text_color(theme.popover_foreground)
+                    .truncate()
+                    .child(sm_core::links::shortened(&url, fits))
+            }))
             // Spark Commander's viewer menu.
             .context_menu(move |menu, _, cx| {
                 let none = mail.read_with(cx, |this, _| this.html.selection.is_none_or(|(from, to)| from == to));
