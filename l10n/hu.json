@@ -432,19 +432,22 @@
     "message": "Eltávolítod: {name}?"
   },
   "account.service.calendar.about": {
-    "message": "A naptárai eseményei, a Naptár lapon."
+    "message": "A naptárai eseményei, a Naptár modulban."
   },
   "account.service.contacts.about": {
-    "message": "A címjegyzékei, a Névjegyek lapon."
+    "message": "A címjegyzékei, a Névjegyek modulban."
   },
   "account.service.mail.about": {
-    "message": "A mappái és üzenetei, a Levelek lapon."
+    "message": "A mappái és üzenetei, a Levelek modulban."
   },
   "account.service.no_server": {
     "message": "Nincs hozzá kiszolgáló megadva. Add meg a Szerkesztés… menüpontban."
   },
   "account.service.not_offered": {
     "message": "Ez a szolgáltató nem adja ki más alkalmazásoknak."
+  },
+  "account.service.tasks.about": {
+    "message": "A feladatlistái, a Feladatok modulban."
   },
   "account.status.connected": {
     "message": "Kapcsolódva"
@@ -515,6 +518,9 @@
   "app.search.mail": {
     "message": "Keresés a levelekben"
   },
+  "app.search.tasks": {
+    "message": "Keresés a feladatokban"
+  },
   "app.signins_reset": {
     "message": "A mentett bejelentkezéseket nem sikerült megnyitni ezen a gépen. Jelentkezz be újra a fiókjaidba. Hogy legközelebb ne így legyen, állíts be mesterjelszót a Beállítások › Profil részen."
   },
@@ -562,6 +568,9 @@
   },
   "app.view.mail": {
     "message": "Levelek"
+  },
+  "app.view.tasks": {
+    "message": "Feladatok"
   },
   "attachments.message_file": {
     "message": "üzenet"
@@ -2762,6 +2771,9 @@
   "tasks.change_failed": {
     "message": "Nem sikerült módosítani a feladatot: {reason}"
   },
+  "tasks.completed": {
+    "message": "Elvégezve ({count})"
+  },
   "tasks.delete": {
     "message": "Törlés"
   },
@@ -2773,6 +2785,9 @@
   },
   "tasks.edit": {
     "message": "Szerkesztés"
+  },
+  "tasks.empty": {
+    "message": "Nincs feladat ebben a listában."
   },
   "tasks.field.due": {
     "message": "Határidő"
@@ -2791,6 +2806,9 @@
   },
   "tasks.no_lists": {
     "message": "Ennek a fióknak nincs feladatlistája."
+  },
+  "tasks.no_results": {
+    "message": "Nincs ilyen feladat."
   },
   "tasks.save": {
     "message": "Mentés"
@@ -2887,6 +2905,9 @@
   },
   "toolbar.new_mail": {
     "message": "Új e-mail"
+  },
+  "toolbar.new_task": {
+    "message": "Új feladat"
   },
   "toolbar.not_junk": {
     "message": "Nem levélszemét"

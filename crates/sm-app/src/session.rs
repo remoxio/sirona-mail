@@ -13,6 +13,7 @@ pub enum View {
     Mail,
     Calendar,
     People,
+    Tasks,
 }
 
 // Where the user left an account; ids are the server's.

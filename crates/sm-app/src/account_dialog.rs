@@ -158,7 +158,8 @@ impl Kind {
             (View::Mail, _) => true,
             (View::Calendar, Some((_, calendars, _))) => calendars.is_some(),
             (View::People, Some((.., contacts))) => contacts.is_some(),
-            (View::Calendar | View::People, None) => true,
+            (View::Tasks, Some((_, calendars, _))) => calendars.is_some(),
+            (View::Calendar | View::People | View::Tasks, None) => true,
         }
     }
 
@@ -174,11 +175,11 @@ impl Kind {
 
 // The account's switch for each tab, in VIEWS' order; a new tab gets one here.
 pub fn switches(account: &AccountConfig) -> [bool; VIEWS.len()] {
-    [account.mail, account.calendar, account.contacts]
+    [account.mail, account.calendar, account.contacts, account.tasks]
 }
 
 pub fn set_switches(account: &mut AccountConfig, on: [bool; VIEWS.len()]) {
-    [account.mail, account.calendar, account.contacts] = on;
+    [account.mail, account.calendar, account.contacts, account.tasks] = on;
 }
 
 fn described(view: View) -> String {
@@ -186,6 +187,7 @@ fn described(view: View) -> String {
         View::Mail => t!("account.service.mail.about"),
         View::Calendar => t!("account.service.calendar.about"),
         View::People => t!("account.service.contacts.about"),
+        View::Tasks => t!("account.service.tasks.about"),
     }
 }
 
@@ -193,7 +195,7 @@ fn described(view: View) -> String {
 pub fn lacks(account: &AccountConfig, view: View) -> Option<String> {
     let kind = Kind::of(account);
     let server = match view {
-        View::Calendar => account.caldav.is_some(),
+        View::Calendar | View::Tasks => account.caldav.is_some(),
         View::People => account.carddav.is_some(),
         _ => true,
     };
@@ -548,6 +550,8 @@ impl AccountDialog {
             mail: true,
             calendar: true,
             contacts: true,
+            tasks: true,
+            notes: true,
             subscriptions: Vec::new(),
             signature: String::new(),
             aliases: Vec::new(),

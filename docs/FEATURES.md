@@ -139,6 +139,7 @@ What other mail, calendar and contacts apps do, and where Sirona Mail stands. Th
 | Sharing accounts to another device (QR code, file, text; with a one-time code; adds only the missing ones) | SP | Done (Accounts › Share… makes a code, the text and a QR code; Accounts › From another device… takes the text or file and the code and adds the missing accounts; Argon2id + XChaCha20; Google and Microsoft sign-ins never travel) | — |
 | An account's menu on its tab (right click: Edit, Rules, Automatic replies, Remove, each over the Accounts dialog with that account chosen) | SP, TB | Done | — |
 | Accounts as tabs, modules on the rail | OL | Done (one tab an account, with its tile and unread count, + after them; the rail holds the open account's modules, only those turned on and offered, Mail with its unread count; each account comes back to the module it was left in) | — |
+| Tasks module | OL, TB, EM | Done (its own module on the rail: the lists at the side with their open tasks counted, the open tasks then the completed, the search box narrows them; CalDAV, Microsoft To Do and Exchange/grommunio; turned on or off per account; still beside the calendar too) | — |
 
 ## The app
 

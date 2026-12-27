@@ -475,6 +475,19 @@ impl MailWindow {
                 .on_click(cx.listener(move |this, _, _, cx| this.move_week(target, cx)))
         };
         let bar = match self.view {
+            View::Tasks => {
+                let input = self.new_task.clone();
+                bar.child(
+                    Button::new("new-task")
+                        .primary()
+                        .tool_button()
+                        .small()
+                        .icon(IconName::Plus)
+                        .label(sm_core::t!("toolbar.new_task"))
+                        .on_click(move |_, window, cx| input.update(cx, |input, cx| input.focus(window, cx))),
+                )
+                .child(div().flex_1())
+            }
             View::Calendar => bar
                 .child(
                     Button::new("new-event")

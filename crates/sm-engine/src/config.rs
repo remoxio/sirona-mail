@@ -31,6 +31,11 @@ pub struct AccountConfig {
     pub calendar: bool,
     #[serde(default = "on")]
     pub contacts: bool,
+    // Tasks and notes come from the calendar's server.
+    #[serde(default = "on")]
+    pub tasks: bool,
+    #[serde(default = "on")]
+    pub notes: bool,
     // `.ics` links shown with the account's calendars, read only.
     #[serde(default)]
     pub subscriptions: Vec<Subscription>,
@@ -54,6 +59,13 @@ pub struct Subscription {
 
 // A subscription's calendar id: its link behind this mark, apart from the server's own.
 pub const SUBSCRIBED: &str = "subscribed:";
+
+impl AccountConfig {
+    // Calendars, tasks or notes: what the calendar's server is asked for.
+    pub fn calendar_server(&self) -> bool {
+        self.calendar || self.tasks || self.notes
+    }
+}
 
 pub(crate) fn on() -> bool {
     true

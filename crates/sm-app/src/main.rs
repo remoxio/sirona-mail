@@ -285,10 +285,11 @@ fn key_id(prefix: &str, key: &FolderKey) -> SharedString {
     format!("{prefix}-{}-{:?}", key.0, key.1).into()
 }
 
-const VIEWS: [(View, IconName, &str); 3] = [
+const VIEWS: [(View, IconName, &str); 4] = [
     (View::Mail, IconName::Mail, "Mail"),
     (View::Calendar, IconName::Calendar, "Calendar"),
     (View::People, IconName::Users, "Contacts"),
+    (View::Tasks, IconName::ListTodo, "Tasks"),
 ];
 
 // The tab's name in the app's language; VIEWS keeps the English one.
@@ -297,6 +298,7 @@ pub fn view_title(view: View) -> String {
         View::Mail => t!("app.view.mail"),
         View::Calendar => t!("app.view.calendar"),
         View::People => t!("app.view.contacts"),
+        View::Tasks => t!("app.view.tasks"),
     }
 }
 
@@ -997,6 +999,7 @@ impl MailWindow {
             View::People if again || !self.contacts.contains_key(&account) => {
                 self.engine.send(account, Command::Contacts)
             }
+            View::Tasks if again || !self.tasks.contains_key(&account) => self.engine.send(account, Command::Tasks),
             _ => {}
         }
     }
@@ -1168,6 +1171,9 @@ impl MailWindow {
                 .child(side(self.people_pane(cx).into_any_element()))
                 .child(list(self.contact_list(window, cx).into_any_element()))
                 .child(resizable_panel().child(self.contact_card(cx))),
+            View::Tasks => h_resizable("tasks-panes")
+                .child(side(self.task_lists_pane(cx).into_any_element()))
+                .child(resizable_panel().child(self.task_list_view(cx))),
         }
     }
 }
@@ -1341,6 +1347,7 @@ fn search_hint(view: View) -> String {
         View::Mail => t!("app.search.mail"),
         View::Calendar => t!("app.search.calendar"),
         View::People => t!("app.search.contacts"),
+        View::Tasks => t!("app.search.tasks"),
     }
 }
 

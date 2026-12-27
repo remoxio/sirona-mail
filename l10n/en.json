@@ -577,15 +577,15 @@
   },
   "account.service.calendar.about": {
     "description": "What the Calendar switch brings",
-    "message": "Its calendars' events, in the Calendar tab."
+    "message": "Its calendars' events, in the Calendar module."
   },
   "account.service.contacts.about": {
     "description": "What the Contacts switch brings",
-    "message": "Its address books, in the Contacts tab."
+    "message": "Its address books, in the Contacts module."
   },
   "account.service.mail.about": {
     "description": "What the Mail switch brings",
-    "message": "Its folders and messages, in the Mail tab."
+    "message": "Its folders and messages, in the Mail module."
   },
   "account.service.no_server": {
     "description": "Why a service can't be on; Edit… is the account's menu item",
@@ -594,6 +594,10 @@
   "account.service.not_offered": {
     "description": "Why a service can't be on",
     "message": "Not offered to other apps by this provider."
+  },
+  "account.service.tasks.about": {
+    "description": "What the Tasks switch brings",
+    "message": "Its task lists, in the Tasks module."
   },
   "account.status.connected": {
     "description": "Account status",
@@ -687,6 +691,10 @@
     "description": "Search field placeholder",
     "message": "Search mail"
   },
+  "app.search.tasks": {
+    "description": "Search box hint in Tasks",
+    "message": "Search tasks"
+  },
   "app.signins_reset": {
     "description": "Main window",
     "message": "Saved sign-ins could not be opened on this computer. Sign in to your accounts again. Set a master password in Settings › Profile to avoid this next time."
@@ -744,6 +752,10 @@
   "app.view.mail": {
     "description": "Tab name",
     "message": "Mail"
+  },
+  "app.view.tasks": {
+    "description": "Module name",
+    "message": "Tasks"
   },
   "attachments.message_file": {
     "description": "File name for a mail without a subject, saved as .eml",
@@ -3673,6 +3685,10 @@
     "description": "Error; reason is the server's text",
     "message": "The task was not changed: {reason}"
   },
+  "tasks.completed": {
+    "description": "Heading over done tasks",
+    "message": "Completed ({count})"
+  },
   "tasks.delete": {
     "description": "Tooltip of a task's delete button",
     "message": "Delete"
@@ -3688,6 +3704,10 @@
   "tasks.edit": {
     "description": "Tooltip of the pencil button beside a task",
     "message": "Edit"
+  },
+  "tasks.empty": {
+    "description": "Empty task list",
+    "message": "No tasks in this list."
   },
   "tasks.field.due": {
     "description": "Field label in the task dialog: the day the task is due",
@@ -3712,6 +3732,10 @@
   "tasks.no_lists": {
     "description": "Tasks pane, empty",
     "message": "This account has no task lists."
+  },
+  "tasks.no_results": {
+    "description": "Search found no task",
+    "message": "No task matches."
   },
   "tasks.save": {
     "description": "Button in the task dialog",
@@ -3840,6 +3864,10 @@
   "toolbar.new_mail": {
     "description": "Mail toolbar button",
     "message": "New mail"
+  },
+  "toolbar.new_task": {
+    "description": "Tasks toolbar",
+    "message": "New task"
   },
   "toolbar.not_junk": {
     "description": "Mail toolbar button in the junk folder",
