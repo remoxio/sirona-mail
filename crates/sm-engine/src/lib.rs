@@ -25,8 +25,8 @@ use sm_auth::Tokens;
 pub use sm_auth::{OAuthSettings, Provider};
 use sm_core::{
     Attachment, AutoReply, Calendar, CalendarBackend, CalendarEvent, Contact, ContactBackend, Error, Folder,
-    FolderChange, Identity, MailBackend, Mailbox, MessageBody, MessageSummary, NewAttachment, Outgoing, Reply, Rule,
-    Task,
+    FolderChange, Identity, MailBackend, Mailbox, MessageBody, MessageSummary, NewAttachment, Note, Outgoing, Reply,
+    Rule, Task,
 };
 use sm_dav::DavBackend;
 pub use sm_dav::{DavSettings, Invitation, invitation, reply_text};
@@ -83,6 +83,9 @@ pub enum Command {
     // Before, after.
     SaveTask(Option<Task>, Task),
     DeleteTask(Task),
+    Notes,
+    SaveNote(Option<Note>, Note),
+    DeleteNote(Note),
     // A calendar's id and an `.ics` file.
     ImportEvents(String, PathBuf),
     ExportEvents(String, PathBuf),
@@ -175,6 +178,8 @@ pub enum Event {
     Invite(Vec<String>),
     Tasks(Result<sm_core::Tasks, String>),
     TaskChanged(Result<(), String>),
+    Notes(Result<Vec<Note>, String>),
+    NoteChanged(Result<(), String>),
     FreeBusy(Result<Vec<sm_core::Busy>, String>),
     Rules(Result<Option<Vec<Rule>>, String>),
     RuleChanged(Result<(), String>),
@@ -252,6 +257,9 @@ impl Handle {
             | Command::FreeBusy(..)
             | Command::SaveTask(..)
             | Command::DeleteTask(_)
+            | Command::Notes
+            | Command::SaveNote(..)
+            | Command::DeleteNote(_)
             | Command::AnswerInvitation(..) => self.calendar.as_ref(),
             Command::Contacts
             | Command::SaveContact(..)
@@ -597,6 +605,9 @@ impl Engine {
                 | Command::FreeBusy(..)
                 | Command::SaveTask(..)
                 | Command::DeleteTask(_)
+                | Command::Notes
+                | Command::SaveNote(..)
+                | Command::DeleteNote(_)
                 | Command::AnswerInvitation(..)
         );
         let contacts = matches!(
@@ -657,7 +668,10 @@ impl Engine {
                     | Command::Tasks
                     | Command::FreeBusy(..)
                     | Command::SaveTask(..)
-                    | Command::DeleteTask(_) => "this account's calendars are turned off.",
+                    | Command::DeleteTask(_)
+                    | Command::Notes
+                    | Command::SaveNote(..)
+                    | Command::DeleteNote(_) => "this account's calendars are turned off.",
                     Command::SaveContact(..)
                     | Command::DeleteContact(_)
                     | Command::Directory(_)
@@ -1123,6 +1137,19 @@ impl<B: CalendarBackend + 'static> Worker for Calendars<B> {
                 self.0.delete_task(&task).await?;
                 Ok(Event::TaskChanged(Ok(())))
             }
+            Command::Notes => {
+                let mut notes = self.0.notes().await?;
+                sm_core::note_order(&mut notes);
+                Ok(Event::Notes(Ok(notes)))
+            }
+            Command::SaveNote(before, note) => {
+                self.0.save_note(before.as_ref(), &note).await?;
+                Ok(Event::NoteChanged(Ok(())))
+            }
+            Command::DeleteNote(note) => {
+                self.0.delete_note(&note).await?;
+                Ok(Event::NoteChanged(Ok(())))
+            }
             command => Err(misrouted(command)),
         }
     }
@@ -1262,6 +1289,8 @@ fn answer(command: &Command, reason: String) -> Option<Event> {
         Command::Tasks => Some(Event::Tasks(Err(reason))),
         Command::FreeBusy(..) => Some(Event::FreeBusy(Err(reason))),
         Command::SaveTask(..) | Command::DeleteTask(_) => Some(Event::TaskChanged(Err(reason))),
+        Command::Notes => Some(Event::Notes(Err(reason))),
+        Command::SaveNote(..) | Command::DeleteNote(_) => Some(Event::NoteChanged(Err(reason))),
         Command::SaveContact(..) | Command::DeleteContact(_) => Some(Event::ContactChanged(Err(reason))),
         Command::Directory(query) => Some(Event::Directory(query.clone(), Err(reason))),
         Command::AnswerInvitation(text, answer, _) => Some(Event::Answered(text.clone(), *answer, Err(reason))),
@@ -1297,6 +1326,7 @@ fn stored(store: &Store, address: &str, command: &Command) -> sm_store::Result<O
             .map(|(calendars, events)| Event::Calendar(*start, *end, calendars, events)),
         Command::Contacts => store.contacts(address)?.map(Event::Contacts),
         Command::Tasks => store.tasks(address)?.map(|tasks| Event::Tasks(Ok(tasks))),
+        Command::Notes => store.notes(address)?.map(|notes| Event::Notes(Ok(notes))),
         // What is kept here shows at once, and stays when the server can't be reached.
         Command::Search(folder, query) => {
             let found = store.search(address, std::slice::from_ref(folder), &sm_core::search::parse(query))?;
@@ -1318,6 +1348,8 @@ fn stored(store: &Store, address: &str, command: &Command) -> sm_store::Result<O
         | Command::Directory(_)
         | Command::SaveTask(..)
         | Command::DeleteTask(_)
+        | Command::SaveNote(..)
+        | Command::DeleteNote(_)
         | Command::ImportEvents(..)
         | Command::ExportEvents(..)
         | Command::ImportContacts(_)
@@ -1355,6 +1387,7 @@ fn save(store: &Store, address: &str, command: &Command, event: &Event) -> sm_st
         }
         (_, Event::Contacts(contacts)) => store.set_contacts(address, contacts),
         (_, Event::Tasks(Ok(tasks))) => store.set_tasks(address, tasks),
+        (_, Event::Notes(Ok(notes))) => store.set_notes(address, notes),
         (_, Event::Read(folder, id, read)) => store.set_read(address, folder, id, *read),
         (_, Event::Flagged(folder, ids, flagged)) => store.set_flagged(address, folder, ids, *flagged),
         (_, Event::Moved(folder, ids, Ok(()))) => store.forget_messages(address, folder, ids),

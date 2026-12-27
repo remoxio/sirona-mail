@@ -446,6 +446,9 @@
   "account.service.not_offered": {
     "message": "Ez a szolgáltató nem adja ki más alkalmazásoknak."
   },
+  "account.service.notes.about": {
+    "message": "A jegyzetei, a Jegyzetek modulban (Exchange és grommunio)."
+  },
   "account.service.tasks.about": {
     "message": "A feladatlistái, a Feladatok modulban."
   },
@@ -518,6 +521,9 @@
   "app.search.mail": {
     "message": "Keresés a levelekben"
   },
+  "app.search.notes": {
+    "message": "Keresés a jegyzetekben"
+  },
   "app.search.tasks": {
     "message": "Keresés a feladatokban"
   },
@@ -568,6 +574,9 @@
   },
   "app.view.mail": {
     "message": "Levelek"
+  },
+  "app.view.notes": {
+    "message": "Jegyzetek"
   },
   "app.view.tasks": {
     "message": "Feladatok"
@@ -2042,6 +2051,24 @@
   "mail.undo": {
     "message": "Visszavonás"
   },
+  "notes.change_failed": {
+    "message": "A jegyzet nem menthető: {reason}"
+  },
+  "notes.delete": {
+    "message": "Jegyzet törlése"
+  },
+  "notes.empty": {
+    "message": "Még nincs jegyzet."
+  },
+  "notes.loading": {
+    "message": "Jegyzetek betöltése…"
+  },
+  "notes.no_results": {
+    "message": "Nincs ilyen jegyzet."
+  },
+  "notes.none_open": {
+    "message": "Válassz egy jegyzetet, vagy írj újat."
+  },
   "notify.calendar.not_changed": {
     "message": "A naptár nem változott: {reason}"
   },
@@ -2905,6 +2932,9 @@
   },
   "toolbar.new_mail": {
     "message": "Új e-mail"
+  },
+  "toolbar.new_note": {
+    "message": "Új jegyzet"
   },
   "toolbar.new_task": {
     "message": "Új feladat"

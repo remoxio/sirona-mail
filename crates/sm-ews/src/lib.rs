@@ -14,7 +14,7 @@ use roxmltree::{Document, Node};
 use serde::{Deserialize, Serialize};
 use sm_core::{
     Attendee, AutoReply, Busy, Calendar, CalendarBackend, CalendarEvent, Contact, ContactBackend, Error, Folder,
-    FolderChange, FolderRole, MailBackend, Mailbox, MessageBody, MessageSummary, NewAttachment, Outgoing, Repeat,
+    FolderChange, FolderRole, MailBackend, Mailbox, MessageBody, MessageSummary, NewAttachment, Note, Outgoing, Repeat,
     Reply, Respond, Result, ShowAs, Task, TaskList, changed_elsewhere, meeting_link, mime, other, search, timed,
 };
 
@@ -435,6 +435,30 @@ fn task_fields(before: Option<&Task>, task: &Task) -> Vec<(&'static str, Option<
         fields.push(("task:Status", Some(element("Status", if task.done { "Completed" } else { "NotStarted" }))));
     }
     fields
+}
+
+const NOTE: [&str; 3] = ["item:ItemClass", "item:Body", "item:LastModifiedTime"];
+
+fn note(item: Node) -> Option<Note> {
+    let (id, version) = item_id(item)?;
+    if !text(item, "ItemClass").starts_with("IPM.StickyNote") {
+        return None;
+    }
+    let text_of = text(item, "Body").replace("\r\n", "\n");
+    Some(Note {
+        id,
+        text: text_of.trim_end().to_string(),
+        modified: instant(&text(item, "LastModifiedTime")).unwrap_or(0),
+        version,
+    })
+}
+
+// Outlook's own: its first line as the subject, the whole as the body.
+fn note_fields(note: &Note) -> [(&'static str, String); 2] {
+    [
+        ("item:Subject", format!("<t:Subject>{}</t:Subject>", escape(note.title()))),
+        ("item:Body", format!(r#"<t:Body BodyType="Text">{}</t:Body>"#, escape(&note.text))),
+    ]
 }
 
 // The rule of a new or single event; series read from EWS show Other and keep theirs.
@@ -1273,6 +1297,45 @@ impl CalendarBackend for EwsBackend {
         self.delete_items(&item(&task.id, ""), "MoveToDeletedItems").await
     }
 
+    async fn notes(&mut self) -> Result<Vec<Note>> {
+        let body = format!(
+            r#"<m:FindItem Traversal="Shallow"><m:ItemShape><t:BaseShape>IdOnly</t:BaseShape></m:ItemShape><m:IndexedPageItemView MaxEntriesReturned="{MOST}" Offset="0" BasePoint="Beginning"/><m:ParentFolderIds>{}</m:ParentFolderIds></m:FindItem>"#,
+            distinguished("notes")
+        );
+        let text = self.call("FindItem", &body).await?;
+        let ids: Vec<String> = listed(&parse(&text)?).filter_map(|found| item_id(found).map(|(id, _)| id)).collect();
+        if ids.is_empty() {
+            return Ok(Vec::new());
+        }
+        // FindItem gives no bodies.
+        let fields: String = NOTE.iter().map(|uri| format!(r#"<t:FieldURI FieldURI="{uri}"/>"#)).collect();
+        let body = format!(
+            "<m:GetItem><m:ItemShape><t:BaseShape>IdOnly</t:BaseShape><t:BodyType>Text</t:BodyType><t:AdditionalProperties>{fields}</t:AdditionalProperties></m:ItemShape><m:ItemIds>{}</m:ItemIds></m:GetItem>",
+            items(&ids)
+        );
+        let text = self.call("GetItem", &body).await?;
+        Ok(listed(&parse(&text)?).filter_map(note).collect())
+    }
+
+    async fn save_note(&mut self, before: Option<&Note>, note: &Note) -> Result<()> {
+        let fields = note_fields(note);
+        let Some(before) = before else {
+            let fields: String = fields.into_iter().map(|(_, element)| element).collect();
+            let item = format!("<t:Message><t:ItemClass>IPM.StickyNote</t:ItemClass>{fields}</t:Message>");
+            return self.create(r#"MessageDisposition="SaveOnly""#, &distinguished("notes"), &item).await.map(drop);
+        };
+        let sets: String = fields.iter().map(|(uri, element)| set_field(uri, "Message", element)).collect();
+        let body = format!(
+            r#"<m:UpdateItem ConflictResolution="NeverOverwrite" MessageDisposition="SaveOnly">{}</m:UpdateItem>"#,
+            update(&item(&before.id, &before.version), &sets)
+        );
+        self.call("UpdateItem", &body).await.map(drop)
+    }
+
+    async fn delete_note(&mut self, note: &Note) -> Result<()> {
+        self.delete_items(&item(&note.id, ""), "MoveToDeletedItems").await
+    }
+
     // Exchange put the invitation in the calendar; answering there tells the organizer.
     async fn answer_invitation(&mut self, invitation: &str, answer: Option<Reply>, _: &Mailbox) -> Result<bool> {
         let uid = sm_core::ics_uid(invitation).ok_or_else(|| other("the invitation could not be read"))?;
@@ -1452,6 +1515,24 @@ mod tests {
         assert_eq!(fields[0].1, "<t:Subject>Plan &amp; do</t:Subject>");
         let new: Vec<&str> = event_fields(None, &after, true).iter().map(|(uri, _)| *uri).collect();
         assert!(new.contains(&"calendar:Start") && new.contains(&"calendar:End"));
+    }
+
+    #[test]
+    fn reads_sticky_notes_only() {
+        let doc = wrapped(
+            r#"<m:GetItemResponse><m:ResponseMessages><m:GetItemResponseMessage><m:Items><t:Message><t:ItemId Id="n1" ChangeKey="k1"/><t:ItemClass>IPM.StickyNote</t:ItemClass><t:Body BodyType="Text">Shopping&#13;
+milk &amp; bread
+</t:Body><t:LastModifiedTime>2026-12-27T17:01:13Z</t:LastModifiedTime></t:Message><t:Message><t:ItemId Id="m1" ChangeKey="k2"/><t:ItemClass>IPM.Note</t:ItemClass></t:Message></m:Items></m:GetItemResponseMessage></m:ResponseMessages></m:GetItemResponse>"#,
+        );
+        let doc = parse(&doc).unwrap();
+        let notes: Vec<Note> = listed(&doc).filter_map(note).collect();
+        assert_eq!(notes.len(), 1);
+        assert_eq!(
+            (notes[0].text.as_str(), notes[0].title(), notes[0].version.as_str()),
+            ("Shopping\nmilk & bread", "Shopping", "k1")
+        );
+        assert_eq!(notes[0].modified, 1_798_390_873);
+        assert!(note_fields(&notes[0])[0].1.contains("<t:Subject>Shopping</t:Subject>"));
     }
 
     #[test]

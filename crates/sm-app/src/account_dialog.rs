@@ -159,6 +159,8 @@ impl Kind {
             (View::Calendar, Some((_, calendars, _))) => calendars.is_some(),
             (View::People, Some((.., contacts))) => contacts.is_some(),
             (View::Tasks, Some((_, calendars, _))) => calendars.is_some(),
+            // Exchange's own: an "other" account on EWS.
+            (View::Notes, servers) => servers.is_none() && self == Kind::Other,
             (View::Calendar | View::People | View::Tasks, None) => true,
         }
     }
@@ -175,11 +177,11 @@ impl Kind {
 
 // The account's switch for each tab, in VIEWS' order; a new tab gets one here.
 pub fn switches(account: &AccountConfig) -> [bool; VIEWS.len()] {
-    [account.mail, account.calendar, account.contacts, account.tasks]
+    [account.mail, account.calendar, account.contacts, account.tasks, account.notes]
 }
 
 pub fn set_switches(account: &mut AccountConfig, on: [bool; VIEWS.len()]) {
-    [account.mail, account.calendar, account.contacts, account.tasks] = on;
+    [account.mail, account.calendar, account.contacts, account.tasks, account.notes] = on;
 }
 
 fn described(view: View) -> String {
@@ -188,16 +190,20 @@ fn described(view: View) -> String {
         View::Calendar => t!("account.service.calendar.about"),
         View::People => t!("account.service.contacts.about"),
         View::Tasks => t!("account.service.tasks.about"),
+        View::Notes => t!("account.service.notes.about"),
     }
 }
 
-// Why the account's tab can't be on, if it can't.
+// Why the account's module can't be on, if it can't.
 pub fn lacks(account: &AccountConfig, view: View) -> Option<String> {
     let kind = Kind::of(account);
+    // Exchange's EWS serves them all.
+    let ews = account.ews.is_some();
     let server = match view {
-        View::Calendar | View::Tasks => account.caldav.is_some(),
-        View::People => account.carddav.is_some(),
-        _ => true,
+        View::Calendar | View::Tasks => ews || account.caldav.is_some(),
+        View::People => ews || account.carddav.is_some(),
+        View::Notes => ews,
+        View::Mail => true,
     };
     match () {
         _ if !kind.offers(view) => Some(t!("account.service.not_offered")),
@@ -1233,7 +1239,7 @@ impl AccountDialog {
         let muted = cx.theme().muted_foreground;
         let about = |text: SharedString| div().pl(px(24.)).text_xs().text_color(muted).whitespace_normal().child(text);
         let rows = VIEWS.into_iter().map(|(view, ..)| {
-            let offered = self.kind.offers(view);
+            let offered = self.kind.offers(view) && (view != View::Notes || self.incoming == Incoming::Ews);
             let check = Checkbox::new(("service", view as usize))
                 .label(crate::view_title(view))
                 .checked(self.usable(view) && offered)

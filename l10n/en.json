@@ -595,6 +595,10 @@
     "description": "Why a service can't be on",
     "message": "Not offered to other apps by this provider."
   },
+  "account.service.notes.about": {
+    "description": "What the Notes switch brings",
+    "message": "Its notes, in the Notes module (Exchange and grommunio)."
+  },
   "account.service.tasks.about": {
     "description": "What the Tasks switch brings",
     "message": "Its task lists, in the Tasks module."
@@ -691,6 +695,10 @@
     "description": "Search field placeholder",
     "message": "Search mail"
   },
+  "app.search.notes": {
+    "description": "Search box hint in Notes",
+    "message": "Search notes"
+  },
   "app.search.tasks": {
     "description": "Search box hint in Tasks",
     "message": "Search tasks"
@@ -752,6 +760,10 @@
   "app.view.mail": {
     "description": "Tab name",
     "message": "Mail"
+  },
+  "app.view.notes": {
+    "description": "Module name",
+    "message": "Notes"
   },
   "app.view.tasks": {
     "description": "Module name",
@@ -2713,6 +2725,30 @@
     "description": "Button in the notification after moving or deleting mail",
     "message": "Undo"
   },
+  "notes.change_failed": {
+    "description": "reason: the server's answer",
+    "message": "The note could not be saved: {reason}"
+  },
+  "notes.delete": {
+    "description": "Tooltip",
+    "message": "Delete note"
+  },
+  "notes.empty": {
+    "description": "Notes module",
+    "message": "No notes yet."
+  },
+  "notes.loading": {
+    "description": "Notes module",
+    "message": "Loading notes…"
+  },
+  "notes.no_results": {
+    "description": "Notes module",
+    "message": "No note matches."
+  },
+  "notes.none_open": {
+    "description": "Notes module, nothing chosen",
+    "message": "Choose a note, or write a new one."
+  },
   "notify.calendar.not_changed": {
     "description": "Notification",
     "message": "The calendar was not changed: {reason}"
@@ -3864,6 +3900,10 @@
   "toolbar.new_mail": {
     "description": "Mail toolbar button",
     "message": "New mail"
+  },
+  "toolbar.new_note": {
+    "description": "Notes toolbar",
+    "message": "New note"
   },
   "toolbar.new_task": {
     "description": "Tasks toolbar",

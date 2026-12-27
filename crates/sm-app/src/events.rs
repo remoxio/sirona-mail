@@ -108,6 +108,11 @@ impl MailWindow {
                 }
             }
             Event::TaskChanged(result) => self.task_changed(account, result, window, cx),
+            Event::Notes(loaded) => self.notes_loaded(account, loaded, window, cx),
+            Event::NoteChanged(result) => {
+                self.note_sending = false;
+                self.note_changed(account, result, window, cx)
+            }
             Event::FeedChecked(link, result) => self.feed_checked(link, result, cx),
             Event::Answered(text, answer, result) => self.answered(account, text, answer, result, window, cx),
             Event::DraftSaved(number, result) => self.draft_saved(account, number, result, window, cx),

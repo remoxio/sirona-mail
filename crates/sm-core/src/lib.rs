@@ -764,6 +764,18 @@ pub trait CalendarBackend: Send {
         let _ = task;
         async { Err(Error::Other("this account keeps no tasks".into())) }
     }
+    fn notes(&mut self) -> impl Future<Output = Result<Vec<Note>>> + Send {
+        async { Err(Error::Other("this account keeps no notes".into())) }
+    }
+    // A new one when `before` is None.
+    fn save_note(&mut self, before: Option<&Note>, note: &Note) -> impl Future<Output = Result<()>> + Send {
+        let _ = (before, note);
+        async { Err(Error::Other("this account keeps no notes".into())) }
+    }
+    fn delete_note(&mut self, note: &Note) -> impl Future<Output = Result<()>> + Send {
+        let _ = note;
+        async { Err(Error::Other("this account keeps no notes".into())) }
+    }
     // Each address's busy times from `start` to `end` (seconds); None where the server won't tell.
     fn free_busy(
         &mut self,
@@ -809,6 +821,28 @@ pub fn task_order(tasks: &mut [Task]) {
         let due = |task: &Task| (task.due.is_none(), task.due.clone());
         (a.done, due(a), a.title.to_lowercase()).cmp(&(b.done, due(b), b.title.to_lowercase()))
     });
+}
+
+// A sticky note of Outlook's Notes folder: its first line is its title.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct Note {
+    // Empty for a new one.
+    pub id: String,
+    pub text: String,
+    // Seconds; 0 when unknown.
+    pub modified: i64,
+    pub version: String,
+}
+
+impl Note {
+    pub fn title(&self) -> &str {
+        self.text.lines().map(str::trim).find(|line| !line.is_empty()).unwrap_or_default()
+    }
+}
+
+// The newest first.
+pub fn note_order(notes: &mut [Note]) {
+    notes.sort_by_key(|note| std::cmp::Reverse(note.modified));
 }
 
 pub trait ContactBackend: Send {

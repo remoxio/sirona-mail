@@ -5,7 +5,7 @@ use std::sync::{Mutex, MutexGuard, PoisonError};
 use rusqlite::{Connection, OptionalExtension, params};
 use sm_core::{
     Attachment, Attendee, Calendar, CalendarEvent, Contact, Folder, FolderRole, Headers, Mailbox, MessageBody,
-    MessageSummary, Repeat, Reply,
+    MessageSummary, Note, Repeat, Reply,
 };
 
 pub use rusqlite::Error;
@@ -283,6 +283,18 @@ ALTER TABLE contact ADD COLUMN birthday TEXT NOT NULL DEFAULT '';
 PRAGMA user_version = 23;
 COMMIT;";
 
+const NOTES: &str = "BEGIN;
+CREATE TABLE note (
+    account_id INTEGER NOT NULL REFERENCES account (id) ON DELETE CASCADE,
+    id TEXT NOT NULL,
+    position INTEGER NOT NULL,
+    text TEXT NOT NULL,
+    modified INTEGER NOT NULL,
+    version TEXT NOT NULL
+);
+PRAGMA user_version = 24;
+COMMIT;";
+
 const REPEATS: [Repeat; 7] =
     [Repeat::Never, Repeat::Daily, Repeat::Weekdays, Repeat::Weekly, Repeat::Monthly, Repeat::Yearly, Repeat::Other];
 
@@ -533,6 +545,9 @@ impl Store {
         }
         if version < 23 {
             connection.execute_batch(BIRTHDAYS)?;
+        }
+        if version < 24 {
+            connection.execute_batch(NOTES)?;
         }
         Ok(Self { connection: Mutex::new(connection) })
     }
@@ -1012,6 +1027,38 @@ impl Store {
         transaction.commit()
     }
 
+    pub fn notes(&self, address: &str) -> Result<Option<Vec<Note>>> {
+        let connection = self.lock();
+        let account = account(&connection, address)?;
+        if !synced(&connection, account, "notes")? {
+            return Ok(None);
+        }
+        let notes = connection
+            .prepare("SELECT id, text, modified, version FROM note WHERE account_id = ?1 ORDER BY position")?
+            .query_map([account], |row| {
+                Ok(Note { id: row.get(0)?, text: row.get(1)?, modified: row.get(2)?, version: row.get(3)? })
+            })?
+            .collect::<Result<Vec<_>>>()?;
+        Ok(Some(notes))
+    }
+
+    pub fn set_notes(&self, address: &str, notes: &[Note]) -> Result<()> {
+        let mut connection = self.lock();
+        let account = account(&connection, address)?;
+        let transaction = connection.transaction()?;
+        transaction.execute("DELETE FROM note WHERE account_id = ?1", [account])?;
+        {
+            let mut insert = transaction.prepare(
+                "INSERT INTO note (account_id, id, position, text, modified, version) VALUES (?1, ?2, ?3, ?4, ?5, ?6)",
+            )?;
+            for (position, note) in (0_i64..).zip(notes) {
+                insert.execute(params![account, note.id, position, note.text, note.modified, note.version])?;
+            }
+        }
+        mark(&transaction, account, "notes")?;
+        transaction.commit()
+    }
+
     pub fn contacts(&self, address: &str) -> Result<Option<Vec<Contact>>> {
         let connection = self.lock();
         let account = account(&connection, address)?;
@@ -1272,6 +1319,16 @@ mod tests {
         }];
         store.set_tasks("a@x", &(lists.clone(), tasks.clone())).unwrap();
         assert_eq!(store.tasks("a@x").unwrap(), Some((lists, tasks)));
+    }
+
+    #[test]
+    fn keeps_notes_for_offline() {
+        let store = Store::in_memory().unwrap();
+        assert_eq!(store.notes("a@x").unwrap(), None);
+        let notes =
+            vec![Note { id: "n".into(), text: "Shopping\nmilk".into(), modified: 1_798_390_873, version: "k".into() }];
+        store.set_notes("a@x", &notes).unwrap();
+        assert_eq!(store.notes("a@x").unwrap(), Some(notes));
     }
 
     #[test]

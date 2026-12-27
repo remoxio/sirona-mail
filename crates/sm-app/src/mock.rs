@@ -5,8 +5,8 @@ use std::time::{SystemTime, UNIX_EPOCH};
 use sm_core::FolderRole::{self, *};
 use sm_core::{
     Account, Attachment, Attendee, Calendar, CalendarBackend, CalendarEvent, Contact, ContactBackend, Error, Folder,
-    FolderChange, Headers, MailBackend, Mailbox, MessageBody, MessageSummary, NewAttachment, Outgoing, Repeat, Reply,
-    Result, Rule, Task, TaskList,
+    FolderChange, Headers, MailBackend, Mailbox, MessageBody, MessageSummary, NewAttachment, Note, Outgoing, Repeat,
+    Reply, Result, Rule, Task, TaskList,
 };
 use sm_engine::{Backends, Engine};
 
@@ -357,6 +357,22 @@ struct SampleBackend {
     // Added or changed calendars by id; none once deleted.
     calendars: Arc<Mutex<HashMap<String, Option<Calendar>>>>,
     tasks: Arc<Mutex<Vec<Task>>>,
+    notes: Arc<Mutex<Vec<Note>>>,
+}
+
+fn sample_notes() -> Vec<Note> {
+    let now = chrono::Utc::now().timestamp();
+    let note = |id: &str, text: &str, ago: i64| Note {
+        id: id.into(),
+        text: text.into(),
+        modified: now - ago,
+        version: String::new(),
+    };
+    vec![
+        note("n1", "Wi-Fi in Lisbon\nHotel Alma: AlmaGuest / sunny-tram-28", 3600),
+        note("n2", "Gift ideas\nAda: the blue notebook\nMarco: espresso cups", 2 * 86400),
+        note("n3", "Sprint review\nDemo the new search first, then the calendar.", 6 * 86400),
+    ]
 }
 
 fn sample_tasks() -> Vec<Task> {
@@ -707,6 +723,28 @@ impl CalendarBackend for SampleBackend {
         self.tasks.lock().unwrap().retain(|kept| kept.id != task.id);
         Ok(())
     }
+
+    async fn notes(&mut self) -> Result<Vec<Note>> {
+        Ok(self.notes.lock().unwrap().clone())
+    }
+
+    async fn save_note(&mut self, before: Option<&Note>, note: &Note) -> Result<()> {
+        let mut notes = self.notes.lock().unwrap();
+        let note = Note { modified: chrono::Utc::now().timestamp(), ..note.clone() };
+        match before {
+            Some(before) => notes.iter_mut().filter(|kept| kept.id == before.id).for_each(|kept| *kept = note.clone()),
+            None => {
+                let id = format!("n{}", notes.len() + 100);
+                notes.push(Note { id, ..note });
+            }
+        }
+        Ok(())
+    }
+
+    async fn delete_note(&mut self, note: &Note) -> Result<()> {
+        self.notes.lock().unwrap().retain(|kept| kept.id != note.id);
+        Ok(())
+    }
 }
 
 impl ContactBackend for SampleBackend {
@@ -812,6 +850,7 @@ pub fn start(engine: &mut Engine) -> Vec<Account> {
                 edited: Arc::default(),
                 calendars: Arc::default(),
                 tasks: Arc::new(Mutex::new(sample_tasks())),
+                notes: Arc::new(Mutex::new(sample_notes())),
             };
             let backends = Backends {
                 folders: sample.clone(),

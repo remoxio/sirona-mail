@@ -37,6 +37,7 @@ mod message_tabs;
 mod message_window;
 mod mock;
 mod new_mail;
+mod notes_view;
 mod outbox;
 mod people_view;
 mod preview_dialog;
@@ -206,6 +207,13 @@ struct MailWindow {
     // The task list shown; the first when none.
     task_list: Option<String>,
     new_task: Entity<InputState>,
+    notes: HashMap<usize, Result<Vec<sm_core::Note>, String>>,
+    // The note open: its id, empty for a new one.
+    note: Option<String>,
+    note_editor: Entity<gpui_kit::component::input::TextareaState>,
+    note_typing: Option<Task<()>>,
+    // A new note sent, its id not yet back.
+    note_sending: bool,
     // Contact pictures by card id and by address, lowercase.
     photos: HashMap<String, Arc<Image>>,
     contact: Option<String>,
@@ -285,11 +293,12 @@ fn key_id(prefix: &str, key: &FolderKey) -> SharedString {
     format!("{prefix}-{}-{:?}", key.0, key.1).into()
 }
 
-const VIEWS: [(View, IconName, &str); 4] = [
+const VIEWS: [(View, IconName, &str); 5] = [
     (View::Mail, IconName::Mail, "Mail"),
     (View::Calendar, IconName::Calendar, "Calendar"),
     (View::People, IconName::Users, "Contacts"),
     (View::Tasks, IconName::ListTodo, "Tasks"),
+    (View::Notes, IconName::StickyNote, "Notes"),
 ];
 
 // The tab's name in the app's language; VIEWS keeps the English one.
@@ -299,6 +308,7 @@ pub fn view_title(view: View) -> String {
         View::Calendar => t!("app.view.calendar"),
         View::People => t!("app.view.contacts"),
         View::Tasks => t!("app.view.tasks"),
+        View::Notes => t!("app.view.notes"),
     }
 }
 
@@ -469,6 +479,12 @@ impl MailWindow {
                 this.task_entered(window, cx);
             }
         }));
+        let note_editor = cx.new(|cx| gpui_kit::component::input::TextareaState::new(window, cx));
+        subscriptions.push(cx.subscribe_in(&note_editor, window, |this, _, event: &InputEvent, _, cx| {
+            if matches!(event, InputEvent::Change) {
+                this.note_typed(cx);
+            }
+        }));
         for (index, input) in search.iter().enumerate() {
             subscriptions.push(cx.subscribe_in(
                 input,
@@ -586,6 +602,11 @@ impl MailWindow {
             tasks: HashMap::new(),
             task_list: None,
             new_task,
+            notes: HashMap::new(),
+            note: None,
+            note_editor,
+            note_typing: None,
+            note_sending: false,
             contact_scroll: VirtualListScrollHandle::new(),
             folder_pane: true,
             banner: banner.map(Into::into),
@@ -902,6 +923,8 @@ impl MailWindow {
         if account == self.selected.0 || account >= self.accounts.len() {
             return;
         }
+        self.keep_note(cx);
+        self.note = None;
         self.entering = (self.entering.0 + 1, 0., glide::LIST);
         self.resume = None;
         self.book = None;
@@ -1000,6 +1023,7 @@ impl MailWindow {
                 self.engine.send(account, Command::Contacts)
             }
             View::Tasks if again || !self.tasks.contains_key(&account) => self.engine.send(account, Command::Tasks),
+            View::Notes if again || !self.notes.contains_key(&account) => self.engine.send(account, Command::Notes),
             _ => {}
         }
     }
@@ -1029,6 +1053,7 @@ impl MailWindow {
     }
 
     fn show(&mut self, view: View, cx: &mut Context<Self>) {
+        self.keep_note(cx);
         if view != self.view {
             self.entering =
                 (self.entering.0 + 1, if view as usize > self.view as usize { 6. } else { -6. }, glide::VIEW);
@@ -1174,6 +1199,9 @@ impl MailWindow {
             View::Tasks => h_resizable("tasks-panes")
                 .child(side(self.task_lists_pane(cx).into_any_element()))
                 .child(resizable_panel().child(self.task_list_view(cx))),
+            View::Notes => h_resizable("notes-panes")
+                .child(list(self.notes_list(cx).into_any_element()))
+                .child(resizable_panel().child(self.note_view(cx))),
         }
     }
 }
@@ -1348,6 +1376,7 @@ fn search_hint(view: View) -> String {
         View::Calendar => t!("app.search.calendar"),
         View::People => t!("app.search.contacts"),
         View::Tasks => t!("app.search.tasks"),
+        View::Notes => t!("app.search.notes"),
     }
 }
 
