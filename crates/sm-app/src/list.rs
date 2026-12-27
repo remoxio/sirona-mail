@@ -523,9 +523,10 @@ impl MailWindow {
             _ => (message.from.clone(), message.unread, message.flagged),
         };
         let indent = if matches!(kind, Row::Member | Row::Elsewhere { member: true, .. }) { 16. } else { 0. };
-        // Two lines, Outlook's: an unread one a dot and a stronger subject.
+        // Outlook's: every row's text in the same place, an unread one with a bar at its edge,
+        // a bold sender and a bold accent subject and time.
         let text = theme.foreground;
-        let dot = div().absolute().left(px(7. + indent)).top(px(14.)).size(px(6.)).rounded_full().bg(unread);
+        let bar = div().absolute().left_0().top_0().bottom_0().w(px(3.)).bg(unread);
         let row_id = match kind {
             Row::Head(..) => format!("thread-{id}"),
             Row::Elsewhere { account, folder, .. } => format!("elsewhere-{account}-{folder}-{id}"),
@@ -560,7 +561,10 @@ impl MailWindow {
                     .flex_1()
                     .text_sm()
                     .truncate()
-                    .text_color(if unread_row || selected { text } else { muted })
+                    .map(|subject| match unread_row {
+                        true => subject.font_semibold().text_color(unread),
+                        false => subject.text_color(if selected { text } else { muted }),
+                    })
                     .child(message.subject.clone()),
             )
             .children(message.categories.iter().take(3).map(|name| {
@@ -595,7 +599,7 @@ impl MailWindow {
         let row = v_flex()
             .id(SharedString::from(row_id))
             .relative()
-            .pl(px(indent + if unread_row { 28. } else { 16. }))
+            .pl(px(indent + 16.))
             .pr_4()
             .py(px(match self.settings.density {
                 sm_engine::Density::Compact => 4.,
@@ -607,12 +611,12 @@ impl MailWindow {
             .border_color(border)
             .cursor_pointer()
             .map(|item| if selected { item.bg(active) } else { item.hover(|style| style.bg(hover)) })
-            .when(unread_row, |item| item.child(dot))
+            .when(unread_row, |item| item.child(bar))
             .child(
                 h_flex()
                     .justify_between()
                     .gap_2()
-                    .child(div().text_base().truncate().when(unread_row, |from| from.font_semibold()).child(from))
+                    .child(div().text_base().truncate().when(unread_row, |from| from.font_bold()).child(from))
                     .child(
                         h_flex()
                             .flex_none()
@@ -620,7 +624,15 @@ impl MailWindow {
                             .when(flagged_row, |row| {
                                 row.child(Icon::new(IconName::Flag).xsmall().text_color(theme.danger))
                             })
-                            .child(div().text_xs().text_color(muted).child(time)),
+                            .child(
+                                div()
+                                    .text_xs()
+                                    .map(|time| match unread_row {
+                                        true => time.font_semibold().text_color(unread),
+                                        false => time.text_color(muted),
+                                    })
+                                    .child(time),
+                            ),
                     ),
             )
             .child(subject);
