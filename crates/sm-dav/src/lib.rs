@@ -1099,6 +1099,22 @@ fn items(found: &serde_json::Value) -> impl Iterator<Item = &serde_json::Value> 
     found["items"].as_array().into_iter().flatten()
 }
 
+// Google's freeBusy answer; someone it can't see into (another domain's, unshared) is unknown.
+fn google_busy(found: &serde_json::Value, addresses: &[String]) -> Vec<Busy> {
+    let at = |value: &serde_json::Value| {
+        chrono::DateTime::parse_from_rfc3339(value.as_str()?).ok().map(|time| time.timestamp())
+    };
+    let busy = |address: &String| {
+        let calendar = &found["calendars"][address.as_str()];
+        if calendar["errors"].as_array().is_some_and(|errors| !errors.is_empty()) {
+            return None;
+        }
+        let times = calendar["busy"].as_array()?;
+        Some(times.iter().filter_map(|time| Some((at(&time["start"])?, at(&time["end"])?))).collect())
+    };
+    addresses.iter().map(|address| (address.clone(), busy(address))).collect()
+}
+
 fn google_task(list: &str, found: &serde_json::Value) -> Option<Task> {
     Some(Task {
         id: found["id"].as_str()?.into(),
@@ -1564,6 +1580,12 @@ impl DavBackend {
     }
 
     async fn ask_free_busy(&mut self, me: &Mailbox, addresses: &[String], start: i64, end: i64) -> Result<Vec<Busy>> {
+        if self.settings.url.contains(GOOGLE_DAV) {
+            let time = |at: i64| chrono::DateTime::from_timestamp(at, 0).unwrap_or_default().to_rfc3339();
+            let items: Vec<_> = addresses.iter().map(|address| serde_json::json!({ "id": address })).collect();
+            let body = serde_json::json!({ "timeMin": time(start), "timeMax": time(end), "items": items });
+            return Ok(google_busy(&self.google(Method::POST, "freeBusy", Some(body)).await?, addresses));
+        }
         let outbox = self.principal_href(CALDAV, "schedule-outbox-URL").await.map_err(|error| match error {
             Error::Other(_) => other("this calendar server does not tell when others are free"),
             error => error,
@@ -2113,6 +2135,18 @@ impl ContactBackend for DavBackend {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn reads_googles_free_busy() {
+        let found = serde_json::json!({ "calendars": {
+            "ann@x.com": { "busy": [{ "start": "2026-12-02T15:00:00Z", "end": "2026-12-02T16:00:00+00:00" }] },
+            "bob@y.com": { "errors": [{ "domain": "global", "reason": "notFound" }], "busy": [] },
+        }});
+        let addresses = ["ann@x.com".to_string(), "bob@y.com".to_string(), "cy@z.com".to_string()];
+        let busy = google_busy(&found, &addresses);
+        assert_eq!(busy[0], ("ann@x.com".to_string(), Some(vec![(1796223600, 1796227200)])));
+        assert_eq!((busy[1].1.clone(), busy[2].1.clone()), (None, None));
+    }
 
     const HOME: &str = r##"<?xml version="1.0" encoding="UTF-8"?>
 <multistatus xmlns="DAV:">
