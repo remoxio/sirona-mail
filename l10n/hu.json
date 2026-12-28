@@ -3598,5 +3598,26 @@
   },
   "ribbon.print": {
     "message": "Nyomtatás"
+  },
+  "calendar.span.days": {
+    "message": "{count} nap"
+  },
+  "calendar.span.day_count": {
+    "message": "{count} nap"
+  },
+  "ribbon.time_scale": {
+    "message": "Időskála"
+  },
+  "ribbon.time_scale.minutes": {
+    "message": "{minutes} perc"
+  },
+  "ribbon.calendar_settings": {
+    "message": "Naptárbeállítások"
+  },
+  "settings.time_scale": {
+    "message": "Időskála"
+  },
+  "settings.week_numbers": {
+    "message": "Hetek számának megjelenítése"
   }
 }

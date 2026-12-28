@@ -919,8 +919,11 @@ impl MailWindow {
             self.settings.text_scale,
             self.settings.language.clone(),
         );
-        let (tray, autostart) = (self.settings.tray, self.settings.autostart);
+        let (tray, autostart, hour) = (self.settings.tray, self.settings.autostart, self.hour_px());
         edit(&mut self.settings);
+        // The same time of day stays at the top when the time scale changes.
+        let offset = self.grid.offset();
+        self.grid.set_offset(point(offset.x, offset.y * (self.hour_px() / hour)));
         if self.settings.tray != tray {
             let tip = Self::tray_tip(badge::unread(&self.accounts));
             cx.global_mut::<tray::Tray>().set(self.settings.tray, tip);
@@ -1092,7 +1095,7 @@ impl MailWindow {
         self.week = self.span.first(place.week.unwrap_or_else(|| chrono::Local::now().date_naive()));
         (self.contact, self.hidden) = (place.contact, place.hidden);
         self.list_scroll.set_offset(point(px(0.), px(place.list)));
-        self.grid.set_offset(point(px(0.), px(place.grid.unwrap_or(-7.5 * calendar_view::HOUR))));
+        self.grid.set_offset(point(px(0.), px(place.grid.unwrap_or(-7.5 * self.hour_px()))));
         self.contact_scroll.set_offset(point(px(0.), px(place.contacts)));
         if let Some(id) = place.message {
             self.open(id, cx);

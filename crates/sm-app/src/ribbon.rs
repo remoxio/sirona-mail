@@ -120,7 +120,8 @@ impl MailWindow {
             }
             CommandBar::Ribbon | CommandBar::Simplified => {
                 // Home, then the tabs with something to run here: Folder only in Mail.
-                let mail_view = |at: usize| self.view == View::Mail && RIBBON[at - 1].0 == "menu.view";
+                let own_view = matches!(self.view, View::Mail | View::Calendar);
+                let mail_view = |at: usize| own_view && RIBBON[at - 1].0 == "menu.view";
                 let shown: Vec<usize> = std::iter::once(0)
                     .chain((1..=RIBBON.len()).filter(|at| {
                         mail_view(*at)
@@ -137,6 +138,7 @@ impl MailWindow {
                 let level = (first..LOOKS.len()).find(|level| fits(*level)).unwrap_or(first);
                 let (look, large) = (LOOKS[level], level == 0);
                 let groups = match open.checked_sub(1).and_then(|at| RIBBON.get(at)) {
+                    Some(_) if mail_view(open) && self.view == View::Calendar => self.calendar_view_tab(look, cx),
                     Some(_) if mail_view(open) => self.mail_view_tab(look, cx),
                     Some((_, groups)) => groups
                         .iter()
@@ -322,12 +324,7 @@ impl MailWindow {
                     step("next-week", IconName::ChevronRight, t("toolbar.forward"), self.span.step(week, true)),
                     div().ml_2().text_sm().font_semibold().self_center().child(self.week_label()).into_any_element(),
                 ];
-                let spans = sm_core::dates::Span::ALL.into_iter().map(|span| {
-                    look.button(Button::new(span.name()), IconName::Calendar, span.title())
-                        .selected(self.span == span)
-                        .on_click(cx.listener(move |this, _, _, cx| this.set_span(span, cx)))
-                        .into_any_element()
-                });
+                let spans = self.span_buttons(look, cx);
                 let tasks = look
                     .button(Button::new("tasks"), IconName::ListTodo, t("toolbar.tasks"))
                     .selected(self.tasks_shown)
@@ -475,6 +472,85 @@ impl MailWindow {
             groups.push(group(t("ribbon.reading"), [button.into_any_element()]));
         }
         groups
+    }
+
+    // Day (a menu of one to seven days), Work week, Week, Month, Year, Agenda.
+    fn span_buttons(&self, look: Look, cx: &mut Context<Self>) -> Vec<AnyElement> {
+        use sm_core::dates::Span;
+        let current = self.span;
+        Span::ALL
+            .into_iter()
+            .map(|span| match span {
+                Span::Day => {
+                    let label = if matches!(current, Span::Days(_)) { current.title() } else { span.title() };
+                    let mail = cx.weak_entity();
+                    look.button(Button::new(span.name()), IconName::Calendar, label)
+                        .selected(matches!(current, Span::Day | Span::Days(_)))
+                        .dropdown_caret(true)
+                        .dropdown_menu(move |menu, _, _| {
+                            (1..=7u8).fold(menu, |menu, count| {
+                                let chosen = if count == 1 { Span::Day } else { Span::Days(count) };
+                                let mail = mail.clone();
+                                let label = sm_core::t!("calendar.span.day_count", count = count);
+                                menu.item(PopupMenuItem::new(label).checked(current == chosen).on_click(
+                                    move |_, _, cx| {
+                                        let _ = mail.update(cx, |this, cx| this.set_span(chosen, cx));
+                                    },
+                                ))
+                            })
+                        })
+                        .into_any_element()
+                }
+                span => look
+                    .button(Button::new(span.name()), IconName::Calendar, span.title())
+                    .selected(current == span)
+                    .on_click(cx.listener(move |this, _, _, cx| this.set_span(span, cx)))
+                    .into_any_element(),
+            })
+            .collect()
+    }
+
+    // Calendar's View tab: how much shows, the time scale, week numbers and the settings.
+    fn calendar_view_tab(&self, look: Look, cx: &mut Context<Self>) -> Vec<Group> {
+        let t = |key: &str| sm_core::l10n::tr(key);
+        let scale = self.time_scale();
+        let mail = cx.weak_entity();
+        let scales = look
+            .button(Button::new("time-scale"), IconName::Clock, t("ribbon.time_scale"))
+            .dropdown_caret(true)
+            .dropdown_menu(move |menu, _, _| {
+                calendar_view::TIME_SCALES.iter().fold(menu, |menu, &minutes| {
+                    let mail = mail.clone();
+                    let label = sm_core::t!("ribbon.time_scale.minutes", minutes = minutes);
+                    menu.item(PopupMenuItem::new(label).checked(minutes == scale).on_click(move |_, window, cx| {
+                        let _ = mail.update(cx, |this, cx| {
+                            this.change_settings(window, cx, |settings| settings.time_scale = minutes as u32)
+                        });
+                    }))
+                })
+            });
+        let numbers = self.settings.week_numbers;
+        let numbers = look
+            .button(
+                Button::new("week-numbers"),
+                Icon::default().path("icons/list-ordered.svg"),
+                t("settings.week_numbers"),
+            )
+            .selected(numbers)
+            .on_click(cx.listener(move |this, _, window, cx| {
+                this.change_settings(window, cx, |settings| settings.week_numbers = !numbers)
+            }));
+        let settings = look
+            .button(Button::new("calendar-settings"), IconName::Settings, t("ribbon.calendar_settings"))
+            .on_click(cx.listener(|this, _, window, cx| {
+                this.settings_page = 2;
+                this.run(Command::Settings, window, cx)
+            }));
+        vec![
+            group(t("ribbon.arrange"), self.span_buttons(look, cx)),
+            group(t("ribbon.show"), [scales.into_any_element(), numbers.into_any_element()]),
+            group(t("ribbon.settings"), [settings.into_any_element()]),
+        ]
     }
 
     fn shown_body(&self) -> bool {

@@ -4788,5 +4788,33 @@
   "ribbon.print": {
     "description": "Mail ribbon",
     "message": "Print"
+  },
+  "calendar.span.days": {
+    "description": "Calendar",
+    "message": "{count} days"
+  },
+  "calendar.span.day_count": {
+    "description": "Calendar",
+    "message": "{count, plural, one {# day} other {# days}}"
+  },
+  "ribbon.time_scale": {
+    "description": "Calendar",
+    "message": "Time scale"
+  },
+  "ribbon.time_scale.minutes": {
+    "description": "Calendar",
+    "message": "{minutes} minutes"
+  },
+  "ribbon.calendar_settings": {
+    "description": "Calendar",
+    "message": "Calendar settings"
+  },
+  "settings.time_scale": {
+    "description": "Calendar",
+    "message": "Time scale"
+  },
+  "settings.week_numbers": {
+    "description": "Calendar",
+    "message": "Show week numbers"
   }
 }

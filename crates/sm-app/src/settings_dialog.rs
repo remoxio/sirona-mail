@@ -569,10 +569,26 @@ impl SettingsDialog {
                 this.draft.work_hours = WORK_HOURS[*at];
                 cx.notify();
             }));
+        let scales = crate::calendar_view::TIME_SCALES;
+        let scale = RadioGroup::horizontal("time-scale")
+            .children(scales.map(|minutes| t!("ribbon.time_scale.minutes", minutes = minutes)))
+            .selected_index(scales.iter().position(|minutes| *minutes as u32 == self.draft.time_scale))
+            .on_click(cx.listener(move |this, at: &usize, _, cx| {
+                this.draft.time_scale = scales[*at] as u32;
+                cx.notify();
+            }));
+        let numbers = Checkbox::new("week-numbers")
+            .label(t!("settings.week_numbers"))
+            .checked(self.draft.week_numbers)
+            .on_click(cx.listener(|this, on: &bool, _, cx| {
+                this.draft.week_numbers = *on;
+                cx.notify();
+            }));
         let zone = Select::new(&self.zone).w(px(260.)).search_placeholder(t!("settings.zone.find"));
         vec![
-            group(t!("settings.first_day"), first),
+            group(t!("settings.first_day"), v_flex().gap_2().child(first).child(numbers)),
             group(t!("settings.work_hours"), hours),
+            group(t!("settings.time_scale"), scale),
             group(t!("settings.zone"), zone),
         ]
     }

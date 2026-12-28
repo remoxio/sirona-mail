@@ -18,7 +18,9 @@ use crate::calendar_dialog::Adding;
 use crate::event_dialog::repeat_name;
 use crate::{MailWindow, Status, dates, loading, placeholder};
 
+// An hour's height at the half-hour scale.
 pub const HOUR: f32 = 44.;
+pub const TIME_SCALES: [usize; 6] = [5, 6, 10, 15, 30, 60];
 const GUTTER: f32 = 56.;
 const DAY: i64 = 86_400;
 // Dragged times snap to a quarter hour.
@@ -88,6 +90,13 @@ pub fn search_window() -> (i64, i64) {
 }
 
 const PEOPLE: usize = 12;
+
+const GUTTER_WEEK: f32 = 36.;
+
+// ISO's, by the row's middle day, as the week view's corner shows it.
+fn week_number(week: &[NaiveDate]) -> u32 {
+    week[week.len() / 2].iso_week().week()
+}
 
 fn at_hour(day: NaiveDate, hour: u32) -> i64 {
     let time = NaiveTime::from_hms_opt(hour, 0, 0).unwrap_or(NaiveTime::MIN);
@@ -712,7 +721,18 @@ impl MailWindow {
         div().size_full().child(list)
     }
 
+    pub fn time_scale(&self) -> usize {
+        let wanted = self.settings.time_scale as usize;
+        if TIME_SCALES.contains(&wanted) { wanted } else { 30 }
+    }
+
+    // A row is as tall whatever its minutes, as Outlook's.
+    pub fn hour_px(&self) -> f32 {
+        HOUR * 30. / self.time_scale() as f32
+    }
+
     fn week_grid(&self, cx: &mut Context<Self>) -> impl IntoElement {
+        let (hour_px, scale) = (self.hour_px(), self.time_scale());
         let theme = cx.theme();
         let (border, muted, accent, on_accent, danger) =
             (theme.border, theme.muted_foreground, theme.primary, theme.primary_foreground, theme.danger);
@@ -780,15 +800,15 @@ impl MailWindow {
             );
         let gutter = v_flex().w(px(GUTTER)).flex_none().children((0..24).map(|hour| {
             let label = if hour == 0 { String::new() } else { format!("{hour:02}:00") };
-            div().h(px(HOUR)).px_2().text_xs().text_color(muted).child(label)
+            div().h(px(hour_px)).px_2().text_xs().text_color(muted).child(label)
         }));
         let other = elsewhere.map(|(_, labels)| {
             v_flex().w(px(GUTTER)).flex_none().children(labels.into_iter().enumerate().map(|(hour, label)| {
                 let label = if hour == 0 { String::new() } else { label };
-                div().h(px(HOUR)).px_2().text_xs().text_color(muted).opacity(0.7).child(label)
+                div().h(px(hour_px)).px_2().text_xs().text_color(muted).opacity(0.7).child(label)
             }))
         });
-        let mut columns = h_flex().h(px(24. * HOUR)).children(other).child(gutter);
+        let mut columns = h_flex().h(px(24. * hour_px)).children(other).child(gutter);
         let mut chips = 0;
         for (column_at, &day) in days.iter().enumerate() {
             let (day_start, day_end) = (dates::midnight(day), dates::midnight(day + Days::new(1)));
@@ -847,18 +867,21 @@ impl MailWindow {
                 .border_l_1()
                 .border_color(border)
                 .when(day == today, |column| column.bg(accent.opacity(0.04)))
-                .children((0..24).map(|hour| {
+                .children((0..24 * 60 / scale).map(|slot| {
+                    let (hour, minute) = (slot * scale / 60, slot * scale % 60);
                     let weekend = day.weekday().num_days_from_monday() >= 5;
                     let resting = weekend || !(work_from..work_to).contains(&(hour as u32));
+                    let hour_end = (minute + scale) % 60 == 0;
                     div()
-                        .id(("slot", column_at * 24 + hour))
-                        .h(px(HOUR))
+                        .id(("slot", column_at * 24 * 60 + slot))
+                        .h(px(hour_px * scale as f32 / 60.))
                         .when(resting, |slot| slot.bg(border.opacity(0.18)))
                         .border_b_1()
-                        .border_color(border.opacity(0.6))
+                        .border_color(border.opacity(if hour_end { 0.6 } else { 0.25 }))
                         .on_click(cx.listener(move |this, click: &ClickEvent, window, cx| {
                             if double(click) {
-                                this.new_event_at(at_hour(day, hour as u32), None, false, window, cx);
+                                let start = at_hour(day, hour as u32) + minute as i64 * 60;
+                                this.new_event_at(start, None, false, window, cx);
                             }
                         }))
                         .on_drag(GridDrag::new(Dragged::Create), ghost)
@@ -868,7 +891,7 @@ impl MailWindow {
                     {
                         return;
                     }
-                    let offset = (moved.event.position.y - moved.bounds.top()) / px(HOUR) * 3600.;
+                    let offset = (moved.event.position.y - moved.bounds.top()) / px(hour_px) * 3600.;
                     let drag = moved.drag(cx).clone();
                     let times = drag.times(day_start + offset as i64);
                     drag.at.set(Some(times));
@@ -879,8 +902,8 @@ impl MailWindow {
                 }))
                 .on_drop(cx.listener(|this, drag: &GridDrag, window, cx| this.dropped(drag, window, cx)));
             for (&(start, end, event), (lane, lanes)) in timed.iter().zip(dates::lanes(&spans)) {
-                let top = (start - day_start) as f32 / 3600. * HOUR;
-                let height = ((end - start) as f32 / 3600. * HOUR).max(18.);
+                let top = (start - day_start) as f32 / 3600. * hour_px;
+                let height = ((end - start) as f32 / 3600. * hour_px).max(18.);
                 chips += 1;
                 column = column.child(
                     div()
@@ -903,8 +926,8 @@ impl MailWindow {
                         .absolute()
                         .left_0()
                         .right_0()
-                        .top(px(top as f32 / 3600. * HOUR))
-                        .h(px((bottom - top) as f32 / 3600. * HOUR))
+                        .top(px(top as f32 / 3600. * hour_px))
+                        .h(px((bottom - top) as f32 / 3600. * hour_px))
                         .px_1()
                         .rounded(px(4.))
                         .border_1()
@@ -915,7 +938,7 @@ impl MailWindow {
                 );
             }
             if day == today {
-                let now = (Local::now().timestamp() - day_start) as f32 / 3600. * HOUR;
+                let now = (Local::now().timestamp() - day_start) as f32 / 3600. * hour_px;
                 column = column.child(div().absolute().left_0().right_0().top(px(now)).h(px(2.)).bg(danger));
             }
             columns = columns.child(column);
@@ -992,13 +1015,18 @@ impl MailWindow {
         // Monday first; a translated list, as two-letter cuts of names can clash (Hungarian sz).
         let short = sm_core::t!("calendar.mini.weekdays");
         let short: Vec<&str> = short.split_whitespace().collect();
-        let names = h_flex().children(days[..7].iter().map(|day| {
-            let name = short.get(day.weekday().num_days_from_monday() as usize).copied().unwrap_or_default();
-            div().flex_1().text_center().text_xs().text_color(muted).child(name.to_string())
-        }));
+        let numbers = self.settings.week_numbers;
+        let number_cell =
+            |text: String| div().w(px(20.)).flex_none().text_center().text_xs().text_color(muted).child(text);
+        let names =
+            h_flex().when(numbers, |row| row.child(number_cell(String::new()))).children(days[..7].iter().map(|day| {
+                let name = short.get(day.weekday().num_days_from_monday() as usize).copied().unwrap_or_default();
+                div().flex_1().text_center().text_xs().text_color(muted).child(name.to_string())
+            }));
         let year = busy.is_some();
         let weeks = days.chunks(7).enumerate().map(|(row, week)| {
-            h_flex().children(week.iter().enumerate().map(|(column, &day)| {
+            let number = numbers.then(|| number_cell(week_number(week).to_string()).opacity(0.7));
+            h_flex().children(number).children(week.iter().enumerate().map(|(column, &day)| {
                 let outside = day.month() != month.month();
                 div()
                     .id(("mini-day", id + row * 7 + column))
@@ -1064,15 +1092,17 @@ impl MailWindow {
         let (border, muted, accent, on_accent) =
             (theme.border, theme.muted_foreground, theme.primary, theme.primary_foreground);
         let (today, days) = (Local::now().date_naive(), self.span.days(self.week));
-        let header =
-            h_flex().h(px(28.)).flex_none().border_b_1().border_color(border).children(days[..7].iter().map(|day| {
+        let corner = self.settings.week_numbers.then(|| div().w(px(GUTTER_WEEK)).flex_none());
+        let header = h_flex().h(px(28.)).flex_none().border_b_1().border_color(border).children(corner).children(
+            days[..7].iter().map(|day| {
                 div()
                     .flex_1()
                     .px_2()
                     .text_xs()
                     .text_color(muted)
                     .child(dates::day(*day, &sm_core::t!("calendar.date.weekday")))
-            }));
+            }),
+        );
         let view = v_flex().size_full().child(header);
         let (start, end) = self.week_bounds();
         let Some(events) = self.events.get(&(self.selected.0, start, end)) else {
@@ -1080,8 +1110,14 @@ impl MailWindow {
         };
         let mut chips = 0;
         let mut weeks = v_flex().flex_1().min_h_0();
+        let numbers = self.settings.week_numbers;
         for (row, week) in days.chunks(7).enumerate() {
             let mut cells = h_flex().items_stretch().flex_1().min_h_0().border_b_1().border_color(border);
+            if numbers {
+                let number = sm_core::t!("calendar.week_number", week = week_number(week));
+                cells =
+                    cells.child(div().w(px(GUTTER_WEEK)).flex_none().pt_1().text_xs().text_color(muted).child(number));
+            }
             for (column, &day) in week.iter().enumerate() {
                 let (day_start, day_end) = (dates::midnight(day), dates::midnight(day + Days::new(1)));
                 let mut on_day: Vec<&CalendarEvent> = events

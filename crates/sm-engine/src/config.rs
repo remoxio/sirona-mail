@@ -171,6 +171,10 @@ pub struct Settings {
     pub text_scale: u32,
     pub density: Density,
     pub reading_pane: ReadingPane,
+    // Minutes in one row of the day and week views.
+    pub time_scale: u32,
+    // Week numbers beside the small month and the month view.
+    pub week_numbers: bool,
     // A line of each mail's text under its subject in the list.
     pub preview: bool,
     // Asks GitHub for the newest release at start.
@@ -228,6 +232,8 @@ impl Default for Settings {
             text_scale: 100,
             density: Density::Normal,
             reading_pane: ReadingPane::Right,
+            time_scale: 30,
+            week_numbers: false,
             preview: true,
             check_updates: true,
             unread_badge: true,

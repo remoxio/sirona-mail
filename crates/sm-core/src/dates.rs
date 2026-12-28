@@ -75,6 +75,8 @@ pub fn week_start_on(date: NaiveDate, days_after_monday: u8) -> NaiveDate {
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub enum Span {
     Day,
+    // Two to seven days from the chosen one, Outlook's Day menu.
+    Days(u8),
     WorkWeek,
     #[default]
     Week,
@@ -92,7 +94,7 @@ impl Span {
     // Stays English: an id.
     pub fn name(self) -> &'static str {
         match self {
-            Span::Day => "Day",
+            Span::Day | Span::Days(_) => "Day",
             Span::WorkWeek => "Work week",
             Span::Week => "Week",
             Span::Month => "Month",
@@ -105,6 +107,7 @@ impl Span {
     pub fn title(self) -> String {
         match self {
             Span::Day => crate::t!("calendar.span.day"),
+            Span::Days(count) => crate::t!("calendar.span.days", count = count),
             Span::WorkWeek => crate::t!("calendar.span.work_week"),
             Span::Week => crate::t!("calendar.span.week"),
             Span::Month => crate::t!("calendar.span.month"),
@@ -115,7 +118,7 @@ impl Span {
 
     pub fn first(self, day: NaiveDate) -> NaiveDate {
         match self {
-            Span::Day | Span::Agenda => day,
+            Span::Day | Span::Days(_) | Span::Agenda => day,
             // Monday to Friday, whichever day weeks start on.
             Span::WorkWeek => week_start_on(day, 0),
             Span::Week => week_start(day),
@@ -128,6 +131,7 @@ impl Span {
     pub fn days(self, first: NaiveDate) -> Vec<NaiveDate> {
         let count = match self {
             Span::Day => 1,
+            Span::Days(count) => count.clamp(1, 7) as u64,
             Span::WorkWeek => 5,
             Span::Week => 7,
             Span::Month => 42,
@@ -147,6 +151,7 @@ impl Span {
         let by = |days: u64| if forward { first + Days::new(days) } else { first - Days::new(days) };
         match self {
             Span::Day => by(1),
+            Span::Days(count) => by(count.clamp(1, 7) as u64),
             Span::Agenda => by(AGENDA_DAYS),
             Span::WorkWeek | Span::Week => by(7),
             Span::Year if forward => first + Months::new(12),
@@ -417,6 +422,10 @@ mod tests {
         assert_eq!(Span::WorkWeek.label(Span::WorkWeek.first(day(12, 22))), "December 21 – 25, 2026");
         assert_eq!(Span::Week.label(day(11, 30)), "November 30 – December 6, 2026");
         assert_eq!(Span::Day.step(day(12, 22), false), day(12, 21));
+        assert_eq!(Span::Days(3).first(day(12, 22)), day(12, 22));
+        assert_eq!(Span::Days(3).days(day(12, 22)), [day(12, 22), day(12, 23), day(12, 24)]);
+        assert_eq!(Span::Days(3).step(day(12, 22), true), day(12, 25));
+        assert_eq!(Span::Days(3).label(day(12, 22)), "December 22 – 24, 2026");
         assert_eq!(Span::Agenda.label(day(12, 22)), "December 22, 2026 – January 4, 2027");
         let year = Span::Year.first(day(12, 22));
         assert_eq!((year, Span::Year.days(year).len(), Span::Year.label(year)), (day(1, 1), 365, "2026".into()));
