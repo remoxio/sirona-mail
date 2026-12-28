@@ -275,7 +275,7 @@ impl Handle {
             | Command::Directory(_)
             | Command::ImportContacts(_)
             | Command::ExportContacts(_) => self.contacts.as_ref(),
-            Command::Identities => self.settings.as_ref(),
+            Command::Identities => self.settings.as_ref().or(Some(&self.messages)),
             Command::SharedMailboxes => Some(&self.messages),
             // Gmail's filters and vacation are in its API; other servers keep them beside the mail.
             Command::Rules
@@ -392,7 +392,12 @@ impl Engine {
                     subscriptions: account.subscriptions.clone(),
                 };
                 let (address, sender) = (Some(account.address.clone()), account.sender.clone());
-                return self.start(backends, address, sender, Some(user), login, account.mail);
+                let index = self.start(backends, address, sender, Some(user), login, account.mail);
+                // The mailbox's main address, which may differ from the sign-in name.
+                if !shared && account.mail {
+                    self.send(index, Command::Identities);
+                }
+                return index;
             }
         };
         let oauth = account.oauth.is_some();
@@ -924,6 +929,7 @@ impl<B: MailBackend + 'static> Worker for Mail<B> {
             Command::Rules => Event::Rules(Ok(self.0.rules().await?)),
             Command::AutoReply => Event::AutoReply(Ok(self.0.auto_reply().await?)),
             Command::SharedMailboxes => Event::SharedMailboxes(Ok(self.0.shared_mailboxes().await?)),
+            Command::Identities => Event::Identities(self.0.identities().await?),
             Command::SetAutoReply(reply) => Event::AutoReply(Ok(self.0.set_auto_reply(&reply).await?)),
             Command::Import(folder, files) => {
                 let read = tokio::task::spawn_blocking(move || {

@@ -154,7 +154,7 @@ impl MailWindow {
             .bg(accent.opacity(if open { 0.22 } else { 0.12 }))
             .hover(|card| card.bg(accent.opacity(0.18)))
             .when(!open, |card| {
-                let address = SharedString::from(account.address.clone());
+                let address = SharedString::from(self.main_address(index));
                 card.tooltip(move |window, cx| Tooltip::new(address.clone()).build(window, cx))
             })
             .on_click(cx.listener(|this, _, window, cx| {

@@ -131,7 +131,8 @@ impl MailWindow {
 
     pub(crate) fn account_pane(&self, content: Option<AnyElement>, icon: IconName, cx: &mut Context<Self>) -> Div {
         let index = self.selected.0;
-        let account = &self.accounts[self.owner_of(index)];
+        let owner = self.owner_of(index);
+        let (account, address) = (&self.accounts[owner], self.main_address(owner));
         let theme = cx.theme();
         let muted = theme.muted_foreground;
         let header = h_flex()
@@ -159,7 +160,7 @@ impl MailWindow {
                 v_flex()
                     .min_w_0()
                     .child(div().text_xs().font_semibold().child(account.name.to_uppercase()))
-                    .child(div().text_xs().truncate().text_color(muted).child(account.address.clone())),
+                    .child(div().text_xs().truncate().text_color(muted).child(address)),
             );
         let pane = v_flex().size_full().bg(theme.sidebar).text_sm().child(header);
         match &self.status[index] {

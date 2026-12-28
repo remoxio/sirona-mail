@@ -714,6 +714,10 @@ pub trait MailBackend: Send {
     fn swap_rules(&mut self, _first: &Rule, _second: &Rule) -> impl Future<Output = Result<()>> + Send {
         async { Err(Error::Other("this server keeps no rules in order".into())) }
     }
+    // The addresses to send from that the server keeps, the main one marked default.
+    fn identities(&mut self) -> impl Future<Output = Result<Vec<Identity>>> + Send {
+        async { Ok(Vec::new()) }
+    }
     // Others' mailboxes this sign-in can open that the server can tell; Exchange and Graph tell none.
     fn shared_mailboxes(&mut self) -> impl Future<Output = Result<Vec<SharedMailbox>>> + Send {
         async { Ok(Vec::new()) }

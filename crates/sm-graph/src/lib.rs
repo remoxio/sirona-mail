@@ -12,9 +12,9 @@ use serde::de::DeserializeOwned;
 use serde_json::{Value, json};
 use sm_core::{
     Attendee, AutoReply, Busy, Calendar, CalendarBackend, CalendarEvent, Contact, ContactBackend, Error, Folder,
-    FolderChange, FolderRole, Headers, MailBackend, Mailbox, MessageBody, MessageSummary, NewAttachment, Outgoing,
-    Repeat, Reply, Respond, Result, Rule, ShowAs, Task, TaskList, changed_elsewhere, ics_uid, meeting_link, other,
-    timed,
+    FolderChange, FolderRole, Headers, Identity, MailBackend, Mailbox, MessageBody, MessageSummary, NewAttachment,
+    Outgoing, Repeat, Reply, Respond, Result, Rule, ShowAs, Task, TaskList, changed_elsewhere, ics_uid, meeting_link,
+    other, timed,
 };
 
 pub const GRAPH: &str = "https://graph.microsoft.com/v1.0";
@@ -1467,6 +1467,11 @@ impl MailBackend for GraphBackend {
         .map(drop)
     }
 
+    async fn identities(&mut self) -> Result<Vec<Identity>> {
+        let me: Value = self.get(self.url(&["me"], &[("$select", "displayName,mail")])?, None).await?;
+        Ok(main_address(&me))
+    }
+
     async fn auto_reply(&mut self) -> Result<AutoReply> {
         let url = self.url(&["me", "mailboxSettings", "automaticRepliesSetting"], &[])?;
         Ok(auto_reply(&self.get(url, None).await?))
@@ -1833,6 +1838,13 @@ impl ContactBackend for GraphBackend {
 }
 
 // Outlook keeps no subject; one text goes to both inside and outside senders.
+// The mailbox's own address (Exchange's primary SMTP address), which the sign-in name may not be.
+fn main_address(me: &Value) -> Vec<Identity> {
+    let Some(mail) = me["mail"].as_str().filter(|mail| mail.contains('@')) else { return Vec::new() };
+    let name = me["displayName"].as_str().unwrap_or_default().to_string();
+    vec![Identity { address: mail.to_string(), name, signature: String::new(), default: true }]
+}
+
 fn auto_reply(found: &Value) -> AutoReply {
     let time = |key: &str| {
         let at = found[key]["dateTime"].as_str()?;
@@ -1886,6 +1898,16 @@ fn replies_setting(reply: &AutoReply) -> Value {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn the_main_address_comes_from_mail() {
+        let found = main_address(&json!({ "displayName": "Ada Weber", "mail": "ada.weber@example.com" }));
+        assert_eq!(
+            (found[0].address.as_str(), found[0].name.as_str(), found[0].default),
+            ("ada.weber@example.com", "Ada Weber", true)
+        );
+        assert!(main_address(&json!({ "mail": null })).is_empty());
+    }
 
     #[test]
     fn a_shared_mailbox_goes_through_users() {

@@ -752,6 +752,13 @@ impl MailWindow {
     }
 
     // Nothing on: off the rail.
+    // What the server calls the mailbox's own address, else the one it was added with.
+    pub(crate) fn main_address(&self, index: usize) -> String {
+        let main = self.identities.get(&index).and_then(|found| found.iter().find(|identity| identity.default));
+        main.map(|identity| identity.address.clone())
+            .unwrap_or_else(|| self.accounts.get(index).map(|account| account.address.clone()).unwrap_or_default())
+    }
+
     pub(crate) fn config_of(&self, index: usize) -> Option<&AccountConfig> {
         let address = &self.accounts.get(index)?.address;
         self.configs.iter().find(|config| &config.address == address)
