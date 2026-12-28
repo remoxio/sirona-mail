@@ -490,7 +490,7 @@ fn every_function_against_a_live_server() {
         let mut backend = ews(&live.user, &live.pass);
         mail(&mut report, "EWS", &mut backend, &live.user).await;
         calendar(&mut report, "EWS", &mut backend, &live.user, &live.peer).await;
-        contacts(&mut report, "EWS", &mut backend, false).await;
+        contacts(&mut report, "EWS", &mut backend, true).await;
 
         // The peer's mailbox through the user's sign-in: needs store owner and send-as on it.
         let mut shared = EwsBackend::new(EwsSettings {
@@ -535,8 +535,12 @@ fn every_function_against_a_live_server() {
             answer(&mut report, "EWS peer", &mut peer, &mut peer_cal, &live.peer, &title).await;
         }
     });
-    // grommunio keeps another's automatic replies to them alone.
-    let expected = |step: &str| step.starts_with("EWS shared auto reply");
+    // grommunio keeps another's automatic replies to them alone, and has no contact groups over EWS.
+    let expected = |step: &str| {
+        step.starts_with("EWS shared auto reply")
+            || step.starts_with("EWS create group")
+            || step.starts_with("EWS group")
+    };
     let failed: Vec<_> = report
         .0
         .iter()

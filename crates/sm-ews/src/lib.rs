@@ -667,6 +667,25 @@ fn entries(values: &[String], keys: &[&str]) -> String {
     pairs.map(|(key, value)| format!(r#"<t:Entry Key="{key}">{}</t:Entry>"#, escape(value))).collect()
 }
 
+// A contact group: Exchange's distribution list of one-off addresses.
+fn members_xml(members: &[Mailbox]) -> String {
+    let member = |mailbox: &Mailbox| {
+        format!(
+            "<t:Member><t:Mailbox><t:Name>{}</t:Name><t:EmailAddress>{}</t:EmailAddress><t:RoutingType>SMTP</t:RoutingType></t:Mailbox></t:Member>",
+            escape(&mailbox.name),
+            escape(&mailbox.address)
+        )
+    };
+    format!("<t:Members>{}</t:Members>", members.iter().map(member).collect::<String>())
+}
+
+fn group(item: Node) -> Option<Contact> {
+    let (id, version) = item_id(item)?;
+    let members = path(item, &["Members"]).into_iter().flat_map(elements);
+    let members = members.filter_map(|member| child(member, "Mailbox").and_then(mailbox)).collect();
+    Some(Contact { id, version, name: text(item, "DisplayName"), members, ..Contact::default() })
+}
+
 fn new_contact(contact: &Contact) -> String {
     let name = escape(&contact.name);
     let company = match contact.organization.trim() {
@@ -1504,11 +1523,11 @@ impl ContactBackend for EwsBackend {
         );
         let text = self.call("FindItem", &body).await?;
         let doc = parse(&text)?;
-        let ids: Vec<String> = listed(&doc)
-            .filter(|node| node.tag_name().name() == "Contact")
-            .filter_map(item_id)
-            .map(|(id, _)| item(&id, ""))
-            .collect();
+        let of = |kind: &str| -> Vec<String> {
+            let found = listed(&doc).filter(|node| node.tag_name().name() == kind).filter_map(item_id);
+            found.map(|(id, _)| item(&id, "")).collect()
+        };
+        let (ids, groups) = (of("Contact"), of("DistributionList"));
         // Their addresses and phones only in GetItem's whole items: FindItem, and grommunio's named fields, leave them out.
         let mut contacts = Vec::new();
         for batch in ids.chunks(100) {
@@ -1520,13 +1539,54 @@ impl ContactBackend for EwsBackend {
             let doc = parse(&text)?;
             contacts.extend(doc.descendants().filter(|node| node.tag_name().name() == "Contact").filter_map(contact));
         }
+        for batch in groups.chunks(100) {
+            let body = format!(
+                "<m:GetItem><m:ItemShape>{}</m:ItemShape><m:ItemIds>{}</m:ItemIds></m:GetItem>",
+                shape("IdOnly", &["contacts:DisplayName", "distributionlist:Members"]),
+                batch.concat()
+            );
+            let text = self.call("GetItem", &body).await?;
+            let doc = parse(&text)?;
+            contacts.extend(found(&doc, "DistributionList").filter_map(group));
+        }
         contacts.sort_by_key(|contact| contact.name.to_lowercase());
         Ok(contacts)
     }
 
     async fn save_contact(&mut self, before: Option<&Contact>, contact: &Contact) -> Result<()> {
-        if !contact.members.is_empty() {
-            return Err(other(sm_core::t!("contacts.group.unsupported")));
+        if !contact.members.is_empty() || before.is_some_and(|before| !before.members.is_empty()) {
+            let name = format!("<t:DisplayName>{}</t:DisplayName>", escape(&contact.name));
+            let Some(before) = before.filter(|before| !before.id.is_empty()) else {
+                let made = format!("<t:DistributionList>{name}{}</t:DistributionList>", members_xml(&contact.members));
+                // grommunio has no distribution lists over EWS.
+                return self.create("", &self.distinguished("contacts"), &made).await.map(drop).map_err(|error| {
+                    match error {
+                        Error::Other(reason) if reason.contains("E-3045") => {
+                            other(sm_core::t!("contacts.group.unsupported"))
+                        }
+                        error => error,
+                    }
+                });
+            };
+            let mut sets = String::new();
+            if before.name != contact.name {
+                sets.push_str(&set_field("contacts:DisplayName", "DistributionList", &name));
+            }
+            if before.members != contact.members {
+                sets.push_str(&set_field(
+                    "distributionlist:Members",
+                    "DistributionList",
+                    &members_xml(&contact.members),
+                ));
+            }
+            if sets.is_empty() {
+                return Ok(());
+            }
+            let body = format!(
+                r#"<m:UpdateItem ConflictResolution="AlwaysOverwrite">{}</m:UpdateItem>"#,
+                update(&item(&before.id, &before.version), &sets)
+            );
+            return self.call("UpdateItem", &body).await.map(drop);
         }
         if contact.emails.len() > EMAIL_KEYS.len() || contact.phones.len() > PHONE_KEYS.len() {
             return Err(other(sm_core::t!("contacts.exchange.too_many")));
@@ -1756,6 +1816,17 @@ milk &amp; bread
         let other = clean_goid("abc@example.com");
         assert_eq!(&other[36..40], &28u32.to_le_bytes());
         assert!(other.ends_with(b"vCal-Uid\x01\0\0\0abc@example.com\0"));
+    }
+
+    #[test]
+    fn reads_and_writes_a_contact_group() {
+        let xml = r#"<DistributionList><ItemId Id="g1" ChangeKey="k"/><DisplayName>Team</DisplayName><Members><Member><Mailbox><Name>Ann</Name><EmailAddress>ann@x.com</EmailAddress></Mailbox></Member><Member><Mailbox><EmailAddress>bob@y.com</EmailAddress></Mailbox></Member></Members></DistributionList>"#;
+        let doc = Document::parse(xml).unwrap();
+        let team = group(doc.root_element()).unwrap();
+        assert_eq!((team.id.as_str(), team.name.as_str(), team.members.len()), ("g1", "Team", 2));
+        assert_eq!(team.members[1], Mailbox { name: String::new(), address: "bob@y.com".into() });
+        let written = members_xml(&team.members);
+        assert!(written.contains("<t:Name>Ann</t:Name><t:EmailAddress>ann@x.com</t:EmailAddress>"), "{written}");
     }
 
     #[test]
