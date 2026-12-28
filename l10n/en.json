@@ -2766,12 +2766,8 @@
     "message": "the folder"
   },
   "mail.group.last_week": {
-    "description": "Mail list date group",
-    "message": "Last 7 days"
-  },
-  "mail.group.older": {
-    "description": "Mail list date group",
-    "message": "Older"
+    "description": "Mail list heading",
+    "message": "Last week"
   },
   "mail.group.today": {
     "description": "Mail list date group",
@@ -4656,5 +4652,17 @@
   "ai.translate.nothing": {
     "description": "Notification",
     "message": "This mail has no text to translate."
+  },
+  "mail.group.this_week": {
+    "description": "Mail list heading: earlier this week",
+    "message": "This week"
+  },
+  "mail.group.this_month": {
+    "description": "Mail list heading: earlier this month",
+    "message": "This month"
+  },
+  "mail.group.last_month": {
+    "description": "Mail list heading",
+    "message": "Last month"
   }
 }

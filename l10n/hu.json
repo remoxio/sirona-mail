@@ -2082,10 +2082,7 @@
     "message": "a mappa"
   },
   "mail.group.last_week": {
-    "message": "Elmúlt 7 nap"
-  },
-  "mail.group.older": {
-    "message": "Régebbi"
+    "message": "Múlt hét"
   },
   "mail.group.today": {
     "message": "Ma"
@@ -3499,5 +3496,14 @@
   },
   "ai.translate.nothing": {
     "message": "Ebben a levélben nincs fordítható szöveg."
+  },
+  "mail.group.this_week": {
+    "message": "Ezen a héten"
+  },
+  "mail.group.this_month": {
+    "message": "Ebben a hónapban"
+  },
+  "mail.group.last_month": {
+    "message": "Múlt hónap"
   }
 }

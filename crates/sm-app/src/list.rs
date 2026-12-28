@@ -270,7 +270,7 @@ impl MailWindow {
             .map(|(message, motion)| {
                 let newest = thread(message).map_or(message.date, |members| members[0].date);
                 let group = match self.settings.sort {
-                    Sort::Date => SharedString::from(group_label(dates::group_and_time(newest, now).0)),
+                    Sort::Date => SharedString::from(dates::group_and_time(newest, now).0),
                     Sort::From => message.from.clone().into(),
                     Sort::Subject => sm_core::topic(&message.subject).to_string().into(),
                 };
@@ -401,7 +401,7 @@ impl MailWindow {
         let group = |message: &MessageSummary| dates::group_and_time(message.date, now).0;
         let mut list = v_flex();
         for rows in rows.chunk_by(|a, b| group(a.2) == group(b.2)) {
-            let name = SharedString::from(group_label(group(rows[0].2)));
+            let name = SharedString::from(group(rows[0].2));
             list = list.child(self.group_heading(name.clone(), cx));
             if self.folded_groups.contains(&name) {
                 continue;
@@ -753,17 +753,6 @@ impl MailWindow {
                 .any(|contact| contact.emails.iter().any(|email| email.eq_ignore_ascii_case(&sender.address)))
         });
         (self.offers(account, View::People) && !known && !sender.address.is_empty()).then_some(sender)
-    }
-}
-
-// `dates::group_and_time` names its groups in English.
-fn group_label(group: &str) -> String {
-    match group {
-        "Today" => sm_core::t!("mail.group.today"),
-        "Yesterday" => sm_core::t!("mail.group.yesterday"),
-        "Last 7 days" => sm_core::t!("mail.group.last_week"),
-        "Older" => sm_core::t!("mail.group.older"),
-        other => other.to_string(),
     }
 }
 

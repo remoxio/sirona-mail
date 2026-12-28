@@ -24,14 +24,35 @@ pub fn at(at: chrono::NaiveDateTime, pattern: &str) -> String {
     chrono::Utc.from_utc_datetime(&at).format_localized(pattern, locale()).to_string()
 }
 
-pub fn group_and_time(timestamp: i64, now: DateTime<Local>) -> (&'static str, String) {
-    let Some(date) = Local.timestamp_opt(timestamp, 0).single() else { return ("Older", String::new()) };
-    match (now.date_naive() - date.date_naive()).num_days() {
-        ..=0 => ("Today", date.format("%H:%M").to_string()),
-        1 => ("Yesterday", at(date.naive_local(), &crate::t!("dates.weekday_time"))),
-        2..=6 => ("Last 7 days", at(date.naive_local(), &crate::t!("dates.weekday_time"))),
-        _ => ("Older", date.format("%Y-%m-%d").to_string()),
-    }
+// The mail list's heading, as Outlook's (today, yesterday, this and last week and month, the year's months,
+// then years), and the time shown on the row.
+pub fn group_and_time(timestamp: i64, now: DateTime<Local>) -> (String, String) {
+    let Some(date) = Local.timestamp_opt(timestamp, 0).single() else { return (String::new(), String::new()) };
+    let (day, today) = (date.date_naive(), now.date_naive());
+    let this_week = week_start(today);
+    let this_month = today.with_day(1).unwrap_or(today);
+    let group = match (today - day).num_days() {
+        ..=0 => crate::t!("mail.group.today"),
+        1 => crate::t!("mail.group.yesterday"),
+        _ if day >= this_week => crate::t!("mail.group.this_week"),
+        _ if day >= this_week - Days::new(7) => crate::t!("mail.group.last_week"),
+        _ if day >= this_month => crate::t!("mail.group.this_month"),
+        _ if day >= this_month - Months::new(1) => crate::t!("mail.group.last_month"),
+        _ if day.year() == today.year() => capitalized(&self::day(day, "%B")),
+        _ => day.year().to_string(),
+    };
+    let time = match (today - day).num_days() {
+        ..=0 => date.format("%H:%M").to_string(),
+        1..=6 => at(date.naive_local(), &crate::t!("dates.weekday_time")),
+        _ => date.format("%Y-%m-%d").to_string(),
+    };
+    (group, time)
+}
+
+// Hungarian month names are written small.
+fn capitalized(text: &str) -> String {
+    let mut letters = text.chars();
+    letters.next().map(|first| first.to_uppercase().chain(letters).collect()).unwrap_or_default()
 }
 
 // Days after Monday the week starts; set once from the settings.
@@ -414,10 +435,19 @@ mod tests {
     fn groups_by_calendar_day() {
         let now = Local.with_ymd_and_hms(2026, 11, 26, 9, 30, 0).unwrap();
         let at = |d, h, m| Local.with_ymd_and_hms(2026, 11, d, h, m, 0).unwrap().timestamp();
-        assert_eq!(group_and_time(at(26, 0, 5), now), ("Today", "00:05".into()));
-        assert_eq!(group_and_time(at(25, 23, 59), now), ("Yesterday", "Wed 23:59".into()));
-        assert_eq!(group_and_time(at(20, 8, 0), now), ("Last 7 days", "Fri 08:00".into()));
-        assert_eq!(group_and_time(at(19, 8, 0), now), ("Older", "2026-11-19".into()));
+        let group = |timestamp| group_and_time(timestamp, now).0;
+        assert_eq!(group_and_time(at(26, 0, 5), now), ("Today".into(), "00:05".into()));
+        assert_eq!(group_and_time(at(25, 23, 59), now), ("Yesterday".into(), "Wed 23:59".into()));
+        // Thursday 26th: the week began on Monday 23rd.
+        assert_eq!(group(at(23, 8, 0)), "This week");
+        assert_eq!(group_and_time(at(20, 8, 0), now), ("Last week".into(), "Fri 08:00".into()));
+        assert_eq!(group(at(16, 8, 0)), "Last week");
+        assert_eq!(group_and_time(at(15, 8, 0), now), ("This month".into(), "2026-11-15".into()));
+        let month = |m, d| Local.with_ymd_and_hms(2026, m, d, 8, 0, 0).unwrap().timestamp();
+        assert_eq!(group(month(10, 1)), "Last month");
+        assert_eq!(group(month(9, 30)), "September");
+        assert_eq!(group(Local.with_ymd_and_hms(2024, 5, 1, 8, 0, 0).unwrap().timestamp()), "2024");
+        assert_eq!(capitalized("október"), "Október");
     }
 
     #[test]
