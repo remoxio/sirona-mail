@@ -255,7 +255,7 @@ impl MailWindow {
             Command::ReadUnread => self.toggle_read(cx),
             Command::Flag => self.flag(cx),
             Command::Summarize => self.ai_on_mail(Task::Summarize, window, cx),
-            Command::Translate => self.ai_on_mail(Task::Translate, window, cx),
+            Command::Translate => self.translate_mail(None, window, cx),
             Command::Quit => {
                 if self.may_quit(window, cx) {
                     cx.quit();

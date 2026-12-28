@@ -542,9 +542,6 @@
   "ai.summary": {
     "message": "Összefoglaló"
   },
-  "ai.translation": {
-    "message": "Fordítás"
-  },
   "app.no_tabs": {
     "message": "Egyik fióknak sincs bekapcsolt modulja. Kapcsold be őket a Fiókok ablakban, a fogaskerék menüjében."
   },
@@ -3478,5 +3475,29 @@
   },
   "settings.ai.models_failed": {
     "message": "A szolgáltatás nem adott modell-listát: {reason}"
+  },
+  "ai.translate.asking": {
+    "message": "Fordítás ide: {to}…"
+  },
+  "ai.translate.done": {
+    "message": "Lefordítva: {from} → {to}"
+  },
+  "ai.translate.into": {
+    "message": "Fordítás ide: {to}"
+  },
+  "ai.translate.language": {
+    "message": "Fordítás erre a nyelvre"
+  },
+  "ai.translate.original": {
+    "message": "Eredeti mutatása"
+  },
+  "ai.translate.show": {
+    "message": "Fordítás mutatása"
+  },
+  "ai.translate.check": {
+    "message": "A fordítást a(z) {model} készítette, ami tévedhet; a fontos részeket ellenőrizd."
+  },
+  "ai.translate.nothing": {
+    "message": "Ebben a levélben nincs fordítható szöveg."
   }
 }

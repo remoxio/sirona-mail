@@ -33,6 +33,7 @@ pub mod search;
 pub mod snooze;
 pub mod templates;
 pub mod tnef;
+pub mod translate;
 pub mod wide_search;
 pub mod zoom;
 

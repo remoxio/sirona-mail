@@ -15,11 +15,19 @@ pub struct AiSettings {
     pub model: String,
     // Each request shown before it goes.
     pub review: bool,
+    // The language mail is translated into, in English; empty for the app's.
+    pub translate_to: String,
 }
 
 impl Default for AiSettings {
     fn default() -> Self {
-        Self { enabled: false, endpoint: "http://localhost:11434/v1".into(), model: String::new(), review: true }
+        Self {
+            enabled: false,
+            endpoint: "http://localhost:11434/v1".into(),
+            model: String::new(),
+            review: true,
+            translate_to: String::new(),
+        }
     }
 }
 
@@ -88,7 +96,6 @@ pub fn allowed(endpoint: &str) -> bool {
 #[derive(Clone, Debug, PartialEq)]
 pub enum Task {
     Summarize,
-    Translate,
     // How to change the selected passage.
     Rewrite(String),
     // The writer's notes for a new text.
@@ -122,13 +129,6 @@ pub fn request(task: &Task, text: &str, language: &str) -> Request {
             format!(
                 "You summarise an e-mail for the person who received it. In a few short lines, say what it is about \
                  and anything they are asked to do, with dates. Plain text, no preamble. Write in {language}."
-            ),
-            text.to_string(),
-        ),
-        Task::Translate => (
-            format!(
-                "Translate the e-mail into {language}. Keep its paragraphs and line breaks. \
-                 Give only the translation."
             ),
             text.to_string(),
         ),

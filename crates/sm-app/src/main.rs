@@ -171,6 +171,7 @@ struct MailWindow {
     folded_groups: HashSet<SharedString>,
     bodies: HashMap<(usize, String, String), MessageBody>,
     ai_note: Option<ai::AiNote>,
+    translations: std::collections::HashMap<html_view::BodyKey, ai::Translation>,
     wanted: HashMap<attachments_view::AttachmentKey, attachments_view::Want>,
     // Attachments on disk, ready to be dragged out.
     fetched: HashMap<attachments_view::AttachmentKey, std::path::PathBuf>,
@@ -610,6 +611,7 @@ impl MailWindow {
             folded_groups: HashSet::new(),
             bodies: HashMap::new(),
             ai_note: None,
+            translations: Default::default(),
             wanted: HashMap::new(),
             fetched: HashMap::new(),
             html: html_view::HtmlState::default(),

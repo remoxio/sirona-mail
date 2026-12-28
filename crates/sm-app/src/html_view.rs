@@ -30,6 +30,8 @@ pub struct Spec {
     dark: bool,
     remote: bool,
     zoom: u32,
+    // The language shown in, when translated.
+    translated: Option<String>,
 }
 
 pub struct HtmlPage {
@@ -127,6 +129,10 @@ pub trait HtmlHost: Sized + 'static {
     fn page_shown(&mut self, cx: &mut Context<Self>);
     fn always_pictures(&mut self, sender: String, window: &mut Window, cx: &mut Context<Self>);
     fn set_zoom(&mut self, zoom: u32, cx: &mut Context<Self>);
+    // The language, HTML and text a body is shown translated in.
+    fn translated(&self, _key: &BodyKey) -> Option<(String, Option<String>, String)> {
+        None
+    }
 
     fn scroll_to_top(&self) {
         self.html().target.set(None);
@@ -218,12 +224,19 @@ pub trait HtmlHost: Sized + 'static {
             scale: window.scale_factor(),
             dark: cx.theme().is_dark() && !self.settings().light_mail,
             zoom: self.settings().mail_zoom,
+            translated: None,
         };
+        let translated = self.translated(&spec.key);
+        let spec = Spec { translated: translated.as_ref().map(|(to, _, _)| to.clone()), ..spec };
         if self.html().wanted.as_ref() == Some(&spec) {
             return;
         }
         let Some(body) = self.body(&spec.key) else { return };
-        let html = body.html.clone().unwrap_or_else(|| {
+        let (html, text) = match translated {
+            Some((_, html, text)) => (html, text),
+            None => (body.html.clone(), body.text.clone()),
+        };
+        let html = html.unwrap_or_else(|| {
             let theme = cx.theme();
             let css = |color: Hsla| {
                 format!("hsla({}, {}%, {}%, {})", color.h * 360., color.s * 100., color.l * 100., color.a)
@@ -232,7 +245,7 @@ pub trait HtmlHost: Sized + 'static {
                 true => (css(black()), css(white())),
                 false => (css(theme.foreground), css(theme.background)),
             };
-            sm_html::plain(&body.text, &theme.font_family, &color, &background)
+            sm_html::plain(&text, &theme.font_family, &color, &background)
         });
         self.html_mut().wanted = Some(spec.clone());
         let resizing = self.html().page.as_ref().is_some_and(|page| page.spec.key == spec.key);
@@ -574,6 +587,10 @@ impl HtmlHost for MailWindow {
 
     fn always_pictures(&mut self, sender: String, window: &mut Window, cx: &mut Context<Self>) {
         self.change_settings(window, cx, |settings| settings.picture_senders.push(sender));
+    }
+
+    fn translated(&self, key: &BodyKey) -> Option<(String, Option<String>, String)> {
+        self.translation_shown(key)
     }
 
     fn set_zoom(&mut self, zoom: u32, cx: &mut Context<Self>) {

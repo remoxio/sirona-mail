@@ -525,11 +525,11 @@ pub fn link_target(typed: &str) -> Option<String> {
     }
 }
 
-fn escape(text: &str) -> String {
+pub(crate) fn escape(text: &str) -> String {
     text.replace('&', "&amp;").replace('<', "&lt;").replace('>', "&gt;").replace('"', "&quot;")
 }
 
-fn unescape(text: &str) -> String {
+pub(crate) fn unescape(text: &str) -> String {
     let named = [("&lt;", "<"), ("&gt;", ">"), ("&quot;", "\""), ("&apos;", "'"), ("&nbsp;", "\u{a0}")];
     let text = named.iter().fold(text.to_string(), |text, (from, to)| text.replace(from, to));
     // Numbered ones (&#39;, &#x2019;), then &amp; last so that "&amp;lt;" stays "&lt;".

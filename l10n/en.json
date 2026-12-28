@@ -723,10 +723,6 @@
     "description": "Heading over the mail",
     "message": "Summary"
   },
-  "ai.translation": {
-    "description": "Heading over the mail",
-    "message": "Translation"
-  },
   "app.no_tabs": {
     "description": "Main window",
     "message": "No account has a module turned on. Turn them on in Accounts, on the cog's menu."
@@ -4628,5 +4624,37 @@
   "settings.ai.models_failed": {
     "description": "Under the model field when the service listed none",
     "message": "The service gave no model list: {reason}"
+  },
+  "ai.translate.asking": {
+    "description": "Translation banner while the model works",
+    "message": "Translating into {to}…"
+  },
+  "ai.translate.done": {
+    "description": "Translation banner; languages in their own names",
+    "message": "Translated: {from} → {to}"
+  },
+  "ai.translate.into": {
+    "description": "Translation banner when the source language is unknown or it failed",
+    "message": "Translation into {to}"
+  },
+  "ai.translate.language": {
+    "description": "Tooltip of the target language list",
+    "message": "Translate into"
+  },
+  "ai.translate.original": {
+    "description": "Link button",
+    "message": "Show original"
+  },
+  "ai.translate.show": {
+    "description": "Link button",
+    "message": "Show translation"
+  },
+  "ai.translate.check": {
+    "description": "Under the translation banner",
+    "message": "Translated by {model}, which can make mistakes; check what matters."
+  },
+  "ai.translate.nothing": {
+    "description": "Notification",
+    "message": "This mail has no text to translate."
   }
 }
