@@ -552,7 +552,7 @@
     "message": "Kilépés"
   },
   "app.samples.banner": {
-    "message": "Mintafiókok. A sajátodat a fióklapok utáni + gombbal adhatod hozzá."
+    "message": "Mintafiókok. A sajátjaidat a sáv tetején lévő fióklistából adhatod hozzá."
   },
   "app.samples.failed": {
     "message": "Mintafiókok: {reason}"
@@ -1928,6 +1928,9 @@
   "invitation.you_answered": {
     "message": "{answer, select, accepted {Elfogadtad.} tentative {Feltételesen elfogadtad.} declined {Elutasítottad.} other {Válaszoltál.}}"
   },
+  "keys.accounts": {
+    "message": "Váltás az adott helyen álló fiókra"
+  },
   "keys.archive": {
     "message": "A kijelölt levelek archiválása"
   },
@@ -1972,6 +1975,9 @@
   },
   "keys.step": {
     "message": "Naptár vissza és előre"
+  },
+  "keys.switcher": {
+    "message": "Fiókok listája; nyilak és Enter a választás, Esc a bezárás"
   },
   "keys.tabs": {
     "message": "Következő levélfül (Shift: előző)"
@@ -2432,6 +2438,9 @@
   "profile.working": {
     "message": "Folyamatban…"
   },
+  "rail.accounts": {
+    "message": "Fiókok"
+  },
   "rail.add_account": {
     "message": "Fiók hozzáadása"
   },
@@ -2452,6 +2461,21 @@
   },
   "rail.menu.shortcuts": {
     "message": "Billentyűparancsok"
+  },
+  "rail.narrow": {
+    "message": "Csak ikonok"
+  },
+  "rail.settings": {
+    "message": "Beállítások"
+  },
+  "rail.switcher_keys": {
+    "message": "{key}1…9 váltás · {key}0 megnyitás"
+  },
+  "rail.unread": {
+    "message": "{count} olvasatlan"
+  },
+  "rail.wide": {
+    "message": "Nevek mutatása az ikonok mellett"
   },
   "reading.add_contact": {
     "message": "Hozzáadás a névjegyekhez"

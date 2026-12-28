@@ -171,6 +171,8 @@ pub struct Settings {
     pub command_bar: CommandBar,
     // Only the ribbon's tabs; a tab click shows it until a click elsewhere.
     pub ribbon_collapsed: bool,
+    // The module rail with names beside the icons.
+    pub rail_wide: bool,
     // Toolbar icons in px, KDE's; the icon theme's when none.
     pub toolbar_icons: Option<u32>,
     // Its hours shown beside the local ones in the calendar.
@@ -212,6 +214,7 @@ impl Default for Settings {
             toolbar: None,
             command_bar: CommandBar::default(),
             ribbon_collapsed: false,
+            rail_wide: false,
             toolbar_icons: None,
             second_zone: None,
             language: None,

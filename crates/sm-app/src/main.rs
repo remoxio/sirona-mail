@@ -1,3 +1,10 @@
+// Ctrl+digits pick accounts, so modules take Alt+digits (Ctrl on macOS, whose Cmd is the main key).
+macro_rules! module {
+    ($key:literal) => {
+        if cfg!(target_os = "macos") { concat!("ctrl-", $key) } else { concat!("alt-", $key) }
+    };
+}
+
 // GPUI takes `secondary-` only parsed for an OS: Cmd on macOS, Ctrl elsewhere.
 macro_rules! secondary {
     ($key:literal) => {
@@ -78,7 +85,6 @@ use gpui_kit::component::kbd::Kbd;
 use gpui_kit::component::menu::{ContextMenuExt, DropdownMenu, PopupMenu, PopupMenuItem};
 use gpui_kit::component::notification::Notification;
 use gpui_kit::component::scroll::ScrollableElement;
-use gpui_kit::component::tab::{Tab, TabBar};
 use gpui_kit::component::tooltip::Tooltip;
 use gpui_kit::component::{
     ActiveTheme, Disableable, Icon, Selectable, Sizable, StyledExt, Theme, TitleBar, VirtualListScrollHandle,
@@ -251,6 +257,10 @@ struct MailWindow {
     last_read: RefCell<Option<(String, MessageSummary)>>,
     holding: Cell<Option<std::time::Instant>>,
     rail_glide: Rc<glide::Glide>,
+    // The account list's highlighted row while open, its focus, and when a click outside shut it.
+    switcher: Option<usize>,
+    switcher_focus: FocusHandle,
+    switcher_shut: Cell<Option<std::time::Instant>>,
     placed: usize,
     password: Entity<InputState>,
     // The form is shared by all accounts: the account the password was typed for.
@@ -368,9 +378,19 @@ actions!(
         ForwardMail,
         CalendarBack,
         CalendarForward,
-        CalendarToday
+        CalendarToday,
+        AccountSwitcher,
+        SwitcherUp,
+        SwitcherDown,
+        SwitcherPick,
+        SwitcherClose
     ]
 );
+
+// The nth account on the rail, Ctrl+1…9.
+#[derive(Clone, PartialEq, Action)]
+#[action(namespace = sironamail, no_json)]
+pub struct ShowAccount(usize);
 
 #[derive(Clone, PartialEq, Action)]
 #[action(namespace = sironamail, no_json)]
@@ -644,6 +664,9 @@ impl MailWindow {
             last_read: RefCell::default(),
             holding: Cell::default(),
             rail_glide: glide::Glide::new(glide::MARK),
+            switcher: None,
+            switcher_focus: cx.focus_handle(),
+            switcher_shut: Cell::new(None),
             placed: 0,
             password,
             typed_for: 0,
@@ -1296,6 +1319,10 @@ impl Render for MailWindow {
             }))
             .on_action(cx.listener(|this, _: &OpenSettings, window, cx| this.open_settings(window, cx)))
             .on_action(cx.listener(|this, _: &ManageAccounts, window, cx| this.manage_accounts(window, cx)))
+            .on_action(
+                cx.listener(|this, ShowAccount(at): &ShowAccount, window, cx| this.pick_account(*at, window, cx)),
+            )
+            .on_action(cx.listener(|this, _: &AccountSwitcher, window, cx| this.toggle_switcher(window, cx)))
             .on_action(cx.listener(|this, _: &AddAccount, window, cx| this.edit_account(None, window, cx)))
             .on_action(cx.listener(|this, _: &EditRules, window, cx| this.edit_rules(this.selected.0, window, cx)))
             .on_action(cx.listener(|_, _: &AboutApp, window, cx| about_dialog::open(window, cx)))
@@ -1327,57 +1354,50 @@ impl Render for MailWindow {
             })
             .child(
                 // A line under the title bar, wall to wall; the accounts over their modules.
-                v_flex()
-                    .flex_1()
-                    .min_h_0()
-                    .border_t_1()
-                    .border_color(cx.theme().border)
-                    .child(self.account_tabs(cx))
-                    .child(
-                        h_flex().flex_1().min_h_0().child(self.module_rail(cx)).child(
-                            match self.on_rail(self.selected.0) {
-                                false => {
-                                    let text = t!("app.no_tabs");
-                                    placeholder(IconName::CircleUser, text, cx.theme().muted_foreground)
-                                        .into_any_element()
-                                }
-                                true => v_flex()
-                                    .flex_1()
-                                    .min_w_0()
-                                    .h_full()
-                                    .child(self.command_bar(window, cx))
-                                    .children(self.banner.clone().map(|text| {
-                                        div()
-                                            .px_3()
-                                            .py_1p5()
-                                            .text_xs()
-                                            .bg(cx.theme().muted)
-                                            .text_color(cx.theme().muted_foreground)
-                                            .child(text)
-                                    }))
-                                    .child({
-                                        let (count, x, length) = self.entering;
-                                        // Without the 6 px slide a deeper fade reads as a blink.
-                                        let dim = if x == 0. { 0.85 } else { 0.4 };
-                                        let panes = div().relative().size_full().child(self.panes(window, cx));
-                                        let panes = match count == 0 || cx.reduce_motion() {
-                                            true => panes.into_any_element(),
-                                            false => panes
-                                                .with_animation(
-                                                    ("entering", count),
-                                                    glide::animation(length),
-                                                    move |panes, t| {
-                                                        panes.opacity(dim + (1. - dim) * t).left(px(x * (1. - t)))
-                                                    },
-                                                )
-                                                .into_any_element(),
-                                        };
-                                        div().flex_1().min_h_0().overflow_hidden().child(panes)
-                                    })
-                                    .into_any_element(),
-                            },
-                        ),
+                v_flex().flex_1().min_h_0().border_t_1().border_color(cx.theme().border).child(
+                    h_flex().flex_1().min_h_0().child(self.module_rail(cx)).child(
+                        match self.on_rail(self.selected.0) {
+                            false => {
+                                let text = t!("app.no_tabs");
+                                placeholder(IconName::CircleUser, text, cx.theme().muted_foreground).into_any_element()
+                            }
+                            true => v_flex()
+                                .flex_1()
+                                .min_w_0()
+                                .h_full()
+                                .child(self.command_bar(window, cx))
+                                .children(self.banner.clone().map(|text| {
+                                    div()
+                                        .px_3()
+                                        .py_1p5()
+                                        .text_xs()
+                                        .bg(cx.theme().muted)
+                                        .text_color(cx.theme().muted_foreground)
+                                        .child(text)
+                                }))
+                                .child({
+                                    let (count, x, length) = self.entering;
+                                    // Without the 6 px slide a deeper fade reads as a blink.
+                                    let dim = if x == 0. { 0.85 } else { 0.4 };
+                                    let panes = div().relative().size_full().child(self.panes(window, cx));
+                                    let panes = match count == 0 || cx.reduce_motion() {
+                                        true => panes.into_any_element(),
+                                        false => panes
+                                            .with_animation(
+                                                ("entering", count),
+                                                glide::animation(length),
+                                                move |panes, t| {
+                                                    panes.opacity(dim + (1. - dim) * t).left(px(x * (1. - t)))
+                                                },
+                                            )
+                                            .into_any_element(),
+                                    };
+                                    div().flex_1().min_h_0().overflow_hidden().child(panes)
+                                })
+                                .into_any_element(),
+                        },
                     ),
+                ),
             )
     }
 }
@@ -1537,14 +1557,27 @@ fn main() {
             KeyBinding::new(secondary!("c"), html_view::Copy, Some("Message")),
             KeyBinding::new(secondary!("a"), html_view::SelectAll, Some("Message")),
             KeyBinding::new(secondary!("k"), FocusSearch, None),
-            KeyBinding::new(secondary!("1"), ShowMail, None),
-            KeyBinding::new(secondary!("2"), ShowCalendar, None),
-            KeyBinding::new(secondary!("3"), ShowContacts, None),
-            KeyBinding::new(secondary!("4"), menus::Run(sm_core::commands::Command::ShowTasks), None),
-            KeyBinding::new(secondary!("5"), menus::Run(sm_core::commands::Command::ShowNotes), None),
+            KeyBinding::new(module!("1"), ShowMail, None),
+            KeyBinding::new(module!("2"), ShowCalendar, None),
+            KeyBinding::new(module!("3"), ShowContacts, None),
+            KeyBinding::new(module!("4"), menus::Run(sm_core::commands::Command::ShowTasks), None),
+            KeyBinding::new(module!("5"), menus::Run(sm_core::commands::Command::ShowNotes), None),
+            KeyBinding::new(secondary!("1"), ShowAccount(0), None),
+            KeyBinding::new(secondary!("2"), ShowAccount(1), None),
+            KeyBinding::new(secondary!("3"), ShowAccount(2), None),
+            KeyBinding::new(secondary!("4"), ShowAccount(3), None),
+            KeyBinding::new(secondary!("5"), ShowAccount(4), None),
+            KeyBinding::new(secondary!("6"), ShowAccount(5), None),
+            KeyBinding::new(secondary!("7"), ShowAccount(6), None),
+            KeyBinding::new(secondary!("8"), ShowAccount(7), None),
+            KeyBinding::new(secondary!("9"), ShowAccount(8), None),
+            KeyBinding::new(secondary!("0"), AccountSwitcher, None),
+            KeyBinding::new("up", SwitcherUp, Some("AccountSwitcher")),
+            KeyBinding::new("down", SwitcherDown, Some("AccountSwitcher")),
+            KeyBinding::new("enter", SwitcherPick, Some("AccountSwitcher")),
+            KeyBinding::new("escape", SwitcherClose, Some("AccountSwitcher")),
             KeyBinding::new(secondary!("="), menus::Run(sm_core::commands::Command::ZoomIn), None),
             KeyBinding::new(secondary!("-"), menus::Run(sm_core::commands::Command::ZoomOut), None),
-            KeyBinding::new(secondary!("0"), menus::Run(sm_core::commands::Command::ZoomReset), None),
             KeyBinding::new("f9", menus::Run(sm_core::commands::Command::SendReceive), None),
             KeyBinding::new("ctrl-f1", menus::Run(sm_core::commands::Command::CollapseRibbon), None),
             KeyBinding::new(secondary!("r"), ReplyMail, None),

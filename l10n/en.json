@@ -737,7 +737,7 @@
   },
   "app.samples.banner": {
     "description": "Main window",
-    "message": "Sample accounts. Add your own with + after the account tabs."
+    "message": "Sample accounts. Add your own from the account list at the top of the rail."
   },
   "app.samples.failed": {
     "description": "reason: why the accounts could not be read",
@@ -2561,6 +2561,10 @@
     "description": "On an invitation card, after the user's answer",
     "message": "{answer, select, accepted {You accepted.} tentative {You tentatively accepted.} declined {You declined.} other {You answered.}}"
   },
+  "keys.accounts": {
+    "description": "Shortcut list",
+    "message": "Switch to the account in that place"
+  },
   "keys.archive": {
     "description": "Keyboard shortcuts list",
     "message": "Archive the picked mail"
@@ -2620,6 +2624,10 @@
   "keys.step": {
     "description": "Keyboard shortcuts list",
     "message": "Calendar back and forward"
+  },
+  "keys.switcher": {
+    "description": "Shortcut list",
+    "message": "List the accounts; arrows and Enter pick, Esc closes"
   },
   "keys.tabs": {
     "description": "Keyboard shortcuts list",
@@ -3233,6 +3241,10 @@
     "description": "Button while busy",
     "message": "Working…"
   },
+  "rail.accounts": {
+    "description": "Heading of the account list",
+    "message": "Accounts"
+  },
   "rail.add_account": {
     "description": "Side rail button tooltip",
     "message": "Add account"
@@ -3260,6 +3272,26 @@
   "rail.menu.shortcuts": {
     "description": "Keyboard shortcuts list",
     "message": "Keyboard shortcuts"
+  },
+  "rail.narrow": {
+    "description": "Tooltip",
+    "message": "Icons only"
+  },
+  "rail.settings": {
+    "description": "Rail button",
+    "message": "Settings"
+  },
+  "rail.switcher_keys": {
+    "description": "Hint under the account list; key is Ctrl+ or ⌘",
+    "message": "{key}1…9 switch · {key}0 opens"
+  },
+  "rail.unread": {
+    "description": "Under the account's name; count already shortened as 8.8k",
+    "message": "{count} unread"
+  },
+  "rail.wide": {
+    "description": "Tooltip",
+    "message": "Show names beside the icons"
   },
   "reading.add_contact": {
     "description": "Button tooltip: save the sender as a contact",

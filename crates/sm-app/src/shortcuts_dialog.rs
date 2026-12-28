@@ -9,7 +9,7 @@ use sm_core::l10n::tr;
 use sm_core::t;
 
 // "Mod" is Ctrl, or ⌘ on macOS.
-const SHORTCUTS: [(&str, &str); 18] = [
+const SHORTCUTS: [(&str, &str); 20] = [
     ("Mod+N", "keys.new_mail"),
     ("Mod+Enter", "keys.send"),
     ("Mod+R", "keys.reply"),
@@ -21,7 +21,9 @@ const SHORTCUTS: [(&str, &str); 18] = [
     ("Shift+↑ ↓", "keys.select_more"),
     ("Mod+A", "keys.select_all"),
     ("Mod+K", "keys.search"),
-    ("Mod+1 2 3", "keys.views"),
+    ("Mod+1…9", "keys.accounts"),
+    ("Mod+0", "keys.switcher"),
+    (if cfg!(target_os = "macos") { "Ctrl+1 2 3" } else { "Alt+1 2 3" }, "keys.views"),
     ("Ctrl+Tab", "keys.tabs"),
     ("Mod+W", "keys.close_tab"),
     ("Mod+Alt+1…6", "keys.spans"),
