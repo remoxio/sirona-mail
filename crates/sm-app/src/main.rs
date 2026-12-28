@@ -1214,14 +1214,13 @@ impl MailWindow {
         cx: &mut Context<Self>,
     ) {
         let Some(body) = self.bodies.get(&(account, folder.to_string(), message.id.clone())) else { return };
-        let own: Vec<String> = self
-            .senders(account)
-            .into_iter()
-            .filter(|(of, _)| *of == account)
-            .map(|(_, identity)| identity.address)
-            .collect();
-        let draft = respond::draft(respond, folder, message, body, &own);
+        let draft = respond::draft(respond, folder, message, body, &self.own_addresses(account));
         self.compose(Some(draft), window, cx);
+    }
+
+    pub(crate) fn own_addresses(&self, account: usize) -> Vec<String> {
+        let senders = self.senders(account).into_iter().filter(|(of, _)| *of == account);
+        senders.map(|(_, identity)| identity.address).collect()
     }
 
     // Shows in tab 0.

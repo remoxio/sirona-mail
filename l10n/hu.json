@@ -3580,5 +3580,23 @@
   },
   "reading.next": {
     "message": "Következő levél"
+  },
+  "toolbar.block": {
+    "message": "Letiltás"
+  },
+  "toolbar.meeting": {
+    "message": "Értekezlet"
+  },
+  "toolbar.meeting.tip": {
+    "message": "Válasz értekezlettel: a levél minden résztvevője meghívást kap"
+  },
+  "toolbar.categorize": {
+    "message": "Kategorizálás"
+  },
+  "toolbar.print": {
+    "message": "Nyomtatás"
+  },
+  "ribbon.print": {
+    "message": "Nyomtatás"
   }
 }

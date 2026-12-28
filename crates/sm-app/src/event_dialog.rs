@@ -322,6 +322,31 @@ impl MailWindow {
         window: &mut Window,
         cx: &mut Context<Self>,
     ) {
+        self.new_event_like(start, end, all_day, CalendarEvent::default(), window, cx)
+    }
+
+    // A meeting with everyone on the shown mail, named after it, from the next half hour.
+    pub fn reply_with_meeting(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        let Some((folder, message)) = self.shown() else { return };
+        let account = self.selected.0;
+        let Some(body) = self.bodies.get(&(account, folder.clone(), message.id.clone())) else { return };
+        let own = self.own_addresses(account);
+        let draft = sm_core::respond::draft(sm_core::Respond::ReplyAll, &folder, &message, body, &own);
+        let attendees = sm_core::asked(&[], draft.to.into_iter().chain(draft.cc).collect());
+        let start = (chrono::Utc::now().timestamp() / 1800 + 1) * 1800;
+        let base = CalendarEvent { title: message.subject.clone(), attendees, ..CalendarEvent::default() };
+        self.new_event_like(start, None, false, base, window, cx)
+    }
+
+    fn new_event_like(
+        &mut self,
+        start: i64,
+        end: Option<i64>,
+        all_day: bool,
+        base: CalendarEvent,
+        window: &mut Window,
+        cx: &mut Context<Self>,
+    ) {
         let Some(calendars) = self.calendars.get(&self.selected.0) else {
             return window.push_notification(Notification::info(sm_core::t!("event.calendars_loading")), cx);
         };
@@ -334,7 +359,7 @@ impl MailWindow {
         });
         // As Outlook: new timed events remind a quarter of an hour ahead.
         let reminder = (!all_day).then_some(15);
-        let event = CalendarEvent { calendar, start, end, all_day, reminder, ..CalendarEvent::default() };
+        let event = CalendarEvent { calendar, start, end, all_day, reminder, ..base };
         self.edit_event(None, event, false, window, cx);
     }
 

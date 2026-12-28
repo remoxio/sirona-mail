@@ -397,9 +397,21 @@ impl MailWindow {
             )
             .into_any_element(),
             self.act_button(report, Act::Junk, cx).into_any_element(),
+            look.button(Button::new("block"), IconName::Ban, t("toolbar.block"))
+                .tooltip(t("mail.menu.block_sender"))
+                .disabled(self.shown().is_none())
+                .on_click(cx.listener(|this, _, window, cx| {
+                    if let Some((folder, message)) = this.shown() {
+                        this.block_sender(&folder, &message, window, cx)
+                    }
+                }))
+                .into_any_element(),
         ];
-        let mut sort =
-            vec![self.move_button(look, cx).into_any_element(), self.snooze_button(look, cx).into_any_element()];
+        let mut sort = vec![
+            self.move_button(look, cx).into_any_element(),
+            self.snooze_button(look, cx).into_any_element(),
+            self.command_button(Command::Rules, look, cx),
+        ];
         if self.labels() {
             sort.push(self.label_button(look, cx).into_any_element());
         }
@@ -410,8 +422,13 @@ impl MailWindow {
             respond("reply", IconName::Reply, "toolbar.reply", Respond::Reply),
             respond("reply-all", IconName::ReplyAll, "toolbar.reply_all", Respond::ReplyAll),
             respond("forward", IconName::Forward, "toolbar.forward_mail", Respond::Forward),
+            look.button(Button::new("meeting"), IconName::CalendarPlus, t("toolbar.meeting"))
+                .tooltip(t("toolbar.meeting.tip"))
+                .disabled(!self.shown_body())
+                .on_click(cx.listener(|this, _, window, cx| this.reply_with_meeting(window, cx)))
+                .into_any_element(),
         ];
-        let tags = [
+        let mut tags = vec![
             look.button(Button::new("read"), IconName::MailOpen, t("toolbar.read_unread"))
                 .disabled(self.shown().is_none())
                 .on_click(cx.listener(|this, _, _, cx| this.toggle_read(cx)))
@@ -422,12 +439,24 @@ impl MailWindow {
                 .on_click(cx.listener(|this, _, _, cx| this.flag(cx)))
                 .into_any_element(),
         ];
+        if !self.labels() {
+            tags.push(self.categorize_button(look, cx));
+        }
+        let print = look
+            .button(Button::new("print"), IconName::Printer, t("toolbar.print"))
+            .disabled(!self.shown_body())
+            .on_click(cx.listener(|this, _, window, cx| {
+                if let Some((folder, message)) = this.shown() {
+                    this.print_message(&folder, &message, window, cx)
+                }
+            }));
         let mut groups = vec![
             group(t("ribbon.new"), [new.into_any_element()]),
             group(t("ribbon.delete"), delete),
             group(t("ribbon.move"), sort),
             group(t("ribbon.respond"), respond),
             group(t("ribbon.tags"), tags),
+            group(t("ribbon.print"), [print.into_any_element()]),
         ];
         if self.settings.ai.ready() {
             let ai = [Command::Summarize, Command::Translate].map(|command| self.command_button(command, look, cx));
@@ -446,6 +475,39 @@ impl MailWindow {
             groups.push(group(t("ribbon.reading"), [button.into_any_element()]));
         }
         groups
+    }
+
+    fn shown_body(&self) -> bool {
+        self.shown().is_some_and(|(folder, message)| self.bodies.contains_key(&(self.selected.0, folder, message.id)))
+    }
+
+    // Categories to put on the picked mail or take off it.
+    fn categorize_button(&self, look: Look, cx: &mut Context<Self>) -> AnyElement {
+        let targets = self.targets();
+        let names = self.known_categories();
+        let on: Vec<String> = match &targets {
+            Some((folder, ids)) => names
+                .iter()
+                .filter(|name| ids.iter().all(|id| self.known(folder, id).is_some_and(|m| m.categories.contains(name))))
+                .cloned()
+                .collect(),
+            None => Vec::new(),
+        };
+        let mail = cx.weak_entity();
+        look.button(Button::new("categorize"), IconName::Tag, sm_core::t!("toolbar.categorize"))
+            .disabled(targets.is_none())
+            .dropdown_caret(true)
+            .dropdown_menu(move |menu, _, _| {
+                names.iter().fold(menu, |menu, name| {
+                    let (mail, name, targets) = (mail.clone(), name.clone(), targets.clone());
+                    let item = PopupMenuItem::new(name.clone()).checked(on.contains(&name));
+                    menu.item(item.on_click(move |_, _, cx| {
+                        let Some((folder, ids)) = targets.clone() else { return };
+                        let _ = mail.update(cx, |this, cx| this.categorize(folder, ids, name.clone(), cx));
+                    }))
+                })
+            })
+            .into_any_element()
     }
 
     // Mail's View tab, as Outlook on the web's.

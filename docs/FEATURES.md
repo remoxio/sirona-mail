@@ -178,7 +178,7 @@ Worth taking from OWA's ribbon, reading pane and settings, in the order they are
 | Reading pane at the bottom, the list in columns (From, Subject, Received) | Done | — |
 | Reading pane off: the list fills the window; an opened mail fills it with Close and previous/next | Done | — |
 | Pop-out only: mail opens in its own window | Done (a double click opens the window; a single click selects) | — |
-| Mail Home: Block sender, Report phishing, Reply with meeting, Rules, Categorise, Print | — | P2 |
+| Mail Home: Block sender, Reply with meeting, Rules, Categorise, Print | Done (Report phishing left out: no provider takes the report) | — |
 | Calendar: Day ▾ (1 to 7 days), Print; View tab: Time scale, Calendar settings; settings for time scale and week numbers | — | P2 |
 | Contacts Home: Edit, Delete, Email, Share as vCard, Favourites; View tab: People settings, Density, Sync | — | P2 |
 | People settings: show names first name first or last name first | — | P3 |
