@@ -256,6 +256,27 @@ async fn calendar<B: CalendarBackend>(report: &mut Report, kind: &str, backend: 
     let listed = backend.events(&home.id, from, to).await.unwrap_or_default();
     let weekly: Vec<_> = listed.iter().filter(|found| found.title == series.title).cloned().collect();
     report.check(&step("series repeats"), weekly.len() >= 4, format!("{} in 30 days", weekly.len()));
+    report.check(
+        &step("series rule read back"),
+        weekly.iter().all(|found| found.repeat == Repeat::Weekly),
+        format!("{:?}", weekly.first().map(|found| (found.repeat, found.every, found.until))),
+    );
+    if let Some(first) = weekly.first() {
+        let later = CalendarEvent { start: first.start + 1800, end: first.end + 1800, ..first.clone() };
+        report.note(&step("move whole series"), backend.save_event(Some(first), &later, true).await);
+        let listed = backend.events(&home.id, from, to).await.unwrap_or_default();
+        let moved: Vec<i64> =
+            listed.iter().filter(|found| found.title == series.title).map(|found| found.start).collect();
+        let expected: Vec<i64> = weekly.iter().map(|found| found.start + 1800).collect();
+        report.check(&step("whole series moved"), moved == expected, format!("{moved:?} for {expected:?}"));
+    }
+    let weekly: Vec<_> = backend
+        .events(&home.id, from, to)
+        .await
+        .unwrap_or_default()
+        .into_iter()
+        .filter(|found| found.title == series.title)
+        .collect();
     if let Some(second) = weekly.get(1) {
         report.note(&step("delete one of a series"), backend.delete_event(second, false).await);
         let left = backend

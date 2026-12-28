@@ -42,7 +42,8 @@ const SUMMARY: [&str; 9] = [
     "item:Flag",
     "item:ConversationId",
 ];
-const EVENT: [&str; 15] = [
+const EVENT: [&str; 16] = [
+    "calendar:UID",
     "item:Subject",
     "item:Body",
     "item:Sensitivity",
@@ -386,7 +387,7 @@ fn event(calendar: &str, item: Node) -> Option<CalendarEvent> {
         start: time("Start")?,
         end: time("End")?,
         all_day,
-        // shortcut: CalendarView tells no rule; GetItem the series' Recurrence when the editor should show it.
+        // CalendarView tells no rule; `events` reads it from the series' master.
         repeat: match text(item, "CalendarItemType").as_str() {
             "Occurrence" | "Exception" => Repeat::Other,
             _ => Repeat::Never,
@@ -495,6 +496,57 @@ fn clean_goid(uid: &str) -> Vec<u8> {
     }
     let data = [b"vCal-Uid".as_slice(), &[1, 0, 0, 0], uid.as_bytes(), &[0]].concat();
     [&HEADER[..], &[0; 20], &(data.len() as u32).to_le_bytes(), &data].concat()
+}
+
+// A series' rule as the editor shows it; Other for one it can't (by count, "second Tuesday", several days).
+fn rule_of(recurrence: Node) -> (Repeat, u16, Option<NaiveDate>) {
+    let interval = |pattern: Node| text(pattern, "Interval").parse().unwrap_or(1);
+    let pattern = |name: &str| child(recurrence, name);
+    let (repeat, every) = if let Some(daily) = pattern("DailyRecurrence") {
+        (Repeat::Daily, interval(daily))
+    } else if let Some(weekly) = pattern("WeeklyRecurrence") {
+        let days = text(weekly, "DaysOfWeek");
+        match days.split_whitespace().count() {
+            _ if days == "Monday Tuesday Wednesday Thursday Friday" && interval(weekly) == 1 => (Repeat::Weekdays, 1),
+            1 => (Repeat::Weekly, interval(weekly)),
+            _ => (Repeat::Other, 1),
+        }
+    } else if let Some(monthly) = pattern("AbsoluteMonthlyRecurrence") {
+        (Repeat::Monthly, interval(monthly))
+    } else if pattern("AbsoluteYearlyRecurrence").is_some() {
+        (Repeat::Yearly, 1)
+    } else {
+        (Repeat::Other, 1)
+    };
+    let until = child(recurrence, "EndDateRecurrence")
+        .and_then(|range| NaiveDate::parse_from_str(text(range, "EndDate").get(..10)?, "%Y-%m-%d").ok());
+    match child(recurrence, "NumberedRecurrence") {
+        Some(_) => (Repeat::Other, 1, None),
+        None => (repeat, every, until),
+    }
+}
+
+// A whole series changed through one of its events: the master moved by as much, and its rule written
+// again when it changed or the days moved; none when its rule is one the editor can't write.
+fn series_fields(
+    before: &CalendarEvent,
+    event: &CalendarEvent,
+    master: (i64, i64),
+) -> Option<Vec<(&'static str, String)>> {
+    let moved = (before.start, before.end, before.all_day) != (event.start, event.end, event.all_day);
+    if event.repeat == Repeat::Other || (!moved && before.same_rule(event)) {
+        return None;
+    }
+    let start = master.0 + event.start - before.start;
+    let shifted = CalendarEvent { start, end: start + event.end - event.start, ..event.clone() };
+    let element = |name: &str, value: String| format!("<t:{name}>{value}</t:{name}>");
+    let mut fields = vec![
+        ("calendar:Start", element("Start", ews_time(shifted.start, shifted.all_day))),
+        ("calendar:End", element("End", ews_time(shifted.end, shifted.all_day))),
+        ("calendar:IsAllDayEvent", element("IsAllDayEvent", shifted.all_day.to_string())),
+    ];
+    fields.extend(recurrence(&shifted).map(|rule| ("calendar:Recurrence", rule)));
+    Some(fields)
 }
 
 fn recurrence(event: &CalendarEvent) -> Option<String> {
@@ -1176,8 +1228,8 @@ impl CalendarBackend for EwsBackend {
             r#"<m:FindItem Traversal="Shallow"><m:ItemShape><t:BaseShape>IdOnly</t:BaseShape></m:ItemShape><m:CalendarView MaxEntriesReturned="{MOST}" StartDate="{from}" EndDate="{to}"/><m:ParentFolderIds>{}</m:ParentFolderIds></m:FindItem>"#,
             folder(calendar)
         );
-        let text = self.call("FindItem", &body).await?;
-        let ids: Vec<String> = listed(&parse(&text)?).filter_map(|found| item_id(found).map(|(id, _)| id)).collect();
+        let answer = self.call("FindItem", &body).await?;
+        let ids: Vec<String> = listed(&parse(&answer)?).filter_map(|found| item_id(found).map(|(id, _)| id)).collect();
         if ids.is_empty() {
             return Ok(Vec::new());
         }
@@ -1187,8 +1239,42 @@ impl CalendarBackend for EwsBackend {
             "<m:GetItem><m:ItemShape><t:BaseShape>IdOnly</t:BaseShape><t:BodyType>Text</t:BodyType><t:AdditionalProperties>{fields}</t:AdditionalProperties></m:ItemShape><m:ItemIds>{}</m:ItemIds></m:GetItem>",
             items(&ids)
         );
-        let text = self.call("GetItem", &body).await?;
-        Ok(listed(&parse(&text)?).filter_map(|found| event(calendar, found)).collect())
+        let answer = self.call("GetItem", &body).await?;
+        let doc = parse(&answer)?;
+        let mut events = Vec::new();
+        let mut series: HashMap<String, (String, Vec<usize>)> = HashMap::new();
+        for found in listed(&doc) {
+            let Some(made) = event(calendar, found) else { continue };
+            if made.repeat == Repeat::Other {
+                let (_, members) = series.entry(text(found, "UID")).or_insert_with(|| (made.id.clone(), Vec::new()));
+                members.push(events.len());
+            }
+            events.push(made);
+        }
+        // Each series' rule, from its master, so the editor can show and change it.
+        if !series.is_empty() {
+            let masters: String = series
+                .values()
+                .map(|(id, _)| format!(r#"<t:RecurringMasterItemId OccurrenceId="{}"/>"#, escape(id)))
+                .collect();
+            let body = format!(
+                "<m:GetItem><m:ItemShape>{}</m:ItemShape><m:ItemIds>{masters}</m:ItemIds></m:GetItem>",
+                shape("IdOnly", &["calendar:UID", "calendar:Recurrence"])
+            );
+            let answer = self.call("GetItem", &body).await?;
+            for master in listed(&parse(&answer)?) {
+                let (Some(recurrence), Some((_, members))) =
+                    (child(master, "Recurrence"), series.get(&text(master, "UID")))
+                else {
+                    continue;
+                };
+                let (repeat, every, until) = rule_of(recurrence);
+                for at in members {
+                    (events[*at].repeat, events[*at].every, events[*at].until) = (repeat, every, until);
+                }
+            }
+        }
+        Ok(events)
     }
 
     async fn save_event(&mut self, before: Option<&CalendarEvent>, event: &CalendarEvent, series: bool) -> Result<()> {
@@ -1201,15 +1287,28 @@ impl CalendarBackend for EwsBackend {
         };
         let moved = before.calendar != event.calendar;
         let whole = before.repeats() && (series || moved);
-        let target = match whole {
+        let mut target = match whole {
             true => format!(r#"<t:RecurringMasterItemId OccurrenceId="{}"/>"#, escape(&before.id)),
             false => item(&before.id, &before.version),
         };
-        // shortcut: a whole series keeps its times; moving them needs the master's start and its Recurrence.
-        let sets: String = event_fields(Some(before), event, !whole)
-            .into_iter()
-            .map(|(uri, element)| set_field(uri, "CalendarItem", &element))
-            .collect();
+        let mut fields = event_fields(Some(before), event, !whole);
+        // The master itself, by its id and change key, which an update of its times needs.
+        if whole {
+            let body = format!(
+                "<m:GetItem><m:ItemShape>{}</m:ItemShape><m:ItemIds>{target}</m:ItemIds></m:GetItem>",
+                shape("IdOnly", &["calendar:Start", "calendar:End"])
+            );
+            let answer = self.call("GetItem", &body).await?;
+            let doc = parse(&answer)?;
+            if let Some(master) = listed(&doc).next() {
+                let times = instant(&text(master, "Start")).zip(instant(&text(master, "End")));
+                fields.extend(times.and_then(|times| series_fields(before, event, times)).into_iter().flatten());
+                if let Some((id, version)) = item_id(master) {
+                    target = item(&id, &version);
+                }
+            }
+        }
+        let sets: String = fields.into_iter().map(|(uri, element)| set_field(uri, "CalendarItem", &element)).collect();
         if !sets.is_empty() {
             let body = format!(
                 r#"<m:UpdateItem ConflictResolution="AutoResolve" SendMeetingInvitationsOrCancellations="SendToChangedAndSaveCopy">{}</m:UpdateItem>"#,
@@ -1657,6 +1756,29 @@ milk &amp; bread
         let other = clean_goid("abc@example.com");
         assert_eq!(&other[36..40], &28u32.to_le_bytes());
         assert!(other.ends_with(b"vCal-Uid\x01\0\0\0abc@example.com\0"));
+    }
+
+    #[test]
+    fn reads_a_series_rule_and_moves_the_whole_series() {
+        let rule = |xml: &str| {
+            let doc = Document::parse(xml).unwrap();
+            rule_of(doc.root_element())
+        };
+        let weekly = "<Recurrence><WeeklyRecurrence><Interval>2</Interval><DaysOfWeek>Tuesday</DaysOfWeek></WeeklyRecurrence><EndDateRecurrence><StartDate>2026-12-01+01:00</StartDate><EndDate>2027-03-01+01:00</EndDate></EndDateRecurrence></Recurrence>";
+        assert_eq!(rule(weekly), (Repeat::Weekly, 2, NaiveDate::from_ymd_opt(2027, 3, 1)));
+        let workdays = "<Recurrence><WeeklyRecurrence><Interval>1</Interval><DaysOfWeek>Monday Tuesday Wednesday Thursday Friday</DaysOfWeek></WeeklyRecurrence><NoEndRecurrence/></Recurrence>";
+        assert_eq!(rule(workdays), (Repeat::Weekdays, 1, None));
+        let counted =
+            "<Recurrence><DailyRecurrence><Interval>1</Interval></DailyRecurrence><NumberedRecurrence/></Recurrence>";
+        assert_eq!(rule(counted).0, Repeat::Other);
+        let before = CalendarEvent { start: 10_000, end: 13_600, repeat: Repeat::Daily, ..CalendarEvent::default() };
+        let later = CalendarEvent { start: 11_800, end: 15_400, ..before.clone() };
+        let fields = series_fields(&before, &later, (1_000, 4_600)).unwrap();
+        assert_eq!(fields[0].1, format!("<t:Start>{}</t:Start>", ews_time(2_800, false)));
+        assert_eq!(fields.last().map(|(uri, _)| *uri), Some("calendar:Recurrence"));
+        assert_eq!(series_fields(&before, &before, (1_000, 4_600)), None);
+        let unknown = CalendarEvent { repeat: Repeat::Other, ..later };
+        assert_eq!(series_fields(&before, &unknown, (1_000, 4_600)), None);
     }
 
     #[test]
