@@ -50,6 +50,9 @@ pub struct Tab {
     pub date: i64,
     pub unread: bool,
     pub reading: f32,
+    // An attachment's tab, never saved.
+    #[serde(skip)]
+    pub attachment: Option<gpui_kit::Entity<crate::preview_dialog::AttachmentView>>,
 }
 
 // Places keyed by address, so reordering accounts is safe.

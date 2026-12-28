@@ -184,6 +184,8 @@ struct MailWindow {
     quitting: bool,
     // Open account's message tabs; tab 0 is the list's message.
     tabs: Vec<session::Tab>,
+    // An attachment shown over its mail's body.
+    attachment_pane: Option<attachments_view::Pane>,
     tab: usize,
     // Tab 0's scroll while another tab is shown.
     preview_reading: f32,
@@ -616,6 +618,7 @@ impl MailWindow {
             pended: 0,
             quitting: false,
             tabs: Vec::new(),
+            attachment_pane: None,
             tab: 0,
             preview_reading: 0.,
             dragging: Rc::default(),
@@ -1015,6 +1018,12 @@ impl MailWindow {
             }
             None => y,
         };
+        // Attachment tabs aren't kept: the tab after them moves down.
+        let tab = match self.tab.checked_sub(1).and_then(|at| tabs.get(at)) {
+            Some(tab) if tab.attachment.is_some() => 0,
+            _ => self.tab - tabs[..self.tab.saturating_sub(1)].iter().filter(|tab| tab.attachment.is_some()).count(),
+        };
+        tabs.retain(|tab| tab.attachment.is_none());
         Place {
             view: Some(self.view),
             folder: self.current().map(|folder| folder.id.clone()),
@@ -1022,7 +1031,7 @@ impl MailWindow {
             list: f32::from(self.list_scroll.offset().y),
             reading,
             tabs,
-            tab: self.tab,
+            tab,
             week: Some(self.week),
             span: self.span,
             grid: Some(f32::from(self.grid.offset().y)),
@@ -1180,9 +1189,11 @@ impl MailWindow {
     // Shows in tab 0.
     fn open(&mut self, id: String, cx: &mut Context<Self>) {
         (self.selection, self.anchor) = (vec![id.clone()], Some(id.clone()));
-        self.folded = None;
+        (self.folded, self.attachment_pane) = (None, None);
         let folder = self.current().map(|folder| folder.id.clone());
-        if let Some(at) = self.tabs.iter().position(|tab| Some(&tab.folder) == folder.as_ref() && tab.id == id) {
+        let pinned =
+            |tab: &session::Tab| Some(&tab.folder) == folder.as_ref() && tab.id == id && tab.attachment.is_none();
+        if let Some(at) = self.tabs.iter().position(pinned) {
             return self.pick_tab(at + 1, cx);
         }
         let (back, same) = (self.tab != 0, self.message.as_ref() == Some(&id));

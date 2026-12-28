@@ -635,6 +635,18 @@
   "attachments.message_file": {
     "message": "üzenet"
   },
+  "attachments.open_as": {
+    "message": "Megnyitás…"
+  },
+  "attachments.open_external": {
+    "message": "Megnyitás az alapértelmezett alkalmazásban"
+  },
+  "attachments.open_preview": {
+    "message": "Előnézet"
+  },
+  "attachments.open_tab": {
+    "message": "Megnyitás új lapon"
+  },
   "attachments.preview.close": {
     "message": "Bezárás"
   },

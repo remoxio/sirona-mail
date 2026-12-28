@@ -139,7 +139,8 @@ impl MailWindow {
 
     pub fn open_tab(&mut self, folder: String, message: &MessageSummary, show: bool, cx: &mut Context<Self>) {
         let listed = !self.wide() && self.current().is_some_and(|open| open.id == folder);
-        let pinned = self.tabs.iter().position(|tab| tab.folder == folder && tab.id == message.id);
+        let pinned =
+            self.tabs.iter().position(|tab| tab.folder == folder && tab.id == message.id && tab.attachment.is_none());
         // Already open: its tab comes forward.
         if let Some(at) = pinned {
             return self.pick_tab(at + 1, cx);
@@ -165,11 +166,28 @@ impl MailWindow {
             date: message.date,
             unread: message.unread,
             reading: 0.,
+            attachment: None,
         });
         match show {
             true => self.pick_tab(self.tabs.len(), cx),
             false => cx.notify(),
         }
+    }
+
+    pub fn open_attachment_tab(
+        &mut self,
+        folder: String,
+        id: String,
+        name: String,
+        view: Entity<crate::preview_dialog::AttachmentView>,
+        cx: &mut Context<Self>,
+    ) {
+        let open = self.tabs.iter().position(|tab| tab.id == id && tab.subject == name && tab.attachment.is_some());
+        if let Some(at) = open {
+            return self.pick_tab(at + 1, cx);
+        }
+        self.tabs.push(session::Tab { folder, id, subject: name, attachment: Some(view), ..session::Tab::default() });
+        self.pick_tab(self.tabs.len(), cx);
     }
 
     pub fn pick_tab(&mut self, at: usize, cx: &mut Context<Self>) {

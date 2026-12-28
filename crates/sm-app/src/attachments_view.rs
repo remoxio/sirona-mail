@@ -2,6 +2,7 @@ use std::path::{Path, PathBuf};
 
 use gpui_kit::assets::IconName;
 use gpui_kit::component::button::{Button, ButtonVariants};
+use gpui_kit::component::menu::{ContextMenuExt, DropdownMenu, PopupMenu, PopupMenuItem};
 use gpui_kit::component::notification::Notification;
 use gpui_kit::component::{ActiveTheme, Icon, Sizable, WindowExt, h_flex, v_flex};
 use gpui_kit::*;
@@ -9,18 +10,31 @@ use sm_core::{Attachment, MessageSummary};
 use sm_engine::Command;
 
 use crate::MailWindow;
+use crate::preview_dialog::AttachmentView;
 
 // Account, folder, message and attachment id.
 pub type AttachmentKey = (usize, String, String, String);
 
+// The mail it is over, its name and the view.
+pub type Pane = ((usize, String, String), String, Entity<AttachmentView>);
+
 pub enum Want {
     Open,
-    Preview(sm_core::preview::Preview, String),
+    Preview(sm_core::preview::Preview, String, Show),
     // winmail.dat: its files into a folder, which opens.
     Unpack,
     Save(PathBuf),
     // Fetched ahead, so a drag out of the window has a file to give.
     Keep,
+}
+
+// Where a click puts the file.
+#[derive(Clone, Copy, PartialEq)]
+pub enum Show {
+    Pane,
+    Tab,
+    Window,
+    External,
 }
 
 #[derive(Clone)]
@@ -168,8 +182,11 @@ impl MailWindow {
             .flex_wrap()
             .gap_2()
             .children(attachments.iter().enumerate().map(|(at, attachment)| {
-                let (opened, saved, kept) = (attachment.clone(), attachment.clone(), attachment.clone());
-                let (open_key, save_key) = (key.clone(), key.clone());
+                let (opened, middle, saved, kept) =
+                    (attachment.clone(), attachment.clone(), attachment.clone(), attachment.clone());
+                let (open_key, middle_key, save_key) = (key.clone(), key.clone(), key.clone());
+                let (menu_key, menu_file, menu_mail) = (key.clone(), attachment.clone(), cx.weak_entity());
+                let (more_key, more_file, more_mail) = (key.clone(), attachment.clone(), cx.weak_entity());
                 let file_key = (key.0, key.1.clone(), key.2.clone(), attachment.id.clone());
                 let (hover_key, mail) = (file_key.clone(), cx.weak_entity());
                 h_flex()
@@ -189,8 +206,14 @@ impl MailWindow {
                         move |window, cx| gpui_kit::component::tooltip::Tooltip::new(name.clone()).build(window, cx)
                     })
                     .on_click(cx.listener(move |this, _, window, cx| {
-                        this.open_attachment(open_key.clone(), opened.clone(), window, cx);
+                        this.open_attachment(open_key.clone(), opened.clone(), Show::Pane, window, cx);
                     }))
+                    .on_mouse_up(
+                        MouseButton::Middle,
+                        cx.listener(move |this, _, window, cx| {
+                            this.open_attachment(middle_key.clone(), middle.clone(), Show::Tab, window, cx);
+                        }),
+                    )
                     .on_hover(cx.listener(move |this, hovered: &bool, _, _| {
                         if *hovered && !this.fetched.contains_key(&hover_key) && !this.wanted.contains_key(&hover_key) {
                             this.wanted.insert(hover_key.clone(), Want::Keep);
@@ -213,6 +236,17 @@ impl MailWindow {
                             .child(div().text_xs().text_color(muted).child(size_text(attachment.size))),
                     )
                     .child(
+                        Button::new(("attachment-more", at))
+                            .ghost()
+                            .xsmall()
+                            .icon(IconName::ChevronDown)
+                            .tooltip(sm_core::t!("attachments.open_as"))
+                            .on_click(|_, _, cx| cx.stop_propagation())
+                            .dropdown_menu(move |menu, _, _| {
+                                open_menu(menu, more_mail.clone(), more_key.clone(), more_file.clone())
+                            }),
+                    )
+                    .child(
                         Button::new(("save-attachment", at))
                             .ghost()
                             .xsmall()
@@ -223,6 +257,9 @@ impl MailWindow {
                                 this.save_attachment(save_key.clone(), saved.clone(), window, cx);
                             })),
                     )
+                    .context_menu(move |menu, _, _| {
+                        open_menu(menu, menu_mail.clone(), menu_key.clone(), menu_file.clone())
+                    })
             }))
             .children(all)
     }
@@ -330,13 +367,14 @@ impl MailWindow {
             mime: "text/plain".into(),
             size: 0,
         };
-        self.open_attachment((self.selected.0, folder, id), source, window, cx);
+        self.open_attachment((self.selected.0, folder, id), source, Show::Window, window, cx);
     }
 
     fn open_attachment(
         &mut self,
         (account, folder, id): (usize, String, String),
         attachment: Attachment,
+        show: Show,
         window: &mut Window,
         cx: &mut Context<Self>,
     ) {
@@ -346,8 +384,8 @@ impl MailWindow {
         let preview = crate::viewer::preview(&attachment.name, &attachment.mime);
         let want = match preview {
             _ if sm_core::tnef::is_tnef(&attachment.name, &attachment.mime) => Want::Unpack,
-            Some(kind) => Want::Preview(kind, attachment.name.clone()),
-            None => Want::Open,
+            Some(kind) if show != Show::External => Want::Preview(kind, attachment.name.clone(), show),
+            _ => Want::Open,
         };
         self.wanted.insert((account, folder.clone(), id.clone(), attachment.id.clone()), want);
         self.engine.send(account, Command::Attachment(folder, id, attachment));
@@ -381,20 +419,101 @@ impl MailWindow {
         .detach();
     }
 
+    // The file over the mail's body, a little in from its edges; in a tab it fills it.
+    pub fn attachment_frame(
+        &self,
+        name: String,
+        view: Entity<AttachmentView>,
+        in_pane: bool,
+        cx: &mut Context<Self>,
+    ) -> AnyElement {
+        let theme = cx.theme();
+        let file = view.read(cx).file.clone();
+        let moved = view.clone();
+        let tools = in_pane.then(|| {
+            [
+                Button::new("attachment-tab")
+                    .ghost()
+                    .small()
+                    .icon(IconName::PanelTop)
+                    .tooltip(sm_core::t!("attachments.open_tab"))
+                    .on_click(cx.listener(move |this, _, _, cx| {
+                        if let Some(((_, folder, id), name, _)) = this.attachment_pane.take() {
+                            this.open_attachment_tab(folder, id, name, moved.clone(), cx);
+                        }
+                    })),
+                Button::new("attachment-close")
+                    .ghost()
+                    .small()
+                    .icon(IconName::Close)
+                    .tooltip(sm_core::t!("attachments.preview.close"))
+                    .on_click(cx.listener(|this, _, _, cx| {
+                        this.attachment_pane = None;
+                        cx.notify();
+                    })),
+            ]
+        });
+        let external = Button::new("attachment-external")
+            .ghost()
+            .small()
+            .icon(IconName::ExternalLink)
+            .tooltip(sm_core::t!("attachments.preview.open"))
+            .on_click(move |_, _, cx| cx.open_with_system(&file));
+        div()
+            .flex_1()
+            .min_h_0()
+            .size_full()
+            .p_2()
+            .child(
+                v_flex()
+                    .size_full()
+                    .rounded(theme.radius)
+                    .border_1()
+                    .border_color(theme.border)
+                    .bg(theme.background)
+                    .overflow_hidden()
+                    .child(
+                        h_flex()
+                            .pl_3()
+                            .pr_1()
+                            .py_1()
+                            .gap_1()
+                            .border_b_1()
+                            .border_color(theme.border)
+                            .child(div().flex_1().min_w_0().text_sm().truncate().child(name))
+                            .child(external)
+                            .children(tools.into_iter().flatten()),
+                    )
+                    .child(div().flex_1().min_h_0().child(view)),
+            )
+            .into_any_element()
+    }
+
     pub fn attachment_ready(&mut self, key: AttachmentKey, file: PathBuf, window: &mut Window, cx: &mut Context<Self>) {
         self.fetched.insert(key.clone(), file.clone());
         match self.wanted.remove(&key) {
             Some(Want::Keep) => {}
             Some(Want::Open) => cx.open_with_system(&file),
-            Some(Want::Preview(kind, name)) => {
+            Some(Want::Preview(kind, name, show)) => {
                 let read = file.clone();
                 let text = cx.background_spawn(async move {
                     (kind == sm_core::preview::Preview::Text)
                         .then(|| std::fs::read(&read).map(|bytes| sm_core::preview::text(&bytes)).unwrap_or_default())
                 });
-                cx.spawn_in(window, async move |_, cx| {
+                cx.spawn_in(window, async move |this, cx| {
                     let text = text.await;
-                    let _ = cx.update(|window, cx| crate::preview_dialog::open(name, file, kind, text, window, cx));
+                    let _ = this.update_in(cx, |this, window, cx| {
+                        let view = cx.new(|cx| AttachmentView::new(file, kind, text, cx));
+                        let (account, folder, id, _) = key;
+                        match show {
+                            Show::Tab => this.open_attachment_tab(folder, id, name, view, cx),
+                            Show::Pane => {
+                                this.attachment_pane = Some(((account, folder, id), name, view));
+                                cx.notify();
+                            }
+                            _ => crate::preview_dialog::open(name, view, window, cx),
+                        }
+                    });
                 })
                 .detach();
             }
@@ -423,6 +542,23 @@ impl MailWindow {
             None => {}
         }
     }
+}
+
+fn open_menu(
+    menu: PopupMenu,
+    mail: WeakEntity<MailWindow>,
+    key: (usize, String, String),
+    attachment: Attachment,
+) -> PopupMenu {
+    let item = |label: &str, icon: IconName, show: Show| {
+        let (mail, key, attachment) = (mail.clone(), key.clone(), attachment.clone());
+        PopupMenuItem::new(sm_core::l10n::tr(label)).icon(icon).on_click(move |_, window, cx| {
+            let _ = mail.update(cx, |this, cx| this.open_attachment(key.clone(), attachment.clone(), show, window, cx));
+        })
+    };
+    menu.item(item("attachments.open_preview", IconName::AppWindow, Show::Window))
+        .item(item("attachments.open_tab", IconName::PanelTop, Show::Tab))
+        .item(item("attachments.open_external", IconName::ExternalLink, Show::External))
 }
 
 #[cfg(test)]

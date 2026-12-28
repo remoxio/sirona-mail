@@ -841,6 +841,22 @@
     "description": "File name for a mail without a subject, saved as .eml",
     "message": "message"
   },
+  "attachments.open_as": {
+    "description": "How to open the attachment, a menu button's tooltip",
+    "message": "Open in…"
+  },
+  "attachments.open_external": {
+    "description": "Attachment menu: open in the system's default app",
+    "message": "Open in default app"
+  },
+  "attachments.open_preview": {
+    "description": "Attachment menu: open in the preview window",
+    "message": "Preview"
+  },
+  "attachments.open_tab": {
+    "description": "Attachment menu: open in a new tab of the reading pane",
+    "message": "Open in new tab"
+  },
   "attachments.preview.close": {
     "description": "Attachment preview button",
     "message": "Close"
