@@ -3475,5 +3475,8 @@
   },
   "settings.ai.service": {
     "message": "Szolgáltatás"
+  },
+  "settings.ai.models_failed": {
+    "message": "A szolgáltatás nem adott modell-listát: {reason}"
   }
 }

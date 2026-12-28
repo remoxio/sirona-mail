@@ -2,6 +2,7 @@
 use gpui_kit::assets::IconName;
 use gpui_kit::component::button::{Button, ButtonVariants};
 use gpui_kit::component::notification::Notification;
+use gpui_kit::component::text::TextView;
 use gpui_kit::component::{ActiveTheme, Icon, Sizable, StyledExt, WindowExt, h_flex, v_flex};
 use gpui_kit::*;
 use gpui_look::dialogs::window::question_with_check;
@@ -174,8 +175,10 @@ impl MailWindow {
             );
         let content = match &note.answer {
             None => div().text_color(theme.muted_foreground).child(t!("ai.asking", model = self.settings.ai.model)),
-            Some(Ok(text)) => div().whitespace_normal().child(text.clone()),
-            Some(Err(problem)) => div().text_color(theme.danger).child(t!("ai.failed", reason = problem)),
+            Some(Ok(text)) => div().child(selectable("ai-text", text)),
+            Some(Err(problem)) => {
+                div().text_color(theme.danger).child(selectable("ai-text", &t!("ai.failed", reason = problem)))
+            }
         };
         let head = h_flex()
             .gap_2()
@@ -198,4 +201,9 @@ impl MailWindow {
                 .child(content),
         )
     }
+}
+
+// Plain text the mouse can select, as an answer or a server's error to copy.
+pub(crate) fn selectable(id: &'static str, text: &str) -> TextView {
+    TextView::html(id, sm_core::mime::html_of_text(text)).selectable(true)
 }

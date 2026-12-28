@@ -577,7 +577,11 @@ impl Engine {
     }
 
     // A key typed but not yet saved goes before the vault's.
-    pub fn ai_models(&self, endpoint: String, typed: Option<String>) -> tokio::task::JoinHandle<Vec<String>> {
+    pub fn ai_models(
+        &self,
+        endpoint: String,
+        typed: Option<String>,
+    ) -> tokio::task::JoinHandle<Result<Vec<String>, String>> {
         let vault = self.vault.clone();
         self.runtime.spawn(async move {
             let key = match typed {

@@ -4624,5 +4624,9 @@
   "settings.ai.service": {
     "description": "Field label: the AI service",
     "message": "Service"
+  },
+  "settings.ai.models_failed": {
+    "description": "Under the model field when the service listed none",
+    "message": "The service gave no model list: {reason}"
   }
 }

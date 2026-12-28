@@ -116,6 +116,8 @@ pub struct SettingsDialog {
     ai_service: Entity<SelectState<SearchableVec<String>>>,
     ai_model: Entity<SelectState<SearchableVec<String>>>,
     ai_models: Vec<String>,
+    // Why the server listed no models.
+    ai_problem: Option<String>,
     // What went to the model server, and the request opened.
     sent: Vec<sm_core::ai::Sent>,
     sent_open: Option<usize>,
@@ -270,6 +272,7 @@ impl SettingsDialog {
                     input.update(cx, |input, cx| input.set_value(value, window, cx));
                 }
                 this.ai_models.clear();
+                this.ai_problem = None;
                 this.ask_models(window, cx);
             },
         ));
@@ -304,6 +307,7 @@ impl SettingsDialog {
             ai_service,
             ai_model,
             ai_models: Vec::new(),
+            ai_problem: None,
             sent,
             sent_open: None,
             _watch,
@@ -319,11 +323,13 @@ impl SettingsDialog {
         let (asked, typed) = (endpoint.clone(), self.ai_key.clone());
         let Ok(task) = self.mail.update(cx, |mail, _| mail.engine.ai_models(asked, typed)) else { return };
         cx.spawn_in(window, async move |this, cx| {
-            let models = task.await.unwrap_or_default();
+            let answer = task.await.unwrap_or_else(|error| Err(error.to_string()));
             this.update_in(cx, |this, window, cx| {
                 if this.draft.ai.endpoint != endpoint {
                     return;
                 }
+                this.ai_problem = answer.as_ref().err().cloned();
+                let models = answer.unwrap_or_default();
                 let chosen = models.iter().position(|model| *model == this.draft.ai.model).map(IndexPath::new);
                 this.ai_model.update(cx, |select, cx| {
                     select.set_items(SearchableVec::new(models.clone()), window, cx);
@@ -614,7 +620,13 @@ impl SettingsDialog {
             .when(service.is_none_or(|service| service.key), |group| {
                 group.child(row("settings.ai.key", Input::new(&self.ai[2]).small().into_any_element()))
             })
-            .child(row("settings.ai.model", model));
+            .child(row("settings.ai.model", model))
+            .children(self.ai_problem.as_ref().map(|problem| {
+                div().text_xs().text_color(cx.theme().danger).child(crate::ai::selectable(
+                    "ai-models-problem",
+                    &t!("settings.ai.models_failed", reason = problem),
+                ))
+            }));
         let review = Checkbox::new("ai-review").label(t!("settings.ai.review")).checked(self.draft.ai.review).on_click(
             cx.listener(|this, on: &bool, _, cx| {
                 this.draft.ai.review = *on;
