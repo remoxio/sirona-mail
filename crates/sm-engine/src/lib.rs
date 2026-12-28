@@ -94,6 +94,8 @@ pub enum Command {
     ExportEvents(String, PathBuf),
     // An invitation's text answered (none: a cancelled event taken out), as this address.
     AnswerInvitation(String, Option<Reply>, Mailbox),
+    // A guest's reply, for the organizer at this address.
+    TakeReply(String, Mailbox),
     Contacts,
     // The contact as read (none: a new one) and as it should be.
     SaveContact(Option<Contact>, Contact),
@@ -149,6 +151,8 @@ pub enum Event {
     FeedChecked(String, Result<Option<String>, String>),
     // The invitation and answer; Ok(true) when the organizer is still to be told by mail.
     Answered(String, Option<Reply>, Result<bool, String>),
+    // True when a guest's reply changed an event.
+    ReplyTaken(bool),
     Contacts(Vec<Contact>),
     ContactChanged(Result<(), String>),
     // The query, the people found.
@@ -268,7 +272,8 @@ impl Handle {
             | Command::Notes
             | Command::SaveNote(..)
             | Command::DeleteNote(_)
-            | Command::AnswerInvitation(..) => self.calendar.as_ref(),
+            | Command::AnswerInvitation(..)
+            | Command::TakeReply(..) => self.calendar.as_ref(),
             Command::Contacts
             | Command::SaveContact(..)
             | Command::DeleteContact(_)
@@ -638,6 +643,7 @@ impl Engine {
                 | Command::SaveNote(..)
                 | Command::DeleteNote(_)
                 | Command::AnswerInvitation(..)
+                | Command::TakeReply(..)
         );
         let contacts = matches!(
             command,
@@ -1154,6 +1160,7 @@ impl<B: CalendarBackend + 'static> Worker for Calendars<B> {
                 let mail = self.0.answer_invitation(&text, answer, &me).await?;
                 Ok(Event::Answered(text, answer, Ok(mail)))
             }
+            Command::TakeReply(text, me) => Ok(Event::ReplyTaken(self.0.take_reply(&text, &me).await?)),
             Command::Tasks => {
                 let (lists, mut tasks) = self.0.tasks().await?;
                 if lists.is_empty() {
@@ -1402,6 +1409,7 @@ fn stored(store: &Store, address: &str, command: &Command) -> sm_store::Result<O
         | Command::ImportContacts(_)
         | Command::ExportContacts(_)
         | Command::AnswerInvitation(..)
+        | Command::TakeReply(..)
         | Command::SetRead(..)
         | Command::Flag(..)
         | Command::Move(..)

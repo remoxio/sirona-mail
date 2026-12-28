@@ -62,6 +62,11 @@ impl MailWindow {
                                 || tabs.iter().any(|tab| tab.folder == *folder && tab.id == *id))
                     });
                 }
+                if let Some(reply) = body.invitation.clone().filter(|text| text.contains("METHOD:REPLY"))
+                    && self.replies_taken.insert(reply.clone())
+                {
+                    self.engine.send(account, Command::TakeReply(reply, self.me(account)));
+                }
                 self.bodies.insert((account, folder, id), *body);
             }
             Event::Calendar(start, end, calendars, events) => {
@@ -116,6 +121,14 @@ impl MailWindow {
             }
             Event::FeedChecked(link, result) => self.feed_checked(link, result, cx),
             Event::Answered(text, answer, result) => self.answered(account, text, answer, result, window, cx),
+            Event::ReplyTaken(changed) => {
+                if changed {
+                    self.events.retain(|(at, ..), _| *at != account);
+                    if account == self.selected.0 {
+                        self.load(true);
+                    }
+                }
+            }
             Event::DraftSaved(number, result) => self.draft_saved(account, number, result, window, cx),
             Event::FolderChanged(change, result) => self.folder_changed(account, change, result, window, cx),
             Event::Imported(folder, result) => self.imported(account, folder, result, window, cx),

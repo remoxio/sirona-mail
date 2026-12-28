@@ -235,6 +235,25 @@ pub fn invitation(text: &str) -> Option<Invitation> {
     Some(Invitation { method, uid: uid.to_string(), event })
 }
 
+// The organizer's stored event with a guest's iMIP REPLY in it; none when it changes nothing or is not
+// the organizer's to take: someone not asked, an older version, or one occurrence.
+pub fn with_reply(kept: &str, reply: &str, me: &Mailbox) -> Option<String> {
+    let answer = invitation(reply).filter(|found| found.method == "REPLY")?;
+    let guest = answer.event.attendees.first()?;
+    let incoming = ICalendar::parse(reply).ok()?;
+    let one = events(&incoming).any(|at| incoming.components[at].property(&ICalendarProperty::RecurrenceId).is_some());
+    let mut ical = ICalendar::parse(kept).ok()?;
+    let event = expand(by_uid(&ical).first()?, "", "", "", i64::MIN, i64::MAX, 1).into_iter().next()?;
+    let mine = event.organizer.as_ref().is_some_and(|organizer| organizer.address.eq_ignore_ascii_case(&me.address));
+    let asked =
+        event.attendees.iter().find(|known| known.mailbox.address.eq_ignore_ascii_case(&guest.mailbox.address))?;
+    if !mine || one || asked.reply == guest.reply || sequence(&incoming) < sequence(&ical) {
+        return None;
+    }
+    set_answer(&mut ical, guest.reply, &asked.mailbox);
+    Some(ical.to_string())
+}
+
 fn partstat(answer: Reply) -> ICalendarParticipationStatus {
     match answer {
         Reply::Accepted => ICalendarParticipationStatus::Accepted,
@@ -2044,6 +2063,16 @@ impl CalendarBackend for DavBackend {
         self.after(result)
     }
 
+    async fn take_reply(&mut self, reply: &str, me: &Mailbox) -> Result<bool> {
+        let Some(found) = invitation(reply) else { return Ok(false) };
+        let Some((url, etag, kept)) = self.find_uid(&found.uid).await? else { return Ok(false) };
+        let Some(changed) = with_reply(&kept, reply, me) else { return Ok(false) };
+        let headers: Vec<_> =
+            [(CONTENT_TYPE, ICS)].into_iter().chain((!etag.is_empty()).then_some((IF_MATCH, etag.as_str()))).collect();
+        let result = self.send("PUT", url, &headers, changed).await.map(|_| true);
+        self.after(result)
+    }
+
     async fn delete_calendar(&mut self, calendar: &Calendar) -> Result<()> {
         let url = Url::parse(&calendar.id).map_err(other)?;
         if url.host_str() == Some(GOOGLE_DAV) {
@@ -2446,6 +2475,18 @@ BEGIN:VALARM\r\nACTION:DISPLAY\r\nTRIGGER:-PT15M\r\nEND:VALARM\r\nEND:VEVENT\r\n
         assert!(
             reply_text(text, Reply::Declined, &other).unwrap().contains("PARTSTAT=DECLINED:mailto:alias@example.com")
         );
+        // Ann, the organizer, takes Me's answer into her copy once.
+        let ann = Mailbox { name: "Ann".into(), address: "ann@example.com".into() };
+        let stored = answered_copy(text, Reply::Waiting, &me).unwrap().to_string();
+        let merged = with_reply(&stored, &reply, &ann).unwrap();
+        assert!(
+            merged.contains("PARTSTAT=TENTATIVE:mailto:ME@example.com") && merged.contains("bob@example.com"),
+            "{merged}"
+        );
+        assert_eq!(with_reply(&merged, &reply, &ann), None);
+        assert_eq!(with_reply(&stored, &reply, &me), None, "only the organizer's copy");
+        let older = reply.replace("SEQUENCE:1", "SEQUENCE:0");
+        assert_eq!(with_reply(&stored, &older, &ann), None);
     }
 
     #[test]

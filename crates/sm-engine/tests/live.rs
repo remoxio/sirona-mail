@@ -282,6 +282,17 @@ async fn calendar<B: CalendarBackend>(report: &mut Report, kind: &str, backend: 
     report.note(&step("invite"), backend.save_event(None, &invite, false).await);
     let mailed = backend.take_invitation();
     println!("     {kind} invitation for the app to mail: {}", mailed.is_some());
+    if let Some(reply) = mailed.as_deref().and_then(|text| sm_dav::reply_text(text, Reply::Accepted, &mailbox(peer))) {
+        report.note(&step("guest's reply taken"), backend.take_reply(&reply, &mailbox(me)).await);
+        let listed = backend.events(&home.id, from, to).await.unwrap_or_default();
+        let answered =
+            listed.iter().find(|found| found.title == invite.title).and_then(|found| found.attendees.first());
+        report.check(
+            &step("guest's answer read back"),
+            answered.is_some_and(|guest| guest.reply == Reply::Accepted),
+            format!("{answered:?}"),
+        );
+    }
     let busy = backend.free_busy(&mailbox(me), &[peer.to_string(), me.to_string()], start - 3600, start + 7200).await;
     report.note(&step("free/busy"), busy);
     let listed = backend.events(&home.id, from, to).await.unwrap_or_default();

@@ -773,6 +773,11 @@ pub trait CalendarBackend: Send {
         answer: Option<Reply>,
         me: &Mailbox,
     ) -> impl Future<Output = Result<bool>> + Send;
+    // A guest's iMIP REPLY written into the organizer's event, where the server does not; true when it changed.
+    fn take_reply(&mut self, reply: &str, me: &Mailbox) -> impl Future<Output = Result<bool>> + Send {
+        let _ = (reply, me);
+        async { Ok(false) }
+    }
     fn tasks(&mut self) -> impl Future<Output = Result<Tasks>> + Send {
         async { Err(Error::Other("this account keeps no tasks".into())) }
     }

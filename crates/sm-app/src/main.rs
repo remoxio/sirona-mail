@@ -142,6 +142,8 @@ struct MailWindow {
     subscribing: Option<WeakEntity<calendar_dialog::CalendarDialog>>,
     // Invitations by UID: the answer given, and whether the server has it.
     answers: HashMap<String, (Option<sm_core::Reply>, bool)>,
+    // Guests' replies already handed to the calendar.
+    replies_taken: HashSet<String>,
     // Reminders shown, so each comes once.
     reminded: HashSet<String>,
     // Snoozed reminders: when they come back, for which account and event.
@@ -596,6 +598,7 @@ impl MailWindow {
             answered: sm_engine::load_state(&profile, receipts::ANSWERED),
             filter: list_filter::Filter::All,
             answers: HashMap::new(),
+            replies_taken: HashSet::new(),
             _reminders: Self::start_reminders(window, cx),
             collapsed: HashSet::new(),
             selected: (account, Vec::new()),
