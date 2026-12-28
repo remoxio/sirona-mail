@@ -91,7 +91,7 @@ use gpui_kit::component::scroll::ScrollableElement;
 use gpui_kit::component::tooltip::Tooltip;
 use gpui_kit::component::{
     ActiveTheme, Disableable, Icon, Selectable, Sizable, StyledExt, Theme, TitleBar, VirtualListScrollHandle,
-    WindowExt, h_flex, h_resizable, resizable_panel, v_flex,
+    WindowExt, h_flex, h_resizable, resizable_panel, v_flex, v_resizable,
 };
 use gpui_kit::prelude::FluentBuilder;
 use gpui_kit::*;
@@ -101,8 +101,8 @@ use sm_core::{
     MessageSummary, Respond,
 };
 use sm_engine::{
-    AccountConfig, Appearance, Command, Engine, Event, Events, Opened, Profile, Settings, Sort, SystemKeys,
-    ToolbarStyle, Vault,
+    AccountConfig, Appearance, Command, Engine, Event, Events, Opened, Profile, ReadingPane, Settings, Sort,
+    SystemKeys, ToolbarStyle, Vault,
 };
 
 use folder_tree::FolderKey;
@@ -247,6 +247,8 @@ struct MailWindow {
     contact: Option<String>,
     contact_scroll: VirtualListScrollHandle,
     folder_pane: bool,
+    // With the reading pane off: the opened mail over the list.
+    reading_open: bool,
     banner: Option<SharedString>,
     search: [Entity<InputState>; VIEWS.len()],
     query: [String; VIEWS.len()],
@@ -662,6 +664,7 @@ impl MailWindow {
             note_sending: false,
             contact_scroll: VirtualListScrollHandle::new(),
             folder_pane: true,
+            reading_open: false,
             banner: banner.map(Into::into),
             search,
             query: Default::default(),
@@ -889,6 +892,7 @@ impl MailWindow {
         }
         self.message = None;
         self.marking = None;
+        self.reading_open = false;
         (self.selection, self.anchor) = (Vec::new(), None);
         self.selected = key;
         self.search_mail(cx);
@@ -1304,10 +1308,34 @@ impl MailWindow {
         };
         let list = |pane: AnyElement| resizable_panel().size(px(380.)).size_range(px(280.)..px(640.)).child(pane);
         match self.view {
-            View::Mail => h_resizable("mail-panes")
-                .child(side(self.folder_pane(cx).into_any_element()))
-                .child(list(self.message_list(window, cx).into_any_element()))
-                .child(resizable_panel().child(self.reading_pane(window, cx))),
+            View::Mail => {
+                let folders = side(self.folder_pane(cx).into_any_element());
+                match self.settings.reading_pane {
+                    ReadingPane::Right => h_resizable("mail-panes")
+                        .child(folders)
+                        .child(list(self.message_list(window, cx).into_any_element()))
+                        .child(resizable_panel().child(self.reading_pane(window, cx))),
+                    ReadingPane::Bottom => {
+                        let split = v_resizable("mail-bottom")
+                            .child(
+                                resizable_panel()
+                                    .size(px(320.))
+                                    .size_range(px(120.)..px(900.))
+                                    .child(self.message_list(window, cx)),
+                            )
+                            .child(resizable_panel().child(self.reading_pane(window, cx)));
+                        h_resizable("mail-panes-bottom").child(folders).child(resizable_panel().child(split))
+                    }
+                    ReadingPane::Off | ReadingPane::Popout => {
+                        let over = self.settings.reading_pane == ReadingPane::Off && self.reading_open;
+                        let content = match over && self.shown().is_some() {
+                            true => self.fill_reader(window, cx),
+                            false => self.message_list(window, cx).into_any_element(),
+                        };
+                        h_resizable("mail-panes-wide").child(folders).child(resizable_panel().child(content))
+                    }
+                }
+            }
             View::Calendar => h_resizable("calendar-panes")
                 .child(side(self.calendar_pane(cx).into_any_element()))
                 .child(resizable_panel().child(self.week_view(cx)))

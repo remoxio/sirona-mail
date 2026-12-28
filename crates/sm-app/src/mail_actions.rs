@@ -457,7 +457,10 @@ impl MailWindow {
                     None => self.open(id, cx),
                 }
             }
-            _ => self.open(id, cx),
+            _ => {
+                self.open(id, cx);
+                self.reading_open = self.settings.reading_pane == sm_engine::ReadingPane::Off;
+            }
         }
     }
 

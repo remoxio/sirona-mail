@@ -1,7 +1,7 @@
 // The command bar: the toolbar, or a ribbon in its place, from one set of buttons per module.
 use gpui_kit::component::tab::{Tab, TabBar};
 use sm_core::commands::{self, Command, RIBBON};
-use sm_engine::CommandBar;
+use sm_engine::{CommandBar, Density, ReadingPane};
 
 use crate::*;
 
@@ -37,6 +37,19 @@ impl Look {
         }
     }
 }
+
+pub const PANES: [(ReadingPane, &str, &str); 4] = [
+    (ReadingPane::Right, "ribbon.reading_pane.right", "icons/panel-right.svg"),
+    (ReadingPane::Bottom, "ribbon.reading_pane.bottom", "icons/panel-bottom.svg"),
+    (ReadingPane::Off, "ribbon.reading_pane.off", "icons/maximize.svg"),
+    (ReadingPane::Popout, "ribbon.reading_pane.popout", "icons/app-window.svg"),
+];
+
+const DENSITIES: [(Density, &str); 3] = [
+    (Density::Roomy, "ribbon.density.roomy"),
+    (Density::Normal, "ribbon.density.cozy"),
+    (Density::Compact, "ribbon.density.compact"),
+];
 
 pub const BARS: [(CommandBar, &str); 3] = [
     (CommandBar::Toolbar, "settings.command_bar.toolbar"),
@@ -107,9 +120,11 @@ impl MailWindow {
             }
             CommandBar::Ribbon | CommandBar::Simplified => {
                 // Home, then the tabs with something to run here: Folder only in Mail.
+                let mail_view = |at: usize| self.view == View::Mail && RIBBON[at - 1].0 == "menu.view";
                 let shown: Vec<usize> = std::iter::once(0)
                     .chain((1..=RIBBON.len()).filter(|at| {
-                        RIBBON[at - 1].1.iter().flat_map(|(_, list)| list.iter()).any(|command| self.can(*command))
+                        mail_view(*at)
+                            || RIBBON[at - 1].1.iter().flat_map(|(_, list)| list.iter()).any(|c| self.can(*c))
                     }))
                     .collect();
                 let open = if shown.contains(&self.ribbon_tab) { self.ribbon_tab } else { 0 };
@@ -122,6 +137,7 @@ impl MailWindow {
                 let level = (first..LOOKS.len()).find(|level| fits(*level)).unwrap_or(first);
                 let (look, large) = (LOOKS[level], level == 0);
                 let groups = match open.checked_sub(1).and_then(|at| RIBBON.get(at)) {
+                    Some(_) if mail_view(open) => self.mail_view_tab(look, cx),
                     Some((_, groups)) => groups
                         .iter()
                         .map(|(caption, list)| {
@@ -430,5 +446,94 @@ impl MailWindow {
             groups.push(group(t("ribbon.reading"), [button.into_any_element()]));
         }
         groups
+    }
+
+    // Mail's View tab, as Outlook on the web's.
+    fn mail_view_tab(&self, look: Look, cx: &mut Context<Self>) -> Vec<Group> {
+        let t = |key: &str| sm_core::l10n::tr(key);
+        let svg = |path: &'static str| Icon::default().path(path);
+        let settings = look
+            .button(Button::new("view-settings"), IconName::Settings, t("ribbon.view_settings"))
+            .on_click(cx.listener(|this, _, window, cx| {
+                this.settings_page = 1;
+                this.run(Command::Settings, window, cx)
+            }));
+        let (threads, preview) = (self.settings.conversations, self.settings.preview);
+        let conversations = look
+            .button(Button::new("view-conversations"), svg("icons/messages-square.svg"), t("ribbon.conversations"))
+            .selected(threads)
+            .on_click(cx.listener(move |this, _, window, cx| {
+                this.change_settings(window, cx, |settings| settings.conversations = !threads)
+            }));
+        let preview = look
+            .button(Button::new("view-preview"), svg("icons/text-quote.svg"), t("ribbon.message_preview"))
+            .selected(preview)
+            .on_click(cx.listener(move |this, _, window, cx| {
+                this.change_settings(window, cx, |settings| settings.preview = !preview)
+            }));
+        let zoom = [Command::ZoomIn, Command::ZoomOut, Command::ZoomReset].map(|c| self.command_button(c, look, cx));
+        let mail = cx.weak_entity();
+        let ribbon = look
+            .button(Button::new("view-ribbon"), svg("icons/panel-top.svg"), t("ribbon.ribbon"))
+            .dropdown_caret(true)
+            .dropdown_menu({
+                let mail = mail.clone();
+                move |menu, window, cx| Self::layout_menu(menu, mail.clone(), window, cx)
+            });
+        let folders = look
+            .button(Button::new("view-folders"), IconName::PanelLeft, t("ribbon.folder_pane"))
+            .selected(self.folder_pane)
+            .on_click(cx.listener(|this, _, _, cx| {
+                this.folder_pane = !this.folder_pane;
+                cx.notify();
+            }));
+        let current = self.settings.reading_pane;
+        let pane_icon = PANES.iter().find(|(pane, ..)| *pane == current).map_or(PANES[0].2, |(.., icon)| *icon);
+        let reading = look
+            .button(Button::new("view-reading"), svg(pane_icon), t("ribbon.reading_pane"))
+            .dropdown_caret(true)
+            .dropdown_menu({
+                let mail = mail.clone();
+                move |menu, _, _| {
+                    PANES.iter().fold(menu, |menu, &(pane, label, _)| {
+                        let mail = mail.clone();
+                        menu.item(PopupMenuItem::new(t(label)).checked(pane == current).on_click(
+                            move |_, window, cx| {
+                                let _ = mail.update(cx, |this, cx| {
+                                    this.reading_open = false;
+                                    this.change_settings(window, cx, |settings| settings.reading_pane = pane)
+                                });
+                            },
+                        ))
+                    })
+                }
+            });
+        let density = self.settings.density;
+        let density = look
+            .button(Button::new("view-density"), svg("icons/rows-3.svg"), t("ribbon.density"))
+            .dropdown_caret(true)
+            .dropdown_menu(move |menu, _, _| {
+                DENSITIES.iter().fold(menu, |menu, &(chosen, label)| {
+                    let mail = mail.clone();
+                    menu.item(PopupMenuItem::new(t(label)).checked(chosen == density).on_click(move |_, window, cx| {
+                        let _ = mail.update(cx, |this, cx| this.change_settings(window, cx, |s| s.density = chosen));
+                    }))
+                })
+            });
+        vec![
+            group(t("ribbon.settings"), [settings.into_any_element()]),
+            group(t("ribbon.messages"), [conversations.into_any_element(), preview.into_any_element()]),
+            group(t("ribbon.zoom"), zoom),
+            group(t("ribbon.send_receive"), [self.command_button(Command::SendReceive, look, cx)]),
+            group(
+                t("ribbon.layout"),
+                [
+                    ribbon.into_any_element(),
+                    folders.into_any_element(),
+                    reading.into_any_element(),
+                    density.into_any_element(),
+                ],
+            ),
+        ]
     }
 }

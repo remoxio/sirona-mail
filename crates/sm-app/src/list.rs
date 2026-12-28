@@ -1,6 +1,9 @@
 // The message list: what is typed into search, filters, and the rows.
 use crate::*;
 
+// The sender column of the wide list.
+const WIDE_FROM: f32 = 220.;
+
 impl MailWindow {
     pub(crate) fn typed(&mut self, index: usize, query: String, cx: &mut Context<Self>) {
         self.query[index] = query;
@@ -208,7 +211,28 @@ impl MailWindow {
                     }))
                 })
             });
-        let pane = v_flex().size_full().track_focus(&self.list_focus).key_context("MessageList").child(header);
+        let columns = (self.settings.reading_pane != sm_engine::ReadingPane::Right).then(|| {
+            let t = |key: &str| sm_core::l10n::tr(key);
+            h_flex()
+                .flex_none()
+                .pl_4()
+                .pr_4()
+                .py_1()
+                .gap_3()
+                .border_b_1()
+                .border_color(border)
+                .text_xs()
+                .text_color(muted)
+                .child(div().w(px(WIDE_FROM)).flex_none().child(t("mail.column.from")))
+                .child(div().flex_1().child(t("mail.column.subject")))
+                .child(div().child(t("mail.column.received")))
+        });
+        let pane = v_flex()
+            .size_full()
+            .track_focus(&self.list_focus)
+            .key_context("MessageList")
+            .child(header)
+            .children(columns);
         if self.wide() {
             return pane.child(self.wide_results(cx));
         }
@@ -569,34 +593,33 @@ impl MailWindow {
             .border_color(border)
             .cursor_pointer()
             .map(|item| if selected { item.bg(active) } else { item.hover(|style| style.bg(hover)) })
-            .when(unread_row, |item| item.child(bar))
+            .when(unread_row, |item| item.child(bar));
+        let from = div().text_base().truncate().when(unread_row, |from| from.font_semibold()).child(from);
+        let stamp = h_flex()
+            .flex_none()
+            .gap_1()
+            .when(message.attachments, |row| row.child(Icon::new(IconName::Paperclip).xsmall().text_color(muted)))
+            .when(flagged_row, |row| row.child(Icon::new(IconName::Flag).xsmall().text_color(theme.danger)))
             .child(
-                h_flex()
-                    .justify_between()
-                    .gap_2()
-                    .child(div().text_base().truncate().when(unread_row, |from| from.font_semibold()).child(from))
-                    .child(
-                        h_flex()
-                            .flex_none()
-                            .gap_1()
-                            .when(message.attachments, |row| {
-                                row.child(Icon::new(IconName::Paperclip).xsmall().text_color(muted))
-                            })
-                            .when(flagged_row, |row| {
-                                row.child(Icon::new(IconName::Flag).xsmall().text_color(theme.danger))
-                            })
-                            .child(
-                                div()
-                                    .text_xs()
-                                    .map(|time| match unread_row {
-                                        true => time.font_semibold().text_color(unread),
-                                        false => time.text_color(muted),
-                                    })
-                                    .child(time),
-                            ),
-                    ),
-            )
-            .child(subject);
+                div()
+                    .text_xs()
+                    .map(|time| match unread_row {
+                        true => time.font_semibold().text_color(unread),
+                        false => time.text_color(muted),
+                    })
+                    .child(time),
+            );
+        let preview = (self.settings.preview && !message.preview.is_empty())
+            .then(|| div().text_xs().text_color(muted).truncate().child(message.preview.clone()));
+        // The wide list, with no reading pane beside it: sender, subject and time in columns.
+        let row = match self.settings.reading_pane != sm_engine::ReadingPane::Right {
+            true => row
+                .child(h_flex().gap_3().child(from.w(px(WIDE_FROM)).flex_none()).child(subject.flex_1()).child(stamp))
+                .when_some(preview, |row, preview| row.child(preview.pl(px(WIDE_FROM + 12.)))),
+            false => {
+                row.child(h_flex().justify_between().gap_2().child(from).child(stamp)).child(subject).children(preview)
+            }
+        };
         if gone {
             return row.into_any_element();
         }
@@ -629,6 +652,9 @@ impl MailWindow {
                 1 if plain && folding.is_some() => {
                     this.folded = folding.clone();
                     cx.notify();
+                }
+                2 if plain && this.settings.reading_pane == sm_engine::ReadingPane::Popout => {
+                    this.open_window(clicked.folder.clone(), clicked.message.clone(), window, cx)
                 }
                 2 if plain => this.open_tab(clicked.folder.clone(), &clicked.message, true, cx),
                 _ => this.click_row(id.clone(), event.modifiers(), window, cx),

@@ -3511,5 +3511,74 @@
   },
   "attachments.print": {
     "message": "Nyomtatás"
+  },
+  "ribbon.reading_pane.right": {
+    "message": "Jobb oldalon"
+  },
+  "ribbon.reading_pane.bottom": {
+    "message": "Alul"
+  },
+  "ribbon.reading_pane.off": {
+    "message": "Teljes képernyő"
+  },
+  "ribbon.reading_pane.popout": {
+    "message": "Csak külön ablakban"
+  },
+  "ribbon.density.roomy": {
+    "message": "Tágas"
+  },
+  "ribbon.density.cozy": {
+    "message": "Kényelmes"
+  },
+  "ribbon.density.compact": {
+    "message": "Tömör"
+  },
+  "ribbon.view_settings": {
+    "message": "Nézetbeállítások"
+  },
+  "ribbon.conversations": {
+    "message": "Beszélgetések"
+  },
+  "ribbon.message_preview": {
+    "message": "Üzenetelőnézet"
+  },
+  "ribbon.ribbon": {
+    "message": "Menüszalag"
+  },
+  "ribbon.folder_pane": {
+    "message": "Mappapanel"
+  },
+  "ribbon.reading_pane": {
+    "message": "Olvasóablak"
+  },
+  "ribbon.density": {
+    "message": "Sűrűség"
+  },
+  "ribbon.settings": {
+    "message": "Beállítások"
+  },
+  "ribbon.messages": {
+    "message": "Üzenetek"
+  },
+  "ribbon.layout": {
+    "message": "Elrendezés"
+  },
+  "mail.column.from": {
+    "message": "Feladó"
+  },
+  "mail.column.subject": {
+    "message": "Tárgy"
+  },
+  "mail.column.received": {
+    "message": "Érkezett"
+  },
+  "reading.close": {
+    "message": "Bezárás"
+  },
+  "reading.previous": {
+    "message": "Előző levél"
+  },
+  "reading.next": {
+    "message": "Következő levél"
   }
 }

@@ -4672,5 +4672,97 @@
   "attachments.print": {
     "description": "Attachment viewer's button",
     "message": "Print"
+  },
+  "ribbon.reading_pane.right": {
+    "description": "Mail view",
+    "message": "Show on the right"
+  },
+  "ribbon.reading_pane.bottom": {
+    "description": "Mail view",
+    "message": "Show on the bottom"
+  },
+  "ribbon.reading_pane.off": {
+    "description": "Mail view",
+    "message": "Fill screen"
+  },
+  "ribbon.reading_pane.popout": {
+    "description": "Mail view",
+    "message": "Pop-out only"
+  },
+  "ribbon.density.roomy": {
+    "description": "Mail view",
+    "message": "Roomy"
+  },
+  "ribbon.density.cozy": {
+    "description": "Mail view",
+    "message": "Cozy"
+  },
+  "ribbon.density.compact": {
+    "description": "Mail view",
+    "message": "Compact"
+  },
+  "ribbon.view_settings": {
+    "description": "Mail view",
+    "message": "View settings"
+  },
+  "ribbon.conversations": {
+    "description": "Mail view",
+    "message": "Conversations"
+  },
+  "ribbon.message_preview": {
+    "description": "Mail view",
+    "message": "Message preview"
+  },
+  "ribbon.ribbon": {
+    "description": "Mail view",
+    "message": "Ribbon"
+  },
+  "ribbon.folder_pane": {
+    "description": "Mail view",
+    "message": "Folder pane"
+  },
+  "ribbon.reading_pane": {
+    "description": "Mail view",
+    "message": "Reading pane"
+  },
+  "ribbon.density": {
+    "description": "Mail view",
+    "message": "Density"
+  },
+  "ribbon.settings": {
+    "description": "Mail view",
+    "message": "Settings"
+  },
+  "ribbon.messages": {
+    "description": "Mail view",
+    "message": "Messages"
+  },
+  "ribbon.layout": {
+    "description": "Mail view",
+    "message": "Layout"
+  },
+  "mail.column.from": {
+    "description": "Mail view",
+    "message": "From"
+  },
+  "mail.column.subject": {
+    "description": "Mail view",
+    "message": "Subject"
+  },
+  "mail.column.received": {
+    "description": "Mail view",
+    "message": "Received"
+  },
+  "reading.close": {
+    "description": "Mail view",
+    "message": "Close"
+  },
+  "reading.previous": {
+    "description": "Mail view",
+    "message": "Previous mail"
+  },
+  "reading.next": {
+    "description": "Mail view",
+    "message": "Next mail"
   }
 }

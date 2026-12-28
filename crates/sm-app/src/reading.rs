@@ -65,6 +65,36 @@ impl MailWindow {
         self.tabbed(content, window, cx)
     }
 
+    // The reading pane off: the opened mail over the list, with Close and the mails before and after it.
+    pub(crate) fn fill_reader(&self, window: &Window, cx: &mut Context<Self>) -> AnyElement {
+        let tool =
+            |id: &'static str, icon: IconName, tip: String| Button::new(id).ghost().small().icon(icon).tooltip(tip);
+        let bar = h_flex()
+            .flex_none()
+            .px_2()
+            .py_1()
+            .gap_1()
+            .border_b_1()
+            .border_color(cx.theme().border)
+            .child(tool("fill-close", IconName::Close, sm_core::t!("reading.close")).on_click(cx.listener(
+                |this, _, window, cx| {
+                    this.reading_open = false;
+                    window.focus(&this.list_focus, cx);
+                    cx.notify();
+                },
+            )))
+            .child(
+                tool("fill-previous", IconName::ChevronUp, sm_core::t!("reading.previous"))
+                    .on_click(cx.listener(|this, _, _, cx| this.step(-1, false, cx))),
+            )
+            .child(
+                tool("fill-next", IconName::ChevronDown, sm_core::t!("reading.next"))
+                    .on_click(cx.listener(|this, _, _, cx| this.step(1, false, cx))),
+            );
+        let pane = self.reading_pane(window, cx).into_any_element();
+        v_flex().size_full().child(bar).child(div().flex_1().min_h_0().child(pane)).into_any_element()
+    }
+
     // Swaps to the next mail once its body is laid out, so the pane never shows half of one.
     fn held(&self, folder: String, message: MessageSummary, cx: &mut Context<Self>) -> (String, MessageSummary) {
         const HOLD: std::time::Duration = std::time::Duration::from_millis(400);

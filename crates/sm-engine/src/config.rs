@@ -128,6 +128,17 @@ pub enum Density {
     Roomy,
 }
 
+// Where an opened mail shows: beside the list, under it, over it, or in a window of its own.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum ReadingPane {
+    #[default]
+    Right,
+    Bottom,
+    Off,
+    Popout,
+}
+
 pub use sm_core::Sort;
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
@@ -159,6 +170,9 @@ pub struct Settings {
     // Text size in percent of the desktop's.
     pub text_scale: u32,
     pub density: Density,
+    pub reading_pane: ReadingPane,
+    // A line of each mail's text under its subject in the list.
+    pub preview: bool,
     // Asks GitHub for the newest release at start.
     pub check_updates: bool,
     // The Inboxes' unread count on the taskbar or dock icon.
@@ -213,6 +227,8 @@ impl Default for Settings {
             work_hours: (8, 17),
             text_scale: 100,
             density: Density::Normal,
+            reading_pane: ReadingPane::Right,
+            preview: true,
             check_updates: true,
             unread_badge: true,
             tray: false,

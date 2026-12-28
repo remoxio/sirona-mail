@@ -174,10 +174,10 @@ Worth taking from OWA's ribbon, reading pane and settings, in the order they are
 | Paperclip on mail list rows with attachments | Done | — |
 | Attachment viewer over the whole reading pane, a backdrop on the mail, a top bar with name, Download, Print, Open with app, Close | Done | — |
 | Printing through the system's print dialog: the mail as shown, and PDF and picture attachments | Done on Linux (the xdg print portal; the mail laid out light on A4 pages; macOS and Windows keep the browser page) | — |
-| View tab: View settings, Conversations, Message preview, Zoom, Sync, Ribbon ▾, Folder pane, Reading pane ▾, Density ▾ | — | P1 |
-| Reading pane at the bottom, the list in columns (From, Subject, Received) | — | P1 |
-| Reading pane off: the list fills the window; an opened mail fills it with Close and previous/next | — | P2 |
-| Pop-out only: mail opens in its own window | — | P2 |
+| View tab: View settings, Conversations, Message preview, Zoom, Sync, Ribbon ▾, Folder pane, Reading pane ▾, Density ▾ | Done (in the ribbon; the toolbar keeps the View menu) | — |
+| Reading pane at the bottom, the list in columns (From, Subject, Received) | Done | — |
+| Reading pane off: the list fills the window; an opened mail fills it with Close and previous/next | Done | — |
+| Pop-out only: mail opens in its own window | Done (a double click opens the window; a single click selects) | — |
 | Mail Home: Block sender, Report phishing, Reply with meeting, Rules, Categorise, Print | — | P2 |
 | Calendar: Day ▾ (1 to 7 days), Print; View tab: Time scale, Calendar settings; settings for time scale and week numbers | — | P2 |
 | Contacts Home: Edit, Delete, Email, Share as vCard, Favourites; View tab: People settings, Density, Sync | — | P2 |
