@@ -175,6 +175,10 @@ pub struct Settings {
     pub time_scale: u32,
     // Week numbers beside the small month and the month view.
     pub week_numbers: bool,
+    // People listed and sorted by last name: "Lovelace, Ada".
+    pub last_name_first: bool,
+    // Contacts' ids, listed above the others.
+    pub favourite_contacts: Vec<String>,
     // A line of each mail's text under its subject in the list.
     pub preview: bool,
     // Asks GitHub for the newest release at start.
@@ -234,6 +238,8 @@ impl Default for Settings {
             reading_pane: ReadingPane::Right,
             time_scale: 30,
             week_numbers: false,
+            last_name_first: false,
+            favourite_contacts: Vec::new(),
             preview: true,
             check_updates: true,
             unread_badge: true,

@@ -181,8 +181,8 @@ Worth taking from OWA's ribbon, reading pane and settings, in the order they are
 | Mail Home: Block sender, Reply with meeting, Rules, Categorise, Print | Done (Report phishing left out: no provider takes the report) | — |
 | Calendar: Day ▾ (1 to 7 days); View tab: Time scale, week numbers, Calendar settings; settings for time scale and week numbers | Done | — |
 | Calendar Print | — | P3 |
-| Contacts Home: Edit, Delete, Email, Share as vCard, Favourites; View tab: People settings, Density, Sync | — | P2 |
-| People settings: show names first name first or last name first | — | P3 |
+| Contacts Home: Edit, Delete, Email, Share as vCard, Favourites; View tab: People settings, Density, Sync | Done | — |
+| People settings: show names first name first or last name first | Done (the last word is taken as the family name; groups and companies keep theirs) | — |
 
 ## Suggested order
 

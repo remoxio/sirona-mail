@@ -72,17 +72,35 @@ impl MailWindow {
         let mut lines = Vec::new();
         let mut last_letter = None;
         let in_book = |contact: &&Contact| self.book.as_ref().is_none_or(|book| contact.book == *book);
-        for (index, contact) in contacts.iter().enumerate().filter(|(_, contact)| in_book(contact)) {
-            let (emails, phones) = (contact.emails.join(" "), contact.phones.join(" "));
-            if !crate::matches(&self.query[2], &[&contact.name, &contact.organization, &emails, &phones]) {
-                continue;
-            }
-            let letter = contact.name.chars().next().map(|letter| letter.to_uppercase().to_string());
+        let mut shown: Vec<(usize, String)> = contacts
+            .iter()
+            .enumerate()
+            .filter(|(_, contact)| in_book(contact))
+            .filter(|(_, contact)| {
+                let (emails, phones) = (contact.emails.join(" "), contact.phones.join(" "));
+                crate::matches(&self.query[2], &[&contact.name, &contact.organization, &emails, &phones])
+            })
+            .map(|(index, contact)| (index, self.contact_name(contact)))
+            .collect();
+        if self.settings.last_name_first {
+            shown.sort_by_key(|(_, name)| name.to_lowercase());
+        }
+        let favourites: Vec<usize> = shown
+            .iter()
+            .filter(|(index, _)| self.settings.favourite_contacts.contains(&contacts[*index].id))
+            .map(|(index, _)| *index)
+            .collect();
+        if !favourites.is_empty() {
+            lines.push(Line::Letter(sm_core::t!("contacts.favourites")));
+            lines.extend(favourites.into_iter().map(|index| Line::Contact(index, true)));
+        }
+        for (index, name) in shown {
+            let letter = name.chars().next().map(|letter| letter.to_uppercase().to_string());
             if letter != last_letter {
                 lines.push(Line::Letter(letter.clone().unwrap_or_default()));
                 last_letter = letter;
             }
-            lines.push(Line::Contact(index));
+            lines.push(Line::Contact(index, false));
         }
         // The directory's people not already among the contacts, under their own heading.
         let query = self.query[2].trim();
@@ -101,7 +119,8 @@ impl MailWindow {
             return pane.child(placeholder(IconName::Users, sm_core::t!("contacts.none_match"), muted));
         }
         let rem = window.rem_size();
-        let sizes = lines.iter().map(|line| size(px(0.), line.height().to_pixels(rem))).collect();
+        let density = self.settings.density;
+        let sizes = lines.iter().map(|line| size(px(0.), line.height(density).to_pixels(rem))).collect();
         let list = v_virtual_list(cx.entity(), "contacts", Rc::new(sizes), move |this, range, _, cx| {
             range.map(|index| this.contact_line(&lines[index], cx)).collect::<Vec<_>>()
         })
@@ -125,7 +144,7 @@ impl MailWindow {
             Line::Letter(letter) => {
                 return div()
                     .w_full()
-                    .h(line.height())
+                    .h(line.height(self.settings.density))
                     .px_3()
                     .pt_3()
                     .pb_1()
@@ -135,13 +154,13 @@ impl MailWindow {
                     .child(letter.clone())
                     .into_any_element();
             }
-            Line::Contact(index) => self.contacts.get(&self.selected.0).and_then(|contacts| contacts.get(*index)),
+            Line::Contact(index, _) => self.contacts.get(&self.selected.0).and_then(|contacts| contacts.get(*index)),
             Line::Person(person) => {
                 let (account, start) = (self.selected.0, person.clone());
                 return h_flex()
                     .id(SharedString::from(format!("person-{}", person.emails.first().cloned().unwrap_or_default())))
                     .w_full()
-                    .h(line.height())
+                    .h(line.height(self.settings.density))
                     .px_3()
                     .gap_3()
                     .border_b_1()
@@ -171,10 +190,11 @@ impl MailWindow {
             0 => contact.emails.first().or(contact.phones.first()).cloned().unwrap_or_default(),
             count => sm_core::t!("contacts.group.people", count = count),
         };
+        let favourite = matches!(line, Line::Contact(_, true));
         h_flex()
-            .id(SharedString::from(format!("contact-{}", contact.id)))
+            .id(SharedString::from(format!("contact-{}-{favourite}", contact.id)))
             .w_full()
-            .h(line.height())
+            .h(line.height(self.settings.density))
             .px_3()
             .gap_3()
             .border_b_1()
@@ -185,7 +205,7 @@ impl MailWindow {
             .child(
                 v_flex()
                     .min_w_0()
-                    .child(div().text_sm().truncate().child(contact.name.clone()))
+                    .child(div().text_sm().truncate().child(self.contact_name(contact)))
                     .child(div().text_xs().truncate().text_color(muted).child(detail)),
             )
             .on_click(cx.listener(move |this, _, _, cx| {
@@ -193,6 +213,44 @@ impl MailWindow {
                 cx.notify();
             }))
             .into_any_element()
+    }
+
+    pub fn contact_name(&self, contact: &Contact) -> String {
+        // Groups and companies keep their names.
+        let person = contact.members.is_empty() && contact.name != contact.organization;
+        match self.settings.last_name_first && person {
+            true => sm_core::names::last_first(&contact.name),
+            false => contact.name.clone(),
+        }
+    }
+
+    pub fn shown_contact(&self) -> Option<&Contact> {
+        let contacts = self.contacts.get(&self.selected.0)?;
+        contacts.iter().find(|contact| self.contact.as_deref() == Some(contact.id.as_str()))
+    }
+
+    pub fn toggle_favourite(&mut self, id: String, window: &mut Window, cx: &mut Context<Self>) {
+        self.change_settings(window, cx, |settings| {
+            match settings.favourite_contacts.iter().position(|kept| *kept == id) {
+                Some(at) => drop(settings.favourite_contacts.remove(at)),
+                None => settings.favourite_contacts.push(id),
+            }
+        })
+    }
+
+    // The contact as a .vcf file on a new message.
+    pub fn share_contact(&mut self, contact: &Contact, window: &mut Window, cx: &mut Context<Self>) {
+        let Some(dir) = self.engine.files() else { return };
+        let name = sm_engine::safe_name(&contact.name);
+        let file = dir.join("shared").join(format!("{}.vcf", if name.is_empty() { "contact".into() } else { name }));
+        let written = std::fs::create_dir_all(file.parent().unwrap_or(dir))
+            .and_then(|_| std::fs::write(&file, sm_engine::contacts_text(std::slice::from_ref(contact))));
+        if let Err(error) = written {
+            use gpui_kit::component::{WindowExt, notification::Notification};
+            return window.push_notification(Notification::error(error.to_string()), cx);
+        }
+        let draft = sm_core::respond::Draft { subject: contact.name.clone(), files: vec![file], ..Default::default() };
+        self.compose(Some(draft), window, cx)
     }
 
     pub fn contact_card(&self, cx: &mut Context<Self>) -> impl IntoElement {
@@ -296,17 +354,20 @@ impl MailWindow {
 
 enum Line {
     Letter(String),
-    Contact(usize),
+    // Its index; true when listed among the favourites.
+    Contact(usize, bool),
     // Found in the directory; a click keeps them as a contact.
     Person(Box<Contact>),
 }
 
 impl Line {
     // Fixed row height so only visible rows are built.
-    fn height(&self) -> Rems {
-        match self {
-            Line::Letter(_) => rems(2.25),
-            Line::Contact(_) | Line::Person(_) => rems(3.375),
+    fn height(&self, density: sm_engine::Density) -> Rems {
+        match (self, density) {
+            (Line::Letter(_), _) => rems(2.25),
+            (_, sm_engine::Density::Compact) => rems(2.75),
+            (_, sm_engine::Density::Normal) => rems(3.375),
+            (_, sm_engine::Density::Roomy) => rems(4.),
         }
     }
 }

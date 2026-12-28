@@ -30,7 +30,7 @@ use sm_core::{
     Rule, SharedMailbox, Task,
 };
 use sm_dav::DavBackend;
-pub use sm_dav::{DavSettings, Invitation, invitation, reply_text};
+pub use sm_dav::{DavSettings, Invitation, contacts_text, invitation, reply_text};
 use sm_ews::EwsBackend;
 pub use sm_ews::EwsSettings;
 pub use sm_gmail::GmailSettings;

@@ -4816,5 +4816,33 @@
   "settings.week_numbers": {
     "description": "Calendar",
     "message": "Show week numbers"
+  },
+  "contacts.favourites": {
+    "description": "Contacts",
+    "message": "Favourites"
+  },
+  "toolbar.email_contact": {
+    "description": "Contacts",
+    "message": "Email"
+  },
+  "toolbar.share_vcard": {
+    "description": "Contacts",
+    "message": "Share as vCard"
+  },
+  "toolbar.favourite": {
+    "description": "Contacts",
+    "message": "Favourite"
+  },
+  "ribbon.name_order": {
+    "description": "Contacts",
+    "message": "Show names"
+  },
+  "ribbon.name_order.first": {
+    "description": "Contacts",
+    "message": "First name first"
+  },
+  "ribbon.name_order.last": {
+    "description": "Contacts",
+    "message": "Last name first"
   }
 }

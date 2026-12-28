@@ -23,6 +23,7 @@ pub mod l10n;
 pub mod links;
 pub mod list_filter;
 pub mod mime;
+pub mod names;
 pub mod outbox;
 pub mod pdf;
 pub mod preview;

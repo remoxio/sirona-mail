@@ -120,7 +120,7 @@ impl MailWindow {
             }
             CommandBar::Ribbon | CommandBar::Simplified => {
                 // Home, then the tabs with something to run here: Folder only in Mail.
-                let own_view = matches!(self.view, View::Mail | View::Calendar);
+                let own_view = matches!(self.view, View::Mail | View::Calendar | View::People);
                 let mail_view = |at: usize| own_view && RIBBON[at - 1].0 == "menu.view";
                 let shown: Vec<usize> = std::iter::once(0)
                     .chain((1..=RIBBON.len()).filter(|at| {
@@ -139,6 +139,7 @@ impl MailWindow {
                 let (look, large) = (LOOKS[level], level == 0);
                 let groups = match open.checked_sub(1).and_then(|at| RIBBON.get(at)) {
                     Some(_) if mail_view(open) && self.view == View::Calendar => self.calendar_view_tab(look, cx),
+                    Some(_) if mail_view(open) && self.view == View::People => self.people_view_tab(look, cx),
                     Some(_) if mail_view(open) => self.mail_view_tab(look, cx),
                     Some((_, groups)) => groups
                         .iter()
@@ -366,6 +367,7 @@ impl MailWindow {
                     .on_click(cx.listener(|this, _, window, cx| this.contacts_file(true, window, cx)));
                 vec![
                     group(t("ribbon.new"), std::iter::once(new.into_any_element()).chain(group_button)),
+                    group(t("ribbon.actions"), self.contact_actions(look, cx)),
                     group(t("ribbon.share"), [import.into_any_element(), export.into_any_element()]),
                 ]
             }
@@ -553,6 +555,112 @@ impl MailWindow {
         ]
     }
 
+    // Edit, Delete, Email, Share as vCard and Favourite for the contact shown.
+    fn contact_actions(&self, look: Look, cx: &mut Context<Self>) -> Vec<AnyElement> {
+        let t = |key: &str| sm_core::l10n::tr(key);
+        let account = self.selected.0;
+        let contact = self.shown_contact().cloned();
+        let none = contact.is_none();
+        let group = contact.as_ref().is_some_and(|contact| !contact.members.is_empty());
+        let favourite = contact.as_ref().is_some_and(|c| self.settings.favourite_contacts.contains(&c.id));
+        let with = |f: fn(&mut Self, Contact, &mut Window, &mut Context<Self>)| {
+            let contact = contact.clone();
+            cx.listener(move |this: &mut Self, _: &ClickEvent, window, cx| {
+                if let Some(contact) = contact.clone() {
+                    f(this, contact, window, cx)
+                }
+            })
+        };
+        vec![
+            look.button(Button::new("contact-edit"), IconName::Pencil, t("contacts.edit"))
+                .disabled(none || (group && !self.writes_groups(account)))
+                .on_click(with(|this, contact, window, cx| {
+                    let account = this.selected.0;
+                    this.edit_contact(account, Some(contact.clone()), contact, window, cx)
+                }))
+                .into_any_element(),
+            look.button(Button::new("contact-delete"), IconName::Trash, t("contacts.delete"))
+                .disabled(none)
+                .on_click(with(|this, contact, window, cx| {
+                    let account = this.selected.0;
+                    this.ask_delete_contact(account, contact, window, cx)
+                }))
+                .into_any_element(),
+            look.button(Button::new("contact-email"), IconName::Mail, t("toolbar.email_contact"))
+                .disabled(contact.as_ref().is_none_or(|c| c.emails.is_empty() && c.members.is_empty()))
+                .on_click(with(|this, contact, window, cx| {
+                    let to = match contact.members.is_empty() {
+                        true => contact
+                            .emails
+                            .iter()
+                            .take(1)
+                            .map(|address| sm_core::Mailbox { name: contact.name.clone(), address: address.clone() })
+                            .collect(),
+                        false => contact.members.clone(),
+                    };
+                    this.compose(Some(sm_core::respond::Draft { to, ..Default::default() }), window, cx)
+                }))
+                .into_any_element(),
+            look.button(Button::new("contact-share"), IconName::Send, t("toolbar.share_vcard"))
+                .disabled(none)
+                .on_click(with(|this, contact, window, cx| this.share_contact(&contact, window, cx)))
+                .into_any_element(),
+            look.button(Button::new("contact-favourite"), IconName::Star, t("toolbar.favourite"))
+                .selected(favourite)
+                .disabled(none)
+                .on_click(with(|this, contact, window, cx| this.toggle_favourite(contact.id, window, cx)))
+                .into_any_element(),
+        ]
+    }
+
+    // People's View tab: how names show, density, and checking for changes.
+    fn people_view_tab(&self, look: Look, cx: &mut Context<Self>) -> Vec<Group> {
+        let t = |key: &str| sm_core::l10n::tr(key);
+        let last = self.settings.last_name_first;
+        let mail = cx.weak_entity();
+        let names = look
+            .button(Button::new("name-order"), IconName::User, t("ribbon.name_order"))
+            .dropdown_caret(true)
+            .dropdown_menu({
+                let mail = mail.clone();
+                move |menu, _, _| {
+                    [(false, "ribbon.name_order.first"), (true, "ribbon.name_order.last")].into_iter().fold(
+                        menu,
+                        |menu, (wanted, label)| {
+                            let mail = mail.clone();
+                            menu.item(PopupMenuItem::new(t(label)).checked(wanted == last).on_click(
+                                move |_, window, cx| {
+                                    let _ = mail.update(cx, |this, cx| {
+                                        this.change_settings(window, cx, |s| s.last_name_first = wanted)
+                                    });
+                                },
+                            ))
+                        },
+                    )
+                }
+            });
+        vec![
+            group(t("ribbon.settings"), [names.into_any_element(), self.density_button(look, cx)]),
+            group(t("ribbon.send_receive"), [self.command_button(Command::SendReceive, look, cx)]),
+        ]
+    }
+
+    fn density_button(&self, look: Look, cx: &mut Context<Self>) -> AnyElement {
+        let t = |key: &str| sm_core::l10n::tr(key);
+        let (density, mail) = (self.settings.density, cx.weak_entity());
+        look.button(Button::new("view-density"), Icon::default().path("icons/rows-3.svg"), t("ribbon.density"))
+            .dropdown_caret(true)
+            .dropdown_menu(move |menu, _, _| {
+                DENSITIES.iter().fold(menu, |menu, &(chosen, label)| {
+                    let mail = mail.clone();
+                    menu.item(PopupMenuItem::new(t(label)).checked(chosen == density).on_click(move |_, window, cx| {
+                        let _ = mail.update(cx, |this, cx| this.change_settings(window, cx, |s| s.density = chosen));
+                    }))
+                })
+            })
+            .into_any_element()
+    }
+
     fn shown_body(&self) -> bool {
         self.shown().is_some_and(|(folder, message)| self.bodies.contains_key(&(self.selected.0, folder, message.id)))
     }
@@ -646,18 +754,6 @@ impl MailWindow {
                     })
                 }
             });
-        let density = self.settings.density;
-        let density = look
-            .button(Button::new("view-density"), svg("icons/rows-3.svg"), t("ribbon.density"))
-            .dropdown_caret(true)
-            .dropdown_menu(move |menu, _, _| {
-                DENSITIES.iter().fold(menu, |menu, &(chosen, label)| {
-                    let mail = mail.clone();
-                    menu.item(PopupMenuItem::new(t(label)).checked(chosen == density).on_click(move |_, window, cx| {
-                        let _ = mail.update(cx, |this, cx| this.change_settings(window, cx, |s| s.density = chosen));
-                    }))
-                })
-            });
         vec![
             group(t("ribbon.settings"), [settings.into_any_element()]),
             group(t("ribbon.messages"), [conversations.into_any_element(), preview.into_any_element()]),
@@ -669,7 +765,7 @@ impl MailWindow {
                     ribbon.into_any_element(),
                     folders.into_any_element(),
                     reading.into_any_element(),
-                    density.into_any_element(),
+                    self.density_button(look, cx),
                 ],
             ),
         ]

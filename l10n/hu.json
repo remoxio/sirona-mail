@@ -3619,5 +3619,26 @@
   },
   "settings.week_numbers": {
     "message": "Hetek számának megjelenítése"
+  },
+  "contacts.favourites": {
+    "message": "Kedvencek"
+  },
+  "toolbar.email_contact": {
+    "message": "E-mail"
+  },
+  "toolbar.share_vcard": {
+    "message": "Megosztás vCardként"
+  },
+  "toolbar.favourite": {
+    "message": "Kedvenc"
+  },
+  "ribbon.name_order": {
+    "message": "Nevek"
+  },
+  "ribbon.name_order.first": {
+    "message": "Utónév elöl"
+  },
+  "ribbon.name_order.last": {
+    "message": "Vezetéknév elöl"
   }
 }
