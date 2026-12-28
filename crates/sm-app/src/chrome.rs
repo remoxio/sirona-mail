@@ -175,14 +175,11 @@ impl MailWindow {
                 .p_2()
                 .child(Self::account_tile(account, px(32.)))
                 .child(
-                    div()
+                    v_flex()
                         .flex_1()
                         .min_w_0()
-                        .text_sm()
-                        .font_semibold()
-                        .text_color(ink)
-                        .truncate()
-                        .child(account.name.clone()),
+                        .child(div().text_sm().font_semibold().text_color(ink).truncate().child(account.name.clone()))
+                        .child(div().text_xs().text_color(muted).truncate().child(self.main_address(index))),
                 ),
             false => card
                 .w(px(60.))
@@ -213,7 +210,7 @@ impl MailWindow {
             let on = index == self.owner_of(self.selected.0);
             h_flex()
                 .id(("switch-account", at))
-                .h(px(36.))
+                .h(px(44.))
                 .px_2()
                 .gap_3()
                 .rounded(px(6.))
@@ -221,7 +218,13 @@ impl MailWindow {
                 .when(at == highlighted, |row| row.bg(accent.opacity(0.15)))
                 .when(at != highlighted, |row| row.hover(|row| row.bg(hover)))
                 .child(Self::account_tile(account, px(22.)))
-                .child(div().flex_1().min_w_0().truncate().child(account.name.clone()))
+                .child(
+                    v_flex()
+                        .flex_1()
+                        .min_w_0()
+                        .child(div().truncate().child(account.name.clone()))
+                        .child(div().text_xs().text_color(muted).truncate().child(self.main_address(index))),
+                )
                 .when(unread > 0, |row| {
                     row.child(div().px_1p5().rounded_full().bg(muted.opacity(0.2)).text_xs().child(compact(unread)))
                 })

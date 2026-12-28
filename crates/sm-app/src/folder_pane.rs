@@ -131,38 +131,10 @@ impl MailWindow {
 
     pub(crate) fn account_pane(&self, content: Option<AnyElement>, icon: IconName, cx: &mut Context<Self>) -> Div {
         let index = self.selected.0;
-        let owner = self.owner_of(index);
-        let (account, address) = (&self.accounts[owner], self.main_address(owner));
         let theme = cx.theme();
         let muted = theme.muted_foreground;
-        let header = h_flex()
-            .h(px(52.))
-            .flex_none()
-            .px_3()
-            .gap_2()
-            .border_b_1()
-            .border_color(theme.border)
-            .child({
-                let icon = div().size(px(16.)).flex().items_center().justify_center().text_color(rgb(account.color));
-                let (count, x, _) = self.entering;
-                match count == 0 || x != 0. || cx.reduce_motion() {
-                    true => icon.child(account_icon::draw(&account.icon, px(16.))).into_any_element(),
-                    false => {
-                        let name = account.icon.clone();
-                        icon.with_animation(("header-icon", count), glide::animation(glide::ICON), move |icon, t| {
-                            icon.child(account_icon::draw(&name, px(14. + 2. * t)))
-                        })
-                        .into_any_element()
-                    }
-                }
-            })
-            .child(
-                v_flex()
-                    .min_w_0()
-                    .child(div().text_xs().font_semibold().child(account.name.to_uppercase()))
-                    .child(div().text_xs().truncate().text_color(muted).child(address)),
-            );
-        let pane = v_flex().size_full().bg(theme.sidebar).text_sm().child(header);
+        // The account and its address are on the rail's card.
+        let pane = v_flex().size_full().bg(theme.sidebar).text_sm();
         match &self.status[index] {
             Status::SignIn(reason) => {
                 return pane.child(self.sign_in_form(index, reason.as_deref(), cx)).children(content);
@@ -202,9 +174,14 @@ impl MailWindow {
         pane.child(content).children(footer)
     }
 
-    // A shared mailbox's name over its folders, as Outlook's; a click folds it.
-    fn mailbox_heading(&self, member: usize, cx: &mut Context<Self>) -> impl IntoElement {
+    // A mailbox's address over its folders, the own and the shared alike, as Outlook's; a click folds it.
+    fn mailbox_heading(&self, member: usize, first: bool, cx: &mut Context<Self>) -> impl IntoElement {
         let account = &self.accounts[member];
+        let shown = match self.owner_of(member) == member {
+            true => self.main_address(member),
+            false => account.address.clone(),
+        };
+        let shown = if shown.is_empty() { account.name.clone() } else { shown };
         let folded = self.collapsed.contains(&(member, Vec::new()));
         let muted = cx.theme().muted_foreground;
         let unread = folder_tree::inbox_unread(account);
@@ -214,7 +191,7 @@ impl MailWindow {
             .child(
                 h_flex()
                     .id(("mailbox", member))
-                    .mt_3()
+                    .when(!first, |row| row.mt_3())
                     .h(px(30.))
                     .px_1()
                     .gap_1p5()
@@ -227,7 +204,7 @@ impl MailWindow {
                             .text_color(muted),
                     )
                     .child(div().text_color(rgb(account.color)).child(account_icon::draw(&account.icon, px(14.))))
-                    .child(div().flex_1().min_w_0().truncate().font_semibold().child(account.name.clone()))
+                    .child(div().flex_1().min_w_0().truncate().font_semibold().child(shown))
                     .when(folded && unread > 0, |row| {
                         row.child(
                             div().text_xs().font_semibold().text_color(cx.theme().primary).child(unread.to_string()),
@@ -265,8 +242,8 @@ impl MailWindow {
         let content = family.iter().any(|member| !self.accounts[*member].folders.is_empty()).then(|| {
             let mut tree = v_flex().flex_1().min_h_0().p_2();
             for (at, &member) in family.iter().enumerate() {
-                if at > 0 {
-                    tree = tree.child(self.mailbox_heading(member, cx));
+                if family.len() > 1 {
+                    tree = tree.child(self.mailbox_heading(member, at == 0, cx));
                     if self.collapsed.contains(&(member, Vec::new())) {
                         continue;
                     }
