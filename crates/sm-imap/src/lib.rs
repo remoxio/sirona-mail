@@ -27,7 +27,7 @@ use serde::Deserialize;
 use sm_core::mime::{headers, read, thread};
 use sm_core::{
     Attachment, AutoReply, Error, Folder, FolderChange, FolderRole, MailBackend, MessageBody, MessageSummary,
-    NewAttachment, Outgoing, Respond, Result, Rule, other, timed,
+    NewAttachment, Outgoing, Respond, Result, Rule, SharedMailbox, other, timed,
 };
 use sm_smtp::SmtpSettings;
 use tokio::io::{AsyncRead, AsyncWrite, ReadBuf};
@@ -43,6 +43,41 @@ pub struct ImapSettings {
     pub username: String,
     #[serde(skip)]
     pub oauth: bool,
+    // Another's mailbox this login opens: the folder it lives under, e.g. "Other Users/anna".
+    #[serde(skip)]
+    pub root: Option<String>,
+}
+
+// Where servers put others' and shared mailboxes (RFC 2342's usual names).
+const SHARED_TOPS: [&str; 8] =
+    ["Other Users", "Shared Folders", "Shared", "user", "Users", "Public Folders", "#shared", "#public"];
+
+// Each mailbox under those, from the folder names and their delimiters.
+fn shared_roots(names: &[(String, Option<String>)]) -> Vec<SharedMailbox> {
+    let mut found: Vec<SharedMailbox> = Vec::new();
+    for (name, delimiter) in names {
+        let Some(delimiter) = delimiter else { continue };
+        let mut parts = name.splitn(3, delimiter.as_str());
+        let (Some(top), Some(who)) = (parts.next(), parts.next()) else { continue };
+        let place = format!("{top}{delimiter}{who}");
+        if who.is_empty() || !SHARED_TOPS.iter().any(|known| known.eq_ignore_ascii_case(top)) {
+            continue;
+        }
+        if found.iter().all(|known| known.place != place) {
+            let who = utf7_imap::decode_utf7_imap(who.to_string());
+            let address = if who.contains('@') { who.clone() } else { String::new() };
+            found.push(SharedMailbox { name: who, address, place });
+        }
+    }
+    found
+}
+
+// Ids found under the root back to the server's names; folders only implied get the root before them.
+fn rebase(folders: &mut [Folder], names: &HashMap<String, String>, root: &str, delimiter: &str) {
+    for folder in folders {
+        folder.id = names.get(&folder.id).cloned().unwrap_or_else(|| format!("{root}{delimiter}{}", folder.id));
+        rebase(&mut folder.children, names, root, delimiter);
+    }
 }
 
 fn tls_by_default() -> bool {
@@ -708,16 +743,30 @@ impl ImapBackend {
         let icloud = self.settings.host.ends_with("mail.me.com");
         let gmail = self.gmail();
         let host = self.settings.host.clone();
+        let root = self.settings.root.clone();
         let session = self.session().await?;
-        let listing = async { session.list(Some(""), Some("*")).await?.try_collect::<Vec<Name>>().await };
+        let pattern = root.as_deref().map_or_else(|| "*".to_string(), |root| quote(&format!("{root}*")));
+        let listing = async { session.list(Some(""), Some(&pattern)).await?.try_collect::<Vec<Name>>().await };
         let names = wire.checked(&host, timed(|| format!("{host} LIST"), listing).await)?;
-        let names: Vec<&Name> = names.iter().filter(|name| !(icloud && name.name() == "Notes")).collect();
+        // Under a root: its folders by their names below it, the root itself the Inbox when it can be opened.
+        let relative = |name: &Name| -> Option<String> {
+            let Some(root) = &root else { return Some(name.name().to_string()) };
+            if name.name() == root {
+                return (!name.attributes().contains(&NameAttribute::NoSelect)).then(|| "INBOX".into());
+            }
+            name.name().strip_prefix(root.as_str())?.strip_prefix(name.delimiter()?).map(str::to_string)
+        };
+        let names: Vec<(&Name, String)> = names
+            .iter()
+            .filter(|name| !(icloud && name.name() == "Notes"))
+            .filter_map(|name| Some((name, relative(name)?)))
+            .collect();
         // Count only what Gmail's web UI counts; big labels are slow.
         let counted = |name: &Name| !gmail || matches!(role(name), None | Some(Inbox | Drafts | Junk));
         let selectable: Vec<&str> = names
             .iter()
-            .filter(|name| !name.attributes().contains(&NameAttribute::NoSelect) && counted(name))
-            .map(|name| name.name())
+            .filter(|(name, _)| !name.attributes().contains(&NameAttribute::NoSelect) && counted(name))
+            .map(|(name, _)| name.name())
             .collect();
         let counts =
             timed(|| format!("{host} STATUS of {} folders", selectable.len()), statuses(session, &selectable)).await?;
@@ -725,18 +774,24 @@ impl ImapBackend {
         self.open = None;
         let mut entries: Vec<Entry> = names
             .iter()
-            .map(|name| {
+            .map(|(name, id)| {
                 let (unread, total) = counts.get(name.name()).copied().unwrap_or_default();
+                let inbox = id.eq_ignore_ascii_case("INBOX").then_some(FolderRole::Inbox);
                 Entry {
-                    id: name.name().to_string(),
+                    id: id.clone(),
                     delimiter: name.delimiter().map(str::to_string),
-                    role: role(name),
+                    role: role(name).or(inbox),
                     unread,
                     total,
                 }
             })
             .collect();
-        let folders = tree(&mut entries, gmail);
+        let mut folders = tree(&mut entries, gmail);
+        if let Some(root) = &root {
+            let delimiter = names.iter().find_map(|(name, _)| name.delimiter()).unwrap_or("/").to_string();
+            let full = names.iter().map(|(name, id)| (id.clone(), name.name().to_string())).collect();
+            rebase(&mut folders, &full, root, &delimiter);
+        }
         self.folders = Some(folders.clone());
         Ok(folders)
     }
@@ -907,7 +962,11 @@ impl ImapBackend {
             return Ok(true);
         }
         let host = self.settings.host.clone();
-        self.open_folder("INBOX", false).await?;
+        let inbox = match self.settings.root {
+            Some(_) => self.with_role(FolderRole::Inbox).await?,
+            None => "INBOX".into(),
+        };
+        self.open_folder(&inbox, false).await?;
         let mut idle = self.session.take().expect("opened above").idle();
         self.open = None;
         idle.init().await.map_err(lost)?;
@@ -919,7 +978,7 @@ impl ImapBackend {
         // IDLE took the news, so the kept count is stale: the next look opens the Inbox afresh.
         self.open = match heard {
             Ok(Ok(IdleResponse::NewData(_))) => None,
-            _ => Some(("INBOX".into(), false)),
+            _ => Some((inbox, false)),
         };
         match heard {
             Ok(Ok(IdleResponse::NewData(_))) => Ok(true),
@@ -987,7 +1046,7 @@ impl ImapBackend {
                 _ => self.erase(id, "1:*").await,
             };
         }
-        let host = self.settings.host.clone();
+        let (host, base) = (self.settings.host.clone(), self.settings.root.clone());
         self.open = None;
         let session = self.session().await?;
         // LIST "" "" tells the hierarchy delimiter.
@@ -998,7 +1057,7 @@ impl ImapBackend {
             true => Err(other(format!("A folder's name can't be empty or have {delimiter} in it."))),
             false => Ok(utf7_imap::encode_utf7_imap(name.trim().to_string())),
         };
-        let under = |parent: Option<&str>, leaf: &str| match parent {
+        let under = |parent: Option<&str>, leaf: &str| match parent.or(base.as_deref()) {
             Some(parent) => format!("{parent}{delimiter}{leaf}"),
             None => leaf.to_string(),
         };
@@ -1191,8 +1250,8 @@ impl ImapBackend {
     }
 
     async fn sieve(&mut self) -> Result<Option<sieve::Sieve<Box<dyn Stream>>>> {
-        // Gmail's filters go through its API instead.
-        if self.settings.oauth {
+        // Gmail's filters go through its API instead; the login's script isn't a shared mailbox's.
+        if self.settings.oauth || self.settings.root.is_some() {
             return Ok(None);
         }
         let (settings, password) = (self.settings.clone(), self.password.clone().ok_or(Error::Auth(None))?);
@@ -1430,6 +1489,16 @@ impl MailBackend for ImapBackend {
         Ok(Some(script.map(|(_, script)| sieve::rules_in(&script)).unwrap_or_default()))
     }
 
+    async fn shared_mailboxes(&mut self) -> Result<Vec<SharedMailbox>> {
+        let (wire, host) = (self.wire.clone(), self.settings.host.clone());
+        let session = self.session().await?;
+        let listing = async { session.list(Some(""), Some("*")).await?.try_collect::<Vec<Name>>().await };
+        let names = wire.checked(&host, timed(|| format!("{host} LIST"), listing).await)?;
+        let names: Vec<(String, Option<String>)> =
+            names.iter().map(|name| (name.name().to_string(), name.delimiter().map(str::to_string))).collect();
+        Ok(shared_roots(&names))
+    }
+
     async fn auto_reply(&mut self) -> Result<AutoReply> {
         let mut sieve = self.sieve().await?.ok_or_else(|| other("this server takes no automatic replies"))?;
         let script = sieve.active().await?;
@@ -1482,6 +1551,41 @@ fn with_role(folders: &[Folder], role: FolderRole) -> Option<&Folder> {
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn finds_others_mailboxes_under_the_usual_folders() {
+        let names = [
+            ("INBOX", "/"),
+            ("Other Users/anna", "/"),
+            ("Other Users/anna/Sent", "/"),
+            ("shared/support@example.com/INBOX", "/"),
+            ("user.bob.Drafts", "."),
+            ("Projects/Other Users", "/"),
+        ]
+        .map(|(name, delimiter)| (name.to_string(), Some(delimiter.to_string())));
+        let found = super::shared_roots(&names);
+        let places: Vec<&str> = found.iter().map(|mailbox| mailbox.place.as_str()).collect();
+        assert_eq!(places, ["Other Users/anna", "shared/support@example.com", "user.bob"]);
+        assert_eq!((found[1].name.as_str(), found[1].address.as_str()), ("support@example.com", "support@example.com"));
+        assert_eq!(found[0].address, "");
+    }
+
+    #[test]
+    fn shared_folders_keep_the_servers_names() {
+        let folder = |id: &str, children| super::Folder {
+            id: id.into(),
+            name: String::new(),
+            role: None,
+            unread: 0,
+            total: 0,
+            children,
+        };
+        let mut folders = vec![folder("INBOX", vec![folder("INBOX/Old", Vec::new())])];
+        let names = std::collections::HashMap::from([("INBOX".to_string(), "Other Users/anna".to_string())]);
+        super::rebase(&mut folders, &names, "Other Users/anna", "/");
+        assert_eq!(folders[0].id, "Other Users/anna");
+        assert_eq!(folders[0].children[0].id, "Other Users/anna/INBOX/Old");
+    }
+
     #[test]
     fn finds_the_invitation_beside_the_text() {
         let raw = "From: Ann <ann@example.com>\r\nSubject: Planning\r\nMIME-Version: 1.0\r\n\
@@ -1654,7 +1758,8 @@ QkVHSU46VkNBTEVOREFSDQpNRVRIT0Q6UkVRVUVTVA0KRU5EOlZDQUxFTkRBUg0K\r\n--b--\r\n";
                 });
             }
         });
-        let settings = ImapSettings { host: "127.0.0.1".into(), port, tls: false, username: "u".into(), oauth: false };
+        let settings =
+            ImapSettings { host: "127.0.0.1".into(), port, tls: false, username: "u".into(), oauth: false, root: None };
         let mut backend = ImapBackend::new(settings);
         backend.set_secret("p".into());
         backend.session().await.unwrap();

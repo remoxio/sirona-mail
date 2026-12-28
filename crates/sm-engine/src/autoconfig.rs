@@ -101,7 +101,7 @@ fn parse(xml: &str, address: &str) -> Option<Found> {
     let imap = servers("incomingServer", "imap").find_map(|node| {
         (text(node, "socketType")? == "SSL").then_some(())?;
         let (host, port) = (text(node, "hostname")?.to_lowercase(), text(node, "port")?.parse().ok()?);
-        Some(ImapSettings { host, port, tls: true, username: username(node), oauth: false })
+        Some(ImapSettings { host, port, tls: true, username: username(node), oauth: false, root: None })
     })?;
     match imap.host.as_str() {
         "imap.gmail.com" | "imap.googlemail.com" => return Some(Found::Google),
@@ -193,6 +193,7 @@ mod tests {
             tls: true,
             username: "ada".into(),
             oauth: false,
+            root: None,
         };
         let smtp = SmtpSettings {
             host: "smtp.example.org".into(),

@@ -10,7 +10,8 @@ fn var(name: &str) -> String {
 }
 
 async fn sign_in(username: &str, password: &str) -> sm_core::Result<Vec<sm_core::Folder>> {
-    let mut backend = EwsBackend::new(EwsSettings { url: var("SIRONA_NTLM_URL"), username: username.into() });
+    let mut backend =
+        EwsBackend::new(EwsSettings { url: var("SIRONA_NTLM_URL"), username: username.into(), mailbox: None });
     backend.set_secret(password.into());
     backend.folders().await
 }

@@ -395,6 +395,10 @@
     "description": "Accounts dialog",
     "message": "Add account…"
   },
+  "account.manager.add_shared": {
+    "description": "Account menu: open another's or a shared mailbox with this account",
+    "message": "Add shared mailbox…"
+  },
   "account.manager.auto_reply": {
     "description": "Accounts dialog",
     "message": "Automatic replies…"
@@ -4132,6 +4136,62 @@
   "share.title": {
     "description": "Dialog title",
     "message": "Share accounts"
+  },
+  "shared.add": {
+    "description": "Button",
+    "message": "Add"
+  },
+  "shared.address": {
+    "description": "Field label",
+    "message": "Address"
+  },
+  "shared.asking": {
+    "description": "Shared mailbox dialog while the server is asked",
+    "message": "Asking the server…"
+  },
+  "shared.bad_address": {
+    "description": "Shared mailbox dialog problem",
+    "message": "Type one email address."
+  },
+  "shared.exists": {
+    "description": "Shared mailbox dialog problem",
+    "message": "This address is already open here."
+  },
+  "shared.intro.address": {
+    "description": "Shared mailbox dialog, Exchange and Microsoft 365; {owner} is the account",
+    "message": "Type the address of a mailbox {owner} may open, such as a team's shared mailbox. It signs in as {owner}."
+  },
+  "shared.intro.listed": {
+    "description": "Shared mailbox dialog, IMAP and JMAP",
+    "message": "Mailboxes others shared with this account on its server. Pick one:"
+  },
+  "shared.list_failed": {
+    "description": "Shared mailbox dialog: listing failed",
+    "message": "The shared mailboxes couldn't be listed: {reason}"
+  },
+  "shared.name": {
+    "description": "Field label",
+    "message": "Name"
+  },
+  "shared.none": {
+    "description": "Shared mailbox dialog: the server lists none",
+    "message": "The server lists no mailboxes shared with this account."
+  },
+  "shared.note": {
+    "description": "Shared mailbox dialog, below the fields",
+    "message": "Mail you send from it goes as this address; the server must let this account send as it."
+  },
+  "shared.pick_one": {
+    "description": "Shared mailbox dialog problem",
+    "message": "Pick a mailbox from the list."
+  },
+  "shared.title": {
+    "description": "Title of the dialog adding a shared mailbox",
+    "message": "Add shared mailbox"
+  },
+  "shared.unoffered": {
+    "description": "Notification: the account can't open shared mailboxes",
+    "message": "This account can't open shared mailboxes: Gmail and POP3 have none."
   },
   "snooze.button": {
     "description": "Toolbar menu",

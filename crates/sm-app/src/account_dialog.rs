@@ -32,6 +32,10 @@ enum Kind {
 const KINDS: [Kind; 7] =
     [Kind::Gmail, Kind::Outlook, Kind::Icloud, Kind::Yahoo, Kind::Aol, Kind::Fastmail, Kind::Other];
 const COLORS: [u32; 8] = [0x0F6CBD, 0xD93025, 0x30B0C7, 0x188038, 0xE8710A, 0x8E24AA, 0xD81B60, 0x5F6368];
+pub fn color_at(at: usize) -> u32 {
+    COLORS[at % COLORS.len()]
+}
+
 const ICONS: [&str; 10] =
     ["mail", "at-sign", "cloud", "briefcase", "building-2", "house", "user", "globe", "star", "heart"];
 const LABEL: f32 = 136.;
@@ -307,7 +311,7 @@ impl MailWindow {
         Ok(())
     }
 
-    fn accounts_saved(&mut self, added: Option<String>, window: &mut Window, cx: &mut Context<Self>) {
+    pub fn accounts_saved(&mut self, added: Option<String>, window: &mut Window, cx: &mut Context<Self>) {
         self.reload(None, window, cx);
         // Open the added account.
         if let Some(index) = added.and_then(|address| self.account_of(&address)) {
@@ -575,6 +579,8 @@ impl AccountDialog {
             signature: String::new(),
             aliases: Vec::new(),
             rules: Vec::new(),
+            owner: None,
+            place: String::new(),
         });
         let fallback = if self.kind == Kind::Other { domain } else { self.kind.label().into() };
         account.name = some(self.text(Field::Name, cx)).unwrap_or(fallback);
@@ -587,7 +593,7 @@ impl AccountDialog {
             |url: &str, username: &str| Some(DavSettings { url: url.into(), username: username.into(), oauth: false });
         let imap = |host: &str, port: u16, username: &str| {
             let tls = account.imap.as_ref().is_none_or(|imap| imap.tls);
-            Some(ImapSettings { host: host.into(), port, tls, username: username.into(), oauth: false })
+            Some(ImapSettings { host: host.into(), port, tls, username: username.into(), oauth: false, root: None })
         };
         match self.kind {
             Kind::Gmail => {
@@ -663,11 +669,11 @@ impl AccountDialog {
                     }
                     Incoming::Jmap => {
                         let url = JmapSettings::session_url(&host);
-                        account.jmap = Some(JmapSettings { url, username: given.unwrap_or_default() });
+                        account.jmap = Some(JmapSettings { url, username: given.unwrap_or_default(), account: None });
                     }
                     Incoming::Ews => {
                         let url = EwsSettings::service_url(&host);
-                        account.ews = Some(EwsSettings { url, username: username.clone() });
+                        account.ews = Some(EwsSettings { url, username: username.clone(), mailbox: None });
                     }
                 }
                 let smtp_port = port(Field::SmtpPort, 465)?;

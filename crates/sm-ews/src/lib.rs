@@ -68,6 +68,9 @@ pub struct EwsSettings {
     pub url: String,
     #[serde(default)]
     pub username: String,
+    // Another's mailbox this sign-in opens, by its address.
+    #[serde(skip)]
+    pub mailbox: Option<String>,
 }
 
 #[derive(Clone)]
@@ -100,8 +103,15 @@ fn envelope(body: &str) -> String {
     )
 }
 
-fn distinguished(name: &str) -> String {
-    format!(r#"<t:DistinguishedFolderId Id="{name}"/>"#)
+// In another's mailbox, its address after the name.
+fn distinguished_in(name: &str, mailbox: Option<&str>) -> String {
+    match mailbox {
+        Some(mailbox) => format!(
+            r#"<t:DistinguishedFolderId Id="{name}"><t:Mailbox><t:EmailAddress>{}</t:EmailAddress></t:Mailbox></t:DistinguishedFolderId>"#,
+            escape(mailbox)
+        ),
+        None => format!(r#"<t:DistinguishedFolderId Id="{name}"/>"#),
+    }
 }
 
 fn folder(id: &str) -> String {
@@ -679,6 +689,10 @@ fn contact(item: Node) -> Option<Contact> {
 }
 
 impl EwsBackend {
+    fn distinguished(&self, name: &str) -> String {
+        distinguished_in(name, self.settings.mailbox.as_deref())
+    }
+
     pub fn new(settings: EwsSettings) -> Self {
         let client = Client::builder().timeout(Duration::from_secs(60)).build().unwrap_or_default();
         Self { settings, client, secret: None, roles: HashMap::new(), ntlm: Default::default() }
@@ -758,7 +772,7 @@ impl EwsBackend {
     }
 
     async fn well_known(&self, names: &[(&str, Option<FolderRole>)]) -> Result<String> {
-        let ids: String = names.iter().map(|(name, _)| distinguished(name)).collect();
+        let ids: String = names.iter().map(|(name, _)| self.distinguished(name)).collect();
         let body = format!(
             "<m:GetFolder><m:FolderShape><t:BaseShape>IdOnly</t:BaseShape></m:FolderShape><m:FolderIds>{ids}</m:FolderIds></m:GetFolder>"
         );
@@ -797,7 +811,7 @@ impl EwsBackend {
         let fields = r#"<t:FieldURI FieldURI="folder:ParentFolderId"/><t:FieldURI FieldURI="folder:FolderClass"/><t:ExtendedFieldURI PropertyTag="0x10F4" PropertyType="Boolean"/>"#;
         let body = format!(
             r#"<m:FindFolder Traversal="Deep"><m:FolderShape><t:BaseShape>Default</t:BaseShape><t:AdditionalProperties>{fields}</t:AdditionalProperties></m:FolderShape><m:ParentFolderIds>{}</m:ParentFolderIds></m:FindFolder>"#,
-            distinguished("msgfolderroot")
+            self.distinguished("msgfolderroot")
         );
         Ok(rows(&parse(&self.call("FindFolder", &body).await?)?))
     }
@@ -859,7 +873,7 @@ impl EwsBackend {
     // The new item's id; none when sent.
     // The account's own address, which the out-of-office calls name; a DOMAIN\\user sign-in has none.
     fn mailbox(&self) -> Result<String> {
-        let address = self.settings.username.trim();
+        let address = self.settings.mailbox.as_deref().unwrap_or(&self.settings.username).trim();
         match address.contains('@') {
             true => Ok(format!("<t:Mailbox><t:Address>{}</t:Address></t:Mailbox>", escape(address))),
             false => Err(other(sm_core::t!("auto_reply.exchange.address"))),
@@ -938,7 +952,7 @@ impl MailBackend for EwsBackend {
     async fn delete(&mut self, folder_id: &str, ids: &[String]) -> Result<()> {
         match self.role_id(FolderRole::Trash).await.is_ok_and(|trash| trash == folder_id) {
             true => self.delete_items(&items(ids), "HardDelete").await,
-            false => self.move_items(&items(ids), &distinguished("deleteditems")).await,
+            false => self.move_items(&items(ids), &self.distinguished("deleteditems")).await,
         }
     }
 
@@ -956,7 +970,7 @@ impl MailBackend for EwsBackend {
         // Read and unsent (PidTagMessageFlags 1 | 8), so Exchange keeps it as a draft.
         let flags = r#"<t:ExtendedProperty><t:ExtendedFieldURI PropertyTag="0x0E07" PropertyType="Integer"/><t:Value>9</t:Value></t:ExtendedProperty>"#;
         let draft = format!("<t:Message>{}{flags}{}</t:Message>", mime_content(&data), bcc(message));
-        let id = self.create(r#"MessageDisposition="SaveOnly""#, &distinguished("drafts"), &draft).await?;
+        let id = self.create(r#"MessageDisposition="SaveOnly""#, &self.distinguished("drafts"), &draft).await?;
         if let Some(old) = &message.draft {
             self.delete_draft(old).await?;
         }
@@ -970,12 +984,12 @@ impl MailBackend for EwsBackend {
     async fn change_folder(&mut self, change: &FolderChange) -> Result<()> {
         match change {
             FolderChange::Create { parent, name } => {
-                let parent = parent.as_deref().map_or_else(|| distinguished("msgfolderroot"), folder);
+                let parent = parent.as_deref().map_or_else(|| self.distinguished("msgfolderroot"), folder);
                 self.create_folder(&parent, "Folder", "IPF.Note", name).await
             }
             FolderChange::Rename { id, name } => self.rename_folder(id, "Folder", name).await,
             FolderChange::Move { id, parent } => {
-                let to = parent.as_deref().map_or_else(|| distinguished("msgfolderroot"), folder);
+                let to = parent.as_deref().map_or_else(|| self.distinguished("msgfolderroot"), folder);
                 let body = format!(
                     "<m:MoveFolder><m:ToFolderId>{to}</m:ToFolderId><m:FolderIds>{}</m:FolderIds></m:MoveFolder>",
                     folder(id)
@@ -1005,7 +1019,7 @@ impl MailBackend for EwsBackend {
         }
         let (data, _) = sm_smtp::compose(message, &files);
         let sent = format!("<t:Message>{}{}</t:Message>", mime_content(&data), bcc(message));
-        self.create(r#"MessageDisposition="SendAndSaveCopy""#, &distinguished("sentitems"), &sent).await?;
+        self.create(r#"MessageDisposition="SendAndSaveCopy""#, &self.distinguished("sentitems"), &sent).await?;
         if let Some(old) = &message.draft {
             self.delete_draft(old).await?;
         }
@@ -1223,7 +1237,7 @@ impl CalendarBackend for EwsBackend {
     async fn save_calendar(&mut self, before: Option<&Calendar>, calendar: &Calendar) -> Result<()> {
         match before {
             None => {
-                self.create_folder(&distinguished("calendar"), "CalendarFolder", "IPF.Appointment", &calendar.name)
+                self.create_folder(&self.distinguished("calendar"), "CalendarFolder", "IPF.Appointment", &calendar.name)
                     .await
             }
             Some(before) if before.name != calendar.name => {
@@ -1257,7 +1271,7 @@ impl CalendarBackend for EwsBackend {
     async fn tasks(&mut self) -> Result<sm_core::Tasks> {
         let body = format!(
             r#"<m:FindItem Traversal="Shallow"><m:ItemShape><t:BaseShape>IdOnly</t:BaseShape></m:ItemShape><m:IndexedPageItemView MaxEntriesReturned="{MOST}" Offset="0" BasePoint="Beginning"/><m:ParentFolderIds>{}</m:ParentFolderIds></m:FindItem>"#,
-            distinguished("tasks")
+            self.distinguished("tasks")
         );
         let text = self.call("FindItem", &body).await.map_err(unoffered)?;
         let ids: Vec<String> = listed(&parse(&text)?).filter_map(|found| item_id(found).map(|(id, _)| id)).collect();
@@ -1282,7 +1296,10 @@ impl CalendarBackend for EwsBackend {
         let fields = task_fields(before, task);
         let Some(before) = before else {
             let fields: String = fields.into_iter().filter_map(|(_, element)| element).collect();
-            return self.create("", &distinguished("tasks"), &format!("<t:Task>{fields}</t:Task>")).await.map(drop);
+            return self
+                .create("", &self.distinguished("tasks"), &format!("<t:Task>{fields}</t:Task>"))
+                .await
+                .map(drop);
         };
         let sets: String = fields
             .into_iter()
@@ -1308,7 +1325,7 @@ impl CalendarBackend for EwsBackend {
     async fn notes(&mut self) -> Result<Vec<Note>> {
         let body = format!(
             r#"<m:FindItem Traversal="Shallow"><m:ItemShape><t:BaseShape>IdOnly</t:BaseShape></m:ItemShape><m:IndexedPageItemView MaxEntriesReturned="{MOST}" Offset="0" BasePoint="Beginning"/><m:ParentFolderIds>{}</m:ParentFolderIds></m:FindItem>"#,
-            distinguished("notes")
+            self.distinguished("notes")
         );
         let text = self.call("FindItem", &body).await.map_err(unoffered)?;
         let ids: Vec<String> = listed(&parse(&text)?).filter_map(|found| item_id(found).map(|(id, _)| id)).collect();
@@ -1330,7 +1347,10 @@ impl CalendarBackend for EwsBackend {
         let Some(before) = before else {
             let fields: String = fields.into_iter().map(|(_, element)| element).collect();
             let item = format!("<t:Message><t:ItemClass>IPM.StickyNote</t:ItemClass>{fields}</t:Message>");
-            return self.create(r#"MessageDisposition="SaveOnly""#, &distinguished("notes"), &item).await.map(drop);
+            return self
+                .create(r#"MessageDisposition="SaveOnly""#, &self.distinguished("notes"), &item)
+                .await
+                .map(drop);
         };
         let sets: String = fields.iter().map(|(uri, element)| set_field(uri, "Message", element)).collect();
         let body = format!(
@@ -1350,7 +1370,7 @@ impl CalendarBackend for EwsBackend {
         let goid = STANDARD.encode(clean_goid(&uid));
         let body = format!(
             r#"<m:FindItem Traversal="Shallow"><m:ItemShape><t:BaseShape>IdOnly</t:BaseShape></m:ItemShape><m:Restriction><t:IsEqualTo><t:ExtendedFieldURI PropertySetId="6ED8DA90-450B-101B-98DA-00AA003F1305" PropertyId="35" PropertyType="Binary"/><t:FieldURIOrConstant><t:Constant Value="{goid}"/></t:FieldURIOrConstant></t:IsEqualTo></m:Restriction><m:ParentFolderIds>{}</m:ParentFolderIds></m:FindItem>"#,
-            distinguished("calendar")
+            self.distinguished("calendar")
         );
         let text = self.call("FindItem", &body).await?;
         // Not in the calendar: the app mails the answer.
@@ -1366,7 +1386,7 @@ impl CalendarBackend for EwsBackend {
             escape(&id),
             escape(&version)
         );
-        self.create(r#"MessageDisposition="SendAndSaveCopy""#, &distinguished("sentitems"), &reference).await?;
+        self.create(r#"MessageDisposition="SendAndSaveCopy""#, &self.distinguished("sentitems"), &reference).await?;
         Ok(false)
     }
 }
@@ -1381,7 +1401,7 @@ impl ContactBackend for EwsBackend {
         let body = format!(
             r#"<m:FindItem Traversal="Shallow"><m:ItemShape>{}</m:ItemShape><m:IndexedPageItemView MaxEntriesReturned="{MOST}" Offset="0" BasePoint="Beginning"/><m:ParentFolderIds>{}</m:ParentFolderIds></m:FindItem>"#,
             shape("IdOnly", &["contacts:DisplayName"]),
-            distinguished("contacts")
+            self.distinguished("contacts")
         );
         let text = self.call("FindItem", &body).await?;
         let doc = parse(&text)?;
@@ -1413,7 +1433,7 @@ impl ContactBackend for EwsBackend {
             return Err(other(sm_core::t!("contacts.exchange.too_many")));
         }
         let Some(before) = before.filter(|before| !before.id.is_empty()) else {
-            return self.create("", &distinguished("contacts"), &new_contact(contact)).await.map(drop);
+            return self.create("", &self.distinguished("contacts"), &new_contact(contact)).await.map(drop);
         };
         let sets = contact_changes(before, contact);
         if sets.is_empty() {
@@ -1434,6 +1454,16 @@ impl ContactBackend for EwsBackend {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn names_the_shared_mailbox_in_each_well_known_folder() {
+        assert_eq!(distinguished_in("inbox", None), r#"<t:DistinguishedFolderId Id="inbox"/>"#);
+        let shared = distinguished_in("inbox", Some("a&b@example.com"));
+        assert!(
+            shared.contains("<t:Mailbox><t:EmailAddress>a&amp;b@example.com</t:EmailAddress></t:Mailbox>"),
+            "{shared}"
+        );
+    }
 
     const ENVELOPE: &str = r#"<s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/"><s:Body><m:X xmlns:m="http://schemas.microsoft.com/exchange/services/2006/messages" xmlns:t="http://schemas.microsoft.com/exchange/services/2006/types">BODY</m:X></s:Body></s:Envelope>"#;
 

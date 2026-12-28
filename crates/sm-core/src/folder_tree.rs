@@ -35,6 +35,19 @@ fn push_folders<'a>(
     }
 }
 
+// Opened on its own as a shared mailbox: the folder at one of `places`, what is inside it, and a folder
+// holding nothing else (IMAP's "shared" or "Other Users").
+pub fn shown_apart(folder: &Folder, places: &[String]) -> bool {
+    let under = |place: &String| {
+        folder.id.strip_prefix(place.as_str()).is_some_and(|rest| rest.is_empty() || rest.starts_with(['/', '.']))
+    };
+    let holder = |place: &String| place.starts_with(&folder.id) && place.len() > folder.id.len();
+    places.iter().any(under)
+        || (places.iter().any(holder)
+            && !folder.children.is_empty()
+            && folder.children.iter().all(|child| shown_apart(child, places)))
+}
+
 pub fn path(folders: &[Folder], id: &str) -> Option<Vec<usize>> {
     folders.iter().enumerate().find_map(|(index, folder)| {
         if folder.id == id {
@@ -104,6 +117,17 @@ mod tests {
 
     fn names(rows: &[Row]) -> Vec<String> {
         rows.iter().map(|row| format!("{}{}", " ".repeat(row.depth), row.folder.name)).collect()
+    }
+
+    #[test]
+    fn a_shared_mailbox_leaves_its_owners_folders() {
+        let shared = folder("shared", vec![folder("shared/anna", vec![folder("shared/anna/Sent", vec![])])]);
+        let places = ["shared/anna".to_string()];
+        assert!(shown_apart(&shared, &places) && shown_apart(&shared.children[0], &places));
+        assert!(!shown_apart(&folder("shared/annabel", vec![]), &places));
+        let mixed = folder("shared", vec![folder("shared/anna", vec![]), folder("shared/bob", vec![])]);
+        assert!(!shown_apart(&mixed, &places));
+        assert!(!shown_apart(&folder("Inbox", vec![]), &[]));
     }
 
     #[test]

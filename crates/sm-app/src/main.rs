@@ -59,6 +59,7 @@ mod rules;
 mod session;
 mod settings_dialog;
 mod share_dialog;
+mod shared_dialog;
 mod shortcuts_dialog;
 mod snooze;
 mod spelling;
@@ -282,6 +283,7 @@ struct MailWindow {
     identities: HashMap<usize, Vec<Identity>>,
     // Last auto-reply answer, numbered so dialogs spot new ones.
     auto_replies: HashMap<usize, (u64, Result<AutoReply, String>)>,
+    shared_found: HashMap<usize, (u64, Result<Vec<sm_core::SharedMailbox>, String>)>,
     rules: HashMap<usize, rules::Asked>,
     _subscriptions: Vec<Subscription>,
     _events: Task<()>,
@@ -683,6 +685,7 @@ impl MailWindow {
             home: Main::of(window),
             identities: HashMap::new(),
             auto_replies: HashMap::new(),
+            shared_found: HashMap::new(),
             rules: HashMap::new(),
             _subscriptions: subscriptions,
             _events: events,
@@ -749,6 +752,23 @@ impl MailWindow {
     }
 
     // Nothing on: off the rail.
+    pub(crate) fn config_of(&self, index: usize) -> Option<&AccountConfig> {
+        let address = &self.accounts.get(index)?.address;
+        self.configs.iter().find(|config| &config.address == address)
+    }
+
+    // The account whose sign-in opens this one: itself unless it is a shared mailbox.
+    pub(crate) fn owner_of(&self, index: usize) -> usize {
+        self.config_of(index).and_then(|config| self.account_of(config.owner.as_deref()?)).unwrap_or(index)
+    }
+
+    // The owner first, then the shared mailboxes it opens.
+    pub(crate) fn family(&self, index: usize) -> Vec<usize> {
+        let owner = self.owner_of(index);
+        let shared = (0..self.accounts.len()).filter(|member| *member != owner && self.owner_of(*member) == owner);
+        std::iter::once(owner).chain(shared).collect()
+    }
+
     fn on_rail(&self, account: usize) -> bool {
         VIEWS.iter().any(|(view, ..)| self.offers(account, *view))
     }
@@ -1224,8 +1244,11 @@ impl MailWindow {
         if account != self.typed_for {
             return;
         }
-        self.engine.sign_in(account, secret);
-        self.retry(account, cx);
+        // One password for the owner and the shared mailboxes it opens.
+        for member in self.family(account) {
+            self.engine.sign_in(member, secret.clone());
+            self.retry(member, cx);
+        }
     }
 
     // F9: every account checked now, the open folder listed again.

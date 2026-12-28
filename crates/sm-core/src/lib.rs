@@ -637,6 +637,15 @@ fn address_like(text: &str) -> bool {
 // The part id that asks `attachment` for the whole message as received.
 pub const SOURCE: &str = "source";
 
+// Another's mailbox, or a shared one, opened with this account's sign-in: `place` is the IMAP folder it
+// lives under or the JMAP account's id, empty where the address finds it (Graph, Exchange).
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct SharedMailbox {
+    pub name: String,
+    pub address: String,
+    pub place: String,
+}
+
 pub trait MailBackend: Send {
     fn set_secret(&mut self, secret: String);
     fn folders(&mut self) -> impl Future<Output = Result<Vec<Folder>>> + Send;
@@ -704,6 +713,10 @@ pub trait MailBackend: Send {
     }
     fn swap_rules(&mut self, _first: &Rule, _second: &Rule) -> impl Future<Output = Result<()>> + Send {
         async { Err(Error::Other("this server keeps no rules in order".into())) }
+    }
+    // Others' mailboxes this sign-in can open that the server can tell; Exchange and Graph tell none.
+    fn shared_mailboxes(&mut self) -> impl Future<Output = Result<Vec<SharedMailbox>>> + Send {
+        async { Ok(Vec::new()) }
     }
     fn auto_reply(&mut self) -> impl Future<Output = Result<AutoReply>> + Send {
         async { Err(Error::Other("this server takes no automatic replies".into())) }

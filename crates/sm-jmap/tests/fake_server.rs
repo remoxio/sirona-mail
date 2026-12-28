@@ -108,7 +108,8 @@ async fn fake_server() -> (String, Arc<Mutex<Vec<String>>>) {
 #[tokio::test]
 async fn reads_marks_and_sends() {
     let (base, log) = fake_server().await;
-    let mut backend = JmapBackend::new(JmapSettings { url: format!("{base}/session"), username: String::new() });
+    let mut backend =
+        JmapBackend::new(JmapSettings { url: format!("{base}/session"), username: String::new(), account: None });
     backend.set_secret("wrong".into());
     assert!(matches!(backend.folders().await, Err(Error::Auth(None))));
     backend.set_secret("token".into());

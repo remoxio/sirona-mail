@@ -308,7 +308,7 @@ fn asks_for_secret_then_retries() {
 #[test]
 fn leaves_mail_alone_when_mail_is_off() {
     let (mut engine, mut events) = Engine::new(None, test_vault()).unwrap();
-    let account = engine.start(backends(Some("right")), None, None, false, None, false);
+    let account = engine.start(backends(Some("right")), None, None, None, None, false);
     engine.send(account, Command::Messages("INBOX".into()));
     engine.send(account, Command::Calendar(10, 20));
     let Some((_, Event::Calendar(10, 20, ..))) = events.blocking_recv() else { panic!("mail came first") };
@@ -466,7 +466,7 @@ fn renews_the_sign_in_once_then_asks_for_it() {
         current: Mutex::new(Some(stale)),
     };
     let (mut engine, mut events) = Engine::new(None, test_vault()).unwrap();
-    let account = engine.start(backends(None), None, None, false, Some(login), true);
+    let account = engine.start(backends(None), None, None, None, Some(login), true);
     assert_eq!(engine.signs_in_with(account), Some("Test"));
     assert_eq!(events.blocking_recv(), Some((account, Event::Folders(inbox()))));
     assert!(sent.recv().unwrap().contains("refresh_token=r1"));

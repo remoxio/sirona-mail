@@ -439,6 +439,7 @@ fn every_function_against_a_live_server() {
             tls: true,
             username: user.into(),
             oauth: false,
+            root: None,
         };
         let smtp = SmtpSettings { host: live.host.clone(), port: live.smtp, security: Security::Tls, username: None };
         let mut backend = ImapBackend::new(imap(&live.user)).with_smtp(Some(smtp.clone()));
@@ -449,6 +450,7 @@ fn every_function_against_a_live_server() {
             let mut backend = EwsBackend::new(EwsSettings {
                 url: format!("https://{}:{}/EWS/Exchange.asmx", live.host, live.https),
                 username: user.into(),
+                mailbox: None,
             });
             MailBackend::set_secret(&mut backend, pass.to_string());
             backend
@@ -457,6 +459,15 @@ fn every_function_against_a_live_server() {
         mail(&mut report, "EWS", &mut backend, &live.user).await;
         calendar(&mut report, "EWS", &mut backend, &live.user, &live.peer).await;
         contacts(&mut report, "EWS", &mut backend, false).await;
+
+        // The peer's mailbox through the user's sign-in: needs store owner and send-as on it.
+        let mut shared = EwsBackend::new(EwsSettings {
+            url: format!("https://{}:{}/EWS/Exchange.asmx", live.host, live.https),
+            username: live.user.clone(),
+            mailbox: Some(live.peer.clone()),
+        });
+        MailBackend::set_secret(&mut shared, live.pass.clone());
+        mail(&mut report, "EWS shared", &mut shared, &live.peer).await;
 
         let dav = |user: &str, pass: &str| {
             let mut backend = DavBackend::new(DavSettings {
@@ -492,7 +503,14 @@ fn every_function_against_a_live_server() {
             answer(&mut report, "EWS peer", &mut peer, &mut peer_cal, &live.peer, &title).await;
         }
     });
-    let failed: Vec<_> = report.0.iter().filter(|(_, result)| result.is_err()).map(|(step, _)| step.as_str()).collect();
+    // grommunio keeps another's automatic replies to them alone.
+    let expected = |step: &str| step.starts_with("EWS shared auto reply");
+    let failed: Vec<_> = report
+        .0
+        .iter()
+        .filter(|(step, result)| result.is_err() && !expected(step))
+        .map(|(step, _)| step.as_str())
+        .collect();
     println!("\n{} passed, {} failed", report.0.len() - failed.len(), failed.len());
     assert!(failed.is_empty(), "failed: {failed:#?}");
 }

@@ -68,6 +68,10 @@ impl MailWindow {
                 _ => row,
             })
             .on_click(cx.listener(move |this, _, window, cx| {
+                // A shared mailbox's folder under its owner's.
+                if target.0 != this.selected.0 {
+                    this.switch(target.0, cx);
+                }
                 this.send_waiting(&target, window, cx);
                 this.select(target.clone(), cx)
             }))
@@ -127,7 +131,7 @@ impl MailWindow {
 
     pub(crate) fn account_pane(&self, content: Option<AnyElement>, icon: IconName, cx: &mut Context<Self>) -> Div {
         let index = self.selected.0;
-        let account = &self.accounts[index];
+        let account = &self.accounts[self.owner_of(index)];
         let theme = cx.theme();
         let muted = theme.muted_foreground;
         let header = h_flex()
@@ -197,28 +201,114 @@ impl MailWindow {
         pane.child(content).children(footer)
     }
 
+    // A shared mailbox's name over its folders, as Outlook's; a click folds it.
+    fn mailbox_heading(&self, member: usize, cx: &mut Context<Self>) -> impl IntoElement {
+        let account = &self.accounts[member];
+        let folded = self.collapsed.contains(&(member, Vec::new()));
+        let muted = cx.theme().muted_foreground;
+        let unread = folder_tree::inbox_unread(account);
+        let address: SharedString = account.address.clone().into();
+        let signing_in = matches!(self.status[member], Status::SignIn(_) | Status::Browser);
+        v_flex()
+            .child(
+                h_flex()
+                    .id(("mailbox", member))
+                    .mt_3()
+                    .h(px(30.))
+                    .px_1()
+                    .gap_1p5()
+                    .rounded(cx.theme().radius)
+                    .cursor_pointer()
+                    .hover(|row| row.bg(cx.theme().sidebar_accent.opacity(0.5)))
+                    .child(
+                        Icon::new(if folded { IconName::ChevronRight } else { IconName::ChevronDown })
+                            .xsmall()
+                            .text_color(muted),
+                    )
+                    .child(div().text_color(rgb(account.color)).child(account_icon::draw(&account.icon, px(14.))))
+                    .child(div().flex_1().min_w_0().truncate().font_semibold().child(account.name.clone()))
+                    .when(folded && unread > 0, |row| {
+                        row.child(
+                            div().text_xs().font_semibold().text_color(cx.theme().primary).child(unread.to_string()),
+                        )
+                    })
+                    .tooltip(move |window, cx| {
+                        gpui_kit::component::tooltip::Tooltip::new(address.clone()).build(window, cx)
+                    })
+                    .on_click(cx.listener(move |this, _, _, cx| {
+                        let key = (member, Vec::new());
+                        if !this.collapsed.remove(&key) {
+                            this.collapsed.insert(key);
+                        }
+                        cx.notify();
+                    })),
+            )
+            .when(signing_in && member != self.selected.0, |heading| {
+                heading.child(
+                    div()
+                        .id(("mailbox-sign-in", member))
+                        .pl(px(24.))
+                        .py_1()
+                        .text_xs()
+                        .text_color(cx.theme().primary)
+                        .cursor_pointer()
+                        .child(sm_core::t!("folder.sign_in.button"))
+                        .on_click(cx.listener(move |this, _, _, cx| this.switch(member, cx))),
+                )
+            })
+    }
+
     pub(crate) fn folder_pane(&self, cx: &mut Context<Self>) -> impl IntoElement {
         let index = self.selected.0;
-        let content = (!self.accounts[index].folders.is_empty()).then(|| {
+        let family = self.family(index);
+        let content = family.iter().any(|member| !self.accounts[*member].folders.is_empty()).then(|| {
             let mut tree = v_flex().flex_1().min_h_0().p_2();
-            let mut heading = true;
-            for row in folder_tree::rows(index, &self.accounts[index].folders, &self.collapsed) {
-                if heading && row.depth == 0 && row.folder.role.is_none() {
-                    heading = false;
-                    let muted = cx.theme().muted_foreground;
-                    let drop = cx.theme().drop_target;
-                    let heading = h_flex()
-                        .id("folders-heading")
-                        .px_2()
-                        .pt_3()
-                        .pb_1()
-                        .justify_between()
-                        .text_xs()
-                        .font_semibold()
-                        .text_color(muted)
-                        .rounded(cx.theme().radius)
-                        .child(sm_core::t!("folder.heading"))
-                        .child(
+            for (at, &member) in family.iter().enumerate() {
+                if at > 0 {
+                    tree = tree.child(self.mailbox_heading(member, cx));
+                    if self.collapsed.contains(&(member, Vec::new())) {
+                        continue;
+                    }
+                }
+                tree = self.folder_tree(tree, member, cx);
+            }
+            tree.overflow_y_scrollbar().into_any_element()
+        });
+        self.account_pane(content, IconName::Mail, cx)
+    }
+
+    fn folder_tree(&self, mut tree: Div, index: usize, cx: &mut Context<Self>) -> Div {
+        let mut heading = true;
+        // Folders shown as their own shared mailbox below.
+        let places: Vec<String> = match self.owner_of(index) == index {
+            true => self.family(index)[1..]
+                .iter()
+                .filter_map(|member| self.config_of(*member))
+                .map(|config| config.place.clone())
+                .filter(|place| !place.is_empty())
+                .collect(),
+            false => Vec::new(),
+        };
+        let rows = folder_tree::rows(index, &self.accounts[index].folders, &self.collapsed);
+        for row in rows.into_iter().filter(|row| !folder_tree::shown_apart(row.folder, &places)) {
+            if heading && row.depth == 0 && row.folder.role.is_none() {
+                heading = false;
+                let muted = cx.theme().muted_foreground;
+                let drop = cx.theme().drop_target;
+                let mine = index == self.selected.0;
+                let heading = h_flex()
+                    .id(("folders-heading", index))
+                    .px_2()
+                    .pt_3()
+                    .pb_1()
+                    .justify_between()
+                    .text_xs()
+                    .font_semibold()
+                    .text_color(muted)
+                    .rounded(cx.theme().radius)
+                    .child(sm_core::t!("folder.heading"))
+                    .when(mine, |heading| {
+                        heading.child(
                             Button::new("new-folder")
                                 .ghost()
                                 .xsmall()
@@ -226,16 +316,15 @@ impl MailWindow {
                                 .tooltip(sm_core::t!("folder.new.tip"))
                                 .on_click(cx.listener(|this, _, window, cx| this.new_top_folder(window, cx))),
                         )
-                        .drag_over::<folder_actions::DraggedFolder>(move |style, _, _, _| style.bg(drop))
-                        .on_drop(cx.listener(|this, dragged: &folder_actions::DraggedFolder, _, cx| {
-                            this.drop_folder(dragged, None, cx)
-                        }));
-                    tree = tree.child(heading);
-                }
-                tree = tree.child(self.folder_row(&row.key, row.folder, row.depth, row.expanded, cx));
+                    })
+                    .drag_over::<folder_actions::DraggedFolder>(move |style, _, _, _| style.bg(drop))
+                    .on_drop(cx.listener(|this, dragged: &folder_actions::DraggedFolder, _, cx| {
+                        this.drop_folder(dragged, None, cx)
+                    }));
+                tree = tree.child(heading);
             }
-            tree.overflow_y_scrollbar().into_any_element()
-        });
-        self.account_pane(content, IconName::Mail, cx)
+            tree = tree.child(self.folder_row(&row.key, row.folder, row.depth, row.expanded, cx));
+        }
+        tree
     }
 }

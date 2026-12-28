@@ -7,7 +7,14 @@ use tokio::net::TcpStream;
 fn settings() -> ImapSettings {
     let address = std::env::var("SIRONAMAIL_TEST_IMAP").unwrap_or_else(|_| "localhost:3143".into());
     let (host, port) = address.rsplit_once(':').expect("SIRONAMAIL_TEST_IMAP is host:port");
-    ImapSettings { host: host.into(), port: port.parse().unwrap(), tls: false, username: "test".into(), oauth: false }
+    ImapSettings {
+        host: host.into(),
+        port: port.parse().unwrap(),
+        tls: false,
+        username: "test".into(),
+        oauth: false,
+        root: None,
+    }
 }
 
 async fn deliver(settings: &ImapSettings, subject: &str) {

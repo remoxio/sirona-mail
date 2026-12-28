@@ -273,7 +273,14 @@ async fn fake_server_as(username: &str) -> (ImapBackend, Arc<Mutex<Vec<String>>>
             tokio::spawn(serve(stream, server_log.clone()));
         }
     });
-    let settings = ImapSettings { host: "127.0.0.1".into(), port, tls: false, username: username.into(), oauth: false };
+    let settings = ImapSettings {
+        host: "127.0.0.1".into(),
+        port,
+        tls: false,
+        username: username.into(),
+        oauth: false,
+        root: None,
+    };
     let mut backend = ImapBackend::new(settings);
     backend.set_secret("pass".into());
     (backend, log)
@@ -431,7 +438,8 @@ async fn asks_for_counts_at_once_and_downloads_only_text() {
             tokio::spawn(serve(stream, server_log.clone()));
         }
     });
-    let settings = ImapSettings { host: "127.0.0.1".into(), port, tls: false, username: "test".into(), oauth: false };
+    let settings =
+        ImapSettings { host: "127.0.0.1".into(), port, tls: false, username: "test".into(), oauth: false, root: None };
     let mut backend = ImapBackend::new(settings.clone());
     backend.set_secret("pass".into());
 

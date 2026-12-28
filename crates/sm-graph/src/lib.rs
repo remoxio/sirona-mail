@@ -52,6 +52,8 @@ type Boxed<'a, T> = Pin<Box<dyn Future<Output = Result<T>> + Send + 'a>>;
 pub struct GraphBackend {
     base: String,
     token: Option<String>,
+    // Another's mailbox this sign-in opens: /users/{address} instead of /me.
+    mailbox: Option<String>,
     client: std::result::Result<Client, String>,
 }
 
@@ -769,12 +771,25 @@ fn kql(query: &str) -> String {
 impl GraphBackend {
     pub fn at(base: impl Into<String>) -> Self {
         let client = Client::builder().timeout(Duration::from_secs(30)).build().map_err(|error| error.to_string());
-        Self { base: base.into(), token: None, client }
+        Self { base: base.into(), token: None, mailbox: None, client }
+    }
+
+    pub fn shared(mailbox: Option<String>) -> Self {
+        Self { mailbox, ..Self::default() }
+    }
+
+    fn mine<'a>(&'a self, segments: &[&'a str]) -> Vec<&'a str> {
+        match (segments.first(), &self.mailbox) {
+            (Some(&"me"), Some(mailbox)) => {
+                ["users", mailbox.as_str()].into_iter().chain(segments[1..].iter().copied()).collect()
+            }
+            _ => segments.to_vec(),
+        }
     }
 
     fn url(&self, segments: &[&str], query: &[(&str, &str)]) -> Result<Url> {
         let mut url = Url::parse(&self.base).map_err(other)?;
-        url.path_segments_mut().map_err(|_| other("the Graph address cannot take a path"))?.extend(segments);
+        url.path_segments_mut().map_err(|_| other("the Graph address cannot take a path"))?.extend(self.mine(segments));
         if !query.is_empty() {
             url.query_pairs_mut().extend_pairs(query);
         }
@@ -914,6 +929,14 @@ impl GraphBackend {
     // One $batch; throttled requests are asked again, as Graph runs only a few at once per mailbox.
     async fn batch(&self, mut requests: Vec<Value>) -> Result<Vec<BatchReply>> {
         let url = self.url(&["$batch"], &[])?;
+        if let Some(mailbox) = &self.mailbox {
+            let users = relative(&["users", mailbox]);
+            for request in &mut requests {
+                if let Some(path) = request["url"].as_str().and_then(|url| url.strip_prefix("/me/")) {
+                    request["url"] = json!(format!("{users}/{path}"));
+                }
+            }
+        }
         let (mut replies, mut attempt) = (Vec::new(), 0);
         loop {
             let body = json!({ "requests": requests }).to_string();
@@ -1863,6 +1886,15 @@ fn replies_setting(reply: &AutoReply) -> Value {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_shared_mailbox_goes_through_users() {
+        let shared = GraphBackend::shared(Some("support@example.com".into()));
+        let url = shared.url(&["me", "mailFolders"], &[]).unwrap();
+        assert_eq!(url.as_str(), "https://graph.microsoft.com/v1.0/users/support@example.com/mailFolders");
+        let own = GraphBackend::default().url(&["me", "mailFolders"], &[]).unwrap();
+        assert!(own.as_str().ends_with("/v1.0/me/mailFolders"), "{own}");
+    }
 
     #[test]
     fn moves_a_kept_rule_with_its_series() {

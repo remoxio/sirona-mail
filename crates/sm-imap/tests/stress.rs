@@ -17,7 +17,8 @@ fn var(name: &str) -> String {
 
 fn backend() -> ImapBackend {
     let port = var("SIRONA_STRESS_PORT").parse().expect("a port");
-    let settings = ImapSettings { host: "127.0.0.1".into(), port, tls: true, username: USER.into(), oauth: false };
+    let settings =
+        ImapSettings { host: "127.0.0.1".into(), port, tls: true, username: USER.into(), oauth: false, root: None };
     let mut backend = ImapBackend::new(settings);
     backend.set_secret(var("SIRONA_STRESS_PASS"));
     backend

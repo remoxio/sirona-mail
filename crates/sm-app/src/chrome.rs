@@ -94,7 +94,7 @@ impl MailWindow {
 
     // Accounts with something to show, in their order: Ctrl+1…9 and the switcher's rows.
     pub(crate) fn rail_accounts(&self) -> Vec<usize> {
-        (0..self.accounts.len()).filter(|index| self.on_rail(*index)).collect()
+        (0..self.accounts.len()).filter(|index| self.on_rail(*index) && self.owner_of(*index) == *index).collect()
     }
 
     fn unread_of(&self, index: usize) -> u32 {
@@ -108,7 +108,8 @@ impl MailWindow {
         match self.switcher {
             Some(_) => self.close_switcher(window, cx),
             None => {
-                let at = self.rail_accounts().iter().position(|index| *index == self.selected.0);
+                let owner = self.owner_of(self.selected.0);
+                let at = self.rail_accounts().iter().position(|index| *index == owner);
                 self.switcher = Some(at.unwrap_or_default());
                 window.focus(&self.switcher_focus, cx);
                 cx.notify();
@@ -143,7 +144,7 @@ impl MailWindow {
     fn account_card(&self, wide: bool, cx: &mut Context<Self>) -> Div {
         let theme = cx.theme();
         let (ink, muted, accent) = (theme.foreground, theme.muted_foreground, theme.primary);
-        let index = self.selected.0;
+        let index = self.owner_of(self.selected.0);
         let Some(account) = self.accounts.get(index) else { return div() };
         let open = self.switcher.is_some();
         let card = div()
@@ -209,7 +210,7 @@ impl MailWindow {
         let rows = self.rail_accounts().into_iter().enumerate().map(|(at, index)| {
             let account = &self.accounts[index];
             let unread = self.unread_of(index);
-            let on = index == self.selected.0;
+            let on = index == self.owner_of(self.selected.0);
             h_flex()
                 .id(("switch-account", at))
                 .h(px(36.))
@@ -309,8 +310,9 @@ impl MailWindow {
         let (ink, muted, accent, shade, border) =
             (theme.foreground, theme.muted_foreground, theme.primary, theme.title_bar, theme.border);
         let wide = self.settings.rail_wide;
-        let account = self.selected.0;
-        let unread = self.unread_of(account);
+        // The owner's modules; Mail counts its shared mailboxes' unread too.
+        let account = self.owner_of(self.selected.0);
+        let unread = self.family(account).into_iter().map(|member| self.unread_of(member)).sum();
         let badge = move |count: u32| {
             div()
                 .h(px(16.))
@@ -358,7 +360,13 @@ impl MailWindow {
                 .text_color(if on { accent } else { muted })
                 .when(on, |item| item.bg(accent.opacity(0.12)))
                 .when(!on, |item| item.hover(|item| item.text_color(ink).bg(ink.opacity(0.06))))
-                .on_click(cx.listener(move |this, _, _, cx| this.show(view, cx)));
+                .on_click(cx.listener(move |this, _, _, cx| {
+                    // A shared mailbox may hold only mail: the owner's module then.
+                    if !this.offers(this.selected.0, view) {
+                        this.switch(this.owner_of(this.selected.0), cx);
+                    }
+                    this.show(view, cx)
+                }));
             let item = match wide {
                 true => item
                     .flex_1()

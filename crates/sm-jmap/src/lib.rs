@@ -8,7 +8,7 @@ use serde::{Deserialize, Serialize};
 use serde_json::{Map, Value, json};
 use sm_core::{
     AutoReply, Error, Folder, FolderChange, FolderRole, MailBackend, MessageBody, MessageSummary, NewAttachment,
-    Outgoing, Respond, Result, mime, other, search,
+    Outgoing, Respond, Result, SharedMailbox, mime, other, search,
 };
 
 const USING: [&str; 3] = ["urn:ietf:params:jmap:core", "urn:ietf:params:jmap:mail", "urn:ietf:params:jmap:submission"];
@@ -28,6 +28,9 @@ pub struct JmapSettings {
     // Empty signs in with the password as a bearer token (Fastmail API tokens).
     #[serde(default)]
     pub username: String,
+    // Another account this login opens, shared with it, by its id.
+    #[serde(skip)]
+    pub account: Option<String>,
 }
 
 impl JmapSettings {
@@ -58,6 +61,33 @@ struct SessionJson {
     download_url: String,
     upload_url: String,
     primary_accounts: HashMap<String, String>,
+    #[serde(default)]
+    accounts: HashMap<String, JmapAccount>,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct JmapAccount {
+    name: String,
+    #[serde(default)]
+    account_capabilities: HashMap<String, Value>,
+}
+
+// The other accounts with mail this login reaches (RFC 9670's sharing), by name.
+fn others(found: &SessionJson) -> Vec<SharedMailbox> {
+    let primary = found.primary_accounts.get(MAIL);
+    let mut others: Vec<SharedMailbox> = found
+        .accounts
+        .iter()
+        .filter(|(id, account)| Some(*id) != primary && account.account_capabilities.contains_key(MAIL))
+        .map(|(id, account)| SharedMailbox {
+            name: account.name.clone(),
+            address: if account.name.contains('@') { account.name.clone() } else { String::new() },
+            place: id.clone(),
+        })
+        .collect();
+    others.sort_by(|first, second| first.name.cmp(&second.name));
+    others
 }
 
 pub struct JmapBackend {
@@ -218,13 +248,18 @@ impl JmapBackend {
         }
     }
 
+    async fn session_json(&mut self) -> Result<SessionJson> {
+        self.sent(self.client.get(&self.settings.url)).await?.json().await.map_err(other)
+    }
+
     async fn session(&mut self) -> Result<Session> {
         if let Some(session) = &self.session {
             return Ok(session.clone());
         }
-        let found: SessionJson = self.sent(self.client.get(&self.settings.url)).await?.json().await.map_err(other)?;
+        let found = self.session_json().await?;
+        let primary = found.primary_accounts.get(MAIL).cloned();
         let account =
-            found.primary_accounts.get(MAIL).cloned().ok_or_else(|| other("this JMAP server offers no mail"))?;
+            self.settings.account.clone().or(primary).ok_or_else(|| other("this JMAP server offers no mail"))?;
         let session = Session { api: found.api_url, download: found.download_url, upload: found.upload_url, account };
         self.session = Some(session.clone());
         Ok(session)
@@ -373,6 +408,10 @@ fn vacation(reply: &AutoReply) -> Value {
 impl MailBackend for JmapBackend {
     fn set_secret(&mut self, secret: String) {
         self.secret = Some(secret);
+    }
+
+    async fn shared_mailboxes(&mut self) -> Result<Vec<SharedMailbox>> {
+        Ok(others(&self.session_json().await?))
     }
 
     async fn auto_reply(&mut self) -> Result<AutoReply> {
@@ -556,6 +595,28 @@ impl MailBackend for JmapBackend {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn lists_the_shared_accounts_with_mail() {
+        let found: SessionJson = serde_json::from_value(json!({
+            "apiUrl": "a", "downloadUrl": "d", "uploadUrl": "u",
+            "primaryAccounts": { MAIL: "me" },
+            "accounts": {
+                "me": { "name": "me@example.com", "accountCapabilities": { MAIL: {} } },
+                "s1": { "name": "support@example.com", "accountCapabilities": { MAIL: {} } },
+                "c1": { "name": "Shared contacts", "accountCapabilities": { "urn:ietf:params:jmap:contacts": {} } }
+            }
+        }))
+        .unwrap();
+        assert_eq!(
+            others(&found),
+            [SharedMailbox {
+                name: "support@example.com".into(),
+                address: "support@example.com".into(),
+                place: "s1".into()
+            }]
+        );
+    }
 
     #[test]
     fn vacation_goes_both_ways() {

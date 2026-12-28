@@ -27,7 +27,7 @@ pub use sm_auth::{OAuthSettings, Provider};
 use sm_core::{
     Attachment, AutoReply, Calendar, CalendarBackend, CalendarEvent, Contact, ContactBackend, Error, Folder,
     FolderChange, Identity, MailBackend, Mailbox, MessageBody, MessageSummary, NewAttachment, Note, Outgoing, Reply,
-    Rule, Task,
+    Rule, SharedMailbox, Task,
 };
 use sm_dav::DavBackend;
 pub use sm_dav::{DavSettings, Invitation, invitation, reply_text};
@@ -125,6 +125,8 @@ pub enum Command {
     Identities,
     AutoReply,
     SetAutoReply(AutoReply),
+    // Others' mailboxes the server says this sign-in opens.
+    SharedMailboxes,
     Rules,
     // Mail files put into a folder.
     Import(String, Vec<PathBuf>),
@@ -171,6 +173,7 @@ pub enum Event {
     // Send-as addresses; empty if only its own.
     Identities(Vec<Identity>),
     AutoReply(Result<AutoReply, String>),
+    SharedMailboxes(Result<Vec<SharedMailbox>, String>),
     // Ok(None): the server keeps no rules, so the app runs them.
     // The folder, and how many went in.
     Imported(String, Result<usize, String>),
@@ -273,6 +276,7 @@ impl Handle {
             | Command::ImportContacts(_)
             | Command::ExportContacts(_) => self.contacts.as_ref(),
             Command::Identities => self.settings.as_ref(),
+            Command::SharedMailboxes => Some(&self.messages),
             // Gmail's filters and vacation are in its API; other servers keep them beside the mail.
             Command::Rules
             | Command::SaveRule(..)
@@ -337,14 +341,15 @@ impl Engine {
         C: CalendarBackend + 'static,
         P: ContactBackend + 'static,
     {
-        self.start(backends, address, None, false, None, true)
+        self.start(backends, address, None, None, None, true)
     }
 
     pub fn add_account(&mut self, account: &AccountConfig) -> usize {
-        let login = account
-            .oauth
-            .as_ref()
-            .map(|settings| Login::new(settings, Some(account.address.clone()), self.vault.clone()));
+        // A shared mailbox signs in as its owner.
+        let (user, shared) =
+            (account.owner.clone().unwrap_or_else(|| account.address.clone()), account.owner.is_some());
+        let login =
+            account.oauth.as_ref().map(|settings| Login::new(settings, Some(user.clone()), self.vault.clone(), shared));
         if let Some(pop3) = &account.pop3 {
             let smtp = account.smtp.clone().or_else(|| sm_smtp::known(&pop3.host, &account.address));
             // Beside attachments/, in the profile.
@@ -353,9 +358,11 @@ impl Engine {
             return self.start_plain(account, login, || Pop3Backend::new(pop3.clone(), smtp.clone(), marks.clone()));
         }
         if let Some(jmap) = &account.jmap {
+            let jmap = JmapSettings { account: shared.then(|| account.place.clone()), ..jmap.clone() };
             return self.start_plain(account, login, || JmapBackend::new(jmap.clone()));
         }
         if let Some(ews) = &account.ews {
+            let ews = EwsSettings { mailbox: shared.then(|| account.address.clone()), ..ews.clone() };
             let ews = || EwsBackend::new(ews.clone());
             let backends = Backends {
                 folders: ews(),
@@ -368,32 +375,33 @@ impl Engine {
                 subscriptions: account.subscriptions.clone(),
             };
             let (address, sender) = (Some(account.address.clone()), account.sender.clone());
-            return self.start(backends, address, sender, true, login, account.mail);
+            return self.start(backends, address, sender, Some(user), login, account.mail);
         }
+        let graph = || GraphBackend::shared(shared.then(|| account.address.clone()));
         let imap = match &account.imap {
             Some(imap) if !microsoft(account) => imap.clone(),
             _ => {
                 let backends = Backends {
-                    folders: GraphBackend::default(),
-                    messages: GraphBackend::default(),
-                    outbox: GraphBackend::default(),
-                    calendar: account.calendar_server().then(GraphBackend::default),
-                    contacts: account.contacts.then(GraphBackend::default),
-                    watch: account.mail.then(GraphBackend::default),
+                    folders: graph(),
+                    messages: graph(),
+                    outbox: graph(),
+                    calendar: account.calendar_server().then(graph),
+                    contacts: account.contacts.then(graph),
+                    watch: account.mail.then(graph),
                     settings: None,
                     subscriptions: account.subscriptions.clone(),
                 };
                 let (address, sender) = (Some(account.address.clone()), account.sender.clone());
-                return self.start(backends, address, sender, true, login, account.mail);
+                return self.start(backends, address, sender, Some(user), login, account.mail);
             }
         };
         let oauth = account.oauth.is_some();
         let google = account.oauth.as_ref().is_some_and(|oauth| oauth.provider == Provider::Google);
-        let imap = ImapSettings { oauth, ..imap };
+        let imap = ImapSettings { oauth, root: shared.then(|| account.place.clone()), ..imap };
         let dav = |settings: &Option<DavSettings>, on: bool| {
             settings.clone().filter(|_| on).map(|settings| DavBackend::new(DavSettings { oauth, ..settings }))
         };
-        let smtp = account.smtp.clone().or_else(|| sm_smtp::known(&imap.host, &account.address));
+        let smtp = account.smtp.clone().or_else(|| sm_smtp::known(&imap.host, &user));
         let backends = Backends {
             folders: ImapBackend::new(imap.clone()),
             messages: ImapBackend::new(imap.clone()),
@@ -404,7 +412,7 @@ impl Engine {
             settings: google.then(GmailSettings::default),
             subscriptions: account.subscriptions.clone(),
         };
-        self.start(backends, Some(account.address.clone()), account.sender.clone(), true, login, account.mail)
+        self.start(backends, Some(account.address.clone()), account.sender.clone(), Some(user), login, account.mail)
     }
 
     // A mail backend signed in with the account's password, beside its own CalDAV and CardDAV.
@@ -425,7 +433,8 @@ impl Engine {
             settings: None,
             subscriptions: account.subscriptions.clone(),
         };
-        self.start(backends, Some(account.address.clone()), account.sender.clone(), true, login, account.mail)
+        let user = account.owner.clone().unwrap_or_else(|| account.address.clone());
+        self.start(backends, Some(account.address.clone()), account.sender.clone(), Some(user), login, account.mail)
     }
 
     fn start<M, C, P>(
@@ -433,7 +442,8 @@ impl Engine {
         backends: Backends<M, C, P>,
         address: Option<String>,
         sender: Option<String>,
-        keyring: bool,
+        // The keyring's name for the password: the owner's for a shared mailbox.
+        keyring: Option<String>,
         login: Option<Login>,
         mail: bool,
     ) -> usize
@@ -447,7 +457,7 @@ impl Engine {
         let shared = Shared {
             account: index,
             label: address.clone().unwrap_or_else(|| format!("account {index}")),
-            secret_name: address.clone().filter(|_| keyring && login.is_none()),
+            secret_name: keyring.filter(|_| login.is_none()),
             vault: self.vault.clone(),
             secret: Arc::new(OnceCell::new()),
             login: login.clone(),
@@ -729,7 +739,8 @@ impl Engine {
     pub fn authorize(&mut self, account: usize) {
         let events = self.events.clone();
         let Some(handle) = self.accounts.get_mut(account) else { return };
-        let (Some(login), Some(hint)) = (handle.login.clone(), handle.address.clone()) else { return };
+        let Some(login) = handle.login.clone() else { return };
+        let Some(hint) = login.user.clone().or_else(|| handle.address.clone()) else { return };
         if let Some(task) = handle.authorizing.take() {
             task.abort();
         }
@@ -760,10 +771,10 @@ struct Login {
 }
 
 impl Login {
-    fn new(settings: &OAuthSettings, user: Option<String>, vault: Arc<Vault>) -> Self {
+    fn new(settings: &OAuthSettings, user: Option<String>, vault: Arc<Vault>, shared: bool) -> Self {
         Self {
             provider: settings.provider.name(),
-            client: settings.client(),
+            client: if shared { settings.shared_client() } else { settings.client() },
             user,
             vault,
             stored: OnceCell::new(),
@@ -912,6 +923,7 @@ impl<B: MailBackend + 'static> Worker for Mail<B> {
             Command::Refresh => Event::Folders(self.0.folders().await?),
             Command::Rules => Event::Rules(Ok(self.0.rules().await?)),
             Command::AutoReply => Event::AutoReply(Ok(self.0.auto_reply().await?)),
+            Command::SharedMailboxes => Event::SharedMailboxes(Ok(self.0.shared_mailboxes().await?)),
             Command::SetAutoReply(reply) => Event::AutoReply(Ok(self.0.set_auto_reply(&reply).await?)),
             Command::Import(folder, files) => {
                 let read = tokio::task::spawn_blocking(move || {
@@ -1303,6 +1315,7 @@ fn answer(command: &Command, reason: String) -> Option<Event> {
             Some(Event::Labelled(folder.clone(), ids.clone(), Err(reason)))
         }
         Command::AutoReply | Command::SetAutoReply(_) => Some(Event::AutoReply(Err(reason))),
+        Command::SharedMailboxes => Some(Event::SharedMailboxes(Err(reason))),
         Command::Rules => Some(Event::Rules(Err(reason))),
         Command::Import(folder, _) => Some(Event::Imported(folder.clone(), Err(reason))),
         Command::ImportEvents(..) | Command::ExportEvents(..) => Some(Event::CalendarFile(Err(reason))),
@@ -1397,6 +1410,7 @@ fn stored(store: &Store, address: &str, command: &Command) -> sm_store::Result<O
         | Command::Identities
         | Command::AutoReply
         | Command::SetAutoReply(_)
+        | Command::SharedMailboxes
         | Command::Rules
         | Command::Import(..)
         | Command::SaveRule(..)

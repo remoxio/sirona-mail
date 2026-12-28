@@ -51,6 +51,12 @@ pub struct AccountConfig {
     // Run by the app, for servers that keep no rules.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub rules: Vec<Rule>,
+    // Another's or a shared mailbox, opened with this account's sign-in; its servers are the owner's.
+    #[serde(default)]
+    pub owner: Option<String>,
+    // Where the owner's server keeps it: the IMAP folder or JMAP account (see sm_core::SharedMailbox).
+    #[serde(default)]
+    pub place: String,
 }
 
 #[derive(Clone, Debug, Deserialize, PartialEq)]
@@ -270,7 +276,17 @@ pub(crate) fn microsoft(account: &AccountConfig) -> bool {
 }
 
 pub(crate) fn parse_accounts(text: &str) -> Result<Vec<AccountConfig>, String> {
-    let accounts = toml::from_str::<AccountsFile>(text).map_err(|error| error.to_string())?.account;
+    let mut accounts = toml::from_str::<AccountsFile>(text).map_err(|error| error.to_string())?.account;
+    let owners: Vec<AccountConfig> = accounts.iter().filter(|account| account.owner.is_none()).cloned().collect();
+    // A shared mailbox whose owner is gone is left out.
+    accounts.retain_mut(|account| {
+        let Some(owner) = &account.owner else { return true };
+        let Some(owner) = owners.iter().find(|found| &found.address == owner) else { return false };
+        (account.imap, account.jmap, account.ews, account.oauth, account.smtp) =
+            (owner.imap.clone(), owner.jmap.clone(), owner.ews.clone(), owner.oauth.clone(), owner.smtp.clone());
+        (account.pop3, account.caldav, account.carddav) = (None, None, None);
+        true
+    });
     let reads = |account: &AccountConfig| {
         account.imap.is_some() || account.pop3.is_some() || account.jmap.is_some() || account.ews.is_some()
     };
@@ -295,6 +311,19 @@ pub fn load_accounts(profile: &Profile) -> Result<Vec<AccountConfig>, String> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_shared_mailbox_takes_its_owners_servers() {
+        let text = "[[account]]\nname = \"Me\"\naddress = \"me@example.com\"\ncolor = 1\nicon = \"mail\"\n\
+             imap = { host = \"imap.example.com\", port = 993, username = \"me\" }\n\n\
+             [[account]]\nname = \"Support\"\naddress = \"support@example.com\"\ncolor = 1\nicon = \"mail\"\n\
+             owner = \"me@example.com\"\nplace = \"Other Users/support\"\n\n\
+             [[account]]\nname = \"Gone\"\naddress = \"gone@example.com\"\ncolor = 1\nicon = \"mail\"\nowner = \"x@example.com\"\n";
+        let accounts = parse_accounts(text).unwrap();
+        assert_eq!(accounts.len(), 2);
+        assert_eq!(accounts[1].imap.as_ref().map(|imap| imap.username.as_str()), Some("me"));
+        assert_eq!(accounts[1].place, "Other Users/support");
+    }
 
     #[test]
     fn reads_pop3_and_jmap_accounts() {

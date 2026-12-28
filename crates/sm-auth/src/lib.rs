@@ -21,6 +21,9 @@ const GOOGLE_SCOPES: &str = "https://mail.google.com/ https://www.googleapis.com
 const MICROSOFT_AUTHORIZE: &str = "https://login.microsoftonline.com/common/oauth2/v2.0/authorize";
 const MICROSOFT_TOKEN: &str = "https://login.microsoftonline.com/common/oauth2/v2.0/token";
 const MICROSOFT_SCOPES: &str = "offline_access User.Read Mail.ReadWrite Mail.Send Calendars.ReadWrite Contacts.ReadWrite MailboxSettings.ReadWrite Tasks.ReadWrite People.Read";
+// Asked for only once a shared mailbox is opened: a work account's admin may have to allow them.
+const MICROSOFT_SHARED: &str =
+    " Mail.ReadWrite.Shared Mail.Send.Shared Calendars.ReadWrite.Shared Contacts.ReadWrite.Shared";
 const WAIT: Duration = Duration::from_secs(600);
 const IDLE: Duration = Duration::from_secs(5);
 const MARGIN: Duration = Duration::from_secs(300);
@@ -67,6 +70,15 @@ pub struct Client {
 }
 
 impl OAuthSettings {
+    // With others' mailboxes too, where the provider has them.
+    pub fn shared_client(&self) -> Client {
+        let mut client = self.client();
+        if self.provider == Provider::Microsoft {
+            client.scope.push_str(MICROSOFT_SHARED);
+        }
+        client
+    }
+
     pub fn client(&self) -> Client {
         let (authorize, token, scope) = match self.provider {
             Provider::Google => (GOOGLE_AUTHORIZE, GOOGLE_TOKEN, GOOGLE_SCOPES),

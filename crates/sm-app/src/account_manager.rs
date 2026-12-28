@@ -27,6 +27,7 @@ fn actions(menu: PopupMenu, item: impl Fn(String, Run) -> PopupMenuItem) -> Popu
     menu.item(item(t!("account.manager.edit"), edit))
         .item(item(t!("account.manager.rules"), rules))
         .item(item(t!("account.manager.auto_reply"), auto_reply))
+        .item(item(t!("account.manager.add_shared"), add_shared))
         .separator()
         .item(item(t!("account.manager.remove"), remove))
 }
@@ -95,6 +96,10 @@ fn rules(mail: &WeakEntity<MailWindow>, address: &str, window: &mut Window, cx: 
 
 fn auto_reply(mail: &WeakEntity<MailWindow>, address: &str, window: &mut Window, cx: &mut App) {
     over(mail, address, window, cx, |mail, index, window, cx| mail.edit_auto_reply(index, window, cx));
+}
+
+fn add_shared(mail: &WeakEntity<MailWindow>, address: &str, window: &mut Window, cx: &mut App) {
+    over(mail, address, window, cx, |mail, index, window, cx| mail.add_shared(index, window, cx));
 }
 
 pub struct AccountManager {

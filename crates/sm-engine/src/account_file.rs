@@ -118,6 +118,13 @@ fn fill(table: &mut Table, account: &AccountConfig) {
     table["color"] = format!("0x{:06X}", account.color).parse::<Value>().map(value).expect("a hex number");
     table["icon"] = value(account.icon.as_str());
     set(table, "sender", account.sender.as_deref().map(value));
+    set(table, "owner", account.owner.as_deref().map(value));
+    set(table, "place", Some(account.place.as_str()).filter(|place| !place.is_empty()).map(value));
+    // A shared mailbox's servers are its owner's, read from there.
+    let account = &match account.owner {
+        Some(_) => AccountConfig { imap: None, jmap: None, ews: None, oauth: None, smtp: None, ..account.clone() },
+        None => account.clone(),
+    };
     let imap = account.imap.as_ref().map(|imap| {
         inline([
             ("host", text(&imap.host)),

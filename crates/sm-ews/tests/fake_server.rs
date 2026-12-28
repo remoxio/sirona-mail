@@ -209,7 +209,8 @@ async fn fake_server() -> (String, Arc<Mutex<Vec<String>>>) {
 }
 
 fn backend(base: &str, path: &str) -> EwsBackend {
-    let mut backend = EwsBackend::new(EwsSettings { url: format!("{base}{path}"), username: "me".into() });
+    let mut backend =
+        EwsBackend::new(EwsSettings { url: format!("{base}{path}"), username: "me".into(), mailbox: None });
     MailBackend::set_secret(&mut backend, "secret".into());
     backend
 }

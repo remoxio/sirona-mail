@@ -296,6 +296,9 @@
   "account.manager.add": {
     "message": "Fiók hozzáadása…"
   },
+  "account.manager.add_shared": {
+    "message": "Megosztott postafiók hozzáadása…"
+  },
   "account.manager.auto_reply": {
     "message": "Automatikus válaszok…"
   },
@@ -3106,6 +3109,48 @@
   },
   "share.title": {
     "message": "Fiókok megosztása"
+  },
+  "shared.add": {
+    "message": "Hozzáadás"
+  },
+  "shared.address": {
+    "message": "Cím"
+  },
+  "shared.asking": {
+    "message": "A szerver lekérdezése…"
+  },
+  "shared.bad_address": {
+    "message": "Egy e-mail címet írjon be."
+  },
+  "shared.exists": {
+    "message": "Ez a cím már meg van nyitva itt."
+  },
+  "shared.intro.address": {
+    "message": "Írja be egy olyan postafiók címét, amelyet {owner} megnyithat, például egy csapat megosztott postafiókjáét. {owner} nevében jelentkezik be."
+  },
+  "shared.intro.listed": {
+    "message": "Mások által ezzel a fiókkal megosztott postafiókok a szerveren. Válasszon egyet:"
+  },
+  "shared.list_failed": {
+    "message": "A megosztott postafiókok nem kérdezhetők le: {reason}"
+  },
+  "shared.name": {
+    "message": "Név"
+  },
+  "shared.none": {
+    "message": "A szerver nem jelez ezzel a fiókkal megosztott postafiókot."
+  },
+  "shared.note": {
+    "message": "Az innen küldött levelek erről a címről mennek; a szervernek engedélyeznie kell, hogy ez a fiók a nevében küldjön."
+  },
+  "shared.pick_one": {
+    "message": "Válasszon egy postafiókot a listából."
+  },
+  "shared.title": {
+    "message": "Megosztott postafiók hozzáadása"
+  },
+  "shared.unoffered": {
+    "message": "Ez a fiók nem nyithat meg megosztott postafiókot: a Gmailben és a POP3-ban nincs ilyen."
   },
   "snooze.button": {
     "message": "Szundi"

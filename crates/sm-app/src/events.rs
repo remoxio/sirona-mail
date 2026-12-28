@@ -178,6 +178,10 @@ impl MailWindow {
                 let number = self.auto_replies.get(&account).map_or(1, |(number, _)| number + 1);
                 self.auto_replies.insert(account, (number, result));
             }
+            Event::SharedMailboxes(result) => {
+                let number = self.shared_found.get(&account).map_or(1, |(number, _)| number + 1);
+                self.shared_found.insert(account, (number, result));
+            }
             Event::Rules(result) => {
                 let number = self.rules.get(&account).map_or(1, |(number, _)| number + 1);
                 self.rules.insert(account, (number, result));
