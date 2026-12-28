@@ -3,6 +3,64 @@
 
 use std::ops::Range;
 
+use serde::{Deserialize, Serialize};
+
+// The whole message's font, as a text box draws one: a name of FONTS and a size in points; none is the reader's.
+#[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Font {
+    pub family: Option<String>,
+    pub size: Option<u32>,
+}
+
+// Outlook's and Gmail's usual fonts, each with what a computer without it shows instead.
+pub const FONTS: [(&str, &str); 9] = [
+    ("Aptos", "Aptos, Calibri, Carlito, Arial, sans-serif"),
+    ("Arial", "Arial, Helvetica, 'Liberation Sans', sans-serif"),
+    ("Calibri", "Calibri, Carlito, Arial, sans-serif"),
+    ("Cambria", "Cambria, Caladea, Georgia, serif"),
+    ("Courier New", "'Courier New', Courier, 'Liberation Mono', monospace"),
+    ("Georgia", "Georgia, serif"),
+    ("Tahoma", "Tahoma, Verdana, sans-serif"),
+    ("Times New Roman", "'Times New Roman', Times, 'Liberation Serif', serif"),
+    ("Verdana", "Verdana, Geneva, sans-serif"),
+];
+pub const SIZES: [u32; 9] = [8, 9, 10, 11, 12, 14, 16, 18, 24];
+
+impl Font {
+    pub fn is_reader(&self) -> bool {
+        self.family.is_none() && self.size.is_none()
+    }
+
+    fn css(&self) -> String {
+        let family = self.family.as_deref().and_then(|name| FONTS.iter().find(|(known, _)| *known == name));
+        let family = family.map(|(_, stack)| format!("font-family:{stack}"));
+        let size = self.size.map(|size| format!("font-size:{size}pt"));
+        family.into_iter().chain(size).collect::<Vec<_>>().join(";")
+    }
+}
+
+// The font `html_for` wrapped its message in.
+pub fn font_of(html: &str) -> Font {
+    let Some(css) =
+        html.split_once("<body><div style=\"").and_then(|(_, rest)| rest.split_once('"')).map(|(css, _)| css)
+    else {
+        return Font::default();
+    };
+    let css = unescape(css);
+    let mut font = Font::default();
+    for rule in css.split(';') {
+        match rule.split_once(':') {
+            Some(("font-family", stack)) => {
+                font.family = FONTS.iter().find(|(_, known)| *known == stack).map(|(name, _)| name.to_string())
+            }
+            Some(("font-size", size)) => font.size = size.strip_suffix("pt").and_then(|size| size.parse().ok()),
+            _ => {}
+        }
+    }
+    font
+}
+
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct Style {
     pub bold: bool,
@@ -167,6 +225,21 @@ impl Rich {
 
     pub fn clear(&mut self, range: Range<usize>) {
         self.restyle(range, |style| *style = Style::default());
+    }
+
+    // The formatting of `range` alone, counted from its start.
+    pub fn slice(&self, range: Range<usize>) -> Rich {
+        let spans = self.spans.iter().filter(|(span, _)| span.start < range.end && span.end > range.start);
+        let shifted =
+            |span: &Range<usize>| span.start.max(range.start) - range.start..span.end.min(range.end) - range.start;
+        Rich { spans: spans.map(|(span, style)| (shifted(span), style.clone())).collect() }
+    }
+
+    // Formatted text put in at `at`, where `replaced` made room for it.
+    pub fn insert(&mut self, at: usize, other: &Rich) {
+        for (span, style) in &other.spans {
+            self.restyle(span.start + at..span.end + at, |kept| *kept = style.clone());
+        }
     }
 
     // `removed` of the old text became `inserted` bytes in `style`.
@@ -386,10 +459,18 @@ pub fn toggle_list(text: &str, range: Range<usize>, numbered: bool) -> Vec<(Rang
     edits
 }
 
-// HTML only when something is formatted, listed or quoted; plain mail stays plain.
-pub fn html_for(text: &str, rich: &Rich) -> Option<String> {
+// HTML only when something is formatted, listed or quoted, or a font chosen; plain mail stays plain.
+pub fn html_for(text: &str, rich: &Rich, font: &Font) -> Option<String> {
     let marked = text.lines().any(|line| list_mark(line).is_some() || line.starts_with('>'));
-    (!rich.is_plain() || marked).then(|| rich.to_html(text))
+    let html = (!rich.is_plain() || marked || !font.is_reader()).then(|| rich.to_html(text))?;
+    Some(match font.is_reader() {
+        true => html,
+        false => html.replacen("<body>", &format!("<body><div style=\"{}\">", escape(&font.css())), 1).replacen(
+            "</body>",
+            "</div></body>",
+            1,
+        ),
+    })
 }
 
 // Undo brings an earlier text back exactly: its formatting comes back with it.
@@ -449,24 +530,62 @@ fn escape(text: &str) -> String {
 }
 
 fn unescape(text: &str) -> String {
-    let named = [("&lt;", "<"), ("&gt;", ">"), ("&quot;", "\""), ("&#39;", "'"), ("&nbsp;", "\u{a0}"), ("&amp;", "&")];
-    named.iter().fold(text.to_string(), |text, (from, to)| text.replace(from, to))
+    let named = [("&lt;", "<"), ("&gt;", ">"), ("&quot;", "\""), ("&apos;", "'"), ("&nbsp;", "\u{a0}")];
+    let text = named.iter().fold(text.to_string(), |text, (from, to)| text.replace(from, to));
+    // Numbered ones (&#39;, &#x2019;), then &amp; last so that "&amp;lt;" stays "&lt;".
+    let mut out = String::new();
+    let mut rest = text.as_str();
+    while let Some(at) = rest.find("&#") {
+        out.push_str(&rest[..at]);
+        rest = &rest[at..];
+        let end = rest.find(';').filter(|end| *end <= 10);
+        let digits = end.map(|end| &rest[2..end]);
+        let code = digits.and_then(|digits| match digits.strip_prefix(['x', 'X']) {
+            Some(hex) => u32::from_str_radix(hex, 16).ok(),
+            None => digits.parse().ok(),
+        });
+        match (end, code.and_then(char::from_u32)) {
+            (Some(end), Some(letter)) => {
+                out.push(letter);
+                rest = &rest[end + 1..];
+            }
+            _ => {
+                out.push('&');
+                rest = &rest[1..];
+            }
+        }
+    }
+    out.push_str(rest);
+    out.replace("&amp;", "&")
 }
 
-// Back from `to_html`, for a draft opened again; other tags only give their text.
+// Back from `to_html`, for a draft opened again, and another program's mail.
 pub fn from_html(html: &str) -> (String, Rich) {
-    let (mut text, mut rich) = (String::new(), Rich::default());
-    let (mut style, mut counts) = (Style::default(), [0usize; 4]);
+    parse(html, false)
+}
+
+// Copied from a browser or an office program: its plain black or white text stays the composer's.
+pub fn pasted(html: &str) -> (String, Rich) {
+    parse(html, true)
+}
+
+fn parse(html: &str, pasted: bool) -> (String, Rich) {
+    let (mut text, mut rich, mut style) = (String::new(), Rich::default(), Style::default());
+    let mut open: Vec<(String, Style)> = Vec::new();
     let (mut numbers, mut quote): (Vec<Option<u32>>, bool) = (Vec::new(), false);
-    let mut painted: Vec<(Option<u32>, Option<u32>)> = Vec::new();
     let body = html.find("<body").and_then(|at| html[at..].find('>').map(|end| at + end + 1)).unwrap_or(0);
     let mut rest = &html[body..];
     let line_end = |text: &mut String| {
+        text.truncate(text.trim_end_matches(' ').len());
         if !text.is_empty() && !text.ends_with('\n') {
             text.push('\n');
         }
     };
     while !rest.is_empty() {
+        if let Some(comment) = rest.strip_prefix("<!--") {
+            rest = comment.find("-->").map_or("", |end| &comment[end + 3..]);
+            continue;
+        }
         let (words, tag) = match rest.find('<') {
             Some(at) => {
                 let end = rest[at..].find('>').map_or(rest.len(), |end| at + end + 1);
@@ -477,13 +596,16 @@ pub fn from_html(html: &str) -> (String, Rich) {
             }
             None => (std::mem::take(&mut rest), None),
         };
-        let words = unescape(&words.replace(['\n', '\r'], ""));
+        // Runs of white space are one space, and none starts a line.
+        let words = unescape(&collapsed(words));
+        let line_start = text.is_empty() || text.ends_with('\n');
+        let words = if line_start || text.ends_with(' ') { words.trim_start_matches(' ') } else { &words };
         if !words.is_empty() {
-            if quote && (text.is_empty() || text.ends_with('\n')) {
+            if quote && line_start {
                 text.push_str("> ");
             }
             let start = text.len();
-            text.push_str(&words);
+            text.push_str(words);
             rich.restyle(start..text.len(), |kept| *kept = style.clone());
         }
         let Some(tag) = tag else { break };
@@ -494,42 +616,42 @@ pub fn from_html(html: &str) -> (String, Rich) {
             .take_while(char::is_ascii_alphanumeric)
             .collect::<String>()
             .to_lowercase();
-        if !closing && matches!(name.as_str(), "style" | "script" | "title") {
+        if !closing && matches!(name.as_str(), "style" | "script" | "title" | "head") {
             let end = rest.to_ascii_lowercase().find(&format!("</{name}")).unwrap_or(rest.len());
             rest = &rest[end..];
             continue;
         }
-        let mark = match name.as_str() {
-            "b" | "strong" => Some(0),
-            "i" | "em" => Some(1),
-            "u" => Some(2),
-            "s" | "strike" | "del" => Some(3),
-            _ => None,
-        };
-        if let Some(mark) = mark {
-            counts[mark] = if closing { counts[mark].saturating_sub(1) } else { counts[mark] + 1 };
-            (style.bold, style.italic, style.underline, style.strike) =
-                (counts[0] > 0, counts[1] > 0, counts[2] > 0, counts[3] > 0);
+        let heading = matches!(name.as_str(), "h1" | "h2" | "h3" | "h4" | "h5" | "h6");
+        let inline = heading
+            || matches!(
+                name.as_str(),
+                "b" | "strong" | "i" | "em" | "u" | "ins" | "s" | "strike" | "del" | "a" | "span" | "font"
+            );
+        if heading || (matches!(name.as_str(), "div" | "p" | "tr") && !closing) {
+            line_end(&mut text);
+        }
+        if inline && closing {
+            if let Some(at) = open.iter().rposition(|(opened, _)| *opened == name) {
+                style = open[at].1.clone();
+                open.truncate(at);
+            }
+            continue;
+        }
+        if inline {
+            open.push((name.clone(), style.clone()));
+            match name.as_str() {
+                "b" | "strong" => style.bold = true,
+                "i" | "em" => style.italic = true,
+                "u" | "ins" => style.underline = true,
+                "s" | "strike" | "del" => style.strike = true,
+                "a" => style.link = attribute(tag, "href").map(|link| unescape(&link)).filter(|link| safe_link(link)),
+                "font" => style.color = attribute(tag, "color").and_then(|value| css_color(&value)),
+                _ => style.bold |= heading,
+            }
+            css(&mut style, &attribute(tag, "style").unwrap_or_default().to_ascii_lowercase(), pasted);
             continue;
         }
         match (name.as_str(), closing) {
-            ("a", false) => style.link = attribute(tag, "href").map(|link| unescape(&link)),
-            ("a", true) => style.link = None,
-            ("span", false) => {
-                painted.push((style.color, style.highlight));
-                let css = attribute(tag, "style").unwrap_or_default().to_ascii_lowercase();
-                for rule in css.split(';') {
-                    let Some((name, value)) = rule.split_once(':') else { continue };
-                    let hex = value.trim().strip_prefix('#').filter(|hex| hex.len() == 6);
-                    let Some(color) = hex.and_then(|hex| u32::from_str_radix(hex, 16).ok()) else { continue };
-                    match name.trim() {
-                        "color" => style.color = Some(color),
-                        "background-color" | "background" => style.highlight = Some(color),
-                        _ => {}
-                    }
-                }
-            }
-            ("span", true) => (style.color, style.highlight) = painted.pop().unwrap_or_default(),
             ("br", _) => text.push('\n'),
             ("img", false) => {
                 if let Some(src) = attribute(tag, "src").filter(|src| src.starts_with("cid:")) {
@@ -538,7 +660,8 @@ pub fn from_html(html: &str) -> (String, Rich) {
                     rich.restyle(start..text.len(), |kept| kept.link = Some(unescape(&src)));
                 }
             }
-            ("div" | "p", true) => line_end(&mut text),
+            ("div" | "p" | "tr", true) => line_end(&mut text),
+            ("td" | "th", true) if !text.ends_with([' ', '\n']) => text.push(' '),
             ("ul", false) => numbers.push(None),
             ("ol", false) => numbers.push(Some(0)),
             ("ul" | "ol", true) => {
@@ -562,13 +685,87 @@ pub fn from_html(html: &str) -> (String, Rich) {
             _ => {}
         }
     }
-    let trimmed = text.trim_end_matches('\n').len();
+    let trimmed = text.trim_end_matches(['\n', ' ']).len();
     text.truncate(trimmed);
     rich.spans.retain_mut(|(span, _)| {
         span.end = span.end.min(trimmed);
         span.start < span.end
     });
     (text, rich)
+}
+
+// What a style attribute says of weight, slant, lines and colours.
+fn css(style: &mut Style, css: &str, pasted: bool) {
+    for rule in css.split(';') {
+        let Some((name, value)) = rule.split_once(':') else { continue };
+        let value = value.trim();
+        match name.trim() {
+            "font-weight" => {
+                style.bold =
+                    matches!(value, "bold" | "bolder") || value.parse::<u32>().is_ok_and(|weight| weight >= 600)
+            }
+            "font-style" => style.italic = value.starts_with("italic") || value.starts_with("oblique"),
+            "text-decoration" | "text-decoration-line" => {
+                style.underline = value.contains("underline");
+                style.strike = value.contains("line-through");
+            }
+            "color" => {
+                let plain = |color: &u32| {
+                    [16, 8, 0].iter().all(|shift| (color >> shift) & 0xFF < 0x40)
+                        || [16, 8, 0].iter().all(|shift| (color >> shift) & 0xFF > 0xE0)
+                };
+                style.color = css_color(value).filter(|color| !(pasted && plain(color)));
+            }
+            "background-color" | "background" => {
+                style.highlight = css_color(value).filter(|color| !(pasted && *color == 0xFFFFFF))
+            }
+            _ => {}
+        }
+    }
+}
+
+// #rgb, #rrggbb and rgb(r, g, b); a see-through rgba is none.
+fn css_color(value: &str) -> Option<u32> {
+    let value = value.trim();
+    if let Some(hex) = value.strip_prefix('#') {
+        let hex = match hex.len() {
+            3 => hex.chars().flat_map(|digit| [digit, digit]).collect(),
+            6 => hex.to_string(),
+            _ => return None,
+        };
+        return u32::from_str_radix(&hex, 16).ok();
+    }
+    let inner = value.strip_prefix("rgba(").or_else(|| value.strip_prefix("rgb("))?.strip_suffix(')')?;
+    let parts: Vec<f32> =
+        inner.split([',', ' ', '/']).filter(|part| !part.is_empty()).map(str::parse).collect::<Result<_, _>>().ok()?;
+    match parts.as_slice() {
+        [.., alpha] if parts.len() == 4 && *alpha == 0.0 => None,
+        [r, g, b, ..] => Some(((*r as u32) << 16) | ((*g as u32) << 8) | *b as u32),
+        _ => None,
+    }
+}
+
+fn collapsed(words: &str) -> String {
+    let (mut out, mut space) = (String::new(), false);
+    for letter in words.chars() {
+        if letter.is_ascii_whitespace() {
+            space = true;
+            continue;
+        }
+        if std::mem::take(&mut space) {
+            out.push(' ');
+        }
+        out.push(letter);
+    }
+    if space {
+        out.push(' ');
+    }
+    out
+}
+
+fn safe_link(link: &str) -> bool {
+    let lower = link.trim_start().to_ascii_lowercase();
+    ["http://", "https://", "mailto:", "cid:"].iter().any(|scheme| lower.starts_with(scheme))
 }
 
 fn attribute(tag: &str, name: &str) -> Option<String> {
@@ -664,11 +861,53 @@ mod tests {
             assert!(html.contains(part), "{html}");
         }
         assert_eq!(from_html(&html), (text.to_string(), rich.clone()));
-        assert_eq!(html_for(text, &rich), Some(html));
-        assert_eq!(html_for("plain", &Rich::default()), None);
-        assert!(html_for("Hi\n\nAda wrote:\n> hello", &Rich::default()).is_some());
+        assert_eq!(html_for(text, &rich, &Font::default()), Some(html));
+        assert_eq!(html_for("plain", &Rich::default(), &Font::default()), None);
+        assert!(html_for("Hi\n\nAda wrote:\n> hello", &Rich::default(), &Font::default()).is_some());
         let other = "<html><head><style>p{}</style></head><body><style>b{}</style><p>One</p><p>Two</p></body></html>";
         assert_eq!(from_html(other).0, "One\nTwo");
+    }
+
+    #[test]
+    fn reads_what_browsers_and_office_programs_copy() {
+        let docs = "<meta charset=\"utf-8\"><b style=\"font-weight:normal;\" id=\"docs-internal-guid-1\"><p dir=\"ltr\"><span style=\"color:#000000;font-weight:700\">Big</span><span style=\"color:rgb(192, 0, 0)\"> news</span></p>\n  <p><a href=\"javascript:alert(1)\">bad</a> &amp; <a href=\"https://x.org\">good</a>&#8217;s</p></b>";
+        let (text, rich) = pasted(docs);
+        assert_eq!(text, "Big news\nbad & good\u{2019}s");
+        assert_eq!(rich.style_at(0), Style { bold: true, ..Style::default() });
+        assert_eq!(rich.style_at(4), Style { color: Some(0xC00000), ..Style::default() });
+        assert_eq!(rich.style_at(9).link, None);
+        assert_eq!(rich.style_at(15).link.as_deref(), Some("https://x.org"));
+        let page = "<html><body>\n  <h2>Title</h2>\n  <p>one\n   two <em>three</em></p><ul>\n<li>a</li></ul><table><tr><td>x</td><td>y</td></tr></table></body></html>";
+        let (text, rich) = pasted(page);
+        assert_eq!(text, "Title\none two three\n\u{2022} a\nx y");
+        assert!(rich.style_at(0).bold && rich.style_at(15).italic && !rich.style_at(6).bold);
+        assert_eq!(from_html("&amp;lt; &#x41;&#65;").0, "&lt; AA");
+    }
+
+    #[test]
+    fn the_font_wraps_the_message_and_comes_back() {
+        let font = Font { family: Some("Courier New".into()), size: Some(14) };
+        let html = html_for("plain", &Rich::default(), &font).unwrap();
+        assert!(
+            html.contains(
+                "<body><div style=\"font-family:'Courier New', Courier, 'Liberation Mono', monospace;font-size:14pt\">"
+            ),
+            "{html}"
+        );
+        assert_eq!((font_of(&html), from_html(&html).0), (font, "plain".to_string()));
+        assert_eq!(font_of(&Rich::default().to_html("x")), Font::default());
+    }
+
+    #[test]
+    fn copies_formatting_with_the_text() {
+        let mut rich = Rich::default();
+        rich.toggle(2..6, Mark::Bold);
+        let piece = rich.slice(4..8);
+        assert_eq!(piece.spans(), &[(0..2, bold())]);
+        let mut into = Rich::default();
+        into.replaced(1..1, 4, Style::default());
+        into.insert(1, &piece);
+        assert_eq!(into.spans(), &[(1..3, bold())]);
     }
 
     #[test]
@@ -690,7 +929,7 @@ mod tests {
         let text = format!("See {shown}");
         let mut rich = Rich::default();
         rich.set_link(4..text.len(), Some(link));
-        let html = html_for(&text, &rich).unwrap();
+        let html = html_for(&text, &rich, &Font::default()).unwrap();
         assert!(html.contains("<img src=\"cid:my_logo.png\" alt=\"my logo.png\">"), "{html}");
         assert!(shows(Some(&html), "my logo.png") && !shows(Some(&html), "other.png"));
         assert_eq!(from_html(&html), (text, rich));

@@ -1280,6 +1280,21 @@
   "composer.format.picture": {
     "message": "Kép beszúrása"
   },
+  "composer.format.font": {
+    "message": "Betűtípus"
+  },
+  "composer.format.font.reader": {
+    "message": "Alapértelmezett betűtípus"
+  },
+  "composer.format.size": {
+    "message": "Betűméret"
+  },
+  "composer.format.size.reader": {
+    "message": "Alapértelmezett"
+  },
+  "composer.format.pasted": {
+    "message": "Beillesztett kép"
+  },
   "composer.format.picture.not_image": {
     "message": "A(z) {name} nem kép; csatold inkább fájlként."
   },

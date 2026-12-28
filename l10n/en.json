@@ -1700,6 +1700,26 @@
     "description": "Composer formatting bar: button and file chooser title for putting a picture into the text",
     "message": "Insert picture"
   },
+  "composer.format.font": {
+    "description": "Composer formatting bar: the whole message's font",
+    "message": "Font"
+  },
+  "composer.format.font.reader": {
+    "description": "Composer formatting bar: no font set, the recipient's program picks",
+    "message": "Default font"
+  },
+  "composer.format.size": {
+    "description": "Composer formatting bar: the whole message's text size in points",
+    "message": "Font size"
+  },
+  "composer.format.size.reader": {
+    "description": "Composer formatting bar: no size set, short",
+    "message": "Default"
+  },
+  "composer.format.pasted": {
+    "description": "Composer: file name start of a picture pasted from the clipboard",
+    "message": "Pasted picture"
+  },
   "composer.format.picture.not_image": {
     "description": "Composer: a file picked as a picture is not an image",
     "message": "{name} is not a picture; attach it instead."

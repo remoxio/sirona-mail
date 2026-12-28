@@ -23,16 +23,16 @@ sm-store = { path = "crates/sm-store" }
 sm-html = { path = "crates/sm-html" }
 sm-engine = { path = "crates/sm-engine" }
 tokio = { version = "1", features = ["rt-multi-thread", "net", "sync", "macros", "time"] }
-desktop-look = { git = "https://github.com/remoxio/gpui-helper", rev = "38742d706ae7c42ef7426a72c2283f44555aa61d" }
-gpui-look = { git = "https://github.com/remoxio/gpui-helper", rev = "38742d706ae7c42ef7426a72c2283f44555aa61d" }
+desktop-look = { git = "https://github.com/remoxio/gpui-helper", rev = "0cfbcdc90f7746ec0b6f449de608da7f49d13114" }
+gpui-look = { git = "https://github.com/remoxio/gpui-helper", rev = "0cfbcdc90f7746ec0b6f449de608da7f49d13114" }
 file-icons = { git = "https://github.com/remoxio/remoxio-shared", rev = "b7186336f767e0565d92a045953cc53981779def" }
 file-viewer = { git = "https://github.com/remoxio/remoxio-shared", rev = "b7186336f767e0565d92a045953cc53981779def" }
 file-viewer-gpui = { git = "https://github.com/remoxio/remoxio-shared", rev = "b7186336f767e0565d92a045953cc53981779def" }
 
 [patch.crates-io]
-gpui-component = { git = "https://github.com/remoxio/gpui-helper", rev = "38742d706ae7c42ef7426a72c2283f44555aa61d" }
-gpui-base = { git = "https://github.com/remoxio/gpui-helper", rev = "38742d706ae7c42ef7426a72c2283f44555aa61d" }
-gpui-pre-linux = { git = "https://github.com/remoxio/gpui-helper", rev = "38742d706ae7c42ef7426a72c2283f44555aa61d" }
+gpui-component = { git = "https://github.com/remoxio/gpui-helper", rev = "0cfbcdc90f7746ec0b6f449de608da7f49d13114" }
+gpui-base = { git = "https://github.com/remoxio/gpui-helper", rev = "0cfbcdc90f7746ec0b6f449de608da7f49d13114" }
+gpui-pre-linux = { git = "https://github.com/remoxio/gpui-helper", rev = "0cfbcdc90f7746ec0b6f449de608da7f49d13114" }
 
 [profile.dev.package.argon2]
 opt-level = 3

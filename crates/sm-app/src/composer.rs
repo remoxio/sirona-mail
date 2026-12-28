@@ -5,7 +5,7 @@ use chrono::Local;
 
 use gpui_kit::assets::IconName;
 use gpui_kit::component::button::{Button, ButtonVariants};
-use gpui_kit::component::input::{Input, InputEvent, InputState, Position, Textarea, TextareaState};
+use gpui_kit::component::input::{Copy, Cut, Input, InputEvent, InputState, Position, Textarea, TextareaState};
 use gpui_kit::component::menu::{DropdownMenu, PopupMenuItem};
 use gpui_kit::component::notification::Notification;
 use gpui_kit::component::select::{Select, SelectEvent, SelectState};
@@ -74,6 +74,7 @@ pub struct Composer {
     // The fields as first filled, to tell whether anything was written.
     untouched: String,
     appearance: Appearance,
+    font: sm_core::rich::Font,
     recipients: [Entity<InputState>; 3],
     subject: Entity<InputState>,
     body: Entity<TextareaState>,
@@ -145,9 +146,11 @@ impl MailWindow {
             ..Default::default()
         };
         let ai = self.settings.ai.ready();
+        let font = draft.as_ref().and_then(|draft| draft.font.clone()).unwrap_or_else(|| self.settings.font.clone());
         let build = |window: &mut Window, cx: &mut App| {
             cx.new(|cx| Composer {
                 ai,
+                font,
                 ..Composer::new(mail, number, (identities, people), appearance, draft, window, cx)
             })
         };
@@ -230,6 +233,7 @@ impl MailWindow {
             body.html.as_deref().map_or_else(|| (body.text.clone(), Default::default()), sm_core::rich::from_html);
         let draft = Draft {
             rich,
+            font: body.html.as_deref().map(sm_core::rich::font_of),
             to: body.headers.to.clone(),
             cc: body.headers.cc.clone(),
             subject: message.subject.clone(),
@@ -452,6 +456,7 @@ impl Composer {
             forwarded,
             untouched: String::new(),
             appearance,
+            font: Default::default(),
             recipients,
             subject,
             last: body.read(cx).value().to_string(),
@@ -657,7 +662,7 @@ impl Composer {
             bcc,
             subject: self.subject.read(cx).value().trim().to_string(),
             text: self.body.read(cx).value().to_string(),
-            html: sm_core::rich::html_for(&self.body.read(cx).value(), &self.rich),
+            html: sm_core::rich::html_for(&self.body.read(cx).value(), &self.rich, &self.font),
             files: self.files.iter().map(|(path, _)| path.clone()).collect(),
             original: self
                 .original
@@ -1008,7 +1013,17 @@ impl Render for Composer {
                     .flex_1()
                     .min_h_0()
                     .px_1()
-                    .child(Textarea::new(&self.body).appearance(false).disabled(sending).h(relative(1.))),
+                    .capture_action(cx.listener(Composer::paste))
+                    .capture_action(cx.listener(|composer, _: &Copy, window, cx| composer.copy(false, window, cx)))
+                    .capture_action(cx.listener(|composer, _: &Cut, window, cx| composer.copy(true, window, cx)))
+                    .child(
+                        Textarea::new(&self.body)
+                            .appearance(false)
+                            .disabled(sending)
+                            .h(relative(1.))
+                            .when_some(self.font.family.clone(), |body, family| body.font_family(family))
+                            .when_some(self.font.size, |body, size| body.text_size(px(size as f32 * 4. / 3.))),
+                    ),
             )
     }
 }

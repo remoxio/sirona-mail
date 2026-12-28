@@ -59,6 +59,14 @@ pub fn reopened(message: &Outgoing) -> Draft {
         files: message.files.clone(),
         receipt: message.receipt,
         signed: true,
+        rich: message
+            .html
+            .as_deref()
+            .map(crate::rich::from_html)
+            .filter(|(text, _)| *text == message.text)
+            .map(|(_, rich)| rich)
+            .unwrap_or_default(),
+        font: message.html.as_deref().map(crate::rich::font_of),
         ..Draft::default()
     }
 }

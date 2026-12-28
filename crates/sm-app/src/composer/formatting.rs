@@ -4,10 +4,13 @@ use super::*;
 use std::ops::Range;
 use std::path::PathBuf;
 
-use gpui_kit::component::input::TextDecoration;
+use gpui_kit::component::input::{Paste, TextDecoration};
 use sm_core::rich::{self, Mark, Paint, Style};
 
 actions!(composer, [Bold, Italic, Underline]);
+
+// How the Linux clipboard carries HTML beside the text (gpui-pre-linux's clipboard_html).
+const HTML_MARK: &str = "text/html\n";
 
 fn highlight(style: &Style, link: Hsla) -> HighlightStyle {
     let line = UnderlineStyle { thickness: px(1.), color: None, wavy: false };
@@ -229,6 +232,63 @@ impl Composer {
         });
     }
 
+    // For the whole message, and the next ones.
+    fn set_font(&mut self, font: rich::Font, cx: &mut Context<Self>) {
+        self.font = font.clone();
+        let _ = self.mail.update(cx, |mail, _| {
+            mail.settings.font = font;
+            let _ = sm_engine::save_settings(&mail.profile, &mail.settings);
+        });
+        cx.notify();
+    }
+
+    // Formatted text and pictures paste as such; anything else is the text box's.
+    pub(super) fn paste(&mut self, _: &Paste, window: &mut Window, cx: &mut Context<Self>) {
+        let Some(item) = cx.read_from_clipboard() else { return };
+        let html = item.entries().iter().find_map(|entry| match entry {
+            ClipboardEntry::String(text) => text.metadata.as_deref()?.strip_prefix(HTML_MARK),
+            _ => None,
+        });
+        if let Some(html) = html {
+            let (text, pasted) = rich::pasted(html);
+            let range = self.body.read(cx).selected_range();
+            self.edit_body(range.clone(), &text, window, cx);
+            self.rich.insert(range.start, &pasted);
+            self.show_styles(cx);
+            return cx.stop_propagation();
+        }
+        let image = item.entries().iter().find_map(|entry| match entry {
+            ClipboardEntry::Image(image) => Some(image),
+            _ => None,
+        });
+        if let Some(image) = image.filter(|_| item.text().is_none()) {
+            let name = format!("{}-{:x}.{}", t!("composer.format.pasted"), image.id, image.format.extension());
+            let path = std::env::temp_dir().join("sironamail-pasted").join(name);
+            let saved = std::fs::create_dir_all(path.parent().unwrap_or(&path))
+                .and_then(|_| std::fs::write(&path, &image.bytes));
+            match saved {
+                Ok(()) => self.insert_pictures(vec![path], window, cx),
+                Err(error) => self.problem = Some(error.to_string().into()),
+            }
+            cx.stop_propagation();
+        }
+    }
+
+    // A formatted selection is copied with its HTML, so it pastes formatted here and in other programs.
+    pub(super) fn copy(&mut self, cut: bool, window: &mut Window, cx: &mut Context<Self>) {
+        let range = self.body.read(cx).selected_range();
+        let piece = self.rich.slice(range.clone());
+        let Some(html) = rich::html_for(&self.last[range.clone()], &piece, &self.font) else { return };
+        let item =
+            ClipboardItem::new_string_with_metadata(self.last[range.clone()].to_string(), format!("{HTML_MARK}{html}"));
+        cx.write_to_clipboard(item);
+        if cut {
+            self.edit_body(range, "", window, cx);
+            self.show_styles(cx);
+        }
+        cx.stop_propagation();
+    }
+
     pub(super) fn format_bar(&self, cx: &mut Context<Self>) -> impl IntoElement {
         let style = self.current(cx);
         let border = cx.theme().border;
@@ -242,12 +302,70 @@ impl Composer {
                 .on_click(cx.listener(move |this, _, window, cx| this.toggle(mark, window, cx)))
         };
         let shortcut = if cfg!(target_os = "macos") { "⌘" } else { "Ctrl+" };
+        let composer = cx.weak_entity();
+        let pick = move |font: rich::Font| {
+            let composer = composer.clone();
+            move |_: &ClickEvent, _: &mut Window, cx: &mut App| {
+                let _ = composer.update(cx, |this, cx| this.set_font(font.clone(), cx));
+            }
+        };
+        let font = self.font.clone();
+        let families = Button::new("font")
+            .ghost()
+            .xsmall()
+            .label(font.family.clone().unwrap_or_else(|| t!("composer.format.font.reader")))
+            .tooltip(t!("composer.format.font"))
+            .dropdown_menu({
+                let (font, pick) = (font.clone(), pick.clone());
+                move |menu, _, _| {
+                    let reader = rich::Font { family: None, ..font.clone() };
+                    let menu = menu
+                        .item(
+                            PopupMenuItem::new(t!("composer.format.font.reader"))
+                                .checked(font.family.is_none())
+                                .on_click(pick(reader)),
+                        )
+                        .separator();
+                    rich::FONTS.iter().fold(menu, |menu, (name, _)| {
+                        let chosen = rich::Font { family: Some(name.to_string()), ..font.clone() };
+                        menu.item(
+                            PopupMenuItem::new(*name)
+                                .checked(font.family.as_deref() == Some(*name))
+                                .on_click(pick(chosen)),
+                        )
+                    })
+                }
+            });
+        let sizes = Button::new("font-size")
+            .ghost()
+            .xsmall()
+            .label(font.size.map_or_else(|| t!("composer.format.size.reader"), |size| size.to_string()))
+            .tooltip(t!("composer.format.size"))
+            .dropdown_menu(move |menu, _, _| {
+                let reader = rich::Font { size: None, ..font.clone() };
+                let menu = menu
+                    .item(
+                        PopupMenuItem::new(t!("composer.format.size.reader"))
+                            .checked(font.size.is_none())
+                            .on_click(pick(reader)),
+                    )
+                    .separator();
+                rich::SIZES.iter().fold(menu, |menu, size| {
+                    let chosen = rich::Font { size: Some(*size), ..font.clone() };
+                    menu.item(
+                        PopupMenuItem::new(size.to_string()).checked(font.size == Some(*size)).on_click(pick(chosen)),
+                    )
+                })
+            });
         let bar = h_flex()
             .px_2()
             .py_1()
             .gap_0p5()
             .border_b_1()
             .border_color(border)
+            .child(families)
+            .child(sizes)
+            .child(div().w(px(1.)).h(px(16.)).mx_1().bg(border))
             .child(mark("bold", IconName::Bold, Mark::Bold, format!("{} ({shortcut}B)", t!("composer.format.bold"))))
             .child(mark(
                 "italic",

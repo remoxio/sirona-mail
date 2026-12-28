@@ -30,6 +30,8 @@ pub struct Draft {
     pub signed: bool,
     // The formatting of `text`.
     pub rich: crate::rich::Rich,
+    // Its own font; new messages take the last one picked.
+    pub font: Option<crate::rich::Font>,
 }
 
 // Each address once, none in `skip`, which grows with them.

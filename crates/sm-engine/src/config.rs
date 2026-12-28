@@ -189,6 +189,8 @@ pub struct Settings {
     pub directory: Option<sm_ldap::LdapSettings>,
     // The model server; its key is the vault's AI_SECRET.
     pub ai: sm_core::ai::AiSettings,
+    // New messages' font, the last one picked.
+    pub font: sm_core::rich::Font,
 }
 
 impl Default for Settings {
@@ -226,6 +228,7 @@ impl Default for Settings {
             language: None,
             directory: None,
             ai: sm_core::ai::AiSettings::default(),
+            font: sm_core::rich::Font::default(),
         }
     }
 }
