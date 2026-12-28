@@ -51,7 +51,7 @@ pub struct HtmlState {
     wanted: Option<Spec>,
     task: Option<Task<()>>,
     width: Rc<Cell<f32>>,
-    remote: std::collections::HashSet<BodyKey>,
+    pub(crate) remote: std::collections::HashSet<BodyKey>,
     pub scroll: ScrollHandle,
     pub target: Cell<Option<f32>>,
     pub restore: Cell<Option<f32>>,

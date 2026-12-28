@@ -4664,5 +4664,13 @@
   "settings.ai.sent_open": {
     "description": "Button opening the log of requests",
     "message": "{count, plural, =0 {Nothing sent} one {Show the # request…} other {Show the # requests…}}"
+  },
+  "attachments.download": {
+    "description": "Attachment viewer's button",
+    "message": "Download"
+  },
+  "attachments.print": {
+    "description": "Attachment viewer's button",
+    "message": "Print"
   }
 }

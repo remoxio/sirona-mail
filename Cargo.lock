@@ -7964,6 +7964,7 @@ version = "0.1.0"
 dependencies = [
  "chrono",
  "chrono-tz",
+ "flate2",
  "iana-time-zone",
  "icu_locale_core",
  "icu_plurals",

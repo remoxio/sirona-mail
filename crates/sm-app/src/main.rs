@@ -53,6 +53,7 @@ mod notes_view;
 mod outbox;
 mod people_view;
 mod preview_dialog;
+mod printing;
 mod profile_view;
 mod receipts;
 mod reminders;

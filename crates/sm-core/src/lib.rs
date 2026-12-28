@@ -24,6 +24,7 @@ pub mod links;
 pub mod list_filter;
 pub mod mime;
 pub mod outbox;
+pub mod pdf;
 pub mod preview;
 pub mod print;
 pub mod respond;

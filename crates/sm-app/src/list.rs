@@ -579,6 +579,9 @@ impl MailWindow {
                         h_flex()
                             .flex_none()
                             .gap_1()
+                            .when(message.attachments, |row| {
+                                row.child(Icon::new(IconName::Paperclip).xsmall().text_color(muted))
+                            })
                             .when(flagged_row, |row| {
                                 row.child(Icon::new(IconName::Flag).xsmall().text_color(theme.danger))
                             })

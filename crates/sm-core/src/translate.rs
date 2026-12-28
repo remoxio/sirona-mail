@@ -2,7 +2,7 @@
 use std::ops::Range;
 
 use crate::ai::{LIMIT, Request};
-use crate::rich::{escape, unescape};
+use crate::rich::unescape;
 
 // Languages to translate into: the name models know, and the language's own name.
 pub const LANGUAGES: [(&str, &str); 28] = [
@@ -100,11 +100,34 @@ impl Pieces {
             let lead = &written[..written.len() - written.trim_start().len()];
             let trail = &written[written.trim_end().len()..];
             let text = if text.trim().is_empty() { original.as_str() } else { text.trim() };
-            let text = if self.html { escape(text) } else { text.to_string() };
+            let text = if self.html { escape_keeping_entities(text) } else { text.to_string() };
             out.replace_range(range.clone(), &format!("{lead}{text}{trail}"));
         }
         Ok((from, out))
     }
+}
+
+// Named entities the decoder doesn't know (&rarr;, &mdash;) come back as written and stay entities.
+fn escape_keeping_entities(text: &str) -> String {
+    let mut out = String::with_capacity(text.len());
+    for (at, letter) in text.char_indices() {
+        match letter {
+            '<' => out.push_str("&lt;"),
+            '>' => out.push_str("&gt;"),
+            '"' => out.push_str("&quot;"),
+            '&' if is_entity(&text[at..]) => out.push('&'),
+            '&' => out.push_str("&amp;"),
+            letter => out.push(letter),
+        }
+    }
+    out
+}
+
+fn is_entity(text: &str) -> bool {
+    let Some(end) = text.find(';').filter(|end| (2..=10).contains(end)) else { return false };
+    let name = &text[1..end];
+    name.chars().all(|letter| letter.is_ascii_alphanumeric())
+        || name.strip_prefix('#').is_some_and(|code| !code.is_empty())
 }
 
 fn worth(text: &str) -> bool {
@@ -190,6 +213,11 @@ mod tests {
         assert!(out.contains("<style>p{color:red}</style><title>T</title>"));
         assert!(pieces.apply("no idea").is_err());
         assert_eq!(own_name("french"), "Français");
+        let pieces = Pieces::of(Some("<a>Donate $10 &rarr;</a><p>&mdash; Friends &amp; co</p>"), "");
+        let (_, out) = pieces
+            .apply(r#"{"from":"English","text":["Adományozz $10-t &rarr;","&mdash; Barátaid & társaik"]}"#)
+            .unwrap();
+        assert_eq!(out, "<a>Adományozz $10-t &rarr;</a><p>&mdash; Barátaid &amp; társaik</p>");
     }
 
     #[test]

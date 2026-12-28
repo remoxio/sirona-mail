@@ -5,6 +5,7 @@ use gpui_kit::component::button::{Button, ButtonVariants};
 use gpui_kit::component::menu::{ContextMenuExt, DropdownMenu, PopupMenu, PopupMenuItem};
 use gpui_kit::component::notification::Notification;
 use gpui_kit::component::{ActiveTheme, Icon, Sizable, WindowExt, h_flex, v_flex};
+use gpui_kit::prelude::FluentBuilder;
 use gpui_kit::*;
 use sm_core::{Attachment, MessageSummary};
 use sm_engine::Command;
@@ -300,7 +301,7 @@ impl MailWindow {
         .detach();
     }
 
-    // Into the browser, which prints it.
+    // The system's print dialog on Linux; elsewhere into the browser, which prints it.
     pub fn print_message(
         &mut self,
         folder: &str,
@@ -312,6 +313,10 @@ impl MailWindow {
         let (Some(body), Some(dir)) = (self.bodies.get(&key), self.engine.files()) else {
             return window.push_notification(Notification::info(sm_core::t!("print.open_first")), cx);
         };
+        if cfg!(target_os = "linux") {
+            let remote = self.settings.show_pictures || self.html.remote.contains(&key);
+            return crate::printing::print_mail(message, body, remote, dir.to_path_buf(), window, cx);
+        }
         use std::hash::BuildHasher;
         let nonce = std::collections::hash_map::RandomState::new().hash_one(message.date);
         let page = sm_core::print::page(message, body, nonce);
@@ -427,65 +432,78 @@ impl MailWindow {
         in_pane: bool,
         cx: &mut Context<Self>,
     ) -> AnyElement {
-        let theme = cx.theme();
         let file = view.read(cx).file.clone();
         let moved = view.clone();
-        let tools = in_pane.then(|| {
-            [
-                Button::new("attachment-tab")
-                    .ghost()
-                    .small()
-                    .icon(IconName::PanelTop)
-                    .tooltip(sm_core::t!("attachments.open_tab"))
-                    .on_click(cx.listener(move |this, _, _, cx| {
-                        if let Some(((_, folder, id), name, _)) = this.attachment_pane.take() {
-                            this.open_attachment_tab(folder, id, name, moved.clone(), cx);
-                        }
-                    })),
-                Button::new("attachment-close")
-                    .ghost()
-                    .small()
-                    .icon(IconName::Close)
-                    .tooltip(sm_core::t!("attachments.preview.close"))
-                    .on_click(cx.listener(|this, _, _, cx| {
-                        this.attachment_pane = None;
-                        cx.notify();
-                    })),
-            ]
+        let tool =
+            |id: &'static str, icon: IconName, tip: String| Button::new(id).ghost().small().icon(icon).tooltip(tip);
+        let download = {
+            let (file, name) = (file.clone(), name.clone());
+            Button::new("attachment-download")
+                .ghost()
+                .small()
+                .icon(IconName::Download)
+                .label(sm_core::t!("attachments.download"))
+                .on_click(cx.listener(move |_, _, window, cx| save_copy(file.clone(), &name, window, cx)))
+        };
+        let print = {
+            let file = file.clone();
+            Button::new("attachment-print")
+                .ghost()
+                .small()
+                .icon(IconName::Printer)
+                .label(sm_core::t!("attachments.print"))
+                .on_click(move |_, window, cx| crate::printing::print_file(&file, window, cx))
+        };
+        let tab = in_pane.then(|| {
+            tool("attachment-tab", IconName::PanelTop, sm_core::t!("attachments.open_tab")).on_click(cx.listener(
+                move |this, _, _, cx| {
+                    if let Some(((_, folder, id), name, _)) = this.attachment_pane.take() {
+                        this.open_attachment_tab(folder, id, name, moved.clone(), cx);
+                    }
+                },
+            ))
         });
-        let external = Button::new("attachment-external")
-            .ghost()
-            .small()
-            .icon(IconName::ExternalLink)
-            .tooltip(sm_core::t!("attachments.preview.open"))
+        let external = tool("attachment-external", IconName::ExternalLink, sm_core::t!("attachments.preview.open"))
             .on_click(move |_, _, cx| cx.open_with_system(&file));
+        let close = in_pane.then(|| {
+            tool("attachment-close", IconName::Close, sm_core::t!("attachments.preview.close")).on_click(cx.listener(
+                |this, _, _, cx| {
+                    this.attachment_pane = None;
+                    cx.notify();
+                },
+            ))
+        });
+        let theme = cx.theme();
+        let bar = h_flex()
+            .pl_3()
+            .pr_1()
+            .py_1()
+            .gap_1()
+            .border_b_1()
+            .border_color(theme.border)
+            .child(div().max_w(px(320.)).min_w_0().text_sm().truncate().child(name))
+            .child(download)
+            .child(print)
+            .child(div().flex_1())
+            .children(tab)
+            .child(external)
+            .children(close);
+        let frame = v_flex()
+            .size_full()
+            .rounded(theme.radius)
+            .border_1()
+            .border_color(theme.border)
+            .bg(theme.background)
+            .shadow_lg()
+            .overflow_hidden()
+            .child(bar)
+            .child(div().flex_1().min_h_0().child(view));
         div()
             .flex_1()
             .min_h_0()
             .size_full()
-            .p_2()
-            .child(
-                v_flex()
-                    .size_full()
-                    .rounded(theme.radius)
-                    .border_1()
-                    .border_color(theme.border)
-                    .bg(theme.background)
-                    .overflow_hidden()
-                    .child(
-                        h_flex()
-                            .pl_3()
-                            .pr_1()
-                            .py_1()
-                            .gap_1()
-                            .border_b_1()
-                            .border_color(theme.border)
-                            .child(div().flex_1().min_w_0().text_sm().truncate().child(name))
-                            .child(external)
-                            .children(tools.into_iter().flatten()),
-                    )
-                    .child(div().flex_1().min_h_0().child(view)),
-            )
+            .when(in_pane, |area| area.px_4().pt_2().pb_4())
+            .child(frame)
             .into_any_element()
     }
 
@@ -559,6 +577,20 @@ fn open_menu(
     menu.item(item("attachments.open_preview", IconName::AppWindow, Show::Window))
         .item(item("attachments.open_tab", IconName::PanelTop, Show::Tab))
         .item(item("attachments.open_external", IconName::ExternalLink, Show::External))
+}
+
+// A copy of the opened file wherever the user picks.
+fn save_copy(file: PathBuf, name: &str, window: &mut Window, cx: &mut Context<MailWindow>) {
+    let directory = dirs::download_dir().or_else(dirs::home_dir).unwrap_or_default();
+    let picked = cx.prompt_for_new_path(&directory, Some(name));
+    cx.spawn_in(window, async move |_, cx| {
+        let Ok(Ok(Some(target))) = picked.await else { return };
+        if let Err(error) = std::fs::copy(&file, &target) {
+            let problem = sm_core::t!("attachments.save_failed", reason = error);
+            let _ = cx.update(|window, cx| window.push_notification(Notification::error(problem), cx));
+        }
+    })
+    .detach();
 }
 
 #[cfg(test)]

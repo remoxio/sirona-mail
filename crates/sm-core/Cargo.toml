@@ -16,6 +16,7 @@ sys-locale = "0.3"
 icu_plurals = "2"
 icu_locale_core = "2"
 icu_provider = { version = "2", features = ["sync"] }
+flate2 = "1"
 
 [dev-dependencies]
 regex = "1"

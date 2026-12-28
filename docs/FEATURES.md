@@ -162,6 +162,27 @@ What other mail, calendar and contacts apps do, and where Sirona Mail stands. Th
 | Updates | all | Partly (at start asks GitHub for the newest release and says when one is out; Settings › Appearance turns it off; on Linux Install downloads the release's tar.gz, checks it against the release's SHA256SUMS, puts its files in place of the running ones and offers Restart; a copy in a folder the system owns is left to its package manager; the release is built in Spark Commander's Ubuntu 20.04 images (packaging/linux); macOS and Windows only link to the release page; not tried against a real release) | P2 |
 | Moving in from Thunderbird or Outlook (accounts, mail) | EM, TB | — | P3 |
 
+## From Outlook on the web (December 2026)
+
+Worth taking from OWA's ribbon, reading pane and settings, in the order they are built.
+
+| What | Ours | P |
+|---|---|---|
+| Summarize and Translate as toggles, each with its own language list; no review popup for them | Done | — |
+| Settings › AI Assistant; the log of requests in a window of its own | Done | — |
+| The account's address on the rail's card and in the account list; folder header only with shared mailboxes, all alike, by full address | Done | — |
+| Paperclip on mail list rows with attachments | Done | — |
+| Attachment viewer over the whole reading pane, a backdrop on the mail, a top bar with name, Download, Print, Open with app, Close | Done | — |
+| Printing through the system's print dialog: the mail as shown, and PDF and picture attachments | Done on Linux (the xdg print portal; the mail laid out light on A4 pages; macOS and Windows keep the browser page) | — |
+| View tab: View settings, Conversations, Message preview, Zoom, Sync, Ribbon ▾, Folder pane, Reading pane ▾, Density ▾ | — | P1 |
+| Reading pane at the bottom, the list in columns (From, Subject, Received) | — | P1 |
+| Reading pane off: the list fills the window; an opened mail fills it with Close and previous/next | — | P2 |
+| Pop-out only: mail opens in its own window | — | P2 |
+| Mail Home: Block sender, Report phishing, Reply with meeting, Rules, Categorise, Print | — | P2 |
+| Calendar: Day ▾ (1 to 7 days), Print; View tab: Time scale, Calendar settings; settings for time scale and week numbers | — | P2 |
+| Contacts Home: Edit, Delete, Email, Share as vCard, Favourites; View tab: People settings, Density, Sync | — | P2 |
+| People settings: show names first name first or last name first | — | P3 |
+
 ## Suggested order
 
 1. The calendar plan already proposed: details, create/edit/delete, repeats, managing calendars, subscriptions; then reminders and invitations.

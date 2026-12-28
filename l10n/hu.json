@@ -3505,5 +3505,11 @@
   },
   "settings.ai.sent_open": {
     "message": "{count, plural, =0 {Semmi nem ment el} other {A(z) # kérés megnyitása…}}"
+  },
+  "attachments.download": {
+    "message": "Letöltés"
+  },
+  "attachments.print": {
+    "message": "Nyomtatás"
   }
 }

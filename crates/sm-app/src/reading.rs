@@ -178,12 +178,20 @@ impl MailWindow {
                 pane.child(self.attachment_chips(key.clone(), &body.attachments, cx))
             })
             .child(div().h_px().flex_none().bg(cx.theme().border))
-            .child(match (body, &self.attachment_pane) {
-                (_, Some((shown, name, view))) if *shown == key => {
-                    self.attachment_frame(name.clone(), view.clone(), true, cx)
-                }
-                (Some(_), _) => self.html_body(key.clone(), cx).into_any_element(),
-                (None, _) => loading("body-loading", IconName::Mail, sm_core::t!("reading.loading"), muted),
+            .child(match body {
+                Some(_) => self.html_body(key.clone(), cx).into_any_element(),
+                None => loading("body-loading", IconName::Mail, sm_core::t!("reading.loading"), muted),
+            })
+            // An opened attachment over the whole mail, the mail dimmed around it.
+            .relative()
+            .when_some(self.attachment_pane.as_ref().filter(|(shown, _, _)| *shown == key), |pane, (_, name, view)| {
+                let backdrop = cx.theme().overlay;
+                pane.child(div().absolute().inset_0().bg(backdrop).occlude().child(self.attachment_frame(
+                    name.clone(),
+                    view.clone(),
+                    true,
+                    cx,
+                )))
             })
             .into_any_element()
     }
