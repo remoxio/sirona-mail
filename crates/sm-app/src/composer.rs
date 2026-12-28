@@ -24,6 +24,7 @@ use crate::attachments_view::{icon_for, size_text};
 use crate::respond::Draft;
 use crate::{MailWindow, folder_tree};
 
+mod ai;
 mod formatting;
 pub use formatting::{Bold, Italic, Underline};
 
@@ -108,6 +109,9 @@ pub struct Composer {
     // Chosen with Send later.
     later: Option<i64>,
     problem: Option<SharedString>,
+    // The model server is set up; its row under the bar.
+    ai: bool,
+    writing: Option<ai::Writing>,
     _subscriptions: Vec<Subscription>,
 }
 
@@ -140,8 +144,12 @@ impl MailWindow {
             icon: app.and_then(|app| app.icon),
             ..Default::default()
         };
+        let ai = self.settings.ai.ready();
         let build = |window: &mut Window, cx: &mut App| {
-            cx.new(|cx| Composer::new(mail, number, (identities, people), appearance, draft, window, cx))
+            cx.new(|cx| Composer {
+                ai,
+                ..Composer::new(mail, number, (identities, people), appearance, draft, window, cx)
+            })
         };
         match gpui_kit::open_window(options, cx, build) {
             Ok((handle, composer)) => {
@@ -475,6 +483,8 @@ impl Composer {
                 }
             }),
             problem: None,
+            ai: false,
+            writing: None,
             typing: None,
             _subscriptions: subscriptions,
         };
@@ -934,6 +944,7 @@ impl Render for Composer {
             )
             .child(self.later_button(sending, cx))
             .child(self.templates_button(cx))
+            .children(self.ai_button(cx))
             .child(
                 Button::new("attach")
                     .ghost()
@@ -978,6 +989,7 @@ impl Render for Composer {
             .on_drop(cx.listener(|composer, paths: &ExternalPaths, _, cx| composer.attach(paths.paths().to_vec(), cx)))
             .children(gpui_look::frame::title_bar(title, window, cx))
             .child(toolbar)
+            .children(self.writing_row(cx))
             .child(field(t!("composer.field.from"), from))
             .child(field(tr(FIELDS[0]), to.into_any_element()).relative().children(self.suggestions(0, cx)))
             .child(field(tr(FIELDS[1]), line(&self.recipients[1])).relative().children(self.suggestions(1, cx)))

@@ -667,6 +667,62 @@
     "description": "Add-account wizard step name: mail, calendar, contacts",
     "message": "Services"
   },
+  "ai.asking": {
+    "description": "While waiting for the answer",
+    "message": "Asking {model}…"
+  },
+  "ai.copy": {
+    "description": "Tooltip",
+    "message": "Copy"
+  },
+  "ai.failed": {
+    "description": "The server's error",
+    "message": "The model server answered: {reason}"
+  },
+  "ai.held.encrypted": {
+    "description": "Not sent to the model",
+    "message": "Encrypted mail is never sent to the model."
+  },
+  "ai.held.junk": {
+    "description": "Not sent to the model",
+    "message": "Mail in Junk is never sent to the model."
+  },
+  "ai.held.secret": {
+    "description": "Not sent to the model",
+    "message": "Sign-in codes and password resets are never sent to the model."
+  },
+  "ai.not_allowed": {
+    "description": "Model server address refused",
+    "message": "Plain http:// is allowed only for a server on this computer."
+  },
+  "ai.review.more": {
+    "description": "Under a shortened request",
+    "message": "{count, plural, one {# more character, listed in Settings › AI after sending} other {# more characters, listed in Settings › AI after sending}}"
+  },
+  "ai.review.send": {
+    "description": "Button",
+    "message": "Send"
+  },
+  "ai.review.server": {
+    "description": "First line of the review",
+    "message": "Server: {server}"
+  },
+  "ai.review.stop": {
+    "description": "Check box on the review",
+    "message": "Don't ask again"
+  },
+  "ai.review.title": {
+    "description": "Review before a request goes; the model as set",
+    "message": "Send this to {model}?"
+  },
+  "ai.summary": {
+    "description": "Heading over the mail",
+    "message": "Summary"
+  },
+  "ai.translation": {
+    "description": "Heading over the mail",
+    "message": "Translation"
+  },
   "app.no_tabs": {
     "description": "Main window",
     "message": "No account has a module turned on. Turn them on in Accounts, on the cog's menu."
@@ -1444,6 +1500,14 @@
     "description": "Menu bar and ribbon: the folder pane on or off",
     "message": "Side pane"
   },
+  "command.summarize": {
+    "description": "Message menu and ribbon",
+    "message": "Summarize"
+  },
+  "command.translate": {
+    "description": "Message menu and ribbon; into the app's language",
+    "message": "Translate"
+  },
   "command.zoom_reset": {
     "description": "Menu bar",
     "message": "Actual size"
@@ -1451,6 +1515,34 @@
   "composer.account_gone": {
     "description": "Problem",
     "message": "{address} was removed from the accounts, so it cannot send."
+  },
+  "composer.ai": {
+    "description": "Composer button",
+    "message": "AI"
+  },
+  "composer.ai.ask": {
+    "description": "Button",
+    "message": "Ask"
+  },
+  "composer.ai.asking": {
+    "description": "Button while waiting",
+    "message": "Asking…"
+  },
+  "composer.ai.discard": {
+    "description": "Button",
+    "message": "Discard"
+  },
+  "composer.ai.keep": {
+    "description": "Button: put the answer in the mail",
+    "message": "Insert"
+  },
+  "composer.ai.placeholder": {
+    "description": "Placeholder",
+    "message": "What should it say? With text selected: how to change it"
+  },
+  "composer.ai.tooltip": {
+    "description": "Tooltip",
+    "message": "Write from notes, or rewrite the selected text"
   },
   "composer.attach": {
     "description": "Toolbar button",
@@ -3269,6 +3361,10 @@
     "description": "Ribbon group caption on the Folder tab: rename and delete.",
     "message": "Actions"
   },
+  "ribbon.ai": {
+    "description": "Ribbon group of the AI commands",
+    "message": "AI"
+  },
   "ribbon.arrange": {
     "description": "A ribbon tab or a group's caption under its buttons",
     "message": "Arrange"
@@ -3525,6 +3621,62 @@
     "description": "Dialog title",
     "message": "Rules for {account}"
   },
+  "settings.ai.hint": {
+    "description": "Under the switch",
+    "message": "Off until turned on. Text goes only to the server below, which speaks the OpenAI API: Ollama, LM Studio, llama.cpp, OpenAI, OpenRouter and others. With a server on this computer nothing leaves it."
+  },
+  "settings.ai.key": {
+    "description": "Field label",
+    "message": "API key"
+  },
+  "settings.ai.key_hint": {
+    "description": "Placeholder",
+    "message": "Not needed for a server on this computer"
+  },
+  "settings.ai.key_saved": {
+    "description": "Placeholder when a key is kept",
+    "message": "Saved; type to replace, clear to remove"
+  },
+  "settings.ai.model": {
+    "description": "Field label",
+    "message": "Model"
+  },
+  "settings.ai.never": {
+    "description": "Hint",
+    "message": "Never sent: encrypted mail, sign-in codes, password resets and mail in Junk. At most 12,000 characters of a mail go."
+  },
+  "settings.ai.not_allowed": {
+    "description": "Under the address",
+    "message": "Plain http:// is allowed only for a server on this computer; use https://."
+  },
+  "settings.ai.on": {
+    "description": "Check box",
+    "message": "Use AI"
+  },
+  "settings.ai.review": {
+    "description": "Check box",
+    "message": "Show each request before it is sent"
+  },
+  "settings.ai.review_group": {
+    "description": "Group heading",
+    "message": "Before sending"
+  },
+  "settings.ai.sent": {
+    "description": "Group heading",
+    "message": "Sent in the last 30 days"
+  },
+  "settings.ai.sent_hint": {
+    "description": "Hint",
+    "message": "Every request exactly as it went, kept on this computer. Click one to read it."
+  },
+  "settings.ai.server": {
+    "description": "Field label",
+    "message": "Address"
+  },
+  "settings.ai.server_group": {
+    "description": "Group heading",
+    "message": "Model server"
+  },
   "settings.apply": {
     "description": "Button",
     "message": "Apply"
@@ -3716,6 +3868,10 @@
   "settings.ok": {
     "description": "Button",
     "message": "OK"
+  },
+  "settings.page.ai": {
+    "description": "Settings page",
+    "message": "AI"
   },
   "settings.page.appearance": {
     "description": "Settings page",

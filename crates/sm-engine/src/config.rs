@@ -179,6 +179,8 @@ pub struct Settings {
     pub language: Option<String>,
     // The company directory; its password is the vault's DIRECTORY_SECRET.
     pub directory: Option<sm_ldap::LdapSettings>,
+    // The model server; its key is the vault's AI_SECRET.
+    pub ai: sm_core::ai::AiSettings,
 }
 
 impl Default for Settings {
@@ -214,6 +216,7 @@ impl Default for Settings {
             second_zone: None,
             language: None,
             directory: None,
+            ai: sm_core::ai::AiSettings::default(),
         }
     }
 }

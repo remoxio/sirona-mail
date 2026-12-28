@@ -419,6 +419,10 @@ impl MailWindow {
             group(t("ribbon.respond"), respond),
             group(t("ribbon.tags"), tags),
         ];
+        if self.settings.ai.ready() {
+            let ai = [Command::Summarize, Command::Translate].map(|command| self.command_button(command, look, cx));
+            groups.push(group(t("ribbon.ai"), ai));
+        }
         if cx.theme().is_dark() {
             let light = self.settings.light_mail;
             let tip = if light { t("toolbar.light_mail.off") } else { t("toolbar.light_mail.on") };

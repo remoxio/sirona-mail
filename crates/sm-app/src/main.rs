@@ -6,6 +6,7 @@ macro_rules! secondary {
 }
 
 mod about_dialog;
+mod ai;
 mod chrome;
 mod cleanup;
 mod events;
@@ -160,6 +161,7 @@ struct MailWindow {
     // Group headings folded away in the list.
     folded_groups: HashSet<SharedString>,
     bodies: HashMap<(usize, String, String), MessageBody>,
+    ai_note: Option<ai::AiNote>,
     wanted: HashMap<attachments_view::AttachmentKey, attachments_view::Want>,
     // Attachments on disk, ready to be dragged out.
     fetched: HashMap<attachments_view::AttachmentKey, std::path::PathBuf>,
@@ -580,6 +582,7 @@ impl MailWindow {
             folded: None,
             folded_groups: HashSet::new(),
             bodies: HashMap::new(),
+            ai_note: None,
             wanted: HashMap::new(),
             fetched: HashMap::new(),
             html: html_view::HtmlState::default(),

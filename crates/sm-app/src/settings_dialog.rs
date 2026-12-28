@@ -28,10 +28,11 @@ const APPEARANCES: [(Appearance, &str); 3] = [
     (Appearance::Light, "settings.theme.light"),
     (Appearance::Dark, "settings.theme.dark"),
 ];
-const PAGES: [(&str, IconName); 4] = [
+const PAGES: [(&str, IconName); 5] = [
     ("settings.page.appearance", IconName::Palette),
     ("settings.page.mail", IconName::MailOpen),
     ("settings.page.calendar", IconName::Calendar),
+    ("settings.page.ai", IconName::Sparkles),
     ("settings.page.profile", IconName::UserCog),
 ];
 const TEXT_SCALES: [(u32, &str); 4] = [
@@ -67,8 +68,9 @@ impl MailWindow {
         let (settings, page, vault) =
             (self.settings.clone(), self.settings_page.min(PAGES.len() - 1), self.vault.clone());
         let folder: SharedString = self.profile.dir().display().to_string().into();
+        let sent = crate::ai::log(self);
         let build = move |owner: Option<Main>, window: &mut Window, cx: &mut App| {
-            cx.new(|cx| SettingsDialog::new(mail, owner, settings, page, folder, vault, window, cx))
+            cx.new(|cx| SettingsDialog::new(mail, owner, settings, page, folder, vault, sent, window, cx))
         };
         if dialog_window::separate() {
             let size = size(px(WIDTH), px(HEIGHT + 76.));
@@ -106,6 +108,12 @@ pub struct SettingsDialog {
     ldap: [Entity<InputState>; 4],
     // Typed, to go into the vault on apply.
     ldap_password: Option<String>,
+    // The model server's address, model and key.
+    ai: [Entity<InputState>; 3],
+    ai_key: Option<String>,
+    // What went to the model server, and the request opened.
+    sent: Vec<sm_core::ai::Sent>,
+    sent_open: Option<usize>,
     _watch: Vec<Subscription>,
 }
 
@@ -144,6 +152,7 @@ impl SettingsDialog {
         page: usize,
         folder: SharedString,
         vault: Arc<Vault>,
+        sent: Vec<sm_core::ai::Sent>,
         window: &mut Window,
         cx: &mut Context<Self>,
     ) -> Self {
@@ -209,6 +218,29 @@ impl SettingsDialog {
                 cx.notify();
             }));
         }
+        let key_hint = match vault.get(sm_engine::AI_SECRET) {
+            Some(_) => t!("settings.ai.key_saved"),
+            None => t!("settings.ai.key_hint"),
+        };
+        let ai = [
+            (settings.ai.endpoint.clone(), "http://localhost:11434/v1".to_string()),
+            (settings.ai.model.clone(), "llama3.2".to_string()),
+            (String::new(), key_hint),
+        ]
+        .map(|(value, hint)| cx.new(|cx| InputState::new(window, cx).default_value(value).placeholder(hint)));
+        ai[2].update(cx, |input, cx| input.set_masked(true, window, cx));
+        for (at, input) in ai.iter().enumerate() {
+            _watch.push(cx.subscribe(input, move |this: &mut Self, input, event: &InputEvent, cx| {
+                let InputEvent::Change = event else { return };
+                let typed = input.read(cx).value().trim().to_string();
+                match at {
+                    0 => this.draft.ai.endpoint = typed,
+                    1 => this.draft.ai.model = typed,
+                    _ => this.ai_key = Some(typed),
+                }
+                cx.notify();
+            }));
+        }
         let draft = settings.clone();
         Self {
             mail,
@@ -223,6 +255,10 @@ impl SettingsDialog {
             zone,
             ldap,
             ldap_password: None,
+            ai,
+            ai_key: None,
+            sent,
+            sent_open: None,
             _watch,
         }
     }
@@ -232,6 +268,12 @@ impl SettingsDialog {
             match password.is_empty() {
                 true => self.vault.forget(sm_engine::DIRECTORY_SECRET),
                 false => _ = self.vault.set(sm_engine::DIRECTORY_SECRET, &password),
+            }
+        }
+        if let Some(key) = self.ai_key.take() {
+            match key.is_empty() {
+                true => self.vault.forget(sm_engine::AI_SECRET),
+                false => _ = self.vault.set(sm_engine::AI_SECRET, &key),
             }
         }
         if self.draft == self.saved {
@@ -457,6 +499,73 @@ impl SettingsDialog {
         ]
     }
 
+    fn ai_page(&self, cx: &Context<Self>) -> Vec<GroupBox> {
+        let muted = cx.theme().muted_foreground;
+        let hint = |key: &str| div().text_xs().text_color(muted).whitespace_normal().child(tr(key));
+        let on = Checkbox::new("ai-on").label(t!("settings.ai.on")).checked(self.draft.ai.enabled).on_click(
+            cx.listener(|this, on: &bool, _, cx| {
+                this.draft.ai.enabled = *on;
+                cx.notify();
+            }),
+        );
+        let labels = ["settings.ai.server", "settings.ai.model", "settings.ai.key"];
+        let fields = self.ai.iter().zip(labels).map(|(input, label)| {
+            h_flex().gap_2().child(div().w(px(110.)).text_sm().child(tr(label))).child(Input::new(input).small())
+        });
+        let refused = !sm_core::ai::allowed(&self.draft.ai.endpoint);
+        let server =
+            v_flex().gap_1().child(on).child(hint("settings.ai.hint")).children(fields).when(refused, |group| {
+                group.child(div().text_xs().text_color(cx.theme().danger).child(t!("settings.ai.not_allowed")))
+            });
+        let review = Checkbox::new("ai-review").label(t!("settings.ai.review")).checked(self.draft.ai.review).on_click(
+            cx.listener(|this, on: &bool, _, cx| {
+                this.draft.ai.review = *on;
+                cx.notify();
+            }),
+        );
+        let review = v_flex().gap_1().child(review).child(hint("settings.ai.never"));
+        let rows = self.sent.iter().enumerate().rev().map(|(at, sent)| {
+            let when = chrono::DateTime::from_timestamp(sent.at, 0)
+                .map(|date| date.with_timezone(&chrono::Local).format("%Y-%m-%d %H:%M").to_string())
+                .unwrap_or_default();
+            let open = self.sent_open == Some(at);
+            let user = sent.text.split_once("\n\n").map_or(sent.text.as_str(), |(_, user)| user);
+            let first = user.lines().find(|line| !line.trim().is_empty()).unwrap_or_default();
+            let row = h_flex()
+                .id(("ai-sent", at))
+                .gap_2()
+                .cursor_pointer()
+                .child(Icon::new(if open { IconName::ChevronDown } else { IconName::ChevronRight }).xsmall())
+                .child(div().flex_none().child(format!("{when} · {}", sent.model)))
+                .child(div().flex_1().min_w_0().truncate().text_color(muted).child(first.to_string()))
+                .on_click(cx.listener(move |this, _, _, cx| {
+                    this.sent_open = (this.sent_open != Some(at)).then_some(at);
+                    cx.notify();
+                }));
+            v_flex()
+                .text_xs()
+                .child(row)
+                .when(open, |el| el.child(div().p_2().whitespace_normal().text_color(muted).child(sent.text.clone())))
+        });
+        let forget = Button::new("ai-forget").outline().small().label(t!("settings.forget")).on_click(cx.listener(
+            |this, _, _, cx| {
+                let _ = this.mail.update(cx, |mail, _| crate::ai::forget_log(mail));
+                this.sent.clear();
+                cx.notify();
+            },
+        ));
+        let sent = v_flex()
+            .gap_1()
+            .child(hint("settings.ai.sent_hint"))
+            .children(rows)
+            .when(!self.sent.is_empty(), |el| el.child(h_flex().child(forget)));
+        vec![
+            group(t!("settings.ai.server_group"), server),
+            group(t!("settings.ai.review_group"), review),
+            group(t!("settings.ai.sent"), sent),
+        ]
+    }
+
     fn profile_page(&self, cx: &Context<Self>) -> Vec<GroupBox> {
         let muted = cx.theme().muted_foreground;
         let (mail, owner) = (self.mail.clone(), self.owner);
@@ -548,6 +657,7 @@ impl SettingsDialog {
             0 => self.appearance_page(cx),
             1 => self.mail_page(cx),
             2 => self.calendar_page(cx),
+            3 => self.ai_page(cx),
             _ => self.profile_page(cx),
         };
         let lined = lined(cx);

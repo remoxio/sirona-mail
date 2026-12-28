@@ -55,7 +55,7 @@ impl Composer {
         self.show_styles(cx);
     }
 
-    fn edit_body(&mut self, range: Range<usize>, with: &str, window: &mut Window, cx: &mut Context<Self>) {
+    pub(super) fn edit_body(&mut self, range: Range<usize>, with: &str, window: &mut Window, cx: &mut Context<Self>) {
         self.last.replace_range(range.clone(), with);
         self.rich.replaced(range.clone(), with.len(), Style::default());
         let with = with.to_string();

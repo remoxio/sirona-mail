@@ -500,6 +500,48 @@
   "account.step.services.title": {
     "message": "Szolgáltatások"
   },
+  "ai.asking": {
+    "message": "Kérdezés: {model}…"
+  },
+  "ai.copy": {
+    "message": "Másolás"
+  },
+  "ai.failed": {
+    "message": "A modellszerver válasza: {reason}"
+  },
+  "ai.held.encrypted": {
+    "message": "Titkosított levél soha nem megy a modellhez."
+  },
+  "ai.held.junk": {
+    "message": "A Levélszemétben lévő levél soha nem megy a modellhez."
+  },
+  "ai.held.secret": {
+    "message": "Belépési kódok és jelszó-visszaállítások soha nem mennek a modellhez."
+  },
+  "ai.not_allowed": {
+    "message": "Sima http:// csak a gépen futó szerverhez engedélyezett."
+  },
+  "ai.review.more": {
+    "message": "{count, plural, one {még # karakter, küldés után a Beállítások › MI alatt látható} other {még # karakter, küldés után a Beállítások › MI alatt látható}}"
+  },
+  "ai.review.send": {
+    "message": "Küldés"
+  },
+  "ai.review.server": {
+    "message": "Szerver: {server}"
+  },
+  "ai.review.stop": {
+    "message": "Ne kérdezze többet"
+  },
+  "ai.review.title": {
+    "message": "Elküldöd ezt a(z) {model} modellnek?"
+  },
+  "ai.summary": {
+    "message": "Összefoglaló"
+  },
+  "ai.translation": {
+    "message": "Fordítás"
+  },
   "app.no_tabs": {
     "message": "Egyik fióknak sincs bekapcsolt modulja. Kapcsold be őket a Fiókok ablakban, a fogaskerék menüjében."
   },
@@ -1088,11 +1130,38 @@
   "command.side_pane": {
     "message": "Oldalsáv"
   },
+  "command.summarize": {
+    "message": "Összefoglalás"
+  },
+  "command.translate": {
+    "message": "Fordítás"
+  },
   "command.zoom_reset": {
     "message": "Eredeti méret"
   },
   "composer.account_gone": {
     "message": "A(z) {address} fiókot eltávolították, így nem tud küldeni."
+  },
+  "composer.ai": {
+    "message": "MI"
+  },
+  "composer.ai.ask": {
+    "message": "Kérés"
+  },
+  "composer.ai.asking": {
+    "message": "Kérdezés…"
+  },
+  "composer.ai.discard": {
+    "message": "Elvetés"
+  },
+  "composer.ai.keep": {
+    "message": "Beillesztés"
+  },
+  "composer.ai.placeholder": {
+    "message": "Mit írjon? Kijelölt szövegnél: hogyan írja át"
+  },
+  "composer.ai.tooltip": {
+    "message": "Írás jegyzetből, vagy a kijelölt szöveg átírása"
   },
   "composer.attach": {
     "message": "Fájl csatolása"
@@ -2459,6 +2528,9 @@
   "ribbon.actions": {
     "message": "Műveletek"
   },
+  "ribbon.ai": {
+    "message": "MI"
+  },
   "ribbon.arrange": {
     "message": "Elrendezés"
   },
@@ -2651,6 +2723,48 @@
   "rules.title": {
     "message": "Szabályok – {account}"
   },
+  "settings.ai.hint": {
+    "message": "Bekapcsolásig ki van kapcsolva. Szöveg csak az alábbi, OpenAI API-t beszélő szerverhez megy: Ollama, LM Studio, llama.cpp, OpenAI, OpenRouter és mások. Gépen futó szerverrel semmi nem hagyja el a gépet."
+  },
+  "settings.ai.key": {
+    "message": "API-kulcs"
+  },
+  "settings.ai.key_hint": {
+    "message": "Gépen futó szerverhez nem kell"
+  },
+  "settings.ai.key_saved": {
+    "message": "Elmentve; gépelj a cseréhez, töröld az eltávolításhoz"
+  },
+  "settings.ai.model": {
+    "message": "Modell"
+  },
+  "settings.ai.never": {
+    "message": "Soha nem megy el: titkosított levél, belépési kód, jelszó-visszaállítás és a Levélszemét. Egy levélből legfeljebb 12 000 karakter megy."
+  },
+  "settings.ai.not_allowed": {
+    "message": "Sima http:// csak gépen futó szerverhez engedélyezett; használj https://-t."
+  },
+  "settings.ai.on": {
+    "message": "MI használata"
+  },
+  "settings.ai.review": {
+    "message": "Minden kérés megmutatása küldés előtt"
+  },
+  "settings.ai.review_group": {
+    "message": "Küldés előtt"
+  },
+  "settings.ai.sent": {
+    "message": "Elküldve az elmúlt 30 napban"
+  },
+  "settings.ai.sent_hint": {
+    "message": "Minden kérés pontosan úgy, ahogy elment, ezen a gépen tárolva. Kattints rá az elolvasásához."
+  },
+  "settings.ai.server": {
+    "message": "Cím"
+  },
+  "settings.ai.server_group": {
+    "message": "Modellszerver"
+  },
   "settings.apply": {
     "message": "Alkalmaz"
   },
@@ -2794,6 +2908,9 @@
   },
   "settings.ok": {
     "message": "OK"
+  },
+  "settings.page.ai": {
+    "message": "MI"
   },
   "settings.page.appearance": {
     "message": "Megjelenés"

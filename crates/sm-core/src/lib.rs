@@ -7,6 +7,7 @@ use std::time::{Duration, Instant};
 use serde::{Deserialize, Serialize};
 
 pub mod about;
+pub mod ai;
 pub mod autostart;
 pub mod birthdays;
 pub mod checks;

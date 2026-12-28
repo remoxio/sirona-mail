@@ -1,4 +1,5 @@
 mod account_file;
+mod ai;
 mod autoconfig;
 mod config;
 mod files;
@@ -52,6 +53,8 @@ pub use vault::{KeyStore, MIN_PASSWORD, MasterError, Opened, SystemKeys, Vault};
 const LIMIT: u32 = 200;
 // The vault's name for the directory's password.
 pub const DIRECTORY_SECRET: &str = "directory";
+// The vault's name for the model server's key.
+pub const AI_SECRET: &str = "ai";
 // Routers drop idle connections after a few minutes.
 const WATCH: Duration = Duration::from_secs(5 * 60);
 // Kept changes are tried again this often while the server cannot be reached.
@@ -541,6 +544,15 @@ impl Engine {
         self.runtime.spawn(async move {
             let Some(settings) = settings.filter(|settings| !settings.url.is_empty()) else { return Ok(Vec::new()) };
             sm_ldap::search(&settings, password.as_deref(), &query, 50).await.map_err(|error| error.to_string())
+        })
+    }
+
+    // A model's answer; the key comes from the vault.
+    pub fn ask_ai(&self, endpoint: String, body: String) -> tokio::task::JoinHandle<Result<String, String>> {
+        let vault = self.vault.clone();
+        self.runtime.spawn(async move {
+            let key = stored_secret(&vault, AI_SECRET.to_string()).await;
+            ai::ask(&endpoint, key, body).await
         })
     }
 

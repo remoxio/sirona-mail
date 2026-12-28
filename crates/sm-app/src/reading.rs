@@ -168,6 +168,7 @@ impl MailWindow {
             })
             .children(body.and_then(|body| self.unsubscribe_bar(&key.1, body, cx)))
             .children(body.and_then(|body| self.receipt_bar(&key.1, &message, body, cx)))
+            .children(self.ai_bar(&key, cx))
             .when_some(body.filter(|body| !body.attachments.is_empty()), |pane, body| {
                 pane.child(self.attachment_chips(key.clone(), &body.attachments, cx))
             })

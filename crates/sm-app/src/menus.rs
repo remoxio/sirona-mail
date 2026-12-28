@@ -5,6 +5,7 @@ use std::rc::Rc;
 use gpui_kit::component::menu::{AppMenuBar, MenuBuilder, PopupMenu};
 use gpui_kit::*;
 use session::View;
+use sm_core::ai::Task;
 use sm_core::commands::{self, Command, MENUS};
 
 use crate::html_view::HtmlHost;
@@ -104,6 +105,8 @@ pub fn icon(command: Command) -> IconName {
         Command::Junk => IconName::ShieldAlert,
         Command::ReadUnread => IconName::MailOpen,
         Command::Flag => IconName::Flag,
+        Command::Summarize => IconName::Sparkles,
+        Command::Translate => IconName::Languages,
         Command::NewFolder => IconName::FolderPlus,
         Command::RenameFolder => IconName::FolderPen,
         Command::DeleteFolder => IconName::FolderX,
@@ -171,6 +174,7 @@ impl MailWindow {
                 mail && self.shown().is_some()
             }
             Command::Delete | Command::Archive | Command::Junk | Command::Flag => mail && self.targets().is_some(),
+            Command::Summarize | Command::Translate => mail && self.settings.ai.ready() && self.shown().is_some(),
             Command::SelectAll | Command::NextMail | Command::PreviousMail | Command::CloseTab => mail,
             Command::NextTab | Command::PreviousTab => mail && !self.tabs.is_empty(),
             Command::ZoomIn | Command::ZoomOut | Command::ZoomReset => mail,
@@ -250,6 +254,8 @@ impl MailWindow {
             Command::Junk => self.act(Act::Junk, window, cx),
             Command::ReadUnread => self.toggle_read(cx),
             Command::Flag => self.flag(cx),
+            Command::Summarize => self.ai_on_mail(Task::Summarize, window, cx),
+            Command::Translate => self.ai_on_mail(Task::Translate, window, cx),
             Command::Quit => {
                 if self.may_quit(window, cx) {
                     cx.quit();
