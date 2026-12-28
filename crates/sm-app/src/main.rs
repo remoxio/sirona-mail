@@ -14,6 +14,7 @@ macro_rules! secondary {
 
 mod about_dialog;
 mod ai;
+mod ai_log;
 mod chrome;
 mod cleanup;
 mod events;

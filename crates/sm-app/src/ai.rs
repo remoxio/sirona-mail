@@ -21,7 +21,10 @@ type Done = Box<dyn FnOnce(Result<String, String>, &mut Window, &mut App)>;
 
 pub struct AiNote {
     key: (usize, String, String),
+    // In English, as asked.
+    language: String,
     answer: Option<Result<String, String>>,
+    hidden: bool,
 }
 
 // A mail shown in another language, kept while the app runs.
@@ -158,6 +161,30 @@ impl MailWindow {
         })
     }
 
+    fn shown_key(&self) -> Option<(usize, String, String)> {
+        let (folder, message) = self.shown()?;
+        Some((self.selected.0, folder, message.id))
+    }
+
+    pub(crate) fn translated_now(&self) -> bool {
+        let shown = self.shown_key().and_then(|key| self.translations.get(&key));
+        shown.is_some_and(|translation| !translation.original)
+    }
+
+    // The Translate button: on translates, off shows the original and hides the banner.
+    pub(crate) fn toggle_translation(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        match self.translated_now() {
+            true => {
+                let key = self.shown_key();
+                if let Some(translation) = key.and_then(|key| self.translations.get_mut(&key)) {
+                    translation.original = true;
+                }
+                cx.notify();
+            }
+            false => self.translate_mail(None, window, cx),
+        }
+    }
+
     // Translates the shown mail in place, without asking first: the user asked for the whole mail.
     pub(crate) fn translate_mail(&mut self, to: Option<String>, window: &mut Window, cx: &mut Context<Self>) {
         let settings = &self.settings.ai;
@@ -205,7 +232,11 @@ impl MailWindow {
     }
 
     pub(crate) fn translation_bar(&self, key: &(usize, String, String), cx: &mut Context<Self>) -> Option<Div> {
-        let translation = self.translations.get(key)?;
+        let translation = self.translations.get(key).filter(|translation| !translation.original)?;
+        let languages = language_button("translate-to", &translation.to, cx, |this, language, window, cx| {
+            this.change_settings(window, cx, |settings| settings.ai.translate_to = language.clone());
+            this.translate_mail(Some(language), window, cx);
+        });
         let theme = cx.theme();
         let to = own_name(&translation.to);
         let (title, problem) = match &translation.done {
@@ -214,47 +245,19 @@ impl MailWindow {
             Some(Ok(_)) => (t!("ai.translate.done", from = own_name(&translation.from), to = to), None),
             Some(Err(problem)) => (t!("ai.translate.into", to = to), Some(problem.clone())),
         };
-        let mail = cx.weak_entity();
-        let languages =
-            Button::new("translate-to").outline().xsmall().label(to).icon(IconName::ChevronDown).dropdown_menu({
-                let chosen = translation.to.clone();
-                move |menu, _, _| {
-                    LANGUAGES.iter().fold(menu, |menu, (english, own)| {
-                        let mail = mail.clone();
-                        menu.item(PopupMenuItem::new(*own).checked(*english == chosen).on_click(
-                            move |_, window, cx| {
-                                let _ = mail.update(cx, |this, cx| {
-                                    this.change_settings(window, cx, |settings| {
-                                        settings.ai.translate_to = english.to_string()
-                                    });
-                                    this.translate_mail(Some(english.to_string()), window, cx);
-                                });
-                            },
-                        ))
-                    })
+        // Kept to come back without asking again; the banner goes with it.
+        let hide = |id: &'static str, key: &(usize, String, String)| {
+            let key = key.clone();
+            Button::new(id).on_click(cx.listener(move |this, _, _, cx| {
+                if let Some(translation) = this.translations.get_mut(&key) {
+                    translation.original = true;
                 }
-            });
-        let toggle = matches!(translation.done, Some(Ok(_))).then(|| {
-            let label = if translation.original { t!("ai.translate.show") } else { t!("ai.translate.original") };
-            let key = key.clone();
-            Button::new("translate-original").link().xsmall().label(label).on_click(cx.listener(
-                move |this, _, _, cx| {
-                    if let Some(translation) = this.translations.get_mut(&key) {
-                        translation.original = !translation.original;
-                    }
-                    cx.notify();
-                },
-            ))
-        });
-        let close = {
-            let key = key.clone();
-            Button::new("translate-close").ghost().xsmall().icon(IconName::Close).tooltip(t!("common.close")).on_click(
-                cx.listener(move |this, _, _, cx| {
-                    this.translations.remove(&key);
-                    cx.notify();
-                }),
-            )
+                cx.notify();
+            }))
         };
+        let toggle = matches!(translation.done, Some(Ok(_)))
+            .then(|| hide("translate-original", key).link().small().label(t!("ai.translate.original")));
+        let close = hide("translate-close", key).ghost().xsmall().icon(IconName::Close).tooltip(t!("common.close"));
         let head = h_flex()
             .gap_2()
             .child(Icon::new(IconName::Languages).small().text_color(theme.primary))
@@ -287,42 +290,66 @@ impl MailWindow {
                         .gap_2()
                         .children(toggle)
                         .child(div().flex_1())
-                        .child(div().text_xs().child(t!("ai.translate.language")))
+                        .child(div().text_sm().child(t!("ai.translate.language")))
                         .child(languages),
                 ),
         )
     }
 
-    pub(crate) fn ai_on_mail(&mut self, task: Task, window: &mut Window, cx: &mut Context<Self>) {
+    pub(crate) fn summarized_now(&self) -> bool {
+        let key = self.shown_key();
+        self.ai_note.as_ref().is_some_and(|note| Some(&note.key) == key.as_ref() && !note.hidden)
+    }
+
+    // The Summarize button: on asks (or shows the summary kept), off hides it.
+    pub(crate) fn toggle_summary(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        match self.summarized_now() {
+            true => {
+                if let Some(note) = self.ai_note.as_mut() {
+                    note.hidden = true;
+                }
+                cx.notify();
+            }
+            false => self.summarize(None, window, cx),
+        }
+    }
+
+    // Summarizes the shown mail without asking first: the user asked for it.
+    pub(crate) fn summarize(&mut self, language: Option<String>, window: &mut Window, cx: &mut Context<Self>) {
+        let settings = &self.settings.ai;
+        let language = language.unwrap_or_else(|| match settings.summary_in.is_empty() {
+            true => ai::language(),
+            false => settings.summary_in.clone(),
+        });
         let Some((key, subject, body)) = self.mail_for_ai(window, cx) else { return };
         let text = format!("Subject: {subject}\n\n{}", body.text);
-        let request = ai::request(&task, &text, &ai::language());
+        if let Some(note) = self.ai_note.as_mut().filter(|note| note.key == key && note.language == language) {
+            note.hidden = false;
+            return cx.notify();
+        }
+        let request = ai::request(&Task::Summarize, &text, &language);
+        self.ai_note = Some(AiNote { key: key.clone(), language: language.clone(), answer: None, hidden: false });
+        cx.notify();
         let mail = cx.weak_entity();
         window.defer(cx, move |window, cx| {
-            let (started, answered, asked) = (mail.clone(), mail.clone(), key.clone());
-            let start = move |cx: &mut App| {
-                let _ = started.update(cx, |this, cx| {
-                    this.ai_note = Some(AiNote { key: asked, answer: None });
-                    cx.notify();
-                });
-            };
+            let answered = mail.clone();
             let done = move |answer, _: &mut Window, cx: &mut App| {
                 let _ = answered.update(cx, |this, cx| {
-                    if let Some(note) = this.ai_note.as_mut().filter(|note| note.key == key && note.answer.is_none()) {
+                    let asked =
+                        |note: &&mut AiNote| note.key == key && note.language == language && note.answer.is_none();
+                    if let Some(note) = this.ai_note.as_mut().filter(asked) {
                         note.answer = Some(answer);
                         cx.notify();
                     }
                 });
             };
-            ask(mail, request, window, cx, start, done);
+            send(&mail, request, window, cx, |_| {}, Box::new(done));
         });
     }
 
-    // The answer over the mail it is about.
+    // The summary over the mail it is about.
     pub(crate) fn ai_bar(&self, key: &(usize, String, String), cx: &mut Context<Self>) -> Option<Div> {
-        let note = self.ai_note.as_ref().filter(|note| note.key == *key)?;
-        let theme = cx.theme();
-        let (title, icon) = (t!("ai.summary"), IconName::Sparkles);
+        let note = self.ai_note.as_ref().filter(|note| note.key == *key && !note.hidden)?;
         let copy = note.answer.clone().and_then(Result::ok).map(|text| {
             Button::new("ai-copy")
                 .ghost()
@@ -334,10 +361,17 @@ impl MailWindow {
         let close =
             Button::new("ai-close").ghost().xsmall().icon(IconName::Close).tooltip(t!("common.close")).on_click(
                 cx.listener(|this, _, _, cx| {
-                    this.ai_note = None;
+                    if let Some(note) = this.ai_note.as_mut() {
+                        note.hidden = true;
+                    }
                     cx.notify();
                 }),
             );
+        let languages = language_button("summary-in", &note.language, cx, |this, language, window, cx| {
+            this.change_settings(window, cx, |settings| settings.ai.summary_in = language.clone());
+            this.summarize(Some(language), window, cx);
+        });
+        let theme = cx.theme();
         let content = match &note.answer {
             None => div().text_color(theme.muted_foreground).child(t!("ai.asking", model = self.settings.ai.model)),
             Some(Ok(text)) => div().child(selectable("ai-text", text)),
@@ -347,8 +381,9 @@ impl MailWindow {
         };
         let head = h_flex()
             .gap_2()
-            .child(Icon::new(icon).small().text_color(theme.primary))
-            .child(div().flex_1().font_semibold().child(title))
+            .child(Icon::new(IconName::Sparkles).small().text_color(theme.primary))
+            .child(div().flex_1().font_semibold().child(t!("ai.summary")))
+            .child(languages)
             .children(copy)
             .child(close);
         let content = div().id("ai-answer").max_h(px(260.)).overflow_y_scroll().child(content);
@@ -366,6 +401,27 @@ impl MailWindow {
                 .child(content),
         )
     }
+}
+
+// The languages to answer in, by their own names; `pick` runs on the main window.
+fn language_button(
+    id: &'static str,
+    chosen: &str,
+    cx: &mut Context<MailWindow>,
+    pick: fn(&mut MailWindow, String, &mut Window, &mut Context<MailWindow>),
+) -> impl IntoElement + use<> {
+    let mail = cx.weak_entity();
+    let chosen = chosen.to_string();
+    Button::new(id).outline().small().label(own_name(&chosen)).icon(IconName::ChevronDown).dropdown_menu(
+        move |menu, _, _| {
+            LANGUAGES.iter().fold(menu, |menu, (english, own)| {
+                let mail = mail.clone();
+                menu.item(PopupMenuItem::new(*own).checked(*english == chosen).on_click(move |_, window, cx| {
+                    let _ = mail.update(cx, |this, cx| pick(this, english.to_string(), window, cx));
+                }))
+            })
+        },
+    )
 }
 
 // Plain text the mouse can select, as an answer or a server's error to copy.

@@ -5,7 +5,6 @@ use std::rc::Rc;
 use gpui_kit::component::menu::{AppMenuBar, MenuBuilder, PopupMenu};
 use gpui_kit::*;
 use session::View;
-use sm_core::ai::Task;
 use sm_core::commands::{self, Command, MENUS};
 
 use crate::html_view::HtmlHost;
@@ -203,6 +202,8 @@ impl MailWindow {
             Command::ShowNotes => self.view == View::Notes,
             Command::FolderPane => self.folder_pane,
             Command::CollapseRibbon => self.settings.ribbon_collapsed,
+            Command::Translate => self.translated_now(),
+            Command::Summarize => self.summarized_now(),
             _ => false,
         }
     }
@@ -254,8 +255,8 @@ impl MailWindow {
             Command::Junk => self.act(Act::Junk, window, cx),
             Command::ReadUnread => self.toggle_read(cx),
             Command::Flag => self.flag(cx),
-            Command::Summarize => self.ai_on_mail(Task::Summarize, window, cx),
-            Command::Translate => self.translate_mail(None, window, cx),
+            Command::Summarize => self.toggle_summary(window, cx),
+            Command::Translate => self.toggle_translation(window, cx),
             Command::Quit => {
                 if self.may_quit(window, cx) {
                     cx.quit();

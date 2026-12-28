@@ -17,6 +17,8 @@ pub struct AiSettings {
     pub review: bool,
     // The language mail is translated into, in English; empty for the app's.
     pub translate_to: String,
+    // The language summaries are written in, as `translate_to`.
+    pub summary_in: String,
 }
 
 impl Default for AiSettings {
@@ -27,6 +29,7 @@ impl Default for AiSettings {
             model: String::new(),
             review: true,
             translate_to: String::new(),
+            summary_in: String::new(),
         }
     }
 }

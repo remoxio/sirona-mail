@@ -120,7 +120,6 @@ pub struct SettingsDialog {
     ai_problem: Option<String>,
     // What went to the model server, and the request opened.
     sent: Vec<sm_core::ai::Sent>,
-    sent_open: Option<usize>,
     _watch: Vec<Subscription>,
 }
 
@@ -309,7 +308,6 @@ impl SettingsDialog {
             ai_models: Vec::new(),
             ai_problem: None,
             sent,
-            sent_open: None,
             _watch,
         }
     }
@@ -634,41 +632,17 @@ impl SettingsDialog {
             }),
         );
         let review = v_flex().gap_1().child(review).child(hint("settings.ai.never"));
-        let rows = self.sent.iter().enumerate().rev().map(|(at, sent)| {
-            let when = chrono::DateTime::from_timestamp(sent.at, 0)
-                .map(|date| date.with_timezone(&chrono::Local).format("%Y-%m-%d %H:%M").to_string())
-                .unwrap_or_default();
-            let open = self.sent_open == Some(at);
-            let user = sent.text.split_once("\n\n").map_or(sent.text.as_str(), |(_, user)| user);
-            let first = user.lines().find(|line| !line.trim().is_empty()).unwrap_or_default();
-            let row = h_flex()
-                .id(("ai-sent", at))
-                .gap_2()
-                .cursor_pointer()
-                .child(Icon::new(if open { IconName::ChevronDown } else { IconName::ChevronRight }).xsmall())
-                .child(div().flex_none().child(format!("{when} · {}", sent.model)))
-                .child(div().flex_1().min_w_0().truncate().text_color(muted).child(first.to_string()))
-                .on_click(cx.listener(move |this, _, _, cx| {
-                    this.sent_open = (this.sent_open != Some(at)).then_some(at);
-                    cx.notify();
+        let count = self.sent.len();
+        let log =
+            Button::new("ai-log")
+                .outline()
+                .small()
+                .label(t!("settings.ai.sent_open", count = count))
+                .disabled(count == 0)
+                .on_click(cx.listener(|this, _, window, cx| {
+                    crate::ai_log::open(this.mail.clone(), this.sent.clone(), window, cx)
                 }));
-            v_flex()
-                .text_xs()
-                .child(row)
-                .when(open, |el| el.child(div().p_2().whitespace_normal().text_color(muted).child(sent.text.clone())))
-        });
-        let forget = Button::new("ai-forget").outline().small().label(t!("settings.forget")).on_click(cx.listener(
-            |this, _, _, cx| {
-                let _ = this.mail.update(cx, |mail, _| crate::ai::forget_log(mail));
-                this.sent.clear();
-                cx.notify();
-            },
-        ));
-        let sent = v_flex()
-            .gap_1()
-            .child(hint("settings.ai.sent_hint"))
-            .children(rows)
-            .when(!self.sent.is_empty(), |el| el.child(h_flex().child(forget)));
+        let sent = v_flex().gap_1().child(hint("settings.ai.sent_hint")).child(h_flex().child(log));
         vec![
             group(t!("settings.ai.server_group"), server),
             group(t!("settings.ai.review_group"), review),

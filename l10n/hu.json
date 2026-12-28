@@ -2787,7 +2787,7 @@
     "message": "MI használata"
   },
   "settings.ai.review": {
-    "message": "Minden kérés megmutatása küldés előtt"
+    "message": "Az írássegéd kéréseit küldés előtt mutasd meg"
   },
   "settings.ai.review_group": {
     "message": "Küldés előtt"
@@ -2796,7 +2796,7 @@
     "message": "Elküldve az elmúlt 30 napban"
   },
   "settings.ai.sent_hint": {
-    "message": "Minden kérés pontosan úgy, ahogy elment, ezen a gépen tárolva. Kattints rá az elolvasásához."
+    "message": "Minden kérés pontosan úgy, ahogy elment, ezen a gépen tárolva."
   },
   "settings.ai.server": {
     "message": "Cím"
@@ -2949,7 +2949,7 @@
     "message": "OK"
   },
   "settings.page.ai": {
-    "message": "MI"
+    "message": "AI-asszisztens"
   },
   "settings.page.appearance": {
     "message": "Megjelenés"
@@ -3488,9 +3488,6 @@
   "ai.translate.original": {
     "message": "Eredeti mutatása"
   },
-  "ai.translate.show": {
-    "message": "Fordítás mutatása"
-  },
   "ai.translate.check": {
     "message": "A fordítást a(z) {model} készítette, ami tévedhet; a fontos részeket ellenőrizd."
   },
@@ -3505,5 +3502,8 @@
   },
   "mail.group.last_month": {
     "message": "Múlt hónap"
+  },
+  "settings.ai.sent_open": {
+    "message": "{count, plural, =0 {Semmi nem ment el} other {A(z) # kérés megnyitása…}}"
   }
 }
