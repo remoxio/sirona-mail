@@ -4588,5 +4588,21 @@
   "viewer.zoom.reset": {
     "description": "Tooltip of the zoom percentage button",
     "message": "Back to 100%"
+  },
+  "common.close": {
+    "description": "Tooltip and spoken name of an icon-only close button",
+    "message": "Close"
+  },
+  "common.more": {
+    "description": "Tooltip and spoken name of a ⋮ button opening more actions",
+    "message": "More actions"
+  },
+  "calendar.month.previous": {
+    "description": "Mini calendar: arrow to the month before",
+    "message": "Previous month"
+  },
+  "calendar.month.next": {
+    "description": "Mini calendar: arrow to the month after",
+    "message": "Next month"
   }
 }

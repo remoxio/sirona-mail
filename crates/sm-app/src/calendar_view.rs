@@ -955,7 +955,9 @@ impl MailWindow {
     fn mini_month(&self, cx: &mut Context<Self>) -> impl IntoElement {
         let month = self.mini.unwrap_or_else(|| dates::Span::month(self.week));
         let turn = |id: &'static str, icon: IconName, to: NaiveDate| {
-            Button::new(id).ghost().xsmall().icon(icon).on_click(cx.listener(move |this, _, _, cx| {
+            let tip =
+                sm_core::l10n::tr(if id == "mini-back" { "calendar.month.previous" } else { "calendar.month.next" });
+            Button::new(id).ghost().xsmall().icon(icon).tooltip(tip).on_click(cx.listener(move |this, _, _, cx| {
                 this.mini = Some(to);
                 cx.notify();
             }))

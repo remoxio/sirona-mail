@@ -122,6 +122,7 @@ impl Composer {
             .ghost()
             .small()
             .icon(IconName::Close)
+            .tooltip(t!("common.close"))
             .on_click(cx.listener(|this, _, _, cx| this.close_writing(cx)));
         let prompt =
             h_flex().gap_2().child(div().flex_1().child(Input::new(&writing.input).small())).child(ask).child(close);

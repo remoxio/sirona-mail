@@ -3448,5 +3448,17 @@
   },
   "viewer.zoom.reset": {
     "message": "Vissza 100%-ra"
+  },
+  "common.close": {
+    "message": "Bezárás"
+  },
+  "common.more": {
+    "message": "További műveletek"
+  },
+  "calendar.month.previous": {
+    "message": "Előző hónap"
+  },
+  "calendar.month.next": {
+    "message": "Következő hónap"
   }
 }

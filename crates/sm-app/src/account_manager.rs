@@ -216,6 +216,7 @@ impl AccountManager {
                 .ghost()
                 .small()
                 .icon(IconName::EllipsisVertical)
+                .tooltip(sm_core::t!("common.more"))
                 .dropdown_menu_with_anchor(Anchor::TopRight, move |menu, _, _| {
                     actions(menu, |label, run| {
                         let (mail, manager, address) = (owner.clone(), manager.clone(), menu_address.clone());

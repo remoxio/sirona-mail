@@ -306,27 +306,33 @@ impl Render for RulesDialog {
                         .ghost()
                         .small()
                         .icon(IconName::Pencil)
+                        .tooltip(t!("rules.edit"))
                         .disabled(locked)
                         .on_click(cx.listener(move |this, _, window, cx| this.edit(Some(edited.clone()), window, cx))),
                 )
-                .child(Button::new(("delete-rule", at)).ghost().small().icon(IconName::Trash).on_click(cx.listener(
-                    move |this, _, window, cx| {
-                        let (mail, account, rule) = (this.mail.clone(), this.account, deleted.clone());
-                        let title = t!("rules.delete.title");
-                        dialog_window::question(
-                            title,
-                            String::new(),
-                            t!("rules.delete"),
-                            true,
-                            window,
-                            cx,
-                            move |window, cx| {
-                                let rule = rule.clone();
-                                let _ = mail.update(cx, |mail, cx| mail.delete_rule(account, rule, window, cx));
-                            },
-                        );
-                    },
-                )))
+                .child(
+                    Button::new(("delete-rule", at))
+                        .ghost()
+                        .small()
+                        .icon(IconName::Trash)
+                        .tooltip(t!("rules.delete"))
+                        .on_click(cx.listener(move |this, _, window, cx| {
+                            let (mail, account, rule) = (this.mail.clone(), this.account, deleted.clone());
+                            let title = t!("rules.delete.title");
+                            dialog_window::question(
+                                title,
+                                String::new(),
+                                t!("rules.delete"),
+                                true,
+                                window,
+                                cx,
+                                move |window, cx| {
+                                    let rule = rule.clone();
+                                    let _ = mail.update(cx, |mail, cx| mail.delete_rule(account, rule, window, cx));
+                                },
+                            );
+                        })),
+                )
         });
         let ready = matches!(state, Some(Ok(_)));
         let app_run = state == Some(Ok(false)) && !rules.is_empty();

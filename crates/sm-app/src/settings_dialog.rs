@@ -703,6 +703,7 @@ impl Render for SettingsDialog {
                 .ghost()
                 .small()
                 .icon(IconName::Close)
+                .tooltip(t!("common.close"))
                 .rounded_full()
                 .on_click(|_, window, cx| dialog_window::close(window, cx));
             let title = div().text_xl().font_weight(FontWeight::SEMIBOLD).child(t!("settings.title"));

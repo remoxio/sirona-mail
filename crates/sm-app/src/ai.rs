@@ -166,10 +166,12 @@ impl MailWindow {
                 .on_click(move |_, _, cx| cx.write_to_clipboard(ClipboardItem::new_string(text.clone())))
         });
         let close =
-            Button::new("ai-close").ghost().xsmall().icon(IconName::Close).on_click(cx.listener(|this, _, _, cx| {
-                this.ai_note = None;
-                cx.notify();
-            }));
+            Button::new("ai-close").ghost().xsmall().icon(IconName::Close).tooltip(t!("common.close")).on_click(
+                cx.listener(|this, _, _, cx| {
+                    this.ai_note = None;
+                    cx.notify();
+                }),
+            );
         let content = match &note.answer {
             None => div().text_color(theme.muted_foreground).child(t!("ai.asking", model = self.settings.ai.model)),
             Some(Ok(text)) => div().whitespace_normal().child(text.clone()),

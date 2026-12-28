@@ -466,12 +466,17 @@ impl Composer {
                         .label(t!("composer.format.link.remove"))
                         .on_click(cx.listener(|this, _, window, cx| this.finish_link(false, window, cx))),
                 )
-                .child(Button::new("link-cancel").ghost().xsmall().icon(IconName::Close).on_click(cx.listener(
-                    |this, _, _, cx| {
-                        (this.linking, this._link) = (None, None);
-                        cx.notify();
-                    },
-                )))
+                .child(
+                    Button::new("link-cancel")
+                        .ghost()
+                        .xsmall()
+                        .icon(IconName::Close)
+                        .tooltip(t!("common.close"))
+                        .on_click(cx.listener(|this, _, _, cx| {
+                            (this.linking, this._link) = (None, None);
+                            cx.notify();
+                        })),
+                )
         });
         let painting = self.painting.map(|paint| {
             let colors: &[u32] = match paint {
