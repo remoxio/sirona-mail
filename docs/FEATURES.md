@@ -116,7 +116,7 @@ What other mail, calendar and contacts apps do, and where Sirona Mail stands. Th
 
 | Feature | Who has it | Ours | Priority |
 |---|---|---|---|
-| Tasks with due dates (CalDAV `VTODO`, Microsoft To Do, Google Tasks) | OL, TB, AP, GM, EM | Partly (the Tasks module and Calendar › Tasks pane: CalDAV task lists, Microsoft To Do, Google Tasks and the Exchange (EWS) Tasks folder, tried on grommunio; add, tick off, delete; the pencil sets the title, due day and notes; due days shown, overdue in red; kept for offline, changed only online; Outlook and Google need a new sign-in for the tasks permission; untested on real servers) | P2 |
+| Tasks with due dates (CalDAV `VTODO`, Microsoft To Do, Google Tasks) | OL, TB, AP, GM, EM | Partly (the Tasks module and Calendar › Tasks pane: CalDAV task lists, Microsoft To Do, Google Tasks and the Exchange (EWS) Tasks folder, tried on grommunio; add, tick off, delete; the pencil sets the title, due day and notes; due days shown, overdue in red; kept for offline, and changes made offline show at once and go to the server when it answers again (a task made offline and changed again before that goes twice); Outlook and Google need a new sign-in for the tasks permission; untested on real servers) | P2 |
 | Mail flagged into a task | OL, GM | — | P3 |
 | Notes (Exchange and grommunio notes over EWS) | OL, EM | Done (a Notes module: the notes newest first with their first line as the title, the open one in an editor that saves itself once typing pauses; new and delete; the subject is the first line, as Outlook writes it; kept for offline; tried on grommunio) | — |
 | Google Keep notes | GM | — (Google's Keep API is for Workspace admins only, not personal accounts) | — |

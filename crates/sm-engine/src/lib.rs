@@ -484,7 +484,7 @@ impl Engine {
             messages: self.spawn(Mail(backends.messages, None), &shared, Duty::KeepsChanges),
             outbox: self.spawn(Mail(backends.outbox, None), &shared, Duty::Plain),
             calendar: backends.calendar.map(|calendar| {
-                self.spawn(Calendars(calendar, backends.subscriptions, HashMap::new()), &shared, Duty::Plain)
+                self.spawn(Calendars(calendar, backends.subscriptions, HashMap::new()), &shared, Duty::KeepsTasks)
             }),
             contacts: backends.contacts.map(|contacts| self.spawn(Contacts(contacts), &shared, Duty::Plain)),
             watch: backends.watch.map(|backend| {
@@ -1447,6 +1447,15 @@ fn save(store: &Store, address: &str, command: &Command, event: &Event) -> sm_st
         (_, Event::Read(folder, id, read)) => store.set_read(address, folder, id, *read),
         (_, Event::Flagged(folder, ids, flagged)) => store.set_flagged(address, folder, ids, *flagged),
         (_, Event::Moved(folder, ids, Ok(()))) => store.forget_messages(address, folder, ids),
+        (Command::SaveTask(..) | Command::DeleteTask(_), Event::TaskChanged(Ok(()))) => {
+            let Some((lists, mut tasks)) = store.tasks(address)? else { return Ok(()) };
+            match command {
+                Command::SaveTask(before, task) => sm_core::change_task(&mut tasks, before.as_ref(), Some(task)),
+                Command::DeleteTask(task) => sm_core::change_task(&mut tasks, Some(task), None),
+                _ => {}
+            }
+            store.set_tasks(address, &(lists, tasks))
+        }
         _ => Ok(()),
     }
 }
@@ -1470,6 +1479,16 @@ enum Duty {
     SavesSecret,
     // Keeps changes the server could not be told of, and sends them later.
     KeepsChanges,
+    // The same for tasks, on the calendar's worker.
+    KeepsTasks,
+}
+
+// Which worker sends a kept change.
+fn kept_by(kind: &str) -> Duty {
+    match kind {
+        "task" | "untask" => Duty::KeepsTasks,
+        _ => Duty::KeepsChanges,
+    }
 }
 
 async fn perform<W: Worker>(
@@ -1520,6 +1539,14 @@ fn change(command: &Command) -> Option<(Waiting, Event)> {
             let kind = if *add { "category" } else { "uncategory" };
             (kept(kind, folder, ids, name.clone()), Event::Labelled(folder.clone(), ids.clone(), Ok(())))
         }
+        // shortcut: a task made offline has no id yet, so changing it again before it is sent makes a second one.
+        Command::SaveTask(before, task) => {
+            let value = serde_json::to_string(&(before, task)).ok()?;
+            (kept("task", &String::new(), &[], value), Event::TaskChanged(Ok(())))
+        }
+        Command::DeleteTask(task) => {
+            (kept("untask", &String::new(), &[], serde_json::to_string(task).ok()?), Event::TaskChanged(Ok(())))
+        }
         _ => return None,
     })
 }
@@ -1533,6 +1560,11 @@ fn waited(waiting: Waiting) -> Option<Command> {
         "delete" => Command::Delete(folder, ids),
         "label" | "unlabel" => Command::Label(folder, ids, value, kind == "label"),
         "category" | "uncategory" => Command::Categorize(folder, ids, value, kind == "category"),
+        "task" => {
+            let (before, task) = serde_json::from_str(&value).ok()?;
+            Command::SaveTask(before, task)
+        }
+        "untask" => Command::DeleteTask(serde_json::from_str(&value).ok()?),
         _ => return None,
     })
 }
@@ -1547,10 +1579,11 @@ fn keep(shared: &Shared, command: &Command) -> Option<Event> {
 }
 
 // Kept changes go first, oldest first; true once none wait.
-async fn send_kept<W: Worker>(worker: &mut W, shared: &Shared, bearer: &mut Option<String>) -> bool {
+async fn send_kept<W: Worker>(worker: &mut W, shared: &Shared, bearer: &mut Option<String>, duty: Duty) -> bool {
     let Some((store, address)) = &shared.store else { return true };
     let (mut sent, mut all) = (false, true);
-    for waiting in logged(store.waiting(address)).unwrap_or_default() {
+    let waiting = logged(store.waiting(address)).unwrap_or_default();
+    for waiting in waiting.into_iter().filter(|waiting| kept_by(&waiting.kind) == duty) {
         let number = waiting.number;
         if let Some(command) = waited(waiting) {
             match perform(worker, shared, bearer, &command).await {
@@ -1582,13 +1615,13 @@ async fn run<W: Worker>(mut worker: W, shared: Shared, duty: Duty, mut inputs: U
     }
     let (mut unsaved, mut bearer) = (None, None);
     // Changes may wait from the last run.
-    let mut held = duty == Duty::KeepsChanges && shared.store.is_some();
+    let mut held = matches!(duty, Duty::KeepsChanges | Duty::KeepsTasks) && shared.store.is_some();
     loop {
         let input = match held {
             true => match tokio::time::timeout(AGAIN, inputs.recv()).await {
                 Ok(input) => input,
                 Err(_) => {
-                    held = !send_kept(&mut worker, &shared, &mut bearer).await;
+                    held = !send_kept(&mut worker, &shared, &mut bearer, duty).await;
                     continue;
                 }
             },
@@ -1604,7 +1637,7 @@ async fn run<W: Worker>(mut worker: W, shared: Shared, duty: Duty, mut inputs: U
             }
         };
         if held {
-            held = !send_kept(&mut worker, &shared, &mut bearer).await;
+            held = !send_kept(&mut worker, &shared, &mut bearer, duty).await;
         }
         // Behind changes still waiting, so kept with them, in order.
         let result = match held && change(&command).is_some() {

@@ -155,6 +155,13 @@ impl CalendarBackend for Locked {
         Ok(())
     }
 
+    async fn save_task(&mut self, _: Option<&Task>, _: &Task) -> sm_core::Result<()> {
+        match self.secret.as_deref() {
+            Some("offline") => Err(Error::Offline("no network".into())),
+            _ => Ok(()),
+        }
+    }
+
     async fn answer_invitation(&mut self, _: &str, _: Option<Reply>, _: &Mailbox) -> sm_core::Result<bool> {
         Ok(true)
     }
@@ -259,6 +266,27 @@ fn keeps_changes_while_offline_and_sends_them_in_order() {
     engine.send(account, Command::Search("INBOX".into(), "x".into()));
     assert_eq!(events.blocking_recv(), Some((account, Event::Changed)));
     assert_eq!(events.blocking_recv(), Some((account, Event::Found("INBOX".into(), "x".into(), Vec::new()))));
+    assert!(kinds(&store).is_empty());
+}
+
+#[test]
+fn keeps_task_changes_while_offline_on_the_calendars_worker() {
+    let (mut engine, mut events) = Engine::new(Some(Store::in_memory().unwrap()), test_vault()).unwrap();
+    let account = engine.add(backends(Some("offline")), Some("a@x".into()));
+    assert!(matches!(events.blocking_recv(), Some((_, Event::SecretNeeded(_)))));
+    let store = engine.store().unwrap();
+    let list = sm_core::TaskList { id: "l".into(), name: "Tasks".into() };
+    let task = Task { id: "1".into(), list: "l".into(), title: "Call Ann".into(), ..Task::default() };
+    store.set_tasks("a@x", &(vec![list], vec![task.clone()])).unwrap();
+    let done = Task { done: true, ..task.clone() };
+    engine.send(account, Command::SaveTask(Some(task), done.clone()));
+    assert_eq!(events.blocking_recv(), Some((account, Event::TaskChanged(Ok(())))));
+    assert_eq!(store.tasks("a@x").unwrap().unwrap().1, [done]);
+    let kinds = |store: &Store| store.waiting("a@x").unwrap().into_iter().map(|kept| kept.kind).collect::<Vec<_>>();
+    assert_eq!(kinds(&store), ["task"]);
+    engine.sign_in(account, "right".into());
+    engine.send(account, Command::Notes);
+    assert_eq!(events.blocking_recv(), Some((account, Event::Changed)));
     assert!(kinds(&store).is_empty());
 }
 

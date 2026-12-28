@@ -827,7 +827,8 @@ pub struct TaskList {
     pub name: String,
 }
 
-#[derive(Clone, Debug, Default, PartialEq)]
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct Task {
     // A CalDAV file's address or a To Do task's id; empty for a new one.
     pub id: String,
@@ -839,6 +840,18 @@ pub struct Task {
     pub done: bool,
     // The ETag a change must match; empty when unknown.
     pub version: String,
+}
+
+// A change kept for the server shown at once: `task` in place of `before`, or `before` gone.
+pub fn change_task(tasks: &mut Vec<Task>, before: Option<&Task>, task: Option<&Task>) {
+    let at = before.and_then(|before| tasks.iter().position(|kept| kept.id == before.id && kept.list == before.list));
+    match (at, task) {
+        (Some(at), Some(task)) => tasks[at] = task.clone(),
+        (Some(at), None) => drop(tasks.remove(at)),
+        (None, Some(task)) => tasks.push(task.clone()),
+        (None, None) => {}
+    }
+    task_order(tasks);
 }
 
 // Open ones first, by due day, the undated last; then the done ones.
@@ -887,6 +900,23 @@ pub trait ContactBackend: Send {
     fn directory(&mut self, query: &str) -> impl Future<Output = Result<Vec<Contact>>> + Send {
         let _ = query;
         async { Ok(Vec::new()) }
+    }
+}
+
+#[cfg(test)]
+mod task_tests {
+    use super::*;
+
+    #[test]
+    fn kept_task_changes_show_at_once() {
+        let task =
+            |id: &str, title: &str| Task { id: id.into(), list: "l".into(), title: title.into(), ..Task::default() };
+        let mut tasks = vec![task("1", "b"), task("2", "c")];
+        change_task(&mut tasks, Some(&task("2", "c")), Some(&Task { done: true, ..task("2", "c") }));
+        change_task(&mut tasks, None, Some(&task("", "a")));
+        change_task(&mut tasks, Some(&task("1", "b")), None);
+        let shown: Vec<_> = tasks.iter().map(|task| (task.title.as_str(), task.done)).collect();
+        assert_eq!(shown, [("a", false), ("c", true)]);
     }
 }
 
