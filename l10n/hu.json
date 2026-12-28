@@ -2772,13 +2772,10 @@
     "message": "Szabályok – {account}"
   },
   "settings.ai.hint": {
-    "message": "Bekapcsolásig ki van kapcsolva. Szöveg csak az alábbi, OpenAI API-t beszélő szerverhez megy: Ollama, LM Studio, llama.cpp, OpenAI, OpenRouter és mások. Gépen futó szerverrel semmi nem hagyja el a gépet."
+    "message": "Bekapcsolásig ki van kapcsolva. Válaszd ki az AI-szolgáltatásodat, és másold be az ottani fiókod API-kulcsát; ezután megjelennek a modelljei. Szöveg csak ehhez a szolgáltatáshoz megy. Gépen futó Ollamával vagy LM Studióval semmi nem hagyja el a gépet."
   },
   "settings.ai.key": {
     "message": "API-kulcs"
-  },
-  "settings.ai.key_hint": {
-    "message": "Gépen futó szerverhez nem kell"
   },
   "settings.ai.key_saved": {
     "message": "Elmentve; gépelj a cseréhez, töröld az eltávolításhoz"
@@ -3460,5 +3457,23 @@
   },
   "calendar.month.next": {
     "message": "Következő hónap"
+  },
+  "settings.ai.key_paste": {
+    "message": "Másold be a szolgáltatás weboldaláról"
+  },
+  "settings.ai.model_choose": {
+    "message": "Válassz modellt"
+  },
+  "settings.ai.model_find": {
+    "message": "Modell keresése"
+  },
+  "settings.ai.model_hint": {
+    "message": "A modell neve"
+  },
+  "settings.ai.other": {
+    "message": "Más szerver…"
+  },
+  "settings.ai.service": {
+    "message": "Szolgáltatás"
   }
 }

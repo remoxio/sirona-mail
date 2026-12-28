@@ -576,6 +576,18 @@ impl Engine {
         })
     }
 
+    // A key typed but not yet saved goes before the vault's.
+    pub fn ai_models(&self, endpoint: String, typed: Option<String>) -> tokio::task::JoinHandle<Vec<String>> {
+        let vault = self.vault.clone();
+        self.runtime.spawn(async move {
+            let key = match typed {
+                Some(key) => Some(key),
+                None => stored_secret(&vault, AI_SECRET.to_string()).await,
+            };
+            ai::models(&endpoint, key).await
+        })
+    }
+
     pub fn newer_release(&self) -> tokio::task::JoinHandle<Option<update::Release>> {
         self.runtime.spawn(update::newer_release())
     }

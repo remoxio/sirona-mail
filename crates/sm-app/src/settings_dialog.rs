@@ -16,6 +16,7 @@ use gpui_kit::prelude::FluentBuilder;
 use gpui_kit::*;
 use gpui_look::dialogs::window::{self as dialog_window, Main};
 use gpui_look::dialogs::{Role, edge_scrolled, line_over, lined, ordered};
+use sm_core::ai::{SERVICES, service_of};
 use sm_core::l10n::tr;
 use sm_core::t;
 use sm_engine::{Appearance, Density, Settings, Vault};
@@ -111,6 +112,10 @@ pub struct SettingsDialog {
     // The model server's address, model and key.
     ai: [Entity<InputState>; 3],
     ai_key: Option<String>,
+    // The service chosen, and the models its server lists.
+    ai_service: Entity<SelectState<SearchableVec<String>>>,
+    ai_model: Entity<SelectState<SearchableVec<String>>>,
+    ai_models: Vec<String>,
     // What went to the model server, and the request opened.
     sent: Vec<sm_core::ai::Sent>,
     sent_open: Option<usize>,
@@ -220,27 +225,66 @@ impl SettingsDialog {
         }
         let key_hint = match vault.get(sm_engine::AI_SECRET) {
             Some(_) => t!("settings.ai.key_saved"),
-            None => t!("settings.ai.key_hint"),
+            None => t!("settings.ai.key_paste"),
         };
         let ai = [
-            (settings.ai.endpoint.clone(), "http://localhost:11434/v1".to_string()),
-            (settings.ai.model.clone(), "llama3.2".to_string()),
+            (settings.ai.endpoint.clone(), "https://ai.example.com/v1".to_string()),
+            (settings.ai.model.clone(), t!("settings.ai.model_hint")),
             (String::new(), key_hint),
         ]
         .map(|(value, hint)| cx.new(|cx| InputState::new(window, cx).default_value(value).placeholder(hint)));
         ai[2].update(cx, |input, cx| input.set_masked(true, window, cx));
         for (at, input) in ai.iter().enumerate() {
-            _watch.push(cx.subscribe(input, move |this: &mut Self, input, event: &InputEvent, cx| {
-                let InputEvent::Change = event else { return };
-                let typed = input.read(cx).value().trim().to_string();
-                match at {
-                    0 => this.draft.ai.endpoint = typed,
-                    1 => this.draft.ai.model = typed,
-                    _ => this.ai_key = Some(typed),
-                }
-                cx.notify();
-            }));
+            _watch.push(cx.subscribe_in(
+                input,
+                window,
+                move |this: &mut Self, input, event: &InputEvent, window, cx| {
+                    if at != 1 && matches!(event, InputEvent::Blur | InputEvent::PressEnter { .. }) {
+                        this.ask_models(window, cx);
+                    }
+                    let InputEvent::Change = event else { return };
+                    let typed = input.read(cx).value().trim().to_string();
+                    match at {
+                        0 => this.draft.ai.endpoint = typed,
+                        1 => this.draft.ai.model = typed,
+                        _ => this.ai_key = Some(typed),
+                    }
+                    cx.notify();
+                },
+            ));
         }
+        let names = SERVICES.iter().map(|service| service.name.to_string()).chain([t!("settings.ai.other")]);
+        let chosen = service_of(&settings.ai.endpoint).unwrap_or(SERVICES.len());
+        let ai_service = cx.new(|cx| {
+            SelectState::new(SearchableVec::new(names.collect::<Vec<_>>()), Some(IndexPath::new(chosen)), window, cx)
+        });
+        _watch.push(cx.subscribe_in(
+            &ai_service,
+            window,
+            |this: &mut Self, _, event: &SelectEvent<SearchableVec<String>>, window, cx| {
+                let SelectEvent::Confirm(Some(name)) = event else { return };
+                let service = SERVICES.iter().find(|service| service.name == *name);
+                this.draft.ai.endpoint = service.map_or("", |service| service.endpoint).to_string();
+                this.draft.ai.model.clear();
+                for (input, value) in [(&this.ai[0], this.draft.ai.endpoint.clone()), (&this.ai[1], String::new())] {
+                    input.update(cx, |input, cx| input.set_value(value, window, cx));
+                }
+                this.ai_models.clear();
+                this.ask_models(window, cx);
+            },
+        ));
+        let ai_model = cx.new(|cx| SelectState::new(SearchableVec::new(Vec::new()), None, window, cx).searchable(true));
+        _watch.push(cx.subscribe_in(
+            &ai_model,
+            window,
+            |this: &mut Self, _, event: &SelectEvent<SearchableVec<String>>, window, cx| {
+                let SelectEvent::Confirm(Some(model)) = event else { return };
+                this.ai[1].update(cx, |input, cx| input.set_value(model.clone(), window, cx));
+                this.draft.ai.model = model.clone();
+                cx.notify();
+            },
+        ));
+        cx.defer_in(window, |this, window, cx| this.ask_models(window, cx));
         let draft = settings.clone();
         Self {
             mail,
@@ -257,10 +301,40 @@ impl SettingsDialog {
             ldap_password: None,
             ai,
             ai_key: None,
+            ai_service,
+            ai_model,
+            ai_models: Vec::new(),
             sent,
             sent_open: None,
             _watch,
         }
+    }
+
+    // Fills the model list from the server; only once AI is on, as it sends the key.
+    fn ask_models(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        let endpoint = self.draft.ai.endpoint.clone();
+        if !self.draft.ai.enabled || !sm_core::ai::allowed(&endpoint) {
+            return;
+        }
+        let (asked, typed) = (endpoint.clone(), self.ai_key.clone());
+        let Ok(task) = self.mail.update(cx, |mail, _| mail.engine.ai_models(asked, typed)) else { return };
+        cx.spawn_in(window, async move |this, cx| {
+            let models = task.await.unwrap_or_default();
+            this.update_in(cx, |this, window, cx| {
+                if this.draft.ai.endpoint != endpoint {
+                    return;
+                }
+                let chosen = models.iter().position(|model| *model == this.draft.ai.model).map(IndexPath::new);
+                this.ai_model.update(cx, |select, cx| {
+                    select.set_items(SearchableVec::new(models.clone()), window, cx);
+                    select.set_selected_index(chosen, window, cx);
+                });
+                this.ai_models = models;
+                cx.notify();
+            })
+            .ok();
+        })
+        .detach();
     }
 
     fn apply(&mut self, window: &mut Window, cx: &mut Context<Self>) {
@@ -503,20 +577,44 @@ impl SettingsDialog {
         let muted = cx.theme().muted_foreground;
         let hint = |key: &str| div().text_xs().text_color(muted).whitespace_normal().child(tr(key));
         let on = Checkbox::new("ai-on").label(t!("settings.ai.on")).checked(self.draft.ai.enabled).on_click(
-            cx.listener(|this, on: &bool, _, cx| {
+            cx.listener(|this, on: &bool, window, cx| {
                 this.draft.ai.enabled = *on;
+                this.ask_models(window, cx);
                 cx.notify();
             }),
         );
-        let labels = ["settings.ai.server", "settings.ai.model", "settings.ai.key"];
-        let fields = self.ai.iter().zip(labels).map(|(input, label)| {
-            h_flex().gap_2().child(div().w(px(110.)).text_sm().child(tr(label))).child(Input::new(input).small())
-        });
-        let refused = !sm_core::ai::allowed(&self.draft.ai.endpoint);
-        let server =
-            v_flex().gap_1().child(on).child(hint("settings.ai.hint")).children(fields).when(refused, |group| {
-                group.child(div().text_xs().text_color(cx.theme().danger).child(t!("settings.ai.not_allowed")))
-            });
+        let row = |label: &str, field: AnyElement| {
+            h_flex().gap_2().child(div().flex_none().w(px(110.)).text_sm().child(tr(label))).child(field)
+        };
+        let chosen = self.ai_service.read(cx).selected_index(cx).map(|at| at.row);
+        let service = chosen.and_then(|at| SERVICES.get(at));
+        let model = match self.ai_models.is_empty() {
+            true => Input::new(&self.ai[1]).small().into_any_element(),
+            false => Select::new(&self.ai_model)
+                .w(px(260.))
+                .placeholder(t!("settings.ai.model_choose"))
+                .search_placeholder(t!("settings.ai.model_find"))
+                .into_any_element(),
+        };
+        let endpoint = self.draft.ai.endpoint.trim();
+        let refused = !endpoint.is_empty() && !sm_core::ai::allowed(endpoint);
+        let server = v_flex()
+            .gap_1()
+            .child(on)
+            .child(hint("settings.ai.hint"))
+            .child(row("settings.ai.service", Select::new(&self.ai_service).w(px(260.)).into_any_element()))
+            .when(service.is_none(), |group| {
+                group.child(row("settings.ai.server", Input::new(&self.ai[0]).small().into_any_element())).when(
+                    refused,
+                    |group| {
+                        group.child(div().text_xs().text_color(cx.theme().danger).child(t!("settings.ai.not_allowed")))
+                    },
+                )
+            })
+            .when(service.is_none_or(|service| service.key), |group| {
+                group.child(row("settings.ai.key", Input::new(&self.ai[2]).small().into_any_element()))
+            })
+            .child(row("settings.ai.model", model));
         let review = Checkbox::new("ai-review").label(t!("settings.ai.review")).checked(self.draft.ai.review).on_click(
             cx.listener(|this, on: &bool, _, cx| {
                 this.draft.ai.review = *on;

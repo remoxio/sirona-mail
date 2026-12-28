@@ -3687,15 +3687,11 @@
   },
   "settings.ai.hint": {
     "description": "Under the switch",
-    "message": "Off until turned on. Text goes only to the server below, which speaks the OpenAI API: Ollama, LM Studio, llama.cpp, OpenAI, OpenRouter and others. With a server on this computer nothing leaves it."
+    "message": "Off until turned on. Choose your AI service and paste the API key from your account there; its models are then listed. Text goes only to that service. With Ollama or LM Studio on this computer nothing leaves it."
   },
   "settings.ai.key": {
     "description": "Field label",
     "message": "API key"
-  },
-  "settings.ai.key_hint": {
-    "description": "Placeholder",
-    "message": "Not needed for a server on this computer"
   },
   "settings.ai.key_saved": {
     "description": "Placeholder when a key is kept",
@@ -4604,5 +4600,29 @@
   "calendar.month.next": {
     "description": "Mini calendar: arrow to the month after",
     "message": "Next month"
+  },
+  "settings.ai.key_paste": {
+    "description": "Placeholder",
+    "message": "Paste the key from the service's website"
+  },
+  "settings.ai.model_choose": {
+    "description": "Placeholder of the model list",
+    "message": "Choose a model"
+  },
+  "settings.ai.model_find": {
+    "description": "Search field in the model list",
+    "message": "Find a model"
+  },
+  "settings.ai.model_hint": {
+    "description": "Placeholder when the server lists no models",
+    "message": "The model's name"
+  },
+  "settings.ai.other": {
+    "description": "Last choice in the service list",
+    "message": "Other server…"
+  },
+  "settings.ai.service": {
+    "description": "Field label: the AI service",
+    "message": "Service"
   }
 }

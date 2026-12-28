@@ -29,6 +29,47 @@ impl AiSettings {
     }
 }
 
+// Services people know by name; any other OpenAI-compatible server is typed in.
+pub struct Service {
+    pub name: &'static str,
+    pub endpoint: &'static str,
+    pub key: bool,
+}
+
+pub const SERVICES: [Service; 9] = [
+    Service { name: "Ollama", endpoint: "http://localhost:11434/v1", key: false },
+    Service { name: "LM Studio", endpoint: "http://localhost:1234/v1", key: false },
+    Service { name: "OpenAI (ChatGPT)", endpoint: "https://api.openai.com/v1", key: true },
+    Service { name: "Anthropic (Claude)", endpoint: "https://api.anthropic.com/v1", key: true },
+    Service { name: "Google (Gemini)", endpoint: "https://generativelanguage.googleapis.com/v1beta/openai", key: true },
+    Service { name: "Mistral", endpoint: "https://api.mistral.ai/v1", key: true },
+    Service { name: "OpenRouter", endpoint: "https://openrouter.ai/api/v1", key: true },
+    Service { name: "Groq", endpoint: "https://api.groq.com/openai/v1", key: true },
+    Service { name: "DeepSeek", endpoint: "https://api.deepseek.com/v1", key: true },
+];
+
+// None: a server of the user's own.
+pub fn service_of(endpoint: &str) -> Option<usize> {
+    let endpoint = endpoint.trim().trim_end_matches('/').to_ascii_lowercase();
+    SERVICES.iter().position(|service| service.endpoint == endpoint)
+}
+
+// The chat models of a `GET /models` answer, sorted.
+pub fn models(json: &str) -> Vec<String> {
+    const NOT_CHAT: [&str; 9] =
+        ["embed", "whisper", "tts", "dall-e", "moderation", "image", "audio", "realtime", "transcribe"];
+    let value: serde_json::Value = serde_json::from_str(json).unwrap_or_default();
+    let ids = value["data"].as_array().into_iter().flatten().chain(value["models"].as_array().into_iter().flatten());
+    let ids = ids.filter_map(|model| model["id"].as_str().or(model["name"].as_str()));
+    let mut models: Vec<String> = ids
+        .map(|id| id.strip_prefix("models/").unwrap_or(id).to_string())
+        .filter(|id| !NOT_CHAT.iter().any(|word| id.to_ascii_lowercase().contains(word)))
+        .collect();
+    models.sort();
+    models.dedup();
+    models
+}
+
 // https anywhere; plain http only to this computer.
 pub fn allowed(endpoint: &str) -> bool {
     let endpoint = endpoint.trim().to_ascii_lowercase();
@@ -208,6 +249,16 @@ impl Log {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn knows_services_and_lists_chat_models() {
+        assert_eq!(service_of("https://api.openai.com/v1/"), Some(2));
+        assert_eq!(service_of("https://my.server/v1"), None);
+        assert!(SERVICES.iter().all(|service| allowed(service.endpoint)));
+        let listed = r#"{"data":[{"id":"gpt-b"},{"id":"text-embedding-3"},{"id":"models/gemini-x"},{"id":"gpt-a"}]}"#;
+        assert_eq!(models(listed), ["gemini-x", "gpt-a", "gpt-b"]);
+        assert!(models("not json").is_empty());
+    }
 
     #[test]
     fn plain_http_only_to_this_computer() {

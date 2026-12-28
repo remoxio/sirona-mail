@@ -4,6 +4,21 @@ use std::time::Duration;
 // Local models on a laptop can take minutes for a long mail.
 const WAIT: Duration = Duration::from_secs(300);
 
+// The server's chat models; empty when it can't be asked.
+pub async fn models(endpoint: &str, key: Option<String>) -> Vec<String> {
+    if !sm_core::ai::allowed(endpoint) {
+        return Vec::new();
+    }
+    let Ok(client) = reqwest::Client::builder().timeout(Duration::from_secs(15)).build() else { return Vec::new() };
+    let mut request = client.get(format!("{}/models", endpoint.trim().trim_end_matches('/')));
+    if let Some(key) = key.filter(|key| !key.is_empty()) {
+        // Anthropic lists models only with its own headers.
+        request = request.bearer_auth(&key).header("x-api-key", key).header("anthropic-version", "2023-06-01");
+    }
+    let Ok(answer) = request.send().await else { return Vec::new() };
+    sm_core::ai::models(&answer.text().await.unwrap_or_default())
+}
+
 pub async fn ask(endpoint: &str, key: Option<String>, body: String) -> Result<String, String> {
     if !sm_core::ai::allowed(endpoint) {
         return Err(sm_core::t!("ai.not_allowed"));
