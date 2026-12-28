@@ -138,11 +138,17 @@ impl MailWindow {
                     .underline()
                     .small()
                     .selected_index(shown.iter().position(|at| *at == open).unwrap_or(0))
-                    .children(names.map(|name| Tab::new().label(name)))
-                    .on_click(cx.listener(move |this, at: &usize, _, cx| {
-                        this.ribbon_tab = shown[*at];
-                        this.ribbon_peek = this.settings.ribbon_collapsed;
-                        cx.notify();
+                    .children(names.zip(shown.iter().copied()).map(|(name, at)| {
+                        // As Office's: a click shows or hides a collapsed ribbon over the window, a double click pins or collapses it.
+                        Tab::new().label(name).on_click(cx.listener(move |this, event: &ClickEvent, window, cx| {
+                            if event.click_count() > 1 {
+                                return this.run(Command::CollapseRibbon, window, cx);
+                            }
+                            let again = this.ribbon_peek && this.ribbon_tab == at;
+                            this.ribbon_tab = at;
+                            this.ribbon_peek = this.settings.ribbon_collapsed && !again;
+                            cx.notify();
+                        }))
                     }));
                 let collapsed = self.settings.ribbon_collapsed;
                 let head = h_flex()
@@ -202,17 +208,6 @@ impl MailWindow {
                         false => row.child(h_flex().gap_0p5().children(group.items)),
                     };
                 }
-                // Collapses the ribbon, or keeps the peeked one shown.
-                let (icon, tip) = match self.ribbon_peek {
-                    true => (IconName::Pin, sm_core::t!("ribbon.pin")),
-                    false => (IconName::ChevronUp, commands::label(Command::CollapseRibbon)),
-                };
-                let fold = Button::new("ribbon-fold")
-                    .ghost()
-                    .xsmall()
-                    .icon(icon)
-                    .tooltip_with_action(tip, &menus::Run(Command::CollapseRibbon), None)
-                    .on_click(cx.listener(|this, _, window, cx| this.run(Command::CollapseRibbon, window, cx)));
                 // A card on the bar, as Outlook's.
                 let card = h_flex()
                     .px_2()
@@ -223,8 +218,7 @@ impl MailWindow {
                     .border_1()
                     .border_color(border)
                     .bg(cx.theme().background)
-                    .child(div().flex().flex_1().min_w_0().overflow_hidden().child(row))
-                    .child(div().flex().items_end().child(fold));
+                    .child(div().flex().flex_1().min_w_0().overflow_hidden().child(row));
                 let row = div().px_2().pt_0p5().pb_1p5().bg(fill).border_b_1().border_color(border).child(card);
                 match self.ribbon_peek {
                     // Over the window's content, as a menu.

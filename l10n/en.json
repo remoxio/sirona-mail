@@ -3285,10 +3285,6 @@
     "description": "Hint under the account list; key is Ctrl+ or ⌘",
     "message": "{key}1…9 switch · {key}0 opens"
   },
-  "rail.unread": {
-    "description": "Under the account's name; count already shortened as 8.8k",
-    "message": "{count} unread"
-  },
   "rail.wide": {
     "description": "Tooltip",
     "message": "Show names beside the icons"
@@ -3436,10 +3432,6 @@
   "ribbon.options": {
     "description": "A ribbon tab or a group's caption under its buttons",
     "message": "Options"
-  },
-  "ribbon.pin": {
-    "description": "Button on a collapsed ribbon shown for a moment: keeps it open.",
-    "message": "Always show the ribbon"
   },
   "ribbon.reading": {
     "description": "A ribbon tab or a group's caption under its buttons",

@@ -146,7 +146,6 @@ impl MailWindow {
         let index = self.selected.0;
         let Some(account) = self.accounts.get(index) else { return div() };
         let open = self.switcher.is_some();
-        let unread = self.unread_of(index);
         let card = div()
             .id("account-card")
             .rounded(px(8.))
@@ -175,15 +174,14 @@ impl MailWindow {
                 .p_2()
                 .child(Self::account_tile(account, px(32.)))
                 .child(
-                    v_flex()
+                    div()
                         .flex_1()
                         .min_w_0()
-                        .child(div().text_sm().font_semibold().text_color(ink).truncate().child(account.name.clone()))
-                        .when(unread > 0, |name| {
-                            name.child(
-                                div().text_xs().text_color(muted).child(t!("rail.unread", count = compact(unread))),
-                            )
-                        }),
+                        .text_sm()
+                        .font_semibold()
+                        .text_color(ink)
+                        .truncate()
+                        .child(account.name.clone()),
                 ),
             false => card
                 .w(px(60.))

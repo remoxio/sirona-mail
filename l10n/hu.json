@@ -2471,9 +2471,6 @@
   "rail.switcher_keys": {
     "message": "{key}1…9 váltás · {key}0 megnyitás"
   },
-  "rail.unread": {
-    "message": "{count} olvasatlan"
-  },
   "rail.wide": {
     "message": "Nevek mutatása az ikonok mellett"
   },
@@ -2584,9 +2581,6 @@
   },
   "ribbon.options": {
     "message": "Beállítások"
-  },
-  "ribbon.pin": {
-    "message": "Menüszalag rögzítése"
   },
   "ribbon.reading": {
     "message": "Olvasás"
