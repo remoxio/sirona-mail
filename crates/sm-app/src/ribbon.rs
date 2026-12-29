@@ -24,7 +24,7 @@ impl Look {
                 .small()
                 .when(icons, |button| button.icon(icon.into()))
                 .when(labels, |button| button.label(label)),
-            Look::Large => button.stacked(px(24.)).icon(icon.into()).label(label).h(px(56.)).min_w(px(48.)).px_1p5(),
+            Look::Large => button.stacked(px(24.)).icon(icon.into()).label(label).h(px(62.)).min_w(px(48.)).px_1p5(),
             Look::Simple => button.tool_button().small().icon(icon.into()).label(label),
         }
     }

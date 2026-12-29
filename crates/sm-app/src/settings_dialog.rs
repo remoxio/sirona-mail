@@ -466,7 +466,7 @@ impl SettingsDialog {
                         cx.notify();
                     })),
             )
-            .child(NumberInput::new(&self.seconds).small().w(px(96.)).disabled(!self.draft.mark_read))
+            .child(NumberInput::new(&self.seconds).small().flex_none().w(px(96.)).disabled(!self.draft.mark_read))
             .child(t!("settings.mark_read.seconds"));
         let pictures = Checkbox::new("show-pictures")
             .label(t!("settings.pictures.always"))
@@ -498,7 +498,7 @@ impl SettingsDialog {
                         cx.notify();
                     })),
             )
-            .child(NumberInput::new(&self.days).small().w(px(96.)).disabled(self.draft.empty_after == 0))
+            .child(NumberInput::new(&self.days).small().flex_none().w(px(96.)).disabled(self.draft.empty_after == 0))
             .child(t!("settings.empty.days"));
         let empty = v_flex()
             .gap_2()
