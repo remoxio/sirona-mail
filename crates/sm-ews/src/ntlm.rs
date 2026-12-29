@@ -3,6 +3,7 @@
 use hmac::{Hmac, KeyInit, Mac};
 use md4::{Digest, Md4};
 use md5::Md5;
+use sha2::{Sha256, Sha384, Sha512};
 
 const SIGNATURE: &[u8] = b"NTLMSSP\0";
 // Unicode, OEM, target, NTLM, always sign, extended session security, target info, 128 and 56 bit.
@@ -46,6 +47,54 @@ fn ntowf(username: &str, password: &str) -> [u8; 16] {
     hmac_md5(&hash, &[&utf16(&user.to_uppercase()), &utf16(domain)])
 }
 
+// A DER value's content and what follows it.
+fn tlv(data: &[u8]) -> Option<(&[u8], &[u8])> {
+    let first = *data.get(1)? as usize;
+    let (length, start) = match first {
+        0..0x80 => (first, 2),
+        _ => {
+            let bytes = first & 0x7f;
+            (data.get(2..2 + bytes)?.iter().fold(0, |length, byte| length << 8 | *byte as usize), 2 + bytes)
+        }
+    };
+    Some((data.get(start..start + length)?, data.get(start + length..)?))
+}
+
+// RFC 5929's tls-server-end-point: the certificate hashed as it is signed, at least with SHA-256.
+fn end_point(certificate: &[u8]) -> Vec<u8> {
+    const SHA384_RSA: &[u8] = &[0x2a, 0x86, 0x48, 0x86, 0xf7, 0x0d, 1, 1, 12];
+    const SHA512_RSA: &[u8] = &[0x2a, 0x86, 0x48, 0x86, 0xf7, 0x0d, 1, 1, 13];
+    const SHA384_ECDSA: &[u8] = &[0x2a, 0x86, 0x48, 0xce, 0x3d, 4, 3, 3];
+    const SHA512_ECDSA: &[u8] = &[0x2a, 0x86, 0x48, 0xce, 0x3d, 4, 3, 4];
+    let signed_with = || {
+        let (_, after_tbs) = tlv(tlv(certificate)?.0)?;
+        Some(tlv(tlv(after_tbs)?.0)?.0)
+    };
+    match signed_with() {
+        Some(SHA384_RSA | SHA384_ECDSA) => Sha384::digest(certificate).to_vec(),
+        Some(SHA512_RSA | SHA512_ECDSA) => Sha512::digest(certificate).to_vec(),
+        _ => Sha256::digest(certificate).to_vec(),
+    }
+}
+
+// The target info with the TLS channel's binding before its end, as Extended Protection asks.
+fn bound(info: &[u8], certificate: &[u8]) -> Vec<u8> {
+    let data = [b"tls-server-end-point:".as_slice(), &end_point(certificate)].concat();
+    // gss_channel_bindings_struct without addresses.
+    let hash = Md5::digest([&[0; 16][..], &(data.len() as u32).to_le_bytes(), &data].concat());
+    let mut pairs = Vec::new();
+    let mut rest = info;
+    while let [a, b, c, d, tail @ ..] = rest {
+        let (id, length) = (u16::from_le_bytes([*a, *b]), u16::from_le_bytes([*c, *d]) as usize);
+        if id == 0 || tail.len() < length {
+            break;
+        }
+        pairs.extend(&rest[..4 + length]);
+        rest = &tail[length..];
+    }
+    [pairs, vec![0x0a, 0, 16, 0], hash.to_vec(), vec![0; 4]].concat()
+}
+
 // The NTLMv2 answer: its proof, then what it proves.
 fn answer(key: &[u8; 16], challenge: &[u8; 8], client: &[u8; 8], time: u64, info: &[u8]) -> Vec<u8> {
     let blob = [&[1, 1, 0, 0, 0, 0, 0, 0][..], &time.to_le_bytes(), client, &[0; 4], info, &[0; 4]].concat();
@@ -58,8 +107,16 @@ pub fn now() -> u64 {
     (since.as_nanos() / 100) as u64 + 116_444_736_000_000_000
 }
 
-pub fn authenticate(username: &str, password: &str, server: &[u8], client: [u8; 8], time: u64) -> Option<Vec<u8>> {
+pub fn authenticate(
+    username: &str,
+    password: &str,
+    server: &[u8],
+    client: [u8; 8],
+    time: u64,
+    certificate: Option<&[u8]>,
+) -> Option<Vec<u8>> {
     let (challenge, info) = challenge(server)?;
+    let info = certificate.map_or(info.clone(), |certificate| bound(&info, certificate));
     let key = ntowf(username, password);
     let nt = answer(&key, &challenge, &client, time, &info);
     let lm = [&hmac_md5(&key, &[&challenge, &client])[..], &client].concat();
@@ -106,8 +163,22 @@ mod tests {
         server.extend([0; 8]);
         server.extend(info);
         assert_eq!(challenge(&server), Some(([7; 8], info.to_vec())));
-        let message = authenticate("ada@example.com", "secret", &server, [1; 8], 0).unwrap();
+        let message = authenticate("ada@example.com", "secret", &server, [1; 8], 0, None).unwrap();
         let user_at = u32::from_le_bytes(message[40..44].try_into().unwrap()) as usize;
         assert_eq!(&message[user_at..user_at + 30], utf16("ada@example.com"));
+    }
+
+    #[test]
+    fn binds_to_the_certificate_before_the_info_ends() {
+        let info = b"\x02\x00\x02\x00D\x00\x00\x00\x00\x00";
+        let with = bound(info, b"not DER");
+        assert_eq!(&with[..6], &info[..6]);
+        assert_eq!(&with[6..10], [0x0a, 0, 16, 0]);
+        assert_eq!(&with[26..], [0; 4]);
+        // SEQUENCE { SEQUENCE {}, SEQUENCE { sha384WithRSA } }
+        let mut certificate = vec![0x30, 15, 0x30, 0, 0x30, 11, 0x06, 9];
+        certificate.extend([0x2a, 0x86, 0x48, 0x86, 0xf7, 0x0d, 1, 1, 12]);
+        assert_eq!(end_point(&certificate).len(), 48);
+        assert_eq!(end_point(b"x").len(), 32);
     }
 }

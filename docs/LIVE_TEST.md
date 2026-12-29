@@ -65,7 +65,14 @@ forest (`Install-ADDSForest`), Mailbox role from the ISO with its prerequisites
   `Enable-ExchangeCertificate`); its PEM is what `SSL_CERT_FILE` names.
 - IMAP4 started and set to start with Windows; `Set-ImapSettings -LoginType PlainTextLogin`.
 
-EWS stays as Exchange sets it up: Basic off, so the test signs in by NTLM.
+EWS stays as Exchange sets it up: Basic off, so the test signs in by NTLM;
+`Set-WebServicesVirtualDirectory -ExtendedProtectionTokenChecking Require`
+makes it check the TLS channel binding too.
+
+The test first asks Autodiscover for the user's address, so the certificate
+also names `autodiscover.<mail domain>` and the server's FQDN, and those
+resolve to the server: an `/etc/hosts` line, or a private one for the run:
+`unshare --user --map-root-user --mount sh -c 'mount --bind hosts /etc/hosts && cargo test …'`.
 
 ```sh
 SSL_CERT_FILE=exchange.pem SIRONA_LIVE_SERVER=exchange SIRONA_LIVE_HOST=<ip> \

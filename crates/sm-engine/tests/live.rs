@@ -2,7 +2,7 @@
 //   SIRONA_LIVE_HOST=localhost SIRONA_LIVE_USER=a@x SIRONA_LIVE_PASS=… SIRONA_LIVE_PEER=b@x SIRONA_LIVE_PEER_PASS=… \
 //   SSL_CERT_FILE=ca.pem cargo test -p sm-engine --test live -- --ignored --nocapture
 // Ports as grommunio's test setup publishes them, unless SIRONA_LIVE_<IMAP|SMTP|HTTPS>_PORT say otherwise.
-// SIRONA_LIVE_SERVER=exchange: Microsoft's Exchange, no DAV; SMTP on 587 is STARTTLS.
+// SIRONA_LIVE_SERVER=exchange: Microsoft's Exchange, no DAV; SMTP on 587 is STARTTLS; Autodiscover from the user's domain.
 use std::time::Duration;
 
 use sm_core::*;
@@ -196,7 +196,14 @@ async fn mail<B: MailBackend>(report: &mut Report, kind: &str, backend: &mut B, 
     }
     report.note(&step("empty folder"), backend.change_folder(&FolderChange::Empty { id: made.clone() }).await);
     report.note(&step("delete folder"), backend.change_folder(&FolderChange::Delete { id: made }).await);
-    report.note(&step("rules"), backend.rules().await.map(|rules| rules.map(|rules| rules.len())));
+    match report.note(&step("rules"), backend.rules().await) {
+        // Not to Deleted Items, which Exchange reads back as a delete.
+        Some(Some(_)) => {
+            let sent = find(&folders, FolderRole::Sent).map(|folder| folder.id.clone()).unwrap_or_default();
+            rules(report, kind, backend, sent).await
+        }
+        _ => println!("SKIP {kind} rules: the app runs its own"),
+    }
     match backend.auto_reply().await {
         Err(error) if kind == "IMAP" => println!("SKIP {kind} auto reply: {error}"),
         read => {
@@ -212,6 +219,50 @@ async fn mail<B: MailBackend>(report: &mut Report, kind: &str, backend: &mut B, 
             report.note(&step("auto reply off"), backend.set_auto_reply(&AutoReply::default()).await.map(drop));
         }
     }
+}
+
+// Two rules made, one changed, their order swapped, both deleted.
+async fn rules<B: MailBackend>(report: &mut Report, kind: &str, backend: &mut B, folder: String) {
+    let step = |name: &str| format!("{kind} {name}");
+    let name = format!("Live {}", stamp());
+    let first = Rule { name: format!("{name} one"), subject: "live-rule".into(), read: true, ..Rule::default() };
+    let second =
+        Rule { name: format!("{name} two"), from: "nobody@example.com".into(), delete: true, ..Rule::default() };
+    report.note(&step("create rule"), backend.save_rule(None, &first).await);
+    report.note(&step("create second rule"), backend.save_rule(None, &second).await);
+    let mine = |rules: Vec<Rule>| rules.into_iter().filter(|rule| rule.name.starts_with(&name)).collect::<Vec<_>>();
+    let listed = mine(backend.rules().await.ok().flatten().unwrap_or_default());
+    let shown = |rules: &[Rule]| {
+        format!("{:?}", rules.iter().map(|rule| (&rule.name, rule.on, rule.locked)).collect::<Vec<_>>())
+    };
+    report.check(
+        &step("rules read back"),
+        listed.len() == 2
+            && listed[0].name == first.name
+            && listed[0].subject == "live-rule"
+            && listed[0].read
+            && listed[0].on
+            && listed[1].delete
+            && !listed[1].locked,
+        shown(&listed),
+    );
+    let [one, two] = &listed[..] else { return };
+    let changed = Rule { subject: "live-rule changed".into(), read: false, move_to: folder.clone(), ..one.clone() };
+    report.note(&step("change rule"), backend.save_rule(Some(one), &changed).await);
+    let listed = mine(backend.rules().await.ok().flatten().unwrap_or_default());
+    report.check(
+        &step("rule change read back"),
+        listed.first().is_some_and(|rule| rule.subject == "live-rule changed" && !rule.read && rule.move_to == folder),
+        format!("{:?}", listed.first()),
+    );
+    report.note(&step("swap rules"), backend.swap_rules(one, two).await);
+    let listed = mine(backend.rules().await.ok().flatten().unwrap_or_default());
+    report.check(&step("rules swapped"), listed.first().is_some_and(|rule| rule.name == second.name), shown(&listed));
+    for rule in &listed {
+        report.note(&step("delete rule"), backend.delete_rule(rule).await);
+    }
+    let left = mine(backend.rules().await.ok().flatten().unwrap_or_default());
+    report.check(&step("rules deleted"), left.is_empty(), shown(&left));
 }
 
 async fn calendar<B: CalendarBackend>(report: &mut Report, kind: &str, backend: &mut B, me: &str, peer: &str) {
@@ -493,6 +544,20 @@ fn every_function_against_a_live_server() {
             MailBackend::set_secret(&mut backend, pass.to_string());
             backend
         };
+        if live.exchange {
+            // As adding the account finds the server: Autodiscover, then a sign-in where it points.
+            let found = sm_engine::find(&live.user).await.map(|(found, _)| found);
+            let url = match &found {
+                Some(sm_engine::Found::Exchange(url)) => Some(url.clone()),
+                _ => None,
+            };
+            report.check("Autodiscover", url.is_some(), format!("{found:?}"));
+            if let Some(url) = url {
+                let mut found = EwsBackend::new(EwsSettings { url, username: live.user.clone(), mailbox: None });
+                MailBackend::set_secret(&mut found, live.pass.clone());
+                report.note("Autodiscover sign-in", found.folders().await.map(|folders| folders.len()));
+            }
+        }
         let mut backend = ews(&live.user, &live.pass);
         mail(&mut report, "EWS", &mut backend, &live.user).await;
         calendar(&mut report, "EWS", &mut backend, &live.user, &live.peer).await;

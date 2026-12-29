@@ -8047,6 +8047,7 @@ dependencies = [
  "reqwest",
  "roxmltree 0.21.2",
  "serde",
+ "sha2 0.11.2",
  "sm-core",
  "sm-smtp",
  "tokio",

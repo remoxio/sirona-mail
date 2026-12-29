@@ -9,13 +9,14 @@ use base64::Engine;
 use base64::engine::general_purpose::STANDARD;
 use chrono::{DateTime, Datelike, Local, NaiveDate, TimeZone, Utc};
 use reqwest::header::{AUTHORIZATION, CONTENT_TYPE, WWW_AUTHENTICATE};
+use reqwest::tls::TlsInfo;
 use reqwest::{Client, Response, StatusCode, Url};
 use roxmltree::{Document, Node};
 use serde::{Deserialize, Serialize};
 use sm_core::{
     Attendee, AutoReply, Busy, Calendar, CalendarBackend, CalendarEvent, Contact, ContactBackend, Error, Folder,
     FolderChange, FolderRole, MailBackend, Mailbox, MessageBody, MessageSummary, NewAttachment, Note, Outgoing, Repeat,
-    Reply, Respond, Result, ShowAs, Task, TaskList, changed_elsewhere, meeting_link, mime, other, search, timed,
+    Reply, Respond, Result, Rule, ShowAs, Task, TaskList, changed_elsewhere, meeting_link, mime, other, search, timed,
 };
 
 const NTLM: &str = "the server wants a sign-in other than Basic or NTLM, which Sirona Mail doesn't speak";
@@ -565,7 +566,11 @@ fn recurrence(event: &CalendarEvent) -> Option<String> {
         "November",
         "December",
     ];
-    let day = Local.timestamp_opt(event.start, 0).earliest()?.date_naive();
+    // Read in the item's zone, UTC as none is sent; an all-day event is written on its local date.
+    let day = match event.all_day {
+        true => Local.timestamp_opt(event.start, 0).earliest()?.date_naive(),
+        false => DateTime::from_timestamp(event.start, 0)?.date_naive(),
+    };
     let every = event.every.max(1);
     let weekly = |days: &str| {
         format!(
@@ -765,7 +770,7 @@ impl EwsBackend {
     }
 
     pub fn new(settings: EwsSettings) -> Self {
-        let client = Client::builder().timeout(Duration::from_secs(60)).build().unwrap_or_default();
+        let client = Client::builder().timeout(Duration::from_secs(60)).tls_info(true).build().unwrap_or_default();
         Self { settings, client, secret: None, roles: HashMap::new(), ntlm: Default::default() }
     }
 
@@ -812,9 +817,13 @@ impl EwsBackend {
                 .into_iter()
                 .find_map(|offer| STANDARD.decode(offer.strip_prefix("NTLM ")?.trim()).ok())
                 .ok_or_else(|| Error::Auth(Some(NTLM.into())))?;
+            // Bound to the TLS channel, for Extended Protection.
+            let certificate =
+                asked.extensions().get::<TlsInfo>().and_then(|tls| tls.peer_certificate()).map(<[u8]>::to_vec);
             let _ = asked.bytes().await;
             let client = getrandom::u64().map_err(other)?.to_le_bytes();
-            let answer = ntlm::authenticate(&self.settings.username, secret, &challenge, client, ntlm::now())
+            let (user, time) = (&self.settings.username, ntlm::now());
+            let answer = ntlm::authenticate(user, secret, &challenge, client, time, certificate.as_deref())
                 .ok_or_else(|| Error::Auth(Some(NTLM.into())))?;
             let answer = format!("NTLM {}", STANDARD.encode(answer));
             response = Some(timed(|| format!("ews {operation}"), post(answer)?.send()).await.map_err(failed)?);
@@ -949,6 +958,25 @@ impl EwsBackend {
             true => Ok(format!("<t:Mailbox><t:Address>{}</t:Address></t:Mailbox>", escape(address))),
             false => Err(other(sm_core::t!("auto_reply.exchange.address"))),
         }
+    }
+
+    // A shared mailbox's rules by its address; one's own without.
+    fn rules_of(&self) -> String {
+        let address = self.settings.mailbox.as_deref().map(escape);
+        address.map(|address| format!("<m:MailboxSmtpAddress>{address}</m:MailboxSmtpAddress>")).unwrap_or_default()
+    }
+
+    async fn inbox_rules(&self) -> Result<String> {
+        self.call("GetInboxRules", &format!("<m:GetInboxRules>{}</m:GetInboxRules>", self.rules_of())).await
+    }
+
+    // Outlook's client-only rules are kept: with them the server refuses, rather than lose them.
+    async fn update_rules(&self, operations: &str) -> Result<()> {
+        let body = format!(
+            "<m:UpdateInboxRules>{}<m:RemoveOutlookRuleBlob>false</m:RemoveOutlookRuleBlob><m:Operations>{operations}</m:Operations></m:UpdateInboxRules>",
+            self.rules_of()
+        );
+        self.call("UpdateInboxRules", &body).await.map(drop)
     }
 
     async fn create(&self, attributes: &str, folder: &str, items: &str) -> Result<String> {
@@ -1163,6 +1191,158 @@ impl MailBackend for EwsBackend {
         self.call("SetUserOofSettings", &body).await?;
         Ok(reply.clone())
     }
+
+    async fn rules(&mut self) -> Result<Option<Vec<Rule>>> {
+        let answer = self.inbox_rules().await?;
+        let doc = parse(&answer)?;
+        let mut rules: Vec<Node> = found(&doc, "Rule").collect();
+        rules.sort_by_key(|rule| priority(*rule));
+        Ok(Some(rules.into_iter().map(read_rule).collect()))
+    }
+
+    async fn save_rule(&mut self, before: Option<&Rule>, rule: &Rule) -> Result<()> {
+        if rule.flag {
+            return Err(other("Exchange rules cannot flag mail"));
+        }
+        let answer = self.inbox_rules().await?;
+        let doc = parse(&answer)?;
+        let operation = match before {
+            Some(before) => {
+                let found = found(&doc, "Rule").find(|found| text(*found, "RuleId") == before.id);
+                let found = found.ok_or_else(changed_elsewhere)?;
+                let (on, stop) =
+                    (text(found, "IsEnabled") != "false", path(found, &["Actions", "StopProcessingRules"]));
+                let stop = stop.is_some_and(|stop| stop.text() == Some("true"));
+                let xml = rule_xml(rule, Some(&before.id), priority(found), on, stop);
+                format!("<t:SetRuleOperation>{xml}</t:SetRuleOperation>")
+            }
+            None => {
+                let last = found(&doc, "Rule").map(priority).max().unwrap_or_default();
+                format!(
+                    "<t:CreateRuleOperation>{}</t:CreateRuleOperation>",
+                    rule_xml(rule, None, last + 1, true, false)
+                )
+            }
+        };
+        self.update_rules(&operation).await
+    }
+
+    async fn delete_rule(&mut self, rule: &Rule) -> Result<()> {
+        let id = escape(&rule.id);
+        self.update_rules(&format!("<t:DeleteRuleOperation><t:RuleId>{id}</t:RuleId></t:DeleteRuleOperation>")).await
+    }
+
+    async fn swap_rules(&mut self, first: &Rule, second: &Rule) -> Result<()> {
+        let answer = self.inbox_rules().await?;
+        let doc = parse(&answer)?;
+        let by_id =
+            |id: &str| found(&doc, "Rule").find(|found| text(*found, "RuleId") == id).ok_or_else(changed_elsewhere);
+        let (one, two) = (by_id(&first.id)?, by_id(&second.id)?);
+        let set = |rule: Node, priority: i64| {
+            format!("<t:SetRuleOperation>{}</t:SetRuleOperation>", reprinted(rule, priority))
+        };
+        self.update_rules(&(set(one, priority(two)) + &set(two, priority(one)))).await
+    }
+}
+
+fn priority(rule: Node) -> i64 {
+    text(rule, "Priority").trim().parse().unwrap_or(i64::MAX)
+}
+
+// A rule the editor can't fully show is locked: more strings, conditions, actions or exceptions than it has.
+fn read_rule(rule: Node) -> Rule {
+    let (conditions, actions) = (child(rule, "Conditions"), child(rule, "Actions"));
+    let string = |name: &str| {
+        let found = conditions.and_then(|conditions| path(conditions, &[name, "String"]));
+        found.and_then(|found| found.text()).unwrap_or_default().to_string()
+    };
+    let yes = |part: Option<Node>, name: &str| part.is_some_and(|part| text(part, name) == "true");
+    let more = |part: Option<Node>, shown: &[&str]| {
+        part.is_some_and(|part| {
+            elements(part).any(|found| !shown.contains(&found.tag_name().name()) || elements(found).count() > 1)
+        })
+    };
+    let conditions_shown =
+        ["ContainsRecipientStrings", "ContainsSenderStrings", "ContainsSubjectStrings", "HasAttachments"];
+    let actions_shown = ["Delete", "ForwardToRecipients", "MarkAsRead", "MoveToFolder", "StopProcessingRules"];
+    let folder = actions.and_then(|actions| path(actions, &["MoveToFolder", "FolderId"]));
+    let forward = actions.and_then(|actions| path(actions, &["ForwardToRecipients", "Address"]));
+    Rule {
+        id: text(rule, "RuleId"),
+        name: text(rule, "DisplayName"),
+        from: string("ContainsSenderStrings"),
+        to: string("ContainsRecipientStrings"),
+        subject: string("ContainsSubjectStrings"),
+        attachment: yes(conditions, "HasAttachments"),
+        move_to: folder.and_then(|folder| folder.attribute("Id")).unwrap_or_default().into(),
+        read: yes(actions, "MarkAsRead"),
+        delete: yes(actions, "Delete"),
+        flag: false,
+        forward: forward.map(|address| text(address, "EmailAddress")).unwrap_or_default(),
+        on: text(rule, "IsEnabled") != "false",
+        locked: text(rule, "IsNotSupported") == "true"
+            || more(conditions, &conditions_shown)
+            || more(actions, &actions_shown)
+            || child(rule, "Exceptions").is_some_and(|exceptions| elements(exceptions).next().is_some())
+            || actions.and_then(|actions| child(actions, "MoveToFolder")).is_some_and(|_| folder.is_none()),
+    }
+}
+
+// In the schema's order.
+fn rule_xml(rule: &Rule, id: Option<&str>, priority: i64, on: bool, stop: bool) -> String {
+    let some = |value: &str, written: &dyn Fn(String) -> String| {
+        let value = value.trim();
+        if value.is_empty() { String::new() } else { written(escape(value)) }
+    };
+    let strings =
+        |name: &str, value: &str| some(value, &|value| format!("<t:{name}><t:String>{value}</t:String></t:{name}>"));
+    let yes = |name: &str, on: bool| if on { format!("<t:{name}>true</t:{name}>") } else { String::new() };
+    let conditions = [
+        strings("ContainsRecipientStrings", &rule.to),
+        strings("ContainsSenderStrings", &rule.from),
+        strings("ContainsSubjectStrings", &rule.subject),
+        yes("HasAttachments", rule.attachment),
+    ]
+    .concat();
+    let actions = [
+        yes("Delete", rule.delete),
+        some(&rule.forward, &|address| {
+            format!("<t:ForwardToRecipients><t:Address><t:EmailAddress>{address}</t:EmailAddress></t:Address></t:ForwardToRecipients>")
+        }),
+        yes("MarkAsRead", rule.read),
+        some(&rule.move_to, &|id| format!(r#"<t:MoveToFolder><t:FolderId Id="{id}"/></t:MoveToFolder>"#)),
+        yes("StopProcessingRules", stop),
+    ]
+    .concat();
+    let id = id.map(|id| format!("<t:RuleId>{}</t:RuleId>", escape(id))).unwrap_or_default();
+    let name = escape(Some(rule.name.trim()).filter(|name| !name.is_empty()).unwrap_or("Rule"));
+    let conditions =
+        if conditions.is_empty() { String::new() } else { format!("<t:Conditions>{conditions}</t:Conditions>") };
+    format!(
+        "<t:Rule>{id}<t:DisplayName>{name}</t:DisplayName><t:Priority>{priority}</t:Priority><t:IsEnabled>{on}</t:IsEnabled>{conditions}<t:Actions>{actions}</t:Actions></t:Rule>"
+    )
+}
+
+// A rule as the server has it, all its parts kept, at another priority; its read-only states left out.
+fn reprinted(node: Node, priority: i64) -> String {
+    let name = node.tag_name().name();
+    match name {
+        "Priority" => return format!("<t:Priority>{priority}</t:Priority>"),
+        "IsNotSupported" | "IsInError" => return String::new(),
+        _ => {}
+    }
+    let attributes: String = node
+        .attributes()
+        .map(|attribute| format!(r#" {}="{}""#, attribute.name(), escape(attribute.value())))
+        .collect();
+    let inner: String = node
+        .children()
+        .map(|part| match part.is_element() {
+            true => reprinted(part, priority),
+            false => escape(part.text().unwrap_or_default()),
+        })
+        .collect();
+    format!("<t:{name}{attributes}>{inner}</t:{name}>")
 }
 
 // EWS's out-of-office settings as the app's automatic reply: Known is "my contacts", None "my organisation".
@@ -1858,6 +2038,36 @@ milk &amp; bread
     }
 
     #[test]
+    fn reads_and_writes_inbox_rules() {
+        let rule = Rule {
+            id: "AQ=".into(),
+            name: "Bills & more".into(),
+            from: "bank".into(),
+            subject: "invoice".into(),
+            attachment: true,
+            move_to: "folder-1".into(),
+            read: true,
+            forward: "me@example.com".into(),
+            on: true,
+            ..Rule::default()
+        };
+        let wrap = |xml: String| format!(r#"<r xmlns:t="urn:t">{xml}</r>"#);
+        let written = wrap(rule_xml(&rule, Some("AQ="), 3, true, true));
+        let doc = Document::parse(&written).unwrap();
+        let node = found(&doc, "Rule").next().unwrap();
+        assert_eq!(read_rule(node), rule);
+        assert_eq!(priority(node), 3);
+        let swapped = wrap(reprinted(node, 7));
+        let doc = Document::parse(&swapped).unwrap();
+        let node = found(&doc, "Rule").next().unwrap();
+        assert_eq!((priority(node), read_rule(node)), (7, rule));
+        let more = r#"<Rule><Conditions><ContainsSubjectStrings><String>a</String><String>b</String></ContainsSubjectStrings></Conditions><Actions><MarkAsRead>true</MarkAsRead></Actions></Rule>"#;
+        assert!(read_rule(Document::parse(more).unwrap().root_element()).locked);
+        let category = r#"<Rule><Actions><AssignCategories><String>Red</String></AssignCategories></Actions></Rule>"#;
+        assert!(read_rule(Document::parse(category).unwrap().root_element()).locked);
+    }
+
+    #[test]
     fn writes_the_rule_of_a_new_series() {
         let until = NaiveDate::from_ymd_opt(2027, 3, 1);
         let event = CalendarEvent { repeat: Repeat::Weekly, every: 2, until, ..CalendarEvent::default() };
@@ -1870,5 +2080,9 @@ milk &amp; bread
         assert_eq!(fields.last().map(|(uri, _)| *uri), Some("calendar:Recurrence"));
         let occurrence = CalendarEvent { repeat: Repeat::Other, ..event.clone() };
         assert!(event_fields(Some(&occurrence), &event, true).iter().all(|(uri, _)| *uri != "calendar:Recurrence"));
+        // Thursday 23:00 in UTC, whatever day it is here.
+        let late = CalendarEvent { start: Utc.with_ymd_and_hms(2026, 12, 31, 23, 0, 0).unwrap().timestamp(), ..event };
+        let rule = recurrence(&late).unwrap();
+        assert!(rule.contains(">Thursday<") && rule.contains("<t:StartDate>2026-12-31<"), "{rule}");
     }
 }
