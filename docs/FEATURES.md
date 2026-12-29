@@ -54,7 +54,7 @@ What other mail, calendar and contacts apps do, and where Sirona Mail stands. Th
 | Phishing hints (link text ≠ address, look-alike domains) | TB, OL | Partly (asks before opening a link whose text names another site; look-alike domains not yet) | P3 |
 | Sender pictures (contacts, BIMI) | OL, AP, GM, SP | Partly (the contact's own picture; no BIMI) | P3 |
 | Importance and read receipts | OL, TB, EM | Partly (read receipts: asked for from the composer, answered from a bar over the mail, each answer remembered; plain text, not RFC 8098 reports; importance not yet) | P3 |
-| Print a message | all | Done (right-click › Print… opens a print page in the browser; the message's scripts, remote pictures and redirects stay off) | — |
+| Print a message | all | Done (Home › Print and right-click › Print…: the system's print dialog through the xdg print portal on Linux; elsewhere a print page in the browser, its scripts, remote pictures and redirects off) | — |
 | Open and save `.eml`; drag mail out | OL, TB, AP, EM | Partly (right-click › Save as .eml…; folder menu › Import mail… takes .eml files; a mail dragged out of the window drops as .eml, fetched as the drag starts, so a quick drag of a large mail may drop nothing; Wayland only, untried in a real session) | P2 |
 | Attachments: preview, drag out, save all | OL, AP, TB, EM | Partly (a click shows pictures, plain text and PDFs (by the bundled PDFium, with page thumbnails) over the mail's body in the reading pane, video and sound too when libmpv is there; a middle click opens it in a new reading tab (not kept between runs); the chip's ▾ and right-click menu give Preview (its own window), Open in new tab and Open in default app; other files open in their app; save one, Save all… into a folder; a chip dragged out of the window drops the file, fetched when the pointer first rests on it; Wayland only, X11 and other systems not yet in GPUI; untried in a real session) | P2 |
 | Large files as cloud links (OneDrive, Nextcloud) | OL, TB, AP | — | P3 |
@@ -110,7 +110,7 @@ What other mail, calendar and contacts apps do, and where Sirona Mail stands. Th
 | Collected addresses (people written to) | TB, GM, AP | Done (everyone sent to is kept in the profile, most written to first, and suggested after the contacts) | — |
 | Import and export vCard and CSV | all | Done (Contacts › Import… reads .vcf and Outlook's or Google's .csv; Export… writes .vcf) | — |
 | Merge duplicates | GM, AP, OL | — | P3 |
-| Favourites | OL, AP | — | P3 |
+| Favourites | OL, AP | Done (Home › Favourite; favourites listed first) | — |
 
 ## Tasks and notes
 
