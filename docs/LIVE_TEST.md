@@ -49,6 +49,35 @@ cargo test -p sm-engine --test live -- --ignored --nocapture
 point it at other ports. grommunio offers no ManageSieve, so IMAP's automatic
 reply is skipped there.
 
+## Microsoft's Exchange
+
+Exchange Server SE on a Windows Server, the domain controller of its own test
+forest (`Install-ADDSForest`), Mailbox role from the ISO with its prerequisites
+(Visual C++ 2012, 2013 and 14 runtimes, IIS URL Rewrite, UCMA from the ISO's
+`UCMARedist`), run as a domain user in Schema and Enterprise Admins. Then:
+
+- Exchange SE refuses mail to the reserved `.test` names (RFC 2606): an
+  accepted domain such as `sirona.lan`, made default, the email address policy
+  and the users' UPN suffix on it.
+- Two mailboxes; the user gets FullAccess and Send As on the peer.
+- A certificate naming the server's IP address, for IIS, SMTP, IMAP and POP
+  (`New-SelfSignedCertificate` with an `IPAddress=` SAN, then
+  `Enable-ExchangeCertificate`); its PEM is what `SSL_CERT_FILE` names.
+- IMAP4 started and set to start with Windows; `Set-ImapSettings -LoginType PlainTextLogin`.
+
+EWS stays as Exchange sets it up: Basic off, so the test signs in by NTLM.
+
+```sh
+SSL_CERT_FILE=exchange.pem SIRONA_LIVE_SERVER=exchange SIRONA_LIVE_HOST=<ip> \
+SIRONA_LIVE_IMAP_PORT=993 SIRONA_LIVE_SMTP_PORT=587 SIRONA_LIVE_HTTPS_PORT=443 \
+SIRONA_LIVE_USER=ada@sirona.lan SIRONA_LIVE_PASS=… SIRONA_LIVE_PEER=bob@sirona.lan SIRONA_LIVE_PEER_PASS=… \
+cargo test -p sm-engine --test live -- --ignored --nocapture
+```
+
+`SIRONA_LIVE_SERVER=exchange` leaves out CalDAV and CardDAV, which Exchange has
+not; SMTP on 587 is STARTTLS. Exchange's IMAP ends every part with a CRLF,
+which stays in an attachment sent unencoded.
+
 ## IMAP under stress: Dovecot in Docker
 
 `crates/sm-imap/tests/stress.rs` fills a folder with 120 messages, then has the

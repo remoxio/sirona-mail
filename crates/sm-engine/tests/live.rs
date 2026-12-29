@@ -2,6 +2,7 @@
 //   SIRONA_LIVE_HOST=localhost SIRONA_LIVE_USER=a@x SIRONA_LIVE_PASS=… SIRONA_LIVE_PEER=b@x SIRONA_LIVE_PEER_PASS=… \
 //   SSL_CERT_FILE=ca.pem cargo test -p sm-engine --test live -- --ignored --nocapture
 // Ports as grommunio's test setup publishes them, unless SIRONA_LIVE_<IMAP|SMTP|HTTPS>_PORT say otherwise.
+// SIRONA_LIVE_SERVER=exchange: Microsoft's Exchange, no DAV; SMTP on 587 is STARTTLS.
 use std::time::Duration;
 
 use sm_core::*;
@@ -19,6 +20,7 @@ struct Live {
     imap: u16,
     smtp: u16,
     https: u16,
+    exchange: bool,
 }
 
 fn live() -> Live {
@@ -34,6 +36,7 @@ fn live() -> Live {
         imap: port("SIRONA_LIVE_IMAP_PORT", 18993),
         smtp: port("SIRONA_LIVE_SMTP_PORT", 18465),
         https: port("SIRONA_LIVE_HTTPS_PORT", 18443),
+        exchange: std::env::var("SIRONA_LIVE_SERVER").is_ok_and(|server| server == "exchange"),
     }
 }
 
@@ -117,8 +120,8 @@ async fn mail<B: MailBackend>(report: &mut Report, kind: &str, backend: &mut B, 
         format!("unread {} attachments {}", message.unread, message.attachments),
     );
     if let Some(body) = report.note(&step("body"), backend.body(&inbox, &message.id).await) {
-        // IMAP fetches only the part it shows, so its text is the HTML's.
-        let text_ok = body.text.contains("árvíztűrő") || (kind == "IMAP" && body.text == "Bold and italic");
+        // IMAP fetches only the part it shows, and Exchange keeps only the HTML: then the text is the HTML's.
+        let text_ok = body.text.contains("árvíztűrő") || body.text.trim() == "Bold and italic";
         report.check(&step("body text"), text_ok, body.text.lines().next().unwrap_or_default());
         report.check(
             &step("body html"),
@@ -127,10 +130,12 @@ async fn mail<B: MailBackend>(report: &mut Report, kind: &str, backend: &mut B, 
         );
         if let Some(part) = body.attachments.iter().find(|part| part.name == "notes.txt") {
             let data = report.note(&step("attachment"), backend.attachment(&inbox, &message.id, &part.id).await);
+            // Exchange's IMAP ends every part with a CRLF, kept in an unencoded one.
+            let exchange_imap = |data: &[u8]| kind == "IMAP" && data == b"attached bytes\r\n";
             report.check(
                 &step("attachment bytes"),
-                data.as_deref() == Some(b"attached bytes".as_slice()),
-                format!("{} bytes", part.size),
+                data.as_deref().is_some_and(|data| data == b"attached bytes" || exchange_imap(data)),
+                format!("{} bytes: {:?}", part.size, data.as_deref().map(String::from_utf8_lossy)),
             );
         } else {
             report.check(&step("attachment listed"), false, format!("{:?}", body.attachments));
@@ -473,7 +478,8 @@ fn every_function_against_a_live_server() {
             oauth: false,
             root: None,
         };
-        let smtp = SmtpSettings { host: live.host.clone(), port: live.smtp, security: Security::Tls, username: None };
+        let security = if live.smtp == 587 { Security::Starttls } else { Security::Tls };
+        let smtp = SmtpSettings { host: live.host.clone(), port: live.smtp, security, username: None };
         let mut backend = ImapBackend::new(imap(&live.user)).with_smtp(Some(smtp.clone()));
         MailBackend::set_secret(&mut backend, live.pass.clone());
         mail(&mut report, "IMAP", &mut backend, &live.user).await;
@@ -510,9 +516,11 @@ fn every_function_against_a_live_server() {
             CalendarBackend::set_secret(&mut backend, pass.to_string());
             backend
         };
-        let mut backend = dav(&live.user, &live.pass);
-        calendar(&mut report, "DAV", &mut backend, &live.user, &live.peer).await;
-        contacts(&mut report, "DAV", &mut backend, true).await;
+        if !live.exchange {
+            let mut backend = dav(&live.user, &live.pass);
+            calendar(&mut report, "DAV", &mut backend, &live.user, &live.peer).await;
+            contacts(&mut report, "DAV", &mut backend, true).await;
+        }
 
         // An invitation from one to the other, answered on the peer's side.
         let title = format!("Invitation {}", stamp());
@@ -537,9 +545,10 @@ fn every_function_against_a_live_server() {
     });
     // grommunio keeps another's automatic replies to them alone, and has no contact groups over EWS.
     let expected = |step: &str| {
-        step.starts_with("EWS shared auto reply")
-            || step.starts_with("EWS create group")
-            || step.starts_with("EWS group")
+        !live.exchange
+            && (step.starts_with("EWS shared auto reply")
+                || step.starts_with("EWS create group")
+                || step.starts_with("EWS group"))
     };
     let failed: Vec<_> = report
         .0

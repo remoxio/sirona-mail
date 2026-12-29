@@ -961,9 +961,11 @@ impl EwsBackend {
         Ok(id.unwrap_or_default().to_string())
     }
 
-    async fn create_folder(&self, parent: &str, kind: &str, class: &str, name: &str) -> Result<()> {
+    // Exchange takes a FolderClass only on a plain Folder; a CalendarFolder has its own.
+    async fn create_folder(&self, parent: &str, kind: &str, name: &str) -> Result<()> {
+        let class = if kind == "Folder" { "<t:FolderClass>IPF.Note</t:FolderClass>" } else { "" };
         let body = format!(
-            "<m:CreateFolder><m:ParentFolderId>{parent}</m:ParentFolderId><m:Folders><t:{kind}><t:FolderClass>{class}</t:FolderClass><t:DisplayName>{}</t:DisplayName></t:{kind}></m:Folders></m:CreateFolder>",
+            "<m:CreateFolder><m:ParentFolderId>{parent}</m:ParentFolderId><m:Folders><t:{kind}>{class}<t:DisplayName>{}</t:DisplayName></t:{kind}></m:Folders></m:CreateFolder>",
             escape(name)
         );
         self.call("CreateFolder", &body).await.map(drop)
@@ -1056,7 +1058,7 @@ impl MailBackend for EwsBackend {
         match change {
             FolderChange::Create { parent, name } => {
                 let parent = parent.as_deref().map_or_else(|| self.distinguished("msgfolderroot"), folder);
-                self.create_folder(&parent, "Folder", "IPF.Note", name).await
+                self.create_folder(&parent, "Folder", name).await
             }
             FolderChange::Rename { id, name } => self.rename_folder(id, "Folder", name).await,
             FolderChange::Move { id, parent } => {
@@ -1354,10 +1356,7 @@ impl CalendarBackend for EwsBackend {
     // shortcut: colours are not kept; EWS has no calendar colour to write.
     async fn save_calendar(&mut self, before: Option<&Calendar>, calendar: &Calendar) -> Result<()> {
         match before {
-            None => {
-                self.create_folder(&self.distinguished("calendar"), "CalendarFolder", "IPF.Appointment", &calendar.name)
-                    .await
-            }
+            None => self.create_folder(&self.distinguished("calendar"), "CalendarFolder", &calendar.name).await,
             Some(before) if before.name != calendar.name => {
                 self.rename_folder(&before.id, "CalendarFolder", &calendar.name).await
             }
@@ -1371,14 +1370,20 @@ impl CalendarBackend for EwsBackend {
 
     // shortcut: the default Tasks folder only, one page of it.
     async fn free_busy(&mut self, _: &Mailbox, addresses: &[String], start: i64, end: i64) -> Result<Vec<Busy>> {
-        let zone = "<t:Bias>0</t:Bias><t:Time>00:00:00</t:Time><t:DayOrder>1</t:DayOrder><t:Month>1</t:Month><t:DayOfWeek>Sunday</t:DayOfWeek>";
+        // UTC; Exchange refuses a zone whose two changes fall on the same day, so they differ, both without bias.
+        let change = |month: u8| {
+            format!(
+                "<t:Bias>0</t:Bias><t:Time>02:00:00</t:Time><t:DayOrder>1</t:DayOrder><t:Month>{month}</t:Month><t:DayOfWeek>Sunday</t:DayOfWeek>"
+            )
+        };
+        let (standard, daylight) = (change(10), change(4));
         let people: String = addresses
             .iter()
             .map(|address| format!("<t:MailboxData><t:Email><t:Address>{}</t:Address></t:Email><t:AttendeeType>Required</t:AttendeeType><t:ExcludeConflicts>false</t:ExcludeConflicts></t:MailboxData>", escape(address)))
             .collect();
         let at = |time: i64| ews_time(time, false).trim_end_matches('Z').to_string();
         let body = format!(
-            "<m:GetUserAvailabilityRequest><t:TimeZone><t:Bias>0</t:Bias><t:StandardTime>{zone}</t:StandardTime><t:DaylightTime>{zone}</t:DaylightTime></t:TimeZone><m:MailboxDataArray>{people}</m:MailboxDataArray><t:FreeBusyViewOptions><t:TimeWindow><t:StartTime>{}</t:StartTime><t:EndTime>{}</t:EndTime></t:TimeWindow><t:MergedFreeBusyIntervalInMinutes>30</t:MergedFreeBusyIntervalInMinutes><t:RequestedView>FreeBusy</t:RequestedView></t:FreeBusyViewOptions></m:GetUserAvailabilityRequest>",
+            "<m:GetUserAvailabilityRequest><t:TimeZone><t:Bias>0</t:Bias><t:StandardTime>{standard}</t:StandardTime><t:DaylightTime>{daylight}</t:DaylightTime></t:TimeZone><m:MailboxDataArray>{people}</m:MailboxDataArray><t:FreeBusyViewOptions><t:TimeWindow><t:StartTime>{}</t:StartTime><t:EndTime>{}</t:EndTime></t:TimeWindow><t:MergedFreeBusyIntervalInMinutes>30</t:MergedFreeBusyIntervalInMinutes><t:RequestedView>FreeBusy</t:RequestedView></t:FreeBusyViewOptions></m:GetUserAvailabilityRequest>",
             at(start),
             at(end)
         );
