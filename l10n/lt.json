@@ -3698,6 +3698,9 @@
   "toolbar.meeting.tip": {
     "message": "Atsakyti susitikimu: pakviečiami visi šio laiško dalyviai"
   },
+  "toolbar.meeting.reply": {
+    "message": "Atsakyti susitikimu"
+  },
   "toolbar.categorize": {
     "message": "Priskirti kategoriją"
   },

@@ -3698,6 +3698,9 @@
   "toolbar.meeting.tip": {
     "message": "Trả lời bằng cuộc họp: mời mọi người trong thư này"
   },
+  "toolbar.meeting.reply": {
+    "message": "Trả lời bằng cuộc họp"
+  },
   "toolbar.categorize": {
     "message": "Phân loại"
   },

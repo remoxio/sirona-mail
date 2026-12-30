@@ -3698,6 +3698,9 @@
   "toolbar.meeting.tip": {
     "message": "모임으로 회신: 이 메일의 모든 사람을 초대합니다"
   },
+  "toolbar.meeting.reply": {
+    "message": "모임으로 회신"
+  },
   "toolbar.categorize": {
     "message": "범주 지정"
   },

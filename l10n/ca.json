@@ -3698,6 +3698,9 @@
   "toolbar.meeting.tip": {
     "message": "Respon amb una reunió: es convida tothom d’aquest correu"
   },
+  "toolbar.meeting.reply": {
+    "message": "Respon amb una reunió"
+  },
   "toolbar.categorize": {
     "message": "Categoritza"
   },

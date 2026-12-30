@@ -3698,6 +3698,9 @@
   "toolbar.meeting.tip": {
     "message": "ตอบกลับด้วยการประชุม: เชิญทุกคนในเมลนี้"
   },
+  "toolbar.meeting.reply": {
+    "message": "ตอบกลับด้วยการประชุม"
+  },
   "toolbar.categorize": {
     "message": "จัดประเภท"
   },

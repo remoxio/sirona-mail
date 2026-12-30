@@ -3698,6 +3698,9 @@
   "toolbar.meeting.tip": {
     "message": "Válasz értekezlettel: a levél minden résztvevője meghívást kap"
   },
+  "toolbar.meeting.reply": {
+    "message": "Válasz értekezlettel"
+  },
   "toolbar.categorize": {
     "message": "Kategorizálás"
   },

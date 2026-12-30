@@ -3698,6 +3698,9 @@
   "toolbar.meeting.tip": {
     "message": "Одговори састанком: позвани су сви из ове поруке"
   },
+  "toolbar.meeting.reply": {
+    "message": "Одговори састанком"
+  },
   "toolbar.categorize": {
     "message": "Категоризуј"
   },

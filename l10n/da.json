@@ -3698,6 +3698,9 @@
   "toolbar.meeting.tip": {
     "message": "Svar med et møde: alle på denne mail inviteres"
   },
+  "toolbar.meeting.reply": {
+    "message": "Svar med et møde"
+  },
   "toolbar.categorize": {
     "message": "Kategoriser"
   },

@@ -3698,6 +3698,9 @@
   "toolbar.meeting.tip": {
     "message": "Vastaa kokouksella: kaikki viestin osapuolet kutsutaan"
   },
+  "toolbar.meeting.reply": {
+    "message": "Vastaa kokouksella"
+  },
   "toolbar.categorize": {
     "message": "Luokittele"
   },

@@ -3698,6 +3698,9 @@
   "toolbar.meeting.tip": {
     "message": "Met een vergadering beantwoorden: iedereen op deze e-mail wordt uitgenodigd"
   },
+  "toolbar.meeting.reply": {
+    "message": "Beantwoorden met een vergadering"
+  },
   "toolbar.categorize": {
     "message": "Categoriseren"
   },

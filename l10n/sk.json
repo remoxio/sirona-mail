@@ -3698,6 +3698,9 @@
   "toolbar.meeting.tip": {
     "message": "Odpovedať schôdzou: pozvú sa všetci z tejto správy"
   },
+  "toolbar.meeting.reply": {
+    "message": "Odpovedať schôdzou"
+  },
   "toolbar.categorize": {
     "message": "Kategorizovať"
   },

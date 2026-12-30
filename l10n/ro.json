@@ -3698,6 +3698,9 @@
   "toolbar.meeting.tip": {
     "message": "Răspundeți cu o întâlnire: toți din acest e-mail sunt invitați"
   },
+  "toolbar.meeting.reply": {
+    "message": "Răspunde cu o întâlnire"
+  },
   "toolbar.categorize": {
     "message": "Clasificare în categorii"
   },

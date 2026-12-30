@@ -3698,6 +3698,9 @@
   "toolbar.meeting.tip": {
     "message": "Отговор със събрание: всички в това съобщение са поканени"
   },
+  "toolbar.meeting.reply": {
+    "message": "Отговор със среща"
+  },
   "toolbar.categorize": {
     "message": "Категоризиране"
   },

@@ -4909,6 +4909,10 @@
     "description": "Mail ribbon",
     "message": "Reply with a meeting: everyone on this mail is invited"
   },
+  "toolbar.meeting.reply": {
+    "description": "The toolbar's ⋯ menu",
+    "message": "Reply with a meeting"
+  },
   "toolbar.categorize": {
     "description": "Mail ribbon",
     "message": "Categorise"

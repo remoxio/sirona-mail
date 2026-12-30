@@ -3698,6 +3698,9 @@
   "toolbar.meeting.tip": {
     "message": "मीटिंग के साथ उत्तर दें: इस मेल के सभी लोग आमंत्रित होंगे"
   },
+  "toolbar.meeting.reply": {
+    "message": "मीटिंग के साथ जवाब दें"
+  },
   "toolbar.categorize": {
     "message": "श्रेणीबद्ध करें"
   },

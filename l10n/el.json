@@ -3698,6 +3698,9 @@
   "toolbar.meeting.tip": {
     "message": "Απάντηση με σύσκεψη: προσκαλούνται όλοι όσοι είναι σε αυτό το μήνυμα"
   },
+  "toolbar.meeting.reply": {
+    "message": "Απάντηση με σύσκεψη"
+  },
   "toolbar.categorize": {
     "message": "Κατηγοριοποίηση"
   },

@@ -3698,6 +3698,9 @@
   "toolbar.meeting.tip": {
     "message": "Odgovori s sestankom: povabljeni so vsi iz tega sporočila"
   },
+  "toolbar.meeting.reply": {
+    "message": "Odgovori s sestankom"
+  },
   "toolbar.categorize": {
     "message": "Kategoriziraj"
   },

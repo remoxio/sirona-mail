@@ -3698,6 +3698,9 @@
   "toolbar.meeting.tip": {
     "message": "以會議回覆：邀請此郵件中的所有人"
   },
+  "toolbar.meeting.reply": {
+    "message": "以會議回覆"
+  },
   "toolbar.categorize": {
     "message": "分類"
   },

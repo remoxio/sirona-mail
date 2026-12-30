@@ -3698,6 +3698,9 @@
   "toolbar.meeting.tip": {
     "message": "以会议答复：邀请此邮件中的所有人"
   },
+  "toolbar.meeting.reply": {
+    "message": "以会议答复"
+  },
   "toolbar.categorize": {
     "message": "分类"
   },

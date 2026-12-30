@@ -3698,6 +3698,9 @@
   "toolbar.meeting.tip": {
     "message": "Vasta koosolekuga: kõik selle meili osalised kutsutakse"
   },
+  "toolbar.meeting.reply": {
+    "message": "Vasta koosolekuga"
+  },
   "toolbar.categorize": {
     "message": "Määra kategooria"
   },

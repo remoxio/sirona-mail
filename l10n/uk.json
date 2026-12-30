@@ -3698,6 +3698,9 @@
   "toolbar.meeting.tip": {
     "message": "Відповісти нарадою: буде запрошено всіх із цього листа"
   },
+  "toolbar.meeting.reply": {
+    "message": "Відповісти зустріччю"
+  },
   "toolbar.categorize": {
     "message": "Категоризувати"
   },

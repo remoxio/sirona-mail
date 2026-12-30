@@ -3698,6 +3698,9 @@
   "toolbar.meeting.tip": {
     "message": "Mit einer Besprechung antworten: Alle in dieser E-Mail werden eingeladen"
   },
+  "toolbar.meeting.reply": {
+    "message": "Mit Besprechung antworten"
+  },
   "toolbar.categorize": {
     "message": "Kategorisieren"
   },

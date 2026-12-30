@@ -95,15 +95,21 @@ pub enum Appearance {
     Dark,
 }
 
-#[derive(Clone, Copy, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum CommandBar {
-    #[default]
     Toolbar,
     // Office's: tabs of large buttons in captioned groups.
     Ribbon,
     // One row of buttons under the tabs.
     Simplified,
+}
+
+// A ribbon on Windows, as Outlook's; elsewhere a toolbar, as Mail's on macOS and GNOME's and KDE's apps.
+impl Default for CommandBar {
+    fn default() -> Self {
+        if cfg!(windows) { CommandBar::Simplified } else { CommandBar::Toolbar }
+    }
 }
 
 // What the mail toolbar's buttons show: text alone on macOS and KDE, under the icons on KDE.

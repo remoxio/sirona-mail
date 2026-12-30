@@ -3698,6 +3698,9 @@
   "toolbar.meeting.tip": {
     "message": "Responder com uma reunião: todos os participantes desta mensagem são convidados"
   },
+  "toolbar.meeting.reply": {
+    "message": "Responder com uma reunião"
+  },
   "toolbar.categorize": {
     "message": "Categorizar"
   },

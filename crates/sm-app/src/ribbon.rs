@@ -389,8 +389,10 @@ impl MailWindow {
         }
     }
 
+    // The toolbar keeps the everyday buttons, the rest in its ⋯ menu; a ribbon has room for them all.
     fn mail_home(&self, look: Look, cx: &mut Context<Self>) -> Vec<Group> {
         let t = |key: &str| sm_core::l10n::tr(key);
+        let full = self.settings.command_bar != CommandBar::Toolbar;
         let junk = self.targets().and_then(|(folder, _)| self.role_of(&folder)) == Some(FolderRole::Junk);
         let new = look
             .main(Button::new("new-mail"), IconName::SquarePen, t("toolbar.new_mail"))
@@ -400,7 +402,7 @@ impl MailWindow {
             true => look.button(Button::new("report"), IconName::ShieldCheck, t("toolbar.not_junk")),
             false => look.button(Button::new("report"), IconName::ShieldAlert, t("toolbar.report_junk")),
         };
-        let delete = [
+        let mut delete = vec![
             self.act_button(look.button(Button::new("delete"), IconName::Trash, t("toolbar.delete")), Act::Delete, cx)
                 .into_any_element(),
             self.act_button(
@@ -410,37 +412,43 @@ impl MailWindow {
             )
             .into_any_element(),
             self.act_button(report, Act::Junk, cx).into_any_element(),
-            look.button(Button::new("block"), IconName::Ban, t("toolbar.block"))
-                .tooltip(t("mail.menu.block_sender"))
-                .disabled(self.shown().is_none())
-                .on_click(cx.listener(|this, _, window, cx| {
-                    if let Some((folder, message)) = this.shown() {
-                        this.block_sender(&folder, &message, window, cx)
-                    }
-                }))
-                .into_any_element(),
         ];
-        let mut sort = vec![
-            self.move_button(look, cx).into_any_element(),
-            self.snooze_button(look, cx).into_any_element(),
-            self.command_button(Command::Rules, look, cx),
-        ];
+        let block = look
+            .button(Button::new("block"), IconName::Ban, t("toolbar.block"))
+            .tooltip(t("mail.menu.block_sender"))
+            .disabled(self.shown().is_none())
+            .on_click(cx.listener(|this, _, window, cx| {
+                if let Some((folder, message)) = this.shown() {
+                    this.block_sender(&folder, &message, window, cx)
+                }
+            }))
+            .into_any_element();
+        let mut sort =
+            vec![self.move_button(look, cx).into_any_element(), self.snooze_button(look, cx).into_any_element()];
+        if full {
+            delete.push(block);
+            sort.push(self.command_button(Command::Rules, look, cx));
+        }
         if self.labels() {
             sort.push(self.label_button(look, cx).into_any_element());
         }
         let mut respond = |id: &'static str, icon: IconName, key: &str, respond: Respond| {
             self.respond_button(look.button(Button::new(id), icon, t(key)), respond, cx).into_any_element()
         };
-        let respond = [
+        let mut respond = vec![
             respond("reply", IconName::Reply, "toolbar.reply", Respond::Reply),
             respond("reply-all", IconName::ReplyAll, "toolbar.reply_all", Respond::ReplyAll),
             respond("forward", IconName::Forward, "toolbar.forward_mail", Respond::Forward),
-            look.button(Button::new("meeting"), IconName::CalendarPlus, t("toolbar.meeting"))
-                .tooltip(t("toolbar.meeting.tip"))
-                .disabled(!self.shown_body())
-                .on_click(cx.listener(|this, _, window, cx| this.reply_with_meeting(window, cx)))
-                .into_any_element(),
         ];
+        if full {
+            respond.push(
+                look.button(Button::new("meeting"), IconName::CalendarPlus, t("toolbar.meeting"))
+                    .tooltip(t("toolbar.meeting.tip"))
+                    .disabled(!self.shown_body())
+                    .on_click(cx.listener(|this, _, window, cx| this.reply_with_meeting(window, cx)))
+                    .into_any_element(),
+            );
+        }
         let mut tags = vec![
             look.button(Button::new("read"), IconName::MailOpen, t("toolbar.read_unread"))
                 .disabled(self.shown().is_none())
@@ -469,8 +477,12 @@ impl MailWindow {
             group(t("ribbon.move"), sort),
             group(t("ribbon.respond"), respond),
             group(t("ribbon.tags"), tags),
-            group(t("ribbon.print"), [print.into_any_element()]),
         ];
+        if !full {
+            groups.push(group(t("common.more"), [self.more_button(look, cx)]));
+            return groups;
+        }
+        groups.push(group(t("ribbon.print"), [print.into_any_element()]));
         if self.settings.ai.ready() {
             let ai = [Command::Summarize, Command::Translate].map(|command| self.command_button(command, look, cx));
             groups.push(group(t("ribbon.ai"), ai));
@@ -488,6 +500,83 @@ impl MailWindow {
             groups.push(group(t("ribbon.reading"), [button.into_any_element()]));
         }
         groups
+    }
+
+    // The toolbar's ⋯: what a ribbon shows beyond its everyday buttons, and the Folder and Tools tabs.
+    fn more_button(&self, look: Look, cx: &mut Context<Self>) -> AnyElement {
+        let t = |key: &str| sm_core::l10n::tr(key);
+        let mail = cx.weak_entity();
+        // An icon alone, unless the toolbar shows text alone.
+        let look = if look == (Look::Bar { icons: false, labels: true }) {
+            look
+        } else {
+            Look::Bar { icons: true, labels: false }
+        };
+        look.button(Button::new("more"), IconName::Ellipsis, t("common.more"))
+            .dropdown_menu(move |menu, _, cx| {
+                let Some(this) = mail.upgrade() else { return menu };
+                let this = this.read(cx);
+                let (shown, body, ai, dark) =
+                    (this.shown().is_some(), this.shown_body(), this.settings.ai.ready(), cx.theme().is_dark());
+                let light = this.settings.light_mail;
+                let act = |run: fn(&mut MailWindow, &mut Window, &mut Context<MailWindow>)| {
+                    let mail = mail.clone();
+                    move |_: &ClickEvent, window: &mut Window, cx: &mut App| {
+                        let _ = mail.update(cx, |this, cx| run(this, window, cx));
+                    }
+                };
+                let item =
+                    |label: String, enabled: bool, run: fn(&mut MailWindow, &mut Window, &mut Context<MailWindow>)| {
+                        PopupMenuItem::new(label).disabled(!enabled).on_click(act(run))
+                    };
+                let mut menu = menu
+                    .item(item(t("mail.menu.block_sender"), shown, |this, window, cx| {
+                        if let Some((folder, message)) = this.shown() {
+                            this.block_sender(&folder, &message, window, cx)
+                        }
+                    }))
+                    .item(item(t("toolbar.meeting.reply"), body, |this, window, cx| {
+                        this.reply_with_meeting(window, cx)
+                    }))
+                    .item(item(t("toolbar.print"), body, |this, window, cx| {
+                        if let Some((folder, message)) = this.shown() {
+                            this.print_message(&folder, &message, window, cx)
+                        }
+                    }));
+                if dark {
+                    let label = if light { t("toolbar.light_mail.off") } else { t("toolbar.light_mail.on") };
+                    menu = menu.item(PopupMenuItem::new(label).on_click(act(|this, window, cx| {
+                        let light = this.settings.light_mail;
+                        this.change_settings(window, cx, |settings| settings.light_mail = !light)
+                    })));
+                }
+                let ai: &[Command] = if ai { &[Command::Summarize, Command::Translate] } else { &[] };
+                let lists: [&[Command]; 3] = [
+                    ai,
+                    &[
+                        Command::NewFolder,
+                        Command::RenameFolder,
+                        Command::DeleteFolder,
+                        Command::MarkAllRead,
+                        Command::EmptyFolder,
+                        Command::ImportMail,
+                    ],
+                    &[Command::SendReceive, Command::Rules, Command::Accounts, Command::Settings],
+                ];
+                for list in lists.into_iter().filter(|list| !list.is_empty()) {
+                    menu = menu.separator();
+                    for &command in list {
+                        let mail = mail.clone();
+                        menu = menu.item(
+                            PopupMenuItem::new(commands::label(command)).disabled(!this.can(command)).on_click(
+                                move |_, window, cx| drop(mail.update(cx, |this, cx| this.run(command, window, cx))),
+                            ),
+                        );
+                    }
+                }
+                menu
+            })
+            .into_any_element()
     }
 
     // Day (a menu of one to seven days), Work week, Week, Month, Year, Agenda.

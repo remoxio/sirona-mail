@@ -3698,6 +3698,9 @@
   "toolbar.meeting.tip": {
     "message": "Toplantıyla yanıtla: bu iletideki herkes davet edilir"
   },
+  "toolbar.meeting.reply": {
+    "message": "Toplantıyla yanıtla"
+  },
   "toolbar.categorize": {
     "message": "Kategorilere ayır"
   },

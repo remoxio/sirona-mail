@@ -3698,6 +3698,9 @@
   "toolbar.meeting.tip": {
     "message": "Atbildēt ar sapulci: tiek uzaicināti visi šī ziņojuma dalībnieki"
   },
+  "toolbar.meeting.reply": {
+    "message": "Atbildēt ar sapulci"
+  },
   "toolbar.categorize": {
     "message": "Kategorizēt"
   },

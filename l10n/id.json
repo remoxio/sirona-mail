@@ -3698,6 +3698,9 @@
   "toolbar.meeting.tip": {
     "message": "Balas dengan rapat: semua orang di email ini diundang"
   },
+  "toolbar.meeting.reply": {
+    "message": "Balas dengan rapat"
+  },
   "toolbar.categorize": {
     "message": "Kategorikan"
   },

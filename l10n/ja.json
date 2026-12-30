@@ -3698,6 +3698,9 @@
   "toolbar.meeting.tip": {
     "message": "会議で返信: このメールの全員を招待します"
   },
+  "toolbar.meeting.reply": {
+    "message": "会議で返信"
+  },
   "toolbar.categorize": {
     "message": "分類"
   },
