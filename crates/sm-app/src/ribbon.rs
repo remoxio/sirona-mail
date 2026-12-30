@@ -561,7 +561,7 @@ impl MailWindow {
                         Command::EmptyFolder,
                         Command::ImportMail,
                     ],
-                    &[Command::SendReceive, Command::Rules, Command::Accounts, Command::Settings],
+                    &[Command::SendReceive],
                 ];
                 for list in lists.into_iter().filter(|list| !list.is_empty()) {
                     menu = menu.separator();
