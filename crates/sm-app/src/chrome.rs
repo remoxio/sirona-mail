@@ -89,7 +89,7 @@ impl MailWindow {
             // A picture on a light tile: a red icon on a red one would vanish.
             .bg(if picture { white() } else { rgb(account.color).into() })
             .text_color(white())
-            .child(account_icon::draw(&account.icon, if picture { side * 0.8 } else { side * 0.6 }))
+            .child(account_icon::draw(&account.icon, side * 0.7))
     }
 
     // Accounts with something to show, in their order: Ctrl+1…9 and the switcher's rows.
@@ -168,6 +168,7 @@ impl MailWindow {
         let card = match wide {
             true => card
                 .flex_1()
+                .min_w_0()
                 .mx_1()
                 .flex()
                 .items_center()
