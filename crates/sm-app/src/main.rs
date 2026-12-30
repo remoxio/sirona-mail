@@ -419,6 +419,22 @@ fn compact(count: u32) -> String {
 // The theme is shared by every window, and so is its text size.
 static TEXT_SCALE: std::sync::atomic::AtomicU32 = std::sync::atomic::AtomicU32::new(100);
 
+// The app's surfaces, as the theme was last styled.
+pub struct Surfaces(pub sm_core::palette::Surfaces);
+
+impl Global for Surfaces {}
+
+impl Surfaces {
+    pub fn get(cx: &App) -> sm_core::palette::Surfaces {
+        cx.try_global::<Self>()
+            .map_or_else(|| sm_core::palette::Surfaces::fallback(cx.theme().is_dark()), |look| look.0)
+    }
+}
+
+pub fn hsla_of(value: u32) -> Hsla {
+    Hsla::from(rgb(value))
+}
+
 fn restyle(appearance: Appearance, window: &mut Window, cx: &mut App) {
     let system = || matches!(window.appearance(), WindowAppearance::Dark | WindowAppearance::VibrantDark);
     let chosen = match appearance {
@@ -430,23 +446,28 @@ fn restyle(appearance: Appearance, window: &mut Window, cx: &mut App) {
     let palette = desktop_look::theme::system(dark);
     gpui_look::apply(&palette, None, "en", cx);
     let list = palette.list();
-    let sidebar = match desktop_look::theme::control_style() {
-        Some(desktop_look::theme::ControlStyle::Adwaita) => palette.bar,
-        _ => gpui_look::gtk_sidebar(dark).unwrap_or(palette.window),
-    };
+    // Content, panel and chrome, from the desktop's base, text and accent.
+    let look = sm_core::palette::Surfaces::new(palette.view, palette.text, palette.selection, dark);
+    cx.set_global(Surfaces(look));
     Theme::update(cx, |kit| {
         let scale = TEXT_SCALE.load(std::sync::atomic::Ordering::Relaxed).clamp(50, 200) as f32 / 100.;
         kit.font_size *= scale;
         let color = |value: u32| Hsla::from(rgb(value));
         let kit = &mut kit.colors;
-        kit.sidebar = color(sidebar);
-        kit.sidebar_foreground = color(palette.text);
-        kit.sidebar_border = color(palette.border);
-        kit.sidebar_accent = color(list.selected_row);
-        kit.list_active = color(list.selected_row);
-        kit.list_hover = color(list.alternate_row);
+        kit.background = color(look.content);
+        kit.foreground = color(look.text);
+        kit.border = color(look.border);
+        kit.muted = color(look.panel);
+        kit.muted_foreground = color(look.text_secondary);
+        kit.link = color(look.accent_text);
+        kit.sidebar = color(look.content);
+        kit.sidebar_foreground = color(look.text);
+        kit.sidebar_border = color(look.border);
+        kit.sidebar_accent = color(look.selection(look.content));
+        kit.list_active = color(look.selection(look.content));
+        kit.list_hover = color(look.hover(look.content));
         kit.tab_bar_segmented = color(list.header);
-        kit.title_bar = color(palette.bar);
+        kit.title_bar = color(look.chrome);
     });
     cx.refresh_windows();
     // Qt draws its controls for the look now.

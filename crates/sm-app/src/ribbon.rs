@@ -78,7 +78,8 @@ impl MailWindow {
         let search = div().w(px(400.)).min_w(px(160.)).child(search);
         let (border, fill) = (cx.theme().border, cx.theme().title_bar);
         let mail = cx.weak_entity();
-        let bar = h_flex().px_2().gap_1().bg(fill).border_b_1().border_color(border);
+        let panel = hsla_of(Surfaces::get(cx).panel);
+        let bar = h_flex().px_2().gap_1().bg(panel).border_b_1().border_color(border);
         let divider = || div().w_px().h(px(20.)).mx_1().bg(border);
         // The side pane's button, first in every command bar.
         let pane = Button::new("folder-pane")
@@ -236,7 +237,7 @@ impl MailWindow {
                     .rounded(cx.theme().radius * 2.)
                     .border_1()
                     .border_color(border)
-                    .bg(cx.theme().background)
+                    .bg(panel)
                     .child(div().flex().flex_1().min_w_0().overflow_hidden().child(row));
                 let row = div().px_2().pt_0p5().pb_1p5().bg(fill).border_b_1().border_color(border).child(card);
                 match self.ribbon_peek {

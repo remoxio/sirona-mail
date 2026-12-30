@@ -143,7 +143,9 @@ impl MailWindow {
     // The open account over its modules; a click or Ctrl+0 lists the others.
     fn account_card(&self, wide: bool, cx: &mut Context<Self>) -> Div {
         let theme = cx.theme();
-        let (ink, muted, accent) = (theme.foreground, theme.muted_foreground, theme.primary);
+        let (ink, muted) = (theme.foreground, theme.muted_foreground);
+        let look = Surfaces::get(cx);
+        let (selected, hovered) = (hsla_of(look.selection(look.chrome)), hsla_of(look.hover(look.chrome)));
         let index = self.owner_of(self.selected.0);
         let Some(account) = self.accounts.get(index) else { return div() };
         let open = self.switcher.is_some();
@@ -151,8 +153,8 @@ impl MailWindow {
             .id("account-card")
             .rounded(px(8.))
             .cursor_pointer()
-            .bg(accent.opacity(if open { 0.22 } else { 0.12 }))
-            .hover(|card| card.bg(accent.opacity(0.18)))
+            .when(open, |card| card.bg(selected))
+            .when(!open, |card| card.hover(|card| card.bg(hovered)))
             .when(!open, |card| {
                 let address = SharedString::from(self.main_address(index));
                 card.tooltip(move |window, cx| Tooltip::new(address.clone()).build(window, cx))
@@ -339,6 +341,8 @@ impl MailWindow {
         let theme = cx.theme();
         let (ink, muted, accent, shade, border) =
             (theme.foreground, theme.muted_foreground, theme.primary, theme.title_bar, theme.border);
+        let look = Surfaces::get(cx);
+        let (selected, hovered) = (hsla_of(look.selection(look.chrome)), hsla_of(look.hover(look.chrome)));
         let wide = self.settings.rail_wide;
         // The owner's modules; Mail counts its shared mailboxes' unread too.
         let account = self.owner_of(self.selected.0);
@@ -388,8 +392,8 @@ impl MailWindow {
                 .rounded(px(6.))
                 .cursor_pointer()
                 .text_color(if on { accent } else { muted })
-                .when(on, |item| item.bg(accent.opacity(0.12)))
-                .when(!on, |item| item.hover(|item| item.text_color(ink).bg(ink.opacity(0.06))))
+                .when(on, |item| item.bg(selected))
+                .when(!on, |item| item.hover(|item| item.text_color(ink).bg(hovered)))
                 .on_click(cx.listener(move |this, _, _, cx| {
                     // A shared mailbox may hold only mail: the owner's module then.
                     if !this.offers(this.selected.0, view) {

@@ -33,7 +33,7 @@ impl MailWindow {
         let theme = cx.theme();
         let selected = *key == self.selected;
         let (active, accent, hover, muted) =
-            (theme.sidebar_accent, theme.primary, theme.sidebar_accent.opacity(0.5), theme.muted_foreground);
+            (theme.sidebar_accent, theme.primary, theme.list_hover, theme.muted_foreground);
         let drop = theme.drop_target;
         let chevron = expanded.map(|open| self.chevron(key_id("chevron", key), key.clone(), open, cx));
         let (target, into) = (key.clone(), folder.id.clone());
@@ -62,9 +62,9 @@ impl MailWindow {
                     row.child(div().text_xs().text_color(muted).child(format!("[{}]", folder.total)))
                 }
                 Some(FolderRole::Drafts | FolderRole::Junk) => row,
-                _ if folder.unread > 0 => {
-                    row.child(div().text_xs().font_semibold().text_color(accent).child(folder.unread.to_string()))
-                }
+                _ if folder.unread > 0 => row.child(
+                    div().text_xs().font_semibold().text_color(cx.theme().link).child(folder.unread.to_string()),
+                ),
                 _ => row,
             })
             .on_click(cx.listener(move |this, _, window, cx| {
@@ -197,7 +197,7 @@ impl MailWindow {
                     .gap_1p5()
                     .rounded(cx.theme().radius)
                     .cursor_pointer()
-                    .hover(|row| row.bg(cx.theme().sidebar_accent.opacity(0.5)))
+                    .hover(|row| row.bg(cx.theme().list_hover))
                     .child(
                         Icon::new(if folded { IconName::ChevronRight } else { IconName::ChevronDown })
                             .xsmall()
@@ -206,9 +206,7 @@ impl MailWindow {
                     .child(div().text_color(rgb(account.color)).child(account_icon::draw(&account.icon, px(14.))))
                     .child(div().flex_1().min_w_0().truncate().font_semibold().child(shown))
                     .when(folded && unread > 0, |row| {
-                        row.child(
-                            div().text_xs().font_semibold().text_color(cx.theme().primary).child(unread.to_string()),
-                        )
+                        row.child(div().text_xs().font_semibold().text_color(cx.theme().link).child(unread.to_string()))
                     })
                     .tooltip(move |window, cx| {
                         gpui_kit::component::tooltip::Tooltip::new(address.clone()).build(window, cx)
@@ -228,7 +226,7 @@ impl MailWindow {
                         .pl(px(24.))
                         .py_1()
                         .text_xs()
-                        .text_color(cx.theme().primary)
+                        .text_color(cx.theme().link)
                         .cursor_pointer()
                         .child(sm_core::t!("folder.sign_in.button"))
                         .on_click(cx.listener(move |this, _, _, cx| this.switch(member, cx))),

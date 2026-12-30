@@ -26,6 +26,7 @@ pub mod list_filter;
 pub mod mime;
 pub mod names;
 pub mod outbox;
+pub mod palette;
 pub mod pdf;
 pub mod preview;
 pub mod print;
