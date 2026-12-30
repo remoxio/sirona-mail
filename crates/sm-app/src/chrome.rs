@@ -166,9 +166,7 @@ impl MailWindow {
                 }
                 this.toggle_switcher(window, cx)
             }));
-        // The list opens beside the card.
-        let chevron =
-            Icon::new(if open { IconName::ChevronLeft } else { IconName::ChevronRight }).small().text_color(muted);
+        let chevron = Icon::new(IconName::ChevronsUpDown).small().text_color(muted);
         let card = match wide {
             true => card
                 .flex_1()
@@ -449,7 +447,7 @@ impl MailWindow {
         let fold = Button::new("rail-wide")
             .ghost()
             .small()
-            .icon(if wide { IconName::ChevronLeft } else { IconName::ChevronRight })
+            .icon(if wide { IconName::PanelLeftClose } else { IconName::PanelLeftOpen })
             .tooltip(if wide { sm_core::t!("rail.narrow") } else { sm_core::t!("rail.wide") })
             .on_click(cx.listener(move |this, _, window, cx| {
                 this.change_settings(window, cx, |settings| settings.rail_wide = !wide)
