@@ -656,7 +656,7 @@ impl MailWindow {
         }))
         .on_mouse_up(
             MouseButton::Middle,
-            cx.listener(move |this, _, _, cx| this.open_tab(middle.folder.clone(), &middle.message, false, cx)),
+            cx.listener(move |this, _, _, cx| this.open_tab(middle.folder.clone(), &middle.message, true, cx)),
         )
         .on_drag(dragged, move |dragged, _, _, cx| {
             dragging.set(true);

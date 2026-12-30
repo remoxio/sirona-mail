@@ -374,7 +374,9 @@ impl Composer {
                 input.update(cx, |input, cx| input.set_value(value, window, cx));
             }
             subject.update(cx, |input, cx| input.set_value(draft.subject.clone(), window, cx));
-            window.set_window_title(&draft.subject);
+            if !tabbed {
+                window.set_window_title(&draft.subject);
+            }
         }
         let choice = (identities.len() > 1).then(|| {
             let labels: Vec<SharedString> =
@@ -382,9 +384,15 @@ impl Composer {
             cx.new(|cx| SelectState::new(labels, Some(IndexPath::new(chosen)), window, cx))
         });
         let mut subscriptions = vec![
-            cx.observe_window_appearance(window, |this, window, cx| crate::restyle(this.appearance, window, cx)),
-            cx.subscribe_in(&subject, window, |_, subject, event: &InputEvent, window, cx| {
-                if let InputEvent::Change = event {
+            cx.observe_window_appearance(window, |this, window, cx| {
+                if !this.tabbed {
+                    crate::restyle(this.appearance, window, cx)
+                }
+            }),
+            cx.subscribe_in(&subject, window, move |_, subject, event: &InputEvent, window, cx| {
+                if let InputEvent::Change = event
+                    && !tabbed
+                {
                     let typed = subject.read(cx).value();
                     let title = Some(typed.trim())
                         .filter(|typed| !typed.is_empty())
