@@ -1376,6 +1376,7 @@ impl Render for MailWindow {
             menus::show(self, cx);
         }
         let background = cx.theme().background;
+        let menu_bar = self.settings.menu_bar && !cfg!(target_os = "macos");
         v_flex()
             .size_full()
             // See-through, only the rail shows the desktop: the rest paints its own.
@@ -1428,28 +1429,27 @@ impl Render for MailWindow {
                     .on_action(cx.listener(|this, _: &PreviousTab, _, cx| this.step_tab(false, cx)))
             })
             .when(matches!(window.window_decorations(), Decorations::Client { .. }), |this| this.child(TitleBar::new()))
-            .when(self.settings.menu_bar && !cfg!(target_os = "macos"), |this| {
+            .when(menu_bar, |this| {
                 let bar = self.menu_bar.clone();
                 this.on_key_down(move |event, window, cx| {
                     if bar.update(cx, |bar, cx| bar.open_by_key(&event.keystroke, window, cx)) {
                         cx.stop_propagation();
                     }
                 })
-                .child(
-                    div()
-                        .px_1()
-                        .bg(background)
-                        .border_t_1()
-                        .border_color(cx.theme().border)
-                        .child(self.menu_bar.clone()),
-                )
             })
             .child(
-                // A line under the title bar, wall to wall; the accounts over their modules.
+                // A line under the title bar, wall to wall; the accounts over their modules, the menu bar beside them.
                 v_flex().flex_1().min_h_0().border_t_1().border_color(cx.theme().border).child(
                     h_flex().flex_1().min_h_0().child(self.module_rail(cx)).child(
-                        div().flex().flex_1().min_w_0().h_full().bg(background).child(
-                            match self.on_rail(self.selected.0) {
+                        v_flex()
+                            .flex_1()
+                            .min_w_0()
+                            .h_full()
+                            .bg(background)
+                            .when(menu_bar, |this| {
+                                this.child(div().px_1().bg(cx.theme().title_bar).child(self.menu_bar.clone()))
+                            })
+                            .child(match self.on_rail(self.selected.0) {
                                 false => {
                                     let text = t!("app.no_tabs");
                                     placeholder(IconName::CircleUser, text, cx.theme().muted_foreground)
@@ -1458,7 +1458,7 @@ impl Render for MailWindow {
                                 true => v_flex()
                                     .flex_1()
                                     .min_w_0()
-                                    .h_full()
+                                    .min_h_0()
                                     .child(self.command_bar(window, cx))
                                     .children(self.banner.clone().map(|text| {
                                         div()
@@ -1489,8 +1489,7 @@ impl Render for MailWindow {
                                         div().flex_1().min_h_0().overflow_hidden().child(panes)
                                     })
                                     .into_any_element(),
-                            },
-                        ),
+                            }),
                     ),
                 ),
             )
