@@ -1663,6 +1663,8 @@ fn main() {
             .ok()
             .map(|icon| Arc::new(icon.into_rgba8()));
         cx.set_global(gpui_look::frame::AppWindow { app_id: "sironamail".into(), icon: window_icon.clone() });
+        // Notifications name the app by this, not by the program's file.
+        cx.set_app_identity("sironamail", "Sirona Mail");
         gpui_look::dialogs::window::bind_keys(cx);
         menus::init(cx);
         if desktop_look::theme::button_order() != desktop_look::theme::ButtonOrder::MainLast {
