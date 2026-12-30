@@ -183,36 +183,26 @@ impl MailWindow {
         }
     }
 
-    // This account's addresses first, its own signature on each; then the other accounts' own.
+    // The account's own addresses, its signature on each: accounts are kept apart.
     pub fn senders(&self, account: usize) -> Vec<(usize, Identity)> {
-        let others = (0..self.accounts.len()).filter(|at| *at != account);
-        let mut choices = Vec::new();
-        for at in std::iter::once(account).chain(others) {
-            let Some(own) = self.engine.sender(at).filter(|_| self.offers(at, crate::session::View::Mail)) else {
-                continue;
-            };
-            let config = self.configs.iter().find(|config| config.address == own.address);
-            let mut found = self.identities.get(&at).cloned().unwrap_or_default();
-            if found.is_empty() {
-                let (address, name) = (own.address.clone(), own.name.clone());
-                found.push(Identity { address, name, signature: String::new(), default: true });
-            }
-            if at == account {
-                let aliases = config.into_iter().flat_map(|config| &config.aliases);
-                for mailbox in aliases.flat_map(|alias| sm_core::parse_addresses(alias).unwrap_or_default()) {
-                    let name = if mailbox.name.is_empty() { own.name.clone() } else { mailbox.name };
-                    found.push(Identity { address: mailbox.address, name, signature: String::new(), default: false });
-                }
-            } else {
-                let main = found.iter().position(|identity| identity.default).unwrap_or(0);
-                found = vec![found.swap_remove(main)];
-            }
-            if let Some(signature) = config.map(|config| &config.signature).filter(|signature| !signature.is_empty()) {
-                found.iter_mut().for_each(|identity| identity.signature = signature.clone());
-            }
-            choices.extend(found.into_iter().map(|identity| (at, identity)));
+        let Some(own) = self.engine.sender(account).filter(|_| self.offers(account, crate::session::View::Mail)) else {
+            return Vec::new();
+        };
+        let config = self.configs.iter().find(|config| config.address == own.address);
+        let mut found = self.identities.get(&account).cloned().unwrap_or_default();
+        if found.is_empty() {
+            let (address, name) = (own.address.clone(), own.name.clone());
+            found.push(Identity { address, name, signature: String::new(), default: true });
         }
-        choices
+        let aliases = config.into_iter().flat_map(|config| &config.aliases);
+        for mailbox in aliases.flat_map(|alias| sm_core::parse_addresses(alias).unwrap_or_default()) {
+            let name = if mailbox.name.is_empty() { own.name.clone() } else { mailbox.name };
+            found.push(Identity { address: mailbox.address, name, signature: String::new(), default: false });
+        }
+        if let Some(signature) = config.map(|config| &config.signature).filter(|signature| !signature.is_empty()) {
+            found.iter_mut().for_each(|identity| identity.signature = signature.clone());
+        }
+        found.into_iter().map(|identity| (account, identity)).collect()
     }
 
     pub fn draft_saved(
@@ -529,6 +519,30 @@ impl Composer {
         composer.untouched = composer.snapshot(cx);
         composer.saved = composer.untouched.clone();
         composer
+    }
+
+    // What is written, to open again after a restart.
+    pub(crate) fn as_draft(&self, cx: &App) -> Draft {
+        let [to, cc, bcc] = self
+            .recipients
+            .each_ref()
+            .map(|input| sm_core::parse_addresses(&input.read(cx).value()).unwrap_or_default());
+        Draft {
+            to,
+            cc,
+            bcc,
+            subject: self.subject.read(cx).value().to_string(),
+            text: self.text(cx),
+            html: Some(self.fragment(cx)),
+            original: self.original.clone(),
+            came_to: Some(self.from.address.clone()),
+            draft: self.draft.clone(),
+            files: self.files.iter().map(|(path, _)| path.clone()).collect(),
+            receipt: self.receipt,
+            signed: true,
+            font: Some(self.font.clone()),
+            ..Draft::default()
+        }
     }
 
     fn snapshot(&self, cx: &App) -> String {

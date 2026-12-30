@@ -268,6 +268,10 @@ struct MailWindow {
     // The last mail drawn whole, kept up while the next one lays out.
     last_read: RefCell<Option<(String, MessageSummary)>>,
     holding: Cell<Option<std::time::Instant>>,
+    // Writing tabs of the accounts not shown, by address; drafts to open again; accounts entered since the start.
+    parked: HashMap<String, Vec<session::Tab>>,
+    reopen: Vec<sm_core::respond::Draft>,
+    reopened: HashSet<String>,
     header_wide: Rc<Cell<bool>>,
     rail_glide: Rc<glide::Glide>,
     // The account list's highlighted row while open, its focus, and when a click outside shut it.
@@ -707,6 +711,9 @@ impl MailWindow {
             entering: (0, 0., glide::VIEW),
             last_read: RefCell::default(),
             holding: Cell::default(),
+            parked: HashMap::new(),
+            reopen: Vec::new(),
+            reopened: HashSet::new(),
             header_wide: Rc::default(),
             rail_glide: glide::Glide::new(glide::MARK),
             switcher: None,
@@ -734,7 +741,7 @@ impl MailWindow {
 
     // Accounts changed: restart from the profile in this window.
     fn reload(&mut self, forget: Option<String>, window: &mut Window, cx: &mut Context<Self>) {
-        self.save_session();
+        self.save_session(cx);
         let (engine, events, accounts, configs, banner) = start_accounts(&self.profile, self.vault.clone());
         let (profile, vault) = (self.profile.clone(), self.vault.clone());
         let settings = Ok(self.settings.clone());
@@ -1072,7 +1079,7 @@ impl MailWindow {
         self.resume = None;
         self.book = None;
         self.task_list = None;
-        self.places.insert(self.selected.0, self.place_here());
+        self.places.insert(self.selected.0, self.place_here(cx));
         let place = self.places.get(&account).cloned().unwrap_or_default();
         let view = place.view.filter(|view| self.offers(account, *view));
         self.enter(account, place, cx);
@@ -1082,7 +1089,7 @@ impl MailWindow {
         }
     }
 
-    fn place_here(&self) -> Place {
+    fn place_here(&self, cx: &App) -> Place {
         let (y, mut tabs) = (f32::from(self.html.scroll.offset().y), self.tabs.clone());
         let reading = match self.tab.checked_sub(1).and_then(|at| tabs.get_mut(at)) {
             Some(tab) => {
@@ -1097,8 +1104,11 @@ impl MailWindow {
             Some(tab) if passing(tab) => 0,
             _ => self.tab - tabs[..self.tab.saturating_sub(1)].iter().filter(|tab| passing(tab)).count(),
         };
+        let drafts = tabs.iter().filter_map(|tab| tab.writing.as_ref()).map(|composer| composer.read(cx).as_draft(cx));
+        let drafts = drafts.collect();
         tabs.retain(|tab| !passing(tab));
         Place {
+            drafts,
             view: Some(self.view),
             folder: self.current().map(|folder| folder.id.clone()),
             message: self.message.clone(),
@@ -1122,8 +1132,15 @@ impl MailWindow {
             Some(path) => (path, place),
             None => (vec![folder_tree::inbox(&self.accounts[account])], Place::default()),
         };
-        // Messages being written stay open, after the account's own tabs.
+        // Messages being written wait with their account, and come back with it; after a restart from the session.
         let writing: Vec<session::Tab> = self.tabs.drain(..).filter(|tab| tab.writing.is_some()).collect();
+        let left = self.accounts[self.selected.0].address.clone();
+        self.parked.insert(left, writing);
+        let address = self.accounts[account].address.clone();
+        let writing = self.parked.remove(&address).unwrap_or_default();
+        if self.reopened.insert(address) && writing.is_empty() {
+            self.reopen = place.drafts.clone();
+        }
         self.tab = 0;
         self.select((account, path), cx);
         self.span = place.span;
@@ -1148,10 +1165,10 @@ impl MailWindow {
         self.load(false);
     }
 
-    fn save_session(&self) {
+    fn save_session(&self, cx: &App) {
         let mut places = self.places.clone();
         // Folders never arrived: keep the place it opened with.
-        places.insert(self.selected.0, self.resume.clone().unwrap_or_else(|| self.place_here()));
+        places.insert(self.selected.0, self.resume.clone().unwrap_or_else(|| self.place_here(cx)));
         let session = session::Session {
             account: self.accounts.get(self.selected.0).map(|account| account.address.clone()),
             view: self.view,
@@ -1400,6 +1417,13 @@ impl MailWindow {
 
 impl Render for MailWindow {
     fn render(&mut self, window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
+        // An account's writing tabs from the last run, opened once a window is at hand; never as windows.
+        let reopen = std::mem::take(&mut self.reopen);
+        if !self.settings.compose_in_window && self.settings.reading_pane != ReadingPane::Popout {
+            let tab = self.tab;
+            reopen.into_iter().for_each(|draft| self.compose(Some(draft), window, cx));
+            self.tab = tab;
+        }
         self.sync_html(window, cx);
         self.step_scroll(window);
         #[cfg(target_os = "macos")]

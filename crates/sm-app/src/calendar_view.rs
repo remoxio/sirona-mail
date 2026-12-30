@@ -360,7 +360,7 @@ impl MailWindow {
         if let Some(resume) = &mut self.resume {
             resume.hidden = self.hidden.clone();
         }
-        self.save_session();
+        self.save_session(cx);
         cx.notify();
     }
 

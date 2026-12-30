@@ -333,7 +333,7 @@ impl MailWindow {
             }
         }
         if self.quitting && self.pending.is_empty() {
-            self.save_session();
+            self.save_session(cx);
             window.remove_window();
         }
     }
@@ -366,7 +366,7 @@ impl MailWindow {
     pub fn may_quit(&mut self, window: &mut Window, cx: &mut Context<Self>) -> bool {
         let held = self.outbox.mail.iter().any(|kept| !kept.later);
         if (self.pending.is_empty() && !held) || self.quitting {
-            self.save_session();
+            self.save_session(cx);
             return true;
         }
         self.quitting = true;
@@ -377,8 +377,8 @@ impl MailWindow {
         }
         cx.spawn_in(window, async move |this, cx| {
             cx.background_executor().timer(QUITTING).await;
-            let _ = this.update_in(cx, |this, window, _| {
-                this.save_session();
+            let _ = this.update_in(cx, |this, window, cx| {
+                this.save_session(cx);
                 window.remove_window();
             });
         })

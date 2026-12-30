@@ -10,7 +10,8 @@ pub fn shown(mailbox: &Mailbox) -> String {
     }
 }
 
-#[derive(Default)]
+#[derive(Clone, Debug, Default, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(default)]
 pub struct Draft {
     pub to: Vec<Mailbox>,
     pub cc: Vec<Mailbox>,
