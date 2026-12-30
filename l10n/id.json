@@ -1319,6 +1319,9 @@
   "composer.new": {
     "message": "Pesan baru"
   },
+  "composer.original": {
+    "message": "Pesan asli"
+  },
   "composer.no_recipient": {
     "message": "Tambahkan setidaknya satu penerima."
   },

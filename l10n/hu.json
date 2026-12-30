@@ -1319,6 +1319,9 @@
   "composer.new": {
     "message": "Új e-mail"
   },
+  "composer.original": {
+    "message": "Eredeti üzenet"
+  },
   "composer.no_recipient": {
     "message": "Adj meg legalább egy címzettet."
   },

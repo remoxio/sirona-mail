@@ -1,4 +1,4 @@
-use crate::respond::shown;
+use crate::respond::{self, shown};
 use std::path::PathBuf;
 
 use chrono::Local;
@@ -27,6 +27,7 @@ use crate::{MailWindow, folder_tree};
 
 mod ai;
 mod formatting;
+mod quoted;
 pub use formatting::{Bold, Italic, Underline};
 
 actions!(composer, [SendMail]);
@@ -113,6 +114,12 @@ pub struct Composer {
     // Chosen with Send later.
     later: Option<i64>,
     problem: Option<SharedString>,
+    // The HTML original kept below the text, shown as the reader shows mail, and whether it is open.
+    quoted: Option<sm_core::MessageBody>,
+    quote_open: bool,
+    html: crate::html_view::HtmlState,
+    reading: FocusHandle,
+    settings: sm_engine::Settings,
     // The model server is set up; its row under the bar.
     ai: bool,
     writing: Option<ai::Writing>,
@@ -152,10 +159,12 @@ impl MailWindow {
         let font = draft.as_ref().and_then(|draft| draft.font.clone()).unwrap_or_else(|| self.settings.font.clone());
         // Popped out reading means windows for writing too.
         let tabbed = !self.settings.compose_in_window && self.settings.reading_pane != sm_engine::ReadingPane::Popout;
+        let settings = self.settings.clone();
         if tabbed {
             let composer = cx.new(|cx| Composer {
                 ai,
                 font,
+                settings,
                 ..Composer::new(mail, number, (identities, people), (appearance, true), draft, window, cx)
             });
             self.composers.insert(number, (None, composer.downgrade()));
@@ -165,6 +174,7 @@ impl MailWindow {
             cx.new(|cx| Composer {
                 ai,
                 font,
+                settings,
                 ..Composer::new(mail, number, (identities, people), (appearance, false), draft, window, cx)
             })
         };
@@ -243,8 +253,15 @@ impl MailWindow {
         let Some(body) = self.bodies.get(&(self.selected.0, folder.to_string(), message.id.clone())) else { return };
         let body = body.clone();
         self.unschedule(&message.id, window, cx);
+        // The original it keeps stays as it looked.
+        let (own, quote) = body.html.as_deref().map(respond::split_quote).unzip();
+        let quoted = quote.flatten().map(|quote| sm_core::MessageBody {
+            text: format!("\n\n{}", respond::readable(&quote).trim()),
+            html: Some(quote),
+            ..Default::default()
+        });
         let (text, rich) =
-            body.html.as_deref().map_or_else(|| (body.text.clone(), Default::default()), sm_core::rich::from_html);
+            own.as_deref().map_or_else(|| (body.text.clone(), Default::default()), sm_core::rich::from_html);
         let draft = Draft {
             rich,
             font: body.html.as_deref().map(sm_core::rich::font_of),
@@ -257,6 +274,7 @@ impl MailWindow {
             came_to: body.headers.from.first().map(|from| from.address.clone()),
             draft: Some(message.id.clone()),
             signed: true,
+            quoted,
             ..Draft::default()
         };
         self.compose(Some(draft), window, cx);
@@ -453,6 +471,7 @@ impl Composer {
             });
         }
         let draft_id = draft.as_ref().and_then(|draft| draft.draft.clone());
+        let quoted = draft.as_mut().and_then(|draft| draft.quoted.take());
         let (bcc, receipt, files) = draft
             .as_mut()
             .map(|draft| (!draft.bcc.is_empty(), draft.receipt, std::mem::take(&mut draft.files)))
@@ -483,6 +502,11 @@ impl Composer {
             untouched: String::new(),
             appearance,
             font: Default::default(),
+            quote_open: true,
+            quoted,
+            html: Default::default(),
+            reading: cx.focus_handle(),
+            settings: Default::default(),
             recipients,
             subject,
             last: body.read(cx).value().to_string(),
@@ -705,8 +729,8 @@ impl Composer {
             cc,
             bcc,
             subject: self.subject.read(cx).value().trim().to_string(),
-            text: self.body.read(cx).value().to_string(),
-            html: sm_core::rich::html_for(&self.body.read(cx).value(), &self.rich, &self.font),
+            text: format!("{}{}", self.body.read(cx).value(), self.quoted.as_ref().map_or("", |quoted| &quoted.text)),
+            html: self.html(cx),
             files: self.files.iter().map(|(path, _)| path.clone()).collect(),
             original: self
                 .original
@@ -940,6 +964,7 @@ impl Composer {
 
 impl Render for Composer {
     fn render(&mut self, window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
+        let quote = self.quote_pane(window, cx);
         let theme = cx.theme();
         let (border, muted, danger, drop) = (theme.border, theme.muted_foreground, theme.danger, theme.drop_target);
         let title = self.title(cx);
@@ -1042,21 +1067,31 @@ impl Render for Composer {
             }))
             .child(self.format_bar(cx))
             .child(
-                div()
+                v_flex()
                     .flex_1()
                     .min_h_0()
-                    .px_1()
-                    .capture_action(cx.listener(Composer::paste))
-                    .capture_action(cx.listener(|composer, _: &Copy, window, cx| composer.copy(false, window, cx)))
-                    .capture_action(cx.listener(|composer, _: &Cut, window, cx| composer.copy(true, window, cx)))
                     .child(
-                        Textarea::new(&self.body)
-                            .appearance(false)
-                            .disabled(sending)
-                            .h(relative(1.))
-                            .when_some(self.font.family.clone(), |body, family| body.font_family(family))
-                            .when_some(self.font.size, |body, size| body.text_size(px(size as f32 * 4. / 3.))),
-                    ),
+                        div()
+                            .flex_1()
+                            .min_h(px(120.))
+                            .px_1()
+                            .capture_action(cx.listener(Composer::paste))
+                            .capture_action(
+                                cx.listener(|composer, _: &Copy, window, cx| composer.copy(false, window, cx)),
+                            )
+                            .capture_action(
+                                cx.listener(|composer, _: &Cut, window, cx| composer.copy(true, window, cx)),
+                            )
+                            .child(
+                                Textarea::new(&self.body)
+                                    .appearance(false)
+                                    .disabled(sending)
+                                    .h(relative(1.))
+                                    .when_some(self.font.family.clone(), |body, family| body.font_family(family))
+                                    .when_some(self.font.size, |body, size| body.text_size(px(size as f32 * 4. / 3.))),
+                            ),
+                    )
+                    .children(quote),
             )
     }
 }

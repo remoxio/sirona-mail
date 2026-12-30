@@ -1319,6 +1319,9 @@
   "composer.new": {
     "message": "Jauns ziņojums"
   },
+  "composer.original": {
+    "message": "Sākotnējais ziņojums"
+  },
   "composer.no_recipient": {
     "message": "Pievienojiet vismaz vienu adresātu."
   },

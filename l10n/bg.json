@@ -1319,6 +1319,9 @@
   "composer.new": {
     "message": "Ново съобщение"
   },
+  "composer.original": {
+    "message": "Оригинално съобщение"
+  },
   "composer.no_recipient": {
     "message": "Добавете поне един получател."
   },

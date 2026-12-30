@@ -1319,6 +1319,9 @@
   "composer.new": {
     "message": "새 메시지"
   },
+  "composer.original": {
+    "message": "원본 메시지"
+  },
   "composer.no_recipient": {
     "message": "받는 사람을 한 명 이상 추가하세요."
   },

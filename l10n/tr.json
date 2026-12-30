@@ -1319,6 +1319,9 @@
   "composer.new": {
     "message": "Yeni ileti"
   },
+  "composer.original": {
+    "message": "Özgün ileti"
+  },
   "composer.no_recipient": {
     "message": "En az bir alıcı ekleyin."
   },

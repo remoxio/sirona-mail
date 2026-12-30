@@ -1319,6 +1319,9 @@
   "composer.new": {
     "message": "Mesaj nou"
   },
+  "composer.original": {
+    "message": "Mesaj original"
+  },
   "composer.no_recipient": {
     "message": "Adăugați cel puțin un destinatar."
   },

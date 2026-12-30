@@ -1319,6 +1319,9 @@
   "composer.new": {
     "message": "Nieuw bericht"
   },
+  "composer.original": {
+    "message": "Oorspronkelijk bericht"
+  },
   "composer.no_recipient": {
     "message": "Voeg ten minste één geadresseerde toe."
   },

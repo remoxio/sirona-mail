@@ -1319,6 +1319,9 @@
   "composer.new": {
     "message": "Nová zpráva"
   },
+  "composer.original": {
+    "message": "Původní zpráva"
+  },
   "composer.no_recipient": {
     "message": "Přidejte alespoň jednoho příjemce."
   },

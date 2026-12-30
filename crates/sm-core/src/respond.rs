@@ -32,6 +32,71 @@ pub struct Draft {
     pub rich: crate::rich::Rich,
     // Its own font; new messages take the last one picked.
     pub font: Option<crate::rich::Font>,
+    // An HTML original kept as it looked, below the text: its quote as HTML and as plain text, its sender.
+    pub quoted: Option<MessageBody>,
+}
+
+// Where the kept original starts in a message written here.
+const QUOTE_MARK: &str = "<div id=\"sirona-quote\">";
+
+// Each `<tag>…</tag>` taken out.
+fn without(html: &str, tag: &str) -> String {
+    let (open, close) = (format!("<{tag}"), format!("</{tag}>"));
+    let (mut kept, mut rest) = (String::new(), html);
+    while let Some(start) = rest.to_ascii_lowercase().find(&open) {
+        kept.push_str(&rest[..start]);
+        let end = rest.to_ascii_lowercase()[start..].find(&close).map_or(rest.len(), |end| start + end + close.len());
+        rest = &rest[end..];
+    }
+    kept + rest
+}
+
+// Text as read: styles, scripts and the head left out.
+pub fn readable(html: &str) -> String {
+    html_to_text(&without(&without(&without(html, "head"), "style"), "script"))
+}
+
+// What goes inside another message's body: the original's, with the styles of its head.
+fn body_of(html: &str) -> String {
+    let lower = html.to_ascii_lowercase();
+    let start = lower.find("<body").and_then(|at| lower[at..].find('>').map(|end| at + end + 1)).unwrap_or(0);
+    let end = lower.rfind("</body").filter(|end| *end >= start).unwrap_or(html.len());
+    let mut styles = String::new();
+    let mut head = &html[..start];
+    while let Some(at) = head.to_ascii_lowercase().find("<style") {
+        let end = head.to_ascii_lowercase()[at..].find("</style>").map_or(head.len(), |end| at + end + 8);
+        styles.push_str(&head[at..end]);
+        head = &head[end..];
+    }
+    styles + &html[start..end]
+}
+
+// The original under its header lines; a reply's in a quote bar.
+pub fn quote_html(header: &[String], original: &str, cite: bool) -> String {
+    let header: Vec<String> = header.iter().map(|line| crate::rich::escape(line)).collect();
+    let inner = body_of(original);
+    let inner = match cite {
+        true => format!(
+            "<blockquote type=\"cite\" style=\"margin:0 0 0 .8ex;border-left:1px solid #ccc;padding-left:1ex\">{inner}</blockquote>"
+        ),
+        false => inner,
+    };
+    format!("{QUOTE_MARK}<br><div>{}</div><br>{inner}</div>", header.join("<br>"))
+}
+
+// The written message's HTML with the kept original at its end.
+pub fn with_quote(own: &str, quote: &str) -> String {
+    match own.rfind("</body>") {
+        Some(end) => format!("{}{quote}{}", &own[..end], &own[end..]),
+        None => format!("{own}{quote}"),
+    }
+}
+
+// A message written here, split into what was written and the original it keeps.
+pub fn split_quote(html: &str) -> (String, Option<String>) {
+    let Some(at) = html.find(QUOTE_MARK) else { return (html.to_string(), None) };
+    let end = html.rfind("</body>").filter(|end| *end > at).unwrap_or(html.len());
+    (format!("{}{}", &html[..at], &html[end..]), Some(html[at..end].to_string()))
 }
 
 // Each address once, none in `skip`, which grows with them.
@@ -85,12 +150,12 @@ pub fn draft(respond: Respond, folder: &str, message: &MessageSummary, body: &Me
     };
     let came_to =
         headers.to.iter().chain(&headers.cc).find(|mailbox| mine(mailbox)).map(|mailbox| mailbox.address.clone());
-    let text = body.html.as_deref().map_or_else(|| body.text.clone(), html_to_text);
+    let text = body.html.as_deref().map_or_else(|| body.text.clone(), readable);
     let from = headers.from.first().map_or_else(|| message.from.clone(), shown);
     let date = DateTime::from_timestamp(message.date, 0)
         .map(|date| date.with_timezone(&Local).format("%a %Y-%m-%d %H:%M").to_string())
         .unwrap_or_default();
-    let (subject, quote) = match respond {
+    let (subject, quote, header) = match respond {
         Respond::Forward => {
             let list = |list: &[Mailbox]| list.iter().map(shown).collect::<Vec<_>>().join(", ");
             let mut lines = vec![
@@ -106,7 +171,7 @@ pub fn draft(respond: Respond, folder: &str, message: &MessageSummary, body: &Me
                 lines.push(format!("Cc: {}", list(&headers.cc)));
             }
             let quote = format!("\n\n{}\n\n{}", lines.join("\n"), text.trim_end());
-            (prefixed("Fwd:", &["fwd:", "fw:"], &message.subject), quote)
+            (prefixed("Fwd:", &["fwd:", "fw:"], &message.subject), quote, lines)
         }
         _ => {
             let date = DateTime::from_timestamp(message.date, 0)
@@ -115,7 +180,7 @@ pub fn draft(respond: Respond, folder: &str, message: &MessageSummary, body: &Me
                 })
                 .unwrap_or_default();
             let header = crate::t!("respond.quote.header", date = date, from = from);
-            (prefixed("Re:", &["re:"], &message.subject), format!("\n\n{header}\n{}", quoted(&text)))
+            (prefixed("Re:", &["re:"], &message.subject), format!("\n\n{header}\n{}", quoted(&text)), vec![header])
         }
     };
     let original = Original {
@@ -126,7 +191,15 @@ pub fn draft(respond: Respond, folder: &str, message: &MessageSummary, body: &Me
         references: headers.references.clone(),
         attachments: if respond == Respond::Forward { body.attachments.clone() } else { Vec::new() },
     };
-    Draft { to, cc, subject, quote, original: Some(original), came_to, ..Draft::default() }
+    // An HTML original is kept as it looked; the plain text quote goes with it for the text part.
+    let quoted = body.html.as_deref().map(|html| MessageBody {
+        html: Some(quote_html(&header, html, respond != Respond::Forward)),
+        text: quote.clone(),
+        headers: headers.clone(),
+        ..MessageBody::default()
+    });
+    let quote = if quoted.is_some() { String::new() } else { quote };
+    Draft { to, cc, subject, quote, quoted, original: Some(original), came_to, ..Draft::default() }
 }
 
 // "%C3%A1" → "á"; a malformed escape stays as written.
@@ -264,6 +337,26 @@ mod tests {
         assert_eq!(forward.original.as_ref().unwrap().attachments, body.attachments);
         let again = MessageSummary { subject: "FW: Plans".into(), ..message };
         assert_eq!(draft(Respond::Forward, "INBOX", &again, &body, &own).subject, "FW: Plans");
+    }
+
+    #[test]
+    fn keeps_an_html_original_and_splits_it_off_again() {
+        let (message, mut body) = sample(at("Ada", "ada@example.com"));
+        body.html = Some(
+            "<html><head><style>p{color:red}</style></head><body><style>.pre{display:none}</style><p>Hi &amp; bye</p></body></html>"
+                .into(),
+        );
+        let reply = draft(Respond::Reply, "INBOX", &message, &body, &[]);
+        assert!(reply.quote.is_empty());
+        let quoted = reply.quoted.unwrap();
+        assert!(quoted.text.contains("> Hi & bye") && !quoted.text.contains("display"), "{}", quoted.text);
+        let quote = quoted.html.unwrap();
+        assert!(quote.contains("<style>p{color:red}</style>") && quote.contains("<blockquote"), "{quote}");
+        assert!(!quote.contains("<html") && !quote.contains("</body>"), "{quote}");
+        let sent = super::with_quote("<html><body><p>Thanks</p></body></html>", &quote);
+        assert!(sent.ends_with("</div></body></html>"), "{sent}");
+        assert_eq!(super::split_quote(&sent), ("<html><body><p>Thanks</p></body></html>".into(), Some(quote)));
+        assert_eq!(super::split_quote("<p>x</p>"), ("<p>x</p>".into(), None));
     }
 
     #[test]

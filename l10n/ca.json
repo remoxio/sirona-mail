@@ -1319,6 +1319,9 @@
   "composer.new": {
     "message": "Missatge nou"
   },
+  "composer.original": {
+    "message": "Missatge original"
+  },
   "composer.no_recipient": {
     "message": "Afegeix almenys un destinatari."
   },

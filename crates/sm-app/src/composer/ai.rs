@@ -65,7 +65,10 @@ impl Composer {
         let range = self.body.read(cx).selected_range();
         let selected = body.get(range.clone()).unwrap_or_default().to_string();
         let (task, text) = match selected.trim().is_empty() {
-            true => (Task::Write(typed), self.quote.clone()),
+            true => (
+                Task::Write(typed),
+                self.quoted.as_ref().map_or_else(|| self.quote.clone(), |quoted| quoted.text.clone()),
+            ),
             false => (Task::Rewrite(typed), selected),
         };
         let subject = self.subject.read(cx).value().to_string();

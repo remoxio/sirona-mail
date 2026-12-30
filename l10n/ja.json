@@ -1319,6 +1319,9 @@
   "composer.new": {
     "message": "新規メッセージ"
   },
+  "composer.original": {
+    "message": "元のメッセージ"
+  },
   "composer.no_recipient": {
     "message": "宛先を少なくとも 1 つ追加してください。"
   },

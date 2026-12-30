@@ -1319,6 +1319,9 @@
   "composer.new": {
     "message": "Нова порука"
   },
+  "composer.original": {
+    "message": "Оригинална порука"
+  },
   "composer.no_recipient": {
     "message": "Додајте бар једног примаоца."
   },

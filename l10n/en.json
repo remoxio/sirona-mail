@@ -1752,6 +1752,10 @@
     "description": "Window title of an empty new message",
     "message": "New message"
   },
+  "composer.original": {
+    "description": "Composer › the original under a reply or forward",
+    "message": "Original message"
+  },
   "composer.no_recipient": {
     "description": "Problem",
     "message": "Add at least one recipient."

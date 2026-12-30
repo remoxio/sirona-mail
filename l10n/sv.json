@@ -1319,6 +1319,9 @@
   "composer.new": {
     "message": "Nytt meddelande"
   },
+  "composer.original": {
+    "message": "Ursprungligt meddelande"
+  },
   "composer.no_recipient": {
     "message": "Lägg till minst en mottagare."
   },

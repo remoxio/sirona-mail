@@ -1319,6 +1319,9 @@
   "composer.new": {
     "message": "Νέο μήνυμα"
   },
+  "composer.original": {
+    "message": "Αρχικό μήνυμα"
+  },
   "composer.no_recipient": {
     "message": "Προσθέστε τουλάχιστον έναν παραλήπτη."
   },

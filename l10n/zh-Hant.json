@@ -1319,6 +1319,9 @@
   "composer.new": {
     "message": "新郵件"
   },
+  "composer.original": {
+    "message": "原始郵件"
+  },
   "composer.no_recipient": {
     "message": "請至少新增一位收件者。"
   },

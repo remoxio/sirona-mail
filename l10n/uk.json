@@ -1319,6 +1319,9 @@
   "composer.new": {
     "message": "Новий лист"
   },
+  "composer.original": {
+    "message": "Початковий лист"
+  },
   "composer.no_recipient": {
     "message": "Додайте принаймні одного одержувача."
   },

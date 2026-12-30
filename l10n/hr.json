@@ -1319,6 +1319,9 @@
   "composer.new": {
     "message": "Nova poruka"
   },
+  "composer.original": {
+    "message": "Izvorna poruka"
+  },
   "composer.no_recipient": {
     "message": "Dodajte barem jednog primatelja."
   },

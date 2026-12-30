@@ -1319,6 +1319,9 @@
   "composer.new": {
     "message": "Naujas laiškas"
   },
+  "composer.original": {
+    "message": "Pradinis laiškas"
+  },
   "composer.no_recipient": {
     "message": "Pridėkite bent vieną gavėją."
   },

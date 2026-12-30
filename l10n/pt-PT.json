@@ -1319,6 +1319,9 @@
   "composer.new": {
     "message": "Nova mensagem"
   },
+  "composer.original": {
+    "message": "Mensagem original"
+  },
   "composer.no_recipient": {
     "message": "Adicione pelo menos um destinatário."
   },

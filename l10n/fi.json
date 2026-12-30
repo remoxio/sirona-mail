@@ -1319,6 +1319,9 @@
   "composer.new": {
     "message": "Uusi viesti"
   },
+  "composer.original": {
+    "message": "Alkuperäinen viesti"
+  },
   "composer.no_recipient": {
     "message": "Lisää vähintään yksi vastaanottaja."
   },
