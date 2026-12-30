@@ -1322,6 +1322,39 @@
   "composer.original": {
     "message": "Alkuperäinen viesti"
   },
+  "composer.tab.message": {
+    "message": "Viesti"
+  },
+  "composer.tab.insert": {
+    "message": "Lisää"
+  },
+  "composer.tab.format": {
+    "message": "Muotoile tekstiä"
+  },
+  "composer.tab.options": {
+    "message": "Asetukset"
+  },
+  "composer.group.text": {
+    "message": "Perusteksti"
+  },
+  "composer.group.paragraph": {
+    "message": "Kappale"
+  },
+  "composer.group.include": {
+    "message": "Sisällytä"
+  },
+  "composer.group.fields": {
+    "message": "Näytä kentät"
+  },
+  "composer.group.tracking": {
+    "message": "Seuranta"
+  },
+  "composer.group.sending": {
+    "message": "Lähetys"
+  },
+  "composer.save_draft": {
+    "message": "Tallenna luonnos"
+  },
   "composer.no_recipient": {
     "message": "Lisää vähintään yksi vastaanottaja."
   },

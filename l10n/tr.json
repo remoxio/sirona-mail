@@ -1322,6 +1322,39 @@
   "composer.original": {
     "message": "Özgün ileti"
   },
+  "composer.tab.message": {
+    "message": "İleti"
+  },
+  "composer.tab.insert": {
+    "message": "Ekle"
+  },
+  "composer.tab.format": {
+    "message": "Metni biçimlendir"
+  },
+  "composer.tab.options": {
+    "message": "Seçenekler"
+  },
+  "composer.group.text": {
+    "message": "Temel metin"
+  },
+  "composer.group.paragraph": {
+    "message": "Paragraf"
+  },
+  "composer.group.include": {
+    "message": "Dahil et"
+  },
+  "composer.group.fields": {
+    "message": "Alanları göster"
+  },
+  "composer.group.tracking": {
+    "message": "İzleme"
+  },
+  "composer.group.sending": {
+    "message": "Gönderme"
+  },
+  "composer.save_draft": {
+    "message": "Taslağı kaydet"
+  },
   "composer.no_recipient": {
     "message": "En az bir alıcı ekleyin."
   },

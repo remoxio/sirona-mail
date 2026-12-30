@@ -1322,6 +1322,39 @@
   "composer.original": {
     "message": "Pesan asli"
   },
+  "composer.tab.message": {
+    "message": "Pesan"
+  },
+  "composer.tab.insert": {
+    "message": "Sisipkan"
+  },
+  "composer.tab.format": {
+    "message": "Format teks"
+  },
+  "composer.tab.options": {
+    "message": "Opsi"
+  },
+  "composer.group.text": {
+    "message": "Teks dasar"
+  },
+  "composer.group.paragraph": {
+    "message": "Paragraf"
+  },
+  "composer.group.include": {
+    "message": "Sertakan"
+  },
+  "composer.group.fields": {
+    "message": "Tampilkan bidang"
+  },
+  "composer.group.tracking": {
+    "message": "Pelacakan"
+  },
+  "composer.group.sending": {
+    "message": "Pengiriman"
+  },
+  "composer.save_draft": {
+    "message": "Simpan draf"
+  },
   "composer.no_recipient": {
     "message": "Tambahkan setidaknya satu penerima."
   },

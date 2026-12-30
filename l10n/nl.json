@@ -1322,6 +1322,39 @@
   "composer.original": {
     "message": "Oorspronkelijk bericht"
   },
+  "composer.tab.message": {
+    "message": "Bericht"
+  },
+  "composer.tab.insert": {
+    "message": "Invoegen"
+  },
+  "composer.tab.format": {
+    "message": "Tekst opmaken"
+  },
+  "composer.tab.options": {
+    "message": "Opties"
+  },
+  "composer.group.text": {
+    "message": "Standaardtekst"
+  },
+  "composer.group.paragraph": {
+    "message": "Alinea"
+  },
+  "composer.group.include": {
+    "message": "Opnemen"
+  },
+  "composer.group.fields": {
+    "message": "Velden weergeven"
+  },
+  "composer.group.tracking": {
+    "message": "Bijhouden"
+  },
+  "composer.group.sending": {
+    "message": "Verzenden"
+  },
+  "composer.save_draft": {
+    "message": "Concept opslaan"
+  },
   "composer.no_recipient": {
     "message": "Voeg ten minste één geadresseerde toe."
   },

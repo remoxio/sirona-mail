@@ -1322,6 +1322,39 @@
   "composer.original": {
     "message": "Pradinis laiškas"
   },
+  "composer.tab.message": {
+    "message": "Laiškas"
+  },
+  "composer.tab.insert": {
+    "message": "Įterpti"
+  },
+  "composer.tab.format": {
+    "message": "Teksto formatas"
+  },
+  "composer.tab.options": {
+    "message": "Parinktys"
+  },
+  "composer.group.text": {
+    "message": "Pagrindinis tekstas"
+  },
+  "composer.group.paragraph": {
+    "message": "Pastraipa"
+  },
+  "composer.group.include": {
+    "message": "Įtraukti"
+  },
+  "composer.group.fields": {
+    "message": "Rodyti laukus"
+  },
+  "composer.group.tracking": {
+    "message": "Sekimas"
+  },
+  "composer.group.sending": {
+    "message": "Siuntimas"
+  },
+  "composer.save_draft": {
+    "message": "Įrašyti juodraštį"
+  },
   "composer.no_recipient": {
     "message": "Pridėkite bent vieną gavėją."
   },

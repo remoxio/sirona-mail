@@ -1322,6 +1322,39 @@
   "composer.original": {
     "message": "Thư gốc"
   },
+  "composer.tab.message": {
+    "message": "Thư"
+  },
+  "composer.tab.insert": {
+    "message": "Chèn"
+  },
+  "composer.tab.format": {
+    "message": "Định dạng văn bản"
+  },
+  "composer.tab.options": {
+    "message": "Tùy chọn"
+  },
+  "composer.group.text": {
+    "message": "Văn bản cơ bản"
+  },
+  "composer.group.paragraph": {
+    "message": "Đoạn văn"
+  },
+  "composer.group.include": {
+    "message": "Bao gồm"
+  },
+  "composer.group.fields": {
+    "message": "Hiện trường"
+  },
+  "composer.group.tracking": {
+    "message": "Theo dõi"
+  },
+  "composer.group.sending": {
+    "message": "Gửi"
+  },
+  "composer.save_draft": {
+    "message": "Lưu bản nháp"
+  },
   "composer.no_recipient": {
     "message": "Thêm ít nhất một người nhận."
   },

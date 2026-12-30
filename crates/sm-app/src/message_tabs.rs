@@ -235,6 +235,10 @@ impl MailWindow {
             self.want_body(&folder, &message.id);
         }
         self.reveal(y);
+        // Writing shows the composer's ribbon tabs, as Outlook on the web does.
+        if self.writing().is_some() {
+            self.ribbon_tab = crate::ribbon::COMPOSE;
+        }
         self.tab_scroll.scroll_to_item(self.tab);
         self.schedule_read(cx);
         cx.notify();

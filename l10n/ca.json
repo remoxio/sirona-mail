@@ -1322,6 +1322,39 @@
   "composer.original": {
     "message": "Missatge original"
   },
+  "composer.tab.message": {
+    "message": "Missatge"
+  },
+  "composer.tab.insert": {
+    "message": "Insereix"
+  },
+  "composer.tab.format": {
+    "message": "Format del text"
+  },
+  "composer.tab.options": {
+    "message": "Opcions"
+  },
+  "composer.group.text": {
+    "message": "Text bàsic"
+  },
+  "composer.group.paragraph": {
+    "message": "Paràgraf"
+  },
+  "composer.group.include": {
+    "message": "Inclou"
+  },
+  "composer.group.fields": {
+    "message": "Mostra els camps"
+  },
+  "composer.group.tracking": {
+    "message": "Seguiment"
+  },
+  "composer.group.sending": {
+    "message": "Enviament"
+  },
+  "composer.save_draft": {
+    "message": "Desa l'esborrany"
+  },
   "composer.no_recipient": {
     "message": "Afegeix almenys un destinatari."
   },

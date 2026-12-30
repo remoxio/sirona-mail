@@ -1322,6 +1322,39 @@
   "composer.original": {
     "message": "मूल संदेश"
   },
+  "composer.tab.message": {
+    "message": "संदेश"
+  },
+  "composer.tab.insert": {
+    "message": "सम्मिलित करें"
+  },
+  "composer.tab.format": {
+    "message": "टेक्स्ट फ़ॉर्मेट करें"
+  },
+  "composer.tab.options": {
+    "message": "विकल्प"
+  },
+  "composer.group.text": {
+    "message": "मूल टेक्स्ट"
+  },
+  "composer.group.paragraph": {
+    "message": "अनुच्छेद"
+  },
+  "composer.group.include": {
+    "message": "शामिल करें"
+  },
+  "composer.group.fields": {
+    "message": "फ़ील्ड दिखाएँ"
+  },
+  "composer.group.tracking": {
+    "message": "ट्रैकिंग"
+  },
+  "composer.group.sending": {
+    "message": "भेजना"
+  },
+  "composer.save_draft": {
+    "message": "ड्राफ़्ट सहेजें"
+  },
   "composer.no_recipient": {
     "message": "कम से कम एक प्राप्तकर्ता जोड़ें।"
   },

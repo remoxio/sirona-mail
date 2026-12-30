@@ -1322,6 +1322,39 @@
   "composer.original": {
     "message": "Sākotnējais ziņojums"
   },
+  "composer.tab.message": {
+    "message": "Ziņojums"
+  },
+  "composer.tab.insert": {
+    "message": "Ievietot"
+  },
+  "composer.tab.format": {
+    "message": "Teksta formatēšana"
+  },
+  "composer.tab.options": {
+    "message": "Opcijas"
+  },
+  "composer.group.text": {
+    "message": "Pamata teksts"
+  },
+  "composer.group.paragraph": {
+    "message": "Rindkopa"
+  },
+  "composer.group.include": {
+    "message": "Iekļaut"
+  },
+  "composer.group.fields": {
+    "message": "Rādīt laukus"
+  },
+  "composer.group.tracking": {
+    "message": "Izsekošana"
+  },
+  "composer.group.sending": {
+    "message": "Sūtīšana"
+  },
+  "composer.save_draft": {
+    "message": "Saglabāt melnrakstu"
+  },
   "composer.no_recipient": {
     "message": "Pievienojiet vismaz vienu adresātu."
   },

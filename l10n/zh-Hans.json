@@ -1322,6 +1322,39 @@
   "composer.original": {
     "message": "原始邮件"
   },
+  "composer.tab.message": {
+    "message": "邮件"
+  },
+  "composer.tab.insert": {
+    "message": "插入"
+  },
+  "composer.tab.format": {
+    "message": "设置文本格式"
+  },
+  "composer.tab.options": {
+    "message": "选项"
+  },
+  "composer.group.text": {
+    "message": "基本文本"
+  },
+  "composer.group.paragraph": {
+    "message": "段落"
+  },
+  "composer.group.include": {
+    "message": "添加"
+  },
+  "composer.group.fields": {
+    "message": "显示字段"
+  },
+  "composer.group.tracking": {
+    "message": "跟踪"
+  },
+  "composer.group.sending": {
+    "message": "发送"
+  },
+  "composer.save_draft": {
+    "message": "保存草稿"
+  },
   "composer.no_recipient": {
     "message": "请至少添加一个收件人。"
   },

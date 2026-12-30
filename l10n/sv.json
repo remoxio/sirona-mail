@@ -1322,6 +1322,39 @@
   "composer.original": {
     "message": "Ursprungligt meddelande"
   },
+  "composer.tab.message": {
+    "message": "Meddelande"
+  },
+  "composer.tab.insert": {
+    "message": "Infoga"
+  },
+  "composer.tab.format": {
+    "message": "Formatera text"
+  },
+  "composer.tab.options": {
+    "message": "Alternativ"
+  },
+  "composer.group.text": {
+    "message": "Grundläggande text"
+  },
+  "composer.group.paragraph": {
+    "message": "Stycke"
+  },
+  "composer.group.include": {
+    "message": "Inkludera"
+  },
+  "composer.group.fields": {
+    "message": "Visa fält"
+  },
+  "composer.group.tracking": {
+    "message": "Spårning"
+  },
+  "composer.group.sending": {
+    "message": "Sändning"
+  },
+  "composer.save_draft": {
+    "message": "Spara utkast"
+  },
   "composer.no_recipient": {
     "message": "Lägg till minst en mottagare."
   },

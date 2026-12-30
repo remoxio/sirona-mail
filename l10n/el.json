@@ -1322,6 +1322,39 @@
   "composer.original": {
     "message": "Αρχικό μήνυμα"
   },
+  "composer.tab.message": {
+    "message": "Μήνυμα"
+  },
+  "composer.tab.insert": {
+    "message": "Εισαγωγή"
+  },
+  "composer.tab.format": {
+    "message": "Μορφοποίηση κειμένου"
+  },
+  "composer.tab.options": {
+    "message": "Επιλογές"
+  },
+  "composer.group.text": {
+    "message": "Βασικό κείμενο"
+  },
+  "composer.group.paragraph": {
+    "message": "Παράγραφος"
+  },
+  "composer.group.include": {
+    "message": "Συμπερίληψη"
+  },
+  "composer.group.fields": {
+    "message": "Εμφάνιση πεδίων"
+  },
+  "composer.group.tracking": {
+    "message": "Παρακολούθηση"
+  },
+  "composer.group.sending": {
+    "message": "Αποστολή"
+  },
+  "composer.save_draft": {
+    "message": "Αποθήκευση πρόχειρου"
+  },
   "composer.no_recipient": {
     "message": "Προσθέστε τουλάχιστον έναν παραλήπτη."
   },

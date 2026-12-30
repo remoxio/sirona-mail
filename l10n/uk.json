@@ -1322,6 +1322,39 @@
   "composer.original": {
     "message": "Початковий лист"
   },
+  "composer.tab.message": {
+    "message": "Лист"
+  },
+  "composer.tab.insert": {
+    "message": "Вставлення"
+  },
+  "composer.tab.format": {
+    "message": "Форматування тексту"
+  },
+  "composer.tab.options": {
+    "message": "Параметри"
+  },
+  "composer.group.text": {
+    "message": "Основний текст"
+  },
+  "composer.group.paragraph": {
+    "message": "Абзац"
+  },
+  "composer.group.include": {
+    "message": "Додати"
+  },
+  "composer.group.fields": {
+    "message": "Показати поля"
+  },
+  "composer.group.tracking": {
+    "message": "Відстеження"
+  },
+  "composer.group.sending": {
+    "message": "Надсилання"
+  },
+  "composer.save_draft": {
+    "message": "Зберегти чернетку"
+  },
   "composer.no_recipient": {
     "message": "Додайте принаймні одного одержувача."
   },

@@ -59,6 +59,10 @@ pub const BARS: [(CommandBar, &str); 3] = [
     (CommandBar::Simplified, "settings.command_bar.simplified"),
 ];
 
+// The first composer tab's number, after the ribbon's own.
+pub const COMPOSE: usize = RIBBON.len() + 1;
+use crate::composer::ribbon_tabs::TABS as COMPOSE_TABS;
+
 const LOOKS: [Look; 3] = [Look::Large, Look::Simple, Look::Bar { icons: true, labels: false }];
 
 pub struct Group {
@@ -125,11 +129,15 @@ impl MailWindow {
                 // Home, then the tabs with something to run here: Folder only in Mail.
                 let own_view = matches!(self.view, View::Mail | View::Calendar | View::People);
                 let mail_view = |at: usize| own_view && RIBBON[at - 1].0 == "menu.view";
+                // A message written in a tab brings its own tabs after them.
+                let writing = self.writing();
+                let composing = writing.as_ref().map_or(0, |_| COMPOSE_TABS.len());
                 let shown: Vec<usize> = std::iter::once(0)
                     .chain((1..=RIBBON.len()).filter(|at| {
                         mail_view(*at)
                             || RIBBON[at - 1].1.iter().flat_map(|(_, list)| list.iter()).any(|c| self.can(*c))
                     }))
+                    .chain(COMPOSE..COMPOSE + composing)
                     .collect();
                 let open = if shown.contains(&self.ribbon_tab) { self.ribbon_tab } else { 0 };
                 // Narrowed as the window is, as Outlook's: large buttons, small ones, icons alone.
@@ -141,6 +149,10 @@ impl MailWindow {
                 let level = (first..LOOKS.len()).find(|level| fits(*level)).unwrap_or(first);
                 let (look, large) = (LOOKS[level], level == 0);
                 let groups = match open.checked_sub(1).and_then(|at| RIBBON.get(at)) {
+                    _ if open >= COMPOSE => writing.map_or_else(Vec::new, |composer| {
+                        let groups = composer.read(cx).ribbon_groups(open - COMPOSE, look, cx);
+                        groups.into_iter().map(|(caption, items)| group(caption, items)).collect()
+                    }),
                     Some(_) if mail_view(open) && self.view == View::Calendar => self.calendar_view_tab(look, cx),
                     Some(_) if mail_view(open) && self.view == View::People => self.people_view_tab(look, cx),
                     Some(_) if mail_view(open) => self.mail_view_tab(look, cx),
@@ -154,6 +166,7 @@ impl MailWindow {
                 };
                 let names = shown.iter().map(|at| match at {
                     0 => sm_core::t!("ribbon.home"),
+                    at if *at >= COMPOSE => sm_core::l10n::tr(COMPOSE_TABS[at - COMPOSE]),
                     at => sm_core::l10n::tr(RIBBON[at - 1].0),
                 });
                 let tabs = TabBar::new("ribbon-tabs")
@@ -224,6 +237,7 @@ impl MailWindow {
                         true => row.child(
                             v_flex()
                                 .items_center()
+                                .justify_between()
                                 .child(h_flex().gap_0p5().items_start().children(group.items))
                                 .child(div().text_size(px(11.)).text_color(muted).child(group.caption)),
                         ),

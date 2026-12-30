@@ -1322,6 +1322,39 @@
   "composer.original": {
     "message": "Oprindelig besked"
   },
+  "composer.tab.message": {
+    "message": "Besked"
+  },
+  "composer.tab.insert": {
+    "message": "Indsæt"
+  },
+  "composer.tab.format": {
+    "message": "Formatér tekst"
+  },
+  "composer.tab.options": {
+    "message": "Indstillinger"
+  },
+  "composer.group.text": {
+    "message": "Grundlæggende tekst"
+  },
+  "composer.group.paragraph": {
+    "message": "Afsnit"
+  },
+  "composer.group.include": {
+    "message": "Medtag"
+  },
+  "composer.group.fields": {
+    "message": "Vis felter"
+  },
+  "composer.group.tracking": {
+    "message": "Sporing"
+  },
+  "composer.group.sending": {
+    "message": "Afsendelse"
+  },
+  "composer.save_draft": {
+    "message": "Gem kladde"
+  },
   "composer.no_recipient": {
     "message": "Tilføj mindst én modtager."
   },

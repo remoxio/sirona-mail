@@ -11,6 +11,7 @@ use sm_core::ai::{self, Task};
 use sm_core::t;
 
 use super::Composer;
+use crate::ribbon::Look;
 
 pub struct Writing {
     input: Entity<InputState>,
@@ -21,17 +22,13 @@ pub struct Writing {
 }
 
 impl Composer {
-    pub(super) fn ai_button(&self, cx: &mut Context<Self>) -> Option<Button> {
+    pub(crate) fn ai_button(&self, look: Look) -> Option<Button> {
         self.ai.then(|| {
-            Button::new("ai-write")
-                .ghost()
-                .small()
-                .icon(IconName::Sparkles)
-                .label(t!("composer.ai"))
+            look.button(Button::new("ai-write"), IconName::Sparkles, t!("composer.ai"))
                 .selected(self.writing.is_some())
                 .disabled(self.sending)
                 .tooltip(t!("composer.ai.tooltip"))
-                .on_click(cx.listener(|this, _, window, cx| match this.writing {
+                .on_click(self.act(|this, window, cx| match this.writing {
                     Some(_) => this.close_writing(cx),
                     None => this.open_writing(window, cx),
                 }))

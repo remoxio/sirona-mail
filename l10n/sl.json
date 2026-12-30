@@ -1322,6 +1322,39 @@
   "composer.original": {
     "message": "Izvirno sporočilo"
   },
+  "composer.tab.message": {
+    "message": "Sporočilo"
+  },
+  "composer.tab.insert": {
+    "message": "Vstavljanje"
+  },
+  "composer.tab.format": {
+    "message": "Oblikovanje besedila"
+  },
+  "composer.tab.options": {
+    "message": "Možnosti"
+  },
+  "composer.group.text": {
+    "message": "Osnovno besedilo"
+  },
+  "composer.group.paragraph": {
+    "message": "Odstavek"
+  },
+  "composer.group.include": {
+    "message": "Vključi"
+  },
+  "composer.group.fields": {
+    "message": "Pokaži polja"
+  },
+  "composer.group.tracking": {
+    "message": "Sledenje"
+  },
+  "composer.group.sending": {
+    "message": "Pošiljanje"
+  },
+  "composer.save_draft": {
+    "message": "Shrani osnutek"
+  },
   "composer.no_recipient": {
     "message": "Dodajte vsaj enega prejemnika."
   },

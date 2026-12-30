@@ -1322,6 +1322,39 @@
   "composer.original": {
     "message": "원본 메시지"
   },
+  "composer.tab.message": {
+    "message": "메시지"
+  },
+  "composer.tab.insert": {
+    "message": "삽입"
+  },
+  "composer.tab.format": {
+    "message": "텍스트 서식"
+  },
+  "composer.tab.options": {
+    "message": "옵션"
+  },
+  "composer.group.text": {
+    "message": "기본 텍스트"
+  },
+  "composer.group.paragraph": {
+    "message": "단락"
+  },
+  "composer.group.include": {
+    "message": "포함"
+  },
+  "composer.group.fields": {
+    "message": "필드 표시"
+  },
+  "composer.group.tracking": {
+    "message": "추적"
+  },
+  "composer.group.sending": {
+    "message": "보내기"
+  },
+  "composer.save_draft": {
+    "message": "임시 보관"
+  },
   "composer.no_recipient": {
     "message": "받는 사람을 한 명 이상 추가하세요."
   },

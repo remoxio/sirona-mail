@@ -1322,6 +1322,39 @@
   "composer.original": {
     "message": "Messaggio originale"
   },
+  "composer.tab.message": {
+    "message": "Messaggio"
+  },
+  "composer.tab.insert": {
+    "message": "Inserisci"
+  },
+  "composer.tab.format": {
+    "message": "Formato testo"
+  },
+  "composer.tab.options": {
+    "message": "Opzioni"
+  },
+  "composer.group.text": {
+    "message": "Testo di base"
+  },
+  "composer.group.paragraph": {
+    "message": "Paragrafo"
+  },
+  "composer.group.include": {
+    "message": "Includi"
+  },
+  "composer.group.fields": {
+    "message": "Mostra campi"
+  },
+  "composer.group.tracking": {
+    "message": "Verifica"
+  },
+  "composer.group.sending": {
+    "message": "Invio"
+  },
+  "composer.save_draft": {
+    "message": "Salva bozza"
+  },
   "composer.no_recipient": {
     "message": "Aggiungi almeno un destinatario."
   },

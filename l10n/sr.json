@@ -1322,6 +1322,39 @@
   "composer.original": {
     "message": "Оригинална порука"
   },
+  "composer.tab.message": {
+    "message": "Порука"
+  },
+  "composer.tab.insert": {
+    "message": "Уметање"
+  },
+  "composer.tab.format": {
+    "message": "Обликовање текста"
+  },
+  "composer.tab.options": {
+    "message": "Опције"
+  },
+  "composer.group.text": {
+    "message": "Основни текст"
+  },
+  "composer.group.paragraph": {
+    "message": "Пасус"
+  },
+  "composer.group.include": {
+    "message": "Укључи"
+  },
+  "composer.group.fields": {
+    "message": "Прикажи поља"
+  },
+  "composer.group.tracking": {
+    "message": "Праћење"
+  },
+  "composer.group.sending": {
+    "message": "Слање"
+  },
+  "composer.save_draft": {
+    "message": "Сачувај радну верзију"
+  },
   "composer.no_recipient": {
     "message": "Додајте бар једног примаоца."
   },

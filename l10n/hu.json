@@ -1322,6 +1322,39 @@
   "composer.original": {
     "message": "Eredeti üzenet"
   },
+  "composer.tab.message": {
+    "message": "Üzenet"
+  },
+  "composer.tab.insert": {
+    "message": "Beszúrás"
+  },
+  "composer.tab.format": {
+    "message": "Szöveg formázása"
+  },
+  "composer.tab.options": {
+    "message": "Beállítások"
+  },
+  "composer.group.text": {
+    "message": "Egyszerű formázás"
+  },
+  "composer.group.paragraph": {
+    "message": "Bekezdés"
+  },
+  "composer.group.include": {
+    "message": "Tartalmazza"
+  },
+  "composer.group.fields": {
+    "message": "Mezők megjelenítése"
+  },
+  "composer.group.tracking": {
+    "message": "Nyomkövetés"
+  },
+  "composer.group.sending": {
+    "message": "Küldés"
+  },
+  "composer.save_draft": {
+    "message": "Piszkozat mentése"
+  },
   "composer.no_recipient": {
     "message": "Adj meg legalább egy címzettet."
   },

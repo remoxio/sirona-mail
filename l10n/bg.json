@@ -1322,6 +1322,39 @@
   "composer.original": {
     "message": "Оригинално съобщение"
   },
+  "composer.tab.message": {
+    "message": "Съобщение"
+  },
+  "composer.tab.insert": {
+    "message": "Вмъкване"
+  },
+  "composer.tab.format": {
+    "message": "Форматиране на текст"
+  },
+  "composer.tab.options": {
+    "message": "Опции"
+  },
+  "composer.group.text": {
+    "message": "Основен текст"
+  },
+  "composer.group.paragraph": {
+    "message": "Абзац"
+  },
+  "composer.group.include": {
+    "message": "Включване"
+  },
+  "composer.group.fields": {
+    "message": "Показване на полета"
+  },
+  "composer.group.tracking": {
+    "message": "Проследяване"
+  },
+  "composer.group.sending": {
+    "message": "Изпращане"
+  },
+  "composer.save_draft": {
+    "message": "Запиши чернова"
+  },
   "composer.no_recipient": {
     "message": "Добавете поне един получател."
   },

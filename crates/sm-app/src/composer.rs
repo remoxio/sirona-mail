@@ -18,7 +18,7 @@ use sm_core::rich::Mark;
 use sm_core::t;
 use sm_core::templates::{self, Template};
 use sm_core::{Attachment, FolderRole, Identity, Mailbox, MessageSummary, Original, Outgoing, Respond};
-use sm_engine::{Appearance, Command};
+use sm_engine::{Appearance, Command, CommandBar};
 
 use crate::attachments_view::{icon_for, size_text};
 use crate::respond::Draft;
@@ -28,6 +28,7 @@ use crate::{MailWindow, folder_tree};
 mod ai;
 mod formatting;
 mod quoted;
+pub mod ribbon_tabs;
 pub use formatting::{Bold, Italic, Underline};
 
 actions!(composer, [SendMail]);
@@ -36,6 +37,8 @@ const AUTOSAVE: u64 = 30;
 const FIELDS: [&str; 3] = ["composer.field.to", "composer.field.cc", "composer.field.bcc"];
 
 type Choice = Entity<SelectState<Vec<SharedString>>>;
+// How a button is drawn where it sits: the composer's own bars or the ribbon.
+pub type Size = fn(Button) -> Button;
 
 // Typed from the start of a word of the name or of the address, or the whole name.
 // Someone, or a group with its people.
@@ -60,6 +63,7 @@ fn signed(signature: &str) -> String {
 
 pub struct Composer {
     mail: WeakEntity<MailWindow>,
+    this: WeakEntity<Self>,
     number: u64,
     // In a tab of the main window, not a window of its own.
     tabbed: bool,
@@ -489,6 +493,7 @@ impl Composer {
         }
         let mut composer = Self {
             mail,
+            this: cx.weak_entity(),
             number,
             tabbed,
             account,
@@ -969,6 +974,9 @@ impl Render for Composer {
         let (border, muted, danger, drop) = (theme.border, theme.muted_foreground, theme.danger, theme.drop_target);
         let title = self.title(cx);
         let sending = self.sending;
+        // In a tab, the main window's ribbon holds the buttons the toolbar and format bar would.
+        let ribbon = self.tabbed
+            && self.mail.upgrade().is_some_and(|mail| mail.read(cx).settings.command_bar != CommandBar::Toolbar);
         // The main toolbar's buttons, so both bars are as tall.
         let look = Look::Bar { icons: true, labels: true };
         let bar = crate::hsla_of(crate::Surfaces::get(cx).panel);
@@ -1016,24 +1024,13 @@ impl Render for Composer {
                 .tooltip_with_action(t!("composer.send"), &SendMail, Some("Composer"))
                 .on_click(cx.listener(|composer, _, window, cx| composer.send(window, cx))),
             )
-            .child(self.later_button(look, sending, cx))
-            .child(self.templates_button(look, cx))
-            .children(self.ai_button(cx))
-            .child(
-                look.button(Button::new("attach"), IconName::Paperclip, t!("composer.attach"))
-                    .disabled(sending)
-                    .on_click(cx.listener(|composer, _, window, cx| composer.pick_files(window, cx))),
-            )
-            .child(
-                look.button(Button::new("receipt"), IconName::MailCheck, t!("composer.receipt"))
-                    .selected(self.receipt)
-                    .tooltip(t!("composer.receipt.tooltip"))
-                    .on_click(cx.listener(|composer, _, _, cx| {
-                        composer.receipt = !composer.receipt;
-                        cx.notify();
-                    })),
-            )
-            .child(div().flex_1())
+            .when(!ribbon, |bar| {
+                bar.child(self.later_button(look))
+                    .child(self.templates_button(look))
+                    .children(self.ai_button(look))
+                    .child(self.attach_button(look))
+                    .child(self.receipt_button(look))
+            })
             .child(
                 Look::Bar { icons: true, labels: false }
                     .button(Button::new("discard"), IconName::Trash, t!("composer.discard"))
@@ -1065,7 +1062,7 @@ impl Render for Composer {
             .children(self.problem.clone().map(|problem| {
                 div().px_3().py_1p5().text_sm().text_color(danger).border_b_1().border_color(border).child(problem)
             }))
-            .child(self.format_bar(cx))
+            .child(self.format_bar(!ribbon, cx))
             .child(
                 v_flex()
                     .flex_1()
@@ -1097,8 +1094,17 @@ impl Render for Composer {
 }
 
 impl Composer {
-    fn templates_button(&self, look: Look, cx: &mut Context<Self>) -> impl IntoElement {
-        let (composer, mail) = (cx.weak_entity(), self.mail.clone());
+    // A click that reaches this composer from wherever its button is drawn.
+    pub(crate) fn act(
+        &self,
+        act: impl Fn(&mut Self, &mut Window, &mut Context<Self>) + 'static,
+    ) -> impl Fn(&ClickEvent, &mut Window, &mut App) + 'static {
+        let this = self.this.clone();
+        move |_, window, cx| drop(this.update(cx, |this, cx| act(this, window, cx)))
+    }
+
+    pub(crate) fn templates_button(&self, look: Look) -> impl IntoElement + use<> {
+        let (composer, mail) = (self.this.clone(), self.mail.clone());
         look.button(Button::new("templates"), IconName::File, t!("composer.templates")).dropdown_menu(
             move |mut menu, _, cx| {
                 let templates = mail.upgrade().map(|mail| mail.read(cx).settings.templates.clone()).unwrap_or_default();
@@ -1137,8 +1143,8 @@ impl Composer {
         });
     }
 
-    fn later_button(&self, look: Look, sending: bool, cx: &mut Context<Self>) -> impl IntoElement {
-        let composer = cx.weak_entity();
+    pub(crate) fn later_button(&self, look: Look) -> impl IntoElement + use<> {
+        let (composer, sending) = (self.this.clone(), self.sending);
         look.button(Button::new("send-later"), IconName::Clock, t!("composer.later")).disabled(sending).dropdown_menu(
             move |mut menu, _, _| {
                 for (name, at) in sm_core::snooze::presets(Local::now()) {

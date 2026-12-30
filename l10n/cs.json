@@ -1322,6 +1322,39 @@
   "composer.original": {
     "message": "Původní zpráva"
   },
+  "composer.tab.message": {
+    "message": "Zpráva"
+  },
+  "composer.tab.insert": {
+    "message": "Vložení"
+  },
+  "composer.tab.format": {
+    "message": "Formát textu"
+  },
+  "composer.tab.options": {
+    "message": "Možnosti"
+  },
+  "composer.group.text": {
+    "message": "Základní text"
+  },
+  "composer.group.paragraph": {
+    "message": "Odstavec"
+  },
+  "composer.group.include": {
+    "message": "Zahrnout"
+  },
+  "composer.group.fields": {
+    "message": "Zobrazit pole"
+  },
+  "composer.group.tracking": {
+    "message": "Sledování"
+  },
+  "composer.group.sending": {
+    "message": "Odeslání"
+  },
+  "composer.save_draft": {
+    "message": "Uložit koncept"
+  },
   "composer.no_recipient": {
     "message": "Přidejte alespoň jednoho příjemce."
   },

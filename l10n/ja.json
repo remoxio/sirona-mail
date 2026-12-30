@@ -1322,6 +1322,39 @@
   "composer.original": {
     "message": "元のメッセージ"
   },
+  "composer.tab.message": {
+    "message": "メッセージ"
+  },
+  "composer.tab.insert": {
+    "message": "挿入"
+  },
+  "composer.tab.format": {
+    "message": "書式設定"
+  },
+  "composer.tab.options": {
+    "message": "オプション"
+  },
+  "composer.group.text": {
+    "message": "基本テキスト"
+  },
+  "composer.group.paragraph": {
+    "message": "段落"
+  },
+  "composer.group.include": {
+    "message": "添付"
+  },
+  "composer.group.fields": {
+    "message": "フィールドの表示"
+  },
+  "composer.group.tracking": {
+    "message": "追跡"
+  },
+  "composer.group.sending": {
+    "message": "送信"
+  },
+  "composer.save_draft": {
+    "message": "下書きを保存"
+  },
   "composer.no_recipient": {
     "message": "宛先を少なくとも 1 つ追加してください。"
   },

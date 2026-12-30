@@ -1322,6 +1322,39 @@
   "composer.original": {
     "message": "Mesaj original"
   },
+  "composer.tab.message": {
+    "message": "Mesaj"
+  },
+  "composer.tab.insert": {
+    "message": "Inserare"
+  },
+  "composer.tab.format": {
+    "message": "Formatare text"
+  },
+  "composer.tab.options": {
+    "message": "Opțiuni"
+  },
+  "composer.group.text": {
+    "message": "Text de bază"
+  },
+  "composer.group.paragraph": {
+    "message": "Paragraf"
+  },
+  "composer.group.include": {
+    "message": "Includere"
+  },
+  "composer.group.fields": {
+    "message": "Afișare câmpuri"
+  },
+  "composer.group.tracking": {
+    "message": "Urmărire"
+  },
+  "composer.group.sending": {
+    "message": "Trimitere"
+  },
+  "composer.save_draft": {
+    "message": "Salvează ciorna"
+  },
   "composer.no_recipient": {
     "message": "Adăugați cel puțin un destinatar."
   },

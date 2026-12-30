@@ -1756,6 +1756,50 @@
     "description": "Composer › the original under a reply or forward",
     "message": "Original message"
   },
+  "composer.tab.message": {
+    "description": "Ribbon tabs while writing in a tab",
+    "message": "Message"
+  },
+  "composer.tab.insert": {
+    "description": "Ribbon tabs while writing in a tab",
+    "message": "Insert"
+  },
+  "composer.tab.format": {
+    "description": "Ribbon tabs while writing in a tab",
+    "message": "Format text"
+  },
+  "composer.tab.options": {
+    "description": "Ribbon tabs while writing in a tab",
+    "message": "Options"
+  },
+  "composer.group.text": {
+    "description": "Ribbon tabs while writing in a tab",
+    "message": "Basic text"
+  },
+  "composer.group.paragraph": {
+    "description": "Ribbon tabs while writing in a tab",
+    "message": "Paragraph"
+  },
+  "composer.group.include": {
+    "description": "Ribbon tabs while writing in a tab",
+    "message": "Include"
+  },
+  "composer.group.fields": {
+    "description": "Ribbon tabs while writing in a tab",
+    "message": "Show fields"
+  },
+  "composer.group.tracking": {
+    "description": "Ribbon tabs while writing in a tab",
+    "message": "Tracking"
+  },
+  "composer.group.sending": {
+    "description": "Ribbon tabs while writing in a tab",
+    "message": "Sending"
+  },
+  "composer.save_draft": {
+    "description": "Ribbon tabs while writing in a tab",
+    "message": "Save draft"
+  },
   "composer.no_recipient": {
     "description": "Problem",
     "message": "Add at least one recipient."

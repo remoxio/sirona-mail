@@ -1322,6 +1322,39 @@
   "composer.original": {
     "message": "Algne kiri"
   },
+  "composer.tab.message": {
+    "message": "Kiri"
+  },
+  "composer.tab.insert": {
+    "message": "Lisa"
+  },
+  "composer.tab.format": {
+    "message": "Teksti vorming"
+  },
+  "composer.tab.options": {
+    "message": "Suvandid"
+  },
+  "composer.group.text": {
+    "message": "Põhitekst"
+  },
+  "composer.group.paragraph": {
+    "message": "Lõik"
+  },
+  "composer.group.include": {
+    "message": "Kaasa"
+  },
+  "composer.group.fields": {
+    "message": "Näita välju"
+  },
+  "composer.group.tracking": {
+    "message": "Jälgimine"
+  },
+  "composer.group.sending": {
+    "message": "Saatmine"
+  },
+  "composer.save_draft": {
+    "message": "Salvesta mustand"
+  },
   "composer.no_recipient": {
     "message": "Lisa vähemalt üks adressaat."
   },

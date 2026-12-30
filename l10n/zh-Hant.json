@@ -1322,6 +1322,39 @@
   "composer.original": {
     "message": "原始郵件"
   },
+  "composer.tab.message": {
+    "message": "郵件"
+  },
+  "composer.tab.insert": {
+    "message": "插入"
+  },
+  "composer.tab.format": {
+    "message": "設定文字格式"
+  },
+  "composer.tab.options": {
+    "message": "選項"
+  },
+  "composer.group.text": {
+    "message": "基本文字"
+  },
+  "composer.group.paragraph": {
+    "message": "段落"
+  },
+  "composer.group.include": {
+    "message": "加入"
+  },
+  "composer.group.fields": {
+    "message": "顯示欄位"
+  },
+  "composer.group.tracking": {
+    "message": "追蹤"
+  },
+  "composer.group.sending": {
+    "message": "傳送"
+  },
+  "composer.save_draft": {
+    "message": "儲存草稿"
+  },
   "composer.no_recipient": {
     "message": "請至少新增一位收件者。"
   },

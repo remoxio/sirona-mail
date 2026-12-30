@@ -1322,6 +1322,39 @@
   "composer.original": {
     "message": "ข้อความต้นฉบับ"
   },
+  "composer.tab.message": {
+    "message": "ข้อความ"
+  },
+  "composer.tab.insert": {
+    "message": "แทรก"
+  },
+  "composer.tab.format": {
+    "message": "จัดรูปแบบข้อความ"
+  },
+  "composer.tab.options": {
+    "message": "ตัวเลือก"
+  },
+  "composer.group.text": {
+    "message": "ข้อความพื้นฐาน"
+  },
+  "composer.group.paragraph": {
+    "message": "ย่อหน้า"
+  },
+  "composer.group.include": {
+    "message": "รวม"
+  },
+  "composer.group.fields": {
+    "message": "แสดงเขตข้อมูล"
+  },
+  "composer.group.tracking": {
+    "message": "การติดตาม"
+  },
+  "composer.group.sending": {
+    "message": "การส่ง"
+  },
+  "composer.save_draft": {
+    "message": "บันทึกฉบับร่าง"
+  },
   "composer.no_recipient": {
     "message": "เพิ่มผู้รับอย่างน้อยหนึ่งคน"
   },
