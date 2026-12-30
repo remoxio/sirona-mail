@@ -164,7 +164,9 @@ impl MailWindow {
                 }
                 this.toggle_switcher(window, cx)
             }));
-        let chevron = Icon::new(IconName::ChevronDown).xsmall().text_color(muted);
+        // The list opens beside the card.
+        let chevron =
+            Icon::new(if open { IconName::ChevronLeft } else { IconName::ChevronRight }).xsmall().text_color(muted);
         let card = match wide {
             true => card
                 .flex_1()
