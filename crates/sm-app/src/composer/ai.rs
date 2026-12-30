@@ -1,5 +1,4 @@
 // Write from notes, or rewrite the selection, by the model server; the answer is kept only when asked.
-use std::ops::Range;
 
 use gpui_kit::assets::IconName;
 use gpui_kit::component::button::{Button, ButtonVariants};
@@ -10,13 +9,15 @@ use gpui_kit::*;
 use sm_core::ai::{self, Task};
 use sm_core::t;
 
+use gpui_rich::prelude::RichCommand;
+
 use super::Composer;
 use crate::ribbon::Look;
 
 pub struct Writing {
     input: Entity<InputState>,
     // The range asked about and the body then.
-    asked: Option<(Range<usize>, String)>,
+    asked: Option<(Option<gpui_rich::prelude::DocumentSelection>, String)>,
     answer: Option<Result<String, String>>,
     _enter: Subscription,
 }
@@ -58,14 +59,11 @@ impl Composer {
         if typed.is_empty() || writing.asked.is_some() && writing.answer.is_none() {
             return;
         }
-        let body = self.body.read(cx).value().to_string();
-        let range = self.body.read(cx).selected_range();
-        let selected = body.get(range.clone()).unwrap_or_default().to_string();
+        let (body, editor) = (self.text(cx), self.body.read(cx));
+        let range = editor.query(gpui_rich::model::query::SelectionState).selection;
+        let selected = editor.query(gpui_rich::model::query::SelectedPlainText).unwrap_or_default();
         let (task, text) = match selected.trim().is_empty() {
-            true => (
-                Task::Write(typed),
-                self.quoted.as_ref().map_or_else(|| self.quote.clone(), |quoted| quoted.text.clone()),
-            ),
+            true => (Task::Write(typed), self.quote.clone()),
             false => (Task::Rewrite(typed), selected),
         };
         let subject = self.subject.read(cx).value().to_string();
@@ -100,12 +98,11 @@ impl Composer {
     fn keep_ai(&mut self, window: &mut Window, cx: &mut Context<Self>) {
         let Some(writing) = self.writing.take() else { return };
         let (Some((range, then)), Some(Ok(answer))) = (writing.asked, writing.answer) else { return };
-        let range = match self.body.read(cx).value() == then {
-            true => range,
-            false => self.body.read(cx).selected_range(),
-        };
-        self.edit_body(range, &answer, window, cx);
-        cx.notify();
+        if self.text(cx) == then {
+            let select = RichCommand::SetSelection(range.map(Box::new));
+            self.body.update(cx, |body, cx| body.dispatch_programmatic_command(select, cx));
+        }
+        self.command(RichCommand::PasteText(answer), window, cx);
     }
 
     pub(super) fn writing_row(&self, cx: &mut Context<Self>) -> Option<Div> {

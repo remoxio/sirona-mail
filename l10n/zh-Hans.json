@@ -1319,9 +1319,6 @@
   "composer.new": {
     "message": "新邮件"
   },
-  "composer.original": {
-    "message": "原始邮件"
-  },
   "composer.tab.message": {
     "message": "邮件"
   },

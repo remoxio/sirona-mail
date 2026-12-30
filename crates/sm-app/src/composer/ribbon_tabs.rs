@@ -51,9 +51,9 @@ impl Composer {
         }
     }
 
-    fn paragraph_group(&self) -> Vec<AnyElement> {
+    fn paragraph_group(&self, cx: &App) -> Vec<AnyElement> {
         let size: Size = |button| button.ghost().tool_button().small();
-        self.list_buttons(size).into_iter().map(IntoElement::into_any_element).collect()
+        self.list_buttons(size, cx).into_iter().map(IntoElement::into_any_element).collect()
     }
 
     fn include_group(&self, look: Look, templates: bool, cx: &App) -> Vec<AnyElement> {
@@ -74,7 +74,7 @@ impl Composer {
     // The groups of composer tab `tab`, with their captions.
     pub(crate) fn ribbon_groups(&self, tab: usize, look: Look, cx: &App) -> Vec<(String, Vec<AnyElement>)> {
         let text = || (t!("composer.group.text"), self.text_group(look, cx));
-        let paragraph = || (t!("composer.group.paragraph"), self.paragraph_group());
+        let paragraph = || (t!("composer.group.paragraph"), self.paragraph_group(cx));
         match tab {
             0 => vec![text(), paragraph(), (t!("composer.group.include"), self.include_group(look, false, cx))],
             1 => vec![(t!("composer.group.include"), self.include_group(look, true, cx))],

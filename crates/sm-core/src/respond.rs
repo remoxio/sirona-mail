@@ -28,16 +28,13 @@ pub struct Draft {
     pub files: Vec<std::path::PathBuf>,
     pub receipt: bool,
     pub signed: bool,
-    // The formatting of `text`.
-    pub rich: crate::rich::Rich,
+    // The message as HTML when it has one, `text` with its formatting.
+    pub html: Option<String>,
     // Its own font; new messages take the last one picked.
     pub font: Option<crate::rich::Font>,
-    // An HTML original kept as it looked, below the text: its quote as HTML and as plain text, its sender.
-    pub quoted: Option<MessageBody>,
+    // An HTML original's quote as HTML, for the editor in place of `quote`.
+    pub quoted: Option<String>,
 }
-
-// Where the kept original starts in a message written here.
-const QUOTE_MARK: &str = "<div id=\"sirona-quote\">";
 
 // Each `<tag>…</tag>` taken out.
 fn without(html: &str, tag: &str) -> String {
@@ -81,22 +78,7 @@ pub fn quote_html(header: &[String], original: &str, cite: bool) -> String {
         ),
         false => inner,
     };
-    format!("{QUOTE_MARK}<br><div>{}</div><br>{inner}</div>", header.join("<br>"))
-}
-
-// The written message's HTML with the kept original at its end.
-pub fn with_quote(own: &str, quote: &str) -> String {
-    match own.rfind("</body>") {
-        Some(end) => format!("{}{quote}{}", &own[..end], &own[end..]),
-        None => format!("{own}{quote}"),
-    }
-}
-
-// A message written here, split into what was written and the original it keeps.
-pub fn split_quote(html: &str) -> (String, Option<String>) {
-    let Some(at) = html.find(QUOTE_MARK) else { return (html.to_string(), None) };
-    let end = html.rfind("</body>").filter(|end| *end > at).unwrap_or(html.len());
-    (format!("{}{}", &html[..at], &html[end..]), Some(html[at..end].to_string()))
+    format!("<div><br><div>{}</div><br>{inner}</div>", header.join("<br>"))
 }
 
 // Each address once, none in `skip`, which grows with them.
@@ -191,14 +173,7 @@ pub fn draft(respond: Respond, folder: &str, message: &MessageSummary, body: &Me
         references: headers.references.clone(),
         attachments: if respond == Respond::Forward { body.attachments.clone() } else { Vec::new() },
     };
-    // An HTML original is kept as it looked; the plain text quote goes with it for the text part.
-    let quoted = body.html.as_deref().map(|html| MessageBody {
-        html: Some(quote_html(&header, html, respond != Respond::Forward)),
-        text: quote.clone(),
-        headers: headers.clone(),
-        ..MessageBody::default()
-    });
-    let quote = if quoted.is_some() { String::new() } else { quote };
+    let quoted = body.html.as_deref().map(|html| quote_html(&header, html, respond != Respond::Forward));
     Draft { to, cc, subject, quote, quoted, original: Some(original), came_to, ..Draft::default() }
 }
 
@@ -340,23 +315,17 @@ mod tests {
     }
 
     #[test]
-    fn keeps_an_html_original_and_splits_it_off_again() {
+    fn quotes_an_html_original_as_html_and_as_text() {
         let (message, mut body) = sample(at("Ada", "ada@example.com"));
         body.html = Some(
             "<html><head><style>p{color:red}</style></head><body><style>.pre{display:none}</style><p>Hi &amp; bye</p></body></html>"
                 .into(),
         );
         let reply = draft(Respond::Reply, "INBOX", &message, &body, &[]);
-        assert!(reply.quote.is_empty());
-        let quoted = reply.quoted.unwrap();
-        assert!(quoted.text.contains("> Hi & bye") && !quoted.text.contains("display"), "{}", quoted.text);
-        let quote = quoted.html.unwrap();
+        assert!(reply.quote.contains("> Hi & bye") && !reply.quote.contains("display"), "{}", reply.quote);
+        let quote = reply.quoted.unwrap();
         assert!(quote.contains("<style>p{color:red}</style>") && quote.contains("<blockquote"), "{quote}");
         assert!(!quote.contains("<html") && !quote.contains("</body>"), "{quote}");
-        let sent = super::with_quote("<html><body><p>Thanks</p></body></html>", &quote);
-        assert!(sent.ends_with("</div></body></html>"), "{sent}");
-        assert_eq!(super::split_quote(&sent), ("<html><body><p>Thanks</p></body></html>".into(), Some(quote)));
-        assert_eq!(super::split_quote("<p>x</p>"), ("<p>x</p>".into(), None));
     }
 
     #[test]

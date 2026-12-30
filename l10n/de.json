@@ -1319,9 +1319,6 @@
   "composer.new": {
     "message": "Neue Nachricht"
   },
-  "composer.original": {
-    "message": "Ursprüngliche Nachricht"
-  },
   "composer.tab.message": {
     "message": "Nachricht"
   },

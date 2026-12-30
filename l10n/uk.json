@@ -1319,9 +1319,6 @@
   "composer.new": {
     "message": "Новий лист"
   },
-  "composer.original": {
-    "message": "Початковий лист"
-  },
   "composer.tab.message": {
     "message": "Лист"
   },

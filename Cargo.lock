@@ -926,7 +926,7 @@ dependencies = [
  "objc2 0.6.5",
  "parley",
  "percent-encoding",
- "png",
+ "png 0.18.1",
  "rayon",
  "selectors",
  "skrifa 0.49.0",
@@ -1855,7 +1855,7 @@ dependencies = [
 [[package]]
 name = "desktop-look"
 version = "0.1.0"
-source = "git+https://github.com/remoxio/gpui-helper?rev=ab1d20b4cfb21276a9b6932a1ee6cbbe8de0c69e#ab1d20b4cfb21276a9b6932a1ee6cbbe8de0c69e"
+source = "git+https://github.com/remoxio/gpui-helper?rev=c6974c637f493fc7e14a8b180f09dbeadb81b855#c6974c637f493fc7e14a8b180f09dbeadb81b855"
 dependencies = [
  "dirs 6.0.0",
  "flate2",
@@ -2046,6 +2046,15 @@ dependencies = [
  "toml 1.2.3+spec-1.1.0",
  "vswhom",
  "winreg",
+]
+
+[[package]]
+name = "emojis"
+version = "0.9.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "589871e639330783bc20ad89d32ac1b049e02c273d96c907ca27478c8bc674a2"
+dependencies = [
+ "phf 0.13.1",
 ]
 
 [[package]]
@@ -2750,7 +2759,7 @@ dependencies = [
  "hashbrown 0.17.2",
  "log",
  "peniko",
- "png",
+ "png 0.18.1",
  "skrifa 0.49.0",
  "smallvec",
  "vello_common",
@@ -2824,7 +2833,7 @@ dependencies = [
 [[package]]
 name = "gpui-base"
 version = "0.12.0"
-source = "git+https://github.com/remoxio/gpui-helper?rev=ab1d20b4cfb21276a9b6932a1ee6cbbe8de0c69e#ab1d20b4cfb21276a9b6932a1ee6cbbe8de0c69e"
+source = "git+https://github.com/remoxio/gpui-helper?rev=c6974c637f493fc7e14a8b180f09dbeadb81b855#c6974c637f493fc7e14a8b180f09dbeadb81b855"
 dependencies = [
  "aho-corasick",
  "anyhow",
@@ -2866,7 +2875,7 @@ dependencies = [
 [[package]]
 name = "gpui-component"
 version = "0.12.0"
-source = "git+https://github.com/remoxio/gpui-helper?rev=ab1d20b4cfb21276a9b6932a1ee6cbbe8de0c69e#ab1d20b4cfb21276a9b6932a1ee6cbbe8de0c69e"
+source = "git+https://github.com/remoxio/gpui-helper?rev=c6974c637f493fc7e14a8b180f09dbeadb81b855#c6974c637f493fc7e14a8b180f09dbeadb81b855"
 dependencies = [
  "anyhow",
  "core-text",
@@ -2977,7 +2986,7 @@ dependencies = [
  "strum",
  "taffy 0.15.1",
  "thiserror 2.0.21",
- "tiny-skia-path",
+ "tiny-skia-path 0.12.0",
  "ttf-parser",
  "unicode-segmentation",
  "url",
@@ -3280,7 +3289,7 @@ dependencies = [
 [[package]]
 name = "gpui-look"
 version = "0.1.0"
-source = "git+https://github.com/remoxio/gpui-helper?rev=ab1d20b4cfb21276a9b6932a1ee6cbbe8de0c69e#ab1d20b4cfb21276a9b6932a1ee6cbbe8de0c69e"
+source = "git+https://github.com/remoxio/gpui-helper?rev=c6974c637f493fc7e14a8b180f09dbeadb81b855#c6974c637f493fc7e14a8b180f09dbeadb81b855"
 dependencies = [
  "block2 0.6.2",
  "desktop-look",
@@ -3348,7 +3357,7 @@ dependencies = [
  "strum",
  "taffy 0.15.1",
  "thiserror 2.0.21",
- "tiny-skia-path",
+ "tiny-skia-path 0.12.0",
  "ttf-parser",
  "unicode-segmentation",
  "url",
@@ -3464,7 +3473,7 @@ dependencies = [
 [[package]]
 name = "gpui-pre-linux"
 version = "0.3.15"
-source = "git+https://github.com/remoxio/gpui-helper?rev=ab1d20b4cfb21276a9b6932a1ee6cbbe8de0c69e#ab1d20b4cfb21276a9b6932a1ee6cbbe8de0c69e"
+source = "git+https://github.com/remoxio/gpui-helper?rev=c6974c637f493fc7e14a8b180f09dbeadb81b855#c6974c637f493fc7e14a8b180f09dbeadb81b855"
 dependencies = [
  "accesskit 0.25.2",
  "accesskit_unix 0.24.2",
@@ -3788,6 +3797,27 @@ name = "gpui-pre-ztracing-macro"
 version = "0.3.15"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "59b763457f77f231e128f9cd5d29b34a41905f13b6ea8293e4763b479f5b156c"
+
+[[package]]
+name = "gpui-rich"
+version = "0.1.0-pre.3"
+source = "git+https://github.com/remoxio/gpui-helper?rev=c6974c637f493fc7e14a8b180f09dbeadb81b855#c6974c637f493fc7e14a8b180f09dbeadb81b855"
+dependencies = [
+ "base64 0.22.1",
+ "emojis",
+ "gpui-kit",
+ "image",
+ "regex",
+ "serde",
+ "serde_json",
+ "skrifa 0.44.0",
+ "smallvec",
+ "tiny-skia 0.11.4",
+ "unicode-bidi",
+ "unicode-linebreak",
+ "unicode-segmentation",
+ "web-time",
+]
 
 [[package]]
 name = "granit-parser"
@@ -4467,7 +4497,7 @@ dependencies = [
  "image-webp",
  "moxcms",
  "num-traits",
- "png",
+ "png 0.18.1",
  "qoi",
  "ravif",
  "rayon",
@@ -6551,6 +6581,19 @@ checksum = "f6b464fbc74e149a392436b17d523f769e057cb6877f6a5c4618bc6f11800548"
 
 [[package]]
 name = "png"
+version = "0.17.16"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "82151a2fc869e011c153adc57cf2789ccb8d9906ce52c0b39a6b5697749d7526"
+dependencies = [
+ "bitflags 1.3.2",
+ "crc32fast",
+ "fdeflate",
+ "flate2",
+ "miniz_oxide 0.8.9",
+]
+
+[[package]]
+name = "png"
 version = "0.18.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "60769b8b31b2a9f263dae2776c37b1b28ae246943cf719eb6946a1db05128a61"
@@ -7188,7 +7231,7 @@ dependencies = [
  "pico-args",
  "rgb",
  "svgtypes",
- "tiny-skia",
+ "tiny-skia 0.12.0",
  "usvg 0.49.0",
  "zune-jpeg",
 ]
@@ -7930,6 +7973,7 @@ dependencies = [
  "file-viewer-gpui",
  "gpui-kit",
  "gpui-look",
+ "gpui-rich",
  "image",
  "jiff",
  "mail-parser",
@@ -8186,6 +8230,9 @@ name = "smallvec"
 version = "1.16.6"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "3244542535d5de959d90ec55d1b5ff0fd2bb7b1310223907d5f11932847f7b59"
+dependencies = [
+ "serde",
+]
 
 [[package]]
 name = "smol"
@@ -8899,6 +8946,21 @@ dependencies = [
 
 [[package]]
 name = "tiny-skia"
+version = "0.11.4"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "83d13394d44dae3207b52a326c0c85a8bf87f1541f23b0d143811088497b09ab"
+dependencies = [
+ "arrayref",
+ "arrayvec",
+ "bytemuck",
+ "cfg-if",
+ "log",
+ "png 0.17.16",
+ "tiny-skia-path 0.11.4",
+]
+
+[[package]]
+name = "tiny-skia"
 version = "0.12.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "47ffee5eaaf5527f630fb0e356b90ebdec84d5d18d937c5e440350f88c5a91ea"
@@ -8908,8 +8970,19 @@ dependencies = [
  "bytemuck",
  "cfg-if",
  "log",
- "png",
- "tiny-skia-path",
+ "png 0.18.1",
+ "tiny-skia-path 0.12.0",
+]
+
+[[package]]
+name = "tiny-skia-path"
+version = "0.11.4"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "9c9e7fc0c2e86a30b117d0462aa261b72b7a99b7ebd7deb3a14ceda95c5bdc93"
+dependencies = [
+ "arrayref",
+ "bytemuck",
+ "strict-num",
 ]
 
 [[package]]
@@ -9397,7 +9470,7 @@ dependencies = [
  "skrifa 0.44.0",
  "strict-num",
  "svgtypes",
- "tiny-skia-path",
+ "tiny-skia-path 0.12.0",
  "unicode-bidi",
  "unicode-script",
  "unicode-vo",
@@ -9425,7 +9498,7 @@ dependencies = [
  "skrifa 0.49.0",
  "strict-num",
  "svgtypes",
- "tiny-skia-path",
+ "tiny-skia-path 0.12.0",
  "unicode-bidi",
  "unicode-script",
  "unicode-vo",
@@ -9524,7 +9597,7 @@ dependencies = [
  "guillotiere",
  "log",
  "peniko",
- "png",
+ "png 0.18.1",
  "smallvec",
  "thiserror 2.0.21",
 ]

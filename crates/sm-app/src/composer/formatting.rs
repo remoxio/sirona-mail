@@ -1,157 +1,200 @@
-// The formatting bar and the styles drawn over the body; the model is sm_core::rich.
+// The body: gpui-rich's editor, its formatting buttons, and the HTML that goes out.
 
 use super::*;
+use std::cell::RefCell;
+use std::collections::HashMap;
 use std::ops::Range;
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
+use std::pin::Pin;
+use std::sync::{Arc, RwLock};
 
-use gpui_kit::component::input::{Paste, TextDecoration};
-use sm_core::rich::{self, Mark, Paint, Style};
-
-actions!(composer, [Bold, Italic, Underline]);
+use gpui_rich::gpui::asset::{AssetProvider, ImageAssetData, ImageAssetError};
+use gpui_rich::gpui::view::{Copy as CopyRich, Cut as CutRich, Paste as PasteRich};
+use gpui_rich::model::block::{ListKind, NumberStyle};
+use gpui_rich::model::codec::EncodedDocument;
+use gpui_rich::model::command::{MarkKind, MoveDirection, MoveUnit};
+use gpui_rich::model::decoration::{
+    BlockByteRange, DecorationContext, DecorationProvider, DecorationWriter, InlineDecorationStyle,
+};
+use gpui_rich::model::inline::{ImageAssetId, InlineVAlign};
+use gpui_rich::model::query::{FormattingSnapshot, FormattingState, PlainText, SelectedPlainText};
+use gpui_rich::model::style::{Edges, LineHeight, LinkTarget, NamedStyle, RgbaColor, StyleId, UnderlineKind};
+use gpui_rich::prelude::*;
+use sm_core::rich;
 
 // How the Linux clipboard carries HTML beside the text (gpui-pre-linux's clipboard_html).
 const HTML_MARK: &str = "text/html\n";
+// A picture's widest in the body, in points.
+const PICTURE_WIDTH: f32 = 480.;
 
-fn highlight(style: &Style, link: Hsla) -> HighlightStyle {
-    let line = UnderlineStyle { thickness: px(1.), color: None, wavy: false };
-    HighlightStyle {
-        font_weight: style.bold.then_some(FontWeight::BOLD),
-        font_style: style.italic.then_some(FontStyle::Italic),
-        underline: (style.underline || style.link.is_some()).then_some(line),
-        strikethrough: style.strike.then_some(StrikethroughStyle { thickness: px(1.), color: None }),
-        // On a highlight, text as the recipient sees it on white.
-        color: match (&style.link, style.color, style.highlight) {
-            (Some(_), _, _) => Some(link),
-            (_, Some(color), _) => Some(rgb(color).into()),
-            (_, None, Some(_)) => Some(rgb(0x000000).into()),
-            _ => None,
-        },
-        background_color: style.highlight.map(|color| rgb(color).into()),
-        ..HighlightStyle::default()
+#[derive(Clone, Copy, PartialEq)]
+pub(super) enum Paint {
+    Text,
+    Highlight,
+}
+
+fn color(rgb: u32) -> RgbaColor {
+    RgbaColor::rgb((rgb >> 16) as u8, (rgb >> 8) as u8, rgb as u8)
+}
+
+// Pictures sent with the message, by Content-ID; the editor shows them from their files.
+#[derive(Clone, Default)]
+pub(super) struct Pictures(Arc<RwLock<HashMap<String, PathBuf>>>);
+
+impl Pictures {
+    pub(super) fn add(&self, name: &str, path: &Path) {
+        self.0.write().unwrap().insert(rich::picture_id(name), path.to_path_buf());
     }
 }
 
-impl Composer {
-    // Follows every change of the body, and carries a list on after a line break.
-    pub(super) fn body_changed(&mut self, window: &mut Window, cx: &mut Context<Self>) {
-        let text = self.body.read(cx).value().to_string();
-        if text == self.last {
+impl AssetProvider for Pictures {
+    fn load_image(
+        &self,
+        asset_id: &ImageAssetId,
+    ) -> Pin<Box<dyn Future<Output = Result<ImageAssetData, ImageAssetError>> + Send + 'static>> {
+        // shortcut: only the message's own pictures show; an original's from the web are not fetched while writing.
+        let path = asset_id.as_str().strip_prefix("cid:").and_then(|id| self.0.read().unwrap().get(id).cloned());
+        let asset_id = asset_id.clone();
+        Box::pin(async move {
+            let path = path.ok_or_else(|| ImageAssetError::not_found(asset_id.clone()))?;
+            let mime = mime_guess::from_path(&path).first_or_octet_stream();
+            let format = ImageFormat::from_mime_type(mime.essence_str())
+                .ok_or_else(|| ImageAssetError::decode(asset_id.clone(), mime.essence_str()))?;
+            let bytes = std::fs::read(&path).map_err(|error| ImageAssetError::provider(asset_id, error.to_string()))?;
+            Ok(ImageAssetData::encoded(format, bytes))
+        })
+    }
+}
+
+// Misspelled words get a wavy line, each paragraph checked once; quotes and tables are someone else's.
+struct Spelling(crate::spelling::Speller, RefCell<HashMap<String, Vec<Range<usize>>>>);
+
+impl DecorationProvider for Spelling {
+    fn collect_decorations(&self, context: &DecorationContext<'_>, writer: &mut DecorationWriter<'_>) {
+        let Some(text) = context.block.kind().inline_content().map(|inline| inline.text.as_str()) else { return };
+        if context.document.path_for_block(context.block.id()).is_none_or(|path| path.len() > 1) {
             return;
         }
-        let old = std::mem::replace(&mut self.last, text.clone());
-        self.history.edited(&mut self.rich, &old, &text, self.pending.take());
-        let cursor = self.body.read(cx).cursor();
-        if text.len() == old.len() + 1
-            && text[..cursor].ends_with('\n')
-            && let Some((range, mark)) = rich::continue_list(&text, cursor)
-        {
-            self.edit_body(range, &mark, window, cx);
+        let mut seen = self.1.borrow_mut();
+        if seen.len() > 1000 {
+            seen.clear();
         }
-        self.show_styles(cx);
+        let wrong = match (seen.get(text), self.0.loaded()) {
+            (Some(wrong), _) => wrong.clone(),
+            (None, false) => return,
+            (None, true) => seen.entry(text.to_string()).or_insert_with(|| self.0.misspelled(text)).clone(),
+        };
+        let line = InlineDecorationStyle {
+            underline: Some(UnderlineKind::Wavy(RgbaColor::rgb(0xE0, 0x30, 0x30))),
+            ..InlineDecorationStyle::new()
+        };
+        for range in wrong {
+            let _ = writer.push_inline(BlockByteRange::from_usize_range(range), line.clone());
+        }
     }
+}
 
-    // After the body was set whole: what changed stays unformatted.
-    pub(super) fn body_set(&mut self, cx: &mut Context<Self>) {
-        let text = self.body.read(cx).value().to_string();
-        let old = std::mem::replace(&mut self.last, text.clone());
-        self.rich.edited(&old, &text, Some(Style::default()));
-        self.show_styles(cx);
+// The message's font as the editor's normal text, its lines as close as mail readers set them.
+fn sheet(font: &rich::Font) -> StyleSheet {
+    let mut sheet = StyleSheet::default();
+    if let Some(normal) = sheet.styles.get_mut(&StyleId::NORMAL) {
+        let NamedStyle { text, space_after_pt, line_height, .. } = normal;
+        text.font_family = font.family.as_deref().map(Into::into);
+        if let Some(size) = font.size {
+            text.font_size_pt = Some(size as f32);
+        }
+        (*space_after_pt, *line_height) = (0., LineHeight::Multiplier(1.25));
     }
+    sheet
+}
 
-    pub(super) fn edit_body(&mut self, range: Range<usize>, with: &str, window: &mut Window, cx: &mut Context<Self>) {
-        self.last.replace_range(range.clone(), with);
-        self.rich.replaced(range.clone(), with.len(), Style::default());
-        let with = with.to_string();
-        self.body.update(cx, |body, cx| {
-            body.set_selected_range(range, cx);
-            body.replace(with, window, cx);
+// Across the whole pane, not a sheet of paper.
+pub(super) fn document(html: &str) -> Document {
+    let mut document =
+        HtmlCodec::new(false).decode(&EncodedDocument::from_raw(html)).unwrap_or_else(|_| Document::new());
+    document.config.horizontal_layout = HorizontalLayout::Fill;
+    document.config.fill_margins_pt = Edges::xy(9., 6.);
+    document
+}
+
+impl Composer {
+    pub(super) fn editor(
+        html: &str,
+        font: &rich::Font,
+        pictures: Pictures,
+        cx: &mut Context<Self>,
+    ) -> (Entity<RichDocumentView>, Subscription) {
+        let speller = cx.global::<crate::spelling::Speller>().clone();
+        let mut policy = InteractionPolicy::editable();
+        policy.reading.heading_collapse = false;
+        let config = ViewConfig::default()
+            .with_policy(policy)
+            .with_theme(ThemeSource::FollowApp)
+            .with_style_override(Some(sheet(font)));
+        let body = cx.new(|cx| {
+            let mut view = RichDocumentView::new_with_config(document(html), config, cx).with_asset_provider(pictures);
+            view.add_decoration_provider(Spelling(speller, Default::default()));
+            view
         });
+        // The buttons follow the caret; redrawn only when what they show changes.
+        let follow = cx.subscribe(&body, |this, body, event: &RichDocumentEvent, cx| {
+            if let RichDocumentEvent::SelectionChanged { .. } | RichDocumentEvent::DocumentMutated { .. } = event {
+                let now = body.read(cx).query(FormattingState);
+                if this.styles.as_ref() != Some(&now) {
+                    this.styles = Some(now);
+                    cx.notify();
+                }
+            }
+        });
+        (body, follow)
     }
 
-    pub(super) fn show_styles(&mut self, cx: &mut Context<Self>) {
-        self.history.keep(&self.last, &self.rich);
-        let link = cx.theme().link;
-        let decorations = self
-            .rich
-            .spans()
-            .iter()
-            .map(|(range, style)| TextDecoration::new(range.clone(), highlight(style, link)))
-            .collect();
-        self.body.update(cx, |body, cx| body.set_decorations(decorations, cx));
+    // The body as the editor writes HTML, without the message around it.
+    pub(super) fn fragment(&self, cx: &App) -> String {
+        HtmlCodec::new(false)
+            .encode(self.body.read(cx).document())
+            .map(|encoded| encoded.as_str().to_string())
+            .unwrap_or_default()
+    }
+
+    pub(super) fn text(&self, cx: &App) -> String {
+        self.body.read(cx).query(PlainText)
+    }
+
+    // Formatted, listed, quoted or with a font: HTML beside the text.
+    pub(super) fn html(&self, cx: &App) -> Option<String> {
+        rich::message_html(&self.fragment(cx), &self.font)
+    }
+
+    pub(super) fn set_body(&mut self, html: &str, cx: &mut Context<Self>) {
+        self.body.update(cx, |body, cx| body.replace_document(document(html), cx));
+    }
+
+    pub(super) fn command(&mut self, command: RichCommand, window: &mut Window, cx: &mut Context<Self>) {
+        self.body.update(cx, |body, cx| body.dispatch_command(command, cx));
+        window.focus(&self.body.focus_handle(cx), cx);
         cx.notify();
     }
 
-    fn current(&self, cx: &App) -> Style {
-        let range = self.body.read(cx).selected_range();
-        match &self.pending {
-            Some(style) => style.clone(),
-            None if range.is_empty() => self.rich.typing_at(range.start),
-            None => self.rich.style_at(range.start),
-        }
+    fn current(&self, cx: &App) -> FormattingSnapshot {
+        self.styles.clone().unwrap_or_else(|| self.body.read(cx).query(FormattingState))
     }
 
-    pub(super) fn toggle(&mut self, mark: Mark, window: &mut Window, cx: &mut Context<Self>) {
-        let range = self.body.read(cx).selected_range();
-        if range.is_empty() {
-            let mut style = self.current(cx);
-            style.set(mark, !style.has(mark));
-            self.pending = Some(style);
-        } else {
-            self.rich.toggle(range, mark);
-            self.show_styles(cx);
-        }
-        self.body.update(cx, |body, cx| body.focus(window, cx));
-        cx.notify();
-    }
-
-    fn paint(&mut self, paint: Paint, color: Option<u32>, window: &mut Window, cx: &mut Context<Self>) {
-        let range = self.body.read(cx).selected_range();
-        if range.is_empty() {
-            let mut style = self.current(cx);
-            style.set_paint(paint, color);
-            self.pending = Some(style);
-        } else {
-            self.rich.set_paint(range, paint, color);
-            self.show_styles(cx);
+    fn paint(&mut self, paint: Paint, rgb: Option<u32>, window: &mut Window, cx: &mut Context<Self>) {
+        // Nothing to unset a colour with: plain text is black, no highlight a clear one.
+        let mut style = InlineStyle::default();
+        match paint {
+            Paint::Text => style.color = Some(color(rgb.unwrap_or(0))),
+            Paint::Highlight => style.background = Some(rgb.map_or(RgbaColor::rgba(0, 0, 0, 0), color)),
         }
         self.painting = None;
-        self.body.update(cx, |body, cx| body.focus(window, cx));
-        cx.notify();
+        self.command(RichCommand::SetInlineStyle(style), window, cx);
     }
 
-    fn list(&mut self, numbered: bool, window: &mut Window, cx: &mut Context<Self>) {
-        let range = self.body.read(cx).selected_range();
-        for (range, mark) in rich::toggle_list(&self.last, range, numbered) {
-            self.edit_body(range, &mark, window, cx);
-        }
-        self.show_styles(cx);
-        self.body.update(cx, |body, cx| body.focus(window, cx));
-    }
-
-    fn clear_formatting(&mut self, window: &mut Window, cx: &mut Context<Self>) {
-        let range = self.body.read(cx).selected_range();
-        self.rich.clear(range);
-        self.pending = None;
-        self.show_styles(cx);
-        self.body.update(cx, |body, cx| body.focus(window, cx));
-    }
-
-    // The selection, or the link the cursor is in.
+    // The link the caret is in, or the selection when it reads like an address.
     fn start_link(&mut self, window: &mut Window, cx: &mut Context<Self>) {
-        let mut range = self.body.read(cx).selected_range();
-        let at = self.rich.spans().iter().find(|(span, style)| {
-            style.link.is_some()
-                && span.start <= range.start
-                && range.end <= span.end
-                && !(range.is_empty() && span.end == range.start)
-        });
-        let known = at.and_then(|(span, style)| {
-            if range.is_empty() {
-                range = span.clone();
-            }
-            style.link.clone()
-        });
-        let selected = self.last[range.clone()].to_string();
+        let known = self.current(cx).active_link.map(|link| link.href);
+        let selected = self.body.read(cx).query(SelectedPlainText).unwrap_or_default();
         let like_link = !selected.contains(char::is_whitespace) && (selected.contains('.') || selected.contains('@'));
         let typed = known.or(like_link.then_some(selected)).unwrap_or_default();
         let input = cx.new(|cx| InputState::new(window, cx).placeholder("https://"));
@@ -165,28 +208,25 @@ impl Composer {
                 this.finish_link(true, window, cx);
             }
         }));
-        self.linking = Some((range, input));
+        self.linking = Some(input);
         cx.notify();
     }
 
     fn finish_link(&mut self, keep: bool, window: &mut Window, cx: &mut Context<Self>) {
-        let Some((mut range, input)) = self.linking.take() else { return };
+        let Some(input) = self.linking.take() else { return };
         self._link = None;
         let target = if keep { rich::link_target(&input.read(cx).value()) } else { None };
-        if range.is_empty()
-            && let Some(target) = &target
-        {
-            let shown = target.trim_start_matches("mailto:").to_string();
-            self.edit_body(range.clone(), &shown, window, cx);
-            range = range.start..range.start + shown.len();
-        }
-        let end = range.end;
-        self.rich.set_link(range, target);
-        self.show_styles(cx);
-        self.body.update(cx, |body, cx| {
-            body.set_selected_range(end..end, cx);
-            body.focus(window, cx);
-        });
+        let selected = self.body.read(cx).query(SelectedPlainText).unwrap_or_default();
+        let command = match target {
+            // Nothing selected: the address goes in as its own link.
+            Some(href) if selected.is_empty() => {
+                let shown = href.trim_start_matches("mailto:").to_string();
+                let html = format!("<a href=\"{}\">{}</a>", rich::escape(&href), rich::escape(&shown));
+                RichCommand::PasteHtml { html, plain_text: Some(shown) }
+            }
+            target => RichCommand::SetLink(target.map(|href| LinkTarget { href, title: None })),
+        };
+        self.command(command, window, cx);
     }
 
     fn pick_pictures(&mut self, window: &mut Window, cx: &mut Context<Self>) {
@@ -205,7 +245,7 @@ impl Composer {
         .detach();
     }
 
-    // Each picture is attached and shown in the text as its name, which the HTML turns into the picture.
+    // Each picture is attached and shown in place, which the HTML refers to by its Content-ID.
     fn insert_pictures(&mut self, paths: Vec<PathBuf>, window: &mut Window, cx: &mut Context<Self>) {
         let (pictures, others): (Vec<_>, Vec<_>) = paths
             .into_iter()
@@ -216,25 +256,33 @@ impl Composer {
         self.attach(pictures.clone(), cx);
         let attached: Vec<PathBuf> =
             pictures.into_iter().filter(|path| self.files.iter().any(|(known, _)| known == path)).collect();
-        let mut at = self.body.read(cx).selected_range();
         for path in &attached {
             let name = path.file_name().map(|name| name.to_string_lossy().into_owned()).unwrap_or_default();
-            let (shown, link) = rich::picture(&name);
-            self.edit_body(at.clone(), &shown, window, cx);
-            let range = at.start..at.start + shown.len();
-            self.rich.set_link(range.clone(), Some(link));
-            at = range.end..range.end;
+            let Ok(asset_id) = ImageAssetId::new(&rich::picture_src(&name)) else { continue };
+            let (width, height) =
+                image::image_dimensions(path).map_or((PICTURE_WIDTH, PICTURE_WIDTH / 2.), |(w, h)| {
+                    let (w, h) = (w as f32 * 0.75, h as f32 * 0.75);
+                    let scale = (PICTURE_WIDTH / w).min(1.);
+                    (w * scale, h * scale)
+                });
+            let picture = InlineObject::Image {
+                asset_id,
+                alt: name,
+                width_pt: width,
+                height_pt: height,
+                valign: InlineVAlign::Middle,
+            };
+            self.command(RichCommand::InsertInlineObject(picture), window, cx);
         }
-        self.show_styles(cx);
-        self.body.update(cx, |body, cx| {
-            body.set_selected_range(at, cx);
-            body.focus(window, cx);
-        });
     }
 
     // For the whole message, and the next ones.
     fn set_font(&mut self, font: rich::Font, cx: &mut Context<Self>) {
         self.font = font.clone();
+        let sheet = sheet(&font);
+        self.body.update(cx, |body, cx| {
+            body.configure(ViewConfigPatch::new().with_style_override(ConfigChange::Set(sheet)), cx)
+        });
         let _ = self.mail.update(cx, |mail, _| {
             mail.settings.font = font;
             let _ = sm_engine::save_settings(&mail.profile, &mail.settings);
@@ -242,51 +290,51 @@ impl Composer {
         cx.notify();
     }
 
-    // Formatted text and pictures paste as such; anything else is the text box's.
-    pub(super) fn paste(&mut self, _: &Paste, window: &mut Window, cx: &mut Context<Self>) {
-        let Some(item) = cx.read_from_clipboard() else { return };
-        let html = item.entries().iter().find_map(|entry| match entry {
-            ClipboardEntry::String(text) => text.metadata.as_deref()?.strip_prefix(HTML_MARK),
-            _ => None,
-        });
-        if let Some(html) = html {
-            let (text, pasted) = rich::pasted(html);
-            let range = self.body.read(cx).selected_range();
-            self.edit_body(range.clone(), &text, window, cx);
-            self.rich.insert(range.start, &pasted);
-            self.show_styles(cx);
-            return cx.stop_propagation();
-        }
-        let image = item.entries().iter().find_map(|entry| match entry {
+    // A pasted picture goes in as one; anything else is the editor's.
+    fn paste(&mut self, _: &PasteRich, window: &mut Window, cx: &mut Context<Self>) {
+        let Some(item) = cx.read_from_clipboard().filter(|item| item.text().is_none()) else { return };
+        let Some(image) = item.entries().iter().find_map(|entry| match entry {
             ClipboardEntry::Image(image) => Some(image),
             _ => None,
-        });
-        if let Some(image) = image.filter(|_| item.text().is_none()) {
-            let name = format!("{}-{:x}.{}", t!("composer.format.pasted"), image.id, image.format.extension());
-            let path = std::env::temp_dir().join("sironamail-pasted").join(name);
-            let saved = std::fs::create_dir_all(path.parent().unwrap_or(&path))
-                .and_then(|_| std::fs::write(&path, &image.bytes));
-            match saved {
-                Ok(()) => self.insert_pictures(vec![path], window, cx),
-                Err(error) => self.problem = Some(error.to_string().into()),
-            }
-            cx.stop_propagation();
-        }
-    }
-
-    // A formatted selection is copied with its HTML, so it pastes formatted here and in other programs.
-    pub(super) fn copy(&mut self, cut: bool, window: &mut Window, cx: &mut Context<Self>) {
-        let range = self.body.read(cx).selected_range();
-        let piece = self.rich.slice(range.clone());
-        let Some(html) = rich::html_for(&self.last[range.clone()], &piece, &self.font) else { return };
-        let item =
-            ClipboardItem::new_string_with_metadata(self.last[range.clone()].to_string(), format!("{HTML_MARK}{html}"));
-        cx.write_to_clipboard(item);
-        if cut {
-            self.edit_body(range, "", window, cx);
-            self.show_styles(cx);
+        }) else {
+            return;
+        };
+        let name = format!("{}-{:x}.{}", t!("composer.format.pasted"), image.id, image.format.extension());
+        let path = std::env::temp_dir().join("sironamail-pasted").join(name);
+        let saved =
+            std::fs::create_dir_all(path.parent().unwrap_or(&path)).and_then(|_| std::fs::write(&path, &image.bytes));
+        match saved {
+            Ok(()) => self.insert_pictures(vec![path], window, cx),
+            Err(error) => self.problem = Some(error.to_string().into()),
         }
         cx.stop_propagation();
+    }
+
+    // Copied with plain HTML, which other programs read from the clipboard.
+    fn copy(&mut self, cut: bool, window: &mut Window, cx: &mut Context<Self>) {
+        let Some(item) = self.body.read(cx).clipboard_item_for_selection() else { return };
+        let html = item
+            .metadata()
+            .and_then(|metadata| serde_json::from_str::<serde_json::Value>(metadata).ok())
+            .and_then(|metadata| metadata.get("gpui_rich_html")?.as_str().map(str::to_string));
+        let (Some(text), Some(html)) = (item.text(), html) else { return };
+        cx.write_to_clipboard(ClipboardItem::new_string_with_metadata(text, format!("{HTML_MARK}{html}")));
+        if cut {
+            let delete = RichCommand::Delete { direction: MoveDirection::Backward, unit: MoveUnit::Grapheme };
+            self.command(delete, window, cx);
+        }
+        cx.stop_propagation();
+    }
+
+    // The editor, with the clipboard as other programs share it.
+    pub(super) fn body_view(&self, cx: &mut Context<Self>) -> impl IntoElement {
+        div()
+            .flex_1()
+            .min_h(px(120.))
+            .capture_action(cx.listener(Composer::paste))
+            .capture_action(cx.listener(|composer, _: &CopyRich, window, cx| composer.copy(false, window, cx)))
+            .capture_action(cx.listener(|composer, _: &CutRich, window, cx| composer.copy(true, window, cx)))
+            .child(RichEditor::new(&self.body).size_full())
     }
 
     // The formatting buttons, for the composer's bar and the main window's ribbon alike.
@@ -295,18 +343,18 @@ impl Composer {
         let shortcut = if cfg!(target_os = "macos") { "⌘" } else { "Ctrl+" };
         let keyed = |name: String, key: &str| format!("{name} ({shortcut}{key})");
         [
-            ("bold", IconName::Bold, Mark::Bold, keyed(t!("composer.format.bold"), "B")),
-            ("italic", IconName::Italic, Mark::Italic, keyed(t!("composer.format.italic"), "I")),
-            ("underline", IconName::Underline, Mark::Underline, keyed(t!("composer.format.underline"), "U")),
-            ("strike", IconName::Strikethrough, Mark::Strike, t!("composer.format.strike")),
+            ("bold", IconName::Bold, MarkKind::Bold, keyed(t!("composer.format.bold"), "B")),
+            ("italic", IconName::Italic, MarkKind::Italic, keyed(t!("composer.format.italic"), "I")),
+            ("underline", IconName::Underline, MarkKind::Underline, keyed(t!("composer.format.underline"), "U")),
+            ("strike", IconName::Strikethrough, MarkKind::Strikethrough, t!("composer.format.strike")),
         ]
         .into_iter()
         .map(|(id, icon, mark, tip)| {
             size(Button::new(id))
                 .icon(icon)
-                .selected(style.has(mark))
+                .selected(style.is_mark_active(mark))
                 .tooltip(tip)
-                .on_click(self.act(move |this, window, cx| this.toggle(mark, window, cx)))
+                .on_click(self.act(move |this, window, cx| this.command(RichCommand::ToggleMark(mark), window, cx)))
         })
         .chain(
             [
@@ -314,39 +362,39 @@ impl Composer {
                 (Paint::Highlight, "highlight", IconName::Highlighter, t!("composer.format.highlight")),
             ]
             .map(|(paint, id, icon, tip)| {
-                size(Button::new(id))
-                    .icon(icon)
-                    .selected(style.paint(paint).is_some() || self.painting == Some(paint))
-                    .tooltip(tip)
-                    .on_click(self.act(move |this, _, cx| {
+                size(Button::new(id)).icon(icon).selected(self.painting == Some(paint)).tooltip(tip).on_click(self.act(
+                    move |this, _, cx| {
                         this.painting = if this.painting == Some(paint) { None } else { Some(paint) };
                         cx.notify();
-                    }))
+                    },
+                ))
             }),
         )
         .chain([size(Button::new("plain"))
             .icon(IconName::RemoveFormatting)
             .tooltip(t!("composer.format.clear"))
-            .on_click(self.act(|this, window, cx| this.clear_formatting(window, cx)))])
+            .on_click(self.act(|this, window, cx| this.command(RichCommand::ClearFormatting, window, cx)))])
         .collect()
     }
 
-    pub(crate) fn list_buttons(&self, size: Size) -> [Button; 2] {
+    pub(crate) fn list_buttons(&self, size: Size, cx: &App) -> [Button; 2] {
+        let list = self.current(cx).active_list_kind;
         [
-            size(Button::new("bullets"))
-                .icon(IconName::List)
-                .tooltip(t!("composer.format.bullets"))
-                .on_click(self.act(|this, window, cx| this.list(false, window, cx))),
-            size(Button::new("numbers"))
-                .icon(IconName::ListOrdered)
-                .tooltip(t!("composer.format.numbers"))
-                .on_click(self.act(|this, window, cx| this.list(true, window, cx))),
+            (ListKind::Bullet, "bullets", IconName::List, t!("composer.format.bullets")),
+            (ListKind::Ordered(NumberStyle::Decimal), "numbers", IconName::ListOrdered, t!("composer.format.numbers")),
         ]
+        .map(|(kind, id, icon, tip)| {
+            size(Button::new(id))
+                .icon(icon)
+                .selected(list == Some(kind))
+                .tooltip(tip)
+                .on_click(self.act(move |this, window, cx| this.command(RichCommand::ToggleList(kind), window, cx)))
+        })
     }
 
     pub(crate) fn link_button(&self, button: Button, cx: &App) -> Button {
         button
-            .selected(self.current(cx).link.is_some())
+            .selected(self.current(cx).active_link.is_some())
             .on_click(self.act(|this, window, cx| this.start_link(window, cx)))
     }
 
@@ -414,12 +462,8 @@ impl Composer {
         let border = cx.theme().border;
         let size: Size = |button| button.ghost().xsmall();
         let line = || div().w(px(1.)).h(px(16.)).mx_1().bg(border).into_any_element();
-        let [marks, paints] = {
-            let mut marks = self.mark_buttons(size, cx);
-            let rest = marks.split_off(4);
-            [marks, rest]
-        };
-        let mut paints = paints;
+        let mut marks = self.mark_buttons(size, cx);
+        let mut paints = marks.split_off(4);
         let clear = paints.pop();
         let bar = bar.then(|| {
             h_flex()
@@ -432,7 +476,7 @@ impl Composer {
                 .child(line())
                 .children(marks)
                 .child(line())
-                .children(self.list_buttons(size))
+                .children(self.list_buttons(size, cx))
                 .child(line())
                 .child(self.link_button(
                     size(Button::new("link")).icon(IconName::Link).tooltip(t!("composer.format.link")),
@@ -446,7 +490,7 @@ impl Composer {
                 ))
                 .children(clear)
         });
-        let linking = self.linking.as_ref().map(|(_, input)| {
+        let linking = self.linking.as_ref().map(|input| {
             h_flex()
                 .px_3()
                 .py_1()
@@ -513,5 +557,33 @@ impl Composer {
                 )
         });
         v_flex().children(bar).children(linking).children(painting)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::document;
+    use gpui_rich::prelude::{Document, DocumentCodec, HtmlCodec};
+    use sm_core::rich;
+
+    fn encoded(document: &Document) -> String {
+        HtmlCodec::new(false).encode(document).unwrap().as_str().to_string()
+    }
+
+    #[test]
+    fn a_reply_comes_back_the_same_from_drafts() {
+        let quote = sm_core::respond::quote_html(
+            &["On Tue, Ada wrote:".into()],
+            "<html><body><p style=\"color:#336699\">Hi &middot; <b>there</b></p><table><tr><td>a</td></tr></table></body></html>",
+            true,
+        );
+        let opening = rich::paragraphs("Thanks\n\n-- \nRoland") + &quote;
+        let written = encoded(&document(&opening));
+        assert!(written.contains("<p>-- </p><p>Roland</p>"), "{written}");
+        let font = rich::Font { family: Some("Georgia".into()), size: Some(12) };
+        let sent = rich::message_html(&written, &font).unwrap();
+        assert_eq!(rich::font_of(&sent), font);
+        assert_eq!(encoded(&document(&rich::unwrapped(&sent))), written);
+        assert_eq!(rich::message_html(&encoded(&document(&rich::paragraphs("just text"))), &Default::default()), None);
     }
 }

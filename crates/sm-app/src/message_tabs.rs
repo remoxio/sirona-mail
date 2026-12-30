@@ -247,13 +247,21 @@ impl MailWindow {
     // Tab 0 can't be closed; a message being written is kept in Drafts first.
     pub fn close_tab(&mut self, at: usize, cx: &mut Context<Self>) {
         let writing = at.checked_sub(1).and_then(|at| self.tabs.get(at)?.writing.clone());
-        if let Some(composer) = writing {
+        let Some(composer) = writing else { return self.remove_tab(at, cx) };
+        // Saving the draft reaches this window, so it is asked once this update is over.
+        let mail = cx.weak_entity();
+        cx.defer(move |cx| {
             if !composer.update(cx, |composer, cx| composer.may_close(cx)) {
                 return;
             }
-            self.composers.retain(|_, (_, open)| *open != composer.downgrade());
-        }
-        self.remove_tab(at, cx);
+            let _ = mail.update(cx, |mail, cx| {
+                mail.composers.retain(|_, (_, open)| *open != composer.downgrade());
+                let at = mail.tabs.iter().position(|tab| tab.writing.as_ref() == Some(&composer));
+                if let Some(at) = at {
+                    mail.remove_tab(at + 1, cx);
+                }
+            });
+        });
     }
 
     fn remove_tab(&mut self, at: usize, cx: &mut Context<Self>) {

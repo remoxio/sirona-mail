@@ -1319,9 +1319,6 @@
   "composer.new": {
     "message": "Νέο μήνυμα"
   },
-  "composer.original": {
-    "message": "Αρχικό μήνυμα"
-  },
   "composer.tab.message": {
     "message": "Μήνυμα"
   },

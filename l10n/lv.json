@@ -1319,9 +1319,6 @@
   "composer.new": {
     "message": "Jauns ziņojums"
   },
-  "composer.original": {
-    "message": "Sākotnējais ziņojums"
-  },
   "composer.tab.message": {
     "message": "Ziņojums"
   },

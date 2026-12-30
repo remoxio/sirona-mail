@@ -1319,9 +1319,6 @@
   "composer.new": {
     "message": "Yeni ileti"
   },
-  "composer.original": {
-    "message": "Özgün ileti"
-  },
   "composer.tab.message": {
     "message": "İleti"
   },

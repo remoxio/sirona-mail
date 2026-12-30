@@ -1319,9 +1319,6 @@
   "composer.new": {
     "message": "Uusi viesti"
   },
-  "composer.original": {
-    "message": "Alkuperäinen viesti"
-  },
   "composer.tab.message": {
     "message": "Viesti"
   },

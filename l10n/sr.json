@@ -1319,9 +1319,6 @@
   "composer.new": {
     "message": "Нова порука"
   },
-  "composer.original": {
-    "message": "Оригинална порука"
-  },
   "composer.tab.message": {
     "message": "Порука"
   },

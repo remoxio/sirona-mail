@@ -1752,10 +1752,6 @@
     "description": "Window title of an empty new message",
     "message": "New message"
   },
-  "composer.original": {
-    "description": "Composer › the original under a reply or forward",
-    "message": "Original message"
-  },
   "composer.tab.message": {
     "description": "Ribbon tabs while writing in a tab",
     "message": "Message"

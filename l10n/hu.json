@@ -1319,9 +1319,6 @@
   "composer.new": {
     "message": "Új e-mail"
   },
-  "composer.original": {
-    "message": "Eredeti üzenet"
-  },
   "composer.tab.message": {
     "message": "Üzenet"
   },

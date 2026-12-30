@@ -1675,6 +1675,7 @@ fn main() {
         if desktop_look::theme::button_order() != desktop_look::theme::ButtonOrder::MainLast {
             cx.set_global(gpui_kit::component::dialog::MainButtonFirst);
         }
+        gpui_rich::prelude::register_default_keybindings(cx);
         cx.bind_keys([
             KeyBinding::new(secondary!("c"), html_view::Copy, Some("Message")),
             KeyBinding::new(secondary!("a"), html_view::SelectAll, Some("Message")),
@@ -1732,11 +1733,9 @@ fn main() {
             KeyBinding::new("ctrl-tab", NextTab, None),
             KeyBinding::new("ctrl-shift-tab", PreviousTab, None),
             KeyBinding::new(secondary!("enter"), composer::SendMail, Some("Composer")),
-            KeyBinding::new(secondary!("b"), composer::Bold, Some("Composer")),
-            KeyBinding::new(secondary!("i"), composer::Italic, Some("Composer")),
-            KeyBinding::new(secondary!("u"), composer::Underline, Some("Composer")),
-            // After the input's own Ctrl+Enter, so this one wins.
+            // After the input's and the editor's own Ctrl+Enter, so this one wins.
             KeyBinding::new(secondary!("enter"), composer::SendMail, Some("Composer > Input")),
+            KeyBinding::new(secondary!("enter"), composer::SendMail, Some("Composer > RichDocument")),
         ]);
         cx.on_window_closed(|cx, _| {
             if cx.windows().is_empty() {

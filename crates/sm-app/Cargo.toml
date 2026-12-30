@@ -15,6 +15,7 @@ jiff = "1"
 spellbook = "0.4"
 desktop-look.workspace = true
 gpui-look.workspace = true
+gpui-rich.workspace = true
 file-icons.workspace = true
 file-viewer.workspace = true
 file-viewer-gpui.workspace = true

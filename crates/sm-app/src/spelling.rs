@@ -149,6 +149,14 @@ impl Speller {
             .map(|all| all.iter().any(|(language, _)| language == &own || language.starts_with(&format!("{own}_"))))
     }
 
+    pub fn loaded(&self) -> bool {
+        self.dictionaries.read().unwrap().is_some()
+    }
+
+    pub fn misspelled(&self, text: &str) -> Vec<Range<usize>> {
+        words(text).into_iter().filter(|range| !self.known(&text[range.clone()])).collect()
+    }
+
     fn known(&self, word: &str) -> bool {
         let loaded = self.dictionaries.read().unwrap();
         let Some(dictionaries) = loaded.as_ref() else { return true };
@@ -202,7 +210,7 @@ pub fn words(text: &str) -> Vec<Range<usize>> {
 
 impl SpellChecker for Speller {
     fn misspelled_words(&self, text: &str, _: &App) -> Vec<Range<usize>> {
-        words(text).into_iter().filter(|range| !self.known(&text[range.clone()])).collect()
+        self.misspelled(text)
     }
 
     fn guesses(&self, word: &str, _: &App) -> Vec<SharedString> {
