@@ -118,6 +118,7 @@ pub struct Composer {
     ribbon_tab: usize,
     ribbon_widths: std::collections::HashMap<(usize, usize), Pixels>,
     ribbon_room: Option<Pixels>,
+    light: std::cell::Cell<bool>,
     // The model server is set up; its row under the bar.
     ai: bool,
     writing: Option<ai::Writing>,
@@ -518,6 +519,7 @@ impl Composer {
             ribbon_tab: 0,
             ribbon_widths: Default::default(),
             ribbon_room: None,
+            light: Default::default(),
             writing: None,
             typing: None,
             _subscriptions: subscriptions,

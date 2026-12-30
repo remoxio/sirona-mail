@@ -328,7 +328,16 @@ impl Composer {
 
     // The editor, with the clipboard as other programs share it.
     pub(super) fn body_view(&self, cx: &mut Context<Self>) -> impl IntoElement {
+        // Light view: the message is written on white in a dark theme too, as it is read.
+        let light = cx.theme().is_dark() && self.mail.upgrade().is_some_and(|mail| mail.read(cx).settings.light_mail);
+        if self.light.replace(light) != light {
+            let theme =
+                if light { ThemeSource::Explicit(Box::new(RichTheme::light())) } else { ThemeSource::FollowApp };
+            self.body
+                .update(cx, |body, cx| body.configure(ViewConfigPatch::new().with_theme(ConfigChange::Set(theme)), cx));
+        }
         div()
+            .when(light, |body| body.bg(gpui::white()))
             .flex_1()
             .min_h(px(120.))
             .capture_action(cx.listener(Composer::paste))
