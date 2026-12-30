@@ -1,4 +1,5 @@
 // Exchange Web Services: one SOAP API for mail, calendar and contacts on Exchange servers and grommunio.
+mod kerberos;
 mod ntlm;
 
 use std::collections::HashMap;
@@ -82,8 +83,9 @@ pub struct EwsBackend {
     secret: Option<String>,
     // Folder ids by role, from the last listing.
     roles: HashMap<FolderRole, String>,
-    // The server turned Basic down for NTLM.
+    // The server turned Basic down for Windows' sign-in: Kerberos when it works, else NTLM.
     ntlm: std::sync::Arc<std::sync::atomic::AtomicBool>,
+    kerberos: std::sync::Arc<kerberos::Kerberos>,
 }
 
 impl EwsSettings {
@@ -239,6 +241,10 @@ fn offers_raw(response: &Response) -> Vec<String> {
 
 fn offers(response: &Response) -> Vec<String> {
     offers_raw(response).into_iter().map(|offer| offer.to_ascii_lowercase()).collect()
+}
+
+fn peer_certificate(response: &Response) -> Option<Vec<u8>> {
+    response.extensions().get::<TlsInfo>().and_then(|tls| tls.peer_certificate()).map(<[u8]>::to_vec)
 }
 
 fn sign_in_refused(response: &Response) -> Error {
@@ -771,7 +777,8 @@ impl EwsBackend {
 
     pub fn new(settings: EwsSettings) -> Self {
         let client = Client::builder().timeout(Duration::from_secs(60)).tls_info(true).build().unwrap_or_default();
-        Self { settings, client, secret: None, roles: HashMap::new(), ntlm: Default::default() }
+        let (ntlm, kerberos) = Default::default();
+        Self { settings, client, secret: None, roles: HashMap::new(), ntlm, kerberos }
     }
 
     // The password goes along with every request, so only encrypted; plain http is for tests on this computer.
@@ -797,10 +804,13 @@ impl EwsBackend {
             false => {
                 let basic = format!("Basic {}", STANDARD.encode(format!("{}:{secret}", self.settings.username)));
                 let response = timed(|| format!("ews {operation}"), post(basic)?.send()).await.map_err(failed)?;
-                if response.status() == StatusCode::UNAUTHORIZED
-                    && offers(&response).iter().any(|offer| offer == "ntlm")
-                {
+                let offered = offers(&response);
+                if response.status() == StatusCode::UNAUTHORIZED && offered.iter().any(|offer| offer == "ntlm") {
                     ntlm.store(true, Ordering::Relaxed);
+                    if !offered.iter().any(|offer| offer == "negotiate") {
+                        self.kerberos.turn_off("the server offers no Negotiate");
+                    }
+                    self.kerberos.saw(peer_certificate(&response).as_deref());
                     // Read out, so the connection is free for the handshake.
                     let _ = response.bytes().await;
                     None
@@ -809,6 +819,9 @@ impl EwsBackend {
                 }
             }
         };
+        if response.is_none() && self.kerberos.on() {
+            response = self.kerberos_sign_in(operation, secret, &post).await?;
+        }
         // shortcut: NTLM signs in each request anew (two round trips); keep an authenticated connection if slow.
         if response.is_none() {
             let negotiate = format!("NTLM {}", STANDARD.encode(ntlm::negotiate()));
@@ -818,8 +831,7 @@ impl EwsBackend {
                 .find_map(|offer| STANDARD.decode(offer.strip_prefix("NTLM ")?.trim()).ok())
                 .ok_or_else(|| Error::Auth(Some(NTLM.into())))?;
             // Bound to the TLS channel, for Extended Protection.
-            let certificate =
-                asked.extensions().get::<TlsInfo>().and_then(|tls| tls.peer_certificate()).map(<[u8]>::to_vec);
+            let certificate = peer_certificate(&asked);
             let _ = asked.bytes().await;
             let client = getrandom::u64().map_err(other)?.to_le_bytes();
             let (user, time) = (&self.settings.username, ntlm::now());
@@ -843,6 +855,37 @@ impl EwsBackend {
         }
         fault(&parse(&text)?)?;
         Ok(text)
+    }
+
+    // None when Kerberos can't sign in here, which then stays off for NTLM.
+    async fn kerberos_sign_in(
+        &self,
+        operation: &str,
+        secret: &str,
+        post: &impl Fn(String) -> Result<reqwest::RequestBuilder>,
+    ) -> Result<Option<Response>> {
+        let host = self.url()?.host_str().unwrap_or_default().to_string();
+        if host.parse::<std::net::IpAddr>().is_ok() {
+            self.kerberos.turn_off("the server is named by its IP address");
+            return Ok(None);
+        }
+        let (kerberos, username, secret) = (self.kerberos.clone(), self.settings.username.clone(), secret.to_string());
+        let token = tokio::task::spawn_blocking(move || kerberos.token(&host, &username, &secret)).await;
+        let token = match token.map_err(|why| why.to_string()).and_then(|token| token) {
+            Ok(token) => token,
+            Err(why) => {
+                self.kerberos.turn_off(&why);
+                return Ok(None);
+            }
+        };
+        let negotiate = format!("Negotiate {}", STANDARD.encode(token));
+        let response = timed(|| format!("ews {operation} Kerberos"), post(negotiate)?.send()).await.map_err(failed)?;
+        if response.status() == StatusCode::UNAUTHORIZED {
+            self.kerberos.turn_off("the server refused the ticket");
+            let _ = response.bytes().await;
+            return Ok(None);
+        }
+        Ok(Some(response))
     }
 
     async fn call(&self, operation: &str, body: &str) -> Result<String> {

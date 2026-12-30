@@ -8042,6 +8042,7 @@ dependencies = [
  "chrono",
  "getrandom 0.3.4",
  "hmac 0.13.0",
+ "libloading",
  "md-5 0.11.0",
  "md4",
  "reqwest",

@@ -74,6 +74,18 @@ also names `autodiscover.<mail domain>` and the server's FQDN, and those
 resolve to the server: an `/etc/hosts` line, or a private one for the run:
 `unshare --user --map-root-user --mount sh -c 'mount --bind hosts /etc/hosts && cargo test …'`.
 
+Kerberos is tried when the server is named by its host name
+(`SIRONA_LIVE_HOST=<server FQDN>`); for a computer outside the domain, a
+config naming the realm and an empty ticket cache, so the password gets the ticket:
+
+```sh
+printf '[libdefaults]\n default_realm = SIRONA.TEST\n[realms]\n SIRONA.TEST = {\n  kdc = <ip>\n }\n' > krb5.conf
+KRB5_CONFIG=krb5.conf KRB5CCNAME=FILE:./ccache SIRONA_LIVE_HOST=ws2022-core.sirona.test … cargo test …
+```
+
+A fallback prints "EWS: Kerberos not used (why); NTLM instead"; the Security
+log's event 4624 shows each sign-in's package.
+
 ```sh
 SSL_CERT_FILE=exchange.pem SIRONA_LIVE_SERVER=exchange SIRONA_LIVE_HOST=<ip> \
 SIRONA_LIVE_IMAP_PORT=993 SIRONA_LIVE_SMTP_PORT=587 SIRONA_LIVE_HTTPS_PORT=443 \

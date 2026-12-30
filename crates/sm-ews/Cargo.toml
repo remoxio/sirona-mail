@@ -10,6 +10,8 @@ base64 = "0.22"
 chrono = { version = "0.4", default-features = false, features = ["clock"] }
 getrandom = "0.3"
 hmac = "0.13"
+# Kerberos through the system's GSSAPI, when it has one.
+libloading = "0.8"
 md-5 = "0.11"
 # NTLM's password hash.
 md4 = "0.11"
@@ -20,6 +22,7 @@ serde = { version = "1", features = ["derive"] }
 sha2 = "0.11"
 sm-core.workspace = true
 sm-smtp.workspace = true
+tokio.workspace = true
 
 [dev-dependencies]
 tokio = { workspace = true, features = ["io-util", "macros", "rt"] }

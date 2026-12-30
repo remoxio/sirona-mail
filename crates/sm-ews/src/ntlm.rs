@@ -61,7 +61,7 @@ fn tlv(data: &[u8]) -> Option<(&[u8], &[u8])> {
 }
 
 // RFC 5929's tls-server-end-point: the certificate hashed as it is signed, at least with SHA-256.
-fn end_point(certificate: &[u8]) -> Vec<u8> {
+pub fn end_point(certificate: &[u8]) -> Vec<u8> {
     const SHA384_RSA: &[u8] = &[0x2a, 0x86, 0x48, 0x86, 0xf7, 0x0d, 1, 1, 12];
     const SHA512_RSA: &[u8] = &[0x2a, 0x86, 0x48, 0x86, 0xf7, 0x0d, 1, 1, 13];
     const SHA384_ECDSA: &[u8] = &[0x2a, 0x86, 0x48, 0xce, 0x3d, 4, 3, 3];
