@@ -80,23 +80,64 @@ pub fn print_mail(
         .detach();
 }
 
-// The portal shows the print dialog itself and prints after it; the call returns at once.
+// The portal's dialog first, then the print with its answer; an error or no portal opens the PDF instead.
 #[cfg(target_os = "linux")]
 fn portal(file: &Path, title: &str) -> Result<(), String> {
+    use std::collections::HashMap;
     use std::os::fd::AsFd;
-    let opened = std::fs::File::open(file).map_err(|error| error.to_string())?;
+    use zbus::zvariant::{OwnedValue, Value};
     let bus = zbus::blocking::Connection::session().map_err(|error| error.to_string())?;
-    let options: std::collections::HashMap<&str, zbus::zvariant::Value> = Default::default();
+    // Listened to before asking, under a name picked here, so a quick answer is not missed.
+    let sender = bus.unique_name().map(|name| name.trim_start_matches(':').replace('.', "_")).unwrap_or_default();
+    let call =
+        |method: &str, token: &str, body: &dyn erased::Body| -> Result<(u32, HashMap<String, OwnedValue>), String> {
+            let request = format!("/org/freedesktop/portal/desktop/request/{sender}/{token}");
+            let proxy = zbus::blocking::Proxy::new(
+                &bus,
+                "org.freedesktop.portal.Desktop",
+                request,
+                "org.freedesktop.portal.Request",
+            )
+            .map_err(|error| error.to_string())?;
+            let mut answers = proxy.receive_signal("Response").map_err(|error| error.to_string())?;
+            body.call(&bus, method).map_err(|error| error.to_string())?;
+            let answer = answers.next().ok_or("no answer")?;
+            answer.body().deserialize().map_err(|error| error.to_string())
+        };
+    static ASKED: std::sync::atomic::AtomicU32 = std::sync::atomic::AtomicU32::new(0);
+    let asked = ASKED.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+    let tokens = [format!("sironaprep{asked}"), format!("sironaprint{asked}")];
+    let none: HashMap<&str, Value> = HashMap::new();
+    let ask = HashMap::from([("handle_token", Value::from(tokens[0].as_str()))]);
+    let (code, results) = call("PreparePrint", &tokens[0], &("", title, none.clone(), none, ask))?;
+    match code {
+        0 => {}
+        1 => return Ok(()),
+        _ => return Err(format!("the print dialog answered {code}")),
+    }
+    let token = results.get("token").and_then(|token| u32::try_from(token).ok()).ok_or("no print token")?;
+    let opened = std::fs::File::open(file).map_err(|error| error.to_string())?;
     let fd = zbus::zvariant::Fd::from(opened.as_fd());
-    bus.call_method(
-        Some("org.freedesktop.portal.Desktop"),
-        "/org/freedesktop/portal/desktop",
-        Some("org.freedesktop.portal.Print"),
-        "Print",
-        &("", title, fd, options),
-    )
-    .map(drop)
-    .map_err(|error| error.to_string())
+    let options = HashMap::from([("token", Value::from(token)), ("handle_token", Value::from(tokens[1].as_str()))]);
+    match call("Print", &tokens[1], &("", title, fd, options))?.0 {
+        0 | 1 => Ok(()),
+        code => Err(format!("printing answered {code}")),
+    }
+}
+
+// The portal's two calls take different arguments; this sends either.
+#[cfg(target_os = "linux")]
+mod erased {
+    pub trait Body {
+        fn call(&self, bus: &zbus::blocking::Connection, method: &str) -> zbus::Result<zbus::Message>;
+    }
+
+    impl<T: serde::Serialize + zbus::zvariant::DynamicType> Body for T {
+        fn call(&self, bus: &zbus::blocking::Connection, method: &str) -> zbus::Result<zbus::Message> {
+            let (service, path) = ("org.freedesktop.portal.Desktop", "/org/freedesktop/portal/desktop");
+            bus.call_method(Some(service), path, Some("org.freedesktop.portal.Print"), method, self)
+        }
+    }
 }
 
 #[cfg(not(target_os = "linux"))]

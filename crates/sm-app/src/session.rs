@@ -39,6 +39,8 @@ pub struct Place {
     pub tab: usize,
     // Messages being written in tabs, opened again with the account.
     pub drafts: Vec<sm_core::respond::Draft>,
+    // The one of them that was open.
+    pub draft: Option<usize>,
 }
 
 // Enough to show the tab before its list loads.

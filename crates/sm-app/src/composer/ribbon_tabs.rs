@@ -109,7 +109,15 @@ impl Composer {
                 }))
             }),
         );
-        let head = h_flex().px_2().pt_1().gap_1().bg(cx.theme().title_bar).child(send).child(discard).child(tabs);
+        let head = h_flex()
+            .px_2()
+            .pt_1()
+            .gap_1()
+            .bg(cx.theme().title_bar)
+            .child(tabs)
+            .child(div().flex_1())
+            .child(discard)
+            .child(send);
         let key = (open, level);
         let row = measured(self.this.clone(), move |this, width| this.ribbon_widths.insert(key, width) != Some(width));
         // The card's padding and border off the pane's width.

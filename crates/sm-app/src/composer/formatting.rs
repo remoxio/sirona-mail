@@ -37,9 +37,9 @@ fn color(rgb: u32) -> RgbaColor {
     RgbaColor::rgb((rgb >> 16) as u8, (rgb >> 8) as u8, rgb as u8)
 }
 
-// Pictures sent with the message, by Content-ID; the editor shows them from their files.
+// Pictures sent with the message, by Content-ID, shown from their files; a quote's from the web when let in.
 #[derive(Clone, Default)]
-pub(super) struct Pictures(Arc<RwLock<HashMap<String, PathBuf>>>);
+pub(super) struct Pictures(pub(super) Arc<RwLock<HashMap<String, PathBuf>>>, pub(super) bool);
 
 impl Pictures {
     pub(super) fn add(&self, name: &str, path: &Path) {
@@ -52,10 +52,19 @@ impl AssetProvider for Pictures {
         &self,
         asset_id: &ImageAssetId,
     ) -> Pin<Box<dyn Future<Output = Result<ImageAssetData, ImageAssetError>> + Send + 'static>> {
-        // shortcut: only the message's own pictures show; an original's from the web are not fetched while writing.
         let path = asset_id.as_str().strip_prefix("cid:").and_then(|id| self.0.read().unwrap().get(id).cloned());
         let asset_id = asset_id.clone();
+        let web = self.1 && ["http://", "https://"].iter().any(|scheme| asset_id.as_str().starts_with(scheme));
         Box::pin(async move {
+            if web {
+                let bytes =
+                    sm_html::picture(asset_id.as_str()).ok_or_else(|| ImageAssetError::not_found(asset_id.clone()))?;
+                let format = image::guess_format(&bytes)
+                    .ok()
+                    .and_then(|format| ImageFormat::from_mime_type(format.to_mime_type()))
+                    .ok_or_else(|| ImageAssetError::decode(asset_id.clone(), "unknown picture"))?;
+                return Ok(ImageAssetData::encoded(format, bytes));
+            }
             let path = path.ok_or_else(|| ImageAssetError::not_found(asset_id.clone()))?;
             let mime = mime_guess::from_path(&path).first_or_octet_stream();
             let format = ImageFormat::from_mime_type(mime.essence_str())

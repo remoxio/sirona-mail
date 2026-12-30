@@ -434,6 +434,19 @@ fn fetch_all(pending: Pending, deadline: Instant) -> Option<u64> {
     missing
 }
 
+// One web picture, blocking: from memory, the disk cache or the web; for the composer's quotes.
+pub fn picture(url: &str) -> Option<Vec<u8>> {
+    if let Some(bytes) = cache().done.get(url).filter(|bytes| !bytes.is_empty()) {
+        return Some(bytes.to_vec());
+    }
+    let bytes = from_disk(url).map(|bytes| bytes.to_vec()).or_else(|| {
+        let bytes = download(url)?;
+        to_disk(url, &bytes);
+        Some(bytes)
+    })?;
+    (!bytes.is_empty()).then_some(bytes)
+}
+
 pub fn wait_for_pictures(drawn: u64, timeout: Duration) {
     let cache = cache();
     let _ = CACHE.1.wait_timeout_while(cache, timeout, |cache| cache.arrived == drawn);

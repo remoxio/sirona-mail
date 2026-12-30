@@ -359,7 +359,7 @@ impl Composer {
                 None => sm_core::rich::paragraphs(&format!("{written}{signature}{quote}")),
             },
         };
-        let pictures = formatting::Pictures::default();
+        let pictures = formatting::Pictures(Default::default(), draft.as_ref().is_some_and(|draft| draft.remote));
         let (body, follow) = Self::editor(&opening, &font, pictures.clone(), cx);
         if let Some(draft) = &draft {
             let list = |list: &[Mailbox]| list.iter().map(shown).collect::<Vec<_>>().join(", ");

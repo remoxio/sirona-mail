@@ -35,6 +35,8 @@ pub struct Draft {
     pub font: Option<crate::rich::Font>,
     // An HTML original's quote as HTML, for the editor in place of `quote`.
     pub quoted: Option<String>,
+    // The original's web pictures were let in, so its quote shows them too.
+    pub remote: bool,
 }
 
 // Each `<tag>…</tag>` taken out.

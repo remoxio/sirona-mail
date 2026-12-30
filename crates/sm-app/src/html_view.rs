@@ -207,6 +207,13 @@ pub trait HtmlHost: Sized + 'static {
         self.html().page.as_ref().is_some_and(|page| page.spec.key == *key)
     }
 
+    // Web pictures shown: for all mail, this one, or its sender.
+    fn remote_pictures(&self, key: &BodyKey) -> bool {
+        self.settings().show_pictures
+            || self.html().remote.contains(key)
+            || sm_core::checks::listed(&self.settings().picture_senders, &self.sender_of(key))
+    }
+
     fn sender_of(&self, key: &BodyKey) -> String {
         let from = self.body(key).and_then(|body| body.headers.from.first());
         from.map(|from| from.address.clone()).unwrap_or_default()
@@ -219,9 +226,7 @@ pub trait HtmlHost: Sized + 'static {
             return;
         }
         let spec = Spec {
-            remote: self.settings().show_pictures
-                || self.html().remote.contains(&key)
-                || sm_core::checks::listed(&self.settings().picture_senders, &self.sender_of(&key)),
+            remote: self.remote_pictures(&key),
             key,
             width,
             scale: window.scale_factor(),

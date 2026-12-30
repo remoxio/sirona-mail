@@ -271,6 +271,7 @@ struct MailWindow {
     // Writing tabs of the accounts not shown, by address; drafts to open again; accounts entered since the start.
     parked: HashMap<String, Vec<session::Tab>>,
     reopen: Vec<sm_core::respond::Draft>,
+    reopen_tab: Option<usize>,
     reopened: HashSet<String>,
     header_wide: Rc<Cell<bool>>,
     rail_glide: Rc<glide::Glide>,
@@ -713,6 +714,7 @@ impl MailWindow {
             holding: Cell::default(),
             parked: HashMap::new(),
             reopen: Vec::new(),
+            reopen_tab: None,
             reopened: HashSet::new(),
             header_wide: Rc::default(),
             rail_glide: glide::Glide::new(glide::MARK),
@@ -1106,9 +1108,12 @@ impl MailWindow {
         };
         let drafts = tabs.iter().filter_map(|tab| tab.writing.as_ref()).map(|composer| composer.read(cx).as_draft(cx));
         let drafts = drafts.collect();
+        let draft = self.tab.checked_sub(1).filter(|at| tabs.get(*at).is_some_and(|tab| tab.writing.is_some()));
+        let draft = draft.map(|at| tabs[..at].iter().filter(|tab| tab.writing.is_some()).count());
         tabs.retain(|tab| !passing(tab));
         Place {
             drafts,
+            draft,
             view: Some(self.view),
             folder: self.current().map(|folder| folder.id.clone()),
             message: self.message.clone(),
@@ -1139,8 +1144,9 @@ impl MailWindow {
         let address = self.accounts[account].address.clone();
         let writing = self.parked.remove(&address).unwrap_or_default();
         if self.reopened.insert(address) && writing.is_empty() {
-            self.reopen = place.drafts.clone();
+            (self.reopen, self.reopen_tab) = (place.drafts.clone(), place.draft);
         }
+        let open_writing = place.draft.filter(|at| *at < writing.len());
         self.tab = 0;
         self.select((account, path), cx);
         self.span = place.span;
@@ -1154,8 +1160,11 @@ impl MailWindow {
             self.html.restore.set(Some(place.reading));
         }
         (self.tabs, self.preview_reading) = (place.tabs, place.reading);
+        let written_from = self.tabs.len() + 1;
         self.tabs.extend(writing);
-        if let Some(tab) = place.tab.checked_sub(1).and_then(|at| self.tabs.get(at)) {
+        if let Some(at) = open_writing {
+            self.tab = written_from + at;
+        } else if let Some(tab) = place.tab.checked_sub(1).and_then(|at| self.tabs.get(at)) {
             let (folder, id, y) = (tab.folder.clone(), tab.id.clone(), tab.reading);
             self.tab = place.tab;
             self.want_body(&folder, &id);
@@ -1269,8 +1278,10 @@ impl MailWindow {
         window: &mut Window,
         cx: &mut Context<Self>,
     ) {
-        let Some(body) = self.bodies.get(&(account, folder.to_string(), message.id.clone())) else { return };
+        let key = (account, folder.to_string(), message.id.clone());
+        let Some(body) = self.bodies.get(&key) else { return };
         let draft = respond::draft(respond, folder, message, body, &self.own_addresses(account));
+        let draft = respond::Draft { remote: self.remote_pictures(&key), ..draft };
         self.compose(Some(draft), window, cx);
     }
 
@@ -1420,9 +1431,13 @@ impl Render for MailWindow {
         // An account's writing tabs from the last run, opened once a window is at hand; never as windows.
         let reopen = std::mem::take(&mut self.reopen);
         if !self.settings.compose_in_window && self.settings.reading_pane != ReadingPane::Popout {
-            let tab = self.tab;
+            let (tab, from) = (self.tab, self.tabs.len() + 1);
+            let count = reopen.len();
             reopen.into_iter().for_each(|draft| self.compose(Some(draft), window, cx));
-            self.tab = tab;
+            self.tab = match self.reopen_tab.take().filter(|at| *at < count && self.tabs.len() + 1 >= from + count) {
+                Some(at) => from + at,
+                None => tab,
+            };
         }
         self.sync_html(window, cx);
         self.step_scroll(window);
