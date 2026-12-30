@@ -13,6 +13,7 @@ pub struct MessageWindow {
     settings: Settings,
     html: HtmlState,
     reading: FocusHandle,
+    wide: Rc<Cell<bool>>,
     _main: Subscription,
 }
 
@@ -46,6 +47,7 @@ impl MessageWindow {
             message,
             html: HtmlState::default(),
             reading: cx.focus_handle(),
+            wide: Rc::default(),
             _main: observed,
         }
     }
@@ -59,11 +61,11 @@ impl MessageWindow {
         cx: &mut Context<Self>,
     ) -> Button {
         let (key, message) = (self.key.clone(), self.message.clone());
-        Button::new(id).ghost().small().icon(icon).tooltip(tip).disabled(self.body.is_none()).on_click(cx.listener(
-            move |this, _, window, cx| {
-                let _ = this.main.update(cx, |main, cx| main.respond_to(respond, key.0, &key.1, &message, window, cx));
-            },
-        ))
+        let button = Button::new(id).ghost().small().icon(icon);
+        let button = if self.wide.get() { button.label(tip) } else { button.tooltip(tip) };
+        button.disabled(self.body.is_none()).on_click(cx.listener(move |this, _, window, cx| {
+            let _ = this.main.update(cx, |main, cx| main.respond_to(respond, key.0, &key.1, &message, window, cx));
+        }))
     }
 }
 
@@ -163,28 +165,38 @@ impl Render for MessageWindow {
                                             .child(sm_core::t!("reading.to", address = self.to.clone())),
                                     ),
                             )
-                            .child(div().text_xs().text_color(muted).child(date))
-                            .child(self.reply_button(
-                                "window-reply",
-                                IconName::Reply,
-                                sm_core::t!("reading.reply"),
-                                Respond::Reply,
-                                cx,
-                            ))
-                            .child(self.reply_button(
-                                "window-reply-all",
-                                IconName::ReplyAll,
-                                sm_core::t!("reading.reply_all"),
-                                Respond::ReplyAll,
-                                cx,
-                            ))
-                            .child(self.reply_button(
-                                "window-forward",
-                                IconName::Forward,
-                                sm_core::t!("reading.forward"),
-                                Respond::Forward,
-                                cx,
-                            )),
+                            .relative()
+                            .child(crate::reading::header_probe(self.wide.clone()))
+                            .child(
+                                v_flex()
+                                    .items_end()
+                                    .gap_1()
+                                    .child(
+                                        h_flex()
+                                            .child(self.reply_button(
+                                                "window-reply",
+                                                IconName::Reply,
+                                                sm_core::t!("reading.reply"),
+                                                Respond::Reply,
+                                                cx,
+                                            ))
+                                            .child(self.reply_button(
+                                                "window-reply-all",
+                                                IconName::ReplyAll,
+                                                sm_core::t!("reading.reply_all"),
+                                                Respond::ReplyAll,
+                                                cx,
+                                            ))
+                                            .child(self.reply_button(
+                                                "window-forward",
+                                                IconName::Forward,
+                                                sm_core::t!("reading.forward"),
+                                                Respond::Forward,
+                                                cx,
+                                            )),
+                                    )
+                                    .child(div().text_xs().text_color(muted).child(date)),
+                            ),
                     )
                     .child(div().h_px().flex_none().bg(border))
                     .child(content),

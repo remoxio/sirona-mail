@@ -266,6 +266,7 @@ struct MailWindow {
     // The last mail drawn whole, kept up while the next one lays out.
     last_read: RefCell<Option<(String, MessageSummary)>>,
     holding: Cell<Option<std::time::Instant>>,
+    header_wide: Rc<Cell<bool>>,
     rail_glide: Rc<glide::Glide>,
     // The account list's highlighted row while open, its focus, and when a click outside shut it.
     switcher: Option<usize>,
@@ -703,6 +704,7 @@ impl MailWindow {
             entering: (0, 0., glide::VIEW),
             last_read: RefCell::default(),
             holding: Cell::default(),
+            header_wide: Rc::default(),
             rail_glide: glide::Glide::new(glide::MARK),
             switcher: None,
             switcher_focus: cx.focus_handle(),

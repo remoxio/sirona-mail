@@ -475,9 +475,12 @@ impl MailWindow {
             group(t("ribbon.new"), [new.into_any_element()]),
             group(t("ribbon.delete"), delete),
             group(t("ribbon.move"), sort),
-            group(t("ribbon.respond"), respond),
             group(t("ribbon.tags"), tags),
         ];
+        // The toolbar leaves replying to the reader's own buttons.
+        if full {
+            groups.insert(3, group(t("ribbon.respond"), respond));
+        }
         if !full {
             groups.push(group(t("common.more"), [self.more_button(look, cx)]));
             return groups;

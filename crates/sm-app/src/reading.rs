@@ -2,6 +2,21 @@
 use crate::html_view::HtmlHost;
 use crate::*;
 
+// Learns while drawing whether a mail's header has room for labelled buttons, as OWA's.
+pub(crate) fn header_probe(wide: Rc<Cell<bool>>) -> impl IntoElement {
+    canvas(
+        move |bounds, window, _| {
+            let room = bounds.size.width >= px(600.);
+            if wide.replace(room) != room {
+                window.on_next_frame(|window, _| window.refresh());
+            }
+        },
+        |_, _, _, _| {},
+    )
+    .absolute()
+    .size_full()
+}
+
 impl MailWindow {
     // The conversation's other mail in this folder, newest first, a click opens one.
     fn conversation_stack(&self, message: &MessageSummary, cx: &mut Context<Self>) -> Option<Div> {
@@ -118,6 +133,20 @@ impl MailWindow {
         if since.elapsed() < HOLD { last } else { (folder, message) }
     }
 
+    fn add_sender_button(&self, account: usize, body: Option<&MessageBody>, cx: &mut Context<Self>) -> Option<Button> {
+        self.unknown_sender(account, body).map(|sender| {
+            let start = Contact { name: sender.name, emails: vec![sender.address], ..Contact::default() };
+            Button::new("add-sender")
+                .ghost()
+                .small()
+                .icon(IconName::UserPlus)
+                .tooltip(sm_core::t!("reading.add_contact"))
+                .on_click(
+                    cx.listener(move |this, _, window, cx| this.edit_contact(account, None, start.clone(), window, cx)),
+                )
+        })
+    }
+
     pub(crate) fn message_view(&self, cx: &mut Context<Self>) -> AnyElement {
         let muted = cx.theme().muted_foreground;
         let account = self.selected.0;
@@ -161,28 +190,49 @@ impl MailWindow {
                             .child(div().text_sm().font_semibold().child(message.from.clone()))
                             .child(div().text_xs().text_color(muted).child(to)),
                     )
-                    .child(div().text_xs().text_color(muted).child(date))
-                    .children(
-                        [
-                            ("pane-reply", IconName::Reply, sm_core::t!("reading.reply"), Respond::Reply),
-                            ("pane-reply-all", IconName::ReplyAll, sm_core::t!("reading.reply_all"), Respond::ReplyAll),
-                            ("pane-forward", IconName::Forward, sm_core::t!("reading.forward"), Respond::Forward),
-                        ]
-                        .map(|(id, icon, tip, respond)| {
-                            self.respond_button(Button::new(id).ghost().small().icon(icon).tooltip(tip), respond, cx)
-                        }),
-                    )
-                    .children(self.unknown_sender(account, body).map(|sender| {
-                        let start = Contact { name: sender.name, emails: vec![sender.address], ..Contact::default() };
-                        Button::new("add-sender")
-                            .ghost()
-                            .small()
-                            .icon(IconName::UserPlus)
-                            .tooltip(sm_core::t!("reading.add_contact"))
-                            .on_click(cx.listener(move |this, _, window, cx| {
-                                this.edit_contact(account, None, start.clone(), window, cx)
-                            }))
-                    })),
+                    .relative()
+                    .child(header_probe(self.header_wide.clone()))
+                    .child(
+                        v_flex()
+                            .items_end()
+                            .gap_1()
+                            .child(
+                                h_flex()
+                                    .children(
+                                        [
+                                            (
+                                                "pane-reply",
+                                                IconName::Reply,
+                                                sm_core::t!("reading.reply"),
+                                                Respond::Reply,
+                                            ),
+                                            (
+                                                "pane-reply-all",
+                                                IconName::ReplyAll,
+                                                sm_core::t!("reading.reply_all"),
+                                                Respond::ReplyAll,
+                                            ),
+                                            (
+                                                "pane-forward",
+                                                IconName::Forward,
+                                                sm_core::t!("reading.forward"),
+                                                Respond::Forward,
+                                            ),
+                                        ]
+                                        .map(|(id, icon, tip, respond)| {
+                                            let button = Button::new(id).ghost().small().icon(icon);
+                                            let button = if self.header_wide.get() {
+                                                button.label(tip)
+                                            } else {
+                                                button.tooltip(tip)
+                                            };
+                                            self.respond_button(button, respond, cx)
+                                        }),
+                                    )
+                                    .children(self.add_sender_button(account, body, cx)),
+                            )
+                            .child(div().text_xs().text_color(muted).child(date)),
+                    ),
             )
             .children(
                 body.and_then(|body| body.invitation.as_deref())
