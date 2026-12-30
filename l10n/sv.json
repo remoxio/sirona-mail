@@ -1,0 +1,3644 @@
+{
+  "about.close": {
+    "message": "Stäng"
+  },
+  "about.libraries": {
+    "message": "Bibliotek"
+  },
+  "about.licence.lead": {
+    "message": "Fri programvara under licensen"
+  },
+  "about.made_with": {
+    "message": "Gjord med"
+  },
+  "about.part.async_imap": {
+    "message": "Kommunicerar med IMAP-servrar."
+  },
+  "about.part.blitz": {
+    "message": "Visar HTML-e-post."
+  },
+  "about.part.calcard": {
+    "message": "Läser och skriver kalendrar och kontaktkort."
+  },
+  "about.part.chrono": {
+    "message": "Datum och tidszoner."
+  },
+  "about.part.gpui": {
+    "message": "Ritar fönstren."
+  },
+  "about.part.gpui_kit": {
+    "message": "Knappar, listor, menyer och dialogrutor."
+  },
+  "about.part.hickory": {
+    "message": "Hittar en adress e-postservrar."
+  },
+  "about.part.keyring": {
+    "message": "Förvarar lösenord i systemets nyckelring."
+  },
+  "about.part.lettre": {
+    "message": "Skickar e-post via SMTP."
+  },
+  "about.part.lucide": {
+    "message": "Ikonerna."
+  },
+  "about.part.mail_parser": {
+    "message": "Läser och skriver meddelanden."
+  },
+  "about.part.reqwest": {
+    "message": "Kommunicerar med Microsoft Graph, Gmail och webbkalendrar."
+  },
+  "about.part.roxmltree": {
+    "message": "Läser CalDAV- och CardDAV-svar."
+  },
+  "about.part.rusqlite": {
+    "message": "Sparar e-post för läsning offline."
+  },
+  "about.part.rustcrypto": {
+    "message": "Låser profilen med ett huvudlösenord."
+  },
+  "about.part.rustls": {
+    "message": "Krypterar alla anslutningar."
+  },
+  "about.part.serde": {
+    "message": "Läser och skriver inställningar."
+  },
+  "about.part.simple_icons": {
+    "message": "Apple-logotypen i kontolistan."
+  },
+  "about.part.spellbook": {
+    "message": "Kontrollerar stavningen med Hunspell-ordlistor."
+  },
+  "about.part.tokio": {
+    "message": "Sköter nätverksarbetet."
+  },
+  "about.part.vello": {
+    "message": "Ritar HTML-e-post och sätter texten."
+  },
+  "about.part.zbus": {
+    "message": "Kommunicerar med Linux-skrivbordet."
+  },
+  "about.shipped": {
+    "message": "Medföljer"
+  },
+  "about.tagline": {
+    "message": "E-post, kalender och kontakter för dina konton, på skrivbordet."
+  },
+  "about.title": {
+    "message": "Om {name}"
+  },
+  "about.trademarks": {
+    "message": "Google och Gmail är varumärken som tillhör Google LLC. Microsoft och Outlook är varumärken som tillhör Microsoft-koncernen. Apple och iCloud är varumärken som tillhör Apple Inc., registrerade i USA och andra länder. Yahoo, AOL och Fastmail är varumärken som tillhör sina respektive ägare. Deras namn och logotyper visar bara vilken tjänst ett konto finns hos; Sirona Mail är inte anslutet till eller godkänt av dem."
+  },
+  "about.trademarks.title": {
+    "message": "Varumärken"
+  },
+  "about.version": {
+    "message": "Version {version}"
+  },
+  "account.add.title": {
+    "message": "Lägg till ett nytt konto"
+  },
+  "account.button.back": {
+    "message": "Bakåt"
+  },
+  "account.button.cancel": {
+    "message": "Avbryt"
+  },
+  "account.button.finish": {
+    "message": "Slutför"
+  },
+  "account.button.next": {
+    "message": "Nästa"
+  },
+  "account.button.save": {
+    "message": "Spara"
+  },
+  "account.check.checking": {
+    "message": "Kontrollerar servrarna…"
+  },
+  "account.check.failed": {
+    "message": "{reason} Rätta till det, eller välj Spara igen för att behålla det som det är."
+  },
+  "account.edit.title": {
+    "message": "Redigera konto"
+  },
+  "account.field.address": {
+    "message": "E-postadress"
+  },
+  "account.field.aliases": {
+    "message": "Andra adresser"
+  },
+  "account.field.aliases.placeholder": {
+    "message": "Fler adresser att skicka från, om det finns några"
+  },
+  "account.field.apple": {
+    "message": "Apple-konto"
+  },
+  "account.field.apple.placeholder": {
+    "message": "E-postadressen du loggar in på Apple med"
+  },
+  "account.field.caldav.placeholder": {
+    "message": "CalDAV-servern: https://…"
+  },
+  "account.field.carddav.placeholder": {
+    "message": "CardDAV-servern: https://…"
+  },
+  "account.field.client_id": {
+    "message": "Klient-ID"
+  },
+  "account.field.client_secret": {
+    "message": "Klienthemlighet"
+  },
+  "account.field.colour": {
+    "message": "Färg"
+  },
+  "account.field.ews": {
+    "message": "Exchange-server"
+  },
+  "account.field.icon": {
+    "message": "Ikon"
+  },
+  "account.field.imap": {
+    "message": "IMAP-server"
+  },
+  "account.field.incoming": {
+    "message": "E-post via"
+  },
+  "account.field.jmap": {
+    "message": "JMAP-server"
+  },
+  "account.field.name": {
+    "message": "Kontonamn"
+  },
+  "account.field.name.placeholder": {
+    "message": "Adressens domän"
+  },
+  "account.field.password": {
+    "message": "Lösenord"
+  },
+  "account.field.password.new": {
+    "message": "Nytt lösenord"
+  },
+  "account.field.password.unchanged": {
+    "message": "Oförändrat"
+  },
+  "account.field.pop3": {
+    "message": "POP3-server"
+  },
+  "account.field.sender": {
+    "message": "Ditt namn"
+  },
+  "account.field.sender.placeholder": {
+    "message": "Ditt namn"
+  },
+  "account.field.signature": {
+    "message": "Signatur"
+  },
+  "account.field.smtp": {
+    "message": "SMTP-server"
+  },
+  "account.field.username": {
+    "message": "Användarnamn"
+  },
+  "account.field.username.placeholder": {
+    "message": "E-postadressen"
+  },
+  "account.finish.note": {
+    "message": "Slutför öppnar kontot. Först hämtas mapparna och den senaste e-posten, sedan kalendrarna och kontakterna."
+  },
+  "account.finish.note.google": {
+    "message": "Slutför öppnar webbläsaren för inloggning på Google och sedan kontot. Först hämtas mapparna och den senaste e-posten, sedan kalendrarna och kontakterna."
+  },
+  "account.finish.note.microsoft": {
+    "message": "Slutför öppnar webbläsaren för inloggning på Microsoft och sedan kontot. Först hämtas mapparna och den senaste e-posten, sedan kalendrarna och kontakterna."
+  },
+  "account.hint.apple": {
+    "message": "För kalendrar och kontakter, när den skiljer sig från iCloud Mail-adressen."
+  },
+  "account.hint.ews": {
+    "message": "Dess adress, t.ex. mail.example.com; /EWS/Exchange.asmx läggs till. Exchange och grommunio tillhandahåller även kalender och kontakter."
+  },
+  "account.hint.ews_username": {
+    "message": "Ofta DOMAIN\\name eller hela adressen; tomt betyder adressen."
+  },
+  "account.hint.google": {
+    "message": "Från din Google-app, enligt README › Google sign-in. Du loggar in i webbläsaren."
+  },
+  "account.hint.jmap": {
+    "message": "Dess adress, t.ex. api.fastmail.com; sessionen slås upp där."
+  },
+  "account.hint.microsoft": {
+    "message": "Från din Microsoft Entra-app. Du loggar in i webbläsaren."
+  },
+  "account.hint.pop3": {
+    "message": "Endast Inkorgen, som ligger kvar på servern; lästmarkeringar stannar på den här datorn."
+  },
+  "account.hint.token": {
+    "message": "Lämna tomt när lösenordet är en API-token."
+  },
+  "account.icon.address_first": {
+    "message": "Ange adressen först; domänens webbplats ger ikonen."
+  },
+  "account.icon.looking": {
+    "message": "Söker efter ikonen för {domain}…"
+  },
+  "account.icon.none": {
+    "message": "{domain} har ingen ikon som appen kan använda."
+  },
+  "account.icon.not_picture": {
+    "message": "Filen är inte en bild som appen kan läsa."
+  },
+  "account.icon.photo": {
+    "message": "Kontobild"
+  },
+  "account.icon.photo.looking": {
+    "message": "Hämtar kontobilden…"
+  },
+  "account.icon.photo.none": {
+    "message": "Ingen bild hämtades. Ett Google-konto som loggade in före den här versionen måste logga in igen för att tillåta det."
+  },
+  "account.icon.photo.tooltip": {
+    "message": "Fotot för kontot du loggar in med"
+  },
+  "account.icon.picture": {
+    "message": "Bild…"
+  },
+  "account.icon.site": {
+    "message": "Webbplatsikon"
+  },
+  "account.icon.site.tooltip": {
+    "message": "Ikonen för webbplatsen på adressens domän"
+  },
+  "account.icon.use": {
+    "message": "Använd"
+  },
+  "account.lookup.exchange": {
+    "message": "{domain} kör Exchange ({source}): adressen och ditt inloggningsnamn är ifyllda."
+  },
+  "account.lookup.found": {
+    "message": "Hittades i {source}. Kontrollera dem och välj Nästa."
+  },
+  "account.lookup.google": {
+    "message": "E-posten för {domain} finns hos Google ({source}), så inloggningen sker med Google."
+  },
+  "account.lookup.looking": {
+    "message": "Söker upp servrarna för {domain}…"
+  },
+  "account.lookup.microsoft": {
+    "message": "E-posten för {domain} finns hos Microsoft ({source}), så inloggningen sker med Microsoft."
+  },
+  "account.lookup.none": {
+    "message": "Inga inställningar hittades för {domain}. Ange servrarna."
+  },
+  "account.manager.about": {
+    "message": "Aktivera eller inaktivera varje kontos moduler. Flikfältet visar kontona i den här ordningen."
+  },
+  "account.manager.add": {
+    "message": "Lägg till konto…"
+  },
+  "account.manager.add_shared": {
+    "message": "Lägg till delad postlåda…"
+  },
+  "account.manager.auto_reply": {
+    "message": "Automatiska svar…"
+  },
+  "account.manager.close": {
+    "message": "Stäng"
+  },
+  "account.manager.column.account": {
+    "message": "Konto"
+  },
+  "account.manager.column.status": {
+    "message": "Status"
+  },
+  "account.manager.edit": {
+    "message": "Redigera…"
+  },
+  "account.manager.move_down": {
+    "message": "Flytta ned"
+  },
+  "account.manager.move_up": {
+    "message": "Flytta upp"
+  },
+  "account.manager.receive": {
+    "message": "Från en annan enhet…"
+  },
+  "account.manager.remove": {
+    "message": "Ta bort…"
+  },
+  "account.manager.rules": {
+    "message": "Regler…"
+  },
+  "account.manager.samples": {
+    "message": "Exempelkonton visas tills du lägger till egna."
+  },
+  "account.manager.share": {
+    "message": "Dela…"
+  },
+  "account.manager.title": {
+    "message": "Konton"
+  },
+  "account.password.aol": {
+    "message": "Ett applösenord: AOL:s Account security › Generate app password."
+  },
+  "account.password.fastmail": {
+    "message": "Ett applösenord: Fastmails Settings › Privacy & Security › App passwords."
+  },
+  "account.password.icloud": {
+    "message": "Ett appspecifikt lösenord: account.apple.com › Sign-In and Security."
+  },
+  "account.password.yahoo": {
+    "message": "Ett applösenord: Yahoos Account security › Generate app password."
+  },
+  "account.problem.address": {
+    "message": "Ange kontots e-postadress."
+  },
+  "account.problem.aliases": {
+    "message": "Andra adresser: {reason}"
+  },
+  "account.problem.caldav": {
+    "message": "Ange kalenderserverns adress eller låt Kalender vara av."
+  },
+  "account.problem.carddav": {
+    "message": "Ange kontaktserverns adress eller låt Kontakter vara av."
+  },
+  "account.problem.ews_server": {
+    "message": "Ange Exchange-serverns adress."
+  },
+  "account.problem.google_app": {
+    "message": "Google-inloggning kräver din apps klient-ID och hemlighet (README › Google sign-in)."
+  },
+  "account.problem.imap_server": {
+    "message": "Ange IMAP-servern."
+  },
+  "account.problem.jmap_server": {
+    "message": "Ange adressen till JMAP-sessionen."
+  },
+  "account.problem.locked": {
+    "message": "Sparade inloggningar är låsta. Lås först upp dem i Inställningar › Profil."
+  },
+  "account.problem.microsoft_app": {
+    "message": "Microsoft-inloggning kräver din apps klient-ID."
+  },
+  "account.problem.no_service": {
+    "message": "Aktivera minst en av dem."
+  },
+  "account.problem.password": {
+    "message": "Ange lösenordet."
+  },
+  "account.problem.password_not_saved": {
+    "message": "Lösenordet kunde inte sparas i profilen."
+  },
+  "account.problem.pop3_server": {
+    "message": "Ange POP3-servern."
+  },
+  "account.problem.port": {
+    "message": "{text} är inget portnummer."
+  },
+  "account.problem.sending_remove": {
+    "message": "Ett meddelande skickas. Ta bort kontot när det har skickats."
+  },
+  "account.problem.sending_save": {
+    "message": "Ett meddelande skickas. Spara igen när det har skickats."
+  },
+  "account.problem.window_closed": {
+    "message": "Huvudfönstret är stängt."
+  },
+  "account.provider.fastmail.about": {
+    "message": "Fastmails e-post, kalendrar och kontakter"
+  },
+  "account.provider.google.about": {
+    "message": "Gmail eller Google Workspace"
+  },
+  "account.provider.icloud.about": {
+    "message": "iCloud Mail, Kalender och Kontakter"
+  },
+  "account.provider.microsoft.about": {
+    "message": "Outlook.com, Microsoft 365 (arbete eller skola)"
+  },
+  "account.provider.other": {
+    "message": "Annat e-postkonto"
+  },
+  "account.provider.other.about": {
+    "message": "Valfri leverantör; servrarna söks upp"
+  },
+  "account.provider.yahoo.about": {
+    "message": "Yahoo Mail och Kalender"
+  },
+  "account.remove.confirm": {
+    "message": "Ta bort"
+  },
+  "account.remove.text": {
+    "message": "{address} tas bort från Sirona Mail tillsammans med den sparade inloggningen och den e-post, de kalendrar och kontakter som sparats på den här datorn. De finns kvar på servern."
+  },
+  "account.remove.title": {
+    "message": "Vill du ta bort {name}?"
+  },
+  "account.service.calendar.about": {
+    "message": "Händelserna i kontots kalendrar, i modulen Kalender."
+  },
+  "account.service.contacts.about": {
+    "message": "Kontots adressböcker, i modulen Kontakter."
+  },
+  "account.service.mail.about": {
+    "message": "Kontots mappar och meddelanden, i modulen E-post."
+  },
+  "account.service.no_server": {
+    "message": "Ingen server är angiven för den. Lägg till en med Redigera…."
+  },
+  "account.service.not_offered": {
+    "message": "Leverantören erbjuder den inte till andra appar."
+  },
+  "account.service.notes.about": {
+    "message": "Kontots anteckningar, i modulen Anteckningar (Exchange och grommunio)."
+  },
+  "account.service.tasks.about": {
+    "message": "Kontots uppgiftslistor, i modulen Uppgifter."
+  },
+  "account.service.unoffered": {
+    "message": "Servern erbjuder inte detta till kontot, så det stängdes av. Redigera och spara kontot för att fråga igen."
+  },
+  "account.status.connected": {
+    "message": "Ansluten"
+  },
+  "account.status.connecting": {
+    "message": "Ansluter…"
+  },
+  "account.status.failed": {
+    "message": "Misslyckades"
+  },
+  "account.status.not_opened": {
+    "message": "Inte öppnat än"
+  },
+  "account.status.off": {
+    "message": "Av"
+  },
+  "account.status.sign_in": {
+    "message": "Inloggning krävs"
+  },
+  "account.status.signing_in": {
+    "message": "Loggar in…"
+  },
+  "account.step.connect.about": {
+    "message": "Logga in och ange var e-posten finns."
+  },
+  "account.step.connect.title": {
+    "message": "Anslut"
+  },
+  "account.step.finish.about": {
+    "message": "Namnge kontot och välj hur det ska visas."
+  },
+  "account.step.finish.title": {
+    "message": "Slutför"
+  },
+  "account.step.provider.about": {
+    "message": "Välj din e-postleverantör för att fortsätta."
+  },
+  "account.step.provider.title": {
+    "message": "Leverantör"
+  },
+  "account.step.services.about": {
+    "message": "Välj vad kontot ska innehålla."
+  },
+  "account.step.services.title": {
+    "message": "Tjänster"
+  },
+  "ai.asking": {
+    "message": "Frågar {model}…"
+  },
+  "ai.copy": {
+    "message": "Kopiera"
+  },
+  "ai.failed": {
+    "message": "Modellservern svarade: {reason}"
+  },
+  "ai.held.encrypted": {
+    "message": "Krypterad e-post skickas aldrig till modellen."
+  },
+  "ai.held.junk": {
+    "message": "E-post i skräpposten skickas aldrig till modellen."
+  },
+  "ai.held.secret": {
+    "message": "Inloggningskoder och lösenordsåterställningar skickas aldrig till modellen."
+  },
+  "ai.not_allowed": {
+    "message": "Vanlig http:// tillåts bara för en server på den här datorn."
+  },
+  "ai.review.more": {
+    "message": "{count, plural, one {# tecken till, visas i Inställningar › AI efter att det skickats} other {# tecken till, visas i Inställningar › AI efter att det skickats}}"
+  },
+  "ai.review.send": {
+    "message": "Skicka"
+  },
+  "ai.review.server": {
+    "message": "Server: {server}"
+  },
+  "ai.review.stop": {
+    "message": "Fråga inte igen"
+  },
+  "ai.review.title": {
+    "message": "Vill du skicka detta till {model}?"
+  },
+  "ai.summary": {
+    "message": "Sammanfattning"
+  },
+  "app.no_tabs": {
+    "message": "Inget konto har någon modul aktiverad. Aktivera dem under Konton på kugghjulsmenyn."
+  },
+  "app.password.placeholder": {
+    "message": "Lösenord"
+  },
+  "app.quit": {
+    "message": "Avsluta"
+  },
+  "app.samples.banner": {
+    "message": "Exempelkonton. Lägg till egna från kontolistan högst upp i sidofältet."
+  },
+  "app.samples.failed": {
+    "message": "Exempelkonton: {reason}"
+  },
+  "app.search.calendar": {
+    "message": "Sök i kalendern"
+  },
+  "app.search.contacts": {
+    "message": "Sök i kontakter"
+  },
+  "app.search.mail": {
+    "message": "Sök i e-post"
+  },
+  "app.search.notes": {
+    "message": "Sök i anteckningar"
+  },
+  "app.search.tasks": {
+    "message": "Sök i uppgifter"
+  },
+  "app.signins_reset": {
+    "message": "Sparade inloggningar kunde inte öppnas på den här datorn. Logga in på dina konton igen. Ange ett huvudlösenord under Inställningar › Profil för att undvika detta nästa gång."
+  },
+  "app.task.add.placeholder": {
+    "message": "Lägg till en uppgift"
+  },
+  "app.unoffered.notes": {
+    "message": "{account} har inga anteckningar som Sirona Mail kan nå, så modulen Anteckningar är avstängd."
+  },
+  "app.unoffered.tasks": {
+    "message": "{account} har inga uppgifter som Sirona Mail kan nå, så modulen Uppgifter är avstängd."
+  },
+  "app.update.available": {
+    "message": "{name} {version} finns nu."
+  },
+  "app.update.bad_checksum": {
+    "message": "Den hämtade filen stämmer inte med sin kontrollsumma, så den installerades inte."
+  },
+  "app.update.failed": {
+    "message": "Uppdateringen installerades inte: {reason}"
+  },
+  "app.update.install": {
+    "message": "Installera"
+  },
+  "app.update.installed": {
+    "message": "Nya {name} är på plats. Starta om för att använda den."
+  },
+  "app.update.installing": {
+    "message": "Hämtar version {version}…"
+  },
+  "app.update.no_checksum": {
+    "message": "Utgåvan anger ingen kontrollsumma för den här datorns program, så den installerades inte."
+  },
+  "app.update.no_file": {
+    "message": "Den här utgåvan har inget program för den här datorn; hämta det från utgåvans sida."
+  },
+  "app.update.not_writable": {
+    "message": "Det går inte att skriva till {folder}; om systemet installerade appen uppdaterar du den med systemets pakethanterare."
+  },
+  "app.update.restart": {
+    "message": "Starta om"
+  },
+  "app.update.whats_new": {
+    "message": "Visa nyheter"
+  },
+  "app.view.calendar": {
+    "message": "Kalender"
+  },
+  "app.view.contacts": {
+    "message": "Kontakter"
+  },
+  "app.view.mail": {
+    "message": "E-post"
+  },
+  "app.view.notes": {
+    "message": "Anteckningar"
+  },
+  "app.view.tasks": {
+    "message": "Uppgifter"
+  },
+  "attachments.message_file": {
+    "message": "meddelande"
+  },
+  "attachments.open_as": {
+    "message": "Öppna i…"
+  },
+  "attachments.open_external": {
+    "message": "Öppna i standardappen"
+  },
+  "attachments.open_preview": {
+    "message": "Förhandsgranska"
+  },
+  "attachments.open_tab": {
+    "message": "Öppna på ny flik"
+  },
+  "attachments.preview.close": {
+    "message": "Stäng"
+  },
+  "attachments.preview.open": {
+    "message": "Öppna i en annan app"
+  },
+  "attachments.save": {
+    "message": "Spara…"
+  },
+  "attachments.save_all": {
+    "message": "Spara alla…"
+  },
+  "attachments.save_dialog_failed": {
+    "message": "Det gick inte att öppna dialogrutan Spara: {reason}"
+  },
+  "attachments.save_failed": {
+    "message": "Det gick inte att spara {file}: {reason}"
+  },
+  "attachments.save_here": {
+    "message": "Spara här"
+  },
+  "attachments.source_file": {
+    "message": "meddelandekälla"
+  },
+  "attachments.winmail_unreadable": {
+    "message": "Det gick inte att läsa den här winmail.dat."
+  },
+  "auto_reply.cancel": {
+    "message": "Avbryt"
+  },
+  "auto_reply.contacts_only": {
+    "message": "Svara bara personer i mina kontakter"
+  },
+  "auto_reply.exchange.address": {
+    "message": "Automatiska svar kräver att kontots inloggning är dess e-postadress."
+  },
+  "auto_reply.first_day": {
+    "message": "Första dag"
+  },
+  "auto_reply.first_day.none": {
+    "message": "Från nu"
+  },
+  "auto_reply.last_before_first": {
+    "message": "Sista dagen infaller före den första."
+  },
+  "auto_reply.last_day": {
+    "message": "Sista dag"
+  },
+  "auto_reply.last_day.none": {
+    "message": "Tills det stängs av"
+  },
+  "auto_reply.main_closed": {
+    "message": "Huvudfönstret är stängt."
+  },
+  "auto_reply.message": {
+    "message": "Meddelande"
+  },
+  "auto_reply.no_text": {
+    "message": "Skriv svaret som ska skickas."
+  },
+  "auto_reply.on": {
+    "message": "Skicka automatiska svar"
+  },
+  "auto_reply.read_failed": {
+    "message": "Det gick inte att läsa inställningarna: {reason}"
+  },
+  "auto_reply.reading": {
+    "message": "Läser inställningarna…"
+  },
+  "auto_reply.save": {
+    "message": "Spara"
+  },
+  "auto_reply.save_failed": {
+    "message": "Inte sparat: {reason}"
+  },
+  "auto_reply.saving": {
+    "message": "Sparar…"
+  },
+  "auto_reply.subject": {
+    "message": "Ämne"
+  },
+  "auto_reply.title": {
+    "message": "Automatiska svar"
+  },
+  "calendar.agenda.empty": {
+    "message": "Inget planerat"
+  },
+  "calendar.agenda.today": {
+    "message": "I dag, {day}"
+  },
+  "calendar.all_day": {
+    "message": "Heldag"
+  },
+  "calendar.birthday": {
+    "message": "{name} fyller år"
+  },
+  "calendar.birthday.age": {
+    "message": "{name} fyller år ({age})"
+  },
+  "calendar.birthdays": {
+    "message": "Födelsedagar"
+  },
+  "calendar.card.accepted": {
+    "message": "Accepterat"
+  },
+  "calendar.card.declined": {
+    "message": "Avböjt"
+  },
+  "calendar.card.delete": {
+    "message": "Ta bort"
+  },
+  "calendar.card.edit": {
+    "message": "Redigera"
+  },
+  "calendar.card.join": {
+    "message": "Anslut"
+  },
+  "calendar.card.more_people": {
+    "message": "{count, plural, one {och # till} other {och # till}}"
+  },
+  "calendar.card.no_reply": {
+    "message": "Inget svar"
+  },
+  "calendar.card.organizer": {
+    "message": "Organisatör"
+  },
+  "calendar.card.tentative": {
+    "message": "Preliminärt"
+  },
+  "calendar.changed_elsewhere": {
+    "message": "den har ändrats eller tagits bort någon annanstans under tiden. Kalendern visar den nu som den är."
+  },
+  "calendar.country.australia": {
+    "message": "Australien"
+  },
+  "calendar.country.austria": {
+    "message": "Österrike"
+  },
+  "calendar.country.brazil": {
+    "message": "Brasilien"
+  },
+  "calendar.country.bulgaria": {
+    "message": "Bulgarien"
+  },
+  "calendar.country.canada": {
+    "message": "Kanada"
+  },
+  "calendar.country.china": {
+    "message": "Kina"
+  },
+  "calendar.country.croatia": {
+    "message": "Kroatien"
+  },
+  "calendar.country.czechia": {
+    "message": "Tjeckien"
+  },
+  "calendar.country.denmark": {
+    "message": "Danmark"
+  },
+  "calendar.country.finland": {
+    "message": "Finland"
+  },
+  "calendar.country.france": {
+    "message": "Frankrike"
+  },
+  "calendar.country.germany": {
+    "message": "Tyskland"
+  },
+  "calendar.country.greece": {
+    "message": "Grekland"
+  },
+  "calendar.country.hungary": {
+    "message": "Ungern"
+  },
+  "calendar.country.india": {
+    "message": "Indien"
+  },
+  "calendar.country.ireland": {
+    "message": "Irland"
+  },
+  "calendar.country.italy": {
+    "message": "Italien"
+  },
+  "calendar.country.japan": {
+    "message": "Japan"
+  },
+  "calendar.country.latvia": {
+    "message": "Lettland"
+  },
+  "calendar.country.lithuania": {
+    "message": "Litauen"
+  },
+  "calendar.country.mexico": {
+    "message": "Mexiko"
+  },
+  "calendar.country.netherlands": {
+    "message": "Nederländerna"
+  },
+  "calendar.country.new_zealand": {
+    "message": "Nya Zeeland"
+  },
+  "calendar.country.norway": {
+    "message": "Norge"
+  },
+  "calendar.country.poland": {
+    "message": "Polen"
+  },
+  "calendar.country.portugal": {
+    "message": "Portugal"
+  },
+  "calendar.country.romania": {
+    "message": "Rumänien"
+  },
+  "calendar.country.russia": {
+    "message": "Ryssland"
+  },
+  "calendar.country.slovakia": {
+    "message": "Slovakien"
+  },
+  "calendar.country.slovenia": {
+    "message": "Slovenien"
+  },
+  "calendar.country.spain": {
+    "message": "Spanien"
+  },
+  "calendar.country.sweden": {
+    "message": "Sverige"
+  },
+  "calendar.country.switzerland": {
+    "message": "Schweiz"
+  },
+  "calendar.country.turkey": {
+    "message": "Turkiet"
+  },
+  "calendar.country.ukraine": {
+    "message": "Ukraina"
+  },
+  "calendar.country.united_kingdom": {
+    "message": "Storbritannien"
+  },
+  "calendar.country.united_states": {
+    "message": "USA"
+  },
+  "calendar.date.agenda": {
+    "message": "%A %-d %B"
+  },
+  "calendar.date.month": {
+    "message": "%B"
+  },
+  "calendar.date.short": {
+    "message": "%a %-d %b"
+  },
+  "calendar.date.short_time": {
+    "message": "%a %-d %b %H:%M"
+  },
+  "calendar.date.short_year": {
+    "message": "%a %-d %b %Y"
+  },
+  "calendar.date.weekday": {
+    "message": "%a"
+  },
+  "calendar.delete.button": {
+    "message": "Ta bort"
+  },
+  "calendar.delete.text": {
+    "message": "Kalendern och alla dess händelser tas bort på servern."
+  },
+  "calendar.delete.title": {
+    "message": "Vill du ta bort {name}?"
+  },
+  "calendar.dialog.cancel": {
+    "message": "Avbryt"
+  },
+  "calendar.dialog.checking": {
+    "message": "Kontrollerar länken…"
+  },
+  "calendar.dialog.colour": {
+    "message": "Färg"
+  },
+  "calendar.dialog.country": {
+    "message": "Land"
+  },
+  "calendar.dialog.edit": {
+    "message": "Redigera kalender"
+  },
+  "calendar.dialog.holidays": {
+    "message": "Lägg till helgdagar"
+  },
+  "calendar.dialog.link": {
+    "message": "Länk"
+  },
+  "calendar.dialog.link_placeholder": {
+    "message": "https://… eller webcal://…"
+  },
+  "calendar.dialog.name": {
+    "message": "Namn"
+  },
+  "calendar.dialog.name_or_own": {
+    "message": "Namn (kalenderns eget om tomt)"
+  },
+  "calendar.dialog.new": {
+    "message": "Ny kalender"
+  },
+  "calendar.dialog.no_link": {
+    "message": "Klistra in kalenderns länk."
+  },
+  "calendar.dialog.no_name": {
+    "message": "Ge den ett namn."
+  },
+  "calendar.dialog.not_a_calendar": {
+    "message": "Länken gav ingen kalender: {reason}"
+  },
+  "calendar.dialog.save": {
+    "message": "Spara"
+  },
+  "calendar.dialog.subscribe": {
+    "message": "Prenumerera på en kalender"
+  },
+  "calendar.dialog.subscribe_button": {
+    "message": "Prenumerera"
+  },
+  "calendar.holidays.name": {
+    "message": "Helgdagar i {country}"
+  },
+  "calendar.import.button": {
+    "message": "Importera"
+  },
+  "calendar.list.add": {
+    "message": "Lägg till en kalender"
+  },
+  "calendar.list.delete": {
+    "message": "Ta bort…"
+  },
+  "calendar.list.edit": {
+    "message": "Redigera…"
+  },
+  "calendar.list.empty": {
+    "message": "Inga kalendrar för det här kontot."
+  },
+  "calendar.list.export": {
+    "message": "Exportera…"
+  },
+  "calendar.list.heading": {
+    "message": "MINA KALENDRAR"
+  },
+  "calendar.list.holidays": {
+    "message": "Lägg till helgdagar…"
+  },
+  "calendar.list.import": {
+    "message": "Importera händelser…"
+  },
+  "calendar.list.new": {
+    "message": "Ny kalender…"
+  },
+  "calendar.list.subscribe": {
+    "message": "Prenumerera på en kalender…"
+  },
+  "calendar.list.unsubscribe": {
+    "message": "Avsluta prenumeration…"
+  },
+  "calendar.loading": {
+    "message": "Läser in…"
+  },
+  "calendar.mini.weekdays": {
+    "message": "må ti on to fr lö sö"
+  },
+  "calendar.month.more": {
+    "message": "{count} till"
+  },
+  "calendar.search.none": {
+    "message": "Inga händelser matchar"
+  },
+  "calendar.span.agenda": {
+    "message": "Agenda"
+  },
+  "calendar.span.day": {
+    "message": "Dag"
+  },
+  "calendar.span.month": {
+    "message": "Månad"
+  },
+  "calendar.span.week": {
+    "message": "Vecka"
+  },
+  "calendar.span.work_week": {
+    "message": "Arbetsvecka"
+  },
+  "calendar.span.year": {
+    "message": "År"
+  },
+  "calendar.subscribe.sample_account": {
+    "message": "Exempelkontona sparar inga prenumerationer. Lägg till ett eget konto först."
+  },
+  "calendar.subscribed": {
+    "message": "Prenumererad"
+  },
+  "calendar.unsubscribe.button": {
+    "message": "Avsluta prenumerationen"
+  },
+  "calendar.unsubscribe.text": {
+    "message": "Händelserna tas bort från det här kontots kalender. Inget ändras där den kommer ifrån."
+  },
+  "calendar.unsubscribe.title": {
+    "message": "Vill du avsluta prenumerationen på {name}?"
+  },
+  "calendar.week_number": {
+    "message": "V{week}"
+  },
+  "calendar.when.all_day": {
+    "message": "{day} · Heldag"
+  },
+  "calendar.when.all_days": {
+    "message": "{first} – {last} · Heldag"
+  },
+  "calendar.when.range": {
+    "message": "{from} – {to}"
+  },
+  "calendar.when.times": {
+    "message": "{day} · {from} – {to}"
+  },
+  "command.ahead": {
+    "message": "Framåt"
+  },
+  "command.back": {
+    "message": "Bakåt"
+  },
+  "command.close_tab": {
+    "message": "Stäng flik"
+  },
+  "command.collapse_ribbon": {
+    "message": "Minimera menyfliksområdet"
+  },
+  "command.delete_folder": {
+    "message": "Ta bort mapp…"
+  },
+  "command.empty_folder": {
+    "message": "Töm mappen…"
+  },
+  "command.find": {
+    "message": "Sök"
+  },
+  "command.import_mail": {
+    "message": "Importera e-post…"
+  },
+  "command.mark_all_read": {
+    "message": "Markera alla som lästa"
+  },
+  "command.new_contact": {
+    "message": "Ny kontakt"
+  },
+  "command.new_event": {
+    "message": "Ny händelse"
+  },
+  "command.new_folder": {
+    "message": "Ny mapp…"
+  },
+  "command.new_mail": {
+    "message": "Nytt e-postmeddelande"
+  },
+  "command.new_note": {
+    "message": "Ny anteckning"
+  },
+  "command.new_task": {
+    "message": "Ny uppgift"
+  },
+  "command.next_mail": {
+    "message": "Nästa e-postmeddelande"
+  },
+  "command.next_tab": {
+    "message": "Nästa flik"
+  },
+  "command.previous_mail": {
+    "message": "Föregående e-postmeddelande"
+  },
+  "command.previous_tab": {
+    "message": "Föregående flik"
+  },
+  "command.quit": {
+    "message": "Avsluta"
+  },
+  "command.rename_folder": {
+    "message": "Byt namn på mapp…"
+  },
+  "command.select_all": {
+    "message": "Markera all e-post"
+  },
+  "command.send_receive": {
+    "message": "Sök efter ny e-post"
+  },
+  "command.settings": {
+    "message": "Inställningar…"
+  },
+  "command.side_pane": {
+    "message": "Sidofönster"
+  },
+  "command.summarize": {
+    "message": "Sammanfatta"
+  },
+  "command.translate": {
+    "message": "Översätt"
+  },
+  "command.zoom_reset": {
+    "message": "Verklig storlek"
+  },
+  "composer.account_gone": {
+    "message": "{address} togs bort från kontona, så det går inte att skicka från den."
+  },
+  "composer.ai": {
+    "message": "AI"
+  },
+  "composer.ai.ask": {
+    "message": "Fråga"
+  },
+  "composer.ai.asking": {
+    "message": "Frågar…"
+  },
+  "composer.ai.discard": {
+    "message": "Ignorera"
+  },
+  "composer.ai.keep": {
+    "message": "Infoga"
+  },
+  "composer.ai.placeholder": {
+    "message": "Vad ska det stå? Med markerad text: hur den ska ändras"
+  },
+  "composer.ai.tooltip": {
+    "message": "Skriv utifrån stödord eller skriv om den markerade texten"
+  },
+  "composer.attach": {
+    "message": "Bifoga fil"
+  },
+  "composer.attach.chooser_failed": {
+    "message": "Det gick inte att öppna filväljaren: {reason}"
+  },
+  "composer.attach.failed": {
+    "message": "”{name}” kan inte bifogas: {reason}"
+  },
+  "composer.attach.folder": {
+    "message": "”{name}” är en mapp; bara filer kan bifogas."
+  },
+  "composer.attach.prompt": {
+    "message": "Bifoga"
+  },
+  "composer.attachment.remove": {
+    "message": "Ta bort"
+  },
+  "composer.bad_address": {
+    "message": "{field}: ”{wrong}” är ingen e-postadress."
+  },
+  "composer.cannot_save": {
+    "message": "Utkastet kan inte sparas eftersom kontot eller huvudfönstret är borta. Kopiera texten eller välj Ignorera."
+  },
+  "composer.check.no_subject": {
+    "message": "Det saknar ämne."
+  },
+  "composer.check.promised_file": {
+    "message": "Det står ”{word}”, men inget är bifogat."
+  },
+  "composer.check.send_anyway": {
+    "message": "Vill du skicka ändå?"
+  },
+  "composer.check.send_untitled": {
+    "message": "Vill du skicka utan ämne?"
+  },
+  "composer.discard": {
+    "message": "Ignorera"
+  },
+  "composer.discard.text": {
+    "message": "Det skickas inte, och utkastet tas bort."
+  },
+  "composer.discard.title": {
+    "message": "Vill du ignorera det här meddelandet?"
+  },
+  "composer.draft_failed": {
+    "message": "Utkastet sparades inte: {reason}"
+  },
+  "composer.field.bcc": {
+    "message": "Hemlig kopia"
+  },
+  "composer.field.cc": {
+    "message": "Kopia"
+  },
+  "composer.field.from": {
+    "message": "Från"
+  },
+  "composer.field.subject": {
+    "message": "Ämne"
+  },
+  "composer.field.to": {
+    "message": "Till"
+  },
+  "composer.format.bold": {
+    "message": "Fet"
+  },
+  "composer.format.bullets": {
+    "message": "Punktlista"
+  },
+  "composer.format.clear": {
+    "message": "Radera formatering"
+  },
+  "composer.format.color": {
+    "message": "Textfärg"
+  },
+  "composer.format.color.none": {
+    "message": "Ingen"
+  },
+  "composer.format.highlight": {
+    "message": "Överstrykning"
+  },
+  "composer.format.italic": {
+    "message": "Kursiv"
+  },
+  "composer.format.link": {
+    "message": "Länk"
+  },
+  "composer.format.link.address": {
+    "message": "Länka till"
+  },
+  "composer.format.link.apply": {
+    "message": "Verkställ"
+  },
+  "composer.format.link.remove": {
+    "message": "Ta bort länk"
+  },
+  "composer.format.numbers": {
+    "message": "Numrerad lista"
+  },
+  "composer.format.picture": {
+    "message": "Infoga bild"
+  },
+  "composer.format.font": {
+    "message": "Teckensnitt"
+  },
+  "composer.format.font.reader": {
+    "message": "Standardteckensnitt"
+  },
+  "composer.format.size": {
+    "message": "Teckenstorlek"
+  },
+  "composer.format.size.reader": {
+    "message": "Standard"
+  },
+  "composer.format.pasted": {
+    "message": "Inklistrad bild"
+  },
+  "composer.format.picture.not_image": {
+    "message": "{name} är ingen bild; bifoga den i stället."
+  },
+  "composer.format.strike": {
+    "message": "Genomstruken"
+  },
+  "composer.format.underline": {
+    "message": "Understruken"
+  },
+  "composer.later": {
+    "message": "Skicka senare"
+  },
+  "composer.later.pick": {
+    "message": "Välj datum och tid…"
+  },
+  "composer.later.title": {
+    "message": "Skicka vid"
+  },
+  "composer.main_closed": {
+    "message": "Huvudfönstret är stängt, så meddelandet kan inte skickas."
+  },
+  "composer.message_not_sent": {
+    "message": "Ett meddelande skickades inte: {reason}"
+  },
+  "composer.new": {
+    "message": "Nytt meddelande"
+  },
+  "composer.no_recipient": {
+    "message": "Lägg till minst en mottagare."
+  },
+  "composer.no_sender": {
+    "message": "Inget konto här skickar e-post. Aktivera E-post för ett under Konton."
+  },
+  "composer.not_sent": {
+    "message": "Inte skickat: {reason}"
+  },
+  "composer.open_failed": {
+    "message": "Det gick inte att öppna fönstret för nytt meddelande: {reason}"
+  },
+  "composer.receipt": {
+    "message": "Läskvitto"
+  },
+  "composer.receipt.tooltip": {
+    "message": "Begär besked när det har lästs; många appar ignorerar begäran"
+  },
+  "composer.send": {
+    "message": "Skicka"
+  },
+  "composer.sending": {
+    "message": "Skickar…"
+  },
+  "composer.suggestion.group": {
+    "message": "grupp · {count, plural, one {# person} other {# personer}}"
+  },
+  "composer.templates": {
+    "message": "Mallar"
+  },
+  "composer.templates.save": {
+    "message": "Spara som mall"
+  },
+  "composer.templates.saved": {
+    "message": "Sparat som mallen ”{name}”."
+  },
+  "contacts.all": {
+    "message": "Kontakter"
+  },
+  "contacts.bad_address": {
+    "message": "”{address}” är ingen adress."
+  },
+  "contacts.book.default": {
+    "message": "Mina kontakter"
+  },
+  "contacts.cancel": {
+    "message": "Avbryt"
+  },
+  "contacts.card.birthday": {
+    "message": "Födelsedag"
+  },
+  "contacts.card.email": {
+    "message": "E-POST"
+  },
+  "contacts.card.people": {
+    "message": "PERSONER"
+  },
+  "contacts.card.phone": {
+    "message": "TELEFON"
+  },
+  "contacts.delete": {
+    "message": "Ta bort"
+  },
+  "contacts.delete.button": {
+    "message": "Ta bort"
+  },
+  "contacts.delete.text": {
+    "message": "Kontakten tas bort från kontots adressbok."
+  },
+  "contacts.delete.title": {
+    "message": "Vill du ta bort {name}?"
+  },
+  "contacts.directory": {
+    "message": "Katalog"
+  },
+  "contacts.edit": {
+    "message": "Redigera"
+  },
+  "contacts.edit.title": {
+    "message": "Redigera kontakt"
+  },
+  "contacts.exchange.too_many": {
+    "message": "Exchange sparar tre adresser och tre telefonnummer för en kontakt."
+  },
+  "contacts.export.file": {
+    "message": "kontakter"
+  },
+  "contacts.field.email": {
+    "message": "E-post"
+  },
+  "contacts.field.name": {
+    "message": "Namn"
+  },
+  "contacts.field.one_per_line": {
+    "message": "en per rad"
+  },
+  "contacts.field.organization": {
+    "message": "Organisation"
+  },
+  "contacts.field.phone": {
+    "message": "Telefon"
+  },
+  "contacts.field.photo": {
+    "message": "Bild"
+  },
+  "contacts.group.edit.title": {
+    "message": "Redigera grupp"
+  },
+  "contacts.group.empty": {
+    "message": "Lägg till minst en person i gruppen."
+  },
+  "contacts.group.members": {
+    "message": "Personer"
+  },
+  "contacts.group.members_hint": {
+    "message": "En per rad: Namn <adress>"
+  },
+  "contacts.group.new.title": {
+    "message": "Ny grupp"
+  },
+  "contacts.group.no_card": {
+    "message": "Apple sparar bara personer med ett kontaktkort i en grupp; lägg först till ett för: {addresses}"
+  },
+  "contacts.group.people": {
+    "message": "{count, plural, one {# person} other {# personer}}"
+  },
+  "contacts.group.unsupported": {
+    "message": "Det går inte att skapa eller ändra grupper på det här kontot."
+  },
+  "contacts.import.button": {
+    "message": "Importera"
+  },
+  "contacts.loading": {
+    "message": "Läser in…"
+  },
+  "contacts.missing_name": {
+    "message": "Skriv ett namn eller en adress."
+  },
+  "contacts.new.title": {
+    "message": "Ny kontakt"
+  },
+  "contacts.none": {
+    "message": "Inga kontakter"
+  },
+  "contacts.none_match": {
+    "message": "Inga kontakter matchar"
+  },
+  "contacts.photo.choose": {
+    "message": "Välj bild…"
+  },
+  "contacts.photo.not_picture": {
+    "message": "Filen är inte en bild som appen kan läsa."
+  },
+  "contacts.photo.remove": {
+    "message": "Ta bort"
+  },
+  "contacts.save": {
+    "message": "Spara"
+  },
+  "contacts.select": {
+    "message": "Välj en kontakt"
+  },
+  "contacts.window_closed": {
+    "message": "Huvudfönstret är stängt."
+  },
+  "contacts.write_to_all": {
+    "message": "Skriv till alla"
+  },
+  "dates.full": {
+    "message": "%A %-d %B %Y"
+  },
+  "dates.month_year": {
+    "message": "%B %Y"
+  },
+  "dates.range": {
+    "message": "{first} – {last}"
+  },
+  "dates.range.date": {
+    "message": "%-d %B %Y"
+  },
+  "dates.range.day_year": {
+    "message": "%-d %Y"
+  },
+  "dates.range.month_day": {
+    "message": "%-d %B"
+  },
+  "dates.range.month_day_year": {
+    "message": "%-d %B %Y"
+  },
+  "dates.weekday_time": {
+    "message": "%a %H:%M"
+  },
+  "event.add_meeting_link": {
+    "message": "Lägg till möteslänk"
+  },
+  "event.availability.asking": {
+    "message": "Frågar…"
+  },
+  "event.availability.day_after": {
+    "message": "Dagen efter"
+  },
+  "event.availability.day_before": {
+    "message": "Dagen före"
+  },
+  "event.availability.free_at": {
+    "message": "Ledigt för alla kl."
+  },
+  "event.availability.no_free_time": {
+    "message": "Ingen tid mellan 7.00 och 21.00 är ledig för alla."
+  },
+  "event.availability.unknown": {
+    "message": "okänt"
+  },
+  "event.calendars_loading": {
+    "message": "Kalendrarna läses fortfarande in."
+  },
+  "event.cancel": {
+    "message": "Avbryt"
+  },
+  "event.check_availability": {
+    "message": "Kontrollera tillgänglighet"
+  },
+  "event.delete.button": {
+    "message": "Ta bort"
+  },
+  "event.delete.text": {
+    "message": "Den tas bort från kalendern på servern."
+  },
+  "event.delete.title": {
+    "message": "Vill du ta bort {title}?"
+  },
+  "event.delete.title_untitled": {
+    "message": "Vill du ta bort den här händelsen?"
+  },
+  "event.dialog.edit": {
+    "message": "Redigera händelse"
+  },
+  "event.dialog.edit_all": {
+    "message": "Redigera alla händelser"
+  },
+  "event.dialog.edit_one": {
+    "message": "Redigera den här händelsen"
+  },
+  "event.dialog.new": {
+    "message": "Ny händelse"
+  },
+  "event.end_before_start": {
+    "message": "Slutet infaller före starten."
+  },
+  "event.field.all_day": {
+    "message": "Heldag"
+  },
+  "event.field.calendar": {
+    "message": "Kalender"
+  },
+  "event.field.end": {
+    "message": "Slut"
+  },
+  "event.field.every": {
+    "message": "Var"
+  },
+  "event.field.invite": {
+    "message": "Bjud in"
+  },
+  "event.field.notes": {
+    "message": "Anteckningar"
+  },
+  "event.field.place": {
+    "message": "Plats"
+  },
+  "event.field.private": {
+    "message": "Privat"
+  },
+  "event.field.reminder": {
+    "message": "Påminnelse"
+  },
+  "event.field.repeat": {
+    "message": "Upprepa"
+  },
+  "event.field.show_as": {
+    "message": "Visa som"
+  },
+  "event.field.start": {
+    "message": "Start"
+  },
+  "event.field.title": {
+    "message": "Titel"
+  },
+  "event.field.until": {
+    "message": "Till"
+  },
+  "event.field.zone": {
+    "message": "Tidszon"
+  },
+  "event.invite.bad_addresses": {
+    "message": "Några av adresserna att bjuda in är inte korrekta."
+  },
+  "event.invite.none_yet": {
+    "message": "Skriv först vem som ska bjudas in."
+  },
+  "event.invite.placeholder": {
+    "message": "Adresser att bjuda in, om det finns några"
+  },
+  "event.main_window_closed": {
+    "message": "Huvudfönstret är stängt."
+  },
+  "event.no_days": {
+    "message": "Välj dagarna."
+  },
+  "event.no_title": {
+    "message": "(Ingen titel)"
+  },
+  "event.no_writable_calendar": {
+    "message": "Det här kontot har ingen kalender som händelser kan läggas till i."
+  },
+  "event.reminder.at_start": {
+    "message": "Vid start"
+  },
+  "event.reminder.days": {
+    "message": "{count, plural, one {# dag före} other {# dagar före}}"
+  },
+  "event.reminder.hours": {
+    "message": "{count, plural, one {# timme före} other {# timmar före}}"
+  },
+  "event.reminder.minutes": {
+    "message": "{count, plural, one {# minut före} other {# minuter före}}"
+  },
+  "event.reminder.none": {
+    "message": "Ingen"
+  },
+  "event.reminder.weeks": {
+    "message": "{count, plural, one {# vecka före} other {# veckor före}}"
+  },
+  "event.repeat.as_it_is": {
+    "message": "Som det är"
+  },
+  "event.repeat.bad_every": {
+    "message": "Upprepa var 1 till 99."
+  },
+  "event.repeat.daily": {
+    "message": "Varje dag"
+  },
+  "event.repeat.every_n": {
+    "message": "Var {count} {unit}"
+  },
+  "event.repeat.monthly": {
+    "message": "Varje månad"
+  },
+  "event.repeat.never": {
+    "message": "Aldrig"
+  },
+  "event.repeat.no_end": {
+    "message": "Inget slut"
+  },
+  "event.repeat.repeats": {
+    "message": "Upprepas"
+  },
+  "event.repeat.unit.days": {
+    "message": "dag"
+  },
+  "event.repeat.unit.months": {
+    "message": "månad"
+  },
+  "event.repeat.unit.weeks": {
+    "message": "vecka"
+  },
+  "event.repeat.unit.years": {
+    "message": "år"
+  },
+  "event.repeat.until": {
+    "message": "till {day}"
+  },
+  "event.repeat.until_before_start": {
+    "message": "Upprepningen slutar innan händelsen börjar."
+  },
+  "event.repeat.weekdays": {
+    "message": "Varje vardag"
+  },
+  "event.repeat.weekly": {
+    "message": "Varje vecka"
+  },
+  "event.repeat.yearly": {
+    "message": "Varje år"
+  },
+  "event.save": {
+    "message": "Spara"
+  },
+  "event.series.all": {
+    "message": "Alla händelser"
+  },
+  "event.series.cancel": {
+    "message": "Avbryt"
+  },
+  "event.series.delete.text": {
+    "message": "Vill du ta bort bara den här händelsen eller alla händelser i serien?"
+  },
+  "event.series.delete.title": {
+    "message": "Ta bort en återkommande händelse"
+  },
+  "event.series.edit.text": {
+    "message": "Vill du ändra bara den här händelsen eller alla händelser i serien?"
+  },
+  "event.series.edit.title": {
+    "message": "Redigera en återkommande händelse"
+  },
+  "event.series.move.text": {
+    "message": "Vill du flytta bara den här händelsen eller alla händelser i serien?"
+  },
+  "event.series.move.title": {
+    "message": "Flytta en återkommande händelse"
+  },
+  "event.series.this": {
+    "message": "Den här händelsen"
+  },
+  "event.show_as.away": {
+    "message": "Frånvarande"
+  },
+  "event.show_as.busy": {
+    "message": "Upptagen"
+  },
+  "event.show_as.free": {
+    "message": "Ledig"
+  },
+  "event.show_as.tentative": {
+    "message": "Preliminär"
+  },
+  "folder.cancel": {
+    "message": "Avbryt"
+  },
+  "folder.connecting": {
+    "message": "Ansluter…"
+  },
+  "folder.delete.button": {
+    "message": "Ta bort"
+  },
+  "folder.delete.label.text": {
+    "message": "E-posten ligger kvar i All e-post."
+  },
+  "folder.delete.label.title": {
+    "message": "Vill du ta bort etiketten {label}?"
+  },
+  "folder.delete.text": {
+    "message": "Mappen, dess undermappar och all deras e-post tas bort på servern."
+  },
+  "folder.delete.title": {
+    "message": "Vill du ta bort {folder} permanent?"
+  },
+  "folder.delete.to_trash.text": {
+    "message": "Mappen och e-posten i den flyttas till {trash}, varifrån de kan hämtas tillbaka."
+  },
+  "folder.delete.to_trash.title": {
+    "message": "Vill du flytta {folder} till {trash}?"
+  },
+  "folder.empty.button": {
+    "message": "Töm"
+  },
+  "folder.empty.text": {
+    "message": "All e-post i den tas bort permanent."
+  },
+  "folder.empty.title": {
+    "message": "Vill du tömma {folder}?"
+  },
+  "folder.failed.create": {
+    "message": "Mappen skapades inte: {reason}"
+  },
+  "folder.failed.delete": {
+    "message": "Mappen togs inte bort: {reason}"
+  },
+  "folder.failed.empty": {
+    "message": "Mappen tömdes inte: {reason}"
+  },
+  "folder.failed.move": {
+    "message": "Mappen flyttades inte: {reason}"
+  },
+  "folder.failed.rename": {
+    "message": "Mappen fick inget nytt namn: {reason}"
+  },
+  "folder.heading": {
+    "message": "MAPPAR"
+  },
+  "folder.import.button": {
+    "message": "Importera"
+  },
+  "folder.import.done": {
+    "message": "{count, plural, one {# meddelande importerades.} other {# meddelanden importerades.}}"
+  },
+  "folder.import.failed": {
+    "message": "E-posten importerades inte: {reason}"
+  },
+  "folder.loading": {
+    "message": "Läser in…"
+  },
+  "folder.menu.delete": {
+    "message": "Ta bort mapp"
+  },
+  "folder.menu.empty": {
+    "message": "Töm mappen"
+  },
+  "folder.menu.import": {
+    "message": "Importera e-post…"
+  },
+  "folder.menu.new": {
+    "message": "Ny mapp…"
+  },
+  "folder.menu.rename": {
+    "message": "Byt namn…"
+  },
+  "folder.name.missing": {
+    "message": "Ge den ett namn."
+  },
+  "folder.name.placeholder": {
+    "message": "Namn"
+  },
+  "folder.new.tip": {
+    "message": "Ny mapp"
+  },
+  "folder.new.title": {
+    "message": "Ny mapp"
+  },
+  "folder.rename.title": {
+    "message": "Byt namn på mapp"
+  },
+  "folder.retry": {
+    "message": "Försök igen"
+  },
+  "folder.role.all": {
+    "message": "All e-post"
+  },
+  "folder.role.archive": {
+    "message": "Arkiv"
+  },
+  "folder.role.drafts": {
+    "message": "Utkast"
+  },
+  "folder.role.flagged": {
+    "message": "Flaggade"
+  },
+  "folder.role.important": {
+    "message": "Viktigt"
+  },
+  "folder.role.inbox": {
+    "message": "Inkorgen"
+  },
+  "folder.role.junk": {
+    "message": "Skräppost"
+  },
+  "folder.role.sent": {
+    "message": "Skickat"
+  },
+  "folder.role.trash": {
+    "message": "Borttaget"
+  },
+  "folder.save": {
+    "message": "Spara"
+  },
+  "folder.sign_in.browser": {
+    "message": "Sirona Mail öppnar {provider} i webbläsaren. Logga in där och ge åtkomst till e-post, kalender och kontakter."
+  },
+  "folder.sign_in.button": {
+    "message": "Logga in"
+  },
+  "folder.sign_in.open_again": {
+    "message": "Öppna {provider} igen"
+  },
+  "folder.sign_in.password": {
+    "message": "Ange kontots lösenord. Vissa leverantörer, som iCloud, kräver ett appspecifikt lösenord från kontots säkerhetsinställningar."
+  },
+  "folder.sign_in.title": {
+    "message": "Logga in på {address}"
+  },
+  "folder.sign_in.waiting": {
+    "message": "Slutför inloggningen på {provider}-sidan i webbläsaren."
+  },
+  "folder.sign_in.with": {
+    "message": "Logga in med {provider}"
+  },
+  "invitation.accept": {
+    "message": "Acceptera"
+  },
+  "invitation.answer_failed": {
+    "message": "Inbjudan besvarades inte: {reason}"
+  },
+  "invitation.answering": {
+    "message": "Svarar…"
+  },
+  "invitation.cancelled": {
+    "message": "Den här händelsen har ställts in."
+  },
+  "invitation.decline": {
+    "message": "Avböj"
+  },
+  "invitation.mail.cancel.subject": {
+    "message": "Inställt: {title}"
+  },
+  "invitation.mail.cancel.text": {
+    "message": "{who} ställde in {title}, {when}."
+  },
+  "invitation.mail.subject": {
+    "message": "Inbjudan: {title}"
+  },
+  "invitation.mail.text": {
+    "message": "{who} bjuder in dig: {title}, {when}."
+  },
+  "invitation.mail.update.subject": {
+    "message": "Uppdaterat: {title}"
+  },
+  "invitation.mail.update.text": {
+    "message": "{who} ändrade {title}. Nu gäller {when}."
+  },
+  "invitation.organizer": {
+    "message": "Organisatör: {who}"
+  },
+  "invitation.remove": {
+    "message": "Ta bort från kalendern"
+  },
+  "invitation.removed": {
+    "message": "Borttagen från din kalender."
+  },
+  "invitation.reply.subject": {
+    "message": "{answer, select, accepted {Accepterat} tentative {Preliminärt} other {Avböjt}}: {title}"
+  },
+  "invitation.reply.text": {
+    "message": "{answer, select, accepted {{who} har accepterat inbjudan.} tentative {{who} har preliminärt accepterat inbjudan.} other {{who} har avböjt inbjudan.}}"
+  },
+  "invitation.sent": {
+    "message": "Inbjudningarna är på väg."
+  },
+  "invitation.tentative": {
+    "message": "Preliminärt"
+  },
+  "invitation.they_answered": {
+    "message": "{answer, select, accepted {{who} accepterade.} tentative {{who} accepterade preliminärt.} declined {{who} avböjde.} other {{who} svarade.}}"
+  },
+  "invitation.you_answered": {
+    "message": "{answer, select, accepted {Du accepterade.} tentative {Du accepterade preliminärt.} declined {Du avböjde.} other {Du svarade.}}"
+  },
+  "keys.accounts": {
+    "message": "Växla till kontot på den platsen"
+  },
+  "keys.archive": {
+    "message": "Arkivera valda e-postmeddelanden"
+  },
+  "keys.close_tab": {
+    "message": "Stäng e-postfliken"
+  },
+  "keys.delete": {
+    "message": "Ta bort valda e-postmeddelanden"
+  },
+  "keys.forward": {
+    "message": "Vidarebefordra"
+  },
+  "keys.move": {
+    "message": "Flytta i e-postlistan"
+  },
+  "keys.new_mail": {
+    "message": "Nytt e-postmeddelande"
+  },
+  "keys.reply": {
+    "message": "Svara"
+  },
+  "keys.reply_all": {
+    "message": "Svara alla"
+  },
+  "keys.search": {
+    "message": "Sök"
+  },
+  "keys.select_all": {
+    "message": "Markera all e-post i listan"
+  },
+  "keys.select_more": {
+    "message": "Markera fler e-postmeddelanden"
+  },
+  "keys.send": {
+    "message": "Skicka, i skrivfönstret"
+  },
+  "keys.settings": {
+    "message": "Inställningar"
+  },
+  "keys.spans": {
+    "message": "Dag, arbetsvecka, vecka, månad, år, agenda"
+  },
+  "keys.step": {
+    "message": "Bakåt och framåt i kalendern"
+  },
+  "keys.switcher": {
+    "message": "Lista kontona; piltangenter och Enter väljer, Esc stänger"
+  },
+  "keys.tabs": {
+    "message": "Nästa e-postflik (Shift: föregående)"
+  },
+  "keys.title": {
+    "message": "Kortkommandon"
+  },
+  "keys.today": {
+    "message": "Kalendern till i dag"
+  },
+  "keys.views": {
+    "message": "E-post, kalender, kontakter"
+  },
+  "mail.categories.bad_name": {
+    "message": "”{name}” kan inte sparas som kategori här."
+  },
+  "mail.categories.unsupported": {
+    "message": "Det här kontot sparar inga kategorier."
+  },
+  "mail.code.copied": {
+    "message": "{code} har kopierats."
+  },
+  "mail.code.copy": {
+    "message": "Kopiera koden"
+  },
+  "mail.delete_for_good.button": {
+    "message": "Ta bort"
+  },
+  "mail.delete_for_good.text": {
+    "message": "De kan inte hämtas tillbaka."
+  },
+  "mail.delete_for_good.title": {
+    "message": "{count, plural, =1 {Vill du ta bort det här meddelandet permanent?} other {Vill du ta bort # meddelanden permanent?}}"
+  },
+  "mail.done.archived": {
+    "message": "Arkiverat."
+  },
+  "mail.done.deleted": {
+    "message": "Borttaget."
+  },
+  "mail.done.labelled": {
+    "message": "Etiketten {label} har lagts till."
+  },
+  "mail.done.moved": {
+    "message": "Flyttat till {folder}."
+  },
+  "mail.done.to_junk": {
+    "message": "Flyttat till Skräppost."
+  },
+  "mail.done.to_trash": {
+    "message": "Flyttat till Papperskorgen."
+  },
+  "mail.done.unlabelled": {
+    "message": "Etiketten {label} har tagits bort."
+  },
+  "mail.filter": {
+    "message": "Filtrera"
+  },
+  "mail.filter.all": {
+    "message": "Alla"
+  },
+  "mail.filter.attachments": {
+    "message": "Har filer"
+  },
+  "mail.filter.flagged": {
+    "message": "Flaggade"
+  },
+  "mail.filter.to_me": {
+    "message": "Till mig"
+  },
+  "mail.filter.unread": {
+    "message": "Olästa"
+  },
+  "mail.folder.unknown": {
+    "message": "mappen"
+  },
+  "mail.group.last_week": {
+    "message": "Förra veckan"
+  },
+  "mail.group.today": {
+    "message": "I dag"
+  },
+  "mail.group.yesterday": {
+    "message": "I går"
+  },
+  "mail.labels_gmail_only": {
+    "message": "bara Gmail har etiketter"
+  },
+  "mail.list.conversations": {
+    "message": "Visa som konversationer"
+  },
+  "mail.list.empty": {
+    "message": "Inget i {folder}"
+  },
+  "mail.list.empty.attachments": {
+    "message": "Inget med filer i {folder}"
+  },
+  "mail.list.empty.flagged": {
+    "message": "Inget flaggat i {folder}"
+  },
+  "mail.list.empty.to_me": {
+    "message": "Inget till dig i {folder}"
+  },
+  "mail.list.empty.unread": {
+    "message": "Inget oläst i {folder}"
+  },
+  "mail.list.loading": {
+    "message": "Läser in…"
+  },
+  "mail.list.no_results": {
+    "message": "Inga träffar"
+  },
+  "mail.list.no_results_in": {
+    "message": "Inga träffar i {folder}"
+  },
+  "mail.list.searching": {
+    "message": "Söker…"
+  },
+  "mail.menu.archive": {
+    "message": "Arkivera"
+  },
+  "mail.menu.block_sender": {
+    "message": "Blockera avsändare"
+  },
+  "mail.menu.categories": {
+    "message": "Kategorier"
+  },
+  "mail.menu.create_rule": {
+    "message": "Skapa regel…"
+  },
+  "mail.menu.delete": {
+    "message": "Ta bort"
+  },
+  "mail.menu.flag": {
+    "message": "Flagga"
+  },
+  "mail.menu.open_tab": {
+    "message": "Öppna på ny flik"
+  },
+  "mail.menu.open_window": {
+    "message": "Öppna i nytt fönster"
+  },
+  "mail.menu.print": {
+    "message": "Skriv ut…"
+  },
+  "mail.menu.save_eml": {
+    "message": "Spara som .eml…"
+  },
+  "mail.menu.unflag": {
+    "message": "Ta bort flagga"
+  },
+  "mail.menu.view_source": {
+    "message": "Visa källa"
+  },
+  "mail.missing.all_mail": {
+    "message": "Det här kontot har ingen mapp för All e-post."
+  },
+  "mail.missing.archive": {
+    "message": "Det här kontot har ingen arkivmapp."
+  },
+  "mail.missing.inbox": {
+    "message": "Det här kontot har ingen inkorg."
+  },
+  "mail.missing.junk": {
+    "message": "Det här kontot har ingen skräppostmapp."
+  },
+  "mail.missing.trash": {
+    "message": "Det här kontot har ingen papperskorg."
+  },
+  "mail.move_failed": {
+    "message": "Inte flyttat: {reason}"
+  },
+  "mail.new.count": {
+    "message": "{count, plural, one {# nytt meddelande} other {# nya meddelanden}}"
+  },
+  "mail.no_subject": {
+    "message": "(Inget ämne)"
+  },
+  "mail.search.in_all_accounts": {
+    "message": "”{query}” i alla konton"
+  },
+  "mail.search.in_all_folders": {
+    "message": "”{query}” i alla mappar"
+  },
+  "mail.search.in_folder": {
+    "message": "”{query}” i {folder}"
+  },
+  "mail.search.scope.account": {
+    "message": "Alla mappar"
+  },
+  "mail.search.scope.all": {
+    "message": "Alla konton"
+  },
+  "mail.search.scope.folder": {
+    "message": "Den här mappen"
+  },
+  "mail.sort": {
+    "message": "Sortera"
+  },
+  "mail.sort.a_first": {
+    "message": "A överst"
+  },
+  "mail.sort.date": {
+    "message": "Datum"
+  },
+  "mail.sort.from": {
+    "message": "Från"
+  },
+  "mail.sort.newest_first": {
+    "message": "Nyast överst"
+  },
+  "mail.sort.oldest_first": {
+    "message": "Äldst överst"
+  },
+  "mail.sort.subject": {
+    "message": "Ämne"
+  },
+  "mail.sort.z_first": {
+    "message": "Z överst"
+  },
+  "mail.tab.drop_here": {
+    "message": "Släpp här för att öppna på en ny flik"
+  },
+  "mail.tab.messages": {
+    "message": "{count, plural, one {# meddelande} other {# meddelanden}}"
+  },
+  "mail.tab.no_message": {
+    "message": "Inget meddelande"
+  },
+  "mail.undo": {
+    "message": "Ångra"
+  },
+  "menu.edit": {
+    "message": "Redigera"
+  },
+  "menu.file": {
+    "message": "Fil"
+  },
+  "menu.folder": {
+    "message": "Mapp"
+  },
+  "menu.go": {
+    "message": "Gå"
+  },
+  "menu.help": {
+    "message": "Hjälp"
+  },
+  "menu.hide_app": {
+    "message": "Göm Sirona Mail"
+  },
+  "menu.hide_others": {
+    "message": "Göm övriga"
+  },
+  "menu.message": {
+    "message": "Meddelande"
+  },
+  "menu.minimize": {
+    "message": "Minimera"
+  },
+  "menu.services": {
+    "message": "Tjänster"
+  },
+  "menu.show_all": {
+    "message": "Visa alla"
+  },
+  "menu.tools": {
+    "message": "Verktyg"
+  },
+  "menu.view": {
+    "message": "Visa"
+  },
+  "menu.zoom": {
+    "message": "Zooma"
+  },
+  "notes.change_failed": {
+    "message": "Det gick inte att spara anteckningen: {reason}"
+  },
+  "notes.delete": {
+    "message": "Ta bort anteckning"
+  },
+  "notes.empty": {
+    "message": "Inga anteckningar än."
+  },
+  "notes.loading": {
+    "message": "Läser in anteckningar…"
+  },
+  "notes.no_results": {
+    "message": "Ingen anteckning matchar."
+  },
+  "notes.none_open": {
+    "message": "Välj en anteckning eller skriv en ny."
+  },
+  "notify.calendar.not_changed": {
+    "message": "Kalendern ändrades inte: {reason}"
+  },
+  "notify.calendar_file.failed": {
+    "message": "Kalenderfilen kunde inte hanteras: {reason}"
+  },
+  "notify.contact.not_changed": {
+    "message": "Kontakten ändrades inte: {reason}"
+  },
+  "notify.contacts_file.failed": {
+    "message": "Kontaktfilen kunde inte hanteras: {reason}"
+  },
+  "notify.labels.not_changed": {
+    "message": "Etiketterna ändrades inte: {reason}"
+  },
+  "notify.reminder.no_title": {
+    "message": "(Ingen titel)"
+  },
+  "notify.reminder.snooze": {
+    "message": "Snooza {minutes} min"
+  },
+  "notify.rule.not_saved": {
+    "message": "Regeln sparades inte: {reason}"
+  },
+  "outbox.account_gone": {
+    "message": "{account} finns inte längre för att skicka det; det är öppet igen."
+  },
+  "outbox.failed": {
+    "message": "”{subject}” skickades inte: {reason}. Det är öppet igen."
+  },
+  "outbox.later": {
+    "message": "Det skickas {when}, så länge appen körs. Öppna utkastet för att stoppa det."
+  },
+  "outbox.save_failed": {
+    "message": "Utkorgen sparades inte: {reason}"
+  },
+  "outbox.sending": {
+    "message": "Skickar…"
+  },
+  "outbox.undo": {
+    "message": "Ångra"
+  },
+  "outbox.unscheduled": {
+    "message": "Det skickas inte senare."
+  },
+  "print.cc": {
+    "message": "Kopia"
+  },
+  "print.date": {
+    "message": "%A %-d %B %Y %H:%M"
+  },
+  "print.date_label": {
+    "message": "Datum"
+  },
+  "print.from": {
+    "message": "Från"
+  },
+  "print.open_first": {
+    "message": "Öppna meddelandet och skriv sedan ut det."
+  },
+  "print.to": {
+    "message": "Till"
+  },
+  "print.write_failed": {
+    "message": "Det gick inte att skriva sidan för utskrift: {reason}"
+  },
+  "profile.backup.done": {
+    "message": "Profilen har säkerhetskopierats till {path}"
+  },
+  "profile.backup.failed": {
+    "message": "Säkerhetskopieringen misslyckades: {reason}"
+  },
+  "profile.backup.here": {
+    "message": "Säkerhetskopiera här"
+  },
+  "profile.backup.picker_failed": {
+    "message": "Det gick inte att öppna mappväljaren: {reason}"
+  },
+  "profile.cancel": {
+    "message": "Avbryt"
+  },
+  "profile.change.button": {
+    "message": "Byt lösenord"
+  },
+  "profile.change.done": {
+    "message": "Huvudlösenordet har ändrats."
+  },
+  "profile.change.title": {
+    "message": "Byt huvudlösenord"
+  },
+  "profile.field.current": {
+    "message": "Nuvarande lösenord"
+  },
+  "profile.field.master": {
+    "message": "Huvudlösenord"
+  },
+  "profile.field.new": {
+    "message": "Nytt lösenord"
+  },
+  "profile.field.repeat": {
+    "message": "Upprepa det"
+  },
+  "profile.forget.button": {
+    "message": "Glöm inloggningar"
+  },
+  "profile.forget.text": {
+    "message": "Dina konton, din e-post och dina inställningar finns kvar; du loggar in på varje konto igen."
+  },
+  "profile.forget.title": {
+    "message": "Vill du glömma de sparade inloggningarna?"
+  },
+  "profile.forgot": {
+    "message": "Jag har glömt det"
+  },
+  "profile.problem.differ": {
+    "message": "De två lösenorden är olika."
+  },
+  "profile.problem.not_saved": {
+    "message": "Profilen kunde inte sparas."
+  },
+  "profile.problem.too_short": {
+    "message": "Minst 8 tecken."
+  },
+  "profile.problem.wrong": {
+    "message": "Det är inte huvudlösenordet."
+  },
+  "profile.remove.about": {
+    "message": "Sparade inloggningar fungerar sedan bara på den här datorn."
+  },
+  "profile.remove.button": {
+    "message": "Ta bort lösenordet"
+  },
+  "profile.remove.done": {
+    "message": "Huvudlösenordet har tagits bort."
+  },
+  "profile.remove.title": {
+    "message": "Ta bort huvudlösenord"
+  },
+  "profile.set.about": {
+    "message": "Det låser dina sparade inloggningar. När du har återställt profilen på ett nytt system anger du det en gång och fortsätter där du slutade. Det går inte att återskapa om du glömmer det."
+  },
+  "profile.set.button": {
+    "message": "Ange lösenord"
+  },
+  "profile.set.done": {
+    "message": "Huvudlösenordet har angetts."
+  },
+  "profile.set.title": {
+    "message": "Ange huvudlösenord"
+  },
+  "profile.unlock.about": {
+    "message": "Ange profilens huvudlösenord för att använda de sparade inloggningarna."
+  },
+  "profile.unlock.button": {
+    "message": "Lås upp"
+  },
+  "profile.unlock.done": {
+    "message": "Sparade inloggningar har låsts upp."
+  },
+  "profile.unlock.title": {
+    "message": "Lås upp din profil"
+  },
+  "profile.working": {
+    "message": "Arbetar…"
+  },
+  "rail.accounts": {
+    "message": "Konton"
+  },
+  "rail.add_account": {
+    "message": "Lägg till konto"
+  },
+  "rail.menu.about": {
+    "message": "Om Sirona Mail"
+  },
+  "rail.menu.accounts": {
+    "message": "Konton…"
+  },
+  "rail.menu.add_account": {
+    "message": "Lägg till konto…"
+  },
+  "rail.menu.rules": {
+    "message": "Regler…"
+  },
+  "rail.menu.settings": {
+    "message": "Inställningar…"
+  },
+  "rail.menu.shortcuts": {
+    "message": "Kortkommandon"
+  },
+  "rail.narrow": {
+    "message": "Endast symboler"
+  },
+  "rail.settings": {
+    "message": "Inställningar"
+  },
+  "rail.switcher_keys": {
+    "message": "{key}1…9 växlar · {key}0 öppnar"
+  },
+  "rail.wide": {
+    "message": "Visa namn bredvid ikonerna"
+  },
+  "reading.add_contact": {
+    "message": "Lägg till i kontakter"
+  },
+  "reading.conversation": {
+    "message": "Även i den här konversationen"
+  },
+  "reading.copy": {
+    "message": "Kopiera"
+  },
+  "reading.date": {
+    "message": "%a %Y-%m-%d %H:%M"
+  },
+  "reading.edit_draft": {
+    "message": "Redigera utkast"
+  },
+  "reading.forward": {
+    "message": "Vidarebefordra"
+  },
+  "reading.link.open": {
+    "message": "Öppna ändå"
+  },
+  "reading.link.text": {
+    "message": "Länktexten säger {named}, men länken går till {url}. E-post som döljer vart en länk leder är ofta bedrägeri."
+  },
+  "reading.link.title": {
+    "message": "Länken öppnar {url}"
+  },
+  "reading.loading": {
+    "message": "Läser in…"
+  },
+  "reading.none": {
+    "message": "Välj ett objekt att läsa"
+  },
+  "reading.pictures.always": {
+    "message": "Visa alltid från avsändaren"
+  },
+  "reading.pictures.hidden": {
+    "message": "Bilder från internet har dolts för att skydda din integritet."
+  },
+  "reading.pictures.show": {
+    "message": "Visa bilder"
+  },
+  "reading.reply": {
+    "message": "Svara"
+  },
+  "reading.reply_all": {
+    "message": "Svara alla"
+  },
+  "reading.selected": {
+    "message": "{count, plural, one {# meddelande markerat} other {# meddelanden markerade}}"
+  },
+  "reading.to": {
+    "message": "Till: {address}"
+  },
+  "receipts.asked": {
+    "message": "Avsändaren vill ha besked när du läser det här."
+  },
+  "receipts.ignore": {
+    "message": "Ignorera"
+  },
+  "receipts.send": {
+    "message": "Skicka kvitto"
+  },
+  "respond.quote.date": {
+    "message": "%a %Y-%m-%d %H:%M"
+  },
+  "respond.quote.header": {
+    "message": "Den {date} skrev {from}:"
+  },
+  "ribbon.accounts": {
+    "message": "Konton"
+  },
+  "ribbon.actions": {
+    "message": "Åtgärder"
+  },
+  "ribbon.ai": {
+    "message": "AI"
+  },
+  "ribbon.arrange": {
+    "message": "Ordna"
+  },
+  "ribbon.clean_up": {
+    "message": "Rensa"
+  },
+  "ribbon.delete": {
+    "message": "Ta bort"
+  },
+  "ribbon.go_to": {
+    "message": "Gå till"
+  },
+  "ribbon.home": {
+    "message": "Start"
+  },
+  "ribbon.import": {
+    "message": "Importera"
+  },
+  "ribbon.mail": {
+    "message": "E-post"
+  },
+  "ribbon.move": {
+    "message": "Flytta"
+  },
+  "ribbon.new": {
+    "message": "Ny"
+  },
+  "ribbon.options": {
+    "message": "Alternativ"
+  },
+  "ribbon.reading": {
+    "message": "Läsning"
+  },
+  "ribbon.respond": {
+    "message": "Svara"
+  },
+  "ribbon.send_receive": {
+    "message": "Skicka/ta emot"
+  },
+  "ribbon.share": {
+    "message": "Dela"
+  },
+  "ribbon.show": {
+    "message": "Visa"
+  },
+  "ribbon.tags": {
+    "message": "Taggar"
+  },
+  "ribbon.zoom": {
+    "message": "Zooma"
+  },
+  "rules.account_read_failed": {
+    "message": "Det gick inte att läsa kontots regler: {reason}"
+  },
+  "rules.attachment": {
+    "message": "Har en bifogad fil"
+  },
+  "rules.bad_forward": {
+    "message": "Vidarebefordra till kräver en e-postadress."
+  },
+  "rules.cancel": {
+    "message": "Avbryt"
+  },
+  "rules.close": {
+    "message": "Stäng"
+  },
+  "rules.delete": {
+    "message": "Ta bort"
+  },
+  "rules.delete.title": {
+    "message": "Vill du ta bort den här regeln?"
+  },
+  "rules.dont_move": {
+    "message": "Flytta inte"
+  },
+  "rules.edit": {
+    "message": "Redigera regel"
+  },
+  "rules.empty": {
+    "message": "Inga regler än."
+  },
+  "rules.field.forward": {
+    "message": "Vidarebefordra till"
+  },
+  "rules.field.from": {
+    "message": "Från innehåller"
+  },
+  "rules.field.move_to": {
+    "message": "Flytta till"
+  },
+  "rules.field.name": {
+    "message": "Namn"
+  },
+  "rules.field.subject": {
+    "message": "Ämne innehåller"
+  },
+  "rules.field.to": {
+    "message": "Till innehåller"
+  },
+  "rules.flag": {
+    "message": "Flagga det"
+  },
+  "rules.forward.local": {
+    "message": "Vidarebefordran kräver regler som finns på servern; det här kontots regler körs i appen."
+  },
+  "rules.heading.then": {
+    "message": "GÖR DETTA"
+  },
+  "rules.heading.when": {
+    "message": "NÄR ETT NYTT MEDDELANDE KOMMER"
+  },
+  "rules.local": {
+    "message": "Den här servern sparar inga regler, så Sirona Mail kör dem på ny e-post i Inkorgen medan appen är öppen."
+  },
+  "rules.locked": {
+    "message": "Gör mer än vad som visas här; ändra den på webben."
+  },
+  "rules.main_closed": {
+    "message": "Huvudfönstret är stängt."
+  },
+  "rules.mark_read": {
+    "message": "Markera som läst"
+  },
+  "rules.need_then": {
+    "message": "Ange vad som ska göras: flytta, markera som läst eller ta bort."
+  },
+  "rules.need_when": {
+    "message": "Ange vilken e-post: fyll i Från, Till eller Ämne."
+  },
+  "rules.new": {
+    "message": "Ny regel"
+  },
+  "rules.off": {
+    "message": "Av"
+  },
+  "rules.raise": {
+    "message": "Flytta upp: den kontrolleras före den ovanför"
+  },
+  "rules.read_failed": {
+    "message": "Det gick inte att läsa reglerna: {reason}"
+  },
+  "rules.reading": {
+    "message": "Läser reglerna…"
+  },
+  "rules.run": {
+    "message": "Kör på Inkorgen nu"
+  },
+  "rules.sample": {
+    "message": "Exempelkontona sparar inga regler. Lägg till ett eget konto först."
+  },
+  "rules.save": {
+    "message": "Spara"
+  },
+  "rules.still_reading": {
+    "message": "Kontots regler läses fortfarande; försök igen om en stund."
+  },
+  "rules.summary.attachment": {
+    "message": "har en bifogad fil"
+  },
+  "rules.summary.delete": {
+    "message": "ta bort"
+  },
+  "rules.summary.every": {
+    "message": "Alla meddelanden"
+  },
+  "rules.summary.flag": {
+    "message": "flagga det"
+  },
+  "rules.summary.forward": {
+    "message": "vidarebefordra till {to}"
+  },
+  "rules.summary.from": {
+    "message": "Från innehåller ”{text}”"
+  },
+  "rules.summary.mark_read": {
+    "message": "markera som läst"
+  },
+  "rules.summary.move_to": {
+    "message": "flytta till {folder}"
+  },
+  "rules.summary.subject": {
+    "message": "Ämne innehåller ”{text}”"
+  },
+  "rules.summary.to": {
+    "message": "Till innehåller ”{text}”"
+  },
+  "rules.title": {
+    "message": "Regler för {account}"
+  },
+  "settings.ai.hint": {
+    "message": "Avstängt tills du slår på det. Välj din AI-tjänst och klistra in API-nyckeln från ditt konto där; sedan visas dess modeller. Text skickas bara till den tjänsten. Med Ollama eller LM Studio på den här datorn lämnar inget den."
+  },
+  "settings.ai.key": {
+    "message": "API-nyckel"
+  },
+  "settings.ai.key_saved": {
+    "message": "Sparad; skriv för att ersätta, rensa för att ta bort"
+  },
+  "settings.ai.model": {
+    "message": "Modell"
+  },
+  "settings.ai.never": {
+    "message": "Skickas aldrig: krypterad e-post, inloggningskoder, lösenordsåterställningar och e-post i skräpposten. Högst 12 000 tecken av ett e-postmeddelande skickas."
+  },
+  "settings.ai.not_allowed": {
+    "message": "Vanlig http:// tillåts bara för en server på den här datorn; använd https://."
+  },
+  "settings.ai.on": {
+    "message": "Använd AI"
+  },
+  "settings.ai.review": {
+    "message": "Visa vad AI-skrivningen i skrivfönstret skickar innan det skickas"
+  },
+  "settings.ai.review_group": {
+    "message": "Före sändning"
+  },
+  "settings.ai.sent": {
+    "message": "Skickat de senaste 30 dagarna"
+  },
+  "settings.ai.sent_hint": {
+    "message": "Varje förfrågan precis som den skickades, sparad på den här datorn."
+  },
+  "settings.ai.server": {
+    "message": "Adress"
+  },
+  "settings.ai.server_group": {
+    "message": "Modellserver"
+  },
+  "settings.apply": {
+    "message": "Verkställ"
+  },
+  "settings.autostart": {
+    "message": "Starta med systemet"
+  },
+  "settings.autostart.failed": {
+    "message": "Det gick inte att ställa in start med systemet: {reason}"
+  },
+  "settings.badge": {
+    "message": "Appikon"
+  },
+  "settings.badge.show": {
+    "message": "Visa antalet olästa på ikonen i aktivitetsfältet"
+  },
+  "settings.blocked": {
+    "message": "Blockerade avsändare"
+  },
+  "settings.blocked.list": {
+    "message": "Blockerade"
+  },
+  "settings.cancel": {
+    "message": "Avbryt"
+  },
+  "settings.command_bar.ribbon": {
+    "message": "Menyfliksområde"
+  },
+  "settings.command_bar.simplified": {
+    "message": "Förenklat menyfliksområde"
+  },
+  "settings.command_bar.toolbar": {
+    "message": "Verktygsfält"
+  },
+  "settings.commands": {
+    "message": "Kommandon"
+  },
+  "settings.density": {
+    "message": "Densitet"
+  },
+  "settings.density.compact": {
+    "message": "Kompakt"
+  },
+  "settings.density.normal": {
+    "message": "Normal"
+  },
+  "settings.density.roomy": {
+    "message": "Rymlig"
+  },
+  "settings.directory": {
+    "message": "Företagskatalog (LDAP)"
+  },
+  "settings.directory.address": {
+    "message": "Server"
+  },
+  "settings.directory.base": {
+    "message": "Sökbas"
+  },
+  "settings.directory.hint": {
+    "message": "Personer som hittas där föreslås när du skriver en adress."
+  },
+  "settings.directory.password": {
+    "message": "Lösenord"
+  },
+  "settings.directory.user": {
+    "message": "Användare"
+  },
+  "settings.empty": {
+    "message": "Papperskorgen och Skräppost"
+  },
+  "settings.empty.after": {
+    "message": "Ta bort e-post från Papperskorgen och Skräppost efter"
+  },
+  "settings.empty.days": {
+    "message": "dagar"
+  },
+  "settings.empty.hint": {
+    "message": "Räknas från när appen först såg den där, medan appen körs."
+  },
+  "settings.first_day": {
+    "message": "Första dagen i veckan"
+  },
+  "settings.first_day.monday": {
+    "message": "Måndag"
+  },
+  "settings.first_day.saturday": {
+    "message": "Lördag"
+  },
+  "settings.first_day.sunday": {
+    "message": "Söndag"
+  },
+  "settings.forget": {
+    "message": "Glöm"
+  },
+  "settings.language": {
+    "message": "Språk"
+  },
+  "settings.language.system": {
+    "message": "Som systemet"
+  },
+  "settings.mark_read": {
+    "message": "Markera som läst"
+  },
+  "settings.mark_read.after": {
+    "message": "Markera som läst efter"
+  },
+  "settings.mark_read.seconds": {
+    "message": "sekunder"
+  },
+  "settings.master": {
+    "message": "Huvudlösenord"
+  },
+  "settings.master.change": {
+    "message": "Byt…"
+  },
+  "settings.master.forget_here": {
+    "message": "Glöm på den här datorn"
+  },
+  "settings.master.forgotten": {
+    "message": "Vid nästa start efterfrågas huvudlösenordet."
+  },
+  "settings.master.locked": {
+    "message": "Sparade inloggningar är låsta. Ange huvudlösenordet för att använda dem på den här datorn."
+  },
+  "settings.master.none": {
+    "message": "Utan huvudlösenord fungerar sparade inloggningar bara på den här datorn. Efter en ny systeminstallation loggar du in på varje konto igen."
+  },
+  "settings.master.remove": {
+    "message": "Ta bort…"
+  },
+  "settings.master.set": {
+    "message": "Sparade inloggningar är låsta med ditt huvudlösenord. När profilen har återställts anger du det en gång för att fortsätta."
+  },
+  "settings.master.set_button": {
+    "message": "Ange huvudlösenord…"
+  },
+  "settings.master.unlock": {
+    "message": "Lås upp…"
+  },
+  "settings.menu_bar": {
+    "message": "Visa menyraden"
+  },
+  "settings.ok": {
+    "message": "OK"
+  },
+  "settings.page.ai": {
+    "message": "AI-assistent"
+  },
+  "settings.page.appearance": {
+    "message": "Utseende"
+  },
+  "settings.page.calendar": {
+    "message": "Kalender"
+  },
+  "settings.page.mail": {
+    "message": "E-post"
+  },
+  "settings.page.profile": {
+    "message": "Profil"
+  },
+  "settings.pictures": {
+    "message": "Bilder"
+  },
+  "settings.pictures.always": {
+    "message": "Visa alltid bilder"
+  },
+  "settings.pictures.hint": {
+    "message": "Bilder från internet kan avslöja för avsändaren att du har öppnat e-postmeddelandet."
+  },
+  "settings.pictures.trusted": {
+    "message": "Visas alltid från"
+  },
+  "settings.profile.back_up": {
+    "message": "Säkerhetskopiera profilen…"
+  },
+  "settings.profile.folder": {
+    "message": "Profilmapp"
+  },
+  "settings.profile.move_hint": {
+    "message": "Vill du flytta till en ny dator återställer du en säkerhetskopia i profilmappen där."
+  },
+  "settings.templates": {
+    "message": "Mallar"
+  },
+  "settings.templates.remove": {
+    "message": "Ta bort"
+  },
+  "settings.text_size": {
+    "message": "Textstorlek"
+  },
+  "settings.text_size.larger": {
+    "message": "Större"
+  },
+  "settings.text_size.largest": {
+    "message": "Störst"
+  },
+  "settings.text_size.normal": {
+    "message": "Normal"
+  },
+  "settings.text_size.smaller": {
+    "message": "Mindre"
+  },
+  "settings.theme": {
+    "message": "Tema"
+  },
+  "settings.theme.dark": {
+    "message": "Mörkt"
+  },
+  "settings.theme.light": {
+    "message": "Ljust"
+  },
+  "settings.theme.system": {
+    "message": "System"
+  },
+  "settings.title": {
+    "message": "Inställningar"
+  },
+  "settings.tray.show": {
+    "message": "Visa en ikon i meddelandefältet"
+  },
+  "settings.undo_send": {
+    "message": "Ångra skicka"
+  },
+  "settings.undo_send.off": {
+    "message": "Av"
+  },
+  "settings.undo_send.seconds": {
+    "message": "{seconds} s"
+  },
+  "settings.updates": {
+    "message": "Uppdateringar"
+  },
+  "settings.updates.check": {
+    "message": "Meddela mig när en ny version finns"
+  },
+  "settings.work_hours": {
+    "message": "Arbetstid"
+  },
+  "settings.zone": {
+    "message": "Andra tidszonen"
+  },
+  "settings.zone.find": {
+    "message": "Sök efter en ort"
+  },
+  "settings.zone.none": {
+    "message": "Ingen"
+  },
+  "share.choose": {
+    "message": "Välj vilka konton som ska föras över."
+  },
+  "share.code_apart": {
+    "message": "Lämna koden skild från texten, t.ex. muntligt; texten ensam öppnar inget."
+  },
+  "share.copy": {
+    "message": "Kopiera texten"
+  },
+  "share.how": {
+    "message": "På den andra enheten: Konton › Lägg till från en annan enhet, sedan den här koden."
+  },
+  "share.make": {
+    "message": "Skapa koden"
+  },
+  "share.making": {
+    "message": "Skapar…"
+  },
+  "share.no_oauth": {
+    "message": "Google- och Microsoft-inloggningar förs inte över: den andra enheten loggar in själv."
+  },
+  "share.no_qr": {
+    "message": "För långt för en QR-kod; skicka texten eller filen."
+  },
+  "share.not_saved": {
+    "message": "Inte sparat: {reason}"
+  },
+  "share.passwords": {
+    "message": "Med lösenord"
+  },
+  "share.receive.about": {
+    "message": "Klistra in texten som delats från den andra enheten, eller öppna dess fil."
+  },
+  "share.receive.add": {
+    "message": "Lägg till kontona"
+  },
+  "share.receive.added": {
+    "message": "{count, plural, =0 {Alla de här kontona finns redan här.} one {# konto lades till.} other {# konton lades till.}}"
+  },
+  "share.receive.code": {
+    "message": "Kod"
+  },
+  "share.receive.not_added": {
+    "message": "{address} lades inte till: {reason}"
+  },
+  "share.receive.open": {
+    "message": "Öppna en fil…"
+  },
+  "share.receive.opening": {
+    "message": "Öppnar…"
+  },
+  "share.receive.title": {
+    "message": "Lägg till från en annan enhet"
+  },
+  "share.receive.unreadable": {
+    "message": "Det gick inte att läsa filen: {reason}"
+  },
+  "share.save": {
+    "message": "Spara till en fil…"
+  },
+  "share.saved": {
+    "message": "Sparat som {path}."
+  },
+  "share.title": {
+    "message": "Dela konton"
+  },
+  "shared.add": {
+    "message": "Lägg till"
+  },
+  "shared.address": {
+    "message": "Adress"
+  },
+  "shared.asking": {
+    "message": "Frågar servern…"
+  },
+  "shared.bad_address": {
+    "message": "Skriv en e-postadress."
+  },
+  "shared.exists": {
+    "message": "Den här adressen är redan öppen här."
+  },
+  "shared.intro.address": {
+    "message": "Skriv adressen till en postlåda som {owner} får öppna, till exempel ett teams delade postlåda. Inloggningen sker som {owner}."
+  },
+  "shared.intro.listed": {
+    "message": "Postlådor som andra har delat med det här kontot på servern. Välj en:"
+  },
+  "shared.list_failed": {
+    "message": "Det gick inte att visa de delade postlådorna: {reason}"
+  },
+  "shared.name": {
+    "message": "Namn"
+  },
+  "shared.none": {
+    "message": "Servern visar inga postlådor som delats med det här kontot."
+  },
+  "shared.note": {
+    "message": "E-post du skickar från den skickas som den här adressen; servern måste tillåta att kontot skickar som den."
+  },
+  "shared.pick_one": {
+    "message": "Välj en postlåda i listan."
+  },
+  "shared.title": {
+    "message": "Lägg till delad postlåda"
+  },
+  "shared.unoffered": {
+    "message": "Det här kontot kan inte öppna delade postlådor: Gmail och POP3 har inga."
+  },
+  "snooze.button": {
+    "message": "Snooza"
+  },
+  "snooze.done": {
+    "message": "Snoozat till {when}."
+  },
+  "snooze.folder_failed": {
+    "message": "Det gick inte att skapa mappen {folder}."
+  },
+  "snooze.later_today": {
+    "message": "Senare i dag"
+  },
+  "snooze.next_week": {
+    "message": "Nästa vecka"
+  },
+  "snooze.pick": {
+    "message": "Välj datum och tid…"
+  },
+  "snooze.pick.action": {
+    "message": "Snooza"
+  },
+  "snooze.pick.title": {
+    "message": "Snooza till"
+  },
+  "snooze.save_failed": {
+    "message": "Snoozningarna sparades inte: {reason}"
+  },
+  "snooze.this_weekend": {
+    "message": "I helgen"
+  },
+  "snooze.tomorrow": {
+    "message": "I morgon"
+  },
+  "snooze.when": {
+    "message": "%a %-d %b %H:%M"
+  },
+  "tasks.cancel": {
+    "message": "Avbryt"
+  },
+  "tasks.change_failed": {
+    "message": "Uppgiften ändrades inte: {reason}"
+  },
+  "tasks.completed": {
+    "message": "Slutförda ({count})"
+  },
+  "tasks.delete": {
+    "message": "Ta bort"
+  },
+  "tasks.dialog.edit": {
+    "message": "Redigera uppgift"
+  },
+  "tasks.due": {
+    "message": "Förfaller {due}"
+  },
+  "tasks.edit": {
+    "message": "Redigera"
+  },
+  "tasks.empty": {
+    "message": "Inga uppgifter i den här listan."
+  },
+  "tasks.field.due": {
+    "message": "Förfallodatum"
+  },
+  "tasks.field.notes": {
+    "message": "Anteckningar"
+  },
+  "tasks.field.title": {
+    "message": "Titel"
+  },
+  "tasks.loading": {
+    "message": "Läser in…"
+  },
+  "tasks.no_due": {
+    "message": "Inget förfallodatum"
+  },
+  "tasks.no_lists": {
+    "message": "Det här kontot har inga uppgiftslistor."
+  },
+  "tasks.no_results": {
+    "message": "Ingen uppgift matchar."
+  },
+  "tasks.save": {
+    "message": "Spara"
+  },
+  "tasks.title": {
+    "message": "Uppgifter"
+  },
+  "templates.no_subject": {
+    "message": "(Inget ämne)"
+  },
+  "time.at": {
+    "message": "Kl."
+  },
+  "time.cancel": {
+    "message": "Avbryt"
+  },
+  "time.in_past": {
+    "message": "Välj en tid som ligger framåt."
+  },
+  "toolbar.archive": {
+    "message": "Arkivera"
+  },
+  "toolbar.back": {
+    "message": "Bakåt"
+  },
+  "toolbar.delete": {
+    "message": "Ta bort"
+  },
+  "toolbar.export_contacts": {
+    "message": "Exportera…"
+  },
+  "toolbar.export_contacts.tip": {
+    "message": "Spara alla i en .vcf-fil"
+  },
+  "toolbar.flag": {
+    "message": "Flagga"
+  },
+  "toolbar.forward": {
+    "message": "Framåt"
+  },
+  "toolbar.forward_mail": {
+    "message": "Vidarebefordra"
+  },
+  "toolbar.icon_size": {
+    "message": "Ikonstorlek"
+  },
+  "toolbar.icon_size.default": {
+    "message": "Standard"
+  },
+  "toolbar.icon_size.huge": {
+    "message": "Enorm (48×48)"
+  },
+  "toolbar.icon_size.large": {
+    "message": "Stor (32×32)"
+  },
+  "toolbar.icon_size.medium": {
+    "message": "Medel (22×22)"
+  },
+  "toolbar.icon_size.small": {
+    "message": "Liten (16×16)"
+  },
+  "toolbar.import_contacts": {
+    "message": "Importera…"
+  },
+  "toolbar.import_contacts.tip": {
+    "message": "Lägg till personerna i en .vcf-fil"
+  },
+  "toolbar.label": {
+    "message": "Etikett"
+  },
+  "toolbar.label.remove": {
+    "message": "Ta bort ”{name}”"
+  },
+  "toolbar.light_mail": {
+    "message": "Ljus e-post"
+  },
+  "toolbar.light_mail.off": {
+    "message": "Visa e-post i mörkt läge"
+  },
+  "toolbar.light_mail.on": {
+    "message": "Visa e-post i ljust läge"
+  },
+  "toolbar.move": {
+    "message": "Flytta"
+  },
+  "toolbar.new_contact": {
+    "message": "Ny kontakt"
+  },
+  "toolbar.new_event": {
+    "message": "Ny händelse"
+  },
+  "toolbar.new_group": {
+    "message": "Ny grupp"
+  },
+  "toolbar.new_mail": {
+    "message": "Ny e-post"
+  },
+  "toolbar.new_note": {
+    "message": "Ny anteckning"
+  },
+  "toolbar.new_task": {
+    "message": "Ny uppgift"
+  },
+  "toolbar.not_junk": {
+    "message": "Inte skräppost"
+  },
+  "toolbar.read_unread": {
+    "message": "Läst/oläst"
+  },
+  "toolbar.reply": {
+    "message": "Svara"
+  },
+  "toolbar.reply_all": {
+    "message": "Svara alla"
+  },
+  "toolbar.report_junk": {
+    "message": "Rapportera"
+  },
+  "toolbar.side_pane": {
+    "message": "Visa eller dölj sidofönstret"
+  },
+  "toolbar.style.icons": {
+    "message": "Endast symboler"
+  },
+  "toolbar.style.icons_text": {
+    "message": "Symboler och text"
+  },
+  "toolbar.style.text": {
+    "message": "Endast text"
+  },
+  "toolbar.style.text_under": {
+    "message": "Text under symboler"
+  },
+  "toolbar.tasks": {
+    "message": "Uppgifter"
+  },
+  "toolbar.text_position": {
+    "message": "Textplacering"
+  },
+  "toolbar.today": {
+    "message": "I dag"
+  },
+  "tray.new_mail": {
+    "message": "Ny e-post"
+  },
+  "tray.no_unread": {
+    "message": "Ingen oläst e-post"
+  },
+  "tray.open": {
+    "message": "Öppna Sirona Mail"
+  },
+  "tray.quit": {
+    "message": "Avsluta"
+  },
+  "tray.unread": {
+    "message": "{count} olästa"
+  },
+  "unsubscribe.button": {
+    "message": "Avsluta prenumerationen"
+  },
+  "unsubscribe.done": {
+    "message": "Prenumerationen är avslutad. Det kan ta några dagar för listan."
+  },
+  "unsubscribe.failed": {
+    "message": "Prenumerationen avslutades inte: {reason}"
+  },
+  "unsubscribe.list": {
+    "message": "Det här e-postmeddelandet kommer från en e-postlista."
+  },
+  "unsubscribe.text": {
+    "message": "Listan får besked direkt; ingen sida öppnas."
+  },
+  "unsubscribe.title": {
+    "message": "Vill du avsluta prenumerationen från {sender}?"
+  },
+  "viewer.status.attachments": {
+    "message": "{count, plural, one {# bifogad fil} other {# bifogade filer}}"
+  },
+  "viewer.status.fitted": {
+    "message": "Förminskad för att passa ({percent} %)"
+  },
+  "viewer.status.html": {
+    "message": "HTML"
+  },
+  "viewer.status.pictures_blocked": {
+    "message": "Externa bilder blockerade"
+  },
+  "viewer.status.pictures_shown": {
+    "message": "Externa bilder visas"
+  },
+  "viewer.status.plain": {
+    "message": "Oformaterad text"
+  },
+  "viewer.zoom.in": {
+    "message": "Zooma in"
+  },
+  "viewer.zoom.out": {
+    "message": "Zooma ut"
+  },
+  "viewer.zoom.reset": {
+    "message": "Tillbaka till 100 %"
+  },
+  "common.close": {
+    "message": "Stäng"
+  },
+  "common.more": {
+    "message": "Fler åtgärder"
+  },
+  "calendar.month.previous": {
+    "message": "Föregående månad"
+  },
+  "calendar.month.next": {
+    "message": "Nästa månad"
+  },
+  "settings.ai.key_paste": {
+    "message": "Klistra in nyckeln från tjänstens webbplats"
+  },
+  "settings.ai.model_choose": {
+    "message": "Välj en modell"
+  },
+  "settings.ai.model_find": {
+    "message": "Sök efter en modell"
+  },
+  "settings.ai.model_hint": {
+    "message": "Modellens namn"
+  },
+  "settings.ai.other": {
+    "message": "Annan server…"
+  },
+  "settings.ai.service": {
+    "message": "Tjänst"
+  },
+  "settings.ai.models_failed": {
+    "message": "Tjänsten gav ingen modellista: {reason}"
+  },
+  "ai.translate.asking": {
+    "message": "Översätter till {to}…"
+  },
+  "ai.translate.done": {
+    "message": "Översatt: {from} → {to}"
+  },
+  "ai.translate.into": {
+    "message": "Översättning till {to}"
+  },
+  "ai.translate.language": {
+    "message": "Översätt till"
+  },
+  "ai.translate.original": {
+    "message": "Visa original"
+  },
+  "ai.translate.check": {
+    "message": "Översatt av {model}, som kan göra fel; kontrollera det viktiga."
+  },
+  "ai.translate.nothing": {
+    "message": "Det här e-postmeddelandet har ingen text att översätta."
+  },
+  "mail.group.this_week": {
+    "message": "Den här veckan"
+  },
+  "mail.group.this_month": {
+    "message": "Den här månaden"
+  },
+  "mail.group.last_month": {
+    "message": "Förra månaden"
+  },
+  "settings.ai.sent_open": {
+    "message": "{count, plural, =0 {Inget skickat} one {Visa # förfrågan…} other {Visa # förfrågningar…}}"
+  },
+  "attachments.download": {
+    "message": "Hämta"
+  },
+  "attachments.print": {
+    "message": "Skriv ut"
+  },
+  "ribbon.reading_pane.right": {
+    "message": "Visa till höger"
+  },
+  "ribbon.reading_pane.bottom": {
+    "message": "Visa längst ned"
+  },
+  "ribbon.reading_pane.off": {
+    "message": "Fyll skärmen"
+  },
+  "ribbon.reading_pane.popout": {
+    "message": "Endast i eget fönster"
+  },
+  "ribbon.density.roomy": {
+    "message": "Rymlig"
+  },
+  "ribbon.density.cozy": {
+    "message": "Bekväm"
+  },
+  "ribbon.density.compact": {
+    "message": "Kompakt"
+  },
+  "ribbon.view_settings": {
+    "message": "Visningsinställningar"
+  },
+  "ribbon.conversations": {
+    "message": "Konversationer"
+  },
+  "ribbon.message_preview": {
+    "message": "Förhandsgranskning av meddelanden"
+  },
+  "ribbon.ribbon": {
+    "message": "Menyfliksområde"
+  },
+  "ribbon.folder_pane": {
+    "message": "Mappfönster"
+  },
+  "ribbon.reading_pane": {
+    "message": "Läsfönster"
+  },
+  "ribbon.density": {
+    "message": "Densitet"
+  },
+  "ribbon.settings": {
+    "message": "Inställningar"
+  },
+  "ribbon.messages": {
+    "message": "Meddelanden"
+  },
+  "ribbon.layout": {
+    "message": "Layout"
+  },
+  "mail.column.from": {
+    "message": "Från"
+  },
+  "mail.column.subject": {
+    "message": "Ämne"
+  },
+  "mail.column.received": {
+    "message": "Mottaget"
+  },
+  "reading.close": {
+    "message": "Stäng"
+  },
+  "reading.previous": {
+    "message": "Föregående e-postmeddelande"
+  },
+  "reading.next": {
+    "message": "Nästa e-postmeddelande"
+  },
+  "toolbar.block": {
+    "message": "Blockera"
+  },
+  "toolbar.meeting": {
+    "message": "Möte"
+  },
+  "toolbar.meeting.tip": {
+    "message": "Svara med ett möte: alla i det här e-postmeddelandet bjuds in"
+  },
+  "toolbar.categorize": {
+    "message": "Kategorisera"
+  },
+  "toolbar.print": {
+    "message": "Skriv ut"
+  },
+  "ribbon.print": {
+    "message": "Skriv ut"
+  },
+  "calendar.span.days": {
+    "message": "{count} dagar"
+  },
+  "calendar.span.day_count": {
+    "message": "{count, plural, one {# dag} other {# dagar}}"
+  },
+  "ribbon.time_scale": {
+    "message": "Tidsskala"
+  },
+  "ribbon.time_scale.minutes": {
+    "message": "{minutes} minuter"
+  },
+  "ribbon.calendar_settings": {
+    "message": "Kalenderinställningar"
+  },
+  "settings.time_scale": {
+    "message": "Tidsskala"
+  },
+  "settings.week_numbers": {
+    "message": "Visa veckonummer"
+  },
+  "contacts.favourites": {
+    "message": "Favoriter"
+  },
+  "toolbar.email_contact": {
+    "message": "E-post"
+  },
+  "toolbar.share_vcard": {
+    "message": "Dela som vCard"
+  },
+  "toolbar.favourite": {
+    "message": "Favorit"
+  },
+  "ribbon.name_order": {
+    "message": "Visa namn"
+  },
+  "ribbon.name_order.first": {
+    "message": "Förnamn först"
+  },
+  "ribbon.name_order.last": {
+    "message": "Efternamn först"
+  }
+}

@@ -8,20 +8,73 @@ fn locale() -> chrono::Locale {
 }
 
 fn locale_of(tag: &str) -> chrono::Locale {
+    use chrono::Locale::*;
     match tag {
-        "hu" => chrono::Locale::hu_HU,
-        _ => chrono::Locale::en_US,
+        "bg" => bg_BG,
+        "ca" => ca_ES,
+        "cs" => cs_CZ,
+        "da" => da_DK,
+        "de" => de_DE,
+        "el" => el_GR,
+        "es" => es_ES,
+        "et" => et_EE,
+        "fi" => fi_FI,
+        "fr" => fr_FR,
+        "hi" => hi_IN,
+        "hr" => hr_HR,
+        "hu" => hu_HU,
+        "id" => id_ID,
+        "it" => it_IT,
+        "ja" => ja_JP,
+        "ko" => ko_KR,
+        "lt" => lt_LT,
+        "lv" => lv_LV,
+        "nb" => nb_NO,
+        "nl" => nl_NL,
+        "pl" => pl_PL,
+        "pt-BR" => pt_BR,
+        "pt-PT" => pt_PT,
+        "ro" => ro_RO,
+        "sk" => sk_SK,
+        "sl" => sl_SI,
+        "sr" => sr_RS,
+        "sv" => sv_SE,
+        "th" => th_TH,
+        "tr" => tr_TR,
+        "uk" => uk_UA,
+        "vi" => vi_VN,
+        "zh-Hans" => zh_CN,
+        "zh-Hant" => zh_TW,
+        _ => en_US,
     }
 }
 
 // A day with names in the app's language; the strftime pattern comes from a translation too.
 pub fn day(day: NaiveDate, pattern: &str) -> String {
-    day.format_localized(pattern, locale()).to_string()
+    let pattern = standalone(pattern, day.month0(), locale());
+    written(day.format_localized(&pattern, locale())).unwrap_or_else(|| day.format("%Y-%m-%d").to_string())
 }
 
 // As `day`, for a day and time.
 pub fn at(at: chrono::NaiveDateTime, pattern: &str) -> String {
-    chrono::Utc.from_utc_datetime(&at).format_localized(pattern, locale()).to_string()
+    let pattern = standalone(pattern, at.month0(), locale());
+    let utc = chrono::Utc.from_utc_datetime(&at);
+    written(utc.format_localized(&pattern, locale())).unwrap_or_else(|| at.format("%Y-%m-%d %H:%M").to_string())
+}
+
+// None for a pattern chrono can't write, which `to_string` would panic on.
+fn written(formatted: impl std::fmt::Display) -> Option<String> {
+    use std::fmt::Write;
+    let mut text = String::new();
+    write!(text, "{formatted}").ok().map(|()| text)
+}
+
+// %OB, which chrono can't write, is the month's own name ("gener", "styczeń"), where %B is the form
+// after a day number in some languages ("de gener", "stycznia").
+fn standalone(pattern: &str, month0: u32, locale: chrono::Locale) -> String {
+    let names = pure_rust_locales::locale_match!(locale => LC_TIME::ALT_MON);
+    let name = names.and_then(|names| names.get(month0 as usize)).copied().unwrap_or("%B");
+    pattern.replace("%OB", name)
 }
 
 // The mail list's heading, as Outlook's (today, yesterday, this and last week and month, the year's months,
@@ -38,7 +91,7 @@ pub fn group_and_time(timestamp: i64, now: DateTime<Local>) -> (String, String) 
         _ if day >= this_week - Days::new(7) => crate::t!("mail.group.last_week"),
         _ if day >= this_month => crate::t!("mail.group.this_month"),
         _ if day >= this_month - Months::new(1) => crate::t!("mail.group.last_month"),
-        _ if day.year() == today.year() => capitalized(&self::day(day, "%B")),
+        _ if day.year() == today.year() => capitalized(&self::day(day, "%OB")),
         _ => day.year().to_string(),
     };
     let time = match (today - day).num_days() {
@@ -326,6 +379,52 @@ pub fn woken<T>(snoozed: &mut Vec<(i64, T)>, now: i64) -> Vec<T> {
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn writes_a_months_own_name() {
+        let (january, polish) = (NaiveDate::from_ymd_opt(2027, 1, 15).unwrap(), super::locale_of("pl"));
+        let written = |pattern: &str, locale| {
+            january.format_localized(&super::standalone(pattern, 0, locale), locale).to_string()
+        };
+        assert_eq!((written("%OB", polish), written("%-d %B", polish)), ("styczeń".into(), "15 stycznia".into()));
+        assert_eq!(written("%OB %Y", chrono::Locale::en_US), "January 2027");
+    }
+
+    #[test]
+    fn every_languages_date_patterns_are_written() {
+        let date = NaiveDate::from_ymd_opt(2027, 1, 15).unwrap().and_hms_opt(9, 5, 0).unwrap();
+        let file = |tag: &str| crate::l10n::FILES.iter().find(|(own, _)| *own == tag).map(|(_, text)| *text);
+        let english: serde_json::Value = serde_json::from_str(file("en").unwrap()).unwrap();
+        let named = ["print.date", "reading.date", "respond.quote.date", "snooze.when"];
+        let patterns: Vec<&String> = english
+            .as_object()
+            .unwrap()
+            .keys()
+            .filter(|key| {
+                key.starts_with("dates.") || key.starts_with("calendar.date.") || named.contains(&key.as_str())
+            })
+            .collect();
+        for (tag, text) in crate::l10n::FILES {
+            let own: serde_json::Value = serde_json::from_str(text).unwrap();
+            for key in &patterns {
+                let Some(pattern) = own[key.as_str()]["message"].as_str() else { continue };
+                let locale = super::locale_of(tag);
+                let pattern = super::standalone(pattern, 0, locale);
+                let formatted = date.and_utc().format_localized(&pattern, locale);
+                assert!(super::written(formatted).is_some(), "{tag}: {key}: {pattern}");
+            }
+        }
+        assert_eq!(super::at(date, "%Q bad"), "2027-01-15 09:05");
+    }
+
+    #[test]
+    fn every_language_has_its_dates() {
+        let listed: serde_json::Value = serde_json::from_str(crate::l10n::LOCALES).unwrap();
+        for locale in listed["locales"].as_array().unwrap() {
+            let tag = locale["tag"].as_str().unwrap();
+            assert!(tag == "en" || super::locale_of(tag) != chrono::Locale::en_US, "{tag} has no date names");
+        }
+    }
+
     #[test]
     fn reads_and_writes_a_clock_in_another_zone() {
         let wall = NaiveDate::from_ymd_opt(2027, 1, 15).unwrap().and_hms_opt(9, 0, 0).unwrap();

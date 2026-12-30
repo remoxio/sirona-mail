@@ -1,0 +1,3644 @@
+{
+  "about.close": {
+    "message": "Închideți"
+  },
+  "about.libraries": {
+    "message": "Biblioteci"
+  },
+  "about.licence.lead": {
+    "message": "Software liber sub "
+  },
+  "about.made_with": {
+    "message": "Realizat cu"
+  },
+  "about.part.async_imap": {
+    "message": "Comunică cu serverele IMAP."
+  },
+  "about.part.blitz": {
+    "message": "Afișează e-mailurile HTML."
+  },
+  "about.part.calcard": {
+    "message": "Citește și scrie calendare și cărți de vizită."
+  },
+  "about.part.chrono": {
+    "message": "Date și fusuri orare."
+  },
+  "about.part.gpui": {
+    "message": "Desenează ferestrele."
+  },
+  "about.part.gpui_kit": {
+    "message": "Butoane, liste, meniuri și casete de dialog."
+  },
+  "about.part.hickory": {
+    "message": "Găsește serverele de e-mail ale unei adrese."
+  },
+  "about.part.keyring": {
+    "message": "Păstrează parolele în inelul de chei al sistemului."
+  },
+  "about.part.lettre": {
+    "message": "Trimite e-mailuri prin SMTP."
+  },
+  "about.part.lucide": {
+    "message": "Pictogramele."
+  },
+  "about.part.mail_parser": {
+    "message": "Citește și scrie mesaje."
+  },
+  "about.part.reqwest": {
+    "message": "Comunică cu Microsoft Graph, Gmail și calendarele web."
+  },
+  "about.part.roxmltree": {
+    "message": "Citește răspunsurile CalDAV și CardDAV."
+  },
+  "about.part.rusqlite": {
+    "message": "Păstrează e-mailurile pentru citire offline."
+  },
+  "about.part.rustcrypto": {
+    "message": "Blochează profilul cu o parolă principală."
+  },
+  "about.part.rustls": {
+    "message": "Criptează fiecare conexiune."
+  },
+  "about.part.serde": {
+    "message": "Citește și scrie setările."
+  },
+  "about.part.simple_icons": {
+    "message": "Logoul Apple din lista de conturi."
+  },
+  "about.part.spellbook": {
+    "message": "Verifică ortografia cu dicționare Hunspell."
+  },
+  "about.part.tokio": {
+    "message": "Rulează operațiunile de rețea."
+  },
+  "about.part.vello": {
+    "message": "Desenează e-mailurile HTML și le așază textul în pagină."
+  },
+  "about.part.zbus": {
+    "message": "Comunică cu desktopul Linux."
+  },
+  "about.shipped": {
+    "message": "Livrate împreună cu aplicația"
+  },
+  "about.tagline": {
+    "message": "E-mail, calendar și persoane de contact pentru conturile dvs., pe desktop."
+  },
+  "about.title": {
+    "message": "Despre {name}"
+  },
+  "about.trademarks": {
+    "message": "Google și Gmail sunt mărci comerciale ale Google LLC. Microsoft și Outlook sunt mărci comerciale ale grupului de companii Microsoft. Apple și iCloud sunt mărci comerciale ale Apple Inc., înregistrate în S.U.A. și în alte țări. Yahoo, AOL și Fastmail sunt mărci comerciale ale proprietarilor lor. Numele și logourile lor arată doar pe ce serviciu se află un cont; Sirona Mail nu este afiliată cu aceste companii și nu este susținută de ele."
+  },
+  "about.trademarks.title": {
+    "message": "Mărci comerciale"
+  },
+  "about.version": {
+    "message": "Versiunea {version}"
+  },
+  "account.add.title": {
+    "message": "Adăugați un cont nou"
+  },
+  "account.button.back": {
+    "message": "Înapoi"
+  },
+  "account.button.cancel": {
+    "message": "Anulați"
+  },
+  "account.button.finish": {
+    "message": "Finalizare"
+  },
+  "account.button.next": {
+    "message": "Înainte"
+  },
+  "account.button.save": {
+    "message": "Salvați"
+  },
+  "account.check.checking": {
+    "message": "Se verifică serverele…"
+  },
+  "account.check.failed": {
+    "message": "{reason} Corectați problema sau apăsați din nou Salvați pentru a-l păstra așa cum este."
+  },
+  "account.edit.title": {
+    "message": "Editare cont"
+  },
+  "account.field.address": {
+    "message": "Adresă de e-mail"
+  },
+  "account.field.aliases": {
+    "message": "Alte adrese"
+  },
+  "account.field.aliases.placeholder": {
+    "message": "Alte adrese de pe care se poate trimite, dacă există"
+  },
+  "account.field.apple": {
+    "message": "Cont Apple"
+  },
+  "account.field.apple.placeholder": {
+    "message": "Adresa de e-mail cu care vă conectați la Apple"
+  },
+  "account.field.caldav.placeholder": {
+    "message": "Serverul CalDAV: https://…"
+  },
+  "account.field.carddav.placeholder": {
+    "message": "Serverul CardDAV: https://…"
+  },
+  "account.field.client_id": {
+    "message": "ID client"
+  },
+  "account.field.client_secret": {
+    "message": "Secret client"
+  },
+  "account.field.colour": {
+    "message": "Culoare"
+  },
+  "account.field.ews": {
+    "message": "Server Exchange"
+  },
+  "account.field.icon": {
+    "message": "Pictogramă"
+  },
+  "account.field.imap": {
+    "message": "Server IMAP"
+  },
+  "account.field.incoming": {
+    "message": "E-mail prin"
+  },
+  "account.field.jmap": {
+    "message": "Server JMAP"
+  },
+  "account.field.name": {
+    "message": "Numele contului"
+  },
+  "account.field.name.placeholder": {
+    "message": "Domeniul adresei"
+  },
+  "account.field.password": {
+    "message": "Parolă"
+  },
+  "account.field.password.new": {
+    "message": "Parola nouă"
+  },
+  "account.field.password.unchanged": {
+    "message": "Neschimbat"
+  },
+  "account.field.pop3": {
+    "message": "Server POP3"
+  },
+  "account.field.sender": {
+    "message": "Numele dvs."
+  },
+  "account.field.sender.placeholder": {
+    "message": "Numele dvs."
+  },
+  "account.field.signature": {
+    "message": "Semnătură"
+  },
+  "account.field.smtp": {
+    "message": "Server SMTP"
+  },
+  "account.field.username": {
+    "message": "Nume de utilizator"
+  },
+  "account.field.username.placeholder": {
+    "message": "Adresa de e-mail"
+  },
+  "account.finish.note": {
+    "message": "Finalizare deschide contul. Mai întâi apar folderele și cele mai noi e-mailuri, apoi calendarele și persoanele de contact."
+  },
+  "account.finish.note.google": {
+    "message": "Finalizare deschide browserul pentru conectarea la Google, apoi contul. Mai întâi apar folderele și cele mai noi e-mailuri, apoi calendarele și persoanele de contact."
+  },
+  "account.finish.note.microsoft": {
+    "message": "Finalizare deschide browserul pentru conectarea la Microsoft, apoi contul. Mai întâi apar folderele și cele mai noi e-mailuri, apoi calendarele și persoanele de contact."
+  },
+  "account.hint.apple": {
+    "message": "Pentru calendare și persoane de contact, dacă diferă de adresa iCloud Mail."
+  },
+  "account.hint.ews": {
+    "message": "Adresa serverului, de ex. mail.example.com; se adaugă /EWS/Exchange.asmx. Exchange și grommunio oferă și calendarul și persoanele de contact."
+  },
+  "account.hint.ews_username": {
+    "message": "Adesea DOMAIN\\nume sau adresa completă; dacă e gol, se folosește adresa."
+  },
+  "account.hint.google": {
+    "message": "Ale aplicației dvs. Google, cum se descrie în README › Google sign-in. Vă conectați în browser."
+  },
+  "account.hint.jmap": {
+    "message": "Adresa serverului, de ex. api.fastmail.com; sesiunea este căutată acolo."
+  },
+  "account.hint.microsoft": {
+    "message": "Al aplicației dvs. Microsoft Entra. Vă conectați în browser."
+  },
+  "account.hint.pop3": {
+    "message": "Doar Inbox, lăsat pe server; marcajele de citire rămân pe acest computer."
+  },
+  "account.hint.token": {
+    "message": "Lăsați necompletat când parola este un token API."
+  },
+  "account.icon.address_first": {
+    "message": "Introduceți mai întâi adresa; pictograma se ia de pe site-ul domeniului ei."
+  },
+  "account.icon.looking": {
+    "message": "Se caută pictograma pentru {domain}…"
+  },
+  "account.icon.none": {
+    "message": "{domain} nu are o pictogramă pe care aplicația o poate folosi."
+  },
+  "account.icon.not_picture": {
+    "message": "Acel fișier nu este o imagine pe care aplicația o poate citi."
+  },
+  "account.icon.photo": {
+    "message": "Poza contului"
+  },
+  "account.icon.photo.looking": {
+    "message": "Se preia poza contului…"
+  },
+  "account.icon.photo.none": {
+    "message": "Nu s-a primit nicio poză. Un cont Google conectat înaintea acestei versiuni trebuie să se conecteze din nou pentru a permite acest lucru."
+  },
+  "account.icon.photo.tooltip": {
+    "message": "Fotografia contului cu care vă conectați"
+  },
+  "account.icon.picture": {
+    "message": "Imagine…"
+  },
+  "account.icon.site": {
+    "message": "Pictograma site-ului"
+  },
+  "account.icon.site.tooltip": {
+    "message": "Pictograma site-ului de pe domeniul adresei"
+  },
+  "account.icon.use": {
+    "message": "Utilizare"
+  },
+  "account.lookup.exchange": {
+    "message": "{domain} folosește Exchange ({source}): adresa serverului și numele de conectare sunt completate."
+  },
+  "account.lookup.found": {
+    "message": "Găsite în {source}. Verificați-le, apoi apăsați Înainte."
+  },
+  "account.lookup.google": {
+    "message": "E-mailul pentru {domain} este la Google ({source}), deci conectarea se face cu Google."
+  },
+  "account.lookup.looking": {
+    "message": "Se caută serverele pentru {domain}…"
+  },
+  "account.lookup.microsoft": {
+    "message": "E-mailul pentru {domain} este la Microsoft ({source}), deci conectarea se face cu Microsoft."
+  },
+  "account.lookup.none": {
+    "message": "Nu s-au găsit setări pentru {domain}. Introduceți serverele."
+  },
+  "account.manager.about": {
+    "message": "Activați sau dezactivați modulele fiecărui cont. Bara de file arată conturile în această ordine."
+  },
+  "account.manager.add": {
+    "message": "Adăugare cont…"
+  },
+  "account.manager.add_shared": {
+    "message": "Adăugare cutie poștală partajată…"
+  },
+  "account.manager.auto_reply": {
+    "message": "Răspunsuri automate…"
+  },
+  "account.manager.close": {
+    "message": "Închideți"
+  },
+  "account.manager.column.account": {
+    "message": "Cont"
+  },
+  "account.manager.column.status": {
+    "message": "Stare"
+  },
+  "account.manager.edit": {
+    "message": "Editare…"
+  },
+  "account.manager.move_down": {
+    "message": "Mutați în jos"
+  },
+  "account.manager.move_up": {
+    "message": "Mutați în sus"
+  },
+  "account.manager.receive": {
+    "message": "De pe alt dispozitiv…"
+  },
+  "account.manager.remove": {
+    "message": "Eliminare…"
+  },
+  "account.manager.rules": {
+    "message": "Reguli…"
+  },
+  "account.manager.samples": {
+    "message": "Sunt afișate conturi demonstrative până când adăugați contul dvs."
+  },
+  "account.manager.share": {
+    "message": "Partajare…"
+  },
+  "account.manager.title": {
+    "message": "Conturi"
+  },
+  "account.password.aol": {
+    "message": "O parolă pentru aplicație: AOL, Account security › Generate app password."
+  },
+  "account.password.fastmail": {
+    "message": "O parolă pentru aplicație: Fastmail, Settings › Privacy & Security › App passwords."
+  },
+  "account.password.icloud": {
+    "message": "O parolă specifică aplicației: account.apple.com › Sign-In and Security."
+  },
+  "account.password.yahoo": {
+    "message": "O parolă pentru aplicație: Yahoo, Account security › Generate app password."
+  },
+  "account.problem.address": {
+    "message": "Introduceți adresa de e-mail a contului."
+  },
+  "account.problem.aliases": {
+    "message": "Alte adrese: {reason}"
+  },
+  "account.problem.caldav": {
+    "message": "Introduceți adresa serverului de calendar sau lăsați Calendar dezactivat."
+  },
+  "account.problem.carddav": {
+    "message": "Introduceți adresa serverului de persoane de contact sau lăsați Persoane dezactivat."
+  },
+  "account.problem.ews_server": {
+    "message": "Introduceți adresa serverului Exchange."
+  },
+  "account.problem.google_app": {
+    "message": "Conectarea Google necesită ID-ul și secretul de client ale aplicației dvs. (README › Google sign-in)."
+  },
+  "account.problem.imap_server": {
+    "message": "Introduceți serverul IMAP."
+  },
+  "account.problem.jmap_server": {
+    "message": "Introduceți adresa sesiunii JMAP."
+  },
+  "account.problem.locked": {
+    "message": "Datele de conectare salvate sunt blocate. Deblocați-le mai întâi în Setări › Profil."
+  },
+  "account.problem.microsoft_app": {
+    "message": "Conectarea Microsoft necesită ID-ul de client al aplicației dvs."
+  },
+  "account.problem.no_service": {
+    "message": "Activați cel puțin una dintre ele."
+  },
+  "account.problem.password": {
+    "message": "Introduceți parola."
+  },
+  "account.problem.password_not_saved": {
+    "message": "Parola nu a putut fi salvată în profil."
+  },
+  "account.problem.pop3_server": {
+    "message": "Introduceți serverul POP3."
+  },
+  "account.problem.port": {
+    "message": "{text} nu este un număr de port."
+  },
+  "account.problem.sending_remove": {
+    "message": "Se trimite un mesaj. Eliminați contul după ce acesta este trimis."
+  },
+  "account.problem.sending_save": {
+    "message": "Se trimite un mesaj. Salvați din nou după ce acesta este trimis."
+  },
+  "account.problem.window_closed": {
+    "message": "Fereastra principală este închisă."
+  },
+  "account.provider.fastmail.about": {
+    "message": "E-mail, calendare și persoane de contact Fastmail"
+  },
+  "account.provider.google.about": {
+    "message": "Gmail sau Google Workspace"
+  },
+  "account.provider.icloud.about": {
+    "message": "iCloud Mail, Calendar și Persoane de contact"
+  },
+  "account.provider.microsoft.about": {
+    "message": "Outlook.com, Microsoft 365 (serviciu sau școală)"
+  },
+  "account.provider.other": {
+    "message": "Alt cont de e-mail"
+  },
+  "account.provider.other.about": {
+    "message": "Orice furnizor; serverele sunt căutate automat"
+  },
+  "account.provider.yahoo.about": {
+    "message": "Yahoo Mail și Calendar"
+  },
+  "account.remove.confirm": {
+    "message": "Eliminați"
+  },
+  "account.remove.text": {
+    "message": "{address} este eliminat din Sirona Mail, împreună cu datele de conectare salvate și cu e-mailurile, calendarele și persoanele de contact păstrate pe acest computer. Ele rămân pe server."
+  },
+  "account.remove.title": {
+    "message": "Eliminați {name}?"
+  },
+  "account.service.calendar.about": {
+    "message": "Evenimentele din calendarele sale, în modulul Calendar."
+  },
+  "account.service.contacts.about": {
+    "message": "Agendele sale, în modulul Persoane."
+  },
+  "account.service.mail.about": {
+    "message": "Folderele și mesajele sale, în modulul E-mail."
+  },
+  "account.service.no_server": {
+    "message": "Nu este setat niciun server. Adăugați unul cu Editare…."
+  },
+  "account.service.not_offered": {
+    "message": "Acest furnizor nu îl oferă altor aplicații."
+  },
+  "account.service.notes.about": {
+    "message": "Notele sale, în modulul Note (Exchange și grommunio)."
+  },
+  "account.service.tasks.about": {
+    "message": "Listele sale de activități, în modulul Activități."
+  },
+  "account.service.unoffered": {
+    "message": "Serverul nu oferă această funcție contului, așa că a fost dezactivată. Editați și salvați contul pentru a întreba din nou."
+  },
+  "account.status.connected": {
+    "message": "Conectat"
+  },
+  "account.status.connecting": {
+    "message": "Se conectează…"
+  },
+  "account.status.failed": {
+    "message": "Eșuat"
+  },
+  "account.status.not_opened": {
+    "message": "Nedeschis încă"
+  },
+  "account.status.off": {
+    "message": "Dezactivat"
+  },
+  "account.status.sign_in": {
+    "message": "Necesită conectare"
+  },
+  "account.status.signing_in": {
+    "message": "Se conectează…"
+  },
+  "account.step.connect.about": {
+    "message": "Conectați-vă și indicați unde se află e-mailul."
+  },
+  "account.step.connect.title": {
+    "message": "Conectați"
+  },
+  "account.step.finish.about": {
+    "message": "Denumiți contul și alegeți cum este afișat."
+  },
+  "account.step.finish.title": {
+    "message": "Finalizare"
+  },
+  "account.step.provider.about": {
+    "message": "Selectați furnizorul de e-mail pentru a continua."
+  },
+  "account.step.provider.title": {
+    "message": "Furnizor"
+  },
+  "account.step.services.about": {
+    "message": "Alegeți ce aduce contul."
+  },
+  "account.step.services.title": {
+    "message": "Servicii"
+  },
+  "ai.asking": {
+    "message": "Se întreabă {model}…"
+  },
+  "ai.copy": {
+    "message": "Copiere"
+  },
+  "ai.failed": {
+    "message": "Serverul modelului a răspuns: {reason}"
+  },
+  "ai.held.encrypted": {
+    "message": "E-mailurile criptate nu sunt trimise niciodată modelului."
+  },
+  "ai.held.junk": {
+    "message": "E-mailurile din E-mail nedorit nu sunt trimise niciodată modelului."
+  },
+  "ai.held.secret": {
+    "message": "Codurile de conectare și resetările de parolă nu sunt trimise niciodată modelului."
+  },
+  "ai.not_allowed": {
+    "message": "http:// simplu este permis doar pentru un server de pe acest computer."
+  },
+  "ai.review.more": {
+    "message": "{count, plural, one {Încă # caracter, listat în Setări › AI după trimitere} few {Încă # caractere, listate în Setări › AI după trimitere} other {Încă # de caractere, listate în Setări › AI după trimitere}}"
+  },
+  "ai.review.send": {
+    "message": "Trimitere"
+  },
+  "ai.review.server": {
+    "message": "Server: {server}"
+  },
+  "ai.review.stop": {
+    "message": "Nu mai întreba"
+  },
+  "ai.review.title": {
+    "message": "Trimiteți aceasta la {model}?"
+  },
+  "ai.summary": {
+    "message": "Rezumat"
+  },
+  "app.no_tabs": {
+    "message": "Niciun cont nu are vreun modul activat. Activați-le în Conturi, din meniul rotiței dințate."
+  },
+  "app.password.placeholder": {
+    "message": "Parolă"
+  },
+  "app.quit": {
+    "message": "Ieșiți"
+  },
+  "app.samples.banner": {
+    "message": "Conturi demonstrative. Adăugați contul dvs. din lista de conturi din partea de sus a barei laterale."
+  },
+  "app.samples.failed": {
+    "message": "Conturi demonstrative: {reason}"
+  },
+  "app.search.calendar": {
+    "message": "Căutare în calendar"
+  },
+  "app.search.contacts": {
+    "message": "Căutare persoane de contact"
+  },
+  "app.search.mail": {
+    "message": "Căutare în e-mail"
+  },
+  "app.search.notes": {
+    "message": "Căutare în note"
+  },
+  "app.search.tasks": {
+    "message": "Căutare în activități"
+  },
+  "app.signins_reset": {
+    "message": "Datele de conectare salvate nu au putut fi deschise pe acest computer. Conectați-vă din nou la conturi. Pentru a evita aceasta data viitoare, setați o parolă principală în Setări › Profil."
+  },
+  "app.task.add.placeholder": {
+    "message": "Adăugați o activitate"
+  },
+  "app.unoffered.notes": {
+    "message": "{account} nu are note pe care Sirona Mail să le poată accesa, deci modulul Note este dezactivat."
+  },
+  "app.unoffered.tasks": {
+    "message": "{account} nu are activități pe care Sirona Mail să le poată accesa, deci modulul Activități este dezactivat."
+  },
+  "app.update.available": {
+    "message": "A apărut {name} {version}."
+  },
+  "app.update.bad_checksum": {
+    "message": "Fișierul descărcat nu corespunde sumei de control, așa că nu a fost instalat."
+  },
+  "app.update.failed": {
+    "message": "Actualizarea nu a fost instalată: {reason}"
+  },
+  "app.update.install": {
+    "message": "Instalare"
+  },
+  "app.update.installed": {
+    "message": "Noua versiune {name} este instalată. Reporniți pentru a o folosi."
+  },
+  "app.update.installing": {
+    "message": "Se descarcă versiunea {version}…"
+  },
+  "app.update.no_checksum": {
+    "message": "Versiunea publicată nu conține o sumă de control pentru programul acestui computer, așa că nu a fost instalată."
+  },
+  "app.update.no_file": {
+    "message": "Această versiune nu are un program pentru acest computer; descărcați-l de pe pagina ei."
+  },
+  "app.update.not_writable": {
+    "message": "{folder} nu poate fi scris; dacă sistemul a instalat aplicația, actualizați-o cu managerul de pachete al sistemului."
+  },
+  "app.update.restart": {
+    "message": "Repornire"
+  },
+  "app.update.whats_new": {
+    "message": "Vedeți noutățile"
+  },
+  "app.view.calendar": {
+    "message": "Calendar"
+  },
+  "app.view.contacts": {
+    "message": "Persoane"
+  },
+  "app.view.mail": {
+    "message": "E-mail"
+  },
+  "app.view.notes": {
+    "message": "Note"
+  },
+  "app.view.tasks": {
+    "message": "Activități"
+  },
+  "attachments.message_file": {
+    "message": "mesaj"
+  },
+  "attachments.open_as": {
+    "message": "Deschidere în…"
+  },
+  "attachments.open_external": {
+    "message": "Deschidere în aplicația implicită"
+  },
+  "attachments.open_preview": {
+    "message": "Previzualizare"
+  },
+  "attachments.open_tab": {
+    "message": "Deschidere în filă nouă"
+  },
+  "attachments.preview.close": {
+    "message": "Închideți"
+  },
+  "attachments.preview.open": {
+    "message": "Deschidere în altă aplicație"
+  },
+  "attachments.save": {
+    "message": "Salvare…"
+  },
+  "attachments.save_all": {
+    "message": "Salvare toate…"
+  },
+  "attachments.save_dialog_failed": {
+    "message": "Caseta de salvare nu a putut fi deschisă: {reason}"
+  },
+  "attachments.save_failed": {
+    "message": "{file} nu a putut fi salvat: {reason}"
+  },
+  "attachments.save_here": {
+    "message": "Salvare aici"
+  },
+  "attachments.source_file": {
+    "message": "sursa mesajului"
+  },
+  "attachments.winmail_unreadable": {
+    "message": "Acest winmail.dat nu a putut fi citit."
+  },
+  "auto_reply.cancel": {
+    "message": "Anulați"
+  },
+  "auto_reply.contacts_only": {
+    "message": "Răspunde doar persoanelor din persoanele mele de contact"
+  },
+  "auto_reply.exchange.address": {
+    "message": "Răspunsurile automate necesită ca datele de conectare ale contului să fie adresa sa de e-mail."
+  },
+  "auto_reply.first_day": {
+    "message": "Prima zi"
+  },
+  "auto_reply.first_day.none": {
+    "message": "De acum"
+  },
+  "auto_reply.last_before_first": {
+    "message": "Ultima zi este înaintea primei zile."
+  },
+  "auto_reply.last_day": {
+    "message": "Ultima zi"
+  },
+  "auto_reply.last_day.none": {
+    "message": "Până la dezactivare"
+  },
+  "auto_reply.main_closed": {
+    "message": "Fereastra principală este închisă."
+  },
+  "auto_reply.message": {
+    "message": "Mesaj"
+  },
+  "auto_reply.no_text": {
+    "message": "Scrieți răspunsul de trimis."
+  },
+  "auto_reply.on": {
+    "message": "Trimiterea răspunsurilor automate"
+  },
+  "auto_reply.read_failed": {
+    "message": "Setările nu au putut fi citite: {reason}"
+  },
+  "auto_reply.reading": {
+    "message": "Se citesc setările…"
+  },
+  "auto_reply.save": {
+    "message": "Salvați"
+  },
+  "auto_reply.save_failed": {
+    "message": "Nesalvat: {reason}"
+  },
+  "auto_reply.saving": {
+    "message": "Se salvează…"
+  },
+  "auto_reply.subject": {
+    "message": "Subiect"
+  },
+  "auto_reply.title": {
+    "message": "Răspunsuri automate"
+  },
+  "calendar.agenda.empty": {
+    "message": "Nimic planificat"
+  },
+  "calendar.agenda.today": {
+    "message": "Astăzi, {day}"
+  },
+  "calendar.all_day": {
+    "message": "Toată ziua"
+  },
+  "calendar.birthday": {
+    "message": "Ziua de naștere a persoanei {name}"
+  },
+  "calendar.birthday.age": {
+    "message": "Ziua de naștere a persoanei {name} ({age})"
+  },
+  "calendar.birthdays": {
+    "message": "Zile de naștere"
+  },
+  "calendar.card.accepted": {
+    "message": "Acceptat"
+  },
+  "calendar.card.declined": {
+    "message": "Refuzat"
+  },
+  "calendar.card.delete": {
+    "message": "Ștergere"
+  },
+  "calendar.card.edit": {
+    "message": "Editare"
+  },
+  "calendar.card.join": {
+    "message": "Asociere"
+  },
+  "calendar.card.more_people": {
+    "message": "{count, plural, one {și încă #} few {și încă #} other {și încă #}}"
+  },
+  "calendar.card.no_reply": {
+    "message": "Fără răspuns"
+  },
+  "calendar.card.organizer": {
+    "message": "Organizator"
+  },
+  "calendar.card.tentative": {
+    "message": "Provizoriu"
+  },
+  "calendar.changed_elsewhere": {
+    "message": "între timp a fost modificat sau șters în altă parte. Calendarul îl arată acum așa cum este."
+  },
+  "calendar.country.australia": {
+    "message": "Australia"
+  },
+  "calendar.country.austria": {
+    "message": "Austria"
+  },
+  "calendar.country.brazil": {
+    "message": "Brazilia"
+  },
+  "calendar.country.bulgaria": {
+    "message": "Bulgaria"
+  },
+  "calendar.country.canada": {
+    "message": "Canada"
+  },
+  "calendar.country.china": {
+    "message": "China"
+  },
+  "calendar.country.croatia": {
+    "message": "Croația"
+  },
+  "calendar.country.czechia": {
+    "message": "Cehia"
+  },
+  "calendar.country.denmark": {
+    "message": "Danemarca"
+  },
+  "calendar.country.finland": {
+    "message": "Finlanda"
+  },
+  "calendar.country.france": {
+    "message": "Franța"
+  },
+  "calendar.country.germany": {
+    "message": "Germania"
+  },
+  "calendar.country.greece": {
+    "message": "Grecia"
+  },
+  "calendar.country.hungary": {
+    "message": "Ungaria"
+  },
+  "calendar.country.india": {
+    "message": "India"
+  },
+  "calendar.country.ireland": {
+    "message": "Irlanda"
+  },
+  "calendar.country.italy": {
+    "message": "Italia"
+  },
+  "calendar.country.japan": {
+    "message": "Japonia"
+  },
+  "calendar.country.latvia": {
+    "message": "Letonia"
+  },
+  "calendar.country.lithuania": {
+    "message": "Lituania"
+  },
+  "calendar.country.mexico": {
+    "message": "Mexic"
+  },
+  "calendar.country.netherlands": {
+    "message": "Țările de Jos"
+  },
+  "calendar.country.new_zealand": {
+    "message": "Noua Zeelandă"
+  },
+  "calendar.country.norway": {
+    "message": "Norvegia"
+  },
+  "calendar.country.poland": {
+    "message": "Polonia"
+  },
+  "calendar.country.portugal": {
+    "message": "Portugalia"
+  },
+  "calendar.country.romania": {
+    "message": "România"
+  },
+  "calendar.country.russia": {
+    "message": "Rusia"
+  },
+  "calendar.country.slovakia": {
+    "message": "Slovacia"
+  },
+  "calendar.country.slovenia": {
+    "message": "Slovenia"
+  },
+  "calendar.country.spain": {
+    "message": "Spania"
+  },
+  "calendar.country.sweden": {
+    "message": "Suedia"
+  },
+  "calendar.country.switzerland": {
+    "message": "Elveția"
+  },
+  "calendar.country.turkey": {
+    "message": "Turcia"
+  },
+  "calendar.country.ukraine": {
+    "message": "Ucraina"
+  },
+  "calendar.country.united_kingdom": {
+    "message": "Regatul Unit"
+  },
+  "calendar.country.united_states": {
+    "message": "Statele Unite"
+  },
+  "calendar.date.agenda": {
+    "message": "%A, %-d %B"
+  },
+  "calendar.date.month": {
+    "message": "%B"
+  },
+  "calendar.date.short": {
+    "message": "%a, %-d %b"
+  },
+  "calendar.date.short_time": {
+    "message": "%a, %-d %b, %H:%M"
+  },
+  "calendar.date.short_year": {
+    "message": "%a, %-d %b %Y"
+  },
+  "calendar.date.weekday": {
+    "message": "%a"
+  },
+  "calendar.delete.button": {
+    "message": "Ștergere"
+  },
+  "calendar.delete.text": {
+    "message": "Calendarul și toate evenimentele lui sunt șterse de pe server."
+  },
+  "calendar.delete.title": {
+    "message": "Ștergeți {name}?"
+  },
+  "calendar.dialog.cancel": {
+    "message": "Anulați"
+  },
+  "calendar.dialog.checking": {
+    "message": "Se verifică linkul…"
+  },
+  "calendar.dialog.colour": {
+    "message": "Culoare"
+  },
+  "calendar.dialog.country": {
+    "message": "Țară"
+  },
+  "calendar.dialog.edit": {
+    "message": "Editare calendar"
+  },
+  "calendar.dialog.holidays": {
+    "message": "Adăugare sărbători"
+  },
+  "calendar.dialog.link": {
+    "message": "Link"
+  },
+  "calendar.dialog.link_placeholder": {
+    "message": "https://… sau webcal://…"
+  },
+  "calendar.dialog.name": {
+    "message": "Nume"
+  },
+  "calendar.dialog.name_or_own": {
+    "message": "Nume (dacă e gol, cel al calendarului)"
+  },
+  "calendar.dialog.new": {
+    "message": "Calendar nou"
+  },
+  "calendar.dialog.no_link": {
+    "message": "Lipiți linkul calendarului."
+  },
+  "calendar.dialog.no_name": {
+    "message": "Dați-i un nume."
+  },
+  "calendar.dialog.not_a_calendar": {
+    "message": "Linkul nu a returnat un calendar: {reason}"
+  },
+  "calendar.dialog.save": {
+    "message": "Salvați"
+  },
+  "calendar.dialog.subscribe": {
+    "message": "Abonare la un calendar"
+  },
+  "calendar.dialog.subscribe_button": {
+    "message": "Abonare"
+  },
+  "calendar.holidays.name": {
+    "message": "Sărbători în {country}"
+  },
+  "calendar.import.button": {
+    "message": "Import"
+  },
+  "calendar.list.add": {
+    "message": "Adăugați un calendar"
+  },
+  "calendar.list.delete": {
+    "message": "Ștergere…"
+  },
+  "calendar.list.edit": {
+    "message": "Editare…"
+  },
+  "calendar.list.empty": {
+    "message": "Niciun calendar pentru acest cont."
+  },
+  "calendar.list.export": {
+    "message": "Export…"
+  },
+  "calendar.list.heading": {
+    "message": "CALENDARELE MELE"
+  },
+  "calendar.list.holidays": {
+    "message": "Adăugare sărbători…"
+  },
+  "calendar.list.import": {
+    "message": "Import evenimente…"
+  },
+  "calendar.list.new": {
+    "message": "Calendar nou…"
+  },
+  "calendar.list.subscribe": {
+    "message": "Abonare la un calendar…"
+  },
+  "calendar.list.unsubscribe": {
+    "message": "Dezabonare…"
+  },
+  "calendar.loading": {
+    "message": "Se încarcă…"
+  },
+  "calendar.mini.weekdays": {
+    "message": "Lu Ma Mi Jo Vi Sâ Du"
+  },
+  "calendar.month.more": {
+    "message": "Încă {count}"
+  },
+  "calendar.search.none": {
+    "message": "Niciun eveniment potrivit"
+  },
+  "calendar.span.agenda": {
+    "message": "Agendă"
+  },
+  "calendar.span.day": {
+    "message": "Zi"
+  },
+  "calendar.span.month": {
+    "message": "Lună"
+  },
+  "calendar.span.week": {
+    "message": "Săptămână"
+  },
+  "calendar.span.work_week": {
+    "message": "Săptămână de lucru"
+  },
+  "calendar.span.year": {
+    "message": "An"
+  },
+  "calendar.subscribe.sample_account": {
+    "message": "Conturile demonstrative nu păstrează abonamente. Adăugați mai întâi contul dvs."
+  },
+  "calendar.subscribed": {
+    "message": "Cu abonament"
+  },
+  "calendar.unsubscribe.button": {
+    "message": "Dezabonare"
+  },
+  "calendar.unsubscribe.text": {
+    "message": "Evenimentele lui dispar din calendarul acestui cont. La sursă nu se schimbă nimic."
+  },
+  "calendar.unsubscribe.title": {
+    "message": "Vă dezabonați de la {name}?"
+  },
+  "calendar.week_number": {
+    "message": "S{week}"
+  },
+  "calendar.when.all_day": {
+    "message": "{day} · Toată ziua"
+  },
+  "calendar.when.all_days": {
+    "message": "{first} – {last} · Toată ziua"
+  },
+  "calendar.when.range": {
+    "message": "{from} – {to}"
+  },
+  "calendar.when.times": {
+    "message": "{day} · {from} – {to}"
+  },
+  "command.ahead": {
+    "message": "Înainte"
+  },
+  "command.back": {
+    "message": "Înapoi"
+  },
+  "command.close_tab": {
+    "message": "Închidere filă"
+  },
+  "command.collapse_ribbon": {
+    "message": "Restrângere panglică"
+  },
+  "command.delete_folder": {
+    "message": "Ștergere folder…"
+  },
+  "command.empty_folder": {
+    "message": "Golire folder…"
+  },
+  "command.find": {
+    "message": "Caută"
+  },
+  "command.import_mail": {
+    "message": "Import e-mailuri…"
+  },
+  "command.mark_all_read": {
+    "message": "Marcați totul ca citit"
+  },
+  "command.new_contact": {
+    "message": "Persoană de contact nouă"
+  },
+  "command.new_event": {
+    "message": "Eveniment nou"
+  },
+  "command.new_folder": {
+    "message": "Folder nou…"
+  },
+  "command.new_mail": {
+    "message": "E-mail nou"
+  },
+  "command.new_note": {
+    "message": "Notă nouă"
+  },
+  "command.new_task": {
+    "message": "Activitate nouă"
+  },
+  "command.next_mail": {
+    "message": "E-mailul următor"
+  },
+  "command.next_tab": {
+    "message": "Fila următoare"
+  },
+  "command.previous_mail": {
+    "message": "E-mailul anterior"
+  },
+  "command.previous_tab": {
+    "message": "Fila anterioară"
+  },
+  "command.quit": {
+    "message": "Ieșiți"
+  },
+  "command.rename_folder": {
+    "message": "Redenumire folder…"
+  },
+  "command.select_all": {
+    "message": "Selectare toate e-mailurile"
+  },
+  "command.send_receive": {
+    "message": "Verificare e-mail nou"
+  },
+  "command.settings": {
+    "message": "Setări…"
+  },
+  "command.side_pane": {
+    "message": "Panou lateral"
+  },
+  "command.summarize": {
+    "message": "Rezumare"
+  },
+  "command.translate": {
+    "message": "Traducere"
+  },
+  "command.zoom_reset": {
+    "message": "Dimensiune reală"
+  },
+  "composer.account_gone": {
+    "message": "{address} a fost eliminată din conturi, deci nu poate trimite."
+  },
+  "composer.ai": {
+    "message": "AI"
+  },
+  "composer.ai.ask": {
+    "message": "Întrebați"
+  },
+  "composer.ai.asking": {
+    "message": "Se întreabă…"
+  },
+  "composer.ai.discard": {
+    "message": "Renunțare"
+  },
+  "composer.ai.keep": {
+    "message": "Inserare"
+  },
+  "composer.ai.placeholder": {
+    "message": "Ce să scrie? Cu text selectat: cum să îl modifice"
+  },
+  "composer.ai.tooltip": {
+    "message": "Scrieți pornind de la notițe sau rescrieți textul selectat"
+  },
+  "composer.attach": {
+    "message": "Atașare fișier"
+  },
+  "composer.attach.chooser_failed": {
+    "message": "Selectorul de fișiere nu a putut fi deschis: {reason}"
+  },
+  "composer.attach.failed": {
+    "message": "„{name}” nu poate fi atașat: {reason}"
+  },
+  "composer.attach.folder": {
+    "message": "„{name}” este un folder; se pot atașa doar fișiere."
+  },
+  "composer.attach.prompt": {
+    "message": "Atașare"
+  },
+  "composer.attachment.remove": {
+    "message": "Eliminați"
+  },
+  "composer.bad_address": {
+    "message": "{field}: „{wrong}” nu este o adresă de e-mail."
+  },
+  "composer.cannot_save": {
+    "message": "Ciorna nu poate fi salvată, deoarece contul ei sau fereastra principală nu mai există. Copiați textul sau apăsați Renunțare."
+  },
+  "composer.check.no_subject": {
+    "message": "Nu are subiect."
+  },
+  "composer.check.promised_file": {
+    "message": "Spune „{word}”, dar nu este atașat nimic."
+  },
+  "composer.check.send_anyway": {
+    "message": "Trimiteți oricum?"
+  },
+  "composer.check.send_untitled": {
+    "message": "Trimiteți fără subiect?"
+  },
+  "composer.discard": {
+    "message": "Renunțare"
+  },
+  "composer.discard.text": {
+    "message": "Nu va fi trimis, iar ciorna lui va fi ștearsă."
+  },
+  "composer.discard.title": {
+    "message": "Renunțați la acest mesaj?"
+  },
+  "composer.draft_failed": {
+    "message": "Ciorna nu a fost salvată: {reason}"
+  },
+  "composer.field.bcc": {
+    "message": "Bcc"
+  },
+  "composer.field.cc": {
+    "message": "Cc"
+  },
+  "composer.field.from": {
+    "message": "De la"
+  },
+  "composer.field.subject": {
+    "message": "Subiect"
+  },
+  "composer.field.to": {
+    "message": "Către"
+  },
+  "composer.format.bold": {
+    "message": "Aldin"
+  },
+  "composer.format.bullets": {
+    "message": "Listă cu marcatori"
+  },
+  "composer.format.clear": {
+    "message": "Golire formatare"
+  },
+  "composer.format.color": {
+    "message": "Culoare text"
+  },
+  "composer.format.color.none": {
+    "message": "Niciuna"
+  },
+  "composer.format.highlight": {
+    "message": "Evidențiere"
+  },
+  "composer.format.italic": {
+    "message": "Cursiv"
+  },
+  "composer.format.link": {
+    "message": "Link"
+  },
+  "composer.format.link.address": {
+    "message": "Link către"
+  },
+  "composer.format.link.apply": {
+    "message": "Aplicați"
+  },
+  "composer.format.link.remove": {
+    "message": "Eliminare link"
+  },
+  "composer.format.numbers": {
+    "message": "Listă numerotată"
+  },
+  "composer.format.picture": {
+    "message": "Inserare imagine"
+  },
+  "composer.format.font": {
+    "message": "Font"
+  },
+  "composer.format.font.reader": {
+    "message": "Font implicit"
+  },
+  "composer.format.size": {
+    "message": "Dimensiune font"
+  },
+  "composer.format.size.reader": {
+    "message": "Implicit"
+  },
+  "composer.format.pasted": {
+    "message": "Imagine lipită"
+  },
+  "composer.format.picture.not_image": {
+    "message": "{name} nu este o imagine; atașați-l."
+  },
+  "composer.format.strike": {
+    "message": "Tăiat cu o linie"
+  },
+  "composer.format.underline": {
+    "message": "Subliniat"
+  },
+  "composer.later": {
+    "message": "Trimitere ulterioară"
+  },
+  "composer.later.pick": {
+    "message": "Alegeți data și ora…"
+  },
+  "composer.later.title": {
+    "message": "Trimitere la"
+  },
+  "composer.main_closed": {
+    "message": "Fereastra principală este închisă, deci mesajul nu poate fi trimis."
+  },
+  "composer.message_not_sent": {
+    "message": "Un mesaj nu a fost trimis: {reason}"
+  },
+  "composer.new": {
+    "message": "Mesaj nou"
+  },
+  "composer.no_recipient": {
+    "message": "Adăugați cel puțin un destinatar."
+  },
+  "composer.no_sender": {
+    "message": "Niciun cont de aici nu trimite e-mailuri. Activați E-mail pentru unul în Conturi."
+  },
+  "composer.not_sent": {
+    "message": "Netrimis: {reason}"
+  },
+  "composer.open_failed": {
+    "message": "Fereastra pentru mesajul nou nu a putut fi deschisă: {reason}"
+  },
+  "composer.receipt": {
+    "message": "Confirmare de citire"
+  },
+  "composer.receipt.tooltip": {
+    "message": "Solicitați să fiți anunțat când este citit; aplicațiile multor destinatari ignoră cererea"
+  },
+  "composer.send": {
+    "message": "Trimitere"
+  },
+  "composer.sending": {
+    "message": "Se trimite…"
+  },
+  "composer.suggestion.group": {
+    "message": "grup · {count, plural, one {# persoană} few {# persoane} other {# de persoane}}"
+  },
+  "composer.templates": {
+    "message": "Șabloane"
+  },
+  "composer.templates.save": {
+    "message": "Salvare ca șablon"
+  },
+  "composer.templates.saved": {
+    "message": "Salvat ca șablonul „{name}”."
+  },
+  "contacts.all": {
+    "message": "Persoane de contact"
+  },
+  "contacts.bad_address": {
+    "message": "„{address}” nu este o adresă."
+  },
+  "contacts.book.default": {
+    "message": "Persoanele mele de contact"
+  },
+  "contacts.cancel": {
+    "message": "Anulați"
+  },
+  "contacts.card.birthday": {
+    "message": "Zi de naștere"
+  },
+  "contacts.card.email": {
+    "message": "E-MAIL"
+  },
+  "contacts.card.people": {
+    "message": "PERSOANE"
+  },
+  "contacts.card.phone": {
+    "message": "TELEFON"
+  },
+  "contacts.delete": {
+    "message": "Ștergere"
+  },
+  "contacts.delete.button": {
+    "message": "Ștergere"
+  },
+  "contacts.delete.text": {
+    "message": "Persoana de contact este ștearsă din agenda contului."
+  },
+  "contacts.delete.title": {
+    "message": "Ștergeți {name}?"
+  },
+  "contacts.directory": {
+    "message": "Director"
+  },
+  "contacts.edit": {
+    "message": "Editare"
+  },
+  "contacts.edit.title": {
+    "message": "Editare persoană de contact"
+  },
+  "contacts.exchange.too_many": {
+    "message": "Exchange păstrează trei adrese și trei numere de telefon pentru o persoană de contact."
+  },
+  "contacts.export.file": {
+    "message": "persoane de contact"
+  },
+  "contacts.field.email": {
+    "message": "E-mail"
+  },
+  "contacts.field.name": {
+    "message": "Nume"
+  },
+  "contacts.field.one_per_line": {
+    "message": "câte unul pe linie"
+  },
+  "contacts.field.organization": {
+    "message": "Organizație"
+  },
+  "contacts.field.phone": {
+    "message": "Telefon"
+  },
+  "contacts.field.photo": {
+    "message": "Imagine"
+  },
+  "contacts.group.edit.title": {
+    "message": "Editare grup"
+  },
+  "contacts.group.empty": {
+    "message": "Adăugați cel puțin o persoană în grup."
+  },
+  "contacts.group.members": {
+    "message": "Persoane"
+  },
+  "contacts.group.members_hint": {
+    "message": "Câte una pe linie: Nume <adresă>"
+  },
+  "contacts.group.new.title": {
+    "message": "Grup nou"
+  },
+  "contacts.group.no_card": {
+    "message": "Apple păstrează într-un grup doar persoane cu carte de vizită; adăugați mai întâi una pentru: {addresses}"
+  },
+  "contacts.group.people": {
+    "message": "{count, plural, one {# persoană} few {# persoane} other {# de persoane}}"
+  },
+  "contacts.group.unsupported": {
+    "message": "Grupurile nu pot fi create sau modificate în acest cont."
+  },
+  "contacts.import.button": {
+    "message": "Import"
+  },
+  "contacts.loading": {
+    "message": "Se încarcă…"
+  },
+  "contacts.missing_name": {
+    "message": "Scrieți un nume sau o adresă."
+  },
+  "contacts.new.title": {
+    "message": "Persoană de contact nouă"
+  },
+  "contacts.none": {
+    "message": "Nicio persoană de contact"
+  },
+  "contacts.none_match": {
+    "message": "Nicio persoană de contact potrivită"
+  },
+  "contacts.photo.choose": {
+    "message": "Alegeți imaginea…"
+  },
+  "contacts.photo.not_picture": {
+    "message": "Acel fișier nu este o imagine pe care aplicația o poate citi."
+  },
+  "contacts.photo.remove": {
+    "message": "Eliminați"
+  },
+  "contacts.save": {
+    "message": "Salvați"
+  },
+  "contacts.select": {
+    "message": "Selectați o persoană de contact"
+  },
+  "contacts.window_closed": {
+    "message": "Fereastra principală este închisă."
+  },
+  "contacts.write_to_all": {
+    "message": "Scrieți tuturor"
+  },
+  "dates.full": {
+    "message": "%A, %-d %B %Y"
+  },
+  "dates.month_year": {
+    "message": "%B %Y"
+  },
+  "dates.range": {
+    "message": "{first} – {last}"
+  },
+  "dates.range.date": {
+    "message": "%-d %B %Y"
+  },
+  "dates.range.day_year": {
+    "message": "%-d %Y"
+  },
+  "dates.range.month_day": {
+    "message": "%-d %B"
+  },
+  "dates.range.month_day_year": {
+    "message": "%-d %B %Y"
+  },
+  "dates.weekday_time": {
+    "message": "%a %H:%M"
+  },
+  "event.add_meeting_link": {
+    "message": "Adăugare link de întâlnire"
+  },
+  "event.availability.asking": {
+    "message": "Se întreabă…"
+  },
+  "event.availability.day_after": {
+    "message": "Ziua următoare"
+  },
+  "event.availability.day_before": {
+    "message": "Ziua anterioară"
+  },
+  "event.availability.free_at": {
+    "message": "Toți sunt liberi la"
+  },
+  "event.availability.no_free_time": {
+    "message": "Nu există niciun interval între 7:00 și 21:00 în care toți să fie liberi."
+  },
+  "event.availability.unknown": {
+    "message": "necunoscut"
+  },
+  "event.calendars_loading": {
+    "message": "Calendarele încă se încarcă."
+  },
+  "event.cancel": {
+    "message": "Anulați"
+  },
+  "event.check_availability": {
+    "message": "Verificare disponibilitate"
+  },
+  "event.delete.button": {
+    "message": "Ștergere"
+  },
+  "event.delete.text": {
+    "message": "Este șters din calendarul de pe server."
+  },
+  "event.delete.title": {
+    "message": "Ștergeți {title}?"
+  },
+  "event.delete.title_untitled": {
+    "message": "Ștergeți acest eveniment?"
+  },
+  "event.dialog.edit": {
+    "message": "Editare eveniment"
+  },
+  "event.dialog.edit_all": {
+    "message": "Editare toate evenimentele"
+  },
+  "event.dialog.edit_one": {
+    "message": "Editare acest eveniment"
+  },
+  "event.dialog.new": {
+    "message": "Eveniment nou"
+  },
+  "event.end_before_start": {
+    "message": "Sfârșitul este înaintea începutului."
+  },
+  "event.field.all_day": {
+    "message": "Toată ziua"
+  },
+  "event.field.calendar": {
+    "message": "Calendar"
+  },
+  "event.field.end": {
+    "message": "Sfârșit"
+  },
+  "event.field.every": {
+    "message": "La fiecare"
+  },
+  "event.field.invite": {
+    "message": "Invitați"
+  },
+  "event.field.notes": {
+    "message": "Note"
+  },
+  "event.field.place": {
+    "message": "Loc"
+  },
+  "event.field.private": {
+    "message": "Privat"
+  },
+  "event.field.reminder": {
+    "message": "Memento"
+  },
+  "event.field.repeat": {
+    "message": "Repetare"
+  },
+  "event.field.show_as": {
+    "message": "Afișare ca"
+  },
+  "event.field.start": {
+    "message": "Început"
+  },
+  "event.field.title": {
+    "message": "Titlu"
+  },
+  "event.field.until": {
+    "message": "Până la"
+  },
+  "event.field.zone": {
+    "message": "Fus orar"
+  },
+  "event.invite.bad_addresses": {
+    "message": "Unele adrese de invitat nu sunt corecte."
+  },
+  "event.invite.none_yet": {
+    "message": "Scrieți mai întâi pe cine invitați."
+  },
+  "event.invite.placeholder": {
+    "message": "Adrese de invitat, dacă există"
+  },
+  "event.main_window_closed": {
+    "message": "Fereastra principală este închisă."
+  },
+  "event.no_days": {
+    "message": "Alegeți zilele."
+  },
+  "event.no_title": {
+    "message": "(Fără titlu)"
+  },
+  "event.no_writable_calendar": {
+    "message": "Acest cont nu are niciun calendar în care să se poată adăuga evenimente."
+  },
+  "event.reminder.at_start": {
+    "message": "La început"
+  },
+  "event.reminder.days": {
+    "message": "{count, plural, one {# zi înainte} few {# zile înainte} other {# de zile înainte}}"
+  },
+  "event.reminder.hours": {
+    "message": "{count, plural, one {# oră înainte} few {# ore înainte} other {# de ore înainte}}"
+  },
+  "event.reminder.minutes": {
+    "message": "{count, plural, one {# minut înainte} few {# minute înainte} other {# de minute înainte}}"
+  },
+  "event.reminder.none": {
+    "message": "Niciuna"
+  },
+  "event.reminder.weeks": {
+    "message": "{count, plural, one {# săptămână înainte} few {# săptămâni înainte} other {# de săptămâni înainte}}"
+  },
+  "event.repeat.as_it_is": {
+    "message": "Cum este"
+  },
+  "event.repeat.bad_every": {
+    "message": "Repetați la fiecare 1 – 99."
+  },
+  "event.repeat.daily": {
+    "message": "Zilnic"
+  },
+  "event.repeat.every_n": {
+    "message": "La fiecare {count} {unit}"
+  },
+  "event.repeat.monthly": {
+    "message": "Lunar"
+  },
+  "event.repeat.never": {
+    "message": "Niciodată"
+  },
+  "event.repeat.no_end": {
+    "message": "Fără sfârșit"
+  },
+  "event.repeat.repeats": {
+    "message": "Se repetă"
+  },
+  "event.repeat.unit.days": {
+    "message": "zile"
+  },
+  "event.repeat.unit.months": {
+    "message": "luni"
+  },
+  "event.repeat.unit.weeks": {
+    "message": "săptămâni"
+  },
+  "event.repeat.unit.years": {
+    "message": "ani"
+  },
+  "event.repeat.until": {
+    "message": "până la {day}"
+  },
+  "event.repeat.until_before_start": {
+    "message": "Repetarea se termină înainte de începerea evenimentului."
+  },
+  "event.repeat.weekdays": {
+    "message": "În fiecare zi lucrătoare"
+  },
+  "event.repeat.weekly": {
+    "message": "Săptămânal"
+  },
+  "event.repeat.yearly": {
+    "message": "Anual"
+  },
+  "event.save": {
+    "message": "Salvați"
+  },
+  "event.series.all": {
+    "message": "Toate evenimentele"
+  },
+  "event.series.cancel": {
+    "message": "Anulați"
+  },
+  "event.series.delete.text": {
+    "message": "Ștergeți doar acest eveniment sau toate evenimentele din serie?"
+  },
+  "event.series.delete.title": {
+    "message": "Ștergeți un eveniment repetat"
+  },
+  "event.series.edit.text": {
+    "message": "Modificați doar acest eveniment sau toate evenimentele din serie?"
+  },
+  "event.series.edit.title": {
+    "message": "Editare eveniment repetat"
+  },
+  "event.series.move.text": {
+    "message": "Mutați doar acest eveniment sau toate evenimentele din serie?"
+  },
+  "event.series.move.title": {
+    "message": "Mutare eveniment repetat"
+  },
+  "event.series.this": {
+    "message": "Acest eveniment"
+  },
+  "event.show_as.away": {
+    "message": "Plecat"
+  },
+  "event.show_as.busy": {
+    "message": "Ocupat"
+  },
+  "event.show_as.free": {
+    "message": "Liber"
+  },
+  "event.show_as.tentative": {
+    "message": "Provizoriu"
+  },
+  "folder.cancel": {
+    "message": "Anulați"
+  },
+  "folder.connecting": {
+    "message": "Se conectează…"
+  },
+  "folder.delete.button": {
+    "message": "Ștergere"
+  },
+  "folder.delete.label.text": {
+    "message": "E-mailurile ei rămân în Toată corespondența."
+  },
+  "folder.delete.label.title": {
+    "message": "Ștergeți eticheta {label}?"
+  },
+  "folder.delete.text": {
+    "message": "Folderul, folderele din el și toate e-mailurile lor sunt șterse de pe server."
+  },
+  "folder.delete.title": {
+    "message": "Ștergeți definitiv {folder}?"
+  },
+  "folder.delete.to_trash.text": {
+    "message": "Folderul și e-mailurile din el ajung în {trash}, de unde pot fi recuperate."
+  },
+  "folder.delete.to_trash.title": {
+    "message": "Mutați {folder} în {trash}?"
+  },
+  "folder.empty.button": {
+    "message": "Golire"
+  },
+  "folder.empty.text": {
+    "message": "Toate e-mailurile din el sunt șterse definitiv."
+  },
+  "folder.empty.title": {
+    "message": "Goliți {folder}?"
+  },
+  "folder.failed.create": {
+    "message": "Folderul nu a fost creat: {reason}"
+  },
+  "folder.failed.delete": {
+    "message": "Folderul nu a fost șters: {reason}"
+  },
+  "folder.failed.empty": {
+    "message": "Folderul nu a fost golit: {reason}"
+  },
+  "folder.failed.move": {
+    "message": "Folderul nu a fost mutat: {reason}"
+  },
+  "folder.failed.rename": {
+    "message": "Folderul nu a fost redenumit: {reason}"
+  },
+  "folder.heading": {
+    "message": "FOLDERE"
+  },
+  "folder.import.button": {
+    "message": "Import"
+  },
+  "folder.import.done": {
+    "message": "{count, plural, one {# mesaj importat.} few {# mesaje importate.} other {# de mesaje importate.}}"
+  },
+  "folder.import.failed": {
+    "message": "E-mailurile nu au fost importate: {reason}"
+  },
+  "folder.loading": {
+    "message": "Se încarcă…"
+  },
+  "folder.menu.delete": {
+    "message": "Ștergere folder"
+  },
+  "folder.menu.empty": {
+    "message": "Golire folder"
+  },
+  "folder.menu.import": {
+    "message": "Import e-mailuri…"
+  },
+  "folder.menu.new": {
+    "message": "Folder nou…"
+  },
+  "folder.menu.rename": {
+    "message": "Redenumiți…"
+  },
+  "folder.name.missing": {
+    "message": "Dați-i un nume."
+  },
+  "folder.name.placeholder": {
+    "message": "Nume"
+  },
+  "folder.new.tip": {
+    "message": "Folder nou"
+  },
+  "folder.new.title": {
+    "message": "Folder nou"
+  },
+  "folder.rename.title": {
+    "message": "Redenumire folder"
+  },
+  "folder.retry": {
+    "message": "Reîncercați"
+  },
+  "folder.role.all": {
+    "message": "Toată corespondența"
+  },
+  "folder.role.archive": {
+    "message": "Arhivă"
+  },
+  "folder.role.drafts": {
+    "message": "Ciorne"
+  },
+  "folder.role.flagged": {
+    "message": "Cu semn"
+  },
+  "folder.role.important": {
+    "message": "Important"
+  },
+  "folder.role.inbox": {
+    "message": "Inbox"
+  },
+  "folder.role.junk": {
+    "message": "E-mail nedorit"
+  },
+  "folder.role.sent": {
+    "message": "Elemente trimise"
+  },
+  "folder.role.trash": {
+    "message": "Elemente șterse"
+  },
+  "folder.save": {
+    "message": "Salvați"
+  },
+  "folder.sign_in.browser": {
+    "message": "Sirona Mail deschide {provider} în browser. Conectați-vă acolo și permiteți accesul la e-mail, calendar și persoane de contact."
+  },
+  "folder.sign_in.button": {
+    "message": "Conectare"
+  },
+  "folder.sign_in.open_again": {
+    "message": "Redeschideți {provider}"
+  },
+  "folder.sign_in.password": {
+    "message": "Introduceți parola contului. Unii furnizori, precum iCloud, necesită o parolă specifică aplicației din setările de securitate ale contului."
+  },
+  "folder.sign_in.title": {
+    "message": "Conectare la {address}"
+  },
+  "folder.sign_in.waiting": {
+    "message": "Finalizați conectarea pe pagina {provider} din browser."
+  },
+  "folder.sign_in.with": {
+    "message": "Conectare cu {provider}"
+  },
+  "invitation.accept": {
+    "message": "Acceptare"
+  },
+  "invitation.answer_failed": {
+    "message": "Nu s-a răspuns la invitație: {reason}"
+  },
+  "invitation.answering": {
+    "message": "Se răspunde…"
+  },
+  "invitation.cancelled": {
+    "message": "Acest eveniment a fost anulat."
+  },
+  "invitation.decline": {
+    "message": "Refuzare"
+  },
+  "invitation.mail.cancel.subject": {
+    "message": "Anulat: {title}"
+  },
+  "invitation.mail.cancel.text": {
+    "message": "{who} a anulat {title}, {when}."
+  },
+  "invitation.mail.subject": {
+    "message": "Invitație: {title}"
+  },
+  "invitation.mail.text": {
+    "message": "{who} vă invită: {title}, {when}."
+  },
+  "invitation.mail.update.subject": {
+    "message": "Actualizat: {title}"
+  },
+  "invitation.mail.update.text": {
+    "message": "{who} a modificat {title}. Acum este {when}."
+  },
+  "invitation.organizer": {
+    "message": "Organizator: {who}"
+  },
+  "invitation.remove": {
+    "message": "Eliminare din calendar"
+  },
+  "invitation.removed": {
+    "message": "Eliminat din calendar."
+  },
+  "invitation.reply.subject": {
+    "message": "{answer, select, accepted {Acceptat} tentative {Provizoriu} other {Refuzat}}: {title}"
+  },
+  "invitation.reply.text": {
+    "message": "{answer, select, accepted {{who} a acceptat invitația.} tentative {{who} a acceptat provizoriu invitația.} other {{who} a refuzat invitația.}}"
+  },
+  "invitation.sent": {
+    "message": "Invitațiile au fost trimise."
+  },
+  "invitation.tentative": {
+    "message": "Provizoriu"
+  },
+  "invitation.they_answered": {
+    "message": "{answer, select, accepted {{who} a acceptat.} tentative {{who} a acceptat provizoriu.} declined {{who} a refuzat.} other {{who} a răspuns.}}"
+  },
+  "invitation.you_answered": {
+    "message": "{answer, select, accepted {Ați acceptat.} tentative {Ați acceptat provizoriu.} declined {Ați refuzat.} other {Ați răspuns.}}"
+  },
+  "keys.accounts": {
+    "message": "Comutare la contul de pe acea poziție"
+  },
+  "keys.archive": {
+    "message": "Arhivare e-mailuri selectate"
+  },
+  "keys.close_tab": {
+    "message": "Închidere filă de e-mail"
+  },
+  "keys.delete": {
+    "message": "Ștergere e-mailuri selectate"
+  },
+  "keys.forward": {
+    "message": "Redirecționare"
+  },
+  "keys.move": {
+    "message": "Deplasare în lista de e-mailuri"
+  },
+  "keys.new_mail": {
+    "message": "E-mail nou"
+  },
+  "keys.reply": {
+    "message": "Răspundere"
+  },
+  "keys.reply_all": {
+    "message": "Răspundere la toți"
+  },
+  "keys.search": {
+    "message": "Caută"
+  },
+  "keys.select_all": {
+    "message": "Selectare toate e-mailurile din listă"
+  },
+  "keys.select_more": {
+    "message": "Selectare mai multor e-mailuri"
+  },
+  "keys.send": {
+    "message": "Trimitere, în editor"
+  },
+  "keys.settings": {
+    "message": "Setări"
+  },
+  "keys.spans": {
+    "message": "Zi, săptămână de lucru, săptămână, lună, an, agendă"
+  },
+  "keys.step": {
+    "message": "Calendar înapoi și înainte"
+  },
+  "keys.switcher": {
+    "message": "Lista conturilor; săgețile și Enter aleg, Esc închide"
+  },
+  "keys.tabs": {
+    "message": "Fila de e-mail următoare (Shift: anterioară)"
+  },
+  "keys.title": {
+    "message": "Comenzi rapide de la tastatură"
+  },
+  "keys.today": {
+    "message": "Calendar la astăzi"
+  },
+  "keys.views": {
+    "message": "E-mail, calendar, persoane de contact"
+  },
+  "mail.categories.bad_name": {
+    "message": "„{name}” nu poate fi păstrată drept categorie aici."
+  },
+  "mail.categories.unsupported": {
+    "message": "Acest cont nu păstrează categorii."
+  },
+  "mail.code.copied": {
+    "message": "S-a copiat {code}."
+  },
+  "mail.code.copy": {
+    "message": "Copiați codul"
+  },
+  "mail.delete_for_good.button": {
+    "message": "Ștergere"
+  },
+  "mail.delete_for_good.text": {
+    "message": "Nu pot fi recuperate."
+  },
+  "mail.delete_for_good.title": {
+    "message": "{count, plural, =1 {Ștergeți definitiv acest mesaj?} few {Ștergeți definitiv # mesaje?} other {Ștergeți definitiv # de mesaje?}}"
+  },
+  "mail.done.archived": {
+    "message": "Arhivat."
+  },
+  "mail.done.deleted": {
+    "message": "Șters."
+  },
+  "mail.done.labelled": {
+    "message": "Etichetat {label}."
+  },
+  "mail.done.moved": {
+    "message": "Mutat în {folder}."
+  },
+  "mail.done.to_junk": {
+    "message": "Mutat în E-mail nedorit."
+  },
+  "mail.done.to_trash": {
+    "message": "Mutat în Elemente șterse."
+  },
+  "mail.done.unlabelled": {
+    "message": "Eticheta {label} a fost eliminată."
+  },
+  "mail.filter": {
+    "message": "Filtrați"
+  },
+  "mail.filter.all": {
+    "message": "Toate"
+  },
+  "mail.filter.attachments": {
+    "message": "Cu fișiere"
+  },
+  "mail.filter.flagged": {
+    "message": "Cu semn"
+  },
+  "mail.filter.to_me": {
+    "message": "Către mine"
+  },
+  "mail.filter.unread": {
+    "message": "Necitite"
+  },
+  "mail.folder.unknown": {
+    "message": "folderul"
+  },
+  "mail.group.last_week": {
+    "message": "Săptămâna trecută"
+  },
+  "mail.group.today": {
+    "message": "Astăzi"
+  },
+  "mail.group.yesterday": {
+    "message": "Ieri"
+  },
+  "mail.labels_gmail_only": {
+    "message": "doar Gmail are etichete"
+  },
+  "mail.list.conversations": {
+    "message": "Afișare ca și conversații"
+  },
+  "mail.list.empty": {
+    "message": "Nimic în {folder}"
+  },
+  "mail.list.empty.attachments": {
+    "message": "Nimic cu fișiere în {folder}"
+  },
+  "mail.list.empty.flagged": {
+    "message": "Nimic marcat cu semn în {folder}"
+  },
+  "mail.list.empty.to_me": {
+    "message": "Nimic către dvs. în {folder}"
+  },
+  "mail.list.empty.unread": {
+    "message": "Nimic necitit în {folder}"
+  },
+  "mail.list.loading": {
+    "message": "Se încarcă…"
+  },
+  "mail.list.no_results": {
+    "message": "Niciun rezultat"
+  },
+  "mail.list.no_results_in": {
+    "message": "Niciun rezultat în {folder}"
+  },
+  "mail.list.searching": {
+    "message": "Se caută…"
+  },
+  "mail.menu.archive": {
+    "message": "Arhivare"
+  },
+  "mail.menu.block_sender": {
+    "message": "Blocare expeditor"
+  },
+  "mail.menu.categories": {
+    "message": "Categorii"
+  },
+  "mail.menu.create_rule": {
+    "message": "Creare regulă…"
+  },
+  "mail.menu.delete": {
+    "message": "Ștergere"
+  },
+  "mail.menu.flag": {
+    "message": "Semn de urmărire"
+  },
+  "mail.menu.open_tab": {
+    "message": "Deschidere în filă nouă"
+  },
+  "mail.menu.open_window": {
+    "message": "Deschidere în fereastră nouă"
+  },
+  "mail.menu.print": {
+    "message": "Imprimare…"
+  },
+  "mail.menu.save_eml": {
+    "message": "Salvare ca .eml…"
+  },
+  "mail.menu.unflag": {
+    "message": "Eliminare semn"
+  },
+  "mail.menu.view_source": {
+    "message": "Vizualizare sursă"
+  },
+  "mail.missing.all_mail": {
+    "message": "Acest cont nu are folderul Toată corespondența."
+  },
+  "mail.missing.archive": {
+    "message": "Acest cont nu are folderul Arhivă."
+  },
+  "mail.missing.inbox": {
+    "message": "Acest cont nu are Inbox."
+  },
+  "mail.missing.junk": {
+    "message": "Acest cont nu are folderul E-mail nedorit."
+  },
+  "mail.missing.trash": {
+    "message": "Acest cont nu are folderul Elemente șterse."
+  },
+  "mail.move_failed": {
+    "message": "Nemutat: {reason}"
+  },
+  "mail.new.count": {
+    "message": "{count, plural, one {# mesaj nou} few {# mesaje noi} other {# de mesaje noi}}"
+  },
+  "mail.no_subject": {
+    "message": "(Fără subiect)"
+  },
+  "mail.search.in_all_accounts": {
+    "message": "„{query}” în toate conturile"
+  },
+  "mail.search.in_all_folders": {
+    "message": "„{query}” în toate folderele"
+  },
+  "mail.search.in_folder": {
+    "message": "„{query}” în {folder}"
+  },
+  "mail.search.scope.account": {
+    "message": "Toate folderele"
+  },
+  "mail.search.scope.all": {
+    "message": "Toate conturile"
+  },
+  "mail.search.scope.folder": {
+    "message": "Acest folder"
+  },
+  "mail.sort": {
+    "message": "Sortare"
+  },
+  "mail.sort.a_first": {
+    "message": "A sus"
+  },
+  "mail.sort.date": {
+    "message": "Dată"
+  },
+  "mail.sort.from": {
+    "message": "De la"
+  },
+  "mail.sort.newest_first": {
+    "message": "Cele mai noi sus"
+  },
+  "mail.sort.oldest_first": {
+    "message": "Cele mai vechi sus"
+  },
+  "mail.sort.subject": {
+    "message": "Subiect"
+  },
+  "mail.sort.z_first": {
+    "message": "Z sus"
+  },
+  "mail.tab.drop_here": {
+    "message": "Plasați aici pentru a deschide într-o filă nouă"
+  },
+  "mail.tab.messages": {
+    "message": "{count, plural, one {# mesaj} few {# mesaje} other {# de mesaje}}"
+  },
+  "mail.tab.no_message": {
+    "message": "Niciun mesaj"
+  },
+  "mail.undo": {
+    "message": "Anulați acțiunea"
+  },
+  "menu.edit": {
+    "message": "Editare"
+  },
+  "menu.file": {
+    "message": "Fișier"
+  },
+  "menu.folder": {
+    "message": "Folder"
+  },
+  "menu.go": {
+    "message": "Mergeți"
+  },
+  "menu.help": {
+    "message": "Ajutor"
+  },
+  "menu.hide_app": {
+    "message": "Ascundere Sirona Mail"
+  },
+  "menu.hide_others": {
+    "message": "Ascunde-le pe celelalte"
+  },
+  "menu.message": {
+    "message": "Mesaj"
+  },
+  "menu.minimize": {
+    "message": "Minimizează"
+  },
+  "menu.services": {
+    "message": "Servicii"
+  },
+  "menu.show_all": {
+    "message": "Afișează-le pe toate"
+  },
+  "menu.tools": {
+    "message": "Instrumente"
+  },
+  "menu.view": {
+    "message": "Vizualizare"
+  },
+  "menu.zoom": {
+    "message": "Zoom"
+  },
+  "notes.change_failed": {
+    "message": "Nota nu a putut fi salvată: {reason}"
+  },
+  "notes.delete": {
+    "message": "Ștergere notă"
+  },
+  "notes.empty": {
+    "message": "Nicio notă încă."
+  },
+  "notes.loading": {
+    "message": "Se încarcă notele…"
+  },
+  "notes.no_results": {
+    "message": "Nicio notă potrivită."
+  },
+  "notes.none_open": {
+    "message": "Alegeți o notă sau scrieți una nouă."
+  },
+  "notify.calendar.not_changed": {
+    "message": "Calendarul nu a fost modificat: {reason}"
+  },
+  "notify.calendar_file.failed": {
+    "message": "Fișierul de calendar nu a fost procesat: {reason}"
+  },
+  "notify.contact.not_changed": {
+    "message": "Persoana de contact nu a fost modificată: {reason}"
+  },
+  "notify.contacts_file.failed": {
+    "message": "Fișierul de persoane de contact nu a fost procesat: {reason}"
+  },
+  "notify.labels.not_changed": {
+    "message": "Etichetele nu au fost modificate: {reason}"
+  },
+  "notify.reminder.no_title": {
+    "message": "(Fără titlu)"
+  },
+  "notify.reminder.snooze": {
+    "message": "Amânare {minutes} min"
+  },
+  "notify.rule.not_saved": {
+    "message": "Regula nu a fost salvată: {reason}"
+  },
+  "outbox.account_gone": {
+    "message": "{account} nu mai este aici pentru a-l trimite; este deschis din nou."
+  },
+  "outbox.failed": {
+    "message": "„{subject}” nu a fost trimis: {reason}. Este deschis din nou."
+  },
+  "outbox.later": {
+    "message": "Va fi trimis {when}, cât timp aplicația rulează. Deschideți ciorna pentru a-l opri."
+  },
+  "outbox.save_failed": {
+    "message": "Elementele de trimis nu au fost salvate: {reason}"
+  },
+  "outbox.sending": {
+    "message": "Se trimite…"
+  },
+  "outbox.undo": {
+    "message": "Anulați acțiunea"
+  },
+  "outbox.unscheduled": {
+    "message": "Nu va fi trimis mai târziu."
+  },
+  "print.cc": {
+    "message": "Cc"
+  },
+  "print.date": {
+    "message": "%A, %-d %B %Y %H:%M"
+  },
+  "print.date_label": {
+    "message": "Dată"
+  },
+  "print.from": {
+    "message": "De la"
+  },
+  "print.open_first": {
+    "message": "Deschideți mesajul, apoi imprimați-l."
+  },
+  "print.to": {
+    "message": "Către"
+  },
+  "print.write_failed": {
+    "message": "Pagina de imprimat nu a putut fi scrisă: {reason}"
+  },
+  "profile.backup.done": {
+    "message": "Copia de rezervă a profilului a fost salvată în {path}"
+  },
+  "profile.backup.failed": {
+    "message": "Copierea de rezervă a eșuat: {reason}"
+  },
+  "profile.backup.here": {
+    "message": "Salvare copie aici"
+  },
+  "profile.backup.picker_failed": {
+    "message": "Selectorul de foldere nu a putut fi deschis: {reason}"
+  },
+  "profile.cancel": {
+    "message": "Anulați"
+  },
+  "profile.change.button": {
+    "message": "Modificare parolă"
+  },
+  "profile.change.done": {
+    "message": "Parola principală a fost modificată."
+  },
+  "profile.change.title": {
+    "message": "Modificare parolă principală"
+  },
+  "profile.field.current": {
+    "message": "Parola actuală"
+  },
+  "profile.field.master": {
+    "message": "Parola principală"
+  },
+  "profile.field.new": {
+    "message": "Parola nouă"
+  },
+  "profile.field.repeat": {
+    "message": "Repetați-o"
+  },
+  "profile.forget.button": {
+    "message": "Uitare date de conectare"
+  },
+  "profile.forget.text": {
+    "message": "Conturile, e-mailurile și setările rămân; vă conectați din nou la fiecare cont."
+  },
+  "profile.forget.title": {
+    "message": "Uitați datele de conectare salvate?"
+  },
+  "profile.forgot": {
+    "message": "Am uitat-o"
+  },
+  "profile.problem.differ": {
+    "message": "Cele două parole diferă."
+  },
+  "profile.problem.not_saved": {
+    "message": "Profilul nu a putut fi salvat."
+  },
+  "profile.problem.too_short": {
+    "message": "Cel puțin 8 caractere."
+  },
+  "profile.problem.wrong": {
+    "message": "Aceea nu este parola principală."
+  },
+  "profile.remove.about": {
+    "message": "Datele de conectare salvate vor funcționa apoi doar pe acest computer."
+  },
+  "profile.remove.button": {
+    "message": "Eliminare parolă"
+  },
+  "profile.remove.done": {
+    "message": "Parola principală a fost eliminată."
+  },
+  "profile.remove.title": {
+    "message": "Eliminare parolă principală"
+  },
+  "profile.set.about": {
+    "message": "Blochează datele de conectare salvate. După restaurarea profilului pe un sistem nou, o introduceți o singură dată și continuați de unde ați rămas. Nu poate fi recuperată dacă o uitați."
+  },
+  "profile.set.button": {
+    "message": "Setare parolă"
+  },
+  "profile.set.done": {
+    "message": "Parola principală a fost setată."
+  },
+  "profile.set.title": {
+    "message": "Setare parolă principală"
+  },
+  "profile.unlock.about": {
+    "message": "Introduceți parola principală a acestui profil pentru a folosi datele de conectare salvate."
+  },
+  "profile.unlock.button": {
+    "message": "Deblocați"
+  },
+  "profile.unlock.done": {
+    "message": "Datele de conectare salvate au fost deblocate."
+  },
+  "profile.unlock.title": {
+    "message": "Deblocați profilul"
+  },
+  "profile.working": {
+    "message": "Se lucrează…"
+  },
+  "rail.accounts": {
+    "message": "Conturi"
+  },
+  "rail.add_account": {
+    "message": "Adăugare cont"
+  },
+  "rail.menu.about": {
+    "message": "Despre Sirona Mail"
+  },
+  "rail.menu.accounts": {
+    "message": "Conturi…"
+  },
+  "rail.menu.add_account": {
+    "message": "Adăugare cont…"
+  },
+  "rail.menu.rules": {
+    "message": "Reguli…"
+  },
+  "rail.menu.settings": {
+    "message": "Setări…"
+  },
+  "rail.menu.shortcuts": {
+    "message": "Comenzi rapide de la tastatură"
+  },
+  "rail.narrow": {
+    "message": "Doar pictograme"
+  },
+  "rail.settings": {
+    "message": "Setări"
+  },
+  "rail.switcher_keys": {
+    "message": "{key}1…9 comută · {key}0 deschide"
+  },
+  "rail.wide": {
+    "message": "Afișare nume lângă pictograme"
+  },
+  "reading.add_contact": {
+    "message": "Adăugare la persoane de contact"
+  },
+  "reading.conversation": {
+    "message": "Tot în această conversație"
+  },
+  "reading.copy": {
+    "message": "Copiere"
+  },
+  "reading.date": {
+    "message": "%a %d.%m.%Y %H:%M"
+  },
+  "reading.edit_draft": {
+    "message": "Editare ciornă"
+  },
+  "reading.forward": {
+    "message": "Redirecționare"
+  },
+  "reading.link.open": {
+    "message": "Deschideți oricum"
+  },
+  "reading.link.text": {
+    "message": "Textul spune {named}, dar duce la {url}. E-mailurile care ascund destinația unui link sunt adesea înșelătorii."
+  },
+  "reading.link.title": {
+    "message": "Acest link deschide {url}"
+  },
+  "reading.loading": {
+    "message": "Se încarcă…"
+  },
+  "reading.none": {
+    "message": "Selectați un element de citit"
+  },
+  "reading.pictures.always": {
+    "message": "Întotdeauna de la expeditor"
+  },
+  "reading.pictures.hidden": {
+    "message": "Imaginile de pe internet sunt ascunse pentru a vă proteja confidențialitatea."
+  },
+  "reading.pictures.show": {
+    "message": "Afișare imagini"
+  },
+  "reading.reply": {
+    "message": "Răspundere"
+  },
+  "reading.reply_all": {
+    "message": "Răspundere la toți"
+  },
+  "reading.selected": {
+    "message": "{count, plural, one {# mesaj selectat} few {# mesaje selectate} other {# de mesaje selectate}}"
+  },
+  "reading.to": {
+    "message": "Către: {address}"
+  },
+  "receipts.asked": {
+    "message": "Expeditorul a solicitat să fie anunțat când citiți acest mesaj."
+  },
+  "receipts.ignore": {
+    "message": "Ignorare"
+  },
+  "receipts.send": {
+    "message": "Trimitere confirmare"
+  },
+  "respond.quote.date": {
+    "message": "%a %d.%m.%Y %H:%M"
+  },
+  "respond.quote.header": {
+    "message": "La {date}, {from} a scris:"
+  },
+  "ribbon.accounts": {
+    "message": "Conturi"
+  },
+  "ribbon.actions": {
+    "message": "Acțiuni"
+  },
+  "ribbon.ai": {
+    "message": "AI"
+  },
+  "ribbon.arrange": {
+    "message": "Aranjare"
+  },
+  "ribbon.clean_up": {
+    "message": "Curățare"
+  },
+  "ribbon.delete": {
+    "message": "Ștergere"
+  },
+  "ribbon.go_to": {
+    "message": "Salt la"
+  },
+  "ribbon.home": {
+    "message": "Pornire"
+  },
+  "ribbon.import": {
+    "message": "Import"
+  },
+  "ribbon.mail": {
+    "message": "E-mail"
+  },
+  "ribbon.move": {
+    "message": "Mutare"
+  },
+  "ribbon.new": {
+    "message": "Nou"
+  },
+  "ribbon.options": {
+    "message": "Opțiuni"
+  },
+  "ribbon.reading": {
+    "message": "Citire"
+  },
+  "ribbon.respond": {
+    "message": "Răspuns"
+  },
+  "ribbon.send_receive": {
+    "message": "Trimitere / primire"
+  },
+  "ribbon.share": {
+    "message": "Partajare"
+  },
+  "ribbon.show": {
+    "message": "Afișați"
+  },
+  "ribbon.tags": {
+    "message": "Etichete"
+  },
+  "ribbon.zoom": {
+    "message": "Zoom"
+  },
+  "rules.account_read_failed": {
+    "message": "Regulile contului nu au putut fi citite: {reason}"
+  },
+  "rules.attachment": {
+    "message": "Are un atașament"
+  },
+  "rules.bad_forward": {
+    "message": "Redirecționarea necesită o adresă de e-mail."
+  },
+  "rules.cancel": {
+    "message": "Anulați"
+  },
+  "rules.close": {
+    "message": "Închideți"
+  },
+  "rules.delete": {
+    "message": "Ștergere"
+  },
+  "rules.delete.title": {
+    "message": "Ștergeți această regulă?"
+  },
+  "rules.dont_move": {
+    "message": "Nu muta"
+  },
+  "rules.edit": {
+    "message": "Editare regulă"
+  },
+  "rules.empty": {
+    "message": "Nicio regulă încă."
+  },
+  "rules.field.forward": {
+    "message": "Redirecționare către"
+  },
+  "rules.field.from": {
+    "message": "De la conține"
+  },
+  "rules.field.move_to": {
+    "message": "Mutare în"
+  },
+  "rules.field.name": {
+    "message": "Nume"
+  },
+  "rules.field.subject": {
+    "message": "Subiectul conține"
+  },
+  "rules.field.to": {
+    "message": "Către conține"
+  },
+  "rules.flag": {
+    "message": "Marcare cu semn"
+  },
+  "rules.forward.local": {
+    "message": "Redirecționarea necesită reguli păstrate pe server; regulile acestui cont rulează în aplicație."
+  },
+  "rules.heading.then": {
+    "message": "FACE ASTA"
+  },
+  "rules.heading.when": {
+    "message": "CÂND SOSEȘTE UN MESAJ NOU"
+  },
+  "rules.local": {
+    "message": "Acest server nu păstrează reguli, așa că Sirona Mail le rulează pe e-mailurile noi din Inbox cât timp este deschisă."
+  },
+  "rules.locked": {
+    "message": "Face mai mult decât se arată aici; modificați-o pe web."
+  },
+  "rules.main_closed": {
+    "message": "Fereastra principală este închisă."
+  },
+  "rules.mark_read": {
+    "message": "Marcare ca citit"
+  },
+  "rules.need_then": {
+    "message": "Spuneți ce să facă: mutare, marcare ca citit sau ștergere."
+  },
+  "rules.need_when": {
+    "message": "Spuneți ce e-mailuri: completați De la, Către sau Subiect."
+  },
+  "rules.new": {
+    "message": "Regulă nouă"
+  },
+  "rules.off": {
+    "message": "Dezactivată"
+  },
+  "rules.raise": {
+    "message": "Mutare în sus: este verificată înaintea celei de deasupra"
+  },
+  "rules.read_failed": {
+    "message": "Regulile nu au putut fi citite: {reason}"
+  },
+  "rules.reading": {
+    "message": "Se citesc regulile…"
+  },
+  "rules.run": {
+    "message": "Rulare acum pe Inbox"
+  },
+  "rules.sample": {
+    "message": "Conturile demonstrative nu păstrează reguli. Adăugați mai întâi contul dvs."
+  },
+  "rules.save": {
+    "message": "Salvați"
+  },
+  "rules.still_reading": {
+    "message": "Regulile acestui cont încă se citesc; încercați din nou într-un moment."
+  },
+  "rules.summary.attachment": {
+    "message": "are un atașament"
+  },
+  "rules.summary.delete": {
+    "message": "ștergere"
+  },
+  "rules.summary.every": {
+    "message": "Orice mesaj"
+  },
+  "rules.summary.flag": {
+    "message": "marcare cu semn"
+  },
+  "rules.summary.forward": {
+    "message": "redirecționare către {to}"
+  },
+  "rules.summary.from": {
+    "message": "De la conține „{text}”"
+  },
+  "rules.summary.mark_read": {
+    "message": "marcare ca citit"
+  },
+  "rules.summary.move_to": {
+    "message": "mutare în {folder}"
+  },
+  "rules.summary.subject": {
+    "message": "Subiectul conține „{text}”"
+  },
+  "rules.summary.to": {
+    "message": "Către conține „{text}”"
+  },
+  "rules.title": {
+    "message": "Reguli pentru {account}"
+  },
+  "settings.ai.hint": {
+    "message": "Dezactivat până când îl activați. Alegeți serviciul AI și lipiți cheia API din contul dvs. de acolo; apoi apar modelele lui. Textul ajunge doar la acel serviciu. Cu Ollama sau LM Studio pe acest computer, nimic nu îl părăsește."
+  },
+  "settings.ai.key": {
+    "message": "Cheie API"
+  },
+  "settings.ai.key_saved": {
+    "message": "Salvată; tastați pentru a o înlocui, goliți pentru a o elimina"
+  },
+  "settings.ai.model": {
+    "message": "Model"
+  },
+  "settings.ai.never": {
+    "message": "Nu se trimit niciodată: e-mailuri criptate, coduri de conectare, resetări de parolă și e-mailuri din E-mail nedorit. Se trimit cel mult 12.000 de caractere dintr-un e-mail."
+  },
+  "settings.ai.not_allowed": {
+    "message": "http:// simplu este permis doar pentru un server de pe acest computer; folosiți https://."
+  },
+  "settings.ai.on": {
+    "message": "Utilizare AI"
+  },
+  "settings.ai.review": {
+    "message": "Afișează ce trimite scrierea AI din editor înainte de trimitere"
+  },
+  "settings.ai.review_group": {
+    "message": "Înainte de trimitere"
+  },
+  "settings.ai.sent": {
+    "message": "Trimise în ultimele 30 de zile"
+  },
+  "settings.ai.sent_hint": {
+    "message": "Fiecare solicitare exact cum a fost trimisă, păstrată pe acest computer."
+  },
+  "settings.ai.server": {
+    "message": "Adresă"
+  },
+  "settings.ai.server_group": {
+    "message": "Server de model"
+  },
+  "settings.apply": {
+    "message": "Aplicați"
+  },
+  "settings.autostart": {
+    "message": "Pornire odată cu sistemul"
+  },
+  "settings.autostart.failed": {
+    "message": "Pornirea odată cu sistemul nu a putut fi setată: {reason}"
+  },
+  "settings.badge": {
+    "message": "Pictograma aplicației"
+  },
+  "settings.badge.show": {
+    "message": "Afișare număr de necitite pe pictograma din bara de activități"
+  },
+  "settings.blocked": {
+    "message": "Expeditori blocați"
+  },
+  "settings.blocked.list": {
+    "message": "Blocați"
+  },
+  "settings.cancel": {
+    "message": "Anulați"
+  },
+  "settings.command_bar.ribbon": {
+    "message": "Panglică"
+  },
+  "settings.command_bar.simplified": {
+    "message": "Panglică simplificată"
+  },
+  "settings.command_bar.toolbar": {
+    "message": "Bară de instrumente"
+  },
+  "settings.commands": {
+    "message": "Comenzi"
+  },
+  "settings.density": {
+    "message": "Densitate"
+  },
+  "settings.density.compact": {
+    "message": "Compactă"
+  },
+  "settings.density.normal": {
+    "message": "Normală"
+  },
+  "settings.density.roomy": {
+    "message": "Spațioasă"
+  },
+  "settings.directory": {
+    "message": "Directorul companiei (LDAP)"
+  },
+  "settings.directory.address": {
+    "message": "Server"
+  },
+  "settings.directory.base": {
+    "message": "Baza de căutare"
+  },
+  "settings.directory.hint": {
+    "message": "Persoanele găsite acolo sunt sugerate când scrieți o adresă."
+  },
+  "settings.directory.password": {
+    "message": "Parolă"
+  },
+  "settings.directory.user": {
+    "message": "Utilizator"
+  },
+  "settings.empty": {
+    "message": "Elemente șterse și E-mail nedorit"
+  },
+  "settings.empty.after": {
+    "message": "Ștergere e-mailuri din Elemente șterse și E-mail nedorit după"
+  },
+  "settings.empty.days": {
+    "message": "zile"
+  },
+  "settings.empty.hint": {
+    "message": "Socotite de când aplicația le-a văzut prima dată acolo, cât timp rulează."
+  },
+  "settings.first_day": {
+    "message": "Prima zi a săptămânii"
+  },
+  "settings.first_day.monday": {
+    "message": "Luni"
+  },
+  "settings.first_day.saturday": {
+    "message": "Sâmbătă"
+  },
+  "settings.first_day.sunday": {
+    "message": "Duminică"
+  },
+  "settings.forget": {
+    "message": "Uitare"
+  },
+  "settings.language": {
+    "message": "Limbă"
+  },
+  "settings.language.system": {
+    "message": "Conform sistemului"
+  },
+  "settings.mark_read": {
+    "message": "Marcare ca citit"
+  },
+  "settings.mark_read.after": {
+    "message": "Marcare ca citit după"
+  },
+  "settings.mark_read.seconds": {
+    "message": "secunde"
+  },
+  "settings.master": {
+    "message": "Parola principală"
+  },
+  "settings.master.change": {
+    "message": "Modificare…"
+  },
+  "settings.master.forget_here": {
+    "message": "Uitați pe acest computer"
+  },
+  "settings.master.forgotten": {
+    "message": "La următoarea pornire se va cere parola principală."
+  },
+  "settings.master.locked": {
+    "message": "Datele de conectare salvate sunt blocate. Introduceți parola principală pentru a le folosi pe acest computer."
+  },
+  "settings.master.none": {
+    "message": "Fără o parolă principală, datele de conectare salvate funcționează doar pe acest computer. După reinstalarea sistemului, vă conectați din nou la fiecare cont."
+  },
+  "settings.master.remove": {
+    "message": "Eliminare…"
+  },
+  "settings.master.set": {
+    "message": "Datele de conectare salvate sunt blocate cu parola dvs. principală. După restaurarea profilului, introduceți-o o singură dată pentru a continua."
+  },
+  "settings.master.set_button": {
+    "message": "Setați parola principală…"
+  },
+  "settings.master.unlock": {
+    "message": "Deblocați…"
+  },
+  "settings.menu_bar": {
+    "message": "Afișare bară de meniu"
+  },
+  "settings.ok": {
+    "message": "OK"
+  },
+  "settings.page.ai": {
+    "message": "Asistent AI"
+  },
+  "settings.page.appearance": {
+    "message": "Aspect"
+  },
+  "settings.page.calendar": {
+    "message": "Calendar"
+  },
+  "settings.page.mail": {
+    "message": "E-mail"
+  },
+  "settings.page.profile": {
+    "message": "Profil"
+  },
+  "settings.pictures": {
+    "message": "Imagini"
+  },
+  "settings.pictures.always": {
+    "message": "Afișare întotdeauna a imaginilor"
+  },
+  "settings.pictures.hint": {
+    "message": "Imaginile de pe internet îi pot spune expeditorului că ați deschis e-mailul."
+  },
+  "settings.pictures.trusted": {
+    "message": "Afișate întotdeauna de la"
+  },
+  "settings.profile.back_up": {
+    "message": "Faceți o copie de rezervă a profilului…"
+  },
+  "settings.profile.folder": {
+    "message": "Folderul profilului"
+  },
+  "settings.profile.move_hint": {
+    "message": "Pentru a vă muta pe un computer nou, restaurați acolo o copie de rezervă în folderul profilului."
+  },
+  "settings.templates": {
+    "message": "Șabloane"
+  },
+  "settings.templates.remove": {
+    "message": "Eliminați"
+  },
+  "settings.text_size": {
+    "message": "Dimensiunea textului"
+  },
+  "settings.text_size.larger": {
+    "message": "Mai mare"
+  },
+  "settings.text_size.largest": {
+    "message": "Cel mai mare"
+  },
+  "settings.text_size.normal": {
+    "message": "Normală"
+  },
+  "settings.text_size.smaller": {
+    "message": "Mai mic"
+  },
+  "settings.theme": {
+    "message": "Temă"
+  },
+  "settings.theme.dark": {
+    "message": "Întunecat"
+  },
+  "settings.theme.light": {
+    "message": "Luminos"
+  },
+  "settings.theme.system": {
+    "message": "Sistem"
+  },
+  "settings.title": {
+    "message": "Setări"
+  },
+  "settings.tray.show": {
+    "message": "Afișare pictogramă în zona de sistem"
+  },
+  "settings.undo_send": {
+    "message": "Anulare trimitere"
+  },
+  "settings.undo_send.off": {
+    "message": "Dezactivată"
+  },
+  "settings.undo_send.seconds": {
+    "message": "{seconds} s"
+  },
+  "settings.updates": {
+    "message": "Actualizări"
+  },
+  "settings.updates.check": {
+    "message": "Anunță-mă când apare o versiune nouă"
+  },
+  "settings.work_hours": {
+    "message": "Program de lucru"
+  },
+  "settings.zone": {
+    "message": "Al doilea fus orar"
+  },
+  "settings.zone.find": {
+    "message": "Găsiți un oraș"
+  },
+  "settings.zone.none": {
+    "message": "Niciuna"
+  },
+  "share.choose": {
+    "message": "Alegeți conturile de transmis."
+  },
+  "share.code_apart": {
+    "message": "Dați codul separat de text, de ex. spuneți-l; textul singur nu deschide nimic."
+  },
+  "share.copy": {
+    "message": "Copiați textul"
+  },
+  "share.how": {
+    "message": "Pe celălalt dispozitiv: Conturi › De pe alt dispozitiv, apoi acest cod."
+  },
+  "share.make": {
+    "message": "Creare cod"
+  },
+  "share.making": {
+    "message": "Se creează…"
+  },
+  "share.no_oauth": {
+    "message": "Conectările Google și Microsoft nu sunt transmise: celălalt dispozitiv se conectează singur."
+  },
+  "share.no_qr": {
+    "message": "Prea lung pentru un cod QR; transmiteți textul sau fișierul."
+  },
+  "share.not_saved": {
+    "message": "Nesalvat: {reason}"
+  },
+  "share.passwords": {
+    "message": "Cu parolele lor"
+  },
+  "share.receive.about": {
+    "message": "Lipiți textul partajat de pe celălalt dispozitiv sau deschideți fișierul lui."
+  },
+  "share.receive.add": {
+    "message": "Adăugați conturile"
+  },
+  "share.receive.added": {
+    "message": "{count, plural, =0 {Toate aceste conturi există deja aici.} one {# cont a fost adăugat.} few {# conturi au fost adăugate.} other {# de conturi au fost adăugate.}}"
+  },
+  "share.receive.code": {
+    "message": "Cod"
+  },
+  "share.receive.not_added": {
+    "message": "{address} nu a fost adăugată: {reason}"
+  },
+  "share.receive.open": {
+    "message": "Deschideți un fișier…"
+  },
+  "share.receive.opening": {
+    "message": "Se deschide…"
+  },
+  "share.receive.title": {
+    "message": "Adăugare de pe alt dispozitiv"
+  },
+  "share.receive.unreadable": {
+    "message": "Fișierul nu a putut fi citit: {reason}"
+  },
+  "share.save": {
+    "message": "Salvare într-un fișier…"
+  },
+  "share.saved": {
+    "message": "Salvat ca {path}."
+  },
+  "share.title": {
+    "message": "Partajare conturi"
+  },
+  "shared.add": {
+    "message": "Adăugați"
+  },
+  "shared.address": {
+    "message": "Adresă"
+  },
+  "shared.asking": {
+    "message": "Se întreabă serverul…"
+  },
+  "shared.bad_address": {
+    "message": "Tastați o singură adresă de e-mail."
+  },
+  "shared.exists": {
+    "message": "Această adresă este deja deschisă aici."
+  },
+  "shared.intro.address": {
+    "message": "Tastați adresa unei cutii poștale pe care {owner} o poate deschide, de ex. cutia partajată a unei echipe. Se conectează ca {owner}."
+  },
+  "shared.intro.listed": {
+    "message": "Cutii poștale partajate de alții cu acest cont pe serverul lui. Alegeți una:"
+  },
+  "shared.list_failed": {
+    "message": "Cutiile poștale partajate nu au putut fi listate: {reason}"
+  },
+  "shared.name": {
+    "message": "Nume"
+  },
+  "shared.none": {
+    "message": "Serverul nu listează nicio cutie poștală partajată cu acest cont."
+  },
+  "shared.note": {
+    "message": "E-mailurile trimise din ea pleacă de la această adresă; serverul trebuie să permită contului să trimită în numele ei."
+  },
+  "shared.pick_one": {
+    "message": "Alegeți o cutie poștală din listă."
+  },
+  "shared.title": {
+    "message": "Adăugare cutie poștală partajată"
+  },
+  "shared.unoffered": {
+    "message": "Acest cont nu poate deschide cutii poștale partajate: Gmail și POP3 nu au așa ceva."
+  },
+  "snooze.button": {
+    "message": "Amânare"
+  },
+  "snooze.done": {
+    "message": "Amânat până {when}."
+  },
+  "snooze.folder_failed": {
+    "message": "Folderul {folder} nu a putut fi creat."
+  },
+  "snooze.later_today": {
+    "message": "Mai târziu astăzi"
+  },
+  "snooze.next_week": {
+    "message": "Săptămâna viitoare"
+  },
+  "snooze.pick": {
+    "message": "Alegeți data și ora…"
+  },
+  "snooze.pick.action": {
+    "message": "Amânare"
+  },
+  "snooze.pick.title": {
+    "message": "Amânare până la"
+  },
+  "snooze.save_failed": {
+    "message": "Amânările nu au fost salvate: {reason}"
+  },
+  "snooze.this_weekend": {
+    "message": "Weekendul acesta"
+  },
+  "snooze.tomorrow": {
+    "message": "Mâine"
+  },
+  "snooze.when": {
+    "message": "%a %-d %b, %H:%M"
+  },
+  "tasks.cancel": {
+    "message": "Anulați"
+  },
+  "tasks.change_failed": {
+    "message": "Activitatea nu a fost modificată: {reason}"
+  },
+  "tasks.completed": {
+    "message": "Finalizate ({count})"
+  },
+  "tasks.delete": {
+    "message": "Ștergere"
+  },
+  "tasks.dialog.edit": {
+    "message": "Editare activitate"
+  },
+  "tasks.due": {
+    "message": "Scadentă {due}"
+  },
+  "tasks.edit": {
+    "message": "Editare"
+  },
+  "tasks.empty": {
+    "message": "Nicio activitate în această listă."
+  },
+  "tasks.field.due": {
+    "message": "Scadență"
+  },
+  "tasks.field.notes": {
+    "message": "Note"
+  },
+  "tasks.field.title": {
+    "message": "Titlu"
+  },
+  "tasks.loading": {
+    "message": "Se încarcă…"
+  },
+  "tasks.no_due": {
+    "message": "Fără zi scadentă"
+  },
+  "tasks.no_lists": {
+    "message": "Acest cont nu are liste de activități."
+  },
+  "tasks.no_results": {
+    "message": "Nicio activitate potrivită."
+  },
+  "tasks.save": {
+    "message": "Salvați"
+  },
+  "tasks.title": {
+    "message": "Activități"
+  },
+  "templates.no_subject": {
+    "message": "(Fără subiect)"
+  },
+  "time.at": {
+    "message": "La"
+  },
+  "time.cancel": {
+    "message": "Anulați"
+  },
+  "time.in_past": {
+    "message": "Alegeți o oră din viitor."
+  },
+  "toolbar.archive": {
+    "message": "Arhivare"
+  },
+  "toolbar.back": {
+    "message": "Înapoi"
+  },
+  "toolbar.delete": {
+    "message": "Ștergere"
+  },
+  "toolbar.export_contacts": {
+    "message": "Export…"
+  },
+  "toolbar.export_contacts.tip": {
+    "message": "Salvați pe toți într-un fișier .vcf"
+  },
+  "toolbar.flag": {
+    "message": "Semn de urmărire"
+  },
+  "toolbar.forward": {
+    "message": "Înainte"
+  },
+  "toolbar.forward_mail": {
+    "message": "Redirecționare"
+  },
+  "toolbar.icon_size": {
+    "message": "Dimensiune pictograme"
+  },
+  "toolbar.icon_size.default": {
+    "message": "Implicit"
+  },
+  "toolbar.icon_size.huge": {
+    "message": "Uriașe (48×48)"
+  },
+  "toolbar.icon_size.large": {
+    "message": "Mari (32×32)"
+  },
+  "toolbar.icon_size.medium": {
+    "message": "Medii (22×22)"
+  },
+  "toolbar.icon_size.small": {
+    "message": "Mici (16×16)"
+  },
+  "toolbar.import_contacts": {
+    "message": "Import…"
+  },
+  "toolbar.import_contacts.tip": {
+    "message": "Adăugați persoanele dintr-un fișier .vcf"
+  },
+  "toolbar.label": {
+    "message": "Etichetă"
+  },
+  "toolbar.label.remove": {
+    "message": "Eliminare „{name}”"
+  },
+  "toolbar.light_mail": {
+    "message": "E-mail deschis"
+  },
+  "toolbar.light_mail.off": {
+    "message": "Afișare e-mail în modul întunecat"
+  },
+  "toolbar.light_mail.on": {
+    "message": "Afișare e-mail în modul luminos"
+  },
+  "toolbar.move": {
+    "message": "Mutare"
+  },
+  "toolbar.new_contact": {
+    "message": "Persoană de contact nouă"
+  },
+  "toolbar.new_event": {
+    "message": "Eveniment nou"
+  },
+  "toolbar.new_group": {
+    "message": "Grup nou"
+  },
+  "toolbar.new_mail": {
+    "message": "E-mail nou"
+  },
+  "toolbar.new_note": {
+    "message": "Notă nouă"
+  },
+  "toolbar.new_task": {
+    "message": "Activitate nouă"
+  },
+  "toolbar.not_junk": {
+    "message": "Nu este nedorit"
+  },
+  "toolbar.read_unread": {
+    "message": "Citit / necitit"
+  },
+  "toolbar.reply": {
+    "message": "Răspundere"
+  },
+  "toolbar.reply_all": {
+    "message": "Răspundere la toți"
+  },
+  "toolbar.report_junk": {
+    "message": "Raportare"
+  },
+  "toolbar.side_pane": {
+    "message": "Afișare sau ascundere panou lateral"
+  },
+  "toolbar.style.icons": {
+    "message": "Doar pictograme"
+  },
+  "toolbar.style.icons_text": {
+    "message": "Pictograme și text"
+  },
+  "toolbar.style.text": {
+    "message": "Doar text"
+  },
+  "toolbar.style.text_under": {
+    "message": "Text sub pictograme"
+  },
+  "toolbar.tasks": {
+    "message": "Activități"
+  },
+  "toolbar.text_position": {
+    "message": "Poziția textului"
+  },
+  "toolbar.today": {
+    "message": "Astăzi"
+  },
+  "tray.new_mail": {
+    "message": "E-mail nou"
+  },
+  "tray.no_unread": {
+    "message": "Niciun e-mail necitit"
+  },
+  "tray.open": {
+    "message": "Deschidere Sirona Mail"
+  },
+  "tray.quit": {
+    "message": "Ieșiți"
+  },
+  "tray.unread": {
+    "message": "{count} necitite"
+  },
+  "unsubscribe.button": {
+    "message": "Dezabonare"
+  },
+  "unsubscribe.done": {
+    "message": "V-ați dezabonat. Listei îi pot trebui câteva zile."
+  },
+  "unsubscribe.failed": {
+    "message": "Dezabonarea nu a reușit: {reason}"
+  },
+  "unsubscribe.list": {
+    "message": "Acest e-mail provine dintr-o listă de corespondență."
+  },
+  "unsubscribe.text": {
+    "message": "Lista este anunțată imediat; nu se deschide nicio pagină."
+  },
+  "unsubscribe.title": {
+    "message": "Vă dezabonați de la {sender}?"
+  },
+  "viewer.status.attachments": {
+    "message": "{count, plural, one {# atașament} few {# atașamente} other {# de atașamente}}"
+  },
+  "viewer.status.fitted": {
+    "message": "Micșorat pentru a încăpea ({percent}%)"
+  },
+  "viewer.status.html": {
+    "message": "HTML"
+  },
+  "viewer.status.pictures_blocked": {
+    "message": "Imagini la distanță blocate"
+  },
+  "viewer.status.pictures_shown": {
+    "message": "Imagini la distanță afișate"
+  },
+  "viewer.status.plain": {
+    "message": "Text simplu"
+  },
+  "viewer.zoom.in": {
+    "message": "Mărire"
+  },
+  "viewer.zoom.out": {
+    "message": "Micșorare"
+  },
+  "viewer.zoom.reset": {
+    "message": "Înapoi la 100%"
+  },
+  "common.close": {
+    "message": "Închideți"
+  },
+  "common.more": {
+    "message": "Mai multe acțiuni"
+  },
+  "calendar.month.previous": {
+    "message": "Luna anterioară"
+  },
+  "calendar.month.next": {
+    "message": "Luna următoare"
+  },
+  "settings.ai.key_paste": {
+    "message": "Lipiți cheia de pe site-ul serviciului"
+  },
+  "settings.ai.model_choose": {
+    "message": "Alegeți un model"
+  },
+  "settings.ai.model_find": {
+    "message": "Găsiți un model"
+  },
+  "settings.ai.model_hint": {
+    "message": "Numele modelului"
+  },
+  "settings.ai.other": {
+    "message": "Alt server…"
+  },
+  "settings.ai.service": {
+    "message": "Serviciu"
+  },
+  "settings.ai.models_failed": {
+    "message": "Serviciul nu a oferit o listă de modele: {reason}"
+  },
+  "ai.translate.asking": {
+    "message": "Se traduce în {to}…"
+  },
+  "ai.translate.done": {
+    "message": "Tradus: {from} → {to}"
+  },
+  "ai.translate.into": {
+    "message": "Traducere în {to}"
+  },
+  "ai.translate.language": {
+    "message": "Traducere în"
+  },
+  "ai.translate.original": {
+    "message": "Afișare original"
+  },
+  "ai.translate.check": {
+    "message": "Tradus de {model}, care poate greși; verificați ce este important."
+  },
+  "ai.translate.nothing": {
+    "message": "Acest e-mail nu are text de tradus."
+  },
+  "mail.group.this_week": {
+    "message": "Săptămâna aceasta"
+  },
+  "mail.group.this_month": {
+    "message": "Luna aceasta"
+  },
+  "mail.group.last_month": {
+    "message": "Luna trecută"
+  },
+  "settings.ai.sent_open": {
+    "message": "{count, plural, =0 {Nimic trimis} one {Afișare # solicitare…} few {Afișare # solicitări…} other {Afișare # de solicitări…}}"
+  },
+  "attachments.download": {
+    "message": "Descărcați"
+  },
+  "attachments.print": {
+    "message": "Imprimare"
+  },
+  "ribbon.reading_pane.right": {
+    "message": "Afișare în dreapta"
+  },
+  "ribbon.reading_pane.bottom": {
+    "message": "Afișare în partea de jos"
+  },
+  "ribbon.reading_pane.off": {
+    "message": "Ecran complet"
+  },
+  "ribbon.reading_pane.popout": {
+    "message": "Doar fereastră separată"
+  },
+  "ribbon.density.roomy": {
+    "message": "Spațioasă"
+  },
+  "ribbon.density.cozy": {
+    "message": "Confortabilă"
+  },
+  "ribbon.density.compact": {
+    "message": "Compactă"
+  },
+  "ribbon.view_settings": {
+    "message": "Setări vizualizare"
+  },
+  "ribbon.conversations": {
+    "message": "Conversații"
+  },
+  "ribbon.message_preview": {
+    "message": "Previzualizare mesaj"
+  },
+  "ribbon.ribbon": {
+    "message": "Panglică"
+  },
+  "ribbon.folder_pane": {
+    "message": "Panou foldere"
+  },
+  "ribbon.reading_pane": {
+    "message": "Panou de citire"
+  },
+  "ribbon.density": {
+    "message": "Densitate"
+  },
+  "ribbon.settings": {
+    "message": "Setări"
+  },
+  "ribbon.messages": {
+    "message": "Mesaje"
+  },
+  "ribbon.layout": {
+    "message": "Dispunere"
+  },
+  "mail.column.from": {
+    "message": "De la"
+  },
+  "mail.column.subject": {
+    "message": "Subiect"
+  },
+  "mail.column.received": {
+    "message": "Primit"
+  },
+  "reading.close": {
+    "message": "Închideți"
+  },
+  "reading.previous": {
+    "message": "E-mailul anterior"
+  },
+  "reading.next": {
+    "message": "E-mailul următor"
+  },
+  "toolbar.block": {
+    "message": "Blocare"
+  },
+  "toolbar.meeting": {
+    "message": "Întâlnire"
+  },
+  "toolbar.meeting.tip": {
+    "message": "Răspundeți cu o întâlnire: toți din acest e-mail sunt invitați"
+  },
+  "toolbar.categorize": {
+    "message": "Clasificare în categorii"
+  },
+  "toolbar.print": {
+    "message": "Imprimare"
+  },
+  "ribbon.print": {
+    "message": "Imprimare"
+  },
+  "calendar.span.days": {
+    "message": "{count} zile"
+  },
+  "calendar.span.day_count": {
+    "message": "{count, plural, one {# zi} few {# zile} other {# de zile}}"
+  },
+  "ribbon.time_scale": {
+    "message": "Scară de timp"
+  },
+  "ribbon.time_scale.minutes": {
+    "message": "{minutes} minute"
+  },
+  "ribbon.calendar_settings": {
+    "message": "Setări calendar"
+  },
+  "settings.time_scale": {
+    "message": "Scară de timp"
+  },
+  "settings.week_numbers": {
+    "message": "Afișare numere săptămâni"
+  },
+  "contacts.favourites": {
+    "message": "Favorite"
+  },
+  "toolbar.email_contact": {
+    "message": "E-mail"
+  },
+  "toolbar.share_vcard": {
+    "message": "Partajare ca vCard"
+  },
+  "toolbar.favourite": {
+    "message": "Favorit"
+  },
+  "ribbon.name_order": {
+    "message": "Afișare nume"
+  },
+  "ribbon.name_order.first": {
+    "message": "Prenumele primul"
+  },
+  "ribbon.name_order.last": {
+    "message": "Numele de familie primul"
+  }
+}

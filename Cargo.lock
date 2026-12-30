@@ -7970,6 +7970,7 @@ dependencies = [
  "icu_plurals",
  "icu_provider",
  "mail-parser",
+ "pure-rust-locales",
  "regex",
  "serde",
  "serde_json",

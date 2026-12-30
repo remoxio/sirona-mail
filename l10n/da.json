@@ -1,0 +1,3644 @@
+{
+  "about.close": {
+    "message": "Luk"
+  },
+  "about.libraries": {
+    "message": "Biblioteker"
+  },
+  "about.licence.lead": {
+    "message": "Fri software under licensen"
+  },
+  "about.made_with": {
+    "message": "Lavet med"
+  },
+  "about.part.async_imap": {
+    "message": "Kommunikerer med IMAP-servere."
+  },
+  "about.part.blitz": {
+    "message": "Viser HTML-mails."
+  },
+  "about.part.calcard": {
+    "message": "Læser og skriver kalendere og kontaktkort."
+  },
+  "about.part.chrono": {
+    "message": "Datoer og tidszoner."
+  },
+  "about.part.gpui": {
+    "message": "Tegner vinduerne."
+  },
+  "about.part.gpui_kit": {
+    "message": "Knapper, lister, menuer og dialogbokse."
+  },
+  "about.part.hickory": {
+    "message": "Finder en adresses mailservere."
+  },
+  "about.part.keyring": {
+    "message": "Opbevarer adgangskoder i systemets nøglering."
+  },
+  "about.part.lettre": {
+    "message": "Sender mail via SMTP."
+  },
+  "about.part.lucide": {
+    "message": "Ikonerne."
+  },
+  "about.part.mail_parser": {
+    "message": "Læser og skriver meddelelser."
+  },
+  "about.part.reqwest": {
+    "message": "Kommunikerer med Microsoft Graph, Gmail og webkalendere."
+  },
+  "about.part.roxmltree": {
+    "message": "Læser CalDAV- og CardDAV-svar."
+  },
+  "about.part.rusqlite": {
+    "message": "Gemmer mail til offlinelæsning."
+  },
+  "about.part.rustcrypto": {
+    "message": "Låser profilen med en hovedadgangskode."
+  },
+  "about.part.rustls": {
+    "message": "Krypterer alle forbindelser."
+  },
+  "about.part.serde": {
+    "message": "Læser og skriver indstillinger."
+  },
+  "about.part.simple_icons": {
+    "message": "Apple-logoet på kontolisten."
+  },
+  "about.part.spellbook": {
+    "message": "Kontrollerer stavningen med Hunspell-ordbøger."
+  },
+  "about.part.tokio": {
+    "message": "Udfører netværksarbejdet."
+  },
+  "about.part.vello": {
+    "message": "Tegner HTML-mails og opsætter teksten."
+  },
+  "about.part.zbus": {
+    "message": "Kommunikerer med Linux-skrivebordet."
+  },
+  "about.shipped": {
+    "message": "Følger med"
+  },
+  "about.tagline": {
+    "message": "Mail, kalender og kontakter til dine konti på dit skrivebord."
+  },
+  "about.title": {
+    "message": "Om {name}"
+  },
+  "about.trademarks": {
+    "message": "Google og Gmail er varemærker tilhørende Google LLC. Microsoft og Outlook er varemærker tilhørende Microsoft-koncernen. Apple og iCloud er varemærker tilhørende Apple Inc., registreret i USA og andre lande. Yahoo, AOL og Fastmail er varemærker tilhørende deres ejere. Deres navne og logoer viser kun, hvilken tjeneste en konto er hos; Sirona Mail er hverken tilknyttet eller godkendt af dem."
+  },
+  "about.trademarks.title": {
+    "message": "Varemærker"
+  },
+  "about.version": {
+    "message": "Version {version}"
+  },
+  "account.add.title": {
+    "message": "Tilføj en ny konto"
+  },
+  "account.button.back": {
+    "message": "Tilbage"
+  },
+  "account.button.cancel": {
+    "message": "Annuller"
+  },
+  "account.button.finish": {
+    "message": "Udfør"
+  },
+  "account.button.next": {
+    "message": "Næste"
+  },
+  "account.button.save": {
+    "message": "Gem"
+  },
+  "account.check.checking": {
+    "message": "Kontrollerer serverne…"
+  },
+  "account.check.failed": {
+    "message": "{reason} Ret det, eller vælg Gem igen for at beholde det, som det er."
+  },
+  "account.edit.title": {
+    "message": "Rediger konto"
+  },
+  "account.field.address": {
+    "message": "Mailadresse"
+  },
+  "account.field.aliases": {
+    "message": "Andre adresser"
+  },
+  "account.field.aliases.placeholder": {
+    "message": "Flere adresser at sende fra, hvis der er nogen"
+  },
+  "account.field.apple": {
+    "message": "Apple-konto"
+  },
+  "account.field.apple.placeholder": {
+    "message": "Den mailadresse, du logger på Apple med"
+  },
+  "account.field.caldav.placeholder": {
+    "message": "CalDAV-serveren: https://…"
+  },
+  "account.field.carddav.placeholder": {
+    "message": "CardDAV-serveren: https://…"
+  },
+  "account.field.client_id": {
+    "message": "Klient-id"
+  },
+  "account.field.client_secret": {
+    "message": "Klienthemmelighed"
+  },
+  "account.field.colour": {
+    "message": "Farve"
+  },
+  "account.field.ews": {
+    "message": "Exchange-server"
+  },
+  "account.field.icon": {
+    "message": "Ikon"
+  },
+  "account.field.imap": {
+    "message": "IMAP-server"
+  },
+  "account.field.incoming": {
+    "message": "Mail via"
+  },
+  "account.field.jmap": {
+    "message": "JMAP-server"
+  },
+  "account.field.name": {
+    "message": "Kontonavn"
+  },
+  "account.field.name.placeholder": {
+    "message": "Adressens domæne"
+  },
+  "account.field.password": {
+    "message": "Adgangskode"
+  },
+  "account.field.password.new": {
+    "message": "Ny adgangskode"
+  },
+  "account.field.password.unchanged": {
+    "message": "Uændret"
+  },
+  "account.field.pop3": {
+    "message": "POP3-server"
+  },
+  "account.field.sender": {
+    "message": "Dit navn"
+  },
+  "account.field.sender.placeholder": {
+    "message": "Dit navn"
+  },
+  "account.field.signature": {
+    "message": "Signatur"
+  },
+  "account.field.smtp": {
+    "message": "SMTP-server"
+  },
+  "account.field.username": {
+    "message": "Brugernavn"
+  },
+  "account.field.username.placeholder": {
+    "message": "Mailadressen"
+  },
+  "account.finish.note": {
+    "message": "Udfør åbner kontoen. Først hentes mapperne og de nyeste mails, derefter kalendere og kontakter."
+  },
+  "account.finish.note.google": {
+    "message": "Udfør åbner browseren, så du kan logge på Google, og derefter kontoen. Først hentes mapperne og de nyeste mails, derefter kalendere og kontakter."
+  },
+  "account.finish.note.microsoft": {
+    "message": "Udfør åbner browseren, så du kan logge på Microsoft, og derefter kontoen. Først hentes mapperne og de nyeste mails, derefter kalendere og kontakter."
+  },
+  "account.hint.apple": {
+    "message": "Til kalendere og kontakter, når den er en anden end iCloud Mail-adressen."
+  },
+  "account.hint.ews": {
+    "message": "Dens adresse, f.eks. mail.example.com; /EWS/Exchange.asmx tilføjes. Exchange og grommunio leverer også kalender og kontakter."
+  },
+  "account.hint.ews_username": {
+    "message": "Ofte DOMAIN\\name eller den fulde adresse; tomt betyder adressen."
+  },
+  "account.hint.google": {
+    "message": "Din Google-apps, som README › Google sign-in beskriver. Du logger på i browseren."
+  },
+  "account.hint.jmap": {
+    "message": "Dens adresse, f.eks. api.fastmail.com; sessionen slås op der."
+  },
+  "account.hint.microsoft": {
+    "message": "Din Microsoft Entra-apps. Du logger på i browseren."
+  },
+  "account.hint.pop3": {
+    "message": "Kun indbakken, som bliver på serveren; læst-markeringer bliver på denne computer."
+  },
+  "account.hint.token": {
+    "message": "Lad feltet være tomt, når adgangskoden er et API-token."
+  },
+  "account.icon.address_first": {
+    "message": "Indtast adressen først; domænets websted leverer ikonet."
+  },
+  "account.icon.looking": {
+    "message": "Søger efter ikonet for {domain}…"
+  },
+  "account.icon.none": {
+    "message": "{domain} har intet ikon, som appen kan bruge."
+  },
+  "account.icon.not_picture": {
+    "message": "Filen er ikke et billede, som appen kan læse."
+  },
+  "account.icon.photo": {
+    "message": "Kontobillede"
+  },
+  "account.icon.photo.looking": {
+    "message": "Henter kontobilledet…"
+  },
+  "account.icon.photo.none": {
+    "message": "Der kom intet billede. En Google-konto, der blev logget på før denne version, skal logge på igen for at tillade det."
+  },
+  "account.icon.photo.tooltip": {
+    "message": "Billedet på den konto, du logger på med"
+  },
+  "account.icon.picture": {
+    "message": "Billede…"
+  },
+  "account.icon.site": {
+    "message": "Webstedsikon"
+  },
+  "account.icon.site.tooltip": {
+    "message": "Ikonet for webstedet på adressens domæne"
+  },
+  "account.icon.use": {
+    "message": "Brug"
+  },
+  "account.lookup.exchange": {
+    "message": "{domain} bruger Exchange ({source}): adressen og dit logonnavn er udfyldt."
+  },
+  "account.lookup.found": {
+    "message": "Fundet i {source}. Kontrollér dem, og vælg Næste."
+  },
+  "account.lookup.google": {
+    "message": "Mailen for {domain} ligger hos Google ({source}), så der logges på med Google."
+  },
+  "account.lookup.looking": {
+    "message": "Slår serverne for {domain} op…"
+  },
+  "account.lookup.microsoft": {
+    "message": "Mailen for {domain} ligger hos Microsoft ({source}), så der logges på med Microsoft."
+  },
+  "account.lookup.none": {
+    "message": "Der blev ikke fundet indstillinger for {domain}. Indtast serverne."
+  },
+  "account.manager.about": {
+    "message": "Slå hver kontos moduler til eller fra. Fanelinjen viser kontiene i denne rækkefølge."
+  },
+  "account.manager.add": {
+    "message": "Tilføj konto…"
+  },
+  "account.manager.add_shared": {
+    "message": "Tilføj delt postkasse…"
+  },
+  "account.manager.auto_reply": {
+    "message": "Automatiske svar…"
+  },
+  "account.manager.close": {
+    "message": "Luk"
+  },
+  "account.manager.column.account": {
+    "message": "Konto"
+  },
+  "account.manager.column.status": {
+    "message": "Status"
+  },
+  "account.manager.edit": {
+    "message": "Rediger…"
+  },
+  "account.manager.move_down": {
+    "message": "Flyt ned"
+  },
+  "account.manager.move_up": {
+    "message": "Flyt op"
+  },
+  "account.manager.receive": {
+    "message": "Fra en anden enhed…"
+  },
+  "account.manager.remove": {
+    "message": "Fjern…"
+  },
+  "account.manager.rules": {
+    "message": "Regler…"
+  },
+  "account.manager.samples": {
+    "message": "Der vises eksempelkonti, indtil du tilføjer dine egne."
+  },
+  "account.manager.share": {
+    "message": "Del…"
+  },
+  "account.manager.title": {
+    "message": "Konti"
+  },
+  "account.password.aol": {
+    "message": "En appadgangskode: AOL's Account security › Generate app password."
+  },
+  "account.password.fastmail": {
+    "message": "En appadgangskode: Fastmails Settings › Privacy & Security › App passwords."
+  },
+  "account.password.icloud": {
+    "message": "En appspecifik adgangskode: account.apple.com › Sign-In and Security."
+  },
+  "account.password.yahoo": {
+    "message": "En appadgangskode: Yahoos Account security › Generate app password."
+  },
+  "account.problem.address": {
+    "message": "Indtast kontoens mailadresse."
+  },
+  "account.problem.aliases": {
+    "message": "Andre adresser: {reason}"
+  },
+  "account.problem.caldav": {
+    "message": "Indtast kalenderserverens adresse, eller lad Kalender være slået fra."
+  },
+  "account.problem.carddav": {
+    "message": "Indtast kontaktserverens adresse, eller lad Kontakter være slået fra."
+  },
+  "account.problem.ews_server": {
+    "message": "Indtast Exchange-serverens adresse."
+  },
+  "account.problem.google_app": {
+    "message": "Google-logon kræver din apps klient-id og hemmelighed (README › Google sign-in)."
+  },
+  "account.problem.imap_server": {
+    "message": "Indtast IMAP-serveren."
+  },
+  "account.problem.jmap_server": {
+    "message": "Indtast JMAP-sessionsadressen."
+  },
+  "account.problem.locked": {
+    "message": "Gemte logonoplysninger er låst. Lås dem først op i Indstillinger › Profil."
+  },
+  "account.problem.microsoft_app": {
+    "message": "Microsoft-logon kræver din apps klient-id."
+  },
+  "account.problem.no_service": {
+    "message": "Slå mindst én af dem til."
+  },
+  "account.problem.password": {
+    "message": "Indtast adgangskoden."
+  },
+  "account.problem.password_not_saved": {
+    "message": "Adgangskoden kunne ikke gemmes i profilen."
+  },
+  "account.problem.pop3_server": {
+    "message": "Indtast POP3-serveren."
+  },
+  "account.problem.port": {
+    "message": "{text} er ikke et portnummer."
+  },
+  "account.problem.sending_remove": {
+    "message": "Der sendes en meddelelse. Fjern kontoen, når den er sendt."
+  },
+  "account.problem.sending_save": {
+    "message": "Der sendes en meddelelse. Gem igen, når den er sendt."
+  },
+  "account.problem.window_closed": {
+    "message": "Hovedvinduet er lukket."
+  },
+  "account.provider.fastmail.about": {
+    "message": "Fastmail-mail, -kalendere og -kontakter"
+  },
+  "account.provider.google.about": {
+    "message": "Gmail eller Google Workspace"
+  },
+  "account.provider.icloud.about": {
+    "message": "iCloud Mail, Kalender og Kontakter"
+  },
+  "account.provider.microsoft.about": {
+    "message": "Outlook.com, Microsoft 365 (arbejde eller skole)"
+  },
+  "account.provider.other": {
+    "message": "Anden mailkonto"
+  },
+  "account.provider.other.about": {
+    "message": "Enhver udbyder; serverne slås op"
+  },
+  "account.provider.yahoo.about": {
+    "message": "Yahoo Mail og Kalender"
+  },
+  "account.remove.confirm": {
+    "message": "Fjern"
+  },
+  "account.remove.text": {
+    "message": "{address} fjernes fra Sirona Mail sammen med de gemte logonoplysninger og de mails, kalendere og kontakter, der er gemt på denne computer. De bliver på serveren."
+  },
+  "account.remove.title": {
+    "message": "Vil du fjerne {name}?"
+  },
+  "account.service.calendar.about": {
+    "message": "Kontoens kalenderbegivenheder i modulet Kalender."
+  },
+  "account.service.contacts.about": {
+    "message": "Kontoens adressekartoteker i modulet Kontakter."
+  },
+  "account.service.mail.about": {
+    "message": "Kontoens mapper og meddelelser i modulet Mail."
+  },
+  "account.service.no_server": {
+    "message": "Der er ikke angivet nogen server til den. Tilføj en med Rediger…."
+  },
+  "account.service.not_offered": {
+    "message": "Udbyderen tilbyder den ikke til andre apps."
+  },
+  "account.service.notes.about": {
+    "message": "Kontoens noter i modulet Noter (Exchange og grommunio)."
+  },
+  "account.service.tasks.about": {
+    "message": "Kontoens opgavelister i modulet Opgaver."
+  },
+  "account.service.unoffered": {
+    "message": "Serveren tilbyder ikke dette til kontoen, så det blev slået fra. Rediger og gem kontoen for at spørge igen."
+  },
+  "account.status.connected": {
+    "message": "Forbundet"
+  },
+  "account.status.connecting": {
+    "message": "Opretter forbindelse…"
+  },
+  "account.status.failed": {
+    "message": "Mislykkedes"
+  },
+  "account.status.not_opened": {
+    "message": "Ikke åbnet endnu"
+  },
+  "account.status.off": {
+    "message": "Fra"
+  },
+  "account.status.sign_in": {
+    "message": "Logon påkrævet"
+  },
+  "account.status.signing_in": {
+    "message": "Logger på…"
+  },
+  "account.step.connect.about": {
+    "message": "Log på, og angiv, hvor mailen er."
+  },
+  "account.step.connect.title": {
+    "message": "Opret forbindelse"
+  },
+  "account.step.finish.about": {
+    "message": "Navngiv kontoen, og vælg, hvordan den skal vises."
+  },
+  "account.step.finish.title": {
+    "message": "Udfør"
+  },
+  "account.step.provider.about": {
+    "message": "Vælg din mailudbyder for at fortsætte."
+  },
+  "account.step.provider.title": {
+    "message": "Udbyder"
+  },
+  "account.step.services.about": {
+    "message": "Vælg, hvad kontoen skal indeholde."
+  },
+  "account.step.services.title": {
+    "message": "Tjenester"
+  },
+  "ai.asking": {
+    "message": "Spørger {model}…"
+  },
+  "ai.copy": {
+    "message": "Kopiér"
+  },
+  "ai.failed": {
+    "message": "Modelserveren svarede: {reason}"
+  },
+  "ai.held.encrypted": {
+    "message": "Krypteret mail sendes aldrig til modellen."
+  },
+  "ai.held.junk": {
+    "message": "Mail i uønsket mail sendes aldrig til modellen."
+  },
+  "ai.held.secret": {
+    "message": "Logonkoder og nulstilling af adgangskoder sendes aldrig til modellen."
+  },
+  "ai.not_allowed": {
+    "message": "Almindelig http:// er kun tilladt for en server på denne computer."
+  },
+  "ai.review.more": {
+    "message": "{count, plural, one {# tegn mere, vist i Indstillinger › AI efter afsendelse} other {# tegn mere, vist i Indstillinger › AI efter afsendelse}}"
+  },
+  "ai.review.send": {
+    "message": "Send"
+  },
+  "ai.review.server": {
+    "message": "Server: {server}"
+  },
+  "ai.review.stop": {
+    "message": "Spørg ikke igen"
+  },
+  "ai.review.title": {
+    "message": "Vil du sende dette til {model}?"
+  },
+  "ai.summary": {
+    "message": "Oversigt"
+  },
+  "app.no_tabs": {
+    "message": "Ingen konti har et modul slået til. Slå dem til under Konti i tandhjulsmenuen."
+  },
+  "app.password.placeholder": {
+    "message": "Adgangskode"
+  },
+  "app.quit": {
+    "message": "Afslut"
+  },
+  "app.samples.banner": {
+    "message": "Eksempelkonti. Tilføj dine egne fra kontolisten øverst i sidepanelet."
+  },
+  "app.samples.failed": {
+    "message": "Eksempelkonti: {reason}"
+  },
+  "app.search.calendar": {
+    "message": "Søg i kalender"
+  },
+  "app.search.contacts": {
+    "message": "Søg i kontakter"
+  },
+  "app.search.mail": {
+    "message": "Søg i mail"
+  },
+  "app.search.notes": {
+    "message": "Søg i noter"
+  },
+  "app.search.tasks": {
+    "message": "Søg i opgaver"
+  },
+  "app.signins_reset": {
+    "message": "Gemte logonoplysninger kunne ikke åbnes på denne computer. Log på dine konti igen. Angiv en hovedadgangskode under Indstillinger › Profil for at undgå dette næste gang."
+  },
+  "app.task.add.placeholder": {
+    "message": "Tilføj en opgave"
+  },
+  "app.unoffered.notes": {
+    "message": "{account} har ingen noter, som Sirona Mail kan få adgang til, så modulet Noter er slået fra."
+  },
+  "app.unoffered.tasks": {
+    "message": "{account} har ingen opgaver, som Sirona Mail kan få adgang til, så modulet Opgaver er slået fra."
+  },
+  "app.update.available": {
+    "message": "{name} {version} er udkommet."
+  },
+  "app.update.bad_checksum": {
+    "message": "Den hentede fil svarer ikke til sin kontrolsum, så den blev ikke installeret."
+  },
+  "app.update.failed": {
+    "message": "Opdateringen blev ikke installeret: {reason}"
+  },
+  "app.update.install": {
+    "message": "Installer"
+  },
+  "app.update.installed": {
+    "message": "Den nye {name} er på plads. Genstart for at bruge den."
+  },
+  "app.update.installing": {
+    "message": "Henter version {version}…"
+  },
+  "app.update.no_checksum": {
+    "message": "Udgivelsen angiver ingen kontrolsum for programmet til denne computer, så den blev ikke installeret."
+  },
+  "app.update.no_file": {
+    "message": "Denne udgivelse har intet program til denne computer; hent det fra udgivelsens side."
+  },
+  "app.update.not_writable": {
+    "message": "{folder} kan ikke skrives til; hvis systemet installerede appen, skal den opdateres med systemets pakkehåndtering."
+  },
+  "app.update.restart": {
+    "message": "Genstart"
+  },
+  "app.update.whats_new": {
+    "message": "Se nyhederne"
+  },
+  "app.view.calendar": {
+    "message": "Kalender"
+  },
+  "app.view.contacts": {
+    "message": "Kontakter"
+  },
+  "app.view.mail": {
+    "message": "Mail"
+  },
+  "app.view.notes": {
+    "message": "Noter"
+  },
+  "app.view.tasks": {
+    "message": "Opgaver"
+  },
+  "attachments.message_file": {
+    "message": "meddelelse"
+  },
+  "attachments.open_as": {
+    "message": "Åbn i…"
+  },
+  "attachments.open_external": {
+    "message": "Åbn i standardapp"
+  },
+  "attachments.open_preview": {
+    "message": "Vis eksempel"
+  },
+  "attachments.open_tab": {
+    "message": "Åbn i ny fane"
+  },
+  "attachments.preview.close": {
+    "message": "Luk"
+  },
+  "attachments.preview.open": {
+    "message": "Åbn i en anden app"
+  },
+  "attachments.save": {
+    "message": "Gem…"
+  },
+  "attachments.save_all": {
+    "message": "Gem alle…"
+  },
+  "attachments.save_dialog_failed": {
+    "message": "Dialogboksen Gem kunne ikke åbnes: {reason}"
+  },
+  "attachments.save_failed": {
+    "message": "{file} kunne ikke gemmes: {reason}"
+  },
+  "attachments.save_here": {
+    "message": "Gem her"
+  },
+  "attachments.source_file": {
+    "message": "meddelelseskilde"
+  },
+  "attachments.winmail_unreadable": {
+    "message": "Denne winmail.dat kunne ikke læses."
+  },
+  "auto_reply.cancel": {
+    "message": "Annuller"
+  },
+  "auto_reply.contacts_only": {
+    "message": "Svar kun personer i mine kontakter"
+  },
+  "auto_reply.exchange.address": {
+    "message": "Automatiske svar kræver, at kontoens logon er dens mailadresse."
+  },
+  "auto_reply.first_day": {
+    "message": "Første dag"
+  },
+  "auto_reply.first_day.none": {
+    "message": "Fra nu"
+  },
+  "auto_reply.last_before_first": {
+    "message": "Den sidste dag ligger før den første."
+  },
+  "auto_reply.last_day": {
+    "message": "Sidste dag"
+  },
+  "auto_reply.last_day.none": {
+    "message": "Indtil det slås fra"
+  },
+  "auto_reply.main_closed": {
+    "message": "Hovedvinduet er lukket."
+  },
+  "auto_reply.message": {
+    "message": "Meddelelse"
+  },
+  "auto_reply.no_text": {
+    "message": "Skriv det svar, der skal sendes."
+  },
+  "auto_reply.on": {
+    "message": "Send automatiske svar"
+  },
+  "auto_reply.read_failed": {
+    "message": "Indstillingerne kunne ikke læses: {reason}"
+  },
+  "auto_reply.reading": {
+    "message": "Læser indstillingerne…"
+  },
+  "auto_reply.save": {
+    "message": "Gem"
+  },
+  "auto_reply.save_failed": {
+    "message": "Ikke gemt: {reason}"
+  },
+  "auto_reply.saving": {
+    "message": "Gemmer…"
+  },
+  "auto_reply.subject": {
+    "message": "Emne"
+  },
+  "auto_reply.title": {
+    "message": "Automatiske svar"
+  },
+  "calendar.agenda.empty": {
+    "message": "Intet planlagt"
+  },
+  "calendar.agenda.today": {
+    "message": "I dag, {day}"
+  },
+  "calendar.all_day": {
+    "message": "Hele dagen"
+  },
+  "calendar.birthday": {
+    "message": "{name} har fødselsdag"
+  },
+  "calendar.birthday.age": {
+    "message": "{name} har fødselsdag ({age})"
+  },
+  "calendar.birthdays": {
+    "message": "Fødselsdage"
+  },
+  "calendar.card.accepted": {
+    "message": "Accepteret"
+  },
+  "calendar.card.declined": {
+    "message": "Afvist"
+  },
+  "calendar.card.delete": {
+    "message": "Slet"
+  },
+  "calendar.card.edit": {
+    "message": "Rediger"
+  },
+  "calendar.card.join": {
+    "message": "Deltag"
+  },
+  "calendar.card.more_people": {
+    "message": "{count, plural, one {og # mere} other {og # mere}}"
+  },
+  "calendar.card.no_reply": {
+    "message": "Intet svar"
+  },
+  "calendar.card.organizer": {
+    "message": "Mødearrangør"
+  },
+  "calendar.card.tentative": {
+    "message": "Foreløbig"
+  },
+  "calendar.changed_elsewhere": {
+    "message": "den er blevet ændret eller slettet et andet sted i mellemtiden. Kalenderen viser den nu, som den er."
+  },
+  "calendar.country.australia": {
+    "message": "Australien"
+  },
+  "calendar.country.austria": {
+    "message": "Østrig"
+  },
+  "calendar.country.brazil": {
+    "message": "Brasilien"
+  },
+  "calendar.country.bulgaria": {
+    "message": "Bulgarien"
+  },
+  "calendar.country.canada": {
+    "message": "Canada"
+  },
+  "calendar.country.china": {
+    "message": "Kina"
+  },
+  "calendar.country.croatia": {
+    "message": "Kroatien"
+  },
+  "calendar.country.czechia": {
+    "message": "Tjekkiet"
+  },
+  "calendar.country.denmark": {
+    "message": "Danmark"
+  },
+  "calendar.country.finland": {
+    "message": "Finland"
+  },
+  "calendar.country.france": {
+    "message": "Frankrig"
+  },
+  "calendar.country.germany": {
+    "message": "Tyskland"
+  },
+  "calendar.country.greece": {
+    "message": "Grækenland"
+  },
+  "calendar.country.hungary": {
+    "message": "Ungarn"
+  },
+  "calendar.country.india": {
+    "message": "Indien"
+  },
+  "calendar.country.ireland": {
+    "message": "Irland"
+  },
+  "calendar.country.italy": {
+    "message": "Italien"
+  },
+  "calendar.country.japan": {
+    "message": "Japan"
+  },
+  "calendar.country.latvia": {
+    "message": "Letland"
+  },
+  "calendar.country.lithuania": {
+    "message": "Litauen"
+  },
+  "calendar.country.mexico": {
+    "message": "Mexico"
+  },
+  "calendar.country.netherlands": {
+    "message": "Nederlandene"
+  },
+  "calendar.country.new_zealand": {
+    "message": "New Zealand"
+  },
+  "calendar.country.norway": {
+    "message": "Norge"
+  },
+  "calendar.country.poland": {
+    "message": "Polen"
+  },
+  "calendar.country.portugal": {
+    "message": "Portugal"
+  },
+  "calendar.country.romania": {
+    "message": "Rumænien"
+  },
+  "calendar.country.russia": {
+    "message": "Rusland"
+  },
+  "calendar.country.slovakia": {
+    "message": "Slovakiet"
+  },
+  "calendar.country.slovenia": {
+    "message": "Slovenien"
+  },
+  "calendar.country.spain": {
+    "message": "Spanien"
+  },
+  "calendar.country.sweden": {
+    "message": "Sverige"
+  },
+  "calendar.country.switzerland": {
+    "message": "Schweiz"
+  },
+  "calendar.country.turkey": {
+    "message": "Tyrkiet"
+  },
+  "calendar.country.ukraine": {
+    "message": "Ukraine"
+  },
+  "calendar.country.united_kingdom": {
+    "message": "Storbritannien"
+  },
+  "calendar.country.united_states": {
+    "message": "USA"
+  },
+  "calendar.date.agenda": {
+    "message": "%A %-d. %B"
+  },
+  "calendar.date.month": {
+    "message": "%B"
+  },
+  "calendar.date.short": {
+    "message": "%a %-d. %b"
+  },
+  "calendar.date.short_time": {
+    "message": "%a %-d. %b, %H:%M"
+  },
+  "calendar.date.short_year": {
+    "message": "%a %-d. %b %Y"
+  },
+  "calendar.date.weekday": {
+    "message": "%a"
+  },
+  "calendar.delete.button": {
+    "message": "Slet"
+  },
+  "calendar.delete.text": {
+    "message": "Kalenderen og alle dens begivenheder slettes på serveren."
+  },
+  "calendar.delete.title": {
+    "message": "Vil du slette {name}?"
+  },
+  "calendar.dialog.cancel": {
+    "message": "Annuller"
+  },
+  "calendar.dialog.checking": {
+    "message": "Kontrollerer linket…"
+  },
+  "calendar.dialog.colour": {
+    "message": "Farve"
+  },
+  "calendar.dialog.country": {
+    "message": "Land"
+  },
+  "calendar.dialog.edit": {
+    "message": "Rediger kalender"
+  },
+  "calendar.dialog.holidays": {
+    "message": "Tilføj helligdage"
+  },
+  "calendar.dialog.link": {
+    "message": "Link"
+  },
+  "calendar.dialog.link_placeholder": {
+    "message": "https://… eller webcal://…"
+  },
+  "calendar.dialog.name": {
+    "message": "Navn"
+  },
+  "calendar.dialog.name_or_own": {
+    "message": "Navn (kalenderens eget, hvis tomt)"
+  },
+  "calendar.dialog.new": {
+    "message": "Ny kalender"
+  },
+  "calendar.dialog.no_link": {
+    "message": "Indsæt kalenderens link."
+  },
+  "calendar.dialog.no_name": {
+    "message": "Giv den et navn."
+  },
+  "calendar.dialog.not_a_calendar": {
+    "message": "Linket gav ikke en kalender: {reason}"
+  },
+  "calendar.dialog.save": {
+    "message": "Gem"
+  },
+  "calendar.dialog.subscribe": {
+    "message": "Abonner på en kalender"
+  },
+  "calendar.dialog.subscribe_button": {
+    "message": "Abonner"
+  },
+  "calendar.holidays.name": {
+    "message": "Helligdage i {country}"
+  },
+  "calendar.import.button": {
+    "message": "Importer"
+  },
+  "calendar.list.add": {
+    "message": "Tilføj en kalender"
+  },
+  "calendar.list.delete": {
+    "message": "Slet…"
+  },
+  "calendar.list.edit": {
+    "message": "Rediger…"
+  },
+  "calendar.list.empty": {
+    "message": "Ingen kalendere for denne konto."
+  },
+  "calendar.list.export": {
+    "message": "Eksporter…"
+  },
+  "calendar.list.heading": {
+    "message": "MINE KALENDERE"
+  },
+  "calendar.list.holidays": {
+    "message": "Tilføj helligdage…"
+  },
+  "calendar.list.import": {
+    "message": "Importer begivenheder…"
+  },
+  "calendar.list.new": {
+    "message": "Ny kalender…"
+  },
+  "calendar.list.subscribe": {
+    "message": "Abonner på en kalender…"
+  },
+  "calendar.list.unsubscribe": {
+    "message": "Opsig abonnement…"
+  },
+  "calendar.loading": {
+    "message": "Indlæser…"
+  },
+  "calendar.mini.weekdays": {
+    "message": "ma ti on to fr lø sø"
+  },
+  "calendar.month.more": {
+    "message": "{count} mere"
+  },
+  "calendar.search.none": {
+    "message": "Ingen begivenheder matcher"
+  },
+  "calendar.span.agenda": {
+    "message": "Dagsorden"
+  },
+  "calendar.span.day": {
+    "message": "Dag"
+  },
+  "calendar.span.month": {
+    "message": "Måned"
+  },
+  "calendar.span.week": {
+    "message": "Uge"
+  },
+  "calendar.span.work_week": {
+    "message": "Arbejdsuge"
+  },
+  "calendar.span.year": {
+    "message": "År"
+  },
+  "calendar.subscribe.sample_account": {
+    "message": "Eksempelkontiene gemmer ingen abonnementer. Tilføj din egen konto først."
+  },
+  "calendar.subscribed": {
+    "message": "Abonneret"
+  },
+  "calendar.unsubscribe.button": {
+    "message": "Opsig abonnement"
+  },
+  "calendar.unsubscribe.text": {
+    "message": "Kalenderens begivenheder fjernes fra denne kontos kalender. Intet ændres dér, hvor den kommer fra."
+  },
+  "calendar.unsubscribe.title": {
+    "message": "Vil du opsige abonnementet på {name}?"
+  },
+  "calendar.week_number": {
+    "message": "U{week}"
+  },
+  "calendar.when.all_day": {
+    "message": "{day} · Hele dagen"
+  },
+  "calendar.when.all_days": {
+    "message": "{first} – {last} · Hele dagen"
+  },
+  "calendar.when.range": {
+    "message": "{from} – {to}"
+  },
+  "calendar.when.times": {
+    "message": "{day} · {from} – {to}"
+  },
+  "command.ahead": {
+    "message": "Frem"
+  },
+  "command.back": {
+    "message": "Tilbage"
+  },
+  "command.close_tab": {
+    "message": "Luk fane"
+  },
+  "command.collapse_ribbon": {
+    "message": "Skjul båndet"
+  },
+  "command.delete_folder": {
+    "message": "Slet mappe…"
+  },
+  "command.empty_folder": {
+    "message": "Tøm mappe…"
+  },
+  "command.find": {
+    "message": "Søg"
+  },
+  "command.import_mail": {
+    "message": "Importer mail…"
+  },
+  "command.mark_all_read": {
+    "message": "Markér alle som læst"
+  },
+  "command.new_contact": {
+    "message": "Ny kontakt"
+  },
+  "command.new_event": {
+    "message": "Ny begivenhed"
+  },
+  "command.new_folder": {
+    "message": "Ny mappe…"
+  },
+  "command.new_mail": {
+    "message": "Ny mail"
+  },
+  "command.new_note": {
+    "message": "Ny note"
+  },
+  "command.new_task": {
+    "message": "Ny opgave"
+  },
+  "command.next_mail": {
+    "message": "Næste mail"
+  },
+  "command.next_tab": {
+    "message": "Næste fane"
+  },
+  "command.previous_mail": {
+    "message": "Forrige mail"
+  },
+  "command.previous_tab": {
+    "message": "Forrige fane"
+  },
+  "command.quit": {
+    "message": "Afslut"
+  },
+  "command.rename_folder": {
+    "message": "Omdøb mappe…"
+  },
+  "command.select_all": {
+    "message": "Markér al mail"
+  },
+  "command.send_receive": {
+    "message": "Søg efter ny mail"
+  },
+  "command.settings": {
+    "message": "Indstillinger…"
+  },
+  "command.side_pane": {
+    "message": "Sidepanel"
+  },
+  "command.summarize": {
+    "message": "Opsummer"
+  },
+  "command.translate": {
+    "message": "Oversæt"
+  },
+  "command.zoom_reset": {
+    "message": "Faktisk størrelse"
+  },
+  "composer.account_gone": {
+    "message": "{address} blev fjernet fra kontiene, så der kan ikke sendes fra den."
+  },
+  "composer.ai": {
+    "message": "AI"
+  },
+  "composer.ai.ask": {
+    "message": "Spørg"
+  },
+  "composer.ai.asking": {
+    "message": "Spørger…"
+  },
+  "composer.ai.discard": {
+    "message": "Kassér"
+  },
+  "composer.ai.keep": {
+    "message": "Indsæt"
+  },
+  "composer.ai.placeholder": {
+    "message": "Hvad skal der stå? Med markeret tekst: hvordan den skal ændres"
+  },
+  "composer.ai.tooltip": {
+    "message": "Skriv ud fra stikord, eller omskriv den markerede tekst"
+  },
+  "composer.attach": {
+    "message": "Vedhæft fil"
+  },
+  "composer.attach.chooser_failed": {
+    "message": "Filvælgeren kunne ikke åbnes: {reason}"
+  },
+  "composer.attach.failed": {
+    "message": "“{name}” kan ikke vedhæftes: {reason}"
+  },
+  "composer.attach.folder": {
+    "message": "“{name}” er en mappe; kun filer kan vedhæftes."
+  },
+  "composer.attach.prompt": {
+    "message": "Vedhæft"
+  },
+  "composer.attachment.remove": {
+    "message": "Fjern"
+  },
+  "composer.bad_address": {
+    "message": "{field}: “{wrong}” er ikke en mailadresse."
+  },
+  "composer.cannot_save": {
+    "message": "Kladden kan ikke gemmes, da kontoen eller hovedvinduet er væk. Kopiér teksten, eller vælg Kassér."
+  },
+  "composer.check.no_subject": {
+    "message": "Den har intet emne."
+  },
+  "composer.check.promised_file": {
+    "message": "Der står “{word}”, men intet er vedhæftet."
+  },
+  "composer.check.send_anyway": {
+    "message": "Vil du sende alligevel?"
+  },
+  "composer.check.send_untitled": {
+    "message": "Vil du sende uden emne?"
+  },
+  "composer.discard": {
+    "message": "Kassér"
+  },
+  "composer.discard.text": {
+    "message": "Den sendes ikke, og kladden slettes."
+  },
+  "composer.discard.title": {
+    "message": "Vil du kassere denne meddelelse?"
+  },
+  "composer.draft_failed": {
+    "message": "Kladden blev ikke gemt: {reason}"
+  },
+  "composer.field.bcc": {
+    "message": "Bcc"
+  },
+  "composer.field.cc": {
+    "message": "Cc"
+  },
+  "composer.field.from": {
+    "message": "Fra"
+  },
+  "composer.field.subject": {
+    "message": "Emne"
+  },
+  "composer.field.to": {
+    "message": "Til"
+  },
+  "composer.format.bold": {
+    "message": "Fed"
+  },
+  "composer.format.bullets": {
+    "message": "Punktopstilling"
+  },
+  "composer.format.clear": {
+    "message": "Ryd formatering"
+  },
+  "composer.format.color": {
+    "message": "Tekstfarve"
+  },
+  "composer.format.color.none": {
+    "message": "Ingen"
+  },
+  "composer.format.highlight": {
+    "message": "Fremhævningsfarve"
+  },
+  "composer.format.italic": {
+    "message": "Kursiv"
+  },
+  "composer.format.link": {
+    "message": "Link"
+  },
+  "composer.format.link.address": {
+    "message": "Link til"
+  },
+  "composer.format.link.apply": {
+    "message": "Anvend"
+  },
+  "composer.format.link.remove": {
+    "message": "Fjern link"
+  },
+  "composer.format.numbers": {
+    "message": "Nummereret liste"
+  },
+  "composer.format.picture": {
+    "message": "Indsæt billede"
+  },
+  "composer.format.font": {
+    "message": "Skrifttype"
+  },
+  "composer.format.font.reader": {
+    "message": "Standardskrifttype"
+  },
+  "composer.format.size": {
+    "message": "Skriftstørrelse"
+  },
+  "composer.format.size.reader": {
+    "message": "Standard"
+  },
+  "composer.format.pasted": {
+    "message": "Indsat billede"
+  },
+  "composer.format.picture.not_image": {
+    "message": "{name} er ikke et billede; vedhæft det i stedet."
+  },
+  "composer.format.strike": {
+    "message": "Gennemstreget"
+  },
+  "composer.format.underline": {
+    "message": "Understreget"
+  },
+  "composer.later": {
+    "message": "Send senere"
+  },
+  "composer.later.pick": {
+    "message": "Vælg dato og klokkeslæt…"
+  },
+  "composer.later.title": {
+    "message": "Send den"
+  },
+  "composer.main_closed": {
+    "message": "Hovedvinduet er lukket, så meddelelsen kan ikke sendes."
+  },
+  "composer.message_not_sent": {
+    "message": "En meddelelse blev ikke sendt: {reason}"
+  },
+  "composer.new": {
+    "message": "Ny meddelelse"
+  },
+  "composer.no_recipient": {
+    "message": "Tilføj mindst én modtager."
+  },
+  "composer.no_sender": {
+    "message": "Ingen konto her sender mail. Slå Mail til for en under Konti."
+  },
+  "composer.not_sent": {
+    "message": "Ikke sendt: {reason}"
+  },
+  "composer.open_failed": {
+    "message": "Vinduet til ny meddelelse kunne ikke åbnes: {reason}"
+  },
+  "composer.receipt": {
+    "message": "Læsekvittering"
+  },
+  "composer.receipt.tooltip": {
+    "message": "Bed om besked, når den er læst; mange afsenderes apps ignorerer det"
+  },
+  "composer.send": {
+    "message": "Send"
+  },
+  "composer.sending": {
+    "message": "Sender…"
+  },
+  "composer.suggestion.group": {
+    "message": "gruppe · {count, plural, one {# person} other {# personer}}"
+  },
+  "composer.templates": {
+    "message": "Skabeloner"
+  },
+  "composer.templates.save": {
+    "message": "Gem som skabelon"
+  },
+  "composer.templates.saved": {
+    "message": "Gemt som skabelonen “{name}”."
+  },
+  "contacts.all": {
+    "message": "Kontakter"
+  },
+  "contacts.bad_address": {
+    "message": "“{address}” er ikke en adresse."
+  },
+  "contacts.book.default": {
+    "message": "Mine kontakter"
+  },
+  "contacts.cancel": {
+    "message": "Annuller"
+  },
+  "contacts.card.birthday": {
+    "message": "Fødselsdag"
+  },
+  "contacts.card.email": {
+    "message": "MAIL"
+  },
+  "contacts.card.people": {
+    "message": "PERSONER"
+  },
+  "contacts.card.phone": {
+    "message": "TELEFON"
+  },
+  "contacts.delete": {
+    "message": "Slet"
+  },
+  "contacts.delete.button": {
+    "message": "Slet"
+  },
+  "contacts.delete.text": {
+    "message": "Kontakten slettes fra kontoens adressekartotek."
+  },
+  "contacts.delete.title": {
+    "message": "Vil du slette {name}?"
+  },
+  "contacts.directory": {
+    "message": "Adressekartotek"
+  },
+  "contacts.edit": {
+    "message": "Rediger"
+  },
+  "contacts.edit.title": {
+    "message": "Rediger kontakt"
+  },
+  "contacts.exchange.too_many": {
+    "message": "Exchange gemmer tre adresser og tre telefonnumre for en kontakt."
+  },
+  "contacts.export.file": {
+    "message": "kontakter"
+  },
+  "contacts.field.email": {
+    "message": "Mail"
+  },
+  "contacts.field.name": {
+    "message": "Navn"
+  },
+  "contacts.field.one_per_line": {
+    "message": "én pr. linje"
+  },
+  "contacts.field.organization": {
+    "message": "Organisation"
+  },
+  "contacts.field.phone": {
+    "message": "Telefon"
+  },
+  "contacts.field.photo": {
+    "message": "Billede"
+  },
+  "contacts.group.edit.title": {
+    "message": "Rediger gruppe"
+  },
+  "contacts.group.empty": {
+    "message": "Tilføj mindst én person til gruppen."
+  },
+  "contacts.group.members": {
+    "message": "Personer"
+  },
+  "contacts.group.members_hint": {
+    "message": "En pr. linje: Navn <adresse>"
+  },
+  "contacts.group.new.title": {
+    "message": "Ny gruppe"
+  },
+  "contacts.group.no_card": {
+    "message": "Apple gemmer kun personer med et kontaktkort i en gruppe; tilføj først et til: {addresses}"
+  },
+  "contacts.group.people": {
+    "message": "{count, plural, one {# person} other {# personer}}"
+  },
+  "contacts.group.unsupported": {
+    "message": "Der kan ikke oprettes eller ændres grupper på denne konto."
+  },
+  "contacts.import.button": {
+    "message": "Importer"
+  },
+  "contacts.loading": {
+    "message": "Indlæser…"
+  },
+  "contacts.missing_name": {
+    "message": "Skriv et navn eller en adresse."
+  },
+  "contacts.new.title": {
+    "message": "Ny kontakt"
+  },
+  "contacts.none": {
+    "message": "Ingen kontakter"
+  },
+  "contacts.none_match": {
+    "message": "Ingen kontakter matcher"
+  },
+  "contacts.photo.choose": {
+    "message": "Vælg billede…"
+  },
+  "contacts.photo.not_picture": {
+    "message": "Filen er ikke et billede, som appen kan læse."
+  },
+  "contacts.photo.remove": {
+    "message": "Fjern"
+  },
+  "contacts.save": {
+    "message": "Gem"
+  },
+  "contacts.select": {
+    "message": "Vælg en kontakt"
+  },
+  "contacts.window_closed": {
+    "message": "Hovedvinduet er lukket."
+  },
+  "contacts.write_to_all": {
+    "message": "Skriv til alle"
+  },
+  "dates.full": {
+    "message": "%A %-d. %B %Y"
+  },
+  "dates.month_year": {
+    "message": "%B %Y"
+  },
+  "dates.range": {
+    "message": "{first} – {last}"
+  },
+  "dates.range.date": {
+    "message": "%-d. %B %Y"
+  },
+  "dates.range.day_year": {
+    "message": "%-d. %Y"
+  },
+  "dates.range.month_day": {
+    "message": "%-d. %B"
+  },
+  "dates.range.month_day_year": {
+    "message": "%-d. %B %Y"
+  },
+  "dates.weekday_time": {
+    "message": "%a %H:%M"
+  },
+  "event.add_meeting_link": {
+    "message": "Tilføj mødelink"
+  },
+  "event.availability.asking": {
+    "message": "Spørger…"
+  },
+  "event.availability.day_after": {
+    "message": "Dagen efter"
+  },
+  "event.availability.day_before": {
+    "message": "Dagen før"
+  },
+  "event.availability.free_at": {
+    "message": "Ledigt for alle kl."
+  },
+  "event.availability.no_free_time": {
+    "message": "Intet tidspunkt mellem 7.00 og 21.00 er ledigt for alle."
+  },
+  "event.availability.unknown": {
+    "message": "ukendt"
+  },
+  "event.calendars_loading": {
+    "message": "Kalenderne indlæses stadig."
+  },
+  "event.cancel": {
+    "message": "Annuller"
+  },
+  "event.check_availability": {
+    "message": "Kontrollér ledighed"
+  },
+  "event.delete.button": {
+    "message": "Slet"
+  },
+  "event.delete.text": {
+    "message": "Den slettes fra kalenderen på serveren."
+  },
+  "event.delete.title": {
+    "message": "Vil du slette {title}?"
+  },
+  "event.delete.title_untitled": {
+    "message": "Vil du slette denne begivenhed?"
+  },
+  "event.dialog.edit": {
+    "message": "Rediger begivenhed"
+  },
+  "event.dialog.edit_all": {
+    "message": "Rediger alle begivenheder"
+  },
+  "event.dialog.edit_one": {
+    "message": "Rediger denne begivenhed"
+  },
+  "event.dialog.new": {
+    "message": "Ny begivenhed"
+  },
+  "event.end_before_start": {
+    "message": "Slutningen ligger før starten."
+  },
+  "event.field.all_day": {
+    "message": "Hele dagen"
+  },
+  "event.field.calendar": {
+    "message": "Kalender"
+  },
+  "event.field.end": {
+    "message": "Slut"
+  },
+  "event.field.every": {
+    "message": "Hver"
+  },
+  "event.field.invite": {
+    "message": "Inviter"
+  },
+  "event.field.notes": {
+    "message": "Noter"
+  },
+  "event.field.place": {
+    "message": "Sted"
+  },
+  "event.field.private": {
+    "message": "Privat"
+  },
+  "event.field.reminder": {
+    "message": "Påmindelse"
+  },
+  "event.field.repeat": {
+    "message": "Gentag"
+  },
+  "event.field.show_as": {
+    "message": "Vis som"
+  },
+  "event.field.start": {
+    "message": "Start"
+  },
+  "event.field.title": {
+    "message": "Titel"
+  },
+  "event.field.until": {
+    "message": "Indtil"
+  },
+  "event.field.zone": {
+    "message": "Tidszone"
+  },
+  "event.invite.bad_addresses": {
+    "message": "Nogle af adresserne, der skal inviteres, er ikke rigtige."
+  },
+  "event.invite.none_yet": {
+    "message": "Skriv først, hvem der skal inviteres."
+  },
+  "event.invite.placeholder": {
+    "message": "Adresser, der skal inviteres, hvis der er nogen"
+  },
+  "event.main_window_closed": {
+    "message": "Hovedvinduet er lukket."
+  },
+  "event.no_days": {
+    "message": "Vælg dagene."
+  },
+  "event.no_title": {
+    "message": "(Ingen titel)"
+  },
+  "event.no_writable_calendar": {
+    "message": "Denne konto har ingen kalender, der kan tilføjes begivenheder til."
+  },
+  "event.reminder.at_start": {
+    "message": "Ved start"
+  },
+  "event.reminder.days": {
+    "message": "{count, plural, one {# dag før} other {# dage før}}"
+  },
+  "event.reminder.hours": {
+    "message": "{count, plural, one {# time før} other {# timer før}}"
+  },
+  "event.reminder.minutes": {
+    "message": "{count, plural, one {# minut før} other {# minutter før}}"
+  },
+  "event.reminder.none": {
+    "message": "Ingen"
+  },
+  "event.reminder.weeks": {
+    "message": "{count, plural, one {# uge før} other {# uger før}}"
+  },
+  "event.repeat.as_it_is": {
+    "message": "Som den er"
+  },
+  "event.repeat.bad_every": {
+    "message": "Gentag hver 1 til 99."
+  },
+  "event.repeat.daily": {
+    "message": "Hver dag"
+  },
+  "event.repeat.every_n": {
+    "message": "Hver {count}. {unit}"
+  },
+  "event.repeat.monthly": {
+    "message": "Hver måned"
+  },
+  "event.repeat.never": {
+    "message": "Aldrig"
+  },
+  "event.repeat.no_end": {
+    "message": "Ingen slutdato"
+  },
+  "event.repeat.repeats": {
+    "message": "Gentages"
+  },
+  "event.repeat.unit.days": {
+    "message": "dag"
+  },
+  "event.repeat.unit.months": {
+    "message": "måned"
+  },
+  "event.repeat.unit.weeks": {
+    "message": "uge"
+  },
+  "event.repeat.unit.years": {
+    "message": "år"
+  },
+  "event.repeat.until": {
+    "message": "indtil {day}"
+  },
+  "event.repeat.until_before_start": {
+    "message": "Gentagelsen slutter, før begivenheden starter."
+  },
+  "event.repeat.weekdays": {
+    "message": "Hver hverdag"
+  },
+  "event.repeat.weekly": {
+    "message": "Hver uge"
+  },
+  "event.repeat.yearly": {
+    "message": "Hvert år"
+  },
+  "event.save": {
+    "message": "Gem"
+  },
+  "event.series.all": {
+    "message": "Alle begivenheder"
+  },
+  "event.series.cancel": {
+    "message": "Annuller"
+  },
+  "event.series.delete.text": {
+    "message": "Vil du kun slette denne begivenhed eller alle begivenheder i serien?"
+  },
+  "event.series.delete.title": {
+    "message": "Slet en tilbagevendende begivenhed"
+  },
+  "event.series.edit.text": {
+    "message": "Vil du kun ændre denne begivenhed eller alle begivenheder i serien?"
+  },
+  "event.series.edit.title": {
+    "message": "Rediger en tilbagevendende begivenhed"
+  },
+  "event.series.move.text": {
+    "message": "Vil du kun flytte denne begivenhed eller alle begivenheder i serien?"
+  },
+  "event.series.move.title": {
+    "message": "Flyt en tilbagevendende begivenhed"
+  },
+  "event.series.this": {
+    "message": "Denne begivenhed"
+  },
+  "event.show_as.away": {
+    "message": "Ikke til stede"
+  },
+  "event.show_as.busy": {
+    "message": "Optaget"
+  },
+  "event.show_as.free": {
+    "message": "Ledig"
+  },
+  "event.show_as.tentative": {
+    "message": "Foreløbig"
+  },
+  "folder.cancel": {
+    "message": "Annuller"
+  },
+  "folder.connecting": {
+    "message": "Opretter forbindelse…"
+  },
+  "folder.delete.button": {
+    "message": "Slet"
+  },
+  "folder.delete.label.text": {
+    "message": "Mailen bliver i Alle mails."
+  },
+  "folder.delete.label.title": {
+    "message": "Vil du slette etiketten {label}?"
+  },
+  "folder.delete.text": {
+    "message": "Mappen, dens undermapper og al deres mail slettes på serveren."
+  },
+  "folder.delete.title": {
+    "message": "Vil du slette {folder} permanent?"
+  },
+  "folder.delete.to_trash.text": {
+    "message": "Mappen og mailen i den flyttes til {trash}, hvorfra de kan hentes tilbage."
+  },
+  "folder.delete.to_trash.title": {
+    "message": "Vil du flytte {folder} til {trash}?"
+  },
+  "folder.empty.button": {
+    "message": "Tøm"
+  },
+  "folder.empty.text": {
+    "message": "Al mail i den slettes permanent."
+  },
+  "folder.empty.title": {
+    "message": "Vil du tømme {folder}?"
+  },
+  "folder.failed.create": {
+    "message": "Mappen blev ikke oprettet: {reason}"
+  },
+  "folder.failed.delete": {
+    "message": "Mappen blev ikke slettet: {reason}"
+  },
+  "folder.failed.empty": {
+    "message": "Mappen blev ikke tømt: {reason}"
+  },
+  "folder.failed.move": {
+    "message": "Mappen blev ikke flyttet: {reason}"
+  },
+  "folder.failed.rename": {
+    "message": "Mappen blev ikke omdøbt: {reason}"
+  },
+  "folder.heading": {
+    "message": "MAPPER"
+  },
+  "folder.import.button": {
+    "message": "Importer"
+  },
+  "folder.import.done": {
+    "message": "{count, plural, one {# meddelelse importeret.} other {# meddelelser importeret.}}"
+  },
+  "folder.import.failed": {
+    "message": "Mailen blev ikke importeret: {reason}"
+  },
+  "folder.loading": {
+    "message": "Indlæser…"
+  },
+  "folder.menu.delete": {
+    "message": "Slet mappe"
+  },
+  "folder.menu.empty": {
+    "message": "Tøm mappe"
+  },
+  "folder.menu.import": {
+    "message": "Importer mail…"
+  },
+  "folder.menu.new": {
+    "message": "Ny mappe…"
+  },
+  "folder.menu.rename": {
+    "message": "Omdøb…"
+  },
+  "folder.name.missing": {
+    "message": "Giv den et navn."
+  },
+  "folder.name.placeholder": {
+    "message": "Navn"
+  },
+  "folder.new.tip": {
+    "message": "Ny mappe"
+  },
+  "folder.new.title": {
+    "message": "Ny mappe"
+  },
+  "folder.rename.title": {
+    "message": "Omdøb mappe"
+  },
+  "folder.retry": {
+    "message": "Prøv igen"
+  },
+  "folder.role.all": {
+    "message": "Alle mails"
+  },
+  "folder.role.archive": {
+    "message": "Arkiv"
+  },
+  "folder.role.drafts": {
+    "message": "Kladder"
+  },
+  "folder.role.flagged": {
+    "message": "Markeret med flag"
+  },
+  "folder.role.important": {
+    "message": "Vigtig"
+  },
+  "folder.role.inbox": {
+    "message": "Indbakke"
+  },
+  "folder.role.junk": {
+    "message": "Uønsket mail"
+  },
+  "folder.role.sent": {
+    "message": "Sendt post"
+  },
+  "folder.role.trash": {
+    "message": "Slettet post"
+  },
+  "folder.save": {
+    "message": "Gem"
+  },
+  "folder.sign_in.browser": {
+    "message": "Sirona Mail åbner {provider} i din browser. Log på der, og giv adgang til mail, kalender og kontakter."
+  },
+  "folder.sign_in.button": {
+    "message": "Log på"
+  },
+  "folder.sign_in.open_again": {
+    "message": "Åbn {provider} igen"
+  },
+  "folder.sign_in.password": {
+    "message": "Indtast kontoens adgangskode. Nogle udbydere, som iCloud, kræver en appspecifik adgangskode fra kontoens sikkerhedsindstillinger."
+  },
+  "folder.sign_in.title": {
+    "message": "Log på {address}"
+  },
+  "folder.sign_in.waiting": {
+    "message": "Fuldfør logon på siden hos {provider} i din browser."
+  },
+  "folder.sign_in.with": {
+    "message": "Log på med {provider}"
+  },
+  "invitation.accept": {
+    "message": "Accepter"
+  },
+  "invitation.answer_failed": {
+    "message": "Invitationen blev ikke besvaret: {reason}"
+  },
+  "invitation.answering": {
+    "message": "Svarer…"
+  },
+  "invitation.cancelled": {
+    "message": "Denne begivenhed blev aflyst."
+  },
+  "invitation.decline": {
+    "message": "Afvis"
+  },
+  "invitation.mail.cancel.subject": {
+    "message": "Aflyst: {title}"
+  },
+  "invitation.mail.cancel.text": {
+    "message": "{who} aflyste {title}, {when}."
+  },
+  "invitation.mail.subject": {
+    "message": "Invitation: {title}"
+  },
+  "invitation.mail.text": {
+    "message": "{who} inviterer dig: {title}, {when}."
+  },
+  "invitation.mail.update.subject": {
+    "message": "Opdateret: {title}"
+  },
+  "invitation.mail.update.text": {
+    "message": "{who} ændrede {title}. Den er nu {when}."
+  },
+  "invitation.organizer": {
+    "message": "Mødearrangør: {who}"
+  },
+  "invitation.remove": {
+    "message": "Fjern fra kalender"
+  },
+  "invitation.removed": {
+    "message": "Fjernet fra din kalender."
+  },
+  "invitation.reply.subject": {
+    "message": "{answer, select, accepted {Accepteret} tentative {Foreløbig} other {Afvist}}: {title}"
+  },
+  "invitation.reply.text": {
+    "message": "{answer, select, accepted {{who} har accepteret invitationen.} tentative {{who} har accepteret invitationen foreløbigt.} other {{who} har afvist invitationen.}}"
+  },
+  "invitation.sent": {
+    "message": "Invitationerne er på vej."
+  },
+  "invitation.tentative": {
+    "message": "Foreløbig"
+  },
+  "invitation.they_answered": {
+    "message": "{answer, select, accepted {{who} accepterede.} tentative {{who} accepterede foreløbigt.} declined {{who} afviste.} other {{who} svarede.}}"
+  },
+  "invitation.you_answered": {
+    "message": "{answer, select, accepted {Du accepterede.} tentative {Du accepterede foreløbigt.} declined {Du afviste.} other {Du svarede.}}"
+  },
+  "keys.accounts": {
+    "message": "Skift til kontoen på den plads"
+  },
+  "keys.archive": {
+    "message": "Arkivér de valgte mails"
+  },
+  "keys.close_tab": {
+    "message": "Luk mailfanen"
+  },
+  "keys.delete": {
+    "message": "Slet de valgte mails"
+  },
+  "keys.forward": {
+    "message": "Videresend"
+  },
+  "keys.move": {
+    "message": "Flyt rundt på maillisten"
+  },
+  "keys.new_mail": {
+    "message": "Ny mail"
+  },
+  "keys.reply": {
+    "message": "Svar"
+  },
+  "keys.reply_all": {
+    "message": "Svar alle"
+  },
+  "keys.search": {
+    "message": "Søg"
+  },
+  "keys.select_all": {
+    "message": "Vælg al mail på listen"
+  },
+  "keys.select_more": {
+    "message": "Vælg flere mails"
+  },
+  "keys.send": {
+    "message": "Send, i mailvinduet"
+  },
+  "keys.settings": {
+    "message": "Indstillinger"
+  },
+  "keys.spans": {
+    "message": "Dag, arbejdsuge, uge, måned, år, dagsorden"
+  },
+  "keys.step": {
+    "message": "Tilbage og frem i kalenderen"
+  },
+  "keys.switcher": {
+    "message": "Vis konti; piletaster og Enter vælger, Esc lukker"
+  },
+  "keys.tabs": {
+    "message": "Næste mailfane (Shift: forrige)"
+  },
+  "keys.title": {
+    "message": "Tastaturgenveje"
+  },
+  "keys.today": {
+    "message": "Kalender til i dag"
+  },
+  "keys.views": {
+    "message": "Mail, kalender, kontakter"
+  },
+  "mail.categories.bad_name": {
+    "message": "“{name}” kan ikke bruges som kategori her."
+  },
+  "mail.categories.unsupported": {
+    "message": "Denne konto gemmer ingen kategorier."
+  },
+  "mail.code.copied": {
+    "message": "{code} er kopieret."
+  },
+  "mail.code.copy": {
+    "message": "Kopiér koden"
+  },
+  "mail.delete_for_good.button": {
+    "message": "Slet"
+  },
+  "mail.delete_for_good.text": {
+    "message": "De kan ikke hentes tilbage."
+  },
+  "mail.delete_for_good.title": {
+    "message": "{count, plural, =1 {Vil du slette denne meddelelse permanent?} other {Vil du slette # meddelelser permanent?}}"
+  },
+  "mail.done.archived": {
+    "message": "Arkiveret."
+  },
+  "mail.done.deleted": {
+    "message": "Slettet."
+  },
+  "mail.done.labelled": {
+    "message": "Etiketten {label} tilføjet."
+  },
+  "mail.done.moved": {
+    "message": "Flyttet til {folder}."
+  },
+  "mail.done.to_junk": {
+    "message": "Flyttet til Uønsket mail."
+  },
+  "mail.done.to_trash": {
+    "message": "Flyttet til Papirkurv."
+  },
+  "mail.done.unlabelled": {
+    "message": "Etiketten {label} fjernet."
+  },
+  "mail.filter": {
+    "message": "Filtrér"
+  },
+  "mail.filter.all": {
+    "message": "Alle"
+  },
+  "mail.filter.attachments": {
+    "message": "Har filer"
+  },
+  "mail.filter.flagged": {
+    "message": "Markeret med flag"
+  },
+  "mail.filter.to_me": {
+    "message": "Til mig"
+  },
+  "mail.filter.unread": {
+    "message": "Ulæste"
+  },
+  "mail.folder.unknown": {
+    "message": "mappen"
+  },
+  "mail.group.last_week": {
+    "message": "Sidste uge"
+  },
+  "mail.group.today": {
+    "message": "I dag"
+  },
+  "mail.group.yesterday": {
+    "message": "I går"
+  },
+  "mail.labels_gmail_only": {
+    "message": "kun Gmail har etiketter"
+  },
+  "mail.list.conversations": {
+    "message": "Vis som samtaler"
+  },
+  "mail.list.empty": {
+    "message": "Intet i {folder}"
+  },
+  "mail.list.empty.attachments": {
+    "message": "Intet med filer i {folder}"
+  },
+  "mail.list.empty.flagged": {
+    "message": "Intet med flag i {folder}"
+  },
+  "mail.list.empty.to_me": {
+    "message": "Intet til dig i {folder}"
+  },
+  "mail.list.empty.unread": {
+    "message": "Intet ulæst i {folder}"
+  },
+  "mail.list.loading": {
+    "message": "Indlæser…"
+  },
+  "mail.list.no_results": {
+    "message": "Ingen resultater"
+  },
+  "mail.list.no_results_in": {
+    "message": "Ingen resultater i {folder}"
+  },
+  "mail.list.searching": {
+    "message": "Søger…"
+  },
+  "mail.menu.archive": {
+    "message": "Arkivér"
+  },
+  "mail.menu.block_sender": {
+    "message": "Bloker afsender"
+  },
+  "mail.menu.categories": {
+    "message": "Kategorier"
+  },
+  "mail.menu.create_rule": {
+    "message": "Opret regel…"
+  },
+  "mail.menu.delete": {
+    "message": "Slet"
+  },
+  "mail.menu.flag": {
+    "message": "Markér med flag"
+  },
+  "mail.menu.open_tab": {
+    "message": "Åbn i ny fane"
+  },
+  "mail.menu.open_window": {
+    "message": "Åbn i nyt vindue"
+  },
+  "mail.menu.print": {
+    "message": "Udskriv…"
+  },
+  "mail.menu.save_eml": {
+    "message": "Gem som .eml…"
+  },
+  "mail.menu.unflag": {
+    "message": "Fjern flag"
+  },
+  "mail.menu.view_source": {
+    "message": "Vis kilde"
+  },
+  "mail.missing.all_mail": {
+    "message": "Denne konto har ingen Alle mails-mappe."
+  },
+  "mail.missing.archive": {
+    "message": "Denne konto har ingen arkivmappe."
+  },
+  "mail.missing.inbox": {
+    "message": "Denne konto har ingen indbakke."
+  },
+  "mail.missing.junk": {
+    "message": "Denne konto har ingen mappe til uønsket mail."
+  },
+  "mail.missing.trash": {
+    "message": "Denne konto har ingen papirkurv."
+  },
+  "mail.move_failed": {
+    "message": "Ikke flyttet: {reason}"
+  },
+  "mail.new.count": {
+    "message": "{count, plural, one {# ny meddelelse} other {# nye meddelelser}}"
+  },
+  "mail.no_subject": {
+    "message": "(Intet emne)"
+  },
+  "mail.search.in_all_accounts": {
+    "message": "“{query}” i alle konti"
+  },
+  "mail.search.in_all_folders": {
+    "message": "“{query}” i alle mapper"
+  },
+  "mail.search.in_folder": {
+    "message": "“{query}” i {folder}"
+  },
+  "mail.search.scope.account": {
+    "message": "Alle mapper"
+  },
+  "mail.search.scope.all": {
+    "message": "Alle konti"
+  },
+  "mail.search.scope.folder": {
+    "message": "Denne mappe"
+  },
+  "mail.sort": {
+    "message": "Sortér"
+  },
+  "mail.sort.a_first": {
+    "message": "A øverst"
+  },
+  "mail.sort.date": {
+    "message": "Dato"
+  },
+  "mail.sort.from": {
+    "message": "Fra"
+  },
+  "mail.sort.newest_first": {
+    "message": "Nyeste øverst"
+  },
+  "mail.sort.oldest_first": {
+    "message": "Ældste øverst"
+  },
+  "mail.sort.subject": {
+    "message": "Emne"
+  },
+  "mail.sort.z_first": {
+    "message": "Z øverst"
+  },
+  "mail.tab.drop_here": {
+    "message": "Slip her for at åbne i en ny fane"
+  },
+  "mail.tab.messages": {
+    "message": "{count, plural, one {# meddelelse} other {# meddelelser}}"
+  },
+  "mail.tab.no_message": {
+    "message": "Ingen meddelelse"
+  },
+  "mail.undo": {
+    "message": "Fortryd"
+  },
+  "menu.edit": {
+    "message": "Rediger"
+  },
+  "menu.file": {
+    "message": "Filer"
+  },
+  "menu.folder": {
+    "message": "Mappe"
+  },
+  "menu.go": {
+    "message": "Gå"
+  },
+  "menu.help": {
+    "message": "Hjælp"
+  },
+  "menu.hide_app": {
+    "message": "Skjul Sirona Mail"
+  },
+  "menu.hide_others": {
+    "message": "Skjul andre"
+  },
+  "menu.message": {
+    "message": "Meddelelse"
+  },
+  "menu.minimize": {
+    "message": "Minimer"
+  },
+  "menu.services": {
+    "message": "Tjenester"
+  },
+  "menu.show_all": {
+    "message": "Vis alle"
+  },
+  "menu.tools": {
+    "message": "Værktøjer"
+  },
+  "menu.view": {
+    "message": "Vis"
+  },
+  "menu.zoom": {
+    "message": "Zoom"
+  },
+  "notes.change_failed": {
+    "message": "Noten kunne ikke gemmes: {reason}"
+  },
+  "notes.delete": {
+    "message": "Slet note"
+  },
+  "notes.empty": {
+    "message": "Ingen noter endnu."
+  },
+  "notes.loading": {
+    "message": "Indlæser noter…"
+  },
+  "notes.no_results": {
+    "message": "Ingen noter matcher."
+  },
+  "notes.none_open": {
+    "message": "Vælg en note, eller skriv en ny."
+  },
+  "notify.calendar.not_changed": {
+    "message": "Kalenderen blev ikke ændret: {reason}"
+  },
+  "notify.calendar_file.failed": {
+    "message": "Kalenderfilen blev ikke behandlet: {reason}"
+  },
+  "notify.contact.not_changed": {
+    "message": "Kontakten blev ikke ændret: {reason}"
+  },
+  "notify.contacts_file.failed": {
+    "message": "Kontaktfilen blev ikke behandlet: {reason}"
+  },
+  "notify.labels.not_changed": {
+    "message": "Etiketterne blev ikke ændret: {reason}"
+  },
+  "notify.reminder.no_title": {
+    "message": "(Ingen titel)"
+  },
+  "notify.reminder.snooze": {
+    "message": "Udsæt {minutes} min."
+  },
+  "notify.rule.not_saved": {
+    "message": "Reglen blev ikke gemt: {reason}"
+  },
+  "outbox.account_gone": {
+    "message": "{account} findes ikke længere til at sende den; den er åbnet igen."
+  },
+  "outbox.failed": {
+    "message": "“{subject}” blev ikke sendt: {reason}. Den er åbnet igen."
+  },
+  "outbox.later": {
+    "message": "Den sendes {when}, så længe appen kører. Åbn kladden for at stoppe den."
+  },
+  "outbox.save_failed": {
+    "message": "Udbakken blev ikke gemt: {reason}"
+  },
+  "outbox.sending": {
+    "message": "Sender…"
+  },
+  "outbox.undo": {
+    "message": "Fortryd"
+  },
+  "outbox.unscheduled": {
+    "message": "Den sendes ikke senere."
+  },
+  "print.cc": {
+    "message": "Cc"
+  },
+  "print.date": {
+    "message": "%A %-d. %B %Y %H:%M"
+  },
+  "print.date_label": {
+    "message": "Dato"
+  },
+  "print.from": {
+    "message": "Fra"
+  },
+  "print.open_first": {
+    "message": "Åbn meddelelsen, og udskriv den derefter."
+  },
+  "print.to": {
+    "message": "Til"
+  },
+  "print.write_failed": {
+    "message": "Siden til udskrift kunne ikke skrives: {reason}"
+  },
+  "profile.backup.done": {
+    "message": "Profilen er sikkerhedskopieret til {path}"
+  },
+  "profile.backup.failed": {
+    "message": "Sikkerhedskopieringen mislykkedes: {reason}"
+  },
+  "profile.backup.here": {
+    "message": "Sikkerhedskopiér her"
+  },
+  "profile.backup.picker_failed": {
+    "message": "Mappevælgeren kunne ikke åbnes: {reason}"
+  },
+  "profile.cancel": {
+    "message": "Annuller"
+  },
+  "profile.change.button": {
+    "message": "Skift adgangskode"
+  },
+  "profile.change.done": {
+    "message": "Hovedadgangskoden er ændret."
+  },
+  "profile.change.title": {
+    "message": "Skift hovedadgangskode"
+  },
+  "profile.field.current": {
+    "message": "Nuværende adgangskode"
+  },
+  "profile.field.master": {
+    "message": "Hovedadgangskode"
+  },
+  "profile.field.new": {
+    "message": "Ny adgangskode"
+  },
+  "profile.field.repeat": {
+    "message": "Gentag den"
+  },
+  "profile.forget.button": {
+    "message": "Glem logonoplysninger"
+  },
+  "profile.forget.text": {
+    "message": "Dine konti, mails og indstillinger bliver; du logger på hver konto igen."
+  },
+  "profile.forget.title": {
+    "message": "Vil du glemme de gemte logonoplysninger?"
+  },
+  "profile.forgot": {
+    "message": "Jeg har glemt den"
+  },
+  "profile.problem.differ": {
+    "message": "De to adgangskoder er forskellige."
+  },
+  "profile.problem.not_saved": {
+    "message": "Profilen kunne ikke gemmes."
+  },
+  "profile.problem.too_short": {
+    "message": "Mindst 8 tegn."
+  },
+  "profile.problem.wrong": {
+    "message": "Det er ikke hovedadgangskoden."
+  },
+  "profile.remove.about": {
+    "message": "Gemte logonoplysninger virker derefter kun på denne computer."
+  },
+  "profile.remove.button": {
+    "message": "Fjern adgangskode"
+  },
+  "profile.remove.done": {
+    "message": "Hovedadgangskoden er fjernet."
+  },
+  "profile.remove.title": {
+    "message": "Fjern hovedadgangskode"
+  },
+  "profile.set.about": {
+    "message": "Den låser dine gemte logonoplysninger. Når du har gendannet profilen på et nyt system, indtaster du den én gang og fortsætter, hvor du slap. Den kan ikke gendannes, hvis du glemmer den."
+  },
+  "profile.set.button": {
+    "message": "Angiv adgangskode"
+  },
+  "profile.set.done": {
+    "message": "Hovedadgangskoden er angivet."
+  },
+  "profile.set.title": {
+    "message": "Angiv hovedadgangskode"
+  },
+  "profile.unlock.about": {
+    "message": "Indtast profilens hovedadgangskode for at bruge de gemte logonoplysninger."
+  },
+  "profile.unlock.button": {
+    "message": "Lås op"
+  },
+  "profile.unlock.done": {
+    "message": "Gemte logonoplysninger er låst op."
+  },
+  "profile.unlock.title": {
+    "message": "Lås din profil op"
+  },
+  "profile.working": {
+    "message": "Arbejder…"
+  },
+  "rail.accounts": {
+    "message": "Konti"
+  },
+  "rail.add_account": {
+    "message": "Tilføj konto"
+  },
+  "rail.menu.about": {
+    "message": "Om Sirona Mail"
+  },
+  "rail.menu.accounts": {
+    "message": "Konti…"
+  },
+  "rail.menu.add_account": {
+    "message": "Tilføj konto…"
+  },
+  "rail.menu.rules": {
+    "message": "Regler…"
+  },
+  "rail.menu.settings": {
+    "message": "Indstillinger…"
+  },
+  "rail.menu.shortcuts": {
+    "message": "Tastaturgenveje"
+  },
+  "rail.narrow": {
+    "message": "Kun ikoner"
+  },
+  "rail.settings": {
+    "message": "Indstillinger"
+  },
+  "rail.switcher_keys": {
+    "message": "{key}1…9 skifter · {key}0 åbner"
+  },
+  "rail.wide": {
+    "message": "Vis navne ved siden af ikonerne"
+  },
+  "reading.add_contact": {
+    "message": "Føj til kontakter"
+  },
+  "reading.conversation": {
+    "message": "Også i denne samtale"
+  },
+  "reading.copy": {
+    "message": "Kopiér"
+  },
+  "reading.date": {
+    "message": "%a %Y-%m-%d %H:%M"
+  },
+  "reading.edit_draft": {
+    "message": "Rediger kladde"
+  },
+  "reading.forward": {
+    "message": "Videresend"
+  },
+  "reading.link.open": {
+    "message": "Åbn alligevel"
+  },
+  "reading.link.text": {
+    "message": "Teksten siger {named}, men linket går til {url}. Mail, der skjuler, hvor et link fører hen, er ofte svindel."
+  },
+  "reading.link.title": {
+    "message": "Dette link åbner {url}"
+  },
+  "reading.loading": {
+    "message": "Indlæser…"
+  },
+  "reading.none": {
+    "message": "Vælg et element, der skal læses"
+  },
+  "reading.pictures.always": {
+    "message": "Vis altid fra afsender"
+  },
+  "reading.pictures.hidden": {
+    "message": "Billeder fra internettet er skjult for at beskytte dit privatliv."
+  },
+  "reading.pictures.show": {
+    "message": "Vis billeder"
+  },
+  "reading.reply": {
+    "message": "Svar"
+  },
+  "reading.reply_all": {
+    "message": "Svar alle"
+  },
+  "reading.selected": {
+    "message": "{count, plural, one {# meddelelse valgt} other {# meddelelser valgt}}"
+  },
+  "reading.to": {
+    "message": "Til: {address}"
+  },
+  "receipts.asked": {
+    "message": "Afsenderen har bedt om besked, når du læser denne."
+  },
+  "receipts.ignore": {
+    "message": "Ignorer"
+  },
+  "receipts.send": {
+    "message": "Send kvittering"
+  },
+  "respond.quote.date": {
+    "message": "%a %Y-%m-%d %H:%M"
+  },
+  "respond.quote.header": {
+    "message": "{date} skrev {from}:"
+  },
+  "ribbon.accounts": {
+    "message": "Konti"
+  },
+  "ribbon.actions": {
+    "message": "Handlinger"
+  },
+  "ribbon.ai": {
+    "message": "AI"
+  },
+  "ribbon.arrange": {
+    "message": "Arranger"
+  },
+  "ribbon.clean_up": {
+    "message": "Ryd op"
+  },
+  "ribbon.delete": {
+    "message": "Slet"
+  },
+  "ribbon.go_to": {
+    "message": "Gå til"
+  },
+  "ribbon.home": {
+    "message": "Hjem"
+  },
+  "ribbon.import": {
+    "message": "Importer"
+  },
+  "ribbon.mail": {
+    "message": "Mail"
+  },
+  "ribbon.move": {
+    "message": "Flyt"
+  },
+  "ribbon.new": {
+    "message": "Ny"
+  },
+  "ribbon.options": {
+    "message": "Indstillinger"
+  },
+  "ribbon.reading": {
+    "message": "Læsning"
+  },
+  "ribbon.respond": {
+    "message": "Besvar"
+  },
+  "ribbon.send_receive": {
+    "message": "Send/modtag"
+  },
+  "ribbon.share": {
+    "message": "Del"
+  },
+  "ribbon.show": {
+    "message": "Vis"
+  },
+  "ribbon.tags": {
+    "message": "Mærker"
+  },
+  "ribbon.zoom": {
+    "message": "Zoom"
+  },
+  "rules.account_read_failed": {
+    "message": "Kontoens regler kunne ikke læses: {reason}"
+  },
+  "rules.attachment": {
+    "message": "Har en vedhæftet fil"
+  },
+  "rules.bad_forward": {
+    "message": "Videresend til kræver en mailadresse."
+  },
+  "rules.cancel": {
+    "message": "Annuller"
+  },
+  "rules.close": {
+    "message": "Luk"
+  },
+  "rules.delete": {
+    "message": "Slet"
+  },
+  "rules.delete.title": {
+    "message": "Vil du slette denne regel?"
+  },
+  "rules.dont_move": {
+    "message": "Flyt ikke"
+  },
+  "rules.edit": {
+    "message": "Rediger regel"
+  },
+  "rules.empty": {
+    "message": "Ingen regler endnu."
+  },
+  "rules.field.forward": {
+    "message": "Videresend til"
+  },
+  "rules.field.from": {
+    "message": "Fra indeholder"
+  },
+  "rules.field.move_to": {
+    "message": "Flyt til"
+  },
+  "rules.field.name": {
+    "message": "Navn"
+  },
+  "rules.field.subject": {
+    "message": "Emne indeholder"
+  },
+  "rules.field.to": {
+    "message": "Til indeholder"
+  },
+  "rules.flag": {
+    "message": "Markér med flag"
+  },
+  "rules.forward.local": {
+    "message": "Videresendelse kræver regler, der ligger på serveren; denne kontos regler kører i appen."
+  },
+  "rules.heading.then": {
+    "message": "GØR DETTE"
+  },
+  "rules.heading.when": {
+    "message": "NÅR DER MODTAGES EN NY MEDDELELSE"
+  },
+  "rules.local": {
+    "message": "Denne server gemmer ingen regler, så Sirona Mail kører disse på ny mail i indbakken, mens appen er åben."
+  },
+  "rules.locked": {
+    "message": "Gør mere end vist her; rediger den på nettet."
+  },
+  "rules.main_closed": {
+    "message": "Hovedvinduet er lukket."
+  },
+  "rules.mark_read": {
+    "message": "Markér som læst"
+  },
+  "rules.need_then": {
+    "message": "Angiv, hvad der skal ske: flyt, markér som læst eller slet."
+  },
+  "rules.need_when": {
+    "message": "Angiv, hvilken mail: udfyld Fra, Til eller Emne."
+  },
+  "rules.new": {
+    "message": "Ny regel"
+  },
+  "rules.off": {
+    "message": "Fra"
+  },
+  "rules.raise": {
+    "message": "Flyt op: den kontrolleres før den ovenfor"
+  },
+  "rules.read_failed": {
+    "message": "Reglerne kunne ikke læses: {reason}"
+  },
+  "rules.reading": {
+    "message": "Læser reglerne…"
+  },
+  "rules.run": {
+    "message": "Kør på indbakken nu"
+  },
+  "rules.sample": {
+    "message": "Eksempelkontiene gemmer ingen regler. Tilføj din egen konto først."
+  },
+  "rules.save": {
+    "message": "Gem"
+  },
+  "rules.still_reading": {
+    "message": "Kontoens regler læses stadig; prøv igen om et øjeblik."
+  },
+  "rules.summary.attachment": {
+    "message": "har en vedhæftet fil"
+  },
+  "rules.summary.delete": {
+    "message": "slet"
+  },
+  "rules.summary.every": {
+    "message": "Alle meddelelser"
+  },
+  "rules.summary.flag": {
+    "message": "markér med flag"
+  },
+  "rules.summary.forward": {
+    "message": "videresend til {to}"
+  },
+  "rules.summary.from": {
+    "message": "Fra indeholder “{text}”"
+  },
+  "rules.summary.mark_read": {
+    "message": "markér som læst"
+  },
+  "rules.summary.move_to": {
+    "message": "flyt til {folder}"
+  },
+  "rules.summary.subject": {
+    "message": "Emne indeholder “{text}”"
+  },
+  "rules.summary.to": {
+    "message": "Til indeholder “{text}”"
+  },
+  "rules.title": {
+    "message": "Regler for {account}"
+  },
+  "settings.ai.hint": {
+    "message": "Slået fra, indtil du slår det til. Vælg din AI-tjeneste, og indsæt API-nøglen fra din konto dér; derefter vises dens modeller. Tekst sendes kun til den tjeneste. Med Ollama eller LM Studio på denne computer forlader intet den."
+  },
+  "settings.ai.key": {
+    "message": "API-nøgle"
+  },
+  "settings.ai.key_saved": {
+    "message": "Gemt; skriv for at erstatte, ryd for at fjerne"
+  },
+  "settings.ai.model": {
+    "message": "Model"
+  },
+  "settings.ai.never": {
+    "message": "Sendes aldrig: krypteret mail, logonkoder, nulstilling af adgangskoder og mail i uønsket mail. Højst 12.000 tegn af en mail sendes."
+  },
+  "settings.ai.not_allowed": {
+    "message": "Almindelig http:// er kun tilladt for en server på denne computer; brug https://."
+  },
+  "settings.ai.on": {
+    "message": "Brug AI"
+  },
+  "settings.ai.review": {
+    "message": "Vis, hvad mailvinduets AI-skrivning sender, før det sendes"
+  },
+  "settings.ai.review_group": {
+    "message": "Før afsendelse"
+  },
+  "settings.ai.sent": {
+    "message": "Sendt i de sidste 30 dage"
+  },
+  "settings.ai.sent_hint": {
+    "message": "Alle forespørgsler nøjagtigt, som de blev sendt, gemt på denne computer."
+  },
+  "settings.ai.server": {
+    "message": "Adresse"
+  },
+  "settings.ai.server_group": {
+    "message": "Modelserver"
+  },
+  "settings.apply": {
+    "message": "Anvend"
+  },
+  "settings.autostart": {
+    "message": "Start sammen med systemet"
+  },
+  "settings.autostart.failed": {
+    "message": "Start sammen med systemet kunne ikke angives: {reason}"
+  },
+  "settings.badge": {
+    "message": "Appikon"
+  },
+  "settings.badge.show": {
+    "message": "Vis antallet af ulæste på proceslinjeikonet"
+  },
+  "settings.blocked": {
+    "message": "Blokerede afsendere"
+  },
+  "settings.blocked.list": {
+    "message": "Blokeret"
+  },
+  "settings.cancel": {
+    "message": "Annuller"
+  },
+  "settings.command_bar.ribbon": {
+    "message": "Bånd"
+  },
+  "settings.command_bar.simplified": {
+    "message": "Forenklet bånd"
+  },
+  "settings.command_bar.toolbar": {
+    "message": "Værktøjslinje"
+  },
+  "settings.commands": {
+    "message": "Kommandoer"
+  },
+  "settings.density": {
+    "message": "Tæthed"
+  },
+  "settings.density.compact": {
+    "message": "Kompakt"
+  },
+  "settings.density.normal": {
+    "message": "Normal"
+  },
+  "settings.density.roomy": {
+    "message": "Luftig"
+  },
+  "settings.directory": {
+    "message": "Firmaadressekartotek (LDAP)"
+  },
+  "settings.directory.address": {
+    "message": "Server"
+  },
+  "settings.directory.base": {
+    "message": "Søgebase"
+  },
+  "settings.directory.hint": {
+    "message": "Personer, der findes dér, foreslås, når du skriver en adresse."
+  },
+  "settings.directory.password": {
+    "message": "Adgangskode"
+  },
+  "settings.directory.user": {
+    "message": "Bruger"
+  },
+  "settings.empty": {
+    "message": "Papirkurv og uønsket mail"
+  },
+  "settings.empty.after": {
+    "message": "Slet mail fra Papirkurv og Uønsket mail efter"
+  },
+  "settings.empty.days": {
+    "message": "dage"
+  },
+  "settings.empty.hint": {
+    "message": "Regnet fra første gang, appen så den dér, mens appen kører."
+  },
+  "settings.first_day": {
+    "message": "Første dag i ugen"
+  },
+  "settings.first_day.monday": {
+    "message": "Mandag"
+  },
+  "settings.first_day.saturday": {
+    "message": "Lørdag"
+  },
+  "settings.first_day.sunday": {
+    "message": "Søndag"
+  },
+  "settings.forget": {
+    "message": "Glem"
+  },
+  "settings.language": {
+    "message": "Sprog"
+  },
+  "settings.language.system": {
+    "message": "Som systemet"
+  },
+  "settings.mark_read": {
+    "message": "Markering som læst"
+  },
+  "settings.mark_read.after": {
+    "message": "Markér som læst efter"
+  },
+  "settings.mark_read.seconds": {
+    "message": "sekunder"
+  },
+  "settings.master": {
+    "message": "Hovedadgangskode"
+  },
+  "settings.master.change": {
+    "message": "Skift…"
+  },
+  "settings.master.forget_here": {
+    "message": "Glem på denne computer"
+  },
+  "settings.master.forgotten": {
+    "message": "Ved næste start bliver der spurgt om hovedadgangskoden."
+  },
+  "settings.master.locked": {
+    "message": "Gemte logonoplysninger er låst. Indtast hovedadgangskoden for at bruge dem på denne computer."
+  },
+  "settings.master.none": {
+    "message": "Uden hovedadgangskode virker gemte logonoplysninger kun på denne computer. Efter en ny systeminstallation logger du på hver konto igen."
+  },
+  "settings.master.remove": {
+    "message": "Fjern…"
+  },
+  "settings.master.set": {
+    "message": "Gemte logonoplysninger er låst med din hovedadgangskode. Når profilen er gendannet, indtaster du den én gang for at fortsætte."
+  },
+  "settings.master.set_button": {
+    "message": "Angiv hovedadgangskode…"
+  },
+  "settings.master.unlock": {
+    "message": "Lås op…"
+  },
+  "settings.menu_bar": {
+    "message": "Vis menulinjen"
+  },
+  "settings.ok": {
+    "message": "OK"
+  },
+  "settings.page.ai": {
+    "message": "AI-assistent"
+  },
+  "settings.page.appearance": {
+    "message": "Udseende"
+  },
+  "settings.page.calendar": {
+    "message": "Kalender"
+  },
+  "settings.page.mail": {
+    "message": "Mail"
+  },
+  "settings.page.profile": {
+    "message": "Profil"
+  },
+  "settings.pictures": {
+    "message": "Billeder"
+  },
+  "settings.pictures.always": {
+    "message": "Vis altid billeder"
+  },
+  "settings.pictures.hint": {
+    "message": "Billeder fra internettet kan fortælle afsenderen, at du har åbnet mailen."
+  },
+  "settings.pictures.trusted": {
+    "message": "Vises altid fra"
+  },
+  "settings.profile.back_up": {
+    "message": "Sikkerhedskopiér profil…"
+  },
+  "settings.profile.folder": {
+    "message": "Profilmappe"
+  },
+  "settings.profile.move_hint": {
+    "message": "Vil du flytte til en ny computer, skal du gendanne en sikkerhedskopi i profilmappen dér."
+  },
+  "settings.templates": {
+    "message": "Skabeloner"
+  },
+  "settings.templates.remove": {
+    "message": "Fjern"
+  },
+  "settings.text_size": {
+    "message": "Tekststørrelse"
+  },
+  "settings.text_size.larger": {
+    "message": "Større"
+  },
+  "settings.text_size.largest": {
+    "message": "Størst"
+  },
+  "settings.text_size.normal": {
+    "message": "Normal"
+  },
+  "settings.text_size.smaller": {
+    "message": "Mindre"
+  },
+  "settings.theme": {
+    "message": "Tema"
+  },
+  "settings.theme.dark": {
+    "message": "Mørkt"
+  },
+  "settings.theme.light": {
+    "message": "Lyst"
+  },
+  "settings.theme.system": {
+    "message": "System"
+  },
+  "settings.title": {
+    "message": "Indstillinger"
+  },
+  "settings.tray.show": {
+    "message": "Vis et ikon i meddelelsesområdet"
+  },
+  "settings.undo_send": {
+    "message": "Fortryd afsendelse"
+  },
+  "settings.undo_send.off": {
+    "message": "Fra"
+  },
+  "settings.undo_send.seconds": {
+    "message": "{seconds} s"
+  },
+  "settings.updates": {
+    "message": "Opdateringer"
+  },
+  "settings.updates.check": {
+    "message": "Giv besked, når en ny version udkommer"
+  },
+  "settings.work_hours": {
+    "message": "Arbejdstid"
+  },
+  "settings.zone": {
+    "message": "Anden tidszone"
+  },
+  "settings.zone.find": {
+    "message": "Find en by"
+  },
+  "settings.zone.none": {
+    "message": "Ingen"
+  },
+  "share.choose": {
+    "message": "Vælg de konti, der skal overføres."
+  },
+  "share.code_apart": {
+    "message": "Giv koden adskilt fra teksten, f.eks. mundtligt; teksten alene åbner intet."
+  },
+  "share.copy": {
+    "message": "Kopiér teksten"
+  },
+  "share.how": {
+    "message": "På den anden enhed: Konti › Tilføj fra en anden enhed, derefter denne kode."
+  },
+  "share.make": {
+    "message": "Lav koden"
+  },
+  "share.making": {
+    "message": "Laver…"
+  },
+  "share.no_oauth": {
+    "message": "Google- og Microsoft-logon overføres ikke: den anden enhed logger selv på."
+  },
+  "share.no_qr": {
+    "message": "For lang til en QR-kode; send teksten eller filen."
+  },
+  "share.not_saved": {
+    "message": "Ikke gemt: {reason}"
+  },
+  "share.passwords": {
+    "message": "Med deres adgangskoder"
+  },
+  "share.receive.about": {
+    "message": "Indsæt teksten, der er delt fra den anden enhed, eller åbn dens fil."
+  },
+  "share.receive.add": {
+    "message": "Tilføj kontiene"
+  },
+  "share.receive.added": {
+    "message": "{count, plural, =0 {Alle disse konti findes allerede her.} one {# konto blev tilføjet.} other {# konti blev tilføjet.}}"
+  },
+  "share.receive.code": {
+    "message": "Kode"
+  },
+  "share.receive.not_added": {
+    "message": "{address} blev ikke tilføjet: {reason}"
+  },
+  "share.receive.open": {
+    "message": "Åbn en fil…"
+  },
+  "share.receive.opening": {
+    "message": "Åbner…"
+  },
+  "share.receive.title": {
+    "message": "Tilføj fra en anden enhed"
+  },
+  "share.receive.unreadable": {
+    "message": "Filen kunne ikke læses: {reason}"
+  },
+  "share.save": {
+    "message": "Gem i en fil…"
+  },
+  "share.saved": {
+    "message": "Gemt som {path}."
+  },
+  "share.title": {
+    "message": "Del konti"
+  },
+  "shared.add": {
+    "message": "Tilføj"
+  },
+  "shared.address": {
+    "message": "Adresse"
+  },
+  "shared.asking": {
+    "message": "Spørger serveren…"
+  },
+  "shared.bad_address": {
+    "message": "Skriv én mailadresse."
+  },
+  "shared.exists": {
+    "message": "Denne adresse er allerede åben her."
+  },
+  "shared.intro.address": {
+    "message": "Skriv adressen på en postkasse, som {owner} må åbne, f.eks. et teams delte postkasse. Der logges på som {owner}."
+  },
+  "shared.intro.listed": {
+    "message": "Postkasser, andre har delt med denne konto på serveren. Vælg en:"
+  },
+  "shared.list_failed": {
+    "message": "De delte postkasser kunne ikke vises: {reason}"
+  },
+  "shared.name": {
+    "message": "Navn"
+  },
+  "shared.none": {
+    "message": "Serveren viser ingen postkasser, der er delt med denne konto."
+  },
+  "shared.note": {
+    "message": "Mail, du sender fra den, sendes som denne adresse; serveren skal tillade, at kontoen sender som den."
+  },
+  "shared.pick_one": {
+    "message": "Vælg en postkasse på listen."
+  },
+  "shared.title": {
+    "message": "Tilføj delt postkasse"
+  },
+  "shared.unoffered": {
+    "message": "Denne konto kan ikke åbne delte postkasser: Gmail og POP3 har ingen."
+  },
+  "snooze.button": {
+    "message": "Udsæt"
+  },
+  "snooze.done": {
+    "message": "Udsat til {when}."
+  },
+  "snooze.folder_failed": {
+    "message": "Mappen {folder} kunne ikke oprettes."
+  },
+  "snooze.later_today": {
+    "message": "Senere i dag"
+  },
+  "snooze.next_week": {
+    "message": "Næste uge"
+  },
+  "snooze.pick": {
+    "message": "Vælg dato og klokkeslæt…"
+  },
+  "snooze.pick.action": {
+    "message": "Udsæt"
+  },
+  "snooze.pick.title": {
+    "message": "Udsæt til"
+  },
+  "snooze.save_failed": {
+    "message": "Udsættelserne blev ikke gemt: {reason}"
+  },
+  "snooze.this_weekend": {
+    "message": "I weekenden"
+  },
+  "snooze.tomorrow": {
+    "message": "I morgen"
+  },
+  "snooze.when": {
+    "message": "%a %-d. %b, %H:%M"
+  },
+  "tasks.cancel": {
+    "message": "Annuller"
+  },
+  "tasks.change_failed": {
+    "message": "Opgaven blev ikke ændret: {reason}"
+  },
+  "tasks.completed": {
+    "message": "Fuldført ({count})"
+  },
+  "tasks.delete": {
+    "message": "Slet"
+  },
+  "tasks.dialog.edit": {
+    "message": "Rediger opgave"
+  },
+  "tasks.due": {
+    "message": "Forfalder {due}"
+  },
+  "tasks.edit": {
+    "message": "Rediger"
+  },
+  "tasks.empty": {
+    "message": "Ingen opgaver på denne liste."
+  },
+  "tasks.field.due": {
+    "message": "Forfaldsdato"
+  },
+  "tasks.field.notes": {
+    "message": "Noter"
+  },
+  "tasks.field.title": {
+    "message": "Titel"
+  },
+  "tasks.loading": {
+    "message": "Indlæser…"
+  },
+  "tasks.no_due": {
+    "message": "Ingen forfaldsdato"
+  },
+  "tasks.no_lists": {
+    "message": "Denne konto har ingen opgavelister."
+  },
+  "tasks.no_results": {
+    "message": "Ingen opgaver matcher."
+  },
+  "tasks.save": {
+    "message": "Gem"
+  },
+  "tasks.title": {
+    "message": "Opgaver"
+  },
+  "templates.no_subject": {
+    "message": "(Intet emne)"
+  },
+  "time.at": {
+    "message": "Kl."
+  },
+  "time.cancel": {
+    "message": "Annuller"
+  },
+  "time.in_past": {
+    "message": "Vælg et tidspunkt, der ligger fremme i tiden."
+  },
+  "toolbar.archive": {
+    "message": "Arkivér"
+  },
+  "toolbar.back": {
+    "message": "Tilbage"
+  },
+  "toolbar.delete": {
+    "message": "Slet"
+  },
+  "toolbar.export_contacts": {
+    "message": "Eksporter…"
+  },
+  "toolbar.export_contacts.tip": {
+    "message": "Gem alle i en .vcf-fil"
+  },
+  "toolbar.flag": {
+    "message": "Flag"
+  },
+  "toolbar.forward": {
+    "message": "Frem"
+  },
+  "toolbar.forward_mail": {
+    "message": "Videresend"
+  },
+  "toolbar.icon_size": {
+    "message": "Ikonstørrelse"
+  },
+  "toolbar.icon_size.default": {
+    "message": "Standard"
+  },
+  "toolbar.icon_size.huge": {
+    "message": "Kæmpestor (48×48)"
+  },
+  "toolbar.icon_size.large": {
+    "message": "Stor (32×32)"
+  },
+  "toolbar.icon_size.medium": {
+    "message": "Mellem (22×22)"
+  },
+  "toolbar.icon_size.small": {
+    "message": "Lille (16×16)"
+  },
+  "toolbar.import_contacts": {
+    "message": "Importer…"
+  },
+  "toolbar.import_contacts.tip": {
+    "message": "Tilføj personerne i en .vcf-fil"
+  },
+  "toolbar.label": {
+    "message": "Etiket"
+  },
+  "toolbar.label.remove": {
+    "message": "Fjern “{name}”"
+  },
+  "toolbar.light_mail": {
+    "message": "Lys mail"
+  },
+  "toolbar.light_mail.off": {
+    "message": "Vis mail i mørk tilstand"
+  },
+  "toolbar.light_mail.on": {
+    "message": "Vis mail i lys tilstand"
+  },
+  "toolbar.move": {
+    "message": "Flyt"
+  },
+  "toolbar.new_contact": {
+    "message": "Ny kontakt"
+  },
+  "toolbar.new_event": {
+    "message": "Ny begivenhed"
+  },
+  "toolbar.new_group": {
+    "message": "Ny gruppe"
+  },
+  "toolbar.new_mail": {
+    "message": "Ny mail"
+  },
+  "toolbar.new_note": {
+    "message": "Ny note"
+  },
+  "toolbar.new_task": {
+    "message": "Ny opgave"
+  },
+  "toolbar.not_junk": {
+    "message": "Ikke uønsket"
+  },
+  "toolbar.read_unread": {
+    "message": "Læst/ulæst"
+  },
+  "toolbar.reply": {
+    "message": "Svar"
+  },
+  "toolbar.reply_all": {
+    "message": "Svar alle"
+  },
+  "toolbar.report_junk": {
+    "message": "Rapportér"
+  },
+  "toolbar.side_pane": {
+    "message": "Vis eller skjul sidepanelet"
+  },
+  "toolbar.style.icons": {
+    "message": "Kun ikoner"
+  },
+  "toolbar.style.icons_text": {
+    "message": "Ikoner og tekst"
+  },
+  "toolbar.style.text": {
+    "message": "Kun tekst"
+  },
+  "toolbar.style.text_under": {
+    "message": "Tekst under ikoner"
+  },
+  "toolbar.tasks": {
+    "message": "Opgaver"
+  },
+  "toolbar.text_position": {
+    "message": "Tekstplacering"
+  },
+  "toolbar.today": {
+    "message": "I dag"
+  },
+  "tray.new_mail": {
+    "message": "Ny mail"
+  },
+  "tray.no_unread": {
+    "message": "Ingen ulæste mails"
+  },
+  "tray.open": {
+    "message": "Åbn Sirona Mail"
+  },
+  "tray.quit": {
+    "message": "Afslut"
+  },
+  "tray.unread": {
+    "message": "{count} ulæste"
+  },
+  "unsubscribe.button": {
+    "message": "Opsig abonnement"
+  },
+  "unsubscribe.done": {
+    "message": "Abonnementet er opsagt. Det kan tage listen nogle dage."
+  },
+  "unsubscribe.failed": {
+    "message": "Abonnementet blev ikke opsagt: {reason}"
+  },
+  "unsubscribe.list": {
+    "message": "Denne mail kommer fra en postliste."
+  },
+  "unsubscribe.text": {
+    "message": "Listen får besked med det samme; der åbnes ingen side."
+  },
+  "unsubscribe.title": {
+    "message": "Vil du opsige abonnementet fra {sender}?"
+  },
+  "viewer.status.attachments": {
+    "message": "{count, plural, one {# vedhæftet fil} other {# vedhæftede filer}}"
+  },
+  "viewer.status.fitted": {
+    "message": "Formindsket, så den passer ({percent} %)"
+  },
+  "viewer.status.html": {
+    "message": "HTML"
+  },
+  "viewer.status.pictures_blocked": {
+    "message": "Eksterne billeder blokeret"
+  },
+  "viewer.status.pictures_shown": {
+    "message": "Eksterne billeder vist"
+  },
+  "viewer.status.plain": {
+    "message": "Almindelig tekst"
+  },
+  "viewer.zoom.in": {
+    "message": "Zoom ind"
+  },
+  "viewer.zoom.out": {
+    "message": "Zoom ud"
+  },
+  "viewer.zoom.reset": {
+    "message": "Tilbage til 100 %"
+  },
+  "common.close": {
+    "message": "Luk"
+  },
+  "common.more": {
+    "message": "Flere handlinger"
+  },
+  "calendar.month.previous": {
+    "message": "Forrige måned"
+  },
+  "calendar.month.next": {
+    "message": "Næste måned"
+  },
+  "settings.ai.key_paste": {
+    "message": "Indsæt nøglen fra tjenestens websted"
+  },
+  "settings.ai.model_choose": {
+    "message": "Vælg en model"
+  },
+  "settings.ai.model_find": {
+    "message": "Find en model"
+  },
+  "settings.ai.model_hint": {
+    "message": "Modellens navn"
+  },
+  "settings.ai.other": {
+    "message": "Anden server…"
+  },
+  "settings.ai.service": {
+    "message": "Tjeneste"
+  },
+  "settings.ai.models_failed": {
+    "message": "Tjenesten gav ingen modelliste: {reason}"
+  },
+  "ai.translate.asking": {
+    "message": "Oversætter til {to}…"
+  },
+  "ai.translate.done": {
+    "message": "Oversat: {from} → {to}"
+  },
+  "ai.translate.into": {
+    "message": "Oversættelse til {to}"
+  },
+  "ai.translate.language": {
+    "message": "Oversæt til"
+  },
+  "ai.translate.original": {
+    "message": "Vis original"
+  },
+  "ai.translate.check": {
+    "message": "Oversat af {model}, som kan tage fejl; kontrollér det vigtige."
+  },
+  "ai.translate.nothing": {
+    "message": "Denne mail har ingen tekst at oversætte."
+  },
+  "mail.group.this_week": {
+    "message": "Denne uge"
+  },
+  "mail.group.this_month": {
+    "message": "Denne måned"
+  },
+  "mail.group.last_month": {
+    "message": "Sidste måned"
+  },
+  "settings.ai.sent_open": {
+    "message": "{count, plural, =0 {Intet sendt} one {Vis # forespørgsel…} other {Vis # forespørgsler…}}"
+  },
+  "attachments.download": {
+    "message": "Hent"
+  },
+  "attachments.print": {
+    "message": "Udskriv"
+  },
+  "ribbon.reading_pane.right": {
+    "message": "Vis til højre"
+  },
+  "ribbon.reading_pane.bottom": {
+    "message": "Vis nederst"
+  },
+  "ribbon.reading_pane.off": {
+    "message": "Fyld skærmen"
+  },
+  "ribbon.reading_pane.popout": {
+    "message": "Kun i separat vindue"
+  },
+  "ribbon.density.roomy": {
+    "message": "Luftig"
+  },
+  "ribbon.density.cozy": {
+    "message": "Behagelig"
+  },
+  "ribbon.density.compact": {
+    "message": "Kompakt"
+  },
+  "ribbon.view_settings": {
+    "message": "Visningsindstillinger"
+  },
+  "ribbon.conversations": {
+    "message": "Samtaler"
+  },
+  "ribbon.message_preview": {
+    "message": "Forhåndsvisning af meddelelser"
+  },
+  "ribbon.ribbon": {
+    "message": "Bånd"
+  },
+  "ribbon.folder_pane": {
+    "message": "Mapperude"
+  },
+  "ribbon.reading_pane": {
+    "message": "Læserude"
+  },
+  "ribbon.density": {
+    "message": "Tæthed"
+  },
+  "ribbon.settings": {
+    "message": "Indstillinger"
+  },
+  "ribbon.messages": {
+    "message": "Meddelelser"
+  },
+  "ribbon.layout": {
+    "message": "Layout"
+  },
+  "mail.column.from": {
+    "message": "Fra"
+  },
+  "mail.column.subject": {
+    "message": "Emne"
+  },
+  "mail.column.received": {
+    "message": "Modtaget"
+  },
+  "reading.close": {
+    "message": "Luk"
+  },
+  "reading.previous": {
+    "message": "Forrige mail"
+  },
+  "reading.next": {
+    "message": "Næste mail"
+  },
+  "toolbar.block": {
+    "message": "Bloker"
+  },
+  "toolbar.meeting": {
+    "message": "Møde"
+  },
+  "toolbar.meeting.tip": {
+    "message": "Svar med et møde: alle på denne mail inviteres"
+  },
+  "toolbar.categorize": {
+    "message": "Kategoriser"
+  },
+  "toolbar.print": {
+    "message": "Udskriv"
+  },
+  "ribbon.print": {
+    "message": "Udskriv"
+  },
+  "calendar.span.days": {
+    "message": "{count} dage"
+  },
+  "calendar.span.day_count": {
+    "message": "{count, plural, one {# dag} other {# dage}}"
+  },
+  "ribbon.time_scale": {
+    "message": "Tidsskala"
+  },
+  "ribbon.time_scale.minutes": {
+    "message": "{minutes} minutter"
+  },
+  "ribbon.calendar_settings": {
+    "message": "Kalenderindstillinger"
+  },
+  "settings.time_scale": {
+    "message": "Tidsskala"
+  },
+  "settings.week_numbers": {
+    "message": "Vis ugenumre"
+  },
+  "contacts.favourites": {
+    "message": "Favoritter"
+  },
+  "toolbar.email_contact": {
+    "message": "Mail"
+  },
+  "toolbar.share_vcard": {
+    "message": "Del som vCard"
+  },
+  "toolbar.favourite": {
+    "message": "Favorit"
+  },
+  "ribbon.name_order": {
+    "message": "Vis navne"
+  },
+  "ribbon.name_order.first": {
+    "message": "Fornavn først"
+  },
+  "ribbon.name_order.last": {
+    "message": "Efternavn først"
+  }
+}

@@ -1,0 +1,3644 @@
+{
+  "about.close": {
+    "message": "Sulge"
+  },
+  "about.libraries": {
+    "message": "Teegid"
+  },
+  "about.licence.lead": {
+    "message": "Vaba tarkvara litsentsiga"
+  },
+  "about.made_with": {
+    "message": "Tehtud nende abil"
+  },
+  "about.part.async_imap": {
+    "message": "Suhtleb IMAP-serveritega."
+  },
+  "about.part.blitz": {
+    "message": "Kuvab HTML-meili."
+  },
+  "about.part.calcard": {
+    "message": "Loeb ja kirjutab kalendreid ja kontaktikaarte."
+  },
+  "about.part.chrono": {
+    "message": "Kuupäevad ja ajavööndid."
+  },
+  "about.part.gpui": {
+    "message": "Joonistab aknad."
+  },
+  "about.part.gpui_kit": {
+    "message": "Nupud, loendid, menüüd ja dialoogid."
+  },
+  "about.part.hickory": {
+    "message": "Leiab aadressi meiliserverid."
+  },
+  "about.part.keyring": {
+    "message": "Hoiab paroole süsteemi võtmehoidlas."
+  },
+  "about.part.lettre": {
+    "message": "Saadab meili SMTP kaudu."
+  },
+  "about.part.lucide": {
+    "message": "Ikoonid."
+  },
+  "about.part.mail_parser": {
+    "message": "Loeb ja kirjutab meile."
+  },
+  "about.part.reqwest": {
+    "message": "Suhtleb Microsoft Graphi, Gmaili ja veebikalendritega."
+  },
+  "about.part.roxmltree": {
+    "message": "Loeb CalDAV- ja CardDAV-vastuseid."
+  },
+  "about.part.rusqlite": {
+    "message": "Hoiab meili võrguta lugemiseks."
+  },
+  "about.part.rustcrypto": {
+    "message": "Lukustab profiili ülemparooliga."
+  },
+  "about.part.rustls": {
+    "message": "Krüptib iga ühenduse."
+  },
+  "about.part.serde": {
+    "message": "Loeb ja kirjutab sätteid."
+  },
+  "about.part.simple_icons": {
+    "message": "Apple'i logo kontode loendis."
+  },
+  "about.part.spellbook": {
+    "message": "Kontrollib õigekirja Hunspelli sõnastikega."
+  },
+  "about.part.tokio": {
+    "message": "Käitab võrgutööd."
+  },
+  "about.part.vello": {
+    "message": "Joonistab HTML-meili ja paigutab selle teksti."
+  },
+  "about.part.zbus": {
+    "message": "Suhtleb Linuxi töölauaga."
+  },
+  "about.shipped": {
+    "message": "Kaasas olevad"
+  },
+  "about.tagline": {
+    "message": "Sinu kontode meil, kalender ja kontaktid sinu töölaual."
+  },
+  "about.title": {
+    "message": "Teave: {name}"
+  },
+  "about.trademarks": {
+    "message": "Google ja Gmail on Google LLC kaubamärgid. Microsoft ja Outlook on Microsofti kontserni kaubamärgid. Apple ja iCloud on Apple Inc. kaubamärgid, mis on registreeritud USA-s ja teistes riikides. Yahoo, AOL ja Fastmail on nende omanike kaubamärgid. Nende nimed ja logod näitavad ainult, millises teenuses konto on; Sirona Mail ei ole nendega seotud ega nende heakskiidetud."
+  },
+  "about.trademarks.title": {
+    "message": "Kaubamärgid"
+  },
+  "about.version": {
+    "message": "Versioon {version}"
+  },
+  "account.add.title": {
+    "message": "Uue konto lisamine"
+  },
+  "account.button.back": {
+    "message": "Tagasi"
+  },
+  "account.button.cancel": {
+    "message": "Tühista"
+  },
+  "account.button.finish": {
+    "message": "Lõpeta"
+  },
+  "account.button.next": {
+    "message": "Edasi"
+  },
+  "account.button.save": {
+    "message": "Salvesta"
+  },
+  "account.check.checking": {
+    "message": "Serverite kontrollimine…"
+  },
+  "account.check.failed": {
+    "message": "{reason} Paranda see või klõpsa uuesti nuppu Salvesta, et jätta nii nagu on."
+  },
+  "account.edit.title": {
+    "message": "Konto redigeerimine"
+  },
+  "account.field.address": {
+    "message": "Meiliaadress"
+  },
+  "account.field.aliases": {
+    "message": "Muud aadressid"
+  },
+  "account.field.aliases.placeholder": {
+    "message": "Veel aadresse, millelt saata, kui neid on"
+  },
+  "account.field.apple": {
+    "message": "Apple'i konto"
+  },
+  "account.field.apple.placeholder": {
+    "message": "Meiliaadress, millega Apple'isse sisse logid"
+  },
+  "account.field.caldav.placeholder": {
+    "message": "CalDAV-server: https://…"
+  },
+  "account.field.carddav.placeholder": {
+    "message": "CardDAV-server: https://…"
+  },
+  "account.field.client_id": {
+    "message": "Kliendi ID"
+  },
+  "account.field.client_secret": {
+    "message": "Kliendi saladus"
+  },
+  "account.field.colour": {
+    "message": "Värv"
+  },
+  "account.field.ews": {
+    "message": "Exchange'i server"
+  },
+  "account.field.icon": {
+    "message": "Ikoon"
+  },
+  "account.field.imap": {
+    "message": "IMAP-server"
+  },
+  "account.field.incoming": {
+    "message": "Meil protokolliga"
+  },
+  "account.field.jmap": {
+    "message": "JMAP-server"
+  },
+  "account.field.name": {
+    "message": "Konto nimi"
+  },
+  "account.field.name.placeholder": {
+    "message": "Aadressi domeen"
+  },
+  "account.field.password": {
+    "message": "Parool"
+  },
+  "account.field.password.new": {
+    "message": "Uus parool"
+  },
+  "account.field.password.unchanged": {
+    "message": "Muutmata"
+  },
+  "account.field.pop3": {
+    "message": "POP3-server"
+  },
+  "account.field.sender": {
+    "message": "Sinu nimi"
+  },
+  "account.field.sender.placeholder": {
+    "message": "Sinu nimi"
+  },
+  "account.field.signature": {
+    "message": "Allkiri"
+  },
+  "account.field.smtp": {
+    "message": "SMTP-server"
+  },
+  "account.field.username": {
+    "message": "Kasutajanimi"
+  },
+  "account.field.username.placeholder": {
+    "message": "Meiliaadress"
+  },
+  "account.finish.note": {
+    "message": "Lõpetamine avab konto. Esmalt laaditakse kaustad ja uusim meil, seejärel kalendrid ja kontaktid."
+  },
+  "account.finish.note.google": {
+    "message": "Lõpetamine avab brauseris Google'i sisselogimise, seejärel konto. Esmalt laaditakse kaustad ja uusim meil, seejärel kalendrid ja kontaktid."
+  },
+  "account.finish.note.microsoft": {
+    "message": "Lõpetamine avab brauseris Microsofti sisselogimise, seejärel konto. Esmalt laaditakse kaustad ja uusim meil, seejärel kalendrid ja kontaktid."
+  },
+  "account.hint.apple": {
+    "message": "Kalendri ja kontaktide jaoks, kui see erineb iCloud Maili aadressist."
+  },
+  "account.hint.ews": {
+    "message": "Serveri aadress, nt mail.example.com; lisatakse /EWS/Exchange.asmx. Exchange ja grommunio pakuvad ka kalendrit ja kontakte."
+  },
+  "account.hint.ews_username": {
+    "message": "Sageli DOMAIN\\\\nimi või täisaadress; tühi tähendab aadressi."
+  },
+  "account.hint.google": {
+    "message": "Sinu Google'i rakenduse andmed, nagu kirjeldab README › Google sign-in. Sisse logid brauseris."
+  },
+  "account.hint.jmap": {
+    "message": "Serveri aadress, nt api.fastmail.com; seanssi otsitakse sealt."
+  },
+  "account.hint.microsoft": {
+    "message": "Sinu Microsoft Entra rakenduse andmed. Sisse logid brauseris."
+  },
+  "account.hint.pop3": {
+    "message": "Ainult Sisendkaust, meil jääb serverisse; lugemismärgid jäävad sellesse arvutisse."
+  },
+  "account.hint.token": {
+    "message": "Jäta tühjaks, kui parool on API-luba."
+  },
+  "account.icon.address_first": {
+    "message": "Sisesta esmalt aadress; ikooni annab selle domeeni veebisait."
+  },
+  "account.icon.looking": {
+    "message": "Domeeni {domain} ikooni otsimine…"
+  },
+  "account.icon.none": {
+    "message": "Domeenil {domain} pole ikooni, mida see rakendus saaks kasutada."
+  },
+  "account.icon.not_picture": {
+    "message": "See fail pole pilt, mida see rakendus lugeda oskab."
+  },
+  "account.icon.photo": {
+    "message": "Konto pilt"
+  },
+  "account.icon.photo.looking": {
+    "message": "Konto pildi hankimine…"
+  },
+  "account.icon.photo.none": {
+    "message": "Pilti ei saadud. Enne seda versiooni sisse logitud Google'i konto peab selle lubamiseks uuesti sisse logima."
+  },
+  "account.icon.photo.tooltip": {
+    "message": "Selle konto foto, millega sisse logid"
+  },
+  "account.icon.picture": {
+    "message": "Pilt…"
+  },
+  "account.icon.site": {
+    "message": "Saidi ikoon"
+  },
+  "account.icon.site.tooltip": {
+    "message": "Aadressi domeeni veebisaidi ikoon"
+  },
+  "account.icon.use": {
+    "message": "Kasuta"
+  },
+  "account.lookup.exchange": {
+    "message": "{domain} kasutab Exchange'i ({source}): aadress ja sisselogimisnimi on täidetud."
+  },
+  "account.lookup.found": {
+    "message": "Leitud: {source}. Kontrolli andmeid ja klõpsa siis nuppu Edasi."
+  },
+  "account.lookup.google": {
+    "message": "Domeeni {domain} meil on Google'is ({source}), seega logitakse sisse Google'iga."
+  },
+  "account.lookup.looking": {
+    "message": "Domeeni {domain} serverite otsimine…"
+  },
+  "account.lookup.microsoft": {
+    "message": "Domeeni {domain} meil on Microsoftis ({source}), seega logitakse sisse Microsoftiga."
+  },
+  "account.lookup.none": {
+    "message": "Domeeni {domain} sätteid ei leitud. Sisesta selle serverid."
+  },
+  "account.manager.about": {
+    "message": "Lülita iga konto mooduleid sisse või välja. Vaheriba näitab kontosid selles järjekorras."
+  },
+  "account.manager.add": {
+    "message": "Lisa konto…"
+  },
+  "account.manager.add_shared": {
+    "message": "Lisa ühispostkast…"
+  },
+  "account.manager.auto_reply": {
+    "message": "Automaatvastused…"
+  },
+  "account.manager.close": {
+    "message": "Sulge"
+  },
+  "account.manager.column.account": {
+    "message": "Konto"
+  },
+  "account.manager.column.status": {
+    "message": "Olek"
+  },
+  "account.manager.edit": {
+    "message": "Redigeeri…"
+  },
+  "account.manager.move_down": {
+    "message": "Liiguta alla"
+  },
+  "account.manager.move_up": {
+    "message": "Liiguta üles"
+  },
+  "account.manager.receive": {
+    "message": "Teisest seadmest…"
+  },
+  "account.manager.remove": {
+    "message": "Eemalda…"
+  },
+  "account.manager.rules": {
+    "message": "Reeglid…"
+  },
+  "account.manager.samples": {
+    "message": "Kuvatakse näidiskontosid, kuni lisad oma konto."
+  },
+  "account.manager.share": {
+    "message": "Jaga…"
+  },
+  "account.manager.title": {
+    "message": "Kontod"
+  },
+  "account.password.aol": {
+    "message": "Rakenduse parool: AOL-i Account security › Generate app password."
+  },
+  "account.password.fastmail": {
+    "message": "Rakenduse parool: Fastmaili Settings › Privacy & Security › App passwords."
+  },
+  "account.password.icloud": {
+    "message": "Rakendusepõhine parool: account.apple.com › Sign-In and Security."
+  },
+  "account.password.yahoo": {
+    "message": "Rakenduse parool: Yahoo Account security › Generate app password."
+  },
+  "account.problem.address": {
+    "message": "Sisesta konto meiliaadress."
+  },
+  "account.problem.aliases": {
+    "message": "Muud aadressid: {reason}"
+  },
+  "account.problem.caldav": {
+    "message": "Sisesta kalendriserveri aadress või jäta Kalender välja lülitatuks."
+  },
+  "account.problem.carddav": {
+    "message": "Sisesta kontaktiserveri aadress või jäta Kontaktid välja lülitatuks."
+  },
+  "account.problem.ews_server": {
+    "message": "Sisesta Exchange'i serveri aadress."
+  },
+  "account.problem.google_app": {
+    "message": "Google'i sisselogimiseks on vaja sinu rakenduse kliendi ID-d ja saladust (README › Google sign-in)."
+  },
+  "account.problem.imap_server": {
+    "message": "Sisesta IMAP-server."
+  },
+  "account.problem.jmap_server": {
+    "message": "Sisesta JMAP-seansi aadress."
+  },
+  "account.problem.locked": {
+    "message": "Salvestatud sisselogimisandmed on lukus. Ava need esmalt jaotises Sätted › Profiil."
+  },
+  "account.problem.microsoft_app": {
+    "message": "Microsofti sisselogimiseks on vaja sinu rakenduse kliendi ID-d."
+  },
+  "account.problem.no_service": {
+    "message": "Lülita sisse vähemalt üks neist."
+  },
+  "account.problem.password": {
+    "message": "Sisesta parool."
+  },
+  "account.problem.password_not_saved": {
+    "message": "Parooli ei õnnestunud profiili salvestada."
+  },
+  "account.problem.pop3_server": {
+    "message": "Sisesta POP3-server."
+  },
+  "account.problem.port": {
+    "message": "{text} ei ole pordinumber."
+  },
+  "account.problem.sending_remove": {
+    "message": "Meili saadetakse. Eemalda konto, kui see on teele läinud."
+  },
+  "account.problem.sending_save": {
+    "message": "Meili saadetakse. Salvesta uuesti, kui see on teele läinud."
+  },
+  "account.problem.window_closed": {
+    "message": "Peaaken on suletud."
+  },
+  "account.provider.fastmail.about": {
+    "message": "Fastmaili meil, kalendrid ja kontaktid"
+  },
+  "account.provider.google.about": {
+    "message": "Gmail või Google Workspace"
+  },
+  "account.provider.icloud.about": {
+    "message": "iCloudi meil, kalender ja kontaktid"
+  },
+  "account.provider.microsoft.about": {
+    "message": "Outlook.com, Microsoft 365 (töö või kool)"
+  },
+  "account.provider.other": {
+    "message": "Muu meilikonto"
+  },
+  "account.provider.other.about": {
+    "message": "Mis tahes teenusepakkuja; selle serverid otsitakse üles"
+  },
+  "account.provider.yahoo.about": {
+    "message": "Yahoo meil ja kalender"
+  },
+  "account.remove.confirm": {
+    "message": "Eemalda"
+  },
+  "account.remove.text": {
+    "message": "{address} eemaldatakse Sirona Mailist koos salvestatud sisselogimisandmetega ning selles arvutis hoitava meili, kalendrite ja kontaktidega. Serverisse need jäävad."
+  },
+  "account.remove.title": {
+    "message": "Kas eemaldada {name}?"
+  },
+  "account.service.calendar.about": {
+    "message": "Selle kalendrite sündmused kalendrimoodulis."
+  },
+  "account.service.contacts.about": {
+    "message": "Selle aadressiraamatud kontaktide moodulis."
+  },
+  "account.service.mail.about": {
+    "message": "Selle kaustad ja meilid meilimoodulis."
+  },
+  "account.service.no_server": {
+    "message": "Sellele pole serverit määratud. Lisa see käsuga Redigeeri…."
+  },
+  "account.service.not_offered": {
+    "message": "See teenusepakkuja ei paku seda teistele rakendustele."
+  },
+  "account.service.notes.about": {
+    "message": "Selle märkmed märkmete moodulis (Exchange ja grommunio)."
+  },
+  "account.service.tasks.about": {
+    "message": "Selle tööülesannete loendid tööülesannete moodulis."
+  },
+  "account.service.unoffered": {
+    "message": "Server ei paku seda sellele kontole, seega lülitati see välja. Uuesti küsimiseks redigeeri ja salvesta konto."
+  },
+  "account.status.connected": {
+    "message": "Ühendatud"
+  },
+  "account.status.connecting": {
+    "message": "Ühenduse loomine…"
+  },
+  "account.status.failed": {
+    "message": "Ebaõnnestus"
+  },
+  "account.status.not_opened": {
+    "message": "Pole veel avatud"
+  },
+  "account.status.off": {
+    "message": "Väljas"
+  },
+  "account.status.sign_in": {
+    "message": "Vaja sisse logida"
+  },
+  "account.status.signing_in": {
+    "message": "Sisselogimine…"
+  },
+  "account.step.connect.about": {
+    "message": "Logi sisse ja määra, kus meil asub."
+  },
+  "account.step.connect.title": {
+    "message": "Ühenda"
+  },
+  "account.step.finish.about": {
+    "message": "Pane kontole nimi ja vali, kuidas seda kuvada."
+  },
+  "account.step.finish.title": {
+    "message": "Lõpeta"
+  },
+  "account.step.provider.about": {
+    "message": "Jätkamiseks vali oma meiliteenuse pakkuja."
+  },
+  "account.step.provider.title": {
+    "message": "Pakkuja"
+  },
+  "account.step.services.about": {
+    "message": "Vali, mida konto kaasa toob."
+  },
+  "account.step.services.title": {
+    "message": "Teenused"
+  },
+  "ai.asking": {
+    "message": "Küsin mudelilt {model}…"
+  },
+  "ai.copy": {
+    "message": "Kopeeri"
+  },
+  "ai.failed": {
+    "message": "Mudeliserver vastas: {reason}"
+  },
+  "ai.held.encrypted": {
+    "message": "Krüptitud meili ei saadeta kunagi mudelile."
+  },
+  "ai.held.junk": {
+    "message": "Rämpsposti kaustas olevat meili ei saadeta kunagi mudelile."
+  },
+  "ai.held.secret": {
+    "message": "Sisselogimiskoode ja paroolide lähtestamisi ei saadeta kunagi mudelile."
+  },
+  "ai.not_allowed": {
+    "message": "Tavaline http:// on lubatud ainult selle arvuti serveri puhul."
+  },
+  "ai.review.more": {
+    "message": "{count, plural, one {veel # märk, pärast saatmist loetletud jaotises Sätted › AI} other {veel # märki, pärast saatmist loetletud jaotises Sätted › AI}}"
+  },
+  "ai.review.send": {
+    "message": "Saada"
+  },
+  "ai.review.server": {
+    "message": "Server: {server}"
+  },
+  "ai.review.stop": {
+    "message": "Ära küsi uuesti"
+  },
+  "ai.review.title": {
+    "message": "Kas saata see mudelile {model}?"
+  },
+  "ai.summary": {
+    "message": "Kokkuvõte"
+  },
+  "app.no_tabs": {
+    "message": "Ühelgi kontol pole moodul sisse lülitatud. Lülita need sisse jaotises Kontod hammasrattamenüüs."
+  },
+  "app.password.placeholder": {
+    "message": "Parool"
+  },
+  "app.quit": {
+    "message": "Välju"
+  },
+  "app.samples.banner": {
+    "message": "Näidiskontod. Lisa oma konto külgriba ülaosas olevast kontode loendist."
+  },
+  "app.samples.failed": {
+    "message": "Näidiskontod: {reason}"
+  },
+  "app.search.calendar": {
+    "message": "Otsi kalendrist"
+  },
+  "app.search.contacts": {
+    "message": "Otsi kontakte"
+  },
+  "app.search.mail": {
+    "message": "Otsi meilist"
+  },
+  "app.search.notes": {
+    "message": "Otsi märkmeid"
+  },
+  "app.search.tasks": {
+    "message": "Otsi tööülesandeid"
+  },
+  "app.signins_reset": {
+    "message": "Salvestatud sisselogimisandmeid ei õnnestunud selles arvutis avada. Logi oma kontodele uuesti sisse. Määra jaotises Sätted › Profiil ülemparool, et seda järgmisel korral vältida."
+  },
+  "app.task.add.placeholder": {
+    "message": "Lisa tööülesanne"
+  },
+  "app.unoffered.notes": {
+    "message": "Kontol {account} pole märkmeid, millele Sirona Mail ligi pääseks, seega on märkmete moodul välja lülitatud."
+  },
+  "app.unoffered.tasks": {
+    "message": "Kontol {account} pole tööülesandeid, millele Sirona Mail ligi pääseks, seega on tööülesannete moodul välja lülitatud."
+  },
+  "app.update.available": {
+    "message": "{name} {version} on saadaval."
+  },
+  "app.update.bad_checksum": {
+    "message": "Allalaaditud fail ei vasta kontrollsummale, seega seda ei installitud."
+  },
+  "app.update.failed": {
+    "message": "Värskendust ei installitud: {reason}"
+  },
+  "app.update.install": {
+    "message": "Installi"
+  },
+  "app.update.installed": {
+    "message": "Uus {name} on paigas. Kasutamiseks taaskäivita."
+  },
+  "app.update.installing": {
+    "message": "Versiooni {version} allalaadimine…"
+  },
+  "app.update.no_checksum": {
+    "message": "Väljalaskes pole selle arvuti programmi kontrollsummat, seega seda ei installitud."
+  },
+  "app.update.no_file": {
+    "message": "Selles väljalaskes pole selle arvuti jaoks programmi; laadi see alla väljalaske lehelt."
+  },
+  "app.update.not_writable": {
+    "message": "Kausta {folder} ei saa kirjutada; kui rakenduse installis süsteem, värskenda seda süsteemi paketihalduriga."
+  },
+  "app.update.restart": {
+    "message": "Taaskäivita"
+  },
+  "app.update.whats_new": {
+    "message": "Vaata uuendusi"
+  },
+  "app.view.calendar": {
+    "message": "Kalender"
+  },
+  "app.view.contacts": {
+    "message": "Kontaktid"
+  },
+  "app.view.mail": {
+    "message": "Meil"
+  },
+  "app.view.notes": {
+    "message": "Märkmed"
+  },
+  "app.view.tasks": {
+    "message": "Tööülesanded"
+  },
+  "attachments.message_file": {
+    "message": "meil"
+  },
+  "attachments.open_as": {
+    "message": "Ava rakenduses…"
+  },
+  "attachments.open_external": {
+    "message": "Ava vaikerakenduses"
+  },
+  "attachments.open_preview": {
+    "message": "Eelvaade"
+  },
+  "attachments.open_tab": {
+    "message": "Ava uuel vahekaardil"
+  },
+  "attachments.preview.close": {
+    "message": "Sulge"
+  },
+  "attachments.preview.open": {
+    "message": "Ava teises rakenduses"
+  },
+  "attachments.save": {
+    "message": "Salvesta…"
+  },
+  "attachments.save_all": {
+    "message": "Salvesta kõik…"
+  },
+  "attachments.save_dialog_failed": {
+    "message": "Salvestusdialoogi ei õnnestunud avada: {reason}"
+  },
+  "attachments.save_failed": {
+    "message": "Faili {file} ei õnnestunud salvestada: {reason}"
+  },
+  "attachments.save_here": {
+    "message": "Salvesta siia"
+  },
+  "attachments.source_file": {
+    "message": "meili lähtekood"
+  },
+  "attachments.winmail_unreadable": {
+    "message": "Seda winmail.dat-faili ei õnnestunud lugeda."
+  },
+  "auto_reply.cancel": {
+    "message": "Tühista"
+  },
+  "auto_reply.contacts_only": {
+    "message": "Vasta ainult minu kontaktidele"
+  },
+  "auto_reply.exchange.address": {
+    "message": "Automaatvastused nõuavad, et konto sisselogimisnimi oleks selle meiliaadress."
+  },
+  "auto_reply.first_day": {
+    "message": "Esimene päev"
+  },
+  "auto_reply.first_day.none": {
+    "message": "Kohe"
+  },
+  "auto_reply.last_before_first": {
+    "message": "Viimane päev on enne esimest."
+  },
+  "auto_reply.last_day": {
+    "message": "Viimane päev"
+  },
+  "auto_reply.last_day.none": {
+    "message": "Kuni väljalülitamiseni"
+  },
+  "auto_reply.main_closed": {
+    "message": "Peaaken on suletud."
+  },
+  "auto_reply.message": {
+    "message": "Sõnum"
+  },
+  "auto_reply.no_text": {
+    "message": "Kirjuta saadetav vastus."
+  },
+  "auto_reply.on": {
+    "message": "Saada automaatvastuseid"
+  },
+  "auto_reply.read_failed": {
+    "message": "Sätteid ei õnnestunud lugeda: {reason}"
+  },
+  "auto_reply.reading": {
+    "message": "Sätete lugemine…"
+  },
+  "auto_reply.save": {
+    "message": "Salvesta"
+  },
+  "auto_reply.save_failed": {
+    "message": "Ei salvestatud: {reason}"
+  },
+  "auto_reply.saving": {
+    "message": "Salvestamine…"
+  },
+  "auto_reply.subject": {
+    "message": "Teema"
+  },
+  "auto_reply.title": {
+    "message": "Automaatvastused"
+  },
+  "calendar.agenda.empty": {
+    "message": "Midagi pole kavas"
+  },
+  "calendar.agenda.today": {
+    "message": "Täna, {day}"
+  },
+  "calendar.all_day": {
+    "message": "Terve päev"
+  },
+  "calendar.birthday": {
+    "message": "{name} – sünnipäev"
+  },
+  "calendar.birthday.age": {
+    "message": "{name} – sünnipäev ({age})"
+  },
+  "calendar.birthdays": {
+    "message": "Sünnipäevad"
+  },
+  "calendar.card.accepted": {
+    "message": "Nõustunud"
+  },
+  "calendar.card.declined": {
+    "message": "Keeldunud"
+  },
+  "calendar.card.delete": {
+    "message": "Kustuta"
+  },
+  "calendar.card.edit": {
+    "message": "Redigeeri"
+  },
+  "calendar.card.join": {
+    "message": "Liitu"
+  },
+  "calendar.card.more_people": {
+    "message": "{count, plural, one {ja veel #} other {ja veel #}}"
+  },
+  "calendar.card.no_reply": {
+    "message": "Vastamata"
+  },
+  "calendar.card.organizer": {
+    "message": "Korraldaja"
+  },
+  "calendar.card.tentative": {
+    "message": "Esialgne"
+  },
+  "calendar.changed_elsewhere": {
+    "message": "seda muudeti või see kustutati vahepeal mujal. Kalender näitab nüüd tegelikku seisu."
+  },
+  "calendar.country.australia": {
+    "message": "Austraalia"
+  },
+  "calendar.country.austria": {
+    "message": "Austria"
+  },
+  "calendar.country.brazil": {
+    "message": "Brasiilia"
+  },
+  "calendar.country.bulgaria": {
+    "message": "Bulgaaria"
+  },
+  "calendar.country.canada": {
+    "message": "Kanada"
+  },
+  "calendar.country.china": {
+    "message": "Hiina"
+  },
+  "calendar.country.croatia": {
+    "message": "Horvaatia"
+  },
+  "calendar.country.czechia": {
+    "message": "Tšehhi"
+  },
+  "calendar.country.denmark": {
+    "message": "Taani"
+  },
+  "calendar.country.finland": {
+    "message": "Soome"
+  },
+  "calendar.country.france": {
+    "message": "Prantsusmaa"
+  },
+  "calendar.country.germany": {
+    "message": "Saksamaa"
+  },
+  "calendar.country.greece": {
+    "message": "Kreeka"
+  },
+  "calendar.country.hungary": {
+    "message": "Ungari"
+  },
+  "calendar.country.india": {
+    "message": "India"
+  },
+  "calendar.country.ireland": {
+    "message": "Iirimaa"
+  },
+  "calendar.country.italy": {
+    "message": "Itaalia"
+  },
+  "calendar.country.japan": {
+    "message": "Jaapan"
+  },
+  "calendar.country.latvia": {
+    "message": "Läti"
+  },
+  "calendar.country.lithuania": {
+    "message": "Leedu"
+  },
+  "calendar.country.mexico": {
+    "message": "Mehhiko"
+  },
+  "calendar.country.netherlands": {
+    "message": "Holland"
+  },
+  "calendar.country.new_zealand": {
+    "message": "Uus-Meremaa"
+  },
+  "calendar.country.norway": {
+    "message": "Norra"
+  },
+  "calendar.country.poland": {
+    "message": "Poola"
+  },
+  "calendar.country.portugal": {
+    "message": "Portugal"
+  },
+  "calendar.country.romania": {
+    "message": "Rumeenia"
+  },
+  "calendar.country.russia": {
+    "message": "Venemaa"
+  },
+  "calendar.country.slovakia": {
+    "message": "Slovakkia"
+  },
+  "calendar.country.slovenia": {
+    "message": "Sloveenia"
+  },
+  "calendar.country.spain": {
+    "message": "Hispaania"
+  },
+  "calendar.country.sweden": {
+    "message": "Rootsi"
+  },
+  "calendar.country.switzerland": {
+    "message": "Šveits"
+  },
+  "calendar.country.turkey": {
+    "message": "Türgi"
+  },
+  "calendar.country.ukraine": {
+    "message": "Ukraina"
+  },
+  "calendar.country.united_kingdom": {
+    "message": "Ühendkuningriik"
+  },
+  "calendar.country.united_states": {
+    "message": "Ameerika Ühendriigid"
+  },
+  "calendar.date.agenda": {
+    "message": "%A, %-d. %B"
+  },
+  "calendar.date.month": {
+    "message": "%B"
+  },
+  "calendar.date.short": {
+    "message": "%a, %-d. %b"
+  },
+  "calendar.date.short_time": {
+    "message": "%a, %-d. %b, %H:%M"
+  },
+  "calendar.date.short_year": {
+    "message": "%a, %-d. %b %Y"
+  },
+  "calendar.date.weekday": {
+    "message": "%a"
+  },
+  "calendar.delete.button": {
+    "message": "Kustuta"
+  },
+  "calendar.delete.text": {
+    "message": "Kalender ja kõik selle sündmused kustutatakse serverist."
+  },
+  "calendar.delete.title": {
+    "message": "Kas kustutada {name}?"
+  },
+  "calendar.dialog.cancel": {
+    "message": "Tühista"
+  },
+  "calendar.dialog.checking": {
+    "message": "Lingi kontrollimine…"
+  },
+  "calendar.dialog.colour": {
+    "message": "Värv"
+  },
+  "calendar.dialog.country": {
+    "message": "Riik"
+  },
+  "calendar.dialog.edit": {
+    "message": "Kalendri redigeerimine"
+  },
+  "calendar.dialog.holidays": {
+    "message": "Pühade lisamine"
+  },
+  "calendar.dialog.link": {
+    "message": "Link"
+  },
+  "calendar.dialog.link_placeholder": {
+    "message": "https://… või webcal://…"
+  },
+  "calendar.dialog.name": {
+    "message": "Nimi"
+  },
+  "calendar.dialog.name_or_own": {
+    "message": "Nimi (tühjana kalendri enda nimi)"
+  },
+  "calendar.dialog.new": {
+    "message": "Uus kalender"
+  },
+  "calendar.dialog.no_link": {
+    "message": "Kleebi kalendri link."
+  },
+  "calendar.dialog.no_name": {
+    "message": "Pane sellele nimi."
+  },
+  "calendar.dialog.not_a_calendar": {
+    "message": "Link ei andnud kalendrit: {reason}"
+  },
+  "calendar.dialog.save": {
+    "message": "Salvesta"
+  },
+  "calendar.dialog.subscribe": {
+    "message": "Kalendri tellimine"
+  },
+  "calendar.dialog.subscribe_button": {
+    "message": "Telli"
+  },
+  "calendar.holidays.name": {
+    "message": "Pühad: {country}"
+  },
+  "calendar.import.button": {
+    "message": "Impordi"
+  },
+  "calendar.list.add": {
+    "message": "Lisa kalender"
+  },
+  "calendar.list.delete": {
+    "message": "Kustuta…"
+  },
+  "calendar.list.edit": {
+    "message": "Redigeeri…"
+  },
+  "calendar.list.empty": {
+    "message": "Sellel kontol pole kalendreid."
+  },
+  "calendar.list.export": {
+    "message": "Ekspordi…"
+  },
+  "calendar.list.heading": {
+    "message": "MINU KALENDRID"
+  },
+  "calendar.list.holidays": {
+    "message": "Lisa pühad…"
+  },
+  "calendar.list.import": {
+    "message": "Impordi sündmused…"
+  },
+  "calendar.list.new": {
+    "message": "Uus kalender…"
+  },
+  "calendar.list.subscribe": {
+    "message": "Telli kalender…"
+  },
+  "calendar.list.unsubscribe": {
+    "message": "Loobu tellimusest…"
+  },
+  "calendar.loading": {
+    "message": "Laadimine…"
+  },
+  "calendar.mini.weekdays": {
+    "message": "E T K N R L P"
+  },
+  "calendar.month.more": {
+    "message": "veel {count}"
+  },
+  "calendar.search.none": {
+    "message": "Sobivaid sündmusi pole"
+  },
+  "calendar.span.agenda": {
+    "message": "Päevakava"
+  },
+  "calendar.span.day": {
+    "message": "Päev"
+  },
+  "calendar.span.month": {
+    "message": "Kuu"
+  },
+  "calendar.span.week": {
+    "message": "Nädal"
+  },
+  "calendar.span.work_week": {
+    "message": "Töönädal"
+  },
+  "calendar.span.year": {
+    "message": "Aasta"
+  },
+  "calendar.subscribe.sample_account": {
+    "message": "Näidiskontod tellimusi ei salvesta. Lisa esmalt oma konto."
+  },
+  "calendar.subscribed": {
+    "message": "Tellitud"
+  },
+  "calendar.unsubscribe.button": {
+    "message": "Loobu tellimusest"
+  },
+  "calendar.unsubscribe.text": {
+    "message": "Selle sündmused kaovad konto kalendrist. Allikas ei muutu midagi."
+  },
+  "calendar.unsubscribe.title": {
+    "message": "Kas loobuda kalendri {name} tellimusest?"
+  },
+  "calendar.week_number": {
+    "message": "N{week}"
+  },
+  "calendar.when.all_day": {
+    "message": "{day} · Terve päev"
+  },
+  "calendar.when.all_days": {
+    "message": "{first} – {last} · Terve päev"
+  },
+  "calendar.when.range": {
+    "message": "{from} – {to}"
+  },
+  "calendar.when.times": {
+    "message": "{day} · {from} – {to}"
+  },
+  "command.ahead": {
+    "message": "Edasi"
+  },
+  "command.back": {
+    "message": "Tagasi"
+  },
+  "command.close_tab": {
+    "message": "Sule vahekaart"
+  },
+  "command.collapse_ribbon": {
+    "message": "Ahenda lint"
+  },
+  "command.delete_folder": {
+    "message": "Kustuta kaust…"
+  },
+  "command.empty_folder": {
+    "message": "Tühjenda kaust…"
+  },
+  "command.find": {
+    "message": "Otsi"
+  },
+  "command.import_mail": {
+    "message": "Impordi meil…"
+  },
+  "command.mark_all_read": {
+    "message": "Märgi kõik loetuks"
+  },
+  "command.new_contact": {
+    "message": "Uus kontakt"
+  },
+  "command.new_event": {
+    "message": "Uus sündmus"
+  },
+  "command.new_folder": {
+    "message": "Uus kaust…"
+  },
+  "command.new_mail": {
+    "message": "Uus meil"
+  },
+  "command.new_note": {
+    "message": "Uus märge"
+  },
+  "command.new_task": {
+    "message": "Uus tööülesanne"
+  },
+  "command.next_mail": {
+    "message": "Järgmine meil"
+  },
+  "command.next_tab": {
+    "message": "Järgmine vahekaart"
+  },
+  "command.previous_mail": {
+    "message": "Eelmine meil"
+  },
+  "command.previous_tab": {
+    "message": "Eelmine vahekaart"
+  },
+  "command.quit": {
+    "message": "Välju"
+  },
+  "command.rename_folder": {
+    "message": "Nimeta kaust ümber…"
+  },
+  "command.select_all": {
+    "message": "Vali kõik meilid"
+  },
+  "command.send_receive": {
+    "message": "Kontrolli uut meili"
+  },
+  "command.settings": {
+    "message": "Sätted…"
+  },
+  "command.side_pane": {
+    "message": "Külgpaan"
+  },
+  "command.summarize": {
+    "message": "Koosta kokkuvõte"
+  },
+  "command.translate": {
+    "message": "Tõlgi"
+  },
+  "command.zoom_reset": {
+    "message": "Tegelik suurus"
+  },
+  "composer.account_gone": {
+    "message": "{address} eemaldati kontodest, seega ei saa selle kaudu saata."
+  },
+  "composer.ai": {
+    "message": "AI"
+  },
+  "composer.ai.ask": {
+    "message": "Küsi"
+  },
+  "composer.ai.asking": {
+    "message": "Küsin…"
+  },
+  "composer.ai.discard": {
+    "message": "Loobu"
+  },
+  "composer.ai.keep": {
+    "message": "Lisa"
+  },
+  "composer.ai.placeholder": {
+    "message": "Mida see peaks ütlema? Kui tekst on valitud: kuidas seda muuta"
+  },
+  "composer.ai.tooltip": {
+    "message": "Kirjuta märkmetest või kirjuta valitud tekst ümber"
+  },
+  "composer.attach": {
+    "message": "Manusta fail"
+  },
+  "composer.attach.chooser_failed": {
+    "message": "Failivalijat ei õnnestunud avada: {reason}"
+  },
+  "composer.attach.failed": {
+    "message": "Faili „{name}“ ei saa manustada: {reason}"
+  },
+  "composer.attach.folder": {
+    "message": "„{name}“ on kaust; manustada saab ainult faile."
+  },
+  "composer.attach.prompt": {
+    "message": "Manusta"
+  },
+  "composer.attachment.remove": {
+    "message": "Eemalda"
+  },
+  "composer.bad_address": {
+    "message": "{field}: „{wrong}“ ei ole meiliaadress."
+  },
+  "composer.cannot_save": {
+    "message": "Mustandit ei saa salvestada, sest selle konto või peaaken on kadunud. Kopeeri tekst või loobu."
+  },
+  "composer.check.no_subject": {
+    "message": "Sellel pole teemat."
+  },
+  "composer.check.promised_file": {
+    "message": "Seal on „{word}“, kuid midagi pole manustatud."
+  },
+  "composer.check.send_anyway": {
+    "message": "Kas saata siiski?"
+  },
+  "composer.check.send_untitled": {
+    "message": "Kas saata ilma teemata?"
+  },
+  "composer.discard": {
+    "message": "Loobu"
+  },
+  "composer.discard.text": {
+    "message": "Seda ei saadeta ja selle mustand kustutatakse."
+  },
+  "composer.discard.title": {
+    "message": "Kas loobuda sellest meilist?"
+  },
+  "composer.draft_failed": {
+    "message": "Mustandit ei salvestatud: {reason}"
+  },
+  "composer.field.bcc": {
+    "message": "Pimekoopia"
+  },
+  "composer.field.cc": {
+    "message": "Koopia"
+  },
+  "composer.field.from": {
+    "message": "Saatja"
+  },
+  "composer.field.subject": {
+    "message": "Teema"
+  },
+  "composer.field.to": {
+    "message": "Adressaat"
+  },
+  "composer.format.bold": {
+    "message": "Paks"
+  },
+  "composer.format.bullets": {
+    "message": "Täpploend"
+  },
+  "composer.format.clear": {
+    "message": "Eemalda vorming"
+  },
+  "composer.format.color": {
+    "message": "Teksti värv"
+  },
+  "composer.format.color.none": {
+    "message": "Puudub"
+  },
+  "composer.format.highlight": {
+    "message": "Esiletõst"
+  },
+  "composer.format.italic": {
+    "message": "Kursiiv"
+  },
+  "composer.format.link": {
+    "message": "Link"
+  },
+  "composer.format.link.address": {
+    "message": "Lingi aadress"
+  },
+  "composer.format.link.apply": {
+    "message": "Rakenda"
+  },
+  "composer.format.link.remove": {
+    "message": "Eemalda link"
+  },
+  "composer.format.numbers": {
+    "message": "Numberloend"
+  },
+  "composer.format.picture": {
+    "message": "Lisa pilt"
+  },
+  "composer.format.font": {
+    "message": "Font"
+  },
+  "composer.format.font.reader": {
+    "message": "Vaikefont"
+  },
+  "composer.format.size": {
+    "message": "Fondi suurus"
+  },
+  "composer.format.size.reader": {
+    "message": "Vaikimisi"
+  },
+  "composer.format.pasted": {
+    "message": "Kleebitud pilt"
+  },
+  "composer.format.picture.not_image": {
+    "message": "{name} ei ole pilt; lisa see hoopis manusena."
+  },
+  "composer.format.strike": {
+    "message": "Läbikriipsutus"
+  },
+  "composer.format.underline": {
+    "message": "Allajoonimine"
+  },
+  "composer.later": {
+    "message": "Saada hiljem"
+  },
+  "composer.later.pick": {
+    "message": "Vali kuupäev ja kellaaeg…"
+  },
+  "composer.later.title": {
+    "message": "Saada ajal"
+  },
+  "composer.main_closed": {
+    "message": "Peaaken on suletud, seega ei saa meili saata."
+  },
+  "composer.message_not_sent": {
+    "message": "Meili ei saadetud: {reason}"
+  },
+  "composer.new": {
+    "message": "Uus sõnum"
+  },
+  "composer.no_recipient": {
+    "message": "Lisa vähemalt üks adressaat."
+  },
+  "composer.no_sender": {
+    "message": "Ükski siinne konto ei saada meili. Lülita jaotises Kontod mõnel Meil sisse."
+  },
+  "composer.not_sent": {
+    "message": "Ei saadetud: {reason}"
+  },
+  "composer.open_failed": {
+    "message": "Uue meili akent ei õnnestunud avada: {reason}"
+  },
+  "composer.receipt": {
+    "message": "Lugemisteatis"
+  },
+  "composer.receipt.tooltip": {
+    "message": "Palu teatada, kui seda loetakse; paljude saatjate rakendused eiravad seda"
+  },
+  "composer.send": {
+    "message": "Saada"
+  },
+  "composer.sending": {
+    "message": "Saatmine…"
+  },
+  "composer.suggestion.group": {
+    "message": "rühm · {count, plural, one {# inimene} other {# inimest}}"
+  },
+  "composer.templates": {
+    "message": "Mallid"
+  },
+  "composer.templates.save": {
+    "message": "Salvesta mallina"
+  },
+  "composer.templates.saved": {
+    "message": "Salvestatud mallina „{name}“."
+  },
+  "contacts.all": {
+    "message": "Kontaktid"
+  },
+  "contacts.bad_address": {
+    "message": "„{address}“ ei ole aadress."
+  },
+  "contacts.book.default": {
+    "message": "Minu kontaktid"
+  },
+  "contacts.cancel": {
+    "message": "Tühista"
+  },
+  "contacts.card.birthday": {
+    "message": "Sünnipäev"
+  },
+  "contacts.card.email": {
+    "message": "MEIL"
+  },
+  "contacts.card.people": {
+    "message": "INIMESED"
+  },
+  "contacts.card.phone": {
+    "message": "TELEFON"
+  },
+  "contacts.delete": {
+    "message": "Kustuta"
+  },
+  "contacts.delete.button": {
+    "message": "Kustuta"
+  },
+  "contacts.delete.text": {
+    "message": "Kontakt kustutatakse konto aadressiraamatust."
+  },
+  "contacts.delete.title": {
+    "message": "Kas kustutada {name}?"
+  },
+  "contacts.directory": {
+    "message": "Kataloog"
+  },
+  "contacts.edit": {
+    "message": "Redigeeri"
+  },
+  "contacts.edit.title": {
+    "message": "Kontakti redigeerimine"
+  },
+  "contacts.exchange.too_many": {
+    "message": "Exchange hoiab kontakti kohta kuni kolme aadressi ja kolme telefoninumbrit."
+  },
+  "contacts.export.file": {
+    "message": "kontaktid"
+  },
+  "contacts.field.email": {
+    "message": "Meil"
+  },
+  "contacts.field.name": {
+    "message": "Nimi"
+  },
+  "contacts.field.one_per_line": {
+    "message": "üks real"
+  },
+  "contacts.field.organization": {
+    "message": "Organisatsioon"
+  },
+  "contacts.field.phone": {
+    "message": "Telefon"
+  },
+  "contacts.field.photo": {
+    "message": "Pilt"
+  },
+  "contacts.group.edit.title": {
+    "message": "Rühma redigeerimine"
+  },
+  "contacts.group.empty": {
+    "message": "Lisa rühma vähemalt üks inimene."
+  },
+  "contacts.group.members": {
+    "message": "Inimesed"
+  },
+  "contacts.group.members_hint": {
+    "message": "Üks real: Nimi <aadress>"
+  },
+  "contacts.group.new.title": {
+    "message": "Uus rühm"
+  },
+  "contacts.group.no_card": {
+    "message": "Apple hoiab rühmas ainult kontaktikaardiga inimesi; lisa esmalt kaart neile: {addresses}"
+  },
+  "contacts.group.people": {
+    "message": "{count, plural, one {# inimene} other {# inimest}}"
+  },
+  "contacts.group.unsupported": {
+    "message": "Sellel kontol ei saa rühmi luua ega muuta."
+  },
+  "contacts.import.button": {
+    "message": "Impordi"
+  },
+  "contacts.loading": {
+    "message": "Laadimine…"
+  },
+  "contacts.missing_name": {
+    "message": "Kirjuta nimi või aadress."
+  },
+  "contacts.new.title": {
+    "message": "Uus kontakt"
+  },
+  "contacts.none": {
+    "message": "Kontakte pole"
+  },
+  "contacts.none_match": {
+    "message": "Sobivaid kontakte pole"
+  },
+  "contacts.photo.choose": {
+    "message": "Vali pilt…"
+  },
+  "contacts.photo.not_picture": {
+    "message": "See fail pole pilt, mida see rakendus lugeda oskab."
+  },
+  "contacts.photo.remove": {
+    "message": "Eemalda"
+  },
+  "contacts.save": {
+    "message": "Salvesta"
+  },
+  "contacts.select": {
+    "message": "Vali kontakt"
+  },
+  "contacts.window_closed": {
+    "message": "Peaaken on suletud."
+  },
+  "contacts.write_to_all": {
+    "message": "Kirjuta kõigile"
+  },
+  "dates.full": {
+    "message": "%A, %-d. %B %Y"
+  },
+  "dates.month_year": {
+    "message": "%B %Y"
+  },
+  "dates.range": {
+    "message": "{first} – {last}"
+  },
+  "dates.range.date": {
+    "message": "%-d. %B %Y"
+  },
+  "dates.range.day_year": {
+    "message": "%-d. %B %Y"
+  },
+  "dates.range.month_day": {
+    "message": "%-d. %B"
+  },
+  "dates.range.month_day_year": {
+    "message": "%-d. %B %Y"
+  },
+  "dates.weekday_time": {
+    "message": "%a %H:%M"
+  },
+  "event.add_meeting_link": {
+    "message": "Lisa koosoleku link"
+  },
+  "event.availability.asking": {
+    "message": "Küsin…"
+  },
+  "event.availability.day_after": {
+    "message": "Päev hiljem"
+  },
+  "event.availability.day_before": {
+    "message": "Päev varem"
+  },
+  "event.availability.free_at": {
+    "message": "Kõigile sobivad ajad"
+  },
+  "event.availability.no_free_time": {
+    "message": "Vahemikus 7.00–21.00 pole ühtegi kõigile sobivat aega."
+  },
+  "event.availability.unknown": {
+    "message": "teadmata"
+  },
+  "event.calendars_loading": {
+    "message": "Kalendreid alles laaditakse."
+  },
+  "event.cancel": {
+    "message": "Tühista"
+  },
+  "event.check_availability": {
+    "message": "Kontrolli saadavust"
+  },
+  "event.delete.button": {
+    "message": "Kustuta"
+  },
+  "event.delete.text": {
+    "message": "See kustutatakse serveris olevast kalendrist."
+  },
+  "event.delete.title": {
+    "message": "Kas kustutada {title}?"
+  },
+  "event.delete.title_untitled": {
+    "message": "Kas kustutada see sündmus?"
+  },
+  "event.dialog.edit": {
+    "message": "Sündmuse redigeerimine"
+  },
+  "event.dialog.edit_all": {
+    "message": "Kõigi sündmuste redigeerimine"
+  },
+  "event.dialog.edit_one": {
+    "message": "Selle sündmuse redigeerimine"
+  },
+  "event.dialog.new": {
+    "message": "Uus sündmus"
+  },
+  "event.end_before_start": {
+    "message": "Lõpp on enne algust."
+  },
+  "event.field.all_day": {
+    "message": "Terve päev"
+  },
+  "event.field.calendar": {
+    "message": "Kalender"
+  },
+  "event.field.end": {
+    "message": "Lõpp"
+  },
+  "event.field.every": {
+    "message": "Iga"
+  },
+  "event.field.invite": {
+    "message": "Kutsu"
+  },
+  "event.field.notes": {
+    "message": "Märkmed"
+  },
+  "event.field.place": {
+    "message": "Koht"
+  },
+  "event.field.private": {
+    "message": "Privaatne"
+  },
+  "event.field.reminder": {
+    "message": "Meeldetuletus"
+  },
+  "event.field.repeat": {
+    "message": "Kordumine"
+  },
+  "event.field.show_as": {
+    "message": "Näita olekuna"
+  },
+  "event.field.start": {
+    "message": "Algus"
+  },
+  "event.field.title": {
+    "message": "Pealkiri"
+  },
+  "event.field.until": {
+    "message": "Kuni"
+  },
+  "event.field.zone": {
+    "message": "Ajavöönd"
+  },
+  "event.invite.bad_addresses": {
+    "message": "Mõni kutsutav aadress pole õige."
+  },
+  "event.invite.none_yet": {
+    "message": "Esmalt kirjuta, keda kutsuda."
+  },
+  "event.invite.placeholder": {
+    "message": "Kutsutavad aadressid, kui neid on"
+  },
+  "event.main_window_closed": {
+    "message": "Peaaken on suletud."
+  },
+  "event.no_days": {
+    "message": "Vali päevad."
+  },
+  "event.no_title": {
+    "message": "(Pealkirjata)"
+  },
+  "event.no_writable_calendar": {
+    "message": "Sellel kontol pole kalendrit, kuhu sündmusi lisada."
+  },
+  "event.reminder.at_start": {
+    "message": "Alguses"
+  },
+  "event.reminder.days": {
+    "message": "{count, plural, one {# päev enne} other {# päeva enne}}"
+  },
+  "event.reminder.hours": {
+    "message": "{count, plural, one {# tund enne} other {# tundi enne}}"
+  },
+  "event.reminder.minutes": {
+    "message": "{count, plural, one {# minut enne} other {# minutit enne}}"
+  },
+  "event.reminder.none": {
+    "message": "Puudub"
+  },
+  "event.reminder.weeks": {
+    "message": "{count, plural, one {# nädal enne} other {# nädalat enne}}"
+  },
+  "event.repeat.as_it_is": {
+    "message": "Nagu on"
+  },
+  "event.repeat.bad_every": {
+    "message": "Kordamise samm peab olema 1 kuni 99."
+  },
+  "event.repeat.daily": {
+    "message": "Iga päev"
+  },
+  "event.repeat.every_n": {
+    "message": "Iga {count} {unit} järel"
+  },
+  "event.repeat.monthly": {
+    "message": "Iga kuu"
+  },
+  "event.repeat.never": {
+    "message": "Mitte kunagi"
+  },
+  "event.repeat.no_end": {
+    "message": "Lõputu"
+  },
+  "event.repeat.repeats": {
+    "message": "Kordub"
+  },
+  "event.repeat.unit.days": {
+    "message": "päeva"
+  },
+  "event.repeat.unit.months": {
+    "message": "kuu"
+  },
+  "event.repeat.unit.weeks": {
+    "message": "nädala"
+  },
+  "event.repeat.unit.years": {
+    "message": "aasta"
+  },
+  "event.repeat.until": {
+    "message": "kuni {day}"
+  },
+  "event.repeat.until_before_start": {
+    "message": "Kordumine lõpeb enne sündmuse algust."
+  },
+  "event.repeat.weekdays": {
+    "message": "Igal tööpäeval"
+  },
+  "event.repeat.weekly": {
+    "message": "Iga nädal"
+  },
+  "event.repeat.yearly": {
+    "message": "Iga aasta"
+  },
+  "event.save": {
+    "message": "Salvesta"
+  },
+  "event.series.all": {
+    "message": "Kõik sündmused"
+  },
+  "event.series.cancel": {
+    "message": "Tühista"
+  },
+  "event.series.delete.text": {
+    "message": "Kas kustutada ainult see sündmus või kõik sarja sündmused?"
+  },
+  "event.series.delete.title": {
+    "message": "Korduva sündmuse kustutamine"
+  },
+  "event.series.edit.text": {
+    "message": "Kas muuta ainult seda sündmust või kõiki sarja sündmusi?"
+  },
+  "event.series.edit.title": {
+    "message": "Korduva sündmuse redigeerimine"
+  },
+  "event.series.move.text": {
+    "message": "Kas teisaldada ainult see sündmus või kõik sarja sündmused?"
+  },
+  "event.series.move.title": {
+    "message": "Korduva sündmuse teisaldamine"
+  },
+  "event.series.this": {
+    "message": "See sündmus"
+  },
+  "event.show_as.away": {
+    "message": "Eemal"
+  },
+  "event.show_as.busy": {
+    "message": "Hõivatud"
+  },
+  "event.show_as.free": {
+    "message": "Vaba"
+  },
+  "event.show_as.tentative": {
+    "message": "Esialgne"
+  },
+  "folder.cancel": {
+    "message": "Tühista"
+  },
+  "folder.connecting": {
+    "message": "Ühenduse loomine…"
+  },
+  "folder.delete.button": {
+    "message": "Kustuta"
+  },
+  "folder.delete.label.text": {
+    "message": "Selle meil jääb kausta Kogu meil."
+  },
+  "folder.delete.label.title": {
+    "message": "Kas kustutada silt {label}?"
+  },
+  "folder.delete.text": {
+    "message": "Kaust, selles olevad kaustad ja kogu nende meil kustutatakse serverist."
+  },
+  "folder.delete.title": {
+    "message": "Kas kustutada {folder} jäädavalt?"
+  },
+  "folder.delete.to_trash.text": {
+    "message": "Kaust ja selles olev meil teisaldatakse kausta {trash}, kust need saab tagasi tuua."
+  },
+  "folder.delete.to_trash.title": {
+    "message": "Kas teisaldada {folder} kausta {trash}?"
+  },
+  "folder.empty.button": {
+    "message": "Tühjenda"
+  },
+  "folder.empty.text": {
+    "message": "Kogu selles olev meil kustutatakse jäädavalt."
+  },
+  "folder.empty.title": {
+    "message": "Kas tühjendada {folder}?"
+  },
+  "folder.failed.create": {
+    "message": "Kausta ei loodud: {reason}"
+  },
+  "folder.failed.delete": {
+    "message": "Kausta ei kustutatud: {reason}"
+  },
+  "folder.failed.empty": {
+    "message": "Kausta ei tühjendatud: {reason}"
+  },
+  "folder.failed.move": {
+    "message": "Kausta ei teisaldatud: {reason}"
+  },
+  "folder.failed.rename": {
+    "message": "Kausta ei nimetatud ümber: {reason}"
+  },
+  "folder.heading": {
+    "message": "KAUSTAD"
+  },
+  "folder.import.button": {
+    "message": "Impordi"
+  },
+  "folder.import.done": {
+    "message": "{count, plural, one {# meil imporditud.} other {# meili imporditud.}}"
+  },
+  "folder.import.failed": {
+    "message": "Meili ei imporditud: {reason}"
+  },
+  "folder.loading": {
+    "message": "Laadimine…"
+  },
+  "folder.menu.delete": {
+    "message": "Kustuta kaust"
+  },
+  "folder.menu.empty": {
+    "message": "Tühjenda kaust"
+  },
+  "folder.menu.import": {
+    "message": "Impordi meil…"
+  },
+  "folder.menu.new": {
+    "message": "Uus kaust…"
+  },
+  "folder.menu.rename": {
+    "message": "Nimeta ümber…"
+  },
+  "folder.name.missing": {
+    "message": "Pane sellele nimi."
+  },
+  "folder.name.placeholder": {
+    "message": "Nimi"
+  },
+  "folder.new.tip": {
+    "message": "Uus kaust"
+  },
+  "folder.new.title": {
+    "message": "Uus kaust"
+  },
+  "folder.rename.title": {
+    "message": "Kausta ümbernimetamine"
+  },
+  "folder.retry": {
+    "message": "Proovi uuesti"
+  },
+  "folder.role.all": {
+    "message": "Kogu meil"
+  },
+  "folder.role.archive": {
+    "message": "Arhiiv"
+  },
+  "folder.role.drafts": {
+    "message": "Mustandid"
+  },
+  "folder.role.flagged": {
+    "message": "Lipuga"
+  },
+  "folder.role.important": {
+    "message": "Tähtis"
+  },
+  "folder.role.inbox": {
+    "message": "Sisendkaust"
+  },
+  "folder.role.junk": {
+    "message": "Rämpspost"
+  },
+  "folder.role.sent": {
+    "message": "Saadetud üksused"
+  },
+  "folder.role.trash": {
+    "message": "Kustutatud üksused"
+  },
+  "folder.save": {
+    "message": "Salvesta"
+  },
+  "folder.sign_in.browser": {
+    "message": "Sirona Mail avab brauseris teenuse {provider}. Logi seal sisse ja luba juurdepääs meilile, kalendrile ja kontaktidele."
+  },
+  "folder.sign_in.button": {
+    "message": "Logi sisse"
+  },
+  "folder.sign_in.open_again": {
+    "message": "Ava {provider} uuesti"
+  },
+  "folder.sign_in.password": {
+    "message": "Sisesta konto parool. Mõni teenusepakkuja, näiteks iCloud, nõuab rakendusepõhist parooli, mille saab konto turbesätetest."
+  },
+  "folder.sign_in.title": {
+    "message": "Logi sisse: {address}"
+  },
+  "folder.sign_in.waiting": {
+    "message": "Lõpeta sisselogimine brauseris teenuse {provider} lehel."
+  },
+  "folder.sign_in.with": {
+    "message": "Logi sisse teenusega {provider}"
+  },
+  "invitation.accept": {
+    "message": "Nõustu"
+  },
+  "invitation.answer_failed": {
+    "message": "Kutsele ei vastatud: {reason}"
+  },
+  "invitation.answering": {
+    "message": "Vastamine…"
+  },
+  "invitation.cancelled": {
+    "message": "See sündmus tühistati."
+  },
+  "invitation.decline": {
+    "message": "Keeldu"
+  },
+  "invitation.mail.cancel.subject": {
+    "message": "Tühistatud: {title}"
+  },
+  "invitation.mail.cancel.text": {
+    "message": "{who} tühistas sündmuse {title}, {when}."
+  },
+  "invitation.mail.subject": {
+    "message": "Kutse: {title}"
+  },
+  "invitation.mail.text": {
+    "message": "{who} kutsub sind: {title}, {when}."
+  },
+  "invitation.mail.update.subject": {
+    "message": "Uuendatud: {title}"
+  },
+  "invitation.mail.update.text": {
+    "message": "{who} muutis sündmust {title}. Nüüd on see {when}."
+  },
+  "invitation.organizer": {
+    "message": "Korraldaja: {who}"
+  },
+  "invitation.remove": {
+    "message": "Eemalda kalendrist"
+  },
+  "invitation.removed": {
+    "message": "Sinu kalendrist eemaldatud."
+  },
+  "invitation.reply.subject": {
+    "message": "{answer, select, accepted {Nõustutud} tentative {Esialgne} other {Keeldutud}}: {title}"
+  },
+  "invitation.reply.text": {
+    "message": "{answer, select, accepted {{who} nõustus kutsega.} tentative {{who} nõustus kutsega esialgselt.} other {{who} keeldus kutsest.}}"
+  },
+  "invitation.sent": {
+    "message": "Kutsed on teel."
+  },
+  "invitation.tentative": {
+    "message": "Esialgne"
+  },
+  "invitation.they_answered": {
+    "message": "{answer, select, accepted {{who} nõustus.} tentative {{who} nõustus esialgselt.} declined {{who} keeldus.} other {{who} vastas.}}"
+  },
+  "invitation.you_answered": {
+    "message": "{answer, select, accepted {Sina nõustusid.} tentative {Sina nõustusid esialgselt.} declined {Sina keeldusid.} other {Sina vastasid.}}"
+  },
+  "keys.accounts": {
+    "message": "Lülitu selle koha kontole"
+  },
+  "keys.archive": {
+    "message": "Arhiivi valitud meil"
+  },
+  "keys.close_tab": {
+    "message": "Sule meili vahekaart"
+  },
+  "keys.delete": {
+    "message": "Kustuta valitud meil"
+  },
+  "keys.forward": {
+    "message": "Edasta"
+  },
+  "keys.move": {
+    "message": "Liigu meililoendis"
+  },
+  "keys.new_mail": {
+    "message": "Uus meil"
+  },
+  "keys.reply": {
+    "message": "Vasta"
+  },
+  "keys.reply_all": {
+    "message": "Vasta kõigile"
+  },
+  "keys.search": {
+    "message": "Otsi"
+  },
+  "keys.select_all": {
+    "message": "Vali loendis kogu meil"
+  },
+  "keys.select_more": {
+    "message": "Vali rohkem meile"
+  },
+  "keys.send": {
+    "message": "Saada koostamisaknas"
+  },
+  "keys.settings": {
+    "message": "Seaded"
+  },
+  "keys.spans": {
+    "message": "Päev, töönädal, nädal, kuu, aasta, päevakava"
+  },
+  "keys.step": {
+    "message": "Kalendris tagasi ja edasi"
+  },
+  "keys.switcher": {
+    "message": "Näita kontosid; nooled ja Enter valivad, Esc sulgeb"
+  },
+  "keys.tabs": {
+    "message": "Järgmine meili vahekaart (Shift: eelmine)"
+  },
+  "keys.title": {
+    "message": "Kiirklahvid"
+  },
+  "keys.today": {
+    "message": "Kalender tänasele"
+  },
+  "keys.views": {
+    "message": "Meil, kalender, kontaktid"
+  },
+  "mail.categories.bad_name": {
+    "message": "„{name}“ ei saa siin kategooriana säilitada."
+  },
+  "mail.categories.unsupported": {
+    "message": "Sellel kontol kategooriaid pole."
+  },
+  "mail.code.copied": {
+    "message": "{code} kopeeritud."
+  },
+  "mail.code.copy": {
+    "message": "Kopeeri kood"
+  },
+  "mail.delete_for_good.button": {
+    "message": "Kustuta"
+  },
+  "mail.delete_for_good.text": {
+    "message": "Neid ei saa taastada."
+  },
+  "mail.delete_for_good.title": {
+    "message": "{count, plural, =1 {Kas kustutada see meil jäädavalt?} other {Kas kustutada # meili jäädavalt?}}"
+  },
+  "mail.done.archived": {
+    "message": "Arhiivitud."
+  },
+  "mail.done.deleted": {
+    "message": "Kustutatud."
+  },
+  "mail.done.labelled": {
+    "message": "Sildistatud: {label}."
+  },
+  "mail.done.moved": {
+    "message": "Teisaldatud kausta {folder}."
+  },
+  "mail.done.to_junk": {
+    "message": "Teisaldatud rämpsposti."
+  },
+  "mail.done.to_trash": {
+    "message": "Teisaldatud prügikasti."
+  },
+  "mail.done.unlabelled": {
+    "message": "Silt {label} eemaldatud."
+  },
+  "mail.filter": {
+    "message": "Filtreeri"
+  },
+  "mail.filter.all": {
+    "message": "Kõik"
+  },
+  "mail.filter.attachments": {
+    "message": "Failidega"
+  },
+  "mail.filter.flagged": {
+    "message": "Lipuga"
+  },
+  "mail.filter.to_me": {
+    "message": "Mulle"
+  },
+  "mail.filter.unread": {
+    "message": "Lugemata"
+  },
+  "mail.folder.unknown": {
+    "message": "see kaust"
+  },
+  "mail.group.last_week": {
+    "message": "Eelmine nädal"
+  },
+  "mail.group.today": {
+    "message": "Täna"
+  },
+  "mail.group.yesterday": {
+    "message": "Eile"
+  },
+  "mail.labels_gmail_only": {
+    "message": "sildid on ainult Gmailis"
+  },
+  "mail.list.conversations": {
+    "message": "Näita vestlustena"
+  },
+  "mail.list.empty": {
+    "message": "Kaustas {folder} pole midagi"
+  },
+  "mail.list.empty.attachments": {
+    "message": "Kaustas {folder} pole failidega meile"
+  },
+  "mail.list.empty.flagged": {
+    "message": "Kaustas {folder} pole lipuga meile"
+  },
+  "mail.list.empty.to_me": {
+    "message": "Kaustas {folder} pole sulle saadetud meile"
+  },
+  "mail.list.empty.unread": {
+    "message": "Kaustas {folder} pole lugemata meile"
+  },
+  "mail.list.loading": {
+    "message": "Laadimine…"
+  },
+  "mail.list.no_results": {
+    "message": "Tulemusi pole"
+  },
+  "mail.list.no_results_in": {
+    "message": "Kaustas {folder} tulemusi pole"
+  },
+  "mail.list.searching": {
+    "message": "Otsimine…"
+  },
+  "mail.menu.archive": {
+    "message": "Arhiivi"
+  },
+  "mail.menu.block_sender": {
+    "message": "Blokeeri saatja"
+  },
+  "mail.menu.categories": {
+    "message": "Kategooriad"
+  },
+  "mail.menu.create_rule": {
+    "message": "Loo reegel…"
+  },
+  "mail.menu.delete": {
+    "message": "Kustuta"
+  },
+  "mail.menu.flag": {
+    "message": "Lipp"
+  },
+  "mail.menu.open_tab": {
+    "message": "Ava uuel vahekaardil"
+  },
+  "mail.menu.open_window": {
+    "message": "Ava uues aknas"
+  },
+  "mail.menu.print": {
+    "message": "Prindi…"
+  },
+  "mail.menu.save_eml": {
+    "message": "Salvesta .eml-failina…"
+  },
+  "mail.menu.unflag": {
+    "message": "Eemalda lipp"
+  },
+  "mail.menu.view_source": {
+    "message": "Kuva lähtekood"
+  },
+  "mail.missing.all_mail": {
+    "message": "Sellel kontol pole kogu meili kausta."
+  },
+  "mail.missing.archive": {
+    "message": "Sellel kontol pole arhiivikausta."
+  },
+  "mail.missing.inbox": {
+    "message": "Sellel kontol pole Sisendkausta."
+  },
+  "mail.missing.junk": {
+    "message": "Sellel kontol pole rämpsposti kausta."
+  },
+  "mail.missing.trash": {
+    "message": "Sellel kontol pole prügikasti kausta."
+  },
+  "mail.move_failed": {
+    "message": "Ei teisaldatud: {reason}"
+  },
+  "mail.new.count": {
+    "message": "{count, plural, one {# uus meil} other {# uut meili}}"
+  },
+  "mail.no_subject": {
+    "message": "(Teema puudub)"
+  },
+  "mail.search.in_all_accounts": {
+    "message": "„{query}“ kõigil kontodel"
+  },
+  "mail.search.in_all_folders": {
+    "message": "„{query}“ kõigis kaustades"
+  },
+  "mail.search.in_folder": {
+    "message": "„{query}“ kaustas {folder}"
+  },
+  "mail.search.scope.account": {
+    "message": "Kõik kaustad"
+  },
+  "mail.search.scope.all": {
+    "message": "Kõik kontod"
+  },
+  "mail.search.scope.folder": {
+    "message": "See kaust"
+  },
+  "mail.sort": {
+    "message": "Sortimine"
+  },
+  "mail.sort.a_first": {
+    "message": "A üleval"
+  },
+  "mail.sort.date": {
+    "message": "Kuupäev"
+  },
+  "mail.sort.from": {
+    "message": "Saatja"
+  },
+  "mail.sort.newest_first": {
+    "message": "Uusimad üleval"
+  },
+  "mail.sort.oldest_first": {
+    "message": "Vanimad üleval"
+  },
+  "mail.sort.subject": {
+    "message": "Teema"
+  },
+  "mail.sort.z_first": {
+    "message": "Z üleval"
+  },
+  "mail.tab.drop_here": {
+    "message": "Kukuta siia, et avada uuel vahekaardil"
+  },
+  "mail.tab.messages": {
+    "message": "{count, plural, one {# meil} other {# meili}}"
+  },
+  "mail.tab.no_message": {
+    "message": "Meili pole"
+  },
+  "mail.undo": {
+    "message": "Võta tagasi"
+  },
+  "menu.edit": {
+    "message": "Redigeeri"
+  },
+  "menu.file": {
+    "message": "Fail"
+  },
+  "menu.folder": {
+    "message": "Kaust"
+  },
+  "menu.go": {
+    "message": "Mine"
+  },
+  "menu.help": {
+    "message": "Abi"
+  },
+  "menu.hide_app": {
+    "message": "Peida Sirona Mail"
+  },
+  "menu.hide_others": {
+    "message": "Peida teised"
+  },
+  "menu.message": {
+    "message": "Meil"
+  },
+  "menu.minimize": {
+    "message": "Minimeeri"
+  },
+  "menu.services": {
+    "message": "Teenused"
+  },
+  "menu.show_all": {
+    "message": "Kuva kõik"
+  },
+  "menu.tools": {
+    "message": "Tööriistad"
+  },
+  "menu.view": {
+    "message": "Vaata"
+  },
+  "menu.zoom": {
+    "message": "Suumi"
+  },
+  "notes.change_failed": {
+    "message": "Märget ei õnnestunud salvestada: {reason}"
+  },
+  "notes.delete": {
+    "message": "Kustuta märge"
+  },
+  "notes.empty": {
+    "message": "Märkmeid veel pole."
+  },
+  "notes.loading": {
+    "message": "Märkmete laadimine…"
+  },
+  "notes.no_results": {
+    "message": "Ükski märge ei sobi."
+  },
+  "notes.none_open": {
+    "message": "Vali märge või kirjuta uus."
+  },
+  "notify.calendar.not_changed": {
+    "message": "Kalendrit ei muudetud: {reason}"
+  },
+  "notify.calendar_file.failed": {
+    "message": "Kalendrifaili ei töödeldud: {reason}"
+  },
+  "notify.contact.not_changed": {
+    "message": "Kontakti ei muudetud: {reason}"
+  },
+  "notify.contacts_file.failed": {
+    "message": "Kontaktifaili ei töödeldud: {reason}"
+  },
+  "notify.labels.not_changed": {
+    "message": "Silte ei muudetud: {reason}"
+  },
+  "notify.reminder.no_title": {
+    "message": "(Pealkirjata)"
+  },
+  "notify.reminder.snooze": {
+    "message": "Lükka {minutes} min edasi"
+  },
+  "notify.rule.not_saved": {
+    "message": "Reeglit ei salvestatud: {reason}"
+  },
+  "outbox.account_gone": {
+    "message": "Kontot {account} selle saatmiseks enam pole; see avati uuesti."
+  },
+  "outbox.failed": {
+    "message": "„{subject}“ jäi saatmata: {reason}. See avati uuesti."
+  },
+  "outbox.later": {
+    "message": "See saadetakse {when}, kui rakendus töötab. Peatamiseks ava selle mustand."
+  },
+  "outbox.save_failed": {
+    "message": "Väljundkasti ei salvestatud: {reason}"
+  },
+  "outbox.sending": {
+    "message": "Saatmine…"
+  },
+  "outbox.undo": {
+    "message": "Võta tagasi"
+  },
+  "outbox.unscheduled": {
+    "message": "Seda ei saadeta hiljem."
+  },
+  "print.cc": {
+    "message": "Koopia"
+  },
+  "print.date": {
+    "message": "%A, %-d. %B %Y %H:%M"
+  },
+  "print.date_label": {
+    "message": "Kuupäev"
+  },
+  "print.from": {
+    "message": "Saatja"
+  },
+  "print.open_first": {
+    "message": "Ava meil, seejärel prindi."
+  },
+  "print.to": {
+    "message": "Adressaat"
+  },
+  "print.write_failed": {
+    "message": "Prinditavat lehte ei õnnestunud kirjutada: {reason}"
+  },
+  "profile.backup.done": {
+    "message": "Profiil varundatud asukohta {path}"
+  },
+  "profile.backup.failed": {
+    "message": "Varundamine nurjus: {reason}"
+  },
+  "profile.backup.here": {
+    "message": "Varunda siia"
+  },
+  "profile.backup.picker_failed": {
+    "message": "Kaustavalijat ei õnnestunud avada: {reason}"
+  },
+  "profile.cancel": {
+    "message": "Tühista"
+  },
+  "profile.change.button": {
+    "message": "Muuda parooli"
+  },
+  "profile.change.done": {
+    "message": "Ülemparool muudetud."
+  },
+  "profile.change.title": {
+    "message": "Ülemparooli muutmine"
+  },
+  "profile.field.current": {
+    "message": "Praegune parool"
+  },
+  "profile.field.master": {
+    "message": "Ülemparool"
+  },
+  "profile.field.new": {
+    "message": "Uus parool"
+  },
+  "profile.field.repeat": {
+    "message": "Korda"
+  },
+  "profile.forget.button": {
+    "message": "Unusta sisselogimisandmed"
+  },
+  "profile.forget.text": {
+    "message": "Kontod, meil ja sätted jäävad; igale kontole logid uuesti sisse."
+  },
+  "profile.forget.title": {
+    "message": "Kas unustada salvestatud sisselogimisandmed?"
+  },
+  "profile.forgot": {
+    "message": "Ma unustasin selle"
+  },
+  "profile.problem.differ": {
+    "message": "Paroolid ei ühti."
+  },
+  "profile.problem.not_saved": {
+    "message": "Profiili ei õnnestunud salvestada."
+  },
+  "profile.problem.too_short": {
+    "message": "Vähemalt 8 märki."
+  },
+  "profile.problem.wrong": {
+    "message": "See pole ülemparool."
+  },
+  "profile.remove.about": {
+    "message": "Salvestatud sisselogimisandmed töötavad siis ainult selles arvutis."
+  },
+  "profile.remove.button": {
+    "message": "Eemalda parool"
+  },
+  "profile.remove.done": {
+    "message": "Ülemparool eemaldatud."
+  },
+  "profile.remove.title": {
+    "message": "Ülemparooli eemaldamine"
+  },
+  "profile.set.about": {
+    "message": "See lukustab salvestatud sisselogimisandmed. Pärast profiili taastamist uues süsteemis sisestad selle ühe korra ja jätkad sealt, kus pooleli jäid. Kui selle unustad, ei saa seda taastada."
+  },
+  "profile.set.button": {
+    "message": "Määra parool"
+  },
+  "profile.set.done": {
+    "message": "Ülemparool määratud."
+  },
+  "profile.set.title": {
+    "message": "Ülemparooli määramine"
+  },
+  "profile.unlock.about": {
+    "message": "Salvestatud sisselogimisandmete kasutamiseks sisesta selle profiili ülemparool."
+  },
+  "profile.unlock.button": {
+    "message": "Ava"
+  },
+  "profile.unlock.done": {
+    "message": "Salvestatud sisselogimisandmed on avatud."
+  },
+  "profile.unlock.title": {
+    "message": "Ava oma profiil"
+  },
+  "profile.working": {
+    "message": "Töötlemine…"
+  },
+  "rail.accounts": {
+    "message": "Kontod"
+  },
+  "rail.add_account": {
+    "message": "Lisa konto"
+  },
+  "rail.menu.about": {
+    "message": "Teave Sirona Maili kohta"
+  },
+  "rail.menu.accounts": {
+    "message": "Kontod…"
+  },
+  "rail.menu.add_account": {
+    "message": "Lisa konto…"
+  },
+  "rail.menu.rules": {
+    "message": "Reeglid…"
+  },
+  "rail.menu.settings": {
+    "message": "Sätted…"
+  },
+  "rail.menu.shortcuts": {
+    "message": "Kiirklahvid"
+  },
+  "rail.narrow": {
+    "message": "Ainult ikoonid"
+  },
+  "rail.settings": {
+    "message": "Seaded"
+  },
+  "rail.switcher_keys": {
+    "message": "{key}1…9 vahetab · {key}0 avab"
+  },
+  "rail.wide": {
+    "message": "Näita ikoonide kõrval nimesid"
+  },
+  "reading.add_contact": {
+    "message": "Lisa kontaktidesse"
+  },
+  "reading.conversation": {
+    "message": "Ka selles vestluses"
+  },
+  "reading.copy": {
+    "message": "Kopeeri"
+  },
+  "reading.date": {
+    "message": "%a %d.%m.%Y %H:%M"
+  },
+  "reading.edit_draft": {
+    "message": "Redigeeri mustandit"
+  },
+  "reading.forward": {
+    "message": "Edasta"
+  },
+  "reading.link.open": {
+    "message": "Ava siiski"
+  },
+  "reading.link.text": {
+    "message": "Selle tekst ütleb {named}, kuid see viib aadressile {url}. Meil, mis varjab lingi sihtkohta, on sageli pettus."
+  },
+  "reading.link.title": {
+    "message": "See link avab: {url}"
+  },
+  "reading.loading": {
+    "message": "Laadimine…"
+  },
+  "reading.none": {
+    "message": "Vali lugemiseks üksus"
+  },
+  "reading.pictures.always": {
+    "message": "Saatjalt alati"
+  },
+  "reading.pictures.hidden": {
+    "message": "Internetipildid on privaatsuse kaitseks peidetud."
+  },
+  "reading.pictures.show": {
+    "message": "Kuva pildid"
+  },
+  "reading.reply": {
+    "message": "Vasta"
+  },
+  "reading.reply_all": {
+    "message": "Vasta kõigile"
+  },
+  "reading.selected": {
+    "message": "{count, plural, one {# meil valitud} other {# meili valitud}}"
+  },
+  "reading.to": {
+    "message": "Adressaat: {address}"
+  },
+  "receipts.asked": {
+    "message": "Saatja palus teatada, kui seda loed."
+  },
+  "receipts.ignore": {
+    "message": "Eira"
+  },
+  "receipts.send": {
+    "message": "Saada teatis"
+  },
+  "respond.quote.date": {
+    "message": "%a %d.%m.%Y %H:%M"
+  },
+  "respond.quote.header": {
+    "message": "{date} kirjutas {from}:"
+  },
+  "ribbon.accounts": {
+    "message": "Kontod"
+  },
+  "ribbon.actions": {
+    "message": "Tegevused"
+  },
+  "ribbon.ai": {
+    "message": "AI"
+  },
+  "ribbon.arrange": {
+    "message": "Korrasta"
+  },
+  "ribbon.clean_up": {
+    "message": "Puhastamine"
+  },
+  "ribbon.delete": {
+    "message": "Kustuta"
+  },
+  "ribbon.go_to": {
+    "message": "Mine"
+  },
+  "ribbon.home": {
+    "message": "Avaleht"
+  },
+  "ribbon.import": {
+    "message": "Import"
+  },
+  "ribbon.mail": {
+    "message": "Meil"
+  },
+  "ribbon.move": {
+    "message": "Teisalda"
+  },
+  "ribbon.new": {
+    "message": "Uus"
+  },
+  "ribbon.options": {
+    "message": "Valikud"
+  },
+  "ribbon.reading": {
+    "message": "Lugemine"
+  },
+  "ribbon.respond": {
+    "message": "Vastamine"
+  },
+  "ribbon.send_receive": {
+    "message": "Saada/võta vastu"
+  },
+  "ribbon.share": {
+    "message": "Jaga"
+  },
+  "ribbon.show": {
+    "message": "Näita"
+  },
+  "ribbon.tags": {
+    "message": "Sildid"
+  },
+  "ribbon.zoom": {
+    "message": "Suumi"
+  },
+  "rules.account_read_failed": {
+    "message": "Konto reegleid ei õnnestunud lugeda: {reason}"
+  },
+  "rules.attachment": {
+    "message": "Sellel on manus"
+  },
+  "rules.bad_forward": {
+    "message": "Edasisaatmiseks on vaja meiliaadressi."
+  },
+  "rules.cancel": {
+    "message": "Tühista"
+  },
+  "rules.close": {
+    "message": "Sulge"
+  },
+  "rules.delete": {
+    "message": "Kustuta"
+  },
+  "rules.delete.title": {
+    "message": "Kas kustutada see reegel?"
+  },
+  "rules.dont_move": {
+    "message": "Ära teisalda"
+  },
+  "rules.edit": {
+    "message": "Reegli redigeerimine"
+  },
+  "rules.empty": {
+    "message": "Reegleid veel pole."
+  },
+  "rules.field.forward": {
+    "message": "Saada edasi"
+  },
+  "rules.field.from": {
+    "message": "Saatja sisaldab"
+  },
+  "rules.field.move_to": {
+    "message": "Teisalda kausta"
+  },
+  "rules.field.name": {
+    "message": "Nimi"
+  },
+  "rules.field.subject": {
+    "message": "Teema sisaldab"
+  },
+  "rules.field.to": {
+    "message": "Adressaat sisaldab"
+  },
+  "rules.flag": {
+    "message": "Märgi lipuga"
+  },
+  "rules.forward.local": {
+    "message": "Edasisaatmiseks on vaja serveris hoitavaid reegleid; selle konto reeglid töötavad rakenduses."
+  },
+  "rules.heading.then": {
+    "message": "TEE SEDA"
+  },
+  "rules.heading.when": {
+    "message": "KUI SAABUB UUS MEIL"
+  },
+  "rules.local": {
+    "message": "See server reegleid ei hoia, seega käitab Sirona Mail neid uuele Sisendkausta meilile, kui see on avatud."
+  },
+  "rules.locked": {
+    "message": "Teeb rohkem kui siin näha; muuda seda veebis."
+  },
+  "rules.main_closed": {
+    "message": "Peaaken on suletud."
+  },
+  "rules.mark_read": {
+    "message": "Märgi loetuks"
+  },
+  "rules.need_then": {
+    "message": "Ütle, mida teha: teisalda, märgi loetuks või kustuta."
+  },
+  "rules.need_when": {
+    "message": "Ütle, millise meili puhul: täida Saatja, Adressaat või Teema."
+  },
+  "rules.new": {
+    "message": "Uus reegel"
+  },
+  "rules.off": {
+    "message": "Väljas"
+  },
+  "rules.raise": {
+    "message": "Nihuta üles: seda kontrollitakse enne ülemist"
+  },
+  "rules.read_failed": {
+    "message": "Reegleid ei õnnestunud lugeda: {reason}"
+  },
+  "rules.reading": {
+    "message": "Reeglite lugemine…"
+  },
+  "rules.run": {
+    "message": "Käivita Sisendkaustas kohe"
+  },
+  "rules.sample": {
+    "message": "Näidiskontod reegleid ei hoia. Lisa esmalt oma konto."
+  },
+  "rules.save": {
+    "message": "Salvesta"
+  },
+  "rules.still_reading": {
+    "message": "Selle konto reegleid alles loetakse; proovi hetke pärast uuesti."
+  },
+  "rules.summary.attachment": {
+    "message": "sellel on manus"
+  },
+  "rules.summary.delete": {
+    "message": "kustuta"
+  },
+  "rules.summary.every": {
+    "message": "Iga meil"
+  },
+  "rules.summary.flag": {
+    "message": "märgi lipuga"
+  },
+  "rules.summary.forward": {
+    "message": "saada edasi aadressile {to}"
+  },
+  "rules.summary.from": {
+    "message": "Saatja sisaldab „{text}“"
+  },
+  "rules.summary.mark_read": {
+    "message": "märgi loetuks"
+  },
+  "rules.summary.move_to": {
+    "message": "teisalda kausta {folder}"
+  },
+  "rules.summary.subject": {
+    "message": "Teema sisaldab „{text}“"
+  },
+  "rules.summary.to": {
+    "message": "Adressaat sisaldab „{text}“"
+  },
+  "rules.title": {
+    "message": "Konto {account} reeglid"
+  },
+  "settings.ai.hint": {
+    "message": "Väljas, kuni sisse lülitad. Vali oma AI-teenus ja kleebi sealse konto API-võti; seejärel loetletakse selle mudelid. Tekst läheb ainult sellele teenusele. Selle arvuti Ollama või LM Studio puhul ei lahku siit midagi."
+  },
+  "settings.ai.key": {
+    "message": "API-võti"
+  },
+  "settings.ai.key_saved": {
+    "message": "Salvestatud; asendamiseks tipi, eemaldamiseks tühjenda"
+  },
+  "settings.ai.model": {
+    "message": "Mudel"
+  },
+  "settings.ai.never": {
+    "message": "Ei saadeta kunagi: krüptitud meili, sisselogimiskoode, paroolide lähtestamisi ega rämpsposti kausta meili. Meilist läheb kuni 12 000 märki."
+  },
+  "settings.ai.not_allowed": {
+    "message": "Tavaline http:// on lubatud ainult selle arvuti serveri puhul; kasuta https://."
+  },
+  "settings.ai.on": {
+    "message": "Kasuta AI-d"
+  },
+  "settings.ai.review": {
+    "message": "Näita enne saatmist, mida koostamisakna AI kirjutamisabi saadab"
+  },
+  "settings.ai.review_group": {
+    "message": "Enne saatmist"
+  },
+  "settings.ai.sent": {
+    "message": "Viimase 30 päeva jooksul saadetud"
+  },
+  "settings.ai.sent_hint": {
+    "message": "Iga päring täpselt sellisena, nagu see läks, salvestatud selles arvutis."
+  },
+  "settings.ai.server": {
+    "message": "Aadress"
+  },
+  "settings.ai.server_group": {
+    "message": "Mudeliserver"
+  },
+  "settings.apply": {
+    "message": "Rakenda"
+  },
+  "settings.autostart": {
+    "message": "Käivita koos süsteemiga"
+  },
+  "settings.autostart.failed": {
+    "message": "Süsteemiga käivitamist ei õnnestunud määrata: {reason}"
+  },
+  "settings.badge": {
+    "message": "Rakenduse ikoon"
+  },
+  "settings.badge.show": {
+    "message": "Näita lugemata meilide arvu tegumiriba ikoonil"
+  },
+  "settings.blocked": {
+    "message": "Blokeeritud saatjad"
+  },
+  "settings.blocked.list": {
+    "message": "Blokeeritud"
+  },
+  "settings.cancel": {
+    "message": "Tühista"
+  },
+  "settings.command_bar.ribbon": {
+    "message": "Lint"
+  },
+  "settings.command_bar.simplified": {
+    "message": "Lihtsustatud lint"
+  },
+  "settings.command_bar.toolbar": {
+    "message": "Tööriistariba"
+  },
+  "settings.commands": {
+    "message": "Käsud"
+  },
+  "settings.density": {
+    "message": "Tihedus"
+  },
+  "settings.density.compact": {
+    "message": "Tihe"
+  },
+  "settings.density.normal": {
+    "message": "Tavaline"
+  },
+  "settings.density.roomy": {
+    "message": "Avar"
+  },
+  "settings.directory": {
+    "message": "Ettevõtte kataloog (LDAP)"
+  },
+  "settings.directory.address": {
+    "message": "Server"
+  },
+  "settings.directory.base": {
+    "message": "Otsingubaas"
+  },
+  "settings.directory.hint": {
+    "message": "Sealt leitud inimesi soovitatakse aadressi kirjutamisel."
+  },
+  "settings.directory.password": {
+    "message": "Parool"
+  },
+  "settings.directory.user": {
+    "message": "Kasutaja"
+  },
+  "settings.empty": {
+    "message": "Prügikast ja rämpspost"
+  },
+  "settings.empty.after": {
+    "message": "Kustuta meil prügikastist ja rämpspostist pärast"
+  },
+  "settings.empty.days": {
+    "message": "päeva"
+  },
+  "settings.empty.hint": {
+    "message": "Loetakse ajast, mil rakendus seda seal esimest korda nägi, ja kuni rakendus töötab."
+  },
+  "settings.first_day": {
+    "message": "Nädala esimene päev"
+  },
+  "settings.first_day.monday": {
+    "message": "Esmaspäev"
+  },
+  "settings.first_day.saturday": {
+    "message": "Laupäev"
+  },
+  "settings.first_day.sunday": {
+    "message": "Pühapäev"
+  },
+  "settings.forget": {
+    "message": "Unusta"
+  },
+  "settings.language": {
+    "message": "Keel"
+  },
+  "settings.language.system": {
+    "message": "Nagu süsteemis"
+  },
+  "settings.mark_read": {
+    "message": "Loetuks märkimine"
+  },
+  "settings.mark_read.after": {
+    "message": "Märgi loetuks pärast"
+  },
+  "settings.mark_read.seconds": {
+    "message": "sekundit"
+  },
+  "settings.master": {
+    "message": "Ülemparool"
+  },
+  "settings.master.change": {
+    "message": "Muuda…"
+  },
+  "settings.master.forget_here": {
+    "message": "Unusta selles arvutis"
+  },
+  "settings.master.forgotten": {
+    "message": "Järgmisel käivitamisel küsitakse ülemparooli."
+  },
+  "settings.master.locked": {
+    "message": "Salvestatud sisselogimisandmed on lukus. Nende kasutamiseks selles arvutis sisesta ülemparool."
+  },
+  "settings.master.none": {
+    "message": "Ilma ülemparoolita töötavad salvestatud sisselogimisandmed ainult selles arvutis. Pärast süsteemi uuesti installimist logid igale kontole uuesti sisse."
+  },
+  "settings.master.remove": {
+    "message": "Eemalda…"
+  },
+  "settings.master.set": {
+    "message": "Salvestatud sisselogimisandmed on ülemparooliga lukus. Pärast profiili taastamist sisesta see jätkamiseks üks kord."
+  },
+  "settings.master.set_button": {
+    "message": "Määra ülemparool…"
+  },
+  "settings.master.unlock": {
+    "message": "Ava…"
+  },
+  "settings.menu_bar": {
+    "message": "Näita menüüriba"
+  },
+  "settings.ok": {
+    "message": "OK"
+  },
+  "settings.page.ai": {
+    "message": "AI-abiline"
+  },
+  "settings.page.appearance": {
+    "message": "Välimus"
+  },
+  "settings.page.calendar": {
+    "message": "Kalender"
+  },
+  "settings.page.mail": {
+    "message": "Meil"
+  },
+  "settings.page.profile": {
+    "message": "Profiil"
+  },
+  "settings.pictures": {
+    "message": "Pildid"
+  },
+  "settings.pictures.always": {
+    "message": "Näita alati pilte"
+  },
+  "settings.pictures.hint": {
+    "message": "Internetipildid võivad saatjale teada anda, et avasid meili."
+  },
+  "settings.pictures.trusted": {
+    "message": "Alati näidatakse saatjatelt"
+  },
+  "settings.profile.back_up": {
+    "message": "Varunda profiil…"
+  },
+  "settings.profile.folder": {
+    "message": "Profiili kaust"
+  },
+  "settings.profile.move_hint": {
+    "message": "Uude arvutisse kolimiseks taasta varukoopia sealsesse profiilikausta."
+  },
+  "settings.templates": {
+    "message": "Mallid"
+  },
+  "settings.templates.remove": {
+    "message": "Eemalda"
+  },
+  "settings.text_size": {
+    "message": "Teksti suurus"
+  },
+  "settings.text_size.larger": {
+    "message": "Suurem"
+  },
+  "settings.text_size.largest": {
+    "message": "Suurim"
+  },
+  "settings.text_size.normal": {
+    "message": "Tavaline"
+  },
+  "settings.text_size.smaller": {
+    "message": "Väiksem"
+  },
+  "settings.theme": {
+    "message": "Kujundus"
+  },
+  "settings.theme.dark": {
+    "message": "Tume"
+  },
+  "settings.theme.light": {
+    "message": "Hele"
+  },
+  "settings.theme.system": {
+    "message": "Süsteem"
+  },
+  "settings.title": {
+    "message": "Seaded"
+  },
+  "settings.tray.show": {
+    "message": "Näita ikooni süsteemisalves"
+  },
+  "settings.undo_send": {
+    "message": "Saatmise tühistamine"
+  },
+  "settings.undo_send.off": {
+    "message": "Väljas"
+  },
+  "settings.undo_send.seconds": {
+    "message": "{seconds} s"
+  },
+  "settings.updates": {
+    "message": "Värskendused"
+  },
+  "settings.updates.check": {
+    "message": "Teata, kui ilmub uus versioon"
+  },
+  "settings.work_hours": {
+    "message": "Tööaeg"
+  },
+  "settings.zone": {
+    "message": "Teine ajavöönd"
+  },
+  "settings.zone.find": {
+    "message": "Otsi linna"
+  },
+  "settings.zone.none": {
+    "message": "Puudub"
+  },
+  "share.choose": {
+    "message": "Vali edasiantavad kontod."
+  },
+  "share.code_apart": {
+    "message": "Anna kood tekstist eraldi, nt ütle see; ainult tekst ei ava midagi."
+  },
+  "share.copy": {
+    "message": "Kopeeri tekst"
+  },
+  "share.how": {
+    "message": "Teises seadmes: Kontod › Lisa teisest seadmest, seejärel see kood."
+  },
+  "share.make": {
+    "message": "Loo kood"
+  },
+  "share.making": {
+    "message": "Loon…"
+  },
+  "share.no_oauth": {
+    "message": "Google'i ja Microsofti sisselogimisi edasi ei anta: teine seade logib ise sisse."
+  },
+  "share.no_qr": {
+    "message": "QR-koodi jaoks liiga pikk; anna edasi tekst või fail."
+  },
+  "share.not_saved": {
+    "message": "Ei salvestatud: {reason}"
+  },
+  "share.passwords": {
+    "message": "Koos paroolidega"
+  },
+  "share.receive.about": {
+    "message": "Kleebi teisest seadmest jagatud tekst või ava selle fail."
+  },
+  "share.receive.add": {
+    "message": "Lisa kontod"
+  },
+  "share.receive.added": {
+    "message": "{count, plural, =0 {Kõik need kontod on siin juba olemas.} one {Lisati # konto.} other {Lisati # kontot.}}"
+  },
+  "share.receive.code": {
+    "message": "Kood"
+  },
+  "share.receive.not_added": {
+    "message": "Aadressi {address} ei lisatud: {reason}"
+  },
+  "share.receive.open": {
+    "message": "Ava fail…"
+  },
+  "share.receive.opening": {
+    "message": "Avamine…"
+  },
+  "share.receive.title": {
+    "message": "Teisest seadmest lisamine"
+  },
+  "share.receive.unreadable": {
+    "message": "Faili ei õnnestunud lugeda: {reason}"
+  },
+  "share.save": {
+    "message": "Salvesta faili…"
+  },
+  "share.saved": {
+    "message": "Salvestatud: {path}."
+  },
+  "share.title": {
+    "message": "Kontode jagamine"
+  },
+  "shared.add": {
+    "message": "Lisa"
+  },
+  "shared.address": {
+    "message": "Aadress"
+  },
+  "shared.asking": {
+    "message": "Küsin serverilt…"
+  },
+  "shared.bad_address": {
+    "message": "Tipi üks meiliaadress."
+  },
+  "shared.exists": {
+    "message": "See aadress on siin juba avatud."
+  },
+  "shared.intro.address": {
+    "message": "Tipi postkasti aadress, mille {owner} tohib avada, nt meeskonna ühispostkast. Sisse logitakse kui {owner}."
+  },
+  "shared.intro.listed": {
+    "message": "Postkastid, mida teised on selle kontoga serveris jaganud. Vali üks:"
+  },
+  "shared.list_failed": {
+    "message": "Ühispostkaste ei õnnestunud loetleda: {reason}"
+  },
+  "shared.name": {
+    "message": "Nimi"
+  },
+  "shared.none": {
+    "message": "Server ei loetle selle kontoga jagatud postkaste."
+  },
+  "shared.note": {
+    "message": "Sealt saadetud meil läheb selle aadressi nimel; server peab lubama sellel kontol sellena saata."
+  },
+  "shared.pick_one": {
+    "message": "Vali loendist postkast."
+  },
+  "shared.title": {
+    "message": "Ühispostkasti lisamine"
+  },
+  "shared.unoffered": {
+    "message": "See konto ei saa ühispostkaste avada: Gmailis ja POP3-l neid pole."
+  },
+  "snooze.button": {
+    "message": "Lükka edasi"
+  },
+  "snooze.done": {
+    "message": "Edasi lükatud kuni {when}."
+  },
+  "snooze.folder_failed": {
+    "message": "Kausta {folder} ei õnnestunud luua."
+  },
+  "snooze.later_today": {
+    "message": "Hiljem täna"
+  },
+  "snooze.next_week": {
+    "message": "Järgmisel nädalal"
+  },
+  "snooze.pick": {
+    "message": "Vali kuupäev ja kellaaeg…"
+  },
+  "snooze.pick.action": {
+    "message": "Lükka edasi"
+  },
+  "snooze.pick.title": {
+    "message": "Edasi lükata kuni"
+  },
+  "snooze.save_failed": {
+    "message": "Edasilükkamisi ei salvestatud: {reason}"
+  },
+  "snooze.this_weekend": {
+    "message": "Sel nädalavahetusel"
+  },
+  "snooze.tomorrow": {
+    "message": "Homme"
+  },
+  "snooze.when": {
+    "message": "%a %-d. %b, %H:%M"
+  },
+  "tasks.cancel": {
+    "message": "Tühista"
+  },
+  "tasks.change_failed": {
+    "message": "Tööülesannet ei muudetud: {reason}"
+  },
+  "tasks.completed": {
+    "message": "Lõpetatud ({count})"
+  },
+  "tasks.delete": {
+    "message": "Kustuta"
+  },
+  "tasks.dialog.edit": {
+    "message": "Tööülesande redigeerimine"
+  },
+  "tasks.due": {
+    "message": "Tähtaeg {due}"
+  },
+  "tasks.edit": {
+    "message": "Redigeeri"
+  },
+  "tasks.empty": {
+    "message": "Selles loendis pole tööülesandeid."
+  },
+  "tasks.field.due": {
+    "message": "Tähtaeg"
+  },
+  "tasks.field.notes": {
+    "message": "Märkmed"
+  },
+  "tasks.field.title": {
+    "message": "Pealkiri"
+  },
+  "tasks.loading": {
+    "message": "Laadimine…"
+  },
+  "tasks.no_due": {
+    "message": "Tähtpäev puudub"
+  },
+  "tasks.no_lists": {
+    "message": "Sellel kontol pole tööülesannete loendeid."
+  },
+  "tasks.no_results": {
+    "message": "Ükski tööülesanne ei sobi."
+  },
+  "tasks.save": {
+    "message": "Salvesta"
+  },
+  "tasks.title": {
+    "message": "Tööülesanded"
+  },
+  "templates.no_subject": {
+    "message": "(Teema puudub)"
+  },
+  "time.at": {
+    "message": "Kell"
+  },
+  "time.cancel": {
+    "message": "Tühista"
+  },
+  "time.in_past": {
+    "message": "Vali aeg, mis on veel ees."
+  },
+  "toolbar.archive": {
+    "message": "Arhiivi"
+  },
+  "toolbar.back": {
+    "message": "Tagasi"
+  },
+  "toolbar.delete": {
+    "message": "Kustuta"
+  },
+  "toolbar.export_contacts": {
+    "message": "Ekspordi…"
+  },
+  "toolbar.export_contacts.tip": {
+    "message": "Salvesta kõik .vcf-faili"
+  },
+  "toolbar.flag": {
+    "message": "Lipp"
+  },
+  "toolbar.forward": {
+    "message": "Edasi"
+  },
+  "toolbar.forward_mail": {
+    "message": "Edasta"
+  },
+  "toolbar.icon_size": {
+    "message": "Ikooni suurus"
+  },
+  "toolbar.icon_size.default": {
+    "message": "Vaikimisi"
+  },
+  "toolbar.icon_size.huge": {
+    "message": "Hiigelsuur (48×48)"
+  },
+  "toolbar.icon_size.large": {
+    "message": "Suur (32×32)"
+  },
+  "toolbar.icon_size.medium": {
+    "message": "Keskmine (22×22)"
+  },
+  "toolbar.icon_size.small": {
+    "message": "Väike (16×16)"
+  },
+  "toolbar.import_contacts": {
+    "message": "Impordi…"
+  },
+  "toolbar.import_contacts.tip": {
+    "message": "Lisa .vcf-faili inimesed"
+  },
+  "toolbar.label": {
+    "message": "Silt"
+  },
+  "toolbar.label.remove": {
+    "message": "Eemalda „{name}“"
+  },
+  "toolbar.light_mail": {
+    "message": "Hele meil"
+  },
+  "toolbar.light_mail.off": {
+    "message": "Näita meili tumedas režiimis"
+  },
+  "toolbar.light_mail.on": {
+    "message": "Näita meili heledas režiimis"
+  },
+  "toolbar.move": {
+    "message": "Teisalda"
+  },
+  "toolbar.new_contact": {
+    "message": "Uus kontakt"
+  },
+  "toolbar.new_event": {
+    "message": "Uus sündmus"
+  },
+  "toolbar.new_group": {
+    "message": "Uus rühm"
+  },
+  "toolbar.new_mail": {
+    "message": "Uus meil"
+  },
+  "toolbar.new_note": {
+    "message": "Uus märge"
+  },
+  "toolbar.new_task": {
+    "message": "Uus tööülesanne"
+  },
+  "toolbar.not_junk": {
+    "message": "Pole rämpspost"
+  },
+  "toolbar.read_unread": {
+    "message": "Loetud / lugemata"
+  },
+  "toolbar.reply": {
+    "message": "Vasta"
+  },
+  "toolbar.reply_all": {
+    "message": "Vasta kõigile"
+  },
+  "toolbar.report_junk": {
+    "message": "Teata"
+  },
+  "toolbar.side_pane": {
+    "message": "Näita või peida külgpaan"
+  },
+  "toolbar.style.icons": {
+    "message": "Ainult ikoonid"
+  },
+  "toolbar.style.icons_text": {
+    "message": "Ikoonid ja tekst"
+  },
+  "toolbar.style.text": {
+    "message": "Ainult tekst"
+  },
+  "toolbar.style.text_under": {
+    "message": "Tekst ikoonide all"
+  },
+  "toolbar.tasks": {
+    "message": "Tööülesanded"
+  },
+  "toolbar.text_position": {
+    "message": "Teksti asukoht"
+  },
+  "toolbar.today": {
+    "message": "Täna"
+  },
+  "tray.new_mail": {
+    "message": "Uus meil"
+  },
+  "tray.no_unread": {
+    "message": "Lugemata meile pole"
+  },
+  "tray.open": {
+    "message": "Ava Sirona Mail"
+  },
+  "tray.quit": {
+    "message": "Välju"
+  },
+  "tray.unread": {
+    "message": "{count} lugemata"
+  },
+  "unsubscribe.button": {
+    "message": "Loobu tellimusest"
+  },
+  "unsubscribe.done": {
+    "message": "Tellimusest loobutud. Loendil võib selleks kuluda paar päeva."
+  },
+  "unsubscribe.failed": {
+    "message": "Tellimusest ei loobutud: {reason}"
+  },
+  "unsubscribe.list": {
+    "message": "See meil tuleb meililistist."
+  },
+  "unsubscribe.text": {
+    "message": "Loendit teavitatakse kohe; ühtegi lehte ei avata."
+  },
+  "unsubscribe.title": {
+    "message": "Kas loobuda saatja {sender} tellimusest?"
+  },
+  "viewer.status.attachments": {
+    "message": "{count, plural, one {# manus} other {# manust}}"
+  },
+  "viewer.status.fitted": {
+    "message": "Mahutamiseks vähendatud ({percent}%)"
+  },
+  "viewer.status.html": {
+    "message": "HTML"
+  },
+  "viewer.status.pictures_blocked": {
+    "message": "Kaugpildid on blokeeritud"
+  },
+  "viewer.status.pictures_shown": {
+    "message": "Kaugpildid on kuvatud"
+  },
+  "viewer.status.plain": {
+    "message": "Lihttekst"
+  },
+  "viewer.zoom.in": {
+    "message": "Suurenda"
+  },
+  "viewer.zoom.out": {
+    "message": "Vähenda"
+  },
+  "viewer.zoom.reset": {
+    "message": "Tagasi 100% juurde"
+  },
+  "common.close": {
+    "message": "Sulge"
+  },
+  "common.more": {
+    "message": "Veel toiminguid"
+  },
+  "calendar.month.previous": {
+    "message": "Eelmine kuu"
+  },
+  "calendar.month.next": {
+    "message": "Järgmine kuu"
+  },
+  "settings.ai.key_paste": {
+    "message": "Kleebi teenuse veebisaidilt saadud võti"
+  },
+  "settings.ai.model_choose": {
+    "message": "Vali mudel"
+  },
+  "settings.ai.model_find": {
+    "message": "Otsi mudelit"
+  },
+  "settings.ai.model_hint": {
+    "message": "Mudeli nimi"
+  },
+  "settings.ai.other": {
+    "message": "Muu server…"
+  },
+  "settings.ai.service": {
+    "message": "Teenus"
+  },
+  "settings.ai.models_failed": {
+    "message": "Teenus ei andnud mudelite loendit: {reason}"
+  },
+  "ai.translate.asking": {
+    "message": "Tõlkimine keelde: {to}…"
+  },
+  "ai.translate.done": {
+    "message": "Tõlgitud: {from} → {to}"
+  },
+  "ai.translate.into": {
+    "message": "Tõlge keelde: {to}"
+  },
+  "ai.translate.language": {
+    "message": "Tõlkimise sihtkeel"
+  },
+  "ai.translate.original": {
+    "message": "Kuva originaal"
+  },
+  "ai.translate.check": {
+    "message": "Tõlkinud {model}, mis võib eksida; kontrolli olulist."
+  },
+  "ai.translate.nothing": {
+    "message": "Sellel meilil pole tõlgitavat teksti."
+  },
+  "mail.group.this_week": {
+    "message": "See nädal"
+  },
+  "mail.group.this_month": {
+    "message": "See kuu"
+  },
+  "mail.group.last_month": {
+    "message": "Eelmine kuu"
+  },
+  "settings.ai.sent_open": {
+    "message": "{count, plural, =0 {Midagi pole saadetud} one {Näita # päringut…} other {Näita # päringut…}}"
+  },
+  "attachments.download": {
+    "message": "Laadi alla"
+  },
+  "attachments.print": {
+    "message": "Prindi"
+  },
+  "ribbon.reading_pane.right": {
+    "message": "Kuva paremal"
+  },
+  "ribbon.reading_pane.bottom": {
+    "message": "Kuva all"
+  },
+  "ribbon.reading_pane.off": {
+    "message": "Täida ekraan"
+  },
+  "ribbon.reading_pane.popout": {
+    "message": "Ainult eraldi aknas"
+  },
+  "ribbon.density.roomy": {
+    "message": "Avar"
+  },
+  "ribbon.density.cozy": {
+    "message": "Mugav"
+  },
+  "ribbon.density.compact": {
+    "message": "Tihe"
+  },
+  "ribbon.view_settings": {
+    "message": "Vaatesätted"
+  },
+  "ribbon.conversations": {
+    "message": "Vestlused"
+  },
+  "ribbon.message_preview": {
+    "message": "Meili eelvaade"
+  },
+  "ribbon.ribbon": {
+    "message": "Lint"
+  },
+  "ribbon.folder_pane": {
+    "message": "Kaustapaan"
+  },
+  "ribbon.reading_pane": {
+    "message": "Lugemispaan"
+  },
+  "ribbon.density": {
+    "message": "Tihedus"
+  },
+  "ribbon.settings": {
+    "message": "Seaded"
+  },
+  "ribbon.messages": {
+    "message": "Meilid"
+  },
+  "ribbon.layout": {
+    "message": "Paigutus"
+  },
+  "mail.column.from": {
+    "message": "Saatja"
+  },
+  "mail.column.subject": {
+    "message": "Teema"
+  },
+  "mail.column.received": {
+    "message": "Vastu võetud"
+  },
+  "reading.close": {
+    "message": "Sulge"
+  },
+  "reading.previous": {
+    "message": "Eelmine meil"
+  },
+  "reading.next": {
+    "message": "Järgmine meil"
+  },
+  "toolbar.block": {
+    "message": "Blokeeri"
+  },
+  "toolbar.meeting": {
+    "message": "Koosolek"
+  },
+  "toolbar.meeting.tip": {
+    "message": "Vasta koosolekuga: kõik selle meili osalised kutsutakse"
+  },
+  "toolbar.categorize": {
+    "message": "Määra kategooria"
+  },
+  "toolbar.print": {
+    "message": "Prindi"
+  },
+  "ribbon.print": {
+    "message": "Prindi"
+  },
+  "calendar.span.days": {
+    "message": "{count} päeva"
+  },
+  "calendar.span.day_count": {
+    "message": "{count, plural, one {# päev} other {# päeva}}"
+  },
+  "ribbon.time_scale": {
+    "message": "Ajaskaala"
+  },
+  "ribbon.time_scale.minutes": {
+    "message": "{minutes} minutit"
+  },
+  "ribbon.calendar_settings": {
+    "message": "Kalendrisätted"
+  },
+  "settings.time_scale": {
+    "message": "Ajaskaala"
+  },
+  "settings.week_numbers": {
+    "message": "Näita nädalanumbreid"
+  },
+  "contacts.favourites": {
+    "message": "Lemmikud"
+  },
+  "toolbar.email_contact": {
+    "message": "Meil"
+  },
+  "toolbar.share_vcard": {
+    "message": "Jaga vCardina"
+  },
+  "toolbar.favourite": {
+    "message": "Lemmik"
+  },
+  "ribbon.name_order": {
+    "message": "Nimede kuvamine"
+  },
+  "ribbon.name_order.first": {
+    "message": "Eesnimi enne"
+  },
+  "ribbon.name_order.last": {
+    "message": "Perekonnanimi enne"
+  }
+}

@@ -12,7 +12,7 @@ fn main() {
         .expect("read l10n")
         .filter_map(|entry| entry.ok()?.file_name().into_string().ok())
         .filter_map(|name| name.strip_suffix(".json").map(str::to_owned))
-        .filter(|tag| tag != "locales")
+        .filter(|tag| tag != "locales" && tag != "glossary")
         .collect();
     tags.sort();
     let mut code = String::from("pub(crate) const FILES: &[(&str, &str)] = &[\n");

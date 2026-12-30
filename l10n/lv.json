@@ -1,0 +1,3644 @@
+{
+  "about.close": {
+    "message": "Aizvērt"
+  },
+  "about.libraries": {
+    "message": "Bibliotēkas"
+  },
+  "about.licence.lead": {
+    "message": "Bezmaksas programmatūra ar licenci"
+  },
+  "about.made_with": {
+    "message": "Izveidots ar"
+  },
+  "about.part.async_imap": {
+    "message": "Sazinās ar IMAP serveriem."
+  },
+  "about.part.blitz": {
+    "message": "Rāda HTML pastu."
+  },
+  "about.part.calcard": {
+    "message": "Lasa un raksta kalendārus un kontaktkartītes."
+  },
+  "about.part.chrono": {
+    "message": "Datumi un laika joslas."
+  },
+  "about.part.gpui": {
+    "message": "Zīmē logus."
+  },
+  "about.part.gpui_kit": {
+    "message": "Pogas, saraksti, izvēlnes un dialoglodziņi."
+  },
+  "about.part.hickory": {
+    "message": "Atrod adreses pasta serverus."
+  },
+  "about.part.keyring": {
+    "message": "Glabā paroles sistēmas atslēgu saišķī."
+  },
+  "about.part.lettre": {
+    "message": "Sūta pastu, izmantojot SMTP."
+  },
+  "about.part.lucide": {
+    "message": "Ikonas."
+  },
+  "about.part.mail_parser": {
+    "message": "Lasa un raksta ziņojumus."
+  },
+  "about.part.reqwest": {
+    "message": "Sazinās ar Microsoft Graph, Gmail un tīmekļa kalendāriem."
+  },
+  "about.part.roxmltree": {
+    "message": "Lasa CalDAV un CardDAV atbildes."
+  },
+  "about.part.rusqlite": {
+    "message": "Glabā pastu lasīšanai bezsaistē."
+  },
+  "about.part.rustcrypto": {
+    "message": "Aizslēdz profilu ar galveno paroli."
+  },
+  "about.part.rustls": {
+    "message": "Šifrē katru savienojumu."
+  },
+  "about.part.serde": {
+    "message": "Lasa un raksta iestatījumus."
+  },
+  "about.part.simple_icons": {
+    "message": "Apple logotips kontu sarakstā."
+  },
+  "about.part.spellbook": {
+    "message": "Pārbauda pareizrakstību ar Hunspell vārdnīcām."
+  },
+  "about.part.tokio": {
+    "message": "Veic tīkla darbu."
+  },
+  "about.part.vello": {
+    "message": "Zīmē HTML pastu un izkārto tā tekstu."
+  },
+  "about.part.zbus": {
+    "message": "Sazinās ar Linux darbvirsmu."
+  },
+  "about.shipped": {
+    "message": "Iekļauts komplektā"
+  },
+  "about.tagline": {
+    "message": "Jūsu kontu pasts, kalendārs un kontaktpersonas jūsu darbvirsmā."
+  },
+  "about.title": {
+    "message": "Par {name}"
+  },
+  "about.trademarks": {
+    "message": "Google un Gmail ir Google LLC preču zīmes. Microsoft un Outlook ir Microsoft uzņēmumu grupas preču zīmes. Apple un iCloud ir Apple Inc. preču zīmes, kas reģistrētas ASV un citās valstīs. Yahoo, AOL un Fastmail ir to īpašnieku preču zīmes. To nosaukumi un logotipi tikai parāda, kurā pakalpojumā ir konts; Sirona Mail nav ar tiem saistīts un tie to neatbalsta."
+  },
+  "about.trademarks.title": {
+    "message": "Preču zīmes"
+  },
+  "about.version": {
+    "message": "Versija {version}"
+  },
+  "account.add.title": {
+    "message": "Jauna konta pievienošana"
+  },
+  "account.button.back": {
+    "message": "Atpakaļ"
+  },
+  "account.button.cancel": {
+    "message": "Atcelt"
+  },
+  "account.button.finish": {
+    "message": "Pabeigt"
+  },
+  "account.button.next": {
+    "message": "Tālāk"
+  },
+  "account.button.save": {
+    "message": "Saglabāt"
+  },
+  "account.check.checking": {
+    "message": "Notiek serveru pārbaude…"
+  },
+  "account.check.failed": {
+    "message": "{reason} Izlabojiet to vai vēlreiz nospiediet Saglabāt, lai atstātu kā ir."
+  },
+  "account.edit.title": {
+    "message": "Konta rediģēšana"
+  },
+  "account.field.address": {
+    "message": "E-pasta adrese"
+  },
+  "account.field.aliases": {
+    "message": "Citas adreses"
+  },
+  "account.field.aliases.placeholder": {
+    "message": "Citas adreses, no kurām sūtīt, ja ir"
+  },
+  "account.field.apple": {
+    "message": "Apple konts"
+  },
+  "account.field.apple.placeholder": {
+    "message": "E-pasta adrese, ar kuru pierakstāties Apple"
+  },
+  "account.field.caldav.placeholder": {
+    "message": "CalDAV serveris: https://…"
+  },
+  "account.field.carddav.placeholder": {
+    "message": "CardDAV serveris: https://…"
+  },
+  "account.field.client_id": {
+    "message": "Klienta ID"
+  },
+  "account.field.client_secret": {
+    "message": "Klienta noslēpums"
+  },
+  "account.field.colour": {
+    "message": "Krāsa"
+  },
+  "account.field.ews": {
+    "message": "Exchange serveris"
+  },
+  "account.field.icon": {
+    "message": "Ikona"
+  },
+  "account.field.imap": {
+    "message": "IMAP serveris"
+  },
+  "account.field.incoming": {
+    "message": "Pasts, izmantojot"
+  },
+  "account.field.jmap": {
+    "message": "JMAP serveris"
+  },
+  "account.field.name": {
+    "message": "Konta nosaukums"
+  },
+  "account.field.name.placeholder": {
+    "message": "Adreses domēns"
+  },
+  "account.field.password": {
+    "message": "Parole"
+  },
+  "account.field.password.new": {
+    "message": "Jaunā parole"
+  },
+  "account.field.password.unchanged": {
+    "message": "Nemainīts"
+  },
+  "account.field.pop3": {
+    "message": "POP3 serveris"
+  },
+  "account.field.sender": {
+    "message": "Jūsu vārds"
+  },
+  "account.field.sender.placeholder": {
+    "message": "Jūsu vārds"
+  },
+  "account.field.signature": {
+    "message": "Paraksts"
+  },
+  "account.field.smtp": {
+    "message": "SMTP serveris"
+  },
+  "account.field.username": {
+    "message": "Lietotājvārds"
+  },
+  "account.field.username.placeholder": {
+    "message": "E-pasta adrese"
+  },
+  "account.finish.note": {
+    "message": "Poga Pabeigt atver kontu. Vispirms tiek ielādētas mapes un jaunākais pasts, pēc tam kalendāri un kontaktpersonas."
+  },
+  "account.finish.note.google": {
+    "message": "Poga Pabeigt atver pārlūku, lai pierakstītos Google, pēc tam kontu. Vispirms tiek ielādētas mapes un jaunākais pasts, pēc tam kalendāri un kontaktpersonas."
+  },
+  "account.finish.note.microsoft": {
+    "message": "Poga Pabeigt atver pārlūku, lai pierakstītos Microsoft, pēc tam kontu. Vispirms tiek ielādētas mapes un jaunākais pasts, pēc tam kalendāri un kontaktpersonas."
+  },
+  "account.hint.apple": {
+    "message": "Kalendāriem un kontaktpersonām, ja atšķiras no iCloud Mail adreses."
+  },
+  "account.hint.ews": {
+    "message": "Servera adrese, piem., mail.example.com; tiek pievienots /EWS/Exchange.asmx. Exchange un grommunio nodrošina arī kalendāru un kontaktpersonas."
+  },
+  "account.hint.ews_username": {
+    "message": "Bieži DOMAIN\\\\vārds vai pilna adrese; tukšs nozīmē adresi."
+  },
+  "account.hint.google": {
+    "message": "Jūsu Google lietotnes dati, kā aprakstīts README › Google sign-in. Pierakstāties pārlūkā."
+  },
+  "account.hint.jmap": {
+    "message": "Servera adrese, piem., api.fastmail.com; sesija tiek meklēta tur."
+  },
+  "account.hint.microsoft": {
+    "message": "Jūsu Microsoft Entra lietotnes dati. Pierakstāties pārlūkā."
+  },
+  "account.hint.pop3": {
+    "message": "Tikai Iesūtne, pasts paliek serverī; lasīšanas atzīmes paliek šajā datorā."
+  },
+  "account.hint.token": {
+    "message": "Atstājiet tukšu, ja parole ir API marķieris."
+  },
+  "account.icon.address_first": {
+    "message": "Vispirms ievadiet adresi; ikonu nodrošina tās domēna vietne."
+  },
+  "account.icon.looking": {
+    "message": "Notiek {domain} ikonas meklēšana…"
+  },
+  "account.icon.none": {
+    "message": "Domēnam {domain} nav ikonas, ko šī lietotne var izmantot."
+  },
+  "account.icon.not_picture": {
+    "message": "Šis fails nav attēls, ko šī lietotne var nolasīt."
+  },
+  "account.icon.photo": {
+    "message": "Konta attēls"
+  },
+  "account.icon.photo.looking": {
+    "message": "Notiek konta attēla iegūšana…"
+  },
+  "account.icon.photo.none": {
+    "message": "Attēls netika saņemts. Google kontam, kurā pierakstījāties pirms šīs versijas, jāpierakstās vēlreiz, lai to atļautu."
+  },
+  "account.icon.photo.tooltip": {
+    "message": "Tā konta fotoattēls, ar kuru pierakstāties"
+  },
+  "account.icon.picture": {
+    "message": "Attēls…"
+  },
+  "account.icon.site": {
+    "message": "Vietnes ikona"
+  },
+  "account.icon.site.tooltip": {
+    "message": "Adreses domēna vietnes ikona"
+  },
+  "account.icon.use": {
+    "message": "Lietot"
+  },
+  "account.lookup.exchange": {
+    "message": "{domain} izmanto Exchange ({source}): adrese un pierakstīšanās vārds ir aizpildīti."
+  },
+  "account.lookup.found": {
+    "message": "Atrasts: {source}. Pārbaudiet tos un pēc tam nospiediet Tālāk."
+  },
+  "account.lookup.google": {
+    "message": "{domain} pasts ir Google ({source}), tāpēc pierakstīšanās notiek ar Google."
+  },
+  "account.lookup.looking": {
+    "message": "Notiek {domain} serveru meklēšana…"
+  },
+  "account.lookup.microsoft": {
+    "message": "{domain} pasts ir Microsoft ({source}), tāpēc pierakstīšanās notiek ar Microsoft."
+  },
+  "account.lookup.none": {
+    "message": "Domēnam {domain} iestatījumi netika atrasti. Ievadiet tā serverus."
+  },
+  "account.manager.about": {
+    "message": "Ieslēdziet vai izslēdziet katra konta moduļus. Ciļņu josla rāda kontus šādā secībā."
+  },
+  "account.manager.add": {
+    "message": "Pievienot kontu…"
+  },
+  "account.manager.add_shared": {
+    "message": "Pievienot koplietotu pastkasti…"
+  },
+  "account.manager.auto_reply": {
+    "message": "Automātiskās atbildes…"
+  },
+  "account.manager.close": {
+    "message": "Aizvērt"
+  },
+  "account.manager.column.account": {
+    "message": "Konts"
+  },
+  "account.manager.column.status": {
+    "message": "Statuss"
+  },
+  "account.manager.edit": {
+    "message": "Rediģēt…"
+  },
+  "account.manager.move_down": {
+    "message": "Pārvietot uz leju"
+  },
+  "account.manager.move_up": {
+    "message": "Pārvietot uz augšu"
+  },
+  "account.manager.receive": {
+    "message": "No citas ierīces…"
+  },
+  "account.manager.remove": {
+    "message": "Noņemt…"
+  },
+  "account.manager.rules": {
+    "message": "Kārtulas…"
+  },
+  "account.manager.samples": {
+    "message": "Kamēr nepievienosit savu kontu, tiek rādīti paraugkonti."
+  },
+  "account.manager.share": {
+    "message": "Kopīgot…"
+  },
+  "account.manager.title": {
+    "message": "Konti"
+  },
+  "account.password.aol": {
+    "message": "Lietotnes parole: AOL Account security › Generate app password."
+  },
+  "account.password.fastmail": {
+    "message": "Lietotnes parole: Fastmail Settings › Privacy & Security › App passwords."
+  },
+  "account.password.icloud": {
+    "message": "Lietotnei paredzēta parole: account.apple.com › Sign-In and Security."
+  },
+  "account.password.yahoo": {
+    "message": "Lietotnes parole: Yahoo Account security › Generate app password."
+  },
+  "account.problem.address": {
+    "message": "Ievadiet konta e-pasta adresi."
+  },
+  "account.problem.aliases": {
+    "message": "Citas adreses: {reason}"
+  },
+  "account.problem.caldav": {
+    "message": "Ievadiet kalendāra servera adresi vai atstājiet Kalendāru izslēgtu."
+  },
+  "account.problem.carddav": {
+    "message": "Ievadiet kontaktpersonu servera adresi vai atstājiet Kontaktpersonas izslēgtas."
+  },
+  "account.problem.ews_server": {
+    "message": "Ievadiet Exchange servera adresi."
+  },
+  "account.problem.google_app": {
+    "message": "Google pierakstīšanās prasa jūsu lietotnes klienta ID un noslēpumu (README › Google sign-in)."
+  },
+  "account.problem.imap_server": {
+    "message": "Ievadiet IMAP serveri."
+  },
+  "account.problem.jmap_server": {
+    "message": "Ievadiet JMAP sesijas adresi."
+  },
+  "account.problem.locked": {
+    "message": "Saglabātie pierakstīšanās dati ir bloķēti. Vispirms atbloķējiet tos sadaļā Iestatījumi › Profils."
+  },
+  "account.problem.microsoft_app": {
+    "message": "Microsoft pierakstīšanās prasa jūsu lietotnes klienta ID."
+  },
+  "account.problem.no_service": {
+    "message": "Ieslēdziet vismaz vienu no tiem."
+  },
+  "account.problem.password": {
+    "message": "Ievadiet paroli."
+  },
+  "account.problem.password_not_saved": {
+    "message": "Paroli neizdevās saglabāt profilā."
+  },
+  "account.problem.pop3_server": {
+    "message": "Ievadiet POP3 serveri."
+  },
+  "account.problem.port": {
+    "message": "{text} nav porta numurs."
+  },
+  "account.problem.sending_remove": {
+    "message": "Notiek ziņojuma sūtīšana. Noņemiet kontu, kad tas būs nosūtīts."
+  },
+  "account.problem.sending_save": {
+    "message": "Notiek ziņojuma sūtīšana. Saglabājiet vēlreiz, kad tas būs nosūtīts."
+  },
+  "account.problem.window_closed": {
+    "message": "Galvenais logs ir aizvērts."
+  },
+  "account.provider.fastmail.about": {
+    "message": "Fastmail pasts, kalendāri un kontaktpersonas"
+  },
+  "account.provider.google.about": {
+    "message": "Gmail vai Google Workspace"
+  },
+  "account.provider.icloud.about": {
+    "message": "iCloud pasts, kalendārs un kontaktpersonas"
+  },
+  "account.provider.microsoft.about": {
+    "message": "Outlook.com, Microsoft 365 (darbs vai mācības)"
+  },
+  "account.provider.other": {
+    "message": "Cits e-pasta konts"
+  },
+  "account.provider.other.about": {
+    "message": "Jebkurš nodrošinātājs; tā serveri tiek atrasti"
+  },
+  "account.provider.yahoo.about": {
+    "message": "Yahoo pasts un kalendārs"
+  },
+  "account.remove.confirm": {
+    "message": "Noņemt"
+  },
+  "account.remove.text": {
+    "message": "{address} tiek noņemta no Sirona Mail kopā ar saglabātajiem pierakstīšanās datiem un šajā datorā glabāto pastu, kalendāriem un kontaktpersonām. Serverī tie paliek."
+  },
+  "account.remove.title": {
+    "message": "Vai noņemt {name}?"
+  },
+  "account.service.calendar.about": {
+    "message": "Tā kalendāru notikumi modulī Kalendārs."
+  },
+  "account.service.contacts.about": {
+    "message": "Tā adrešu grāmatas modulī Kontaktpersonas."
+  },
+  "account.service.mail.about": {
+    "message": "Tā mapes un ziņojumi modulī Pasts."
+  },
+  "account.service.no_server": {
+    "message": "Tam nav iestatīts serveris. Pievienojiet to ar Rediģēt…."
+  },
+  "account.service.not_offered": {
+    "message": "Šis nodrošinātājs to nepiedāvā citām lietotnēm."
+  },
+  "account.service.notes.about": {
+    "message": "Tā piezīmes modulī Piezīmes (Exchange un grommunio)."
+  },
+  "account.service.tasks.about": {
+    "message": "Tā uzdevumu saraksti modulī Uzdevumi."
+  },
+  "account.service.unoffered": {
+    "message": "Serveris to kontam nepiedāvā, tāpēc tas tika izslēgts. Rediģējiet un saglabājiet kontu, lai vaicātu vēlreiz."
+  },
+  "account.status.connected": {
+    "message": "Savienots"
+  },
+  "account.status.connecting": {
+    "message": "Notiek savienojuma izveide…"
+  },
+  "account.status.failed": {
+    "message": "Neizdevās"
+  },
+  "account.status.not_opened": {
+    "message": "Vēl nav atvērts"
+  },
+  "account.status.off": {
+    "message": "Izslēgts"
+  },
+  "account.status.sign_in": {
+    "message": "Jāpierakstās"
+  },
+  "account.status.signing_in": {
+    "message": "Notiek pierakstīšanās…"
+  },
+  "account.step.connect.about": {
+    "message": "Pierakstieties un norādiet, kur ir pasts."
+  },
+  "account.step.connect.title": {
+    "message": "Savienoties"
+  },
+  "account.step.finish.about": {
+    "message": "Piešķiriet kontam nosaukumu un izvēlieties, kā to rādīt."
+  },
+  "account.step.finish.title": {
+    "message": "Pabeigt"
+  },
+  "account.step.provider.about": {
+    "message": "Lai turpinātu, atlasiet savu e-pasta nodrošinātāju."
+  },
+  "account.step.provider.title": {
+    "message": "Nodrošinātājs"
+  },
+  "account.step.services.about": {
+    "message": "Izvēlieties, ko konts piedāvās."
+  },
+  "account.step.services.title": {
+    "message": "Pakalpojumi"
+  },
+  "ai.asking": {
+    "message": "Vaicā modelim {model}…"
+  },
+  "ai.copy": {
+    "message": "Kopēt"
+  },
+  "ai.failed": {
+    "message": "Modeļa serveris atbildēja: {reason}"
+  },
+  "ai.held.encrypted": {
+    "message": "Šifrēts pasts nekad netiek sūtīts modelim."
+  },
+  "ai.held.junk": {
+    "message": "Pasts mapē Nevēlamais e-pasts nekad netiek sūtīts modelim."
+  },
+  "ai.held.secret": {
+    "message": "Pierakstīšanās kodi un paroļu atiestatīšana nekad netiek sūtīti modelim."
+  },
+  "ai.not_allowed": {
+    "message": "Vienkāršs http:// ir atļauts tikai serverim šajā datorā."
+  },
+  "ai.review.more": {
+    "message": "{count, plural, zero {vēl # rakstzīmju, pēc nosūtīšanas redzamas sadaļā Iestatījumi › AI} one {vēl # rakstzīme, pēc nosūtīšanas redzama sadaļā Iestatījumi › AI} other {vēl # rakstzīmes, pēc nosūtīšanas redzamas sadaļā Iestatījumi › AI}}"
+  },
+  "ai.review.send": {
+    "message": "Sūtīt"
+  },
+  "ai.review.server": {
+    "message": "Serveris: {server}"
+  },
+  "ai.review.stop": {
+    "message": "Vairs nejautāt"
+  },
+  "ai.review.title": {
+    "message": "Vai nosūtīt šo modelim {model}?"
+  },
+  "ai.summary": {
+    "message": "Kopsavilkums"
+  },
+  "app.no_tabs": {
+    "message": "Nevienam kontam nav ieslēgts modulis. Ieslēdziet tos sadaļā Konti zobrata izvēlnē."
+  },
+  "app.password.placeholder": {
+    "message": "Parole"
+  },
+  "app.quit": {
+    "message": "Iziet"
+  },
+  "app.samples.banner": {
+    "message": "Paraugkonti. Pievienojiet savējo no kontu saraksta sānjoslas augšā."
+  },
+  "app.samples.failed": {
+    "message": "Paraugkonti: {reason}"
+  },
+  "app.search.calendar": {
+    "message": "Meklēt kalendārā"
+  },
+  "app.search.contacts": {
+    "message": "Meklēt kontaktpersonās"
+  },
+  "app.search.mail": {
+    "message": "Meklēt pastā"
+  },
+  "app.search.notes": {
+    "message": "Meklēt piezīmēs"
+  },
+  "app.search.tasks": {
+    "message": "Meklēt uzdevumos"
+  },
+  "app.signins_reset": {
+    "message": "Šajā datorā neizdevās atvērt saglabātos pierakstīšanās datus. Pierakstieties savos kontos vēlreiz. Lai turpmāk no tā izvairītos, iestatiet galveno paroli sadaļā Iestatījumi › Profils."
+  },
+  "app.task.add.placeholder": {
+    "message": "Pievienot uzdevumu"
+  },
+  "app.unoffered.notes": {
+    "message": "Kontā {account} nav piezīmju, kurām Sirona Mail var piekļūt, tāpēc tā modulis Piezīmes ir izslēgts."
+  },
+  "app.unoffered.tasks": {
+    "message": "Kontā {account} nav uzdevumu, kuriem Sirona Mail var piekļūt, tāpēc tā modulis Uzdevumi ir izslēgts."
+  },
+  "app.update.available": {
+    "message": "Ir pieejama {name} {version}."
+  },
+  "app.update.bad_checksum": {
+    "message": "Lejupielāde neatbilst kontrolsummai, tāpēc tā netika instalēta."
+  },
+  "app.update.failed": {
+    "message": "Atjauninājums netika instalēts: {reason}"
+  },
+  "app.update.install": {
+    "message": "Instalēt"
+  },
+  "app.update.installed": {
+    "message": "Jaunā {name} ir vietā. Restartējiet, lai to lietotu."
+  },
+  "app.update.installing": {
+    "message": "Notiek versijas {version} lejupielāde…"
+  },
+  "app.update.no_checksum": {
+    "message": "Laidienā nav norādīta šī datora programmas kontrolsumma, tāpēc tā netika instalēta."
+  },
+  "app.update.no_file": {
+    "message": "Šajā laidienā nav programmas šim datoram; lejupielādējiet to no laidiena lapas."
+  },
+  "app.update.not_writable": {
+    "message": "Mapē {folder} nevar rakstīt; ja lietotni instalēja sistēma, atjauniniet to ar sistēmas pakotņu pārvaldnieku."
+  },
+  "app.update.restart": {
+    "message": "Restartēt"
+  },
+  "app.update.whats_new": {
+    "message": "Kas jauns"
+  },
+  "app.view.calendar": {
+    "message": "Kalendārs"
+  },
+  "app.view.contacts": {
+    "message": "Kontaktpersonas"
+  },
+  "app.view.mail": {
+    "message": "Pasts"
+  },
+  "app.view.notes": {
+    "message": "Piezīmes"
+  },
+  "app.view.tasks": {
+    "message": "Uzdevumi"
+  },
+  "attachments.message_file": {
+    "message": "ziņojums"
+  },
+  "attachments.open_as": {
+    "message": "Atvērt ar…"
+  },
+  "attachments.open_external": {
+    "message": "Atvērt noklusējuma lietotnē"
+  },
+  "attachments.open_preview": {
+    "message": "Priekšskatīt"
+  },
+  "attachments.open_tab": {
+    "message": "Atvērt jaunā cilnē"
+  },
+  "attachments.preview.close": {
+    "message": "Aizvērt"
+  },
+  "attachments.preview.open": {
+    "message": "Atvērt citā lietotnē"
+  },
+  "attachments.save": {
+    "message": "Saglabāt…"
+  },
+  "attachments.save_all": {
+    "message": "Saglabāt visus…"
+  },
+  "attachments.save_dialog_failed": {
+    "message": "Neizdevās atvērt saglabāšanas dialoglodziņu: {reason}"
+  },
+  "attachments.save_failed": {
+    "message": "Neizdevās saglabāt {file}: {reason}"
+  },
+  "attachments.save_here": {
+    "message": "Saglabāt šeit"
+  },
+  "attachments.source_file": {
+    "message": "ziņojuma avots"
+  },
+  "attachments.winmail_unreadable": {
+    "message": "Šo winmail.dat neizdevās nolasīt."
+  },
+  "auto_reply.cancel": {
+    "message": "Atcelt"
+  },
+  "auto_reply.contacts_only": {
+    "message": "Atbildēt tikai manām kontaktpersonām"
+  },
+  "auto_reply.exchange.address": {
+    "message": "Automātiskajām atbildēm nepieciešams, lai konta pierakstīšanās vārds būtu tā e-pasta adrese."
+  },
+  "auto_reply.first_day": {
+    "message": "Pirmā diena"
+  },
+  "auto_reply.first_day.none": {
+    "message": "No šī brīža"
+  },
+  "auto_reply.last_before_first": {
+    "message": "Pēdējā diena ir pirms pirmās."
+  },
+  "auto_reply.last_day": {
+    "message": "Pēdējā diena"
+  },
+  "auto_reply.last_day.none": {
+    "message": "Līdz izslēgšanai"
+  },
+  "auto_reply.main_closed": {
+    "message": "Galvenais logs ir aizvērts."
+  },
+  "auto_reply.message": {
+    "message": "Ziņojums"
+  },
+  "auto_reply.no_text": {
+    "message": "Uzrakstiet sūtāmo atbildi."
+  },
+  "auto_reply.on": {
+    "message": "Sūtīt automātiskās atbildes"
+  },
+  "auto_reply.read_failed": {
+    "message": "Neizdevās nolasīt iestatījumus: {reason}"
+  },
+  "auto_reply.reading": {
+    "message": "Notiek iestatījumu nolasīšana…"
+  },
+  "auto_reply.save": {
+    "message": "Saglabāt"
+  },
+  "auto_reply.save_failed": {
+    "message": "Nav saglabāts: {reason}"
+  },
+  "auto_reply.saving": {
+    "message": "Notiek saglabāšana…"
+  },
+  "auto_reply.subject": {
+    "message": "Tēma"
+  },
+  "auto_reply.title": {
+    "message": "Automātiskās atbildes"
+  },
+  "calendar.agenda.empty": {
+    "message": "Nekas nav ieplānots"
+  },
+  "calendar.agenda.today": {
+    "message": "Šodien, {day}"
+  },
+  "calendar.all_day": {
+    "message": "Visu dienu"
+  },
+  "calendar.birthday": {
+    "message": "{name} dzimšanas diena"
+  },
+  "calendar.birthday.age": {
+    "message": "{name} dzimšanas diena ({age})"
+  },
+  "calendar.birthdays": {
+    "message": "Dzimšanas dienas"
+  },
+  "calendar.card.accepted": {
+    "message": "Apstiprinājis"
+  },
+  "calendar.card.declined": {
+    "message": "Noraidījis"
+  },
+  "calendar.card.delete": {
+    "message": "Dzēst"
+  },
+  "calendar.card.edit": {
+    "message": "Rediģēt"
+  },
+  "calendar.card.join": {
+    "message": "Pievienoties"
+  },
+  "calendar.card.more_people": {
+    "message": "{count, plural, zero {un vēl #} one {un vēl #} other {un vēl #}}"
+  },
+  "calendar.card.no_reply": {
+    "message": "Nav atbildes"
+  },
+  "calendar.card.organizer": {
+    "message": "Organizators"
+  },
+  "calendar.card.tentative": {
+    "message": "Provizoriski"
+  },
+  "calendar.changed_elsewhere": {
+    "message": "tas tikmēr ticis mainīts vai izdzēsts citur. Kalendārs tagad rāda to, kāds tas ir."
+  },
+  "calendar.country.australia": {
+    "message": "Austrālija"
+  },
+  "calendar.country.austria": {
+    "message": "Austrija"
+  },
+  "calendar.country.brazil": {
+    "message": "Brazīlija"
+  },
+  "calendar.country.bulgaria": {
+    "message": "Bulgārija"
+  },
+  "calendar.country.canada": {
+    "message": "Kanāda"
+  },
+  "calendar.country.china": {
+    "message": "Ķīna"
+  },
+  "calendar.country.croatia": {
+    "message": "Horvātija"
+  },
+  "calendar.country.czechia": {
+    "message": "Čehija"
+  },
+  "calendar.country.denmark": {
+    "message": "Dānija"
+  },
+  "calendar.country.finland": {
+    "message": "Somija"
+  },
+  "calendar.country.france": {
+    "message": "Francija"
+  },
+  "calendar.country.germany": {
+    "message": "Vācija"
+  },
+  "calendar.country.greece": {
+    "message": "Grieķija"
+  },
+  "calendar.country.hungary": {
+    "message": "Ungārija"
+  },
+  "calendar.country.india": {
+    "message": "Indija"
+  },
+  "calendar.country.ireland": {
+    "message": "Īrija"
+  },
+  "calendar.country.italy": {
+    "message": "Itālija"
+  },
+  "calendar.country.japan": {
+    "message": "Japāna"
+  },
+  "calendar.country.latvia": {
+    "message": "Latvija"
+  },
+  "calendar.country.lithuania": {
+    "message": "Lietuva"
+  },
+  "calendar.country.mexico": {
+    "message": "Meksika"
+  },
+  "calendar.country.netherlands": {
+    "message": "Nīderlande"
+  },
+  "calendar.country.new_zealand": {
+    "message": "Jaunzēlande"
+  },
+  "calendar.country.norway": {
+    "message": "Norvēģija"
+  },
+  "calendar.country.poland": {
+    "message": "Polija"
+  },
+  "calendar.country.portugal": {
+    "message": "Portugāle"
+  },
+  "calendar.country.romania": {
+    "message": "Rumānija"
+  },
+  "calendar.country.russia": {
+    "message": "Krievija"
+  },
+  "calendar.country.slovakia": {
+    "message": "Slovākija"
+  },
+  "calendar.country.slovenia": {
+    "message": "Slovēnija"
+  },
+  "calendar.country.spain": {
+    "message": "Spānija"
+  },
+  "calendar.country.sweden": {
+    "message": "Zviedrija"
+  },
+  "calendar.country.switzerland": {
+    "message": "Šveice"
+  },
+  "calendar.country.turkey": {
+    "message": "Turcija"
+  },
+  "calendar.country.ukraine": {
+    "message": "Ukraina"
+  },
+  "calendar.country.united_kingdom": {
+    "message": "Apvienotā Karaliste"
+  },
+  "calendar.country.united_states": {
+    "message": "Amerikas Savienotās Valstis"
+  },
+  "calendar.date.agenda": {
+    "message": "%A, %-d. %B"
+  },
+  "calendar.date.month": {
+    "message": "%B"
+  },
+  "calendar.date.short": {
+    "message": "%a, %-d. %b"
+  },
+  "calendar.date.short_time": {
+    "message": "%a, %-d. %b, %H:%M"
+  },
+  "calendar.date.short_year": {
+    "message": "%a, %Y. gada %-d. %b"
+  },
+  "calendar.date.weekday": {
+    "message": "%a"
+  },
+  "calendar.delete.button": {
+    "message": "Dzēst"
+  },
+  "calendar.delete.text": {
+    "message": "Kalendārs un visi tā notikumi tiek dzēsti serverī."
+  },
+  "calendar.delete.title": {
+    "message": "Vai izdzēst {name}?"
+  },
+  "calendar.dialog.cancel": {
+    "message": "Atcelt"
+  },
+  "calendar.dialog.checking": {
+    "message": "Notiek saites pārbaude…"
+  },
+  "calendar.dialog.colour": {
+    "message": "Krāsa"
+  },
+  "calendar.dialog.country": {
+    "message": "Valsts"
+  },
+  "calendar.dialog.edit": {
+    "message": "Kalendāra rediģēšana"
+  },
+  "calendar.dialog.holidays": {
+    "message": "Brīvdienu pievienošana"
+  },
+  "calendar.dialog.link": {
+    "message": "Saite"
+  },
+  "calendar.dialog.link_placeholder": {
+    "message": "https://… vai webcal://…"
+  },
+  "calendar.dialog.name": {
+    "message": "Nosaukums"
+  },
+  "calendar.dialog.name_or_own": {
+    "message": "Nosaukums (ja tukšs, paša kalendāra)"
+  },
+  "calendar.dialog.new": {
+    "message": "Jauns kalendārs"
+  },
+  "calendar.dialog.no_link": {
+    "message": "Ielīmējiet kalendāra saiti."
+  },
+  "calendar.dialog.no_name": {
+    "message": "Piešķiriet nosaukumu."
+  },
+  "calendar.dialog.not_a_calendar": {
+    "message": "Saite nedeva kalendāru: {reason}"
+  },
+  "calendar.dialog.save": {
+    "message": "Saglabāt"
+  },
+  "calendar.dialog.subscribe": {
+    "message": "Abonēt kalendāru"
+  },
+  "calendar.dialog.subscribe_button": {
+    "message": "Abonēt"
+  },
+  "calendar.holidays.name": {
+    "message": "Brīvdienas: {country}"
+  },
+  "calendar.import.button": {
+    "message": "Importēt"
+  },
+  "calendar.list.add": {
+    "message": "Pievienot kalendāru"
+  },
+  "calendar.list.delete": {
+    "message": "Dzēst…"
+  },
+  "calendar.list.edit": {
+    "message": "Rediģēt…"
+  },
+  "calendar.list.empty": {
+    "message": "Šim kontam nav kalendāru."
+  },
+  "calendar.list.export": {
+    "message": "Eksportēt…"
+  },
+  "calendar.list.heading": {
+    "message": "MANI KALENDĀRI"
+  },
+  "calendar.list.holidays": {
+    "message": "Pievienot brīvdienas…"
+  },
+  "calendar.list.import": {
+    "message": "Importēt notikumus…"
+  },
+  "calendar.list.new": {
+    "message": "Jauns kalendārs…"
+  },
+  "calendar.list.subscribe": {
+    "message": "Abonēt kalendāru…"
+  },
+  "calendar.list.unsubscribe": {
+    "message": "Atcelt abonementu…"
+  },
+  "calendar.loading": {
+    "message": "Ielādē…"
+  },
+  "calendar.mini.weekdays": {
+    "message": "P O T C Pk S Sv"
+  },
+  "calendar.month.more": {
+    "message": "vēl {count}"
+  },
+  "calendar.search.none": {
+    "message": "Neviens notikums neatbilst"
+  },
+  "calendar.span.agenda": {
+    "message": "Darba kārtība"
+  },
+  "calendar.span.day": {
+    "message": "Diena"
+  },
+  "calendar.span.month": {
+    "message": "Mēnesis"
+  },
+  "calendar.span.week": {
+    "message": "Nedēļa"
+  },
+  "calendar.span.work_week": {
+    "message": "Darba nedēļa"
+  },
+  "calendar.span.year": {
+    "message": "Gads"
+  },
+  "calendar.subscribe.sample_account": {
+    "message": "Paraugkontos abonementi netiek glabāti. Vispirms pievienojiet savu kontu."
+  },
+  "calendar.subscribed": {
+    "message": "Abonēts"
+  },
+  "calendar.unsubscribe.button": {
+    "message": "Atcelt abonementu"
+  },
+  "calendar.unsubscribe.text": {
+    "message": "Tā notikumi pazūd no šī konta kalendāra. Avotā nekas nemainās."
+  },
+  "calendar.unsubscribe.title": {
+    "message": "Vai atcelt {name} abonementu?"
+  },
+  "calendar.week_number": {
+    "message": "{week}. n."
+  },
+  "calendar.when.all_day": {
+    "message": "{day} · Visu dienu"
+  },
+  "calendar.when.all_days": {
+    "message": "{first} – {last} · Visu dienu"
+  },
+  "calendar.when.range": {
+    "message": "{from} – {to}"
+  },
+  "calendar.when.times": {
+    "message": "{day} · {from} – {to}"
+  },
+  "command.ahead": {
+    "message": "Uz priekšu"
+  },
+  "command.back": {
+    "message": "Atpakaļ"
+  },
+  "command.close_tab": {
+    "message": "Aizvērt cilni"
+  },
+  "command.collapse_ribbon": {
+    "message": "Sakļaut lenti"
+  },
+  "command.delete_folder": {
+    "message": "Dzēst mapi…"
+  },
+  "command.empty_folder": {
+    "message": "Iztukšot mapi…"
+  },
+  "command.find": {
+    "message": "Meklēt"
+  },
+  "command.import_mail": {
+    "message": "Importēt pastu…"
+  },
+  "command.mark_all_read": {
+    "message": "Atzīmēt visu kā lasītu"
+  },
+  "command.new_contact": {
+    "message": "Jauna kontaktpersona"
+  },
+  "command.new_event": {
+    "message": "Jauns notikums"
+  },
+  "command.new_folder": {
+    "message": "Jauna mape…"
+  },
+  "command.new_mail": {
+    "message": "Jauns ziņojums"
+  },
+  "command.new_note": {
+    "message": "Jauna piezīme"
+  },
+  "command.new_task": {
+    "message": "Jauns uzdevums"
+  },
+  "command.next_mail": {
+    "message": "Nākamais ziņojums"
+  },
+  "command.next_tab": {
+    "message": "Nākamā cilne"
+  },
+  "command.previous_mail": {
+    "message": "Iepriekšējais ziņojums"
+  },
+  "command.previous_tab": {
+    "message": "Iepriekšējā cilne"
+  },
+  "command.quit": {
+    "message": "Iziet"
+  },
+  "command.rename_folder": {
+    "message": "Pārdēvēt mapi…"
+  },
+  "command.select_all": {
+    "message": "Atlasīt visu pastu"
+  },
+  "command.send_receive": {
+    "message": "Pārbaudīt jaunu pastu"
+  },
+  "command.settings": {
+    "message": "Iestatījumi…"
+  },
+  "command.side_pane": {
+    "message": "Sānu rūts"
+  },
+  "command.summarize": {
+    "message": "Apkopot"
+  },
+  "command.translate": {
+    "message": "Tulkot"
+  },
+  "command.zoom_reset": {
+    "message": "Faktiskais lielums"
+  },
+  "composer.account_gone": {
+    "message": "{address} tika noņemta no kontiem, tāpēc ar to nevar sūtīt."
+  },
+  "composer.ai": {
+    "message": "AI"
+  },
+  "composer.ai.ask": {
+    "message": "Jautāt"
+  },
+  "composer.ai.asking": {
+    "message": "Vaicā…"
+  },
+  "composer.ai.discard": {
+    "message": "Atmest"
+  },
+  "composer.ai.keep": {
+    "message": "Ievietot"
+  },
+  "composer.ai.placeholder": {
+    "message": "Ko tam vajadzētu teikt? Ja teksts atlasīts: kā to mainīt"
+  },
+  "composer.ai.tooltip": {
+    "message": "Rakstīt no piezīmēm vai pārrakstīt atlasīto tekstu"
+  },
+  "composer.attach": {
+    "message": "Pievienot failu"
+  },
+  "composer.attach.chooser_failed": {
+    "message": "Neizdevās atvērt failu atlasītāju: {reason}"
+  },
+  "composer.attach.failed": {
+    "message": "“{name}” nevar pievienot: {reason}"
+  },
+  "composer.attach.folder": {
+    "message": "“{name}” ir mape; pievienot var tikai failus."
+  },
+  "composer.attach.prompt": {
+    "message": "Pievienot"
+  },
+  "composer.attachment.remove": {
+    "message": "Noņemt"
+  },
+  "composer.bad_address": {
+    "message": "{field}: “{wrong}” nav e-pasta adrese."
+  },
+  "composer.cannot_save": {
+    "message": "Melnrakstu nevar saglabāt, jo tā konta vai galvenā loga vairs nav. Kopējiet tekstu vai atmetiet."
+  },
+  "composer.check.no_subject": {
+    "message": "Tam nav tēmas."
+  },
+  "composer.check.promised_file": {
+    "message": "Tekstā ir “{word}”, taču nekas nav pievienots."
+  },
+  "composer.check.send_anyway": {
+    "message": "Vai tomēr sūtīt?"
+  },
+  "composer.check.send_untitled": {
+    "message": "Vai sūtīt bez tēmas?"
+  },
+  "composer.discard": {
+    "message": "Atmest"
+  },
+  "composer.discard.text": {
+    "message": "Tas netiek nosūtīts, un tā melnraksts tiek dzēsts."
+  },
+  "composer.discard.title": {
+    "message": "Vai atmest šo ziņojumu?"
+  },
+  "composer.draft_failed": {
+    "message": "Melnraksts netika saglabāts: {reason}"
+  },
+  "composer.field.bcc": {
+    "message": "Diskrētā kopija"
+  },
+  "composer.field.cc": {
+    "message": "Kopija"
+  },
+  "composer.field.from": {
+    "message": "No"
+  },
+  "composer.field.subject": {
+    "message": "Tēma"
+  },
+  "composer.field.to": {
+    "message": "Kam"
+  },
+  "composer.format.bold": {
+    "message": "Treknraksts"
+  },
+  "composer.format.bullets": {
+    "message": "Saraksts ar aizzīmēm"
+  },
+  "composer.format.clear": {
+    "message": "Notīrīt formatējumu"
+  },
+  "composer.format.color": {
+    "message": "Teksta krāsa"
+  },
+  "composer.format.color.none": {
+    "message": "Nav"
+  },
+  "composer.format.highlight": {
+    "message": "Iezīmēt"
+  },
+  "composer.format.italic": {
+    "message": "Slīpraksts"
+  },
+  "composer.format.link": {
+    "message": "Saite"
+  },
+  "composer.format.link.address": {
+    "message": "Saite uz"
+  },
+  "composer.format.link.apply": {
+    "message": "Lietot"
+  },
+  "composer.format.link.remove": {
+    "message": "Noņemt saiti"
+  },
+  "composer.format.numbers": {
+    "message": "Numurēts saraksts"
+  },
+  "composer.format.picture": {
+    "message": "Ievietot attēlu"
+  },
+  "composer.format.font": {
+    "message": "Fonts"
+  },
+  "composer.format.font.reader": {
+    "message": "Noklusējuma fonts"
+  },
+  "composer.format.size": {
+    "message": "Fonta lielums"
+  },
+  "composer.format.size.reader": {
+    "message": "Noklusējums"
+  },
+  "composer.format.pasted": {
+    "message": "Ielīmēts attēls"
+  },
+  "composer.format.picture.not_image": {
+    "message": "{name} nav attēls; pievienojiet to kā pielikumu."
+  },
+  "composer.format.strike": {
+    "message": "Pārsvītrojums"
+  },
+  "composer.format.underline": {
+    "message": "Pasvītrojums"
+  },
+  "composer.later": {
+    "message": "Sūtīt vēlāk"
+  },
+  "composer.later.pick": {
+    "message": "Izvēlēties datumu un laiku…"
+  },
+  "composer.later.title": {
+    "message": "Sūtīšanas laiks"
+  },
+  "composer.main_closed": {
+    "message": "Galvenais logs ir aizvērts, tāpēc ziņojumu nevar nosūtīt."
+  },
+  "composer.message_not_sent": {
+    "message": "Ziņojums netika nosūtīts: {reason}"
+  },
+  "composer.new": {
+    "message": "Jauns ziņojums"
+  },
+  "composer.no_recipient": {
+    "message": "Pievienojiet vismaz vienu adresātu."
+  },
+  "composer.no_sender": {
+    "message": "Neviens šeit esošais konts nesūta pastu. Sadaļā Konti kādam ieslēdziet Pastu."
+  },
+  "composer.not_sent": {
+    "message": "Nav nosūtīts: {reason}"
+  },
+  "composer.open_failed": {
+    "message": "Neizdevās atvērt jauna ziņojuma logu: {reason}"
+  },
+  "composer.receipt": {
+    "message": "Lasīšanas apstiprinājums"
+  },
+  "composer.receipt.tooltip": {
+    "message": "Lūgt paziņot, kad tas izlasīts; daudzas lietotnes to ignorē"
+  },
+  "composer.send": {
+    "message": "Sūtīt"
+  },
+  "composer.sending": {
+    "message": "Notiek sūtīšana…"
+  },
+  "composer.suggestion.group": {
+    "message": "grupa · {count, plural, zero {# personu} one {# persona} other {# personas}}"
+  },
+  "composer.templates": {
+    "message": "Veidnes"
+  },
+  "composer.templates.save": {
+    "message": "Saglabāt kā veidni"
+  },
+  "composer.templates.saved": {
+    "message": "Saglabāts kā veidne “{name}”."
+  },
+  "contacts.all": {
+    "message": "Kontaktpersonas"
+  },
+  "contacts.bad_address": {
+    "message": "“{address}” nav adrese."
+  },
+  "contacts.book.default": {
+    "message": "Manas kontaktpersonas"
+  },
+  "contacts.cancel": {
+    "message": "Atcelt"
+  },
+  "contacts.card.birthday": {
+    "message": "Dzimšanas diena"
+  },
+  "contacts.card.email": {
+    "message": "E-PASTS"
+  },
+  "contacts.card.people": {
+    "message": "PERSONAS"
+  },
+  "contacts.card.phone": {
+    "message": "TĀLRUNIS"
+  },
+  "contacts.delete": {
+    "message": "Dzēst"
+  },
+  "contacts.delete.button": {
+    "message": "Dzēst"
+  },
+  "contacts.delete.text": {
+    "message": "Kontaktpersona tiek dzēsta no konta adrešu grāmatas."
+  },
+  "contacts.delete.title": {
+    "message": "Vai izdzēst {name}?"
+  },
+  "contacts.directory": {
+    "message": "Katalogs"
+  },
+  "contacts.edit": {
+    "message": "Rediģēt"
+  },
+  "contacts.edit.title": {
+    "message": "Kontaktpersonas rediģēšana"
+  },
+  "contacts.exchange.too_many": {
+    "message": "Exchange kontaktpersonai glabā trīs adreses un trīs tālruņa numurus."
+  },
+  "contacts.export.file": {
+    "message": "kontaktpersonas"
+  },
+  "contacts.field.email": {
+    "message": "E-pasts"
+  },
+  "contacts.field.name": {
+    "message": "Nosaukums"
+  },
+  "contacts.field.one_per_line": {
+    "message": "viena rindā"
+  },
+  "contacts.field.organization": {
+    "message": "Organizācija"
+  },
+  "contacts.field.phone": {
+    "message": "Tālrunis"
+  },
+  "contacts.field.photo": {
+    "message": "Attēls"
+  },
+  "contacts.group.edit.title": {
+    "message": "Grupas rediģēšana"
+  },
+  "contacts.group.empty": {
+    "message": "Pievienojiet grupai vismaz vienu personu."
+  },
+  "contacts.group.members": {
+    "message": "Personas"
+  },
+  "contacts.group.members_hint": {
+    "message": "Viena rindā: Vārds <adrese>"
+  },
+  "contacts.group.new.title": {
+    "message": "Jauna grupa"
+  },
+  "contacts.group.no_card": {
+    "message": "Apple grupā glabā tikai personas ar kontaktkartīti; vispirms pievienojiet to šiem: {addresses}"
+  },
+  "contacts.group.people": {
+    "message": "{count, plural, zero {# personu} one {# persona} other {# personas}}"
+  },
+  "contacts.group.unsupported": {
+    "message": "Šajā kontā grupas nevar izveidot vai mainīt."
+  },
+  "contacts.import.button": {
+    "message": "Importēt"
+  },
+  "contacts.loading": {
+    "message": "Ielādē…"
+  },
+  "contacts.missing_name": {
+    "message": "Ierakstiet vārdu vai adresi."
+  },
+  "contacts.new.title": {
+    "message": "Jauna kontaktpersona"
+  },
+  "contacts.none": {
+    "message": "Nav kontaktpersonu"
+  },
+  "contacts.none_match": {
+    "message": "Neviena kontaktpersona neatbilst"
+  },
+  "contacts.photo.choose": {
+    "message": "Izvēlēties attēlu…"
+  },
+  "contacts.photo.not_picture": {
+    "message": "Šis fails nav attēls, ko šī lietotne var nolasīt."
+  },
+  "contacts.photo.remove": {
+    "message": "Noņemt"
+  },
+  "contacts.save": {
+    "message": "Saglabāt"
+  },
+  "contacts.select": {
+    "message": "Atlasiet kontaktpersonu"
+  },
+  "contacts.window_closed": {
+    "message": "Galvenais logs ir aizvērts."
+  },
+  "contacts.write_to_all": {
+    "message": "Rakstīt visiem"
+  },
+  "dates.full": {
+    "message": "%A, %Y. gada %-d. %B"
+  },
+  "dates.month_year": {
+    "message": "%Y. gada %B"
+  },
+  "dates.range": {
+    "message": "{first} – {last}"
+  },
+  "dates.range.date": {
+    "message": "%Y. gada %-d. %B"
+  },
+  "dates.range.day_year": {
+    "message": "%Y. gada %-d. %B"
+  },
+  "dates.range.month_day": {
+    "message": "%-d. %B"
+  },
+  "dates.range.month_day_year": {
+    "message": "%Y. gada %-d. %B"
+  },
+  "dates.weekday_time": {
+    "message": "%a %H:%M"
+  },
+  "event.add_meeting_link": {
+    "message": "Pievienot sapulces saiti"
+  },
+  "event.availability.asking": {
+    "message": "Vaicā…"
+  },
+  "event.availability.day_after": {
+    "message": "Dienu vēlāk"
+  },
+  "event.availability.day_before": {
+    "message": "Dienu agrāk"
+  },
+  "event.availability.free_at": {
+    "message": "Visi brīvi"
+  },
+  "event.availability.no_free_time": {
+    "message": "No 7.00 līdz 21.00 nav laika, kad visi būtu brīvi."
+  },
+  "event.availability.unknown": {
+    "message": "nav zināms"
+  },
+  "event.calendars_loading": {
+    "message": "Kalendāri vēl tiek ielādēti."
+  },
+  "event.cancel": {
+    "message": "Atcelt"
+  },
+  "event.check_availability": {
+    "message": "Pārbaudīt pieejamību"
+  },
+  "event.delete.button": {
+    "message": "Dzēst"
+  },
+  "event.delete.text": {
+    "message": "Tas tiek dzēsts no kalendāra serverī."
+  },
+  "event.delete.title": {
+    "message": "Vai izdzēst {title}?"
+  },
+  "event.delete.title_untitled": {
+    "message": "Vai izdzēst šo notikumu?"
+  },
+  "event.dialog.edit": {
+    "message": "Notikuma rediģēšana"
+  },
+  "event.dialog.edit_all": {
+    "message": "Visu notikumu rediģēšana"
+  },
+  "event.dialog.edit_one": {
+    "message": "Šī notikuma rediģēšana"
+  },
+  "event.dialog.new": {
+    "message": "Jauns notikums"
+  },
+  "event.end_before_start": {
+    "message": "Beigas ir pirms sākuma."
+  },
+  "event.field.all_day": {
+    "message": "Visu dienu"
+  },
+  "event.field.calendar": {
+    "message": "Kalendārs"
+  },
+  "event.field.end": {
+    "message": "Beigas"
+  },
+  "event.field.every": {
+    "message": "Ik pēc"
+  },
+  "event.field.invite": {
+    "message": "Uzaicināt"
+  },
+  "event.field.notes": {
+    "message": "Piezīmes"
+  },
+  "event.field.place": {
+    "message": "Vieta"
+  },
+  "event.field.private": {
+    "message": "Privāts"
+  },
+  "event.field.reminder": {
+    "message": "Atgādinājums"
+  },
+  "event.field.repeat": {
+    "message": "Atkārtošana"
+  },
+  "event.field.show_as": {
+    "message": "Rādīt kā"
+  },
+  "event.field.start": {
+    "message": "Sākums"
+  },
+  "event.field.title": {
+    "message": "Nosaukums"
+  },
+  "event.field.until": {
+    "message": "Līdz"
+  },
+  "event.field.zone": {
+    "message": "Laika josla"
+  },
+  "event.invite.bad_addresses": {
+    "message": "Dažas uzaicināmās adreses nav pareizas."
+  },
+  "event.invite.none_yet": {
+    "message": "Vispirms ierakstiet, ko uzaicināt."
+  },
+  "event.invite.placeholder": {
+    "message": "Uzaicināmās adreses, ja ir"
+  },
+  "event.main_window_closed": {
+    "message": "Galvenais logs ir aizvērts."
+  },
+  "event.no_days": {
+    "message": "Izvēlieties dienas."
+  },
+  "event.no_title": {
+    "message": "(Bez nosaukuma)"
+  },
+  "event.no_writable_calendar": {
+    "message": "Šim kontam nav kalendāra, kurā pievienot notikumus."
+  },
+  "event.reminder.at_start": {
+    "message": "Sākumā"
+  },
+  "event.reminder.days": {
+    "message": "{count, plural, zero {# dienas iepriekš} one {# dienu iepriekš} other {# dienas iepriekš}}"
+  },
+  "event.reminder.hours": {
+    "message": "{count, plural, zero {# stundas iepriekš} one {# stundu iepriekš} other {# stundas iepriekš}}"
+  },
+  "event.reminder.minutes": {
+    "message": "{count, plural, zero {# minūtes iepriekš} one {# minūti iepriekš} other {# minūtes iepriekš}}"
+  },
+  "event.reminder.none": {
+    "message": "Nav"
+  },
+  "event.reminder.weeks": {
+    "message": "{count, plural, zero {# nedēļas iepriekš} one {# nedēļu iepriekš} other {# nedēļas iepriekš}}"
+  },
+  "event.repeat.as_it_is": {
+    "message": "Kā ir"
+  },
+  "event.repeat.bad_every": {
+    "message": "Atkārtojiet ik pēc 1 līdz 99."
+  },
+  "event.repeat.daily": {
+    "message": "Katru dienu"
+  },
+  "event.repeat.every_n": {
+    "message": "Ik pēc: {count} {unit}"
+  },
+  "event.repeat.monthly": {
+    "message": "Katru mēnesi"
+  },
+  "event.repeat.never": {
+    "message": "Nekad"
+  },
+  "event.repeat.no_end": {
+    "message": "Bez beigām"
+  },
+  "event.repeat.repeats": {
+    "message": "Atkārtojas"
+  },
+  "event.repeat.unit.days": {
+    "message": "dienām"
+  },
+  "event.repeat.unit.months": {
+    "message": "mēnešiem"
+  },
+  "event.repeat.unit.weeks": {
+    "message": "nedēļām"
+  },
+  "event.repeat.unit.years": {
+    "message": "gadiem"
+  },
+  "event.repeat.until": {
+    "message": "līdz {day}"
+  },
+  "event.repeat.until_before_start": {
+    "message": "Atkārtošana beidzas pirms notikuma sākuma."
+  },
+  "event.repeat.weekdays": {
+    "message": "Katru darbdienu"
+  },
+  "event.repeat.weekly": {
+    "message": "Katru nedēļu"
+  },
+  "event.repeat.yearly": {
+    "message": "Katru gadu"
+  },
+  "event.save": {
+    "message": "Saglabāt"
+  },
+  "event.series.all": {
+    "message": "Visi notikumi"
+  },
+  "event.series.cancel": {
+    "message": "Atcelt"
+  },
+  "event.series.delete.text": {
+    "message": "Dzēst tikai šo notikumu vai visus sērijas notikumus?"
+  },
+  "event.series.delete.title": {
+    "message": "Atkārtota notikuma dzēšana"
+  },
+  "event.series.edit.text": {
+    "message": "Mainīt tikai šo notikumu vai visus sērijas notikumus?"
+  },
+  "event.series.edit.title": {
+    "message": "Atkārtota notikuma rediģēšana"
+  },
+  "event.series.move.text": {
+    "message": "Pārvietot tikai šo notikumu vai visus sērijas notikumus?"
+  },
+  "event.series.move.title": {
+    "message": "Atkārtota notikuma pārvietošana"
+  },
+  "event.series.this": {
+    "message": "Šis notikums"
+  },
+  "event.show_as.away": {
+    "message": "Prombūtnē"
+  },
+  "event.show_as.busy": {
+    "message": "Aizņemts"
+  },
+  "event.show_as.free": {
+    "message": "Brīvs"
+  },
+  "event.show_as.tentative": {
+    "message": "Provizorisks"
+  },
+  "folder.cancel": {
+    "message": "Atcelt"
+  },
+  "folder.connecting": {
+    "message": "Notiek savienojuma izveide…"
+  },
+  "folder.delete.button": {
+    "message": "Dzēst"
+  },
+  "folder.delete.label.text": {
+    "message": "Tās pasts paliek mapē Viss pasts."
+  },
+  "folder.delete.label.title": {
+    "message": "Vai izdzēst etiķeti {label}?"
+  },
+  "folder.delete.text": {
+    "message": "Mape, tajā esošās mapes un viss to pasts tiek dzēsts serverī."
+  },
+  "folder.delete.title": {
+    "message": "Vai neatgriezeniski izdzēst {folder}?"
+  },
+  "folder.delete.to_trash.text": {
+    "message": "Mape un tajā esošais pasts tiek pārvietots uz {trash}, no kurienes to var atgūt."
+  },
+  "folder.delete.to_trash.title": {
+    "message": "Vai pārvietot {folder} uz {trash}?"
+  },
+  "folder.empty.button": {
+    "message": "Iztukšot"
+  },
+  "folder.empty.text": {
+    "message": "Viss tajā esošais pasts tiek neatgriezeniski dzēsts."
+  },
+  "folder.empty.title": {
+    "message": "Vai iztukšot {folder}?"
+  },
+  "folder.failed.create": {
+    "message": "Mape netika izveidota: {reason}"
+  },
+  "folder.failed.delete": {
+    "message": "Mape netika izdzēsta: {reason}"
+  },
+  "folder.failed.empty": {
+    "message": "Mape netika iztukšota: {reason}"
+  },
+  "folder.failed.move": {
+    "message": "Mape netika pārvietota: {reason}"
+  },
+  "folder.failed.rename": {
+    "message": "Mape netika pārdēvēta: {reason}"
+  },
+  "folder.heading": {
+    "message": "MAPES"
+  },
+  "folder.import.button": {
+    "message": "Importēt"
+  },
+  "folder.import.done": {
+    "message": "{count, plural, zero {Importēti # ziņojumi.} one {Importēts # ziņojums.} other {Importēti # ziņojumi.}}"
+  },
+  "folder.import.failed": {
+    "message": "Pasts netika importēts: {reason}"
+  },
+  "folder.loading": {
+    "message": "Ielādē…"
+  },
+  "folder.menu.delete": {
+    "message": "Dzēst mapi"
+  },
+  "folder.menu.empty": {
+    "message": "Iztukšot mapi"
+  },
+  "folder.menu.import": {
+    "message": "Importēt pastu…"
+  },
+  "folder.menu.new": {
+    "message": "Jauna mape…"
+  },
+  "folder.menu.rename": {
+    "message": "Pārdēvēt…"
+  },
+  "folder.name.missing": {
+    "message": "Piešķiriet nosaukumu."
+  },
+  "folder.name.placeholder": {
+    "message": "Nosaukums"
+  },
+  "folder.new.tip": {
+    "message": "Jauna mape"
+  },
+  "folder.new.title": {
+    "message": "Jauna mape"
+  },
+  "folder.rename.title": {
+    "message": "Mapes pārdēvēšana"
+  },
+  "folder.retry": {
+    "message": "Mēģināt vēlreiz"
+  },
+  "folder.role.all": {
+    "message": "Viss pasts"
+  },
+  "folder.role.archive": {
+    "message": "Arhīvs"
+  },
+  "folder.role.drafts": {
+    "message": "Melnraksti"
+  },
+  "folder.role.flagged": {
+    "message": "Ar karodziņu"
+  },
+  "folder.role.important": {
+    "message": "Svarīgi"
+  },
+  "folder.role.inbox": {
+    "message": "Iesūtne"
+  },
+  "folder.role.junk": {
+    "message": "Nevēlamais e-pasts"
+  },
+  "folder.role.sent": {
+    "message": "Nosūtītie vienumi"
+  },
+  "folder.role.trash": {
+    "message": "Izdzēstie vienumi"
+  },
+  "folder.save": {
+    "message": "Saglabāt"
+  },
+  "folder.sign_in.browser": {
+    "message": "Sirona Mail atver {provider} jūsu pārlūkā. Pierakstieties tur un atļaujiet piekļuvi pastam, kalendāram un kontaktpersonām."
+  },
+  "folder.sign_in.button": {
+    "message": "Pierakstīties"
+  },
+  "folder.sign_in.open_again": {
+    "message": "Vēlreiz atvērt {provider}"
+  },
+  "folder.sign_in.password": {
+    "message": "Ievadiet konta paroli. Daži nodrošinātāji, piemēram, iCloud, prasa lietotnei paredzētu paroli no konta drošības iestatījumiem."
+  },
+  "folder.sign_in.title": {
+    "message": "Pierakstīšanās: {address}"
+  },
+  "folder.sign_in.waiting": {
+    "message": "Pabeidziet pierakstīšanos {provider} lapā pārlūkā."
+  },
+  "folder.sign_in.with": {
+    "message": "Pierakstīties ar {provider}"
+  },
+  "invitation.accept": {
+    "message": "Apstiprināt"
+  },
+  "invitation.answer_failed": {
+    "message": "Uz uzaicinājumu netika atbildēts: {reason}"
+  },
+  "invitation.answering": {
+    "message": "Notiek atbildēšana…"
+  },
+  "invitation.cancelled": {
+    "message": "Šis notikums tika atcelts."
+  },
+  "invitation.decline": {
+    "message": "Noraidīt"
+  },
+  "invitation.mail.cancel.subject": {
+    "message": "Atcelts: {title}"
+  },
+  "invitation.mail.cancel.text": {
+    "message": "{who} atcēla: {title}, {when}."
+  },
+  "invitation.mail.subject": {
+    "message": "Uzaicinājums: {title}"
+  },
+  "invitation.mail.text": {
+    "message": "{who} jūs uzaicina: {title}, {when}."
+  },
+  "invitation.mail.update.subject": {
+    "message": "Atjaunināts: {title}"
+  },
+  "invitation.mail.update.text": {
+    "message": "{who} mainīja: {title}. Tagad tas ir {when}."
+  },
+  "invitation.organizer": {
+    "message": "Organizators: {who}"
+  },
+  "invitation.remove": {
+    "message": "Noņemt no kalendāra"
+  },
+  "invitation.removed": {
+    "message": "Noņemts no jūsu kalendāra."
+  },
+  "invitation.reply.subject": {
+    "message": "{answer, select, accepted {Apstiprināts} tentative {Provizoriski} other {Noraidīts}}: {title}"
+  },
+  "invitation.reply.text": {
+    "message": "{answer, select, accepted {{who} apstiprināja uzaicinājumu.} tentative {{who} provizoriski apstiprināja uzaicinājumu.} other {{who} noraidīja uzaicinājumu.}}"
+  },
+  "invitation.sent": {
+    "message": "Uzaicinājumi ir ceļā."
+  },
+  "invitation.tentative": {
+    "message": "Provizoriski"
+  },
+  "invitation.they_answered": {
+    "message": "{answer, select, accepted {{who} apstiprināja.} tentative {{who} provizoriski apstiprināja.} declined {{who} noraidīja.} other {{who} atbildēja.}}"
+  },
+  "invitation.you_answered": {
+    "message": "{answer, select, accepted {Jūs apstiprinājāt.} tentative {Jūs provizoriski apstiprinājāt.} declined {Jūs noraidījāt.} other {Jūs atbildējāt.}}"
+  },
+  "keys.accounts": {
+    "message": "Pārslēgties uz kontu šajā vietā"
+  },
+  "keys.archive": {
+    "message": "Arhivēt atlasīto pastu"
+  },
+  "keys.close_tab": {
+    "message": "Aizvērt ziņojuma cilni"
+  },
+  "keys.delete": {
+    "message": "Dzēst atlasīto pastu"
+  },
+  "keys.forward": {
+    "message": "Pārsūtīt"
+  },
+  "keys.move": {
+    "message": "Pārvietoties pasta sarakstā"
+  },
+  "keys.new_mail": {
+    "message": "Jauns ziņojums"
+  },
+  "keys.reply": {
+    "message": "Atbildēt"
+  },
+  "keys.reply_all": {
+    "message": "Atbildēt visiem"
+  },
+  "keys.search": {
+    "message": "Meklēt"
+  },
+  "keys.select_all": {
+    "message": "Atlasīt visu pastu sarakstā"
+  },
+  "keys.select_more": {
+    "message": "Atlasīt vairāk pasta"
+  },
+  "keys.send": {
+    "message": "Sūtīt rakstīšanas logā"
+  },
+  "keys.settings": {
+    "message": "Iestatījumi"
+  },
+  "keys.spans": {
+    "message": "Diena, darba nedēļa, nedēļa, mēnesis, gads, darba kārtība"
+  },
+  "keys.step": {
+    "message": "Kalendārā atpakaļ un uz priekšu"
+  },
+  "keys.switcher": {
+    "message": "Rādīt kontus; bultiņas un Enter atlasa, Esc aizver"
+  },
+  "keys.tabs": {
+    "message": "Nākamā ziņojuma cilne (Shift: iepriekšējā)"
+  },
+  "keys.title": {
+    "message": "Īsinājumtaustiņi"
+  },
+  "keys.today": {
+    "message": "Kalendārā uz šodienu"
+  },
+  "keys.views": {
+    "message": "Pasts, kalendārs, kontaktpersonas"
+  },
+  "mail.categories.bad_name": {
+    "message": "“{name}” šeit nevar saglabāt kā kategoriju."
+  },
+  "mail.categories.unsupported": {
+    "message": "Šajā kontā nav kategoriju."
+  },
+  "mail.code.copied": {
+    "message": "{code} nokopēts."
+  },
+  "mail.code.copy": {
+    "message": "Kopēt kodu"
+  },
+  "mail.delete_for_good.button": {
+    "message": "Dzēst"
+  },
+  "mail.delete_for_good.text": {
+    "message": "Tos nevarēs atgūt."
+  },
+  "mail.delete_for_good.title": {
+    "message": "{count, plural, =1 {Vai neatgriezeniski dzēst šo ziņojumu?} zero {Vai neatgriezeniski dzēst # ziņojumu?} one {Vai neatgriezeniski dzēst # ziņojumu?} other {Vai neatgriezeniski dzēst # ziņojumus?}}"
+  },
+  "mail.done.archived": {
+    "message": "Arhivēts."
+  },
+  "mail.done.deleted": {
+    "message": "Dzēsts."
+  },
+  "mail.done.labelled": {
+    "message": "Pievienota etiķete {label}."
+  },
+  "mail.done.moved": {
+    "message": "Pārvietots uz mapi {folder}."
+  },
+  "mail.done.to_junk": {
+    "message": "Pārvietots uz mapi Nevēlamais e-pasts."
+  },
+  "mail.done.to_trash": {
+    "message": "Pārvietots uz miskasti."
+  },
+  "mail.done.unlabelled": {
+    "message": "Etiķete {label} noņemta."
+  },
+  "mail.filter": {
+    "message": "Filtrēt"
+  },
+  "mail.filter.all": {
+    "message": "Visi"
+  },
+  "mail.filter.attachments": {
+    "message": "Ar failiem"
+  },
+  "mail.filter.flagged": {
+    "message": "Ar karodziņu"
+  },
+  "mail.filter.to_me": {
+    "message": "Man"
+  },
+  "mail.filter.unread": {
+    "message": "Nelasītie"
+  },
+  "mail.folder.unknown": {
+    "message": "mape"
+  },
+  "mail.group.last_week": {
+    "message": "Pagājušā nedēļa"
+  },
+  "mail.group.today": {
+    "message": "Šodien"
+  },
+  "mail.group.yesterday": {
+    "message": "Vakar"
+  },
+  "mail.labels_gmail_only": {
+    "message": "etiķetes ir tikai Gmail"
+  },
+  "mail.list.conversations": {
+    "message": "Rādīt kā sarunas"
+  },
+  "mail.list.empty": {
+    "message": "Mapē {folder} nekā nav"
+  },
+  "mail.list.empty.attachments": {
+    "message": "Mapē {folder} nav ziņojumu ar failiem"
+  },
+  "mail.list.empty.flagged": {
+    "message": "Mapē {folder} nav ziņojumu ar karodziņu"
+  },
+  "mail.list.empty.to_me": {
+    "message": "Mapē {folder} nav jums adresētu ziņojumu"
+  },
+  "mail.list.empty.unread": {
+    "message": "Mapē {folder} nav nelasītu ziņojumu"
+  },
+  "mail.list.loading": {
+    "message": "Ielādē…"
+  },
+  "mail.list.no_results": {
+    "message": "Nav rezultātu"
+  },
+  "mail.list.no_results_in": {
+    "message": "Mapē {folder} nav rezultātu"
+  },
+  "mail.list.searching": {
+    "message": "Meklē…"
+  },
+  "mail.menu.archive": {
+    "message": "Arhivēt"
+  },
+  "mail.menu.block_sender": {
+    "message": "Bloķēt sūtītāju"
+  },
+  "mail.menu.categories": {
+    "message": "Kategorijas"
+  },
+  "mail.menu.create_rule": {
+    "message": "Izveidot kārtulu…"
+  },
+  "mail.menu.delete": {
+    "message": "Dzēst"
+  },
+  "mail.menu.flag": {
+    "message": "Atzīmēt ar karodziņu"
+  },
+  "mail.menu.open_tab": {
+    "message": "Atvērt jaunā cilnē"
+  },
+  "mail.menu.open_window": {
+    "message": "Atvērt jaunā logā"
+  },
+  "mail.menu.print": {
+    "message": "Drukāt…"
+  },
+  "mail.menu.save_eml": {
+    "message": "Saglabāt kā .eml…"
+  },
+  "mail.menu.unflag": {
+    "message": "Noņemt karodziņu"
+  },
+  "mail.menu.view_source": {
+    "message": "Skatīt avotu"
+  },
+  "mail.missing.all_mail": {
+    "message": "Šim kontam nav mapes Viss pasts."
+  },
+  "mail.missing.archive": {
+    "message": "Šim kontam nav arhīva mapes."
+  },
+  "mail.missing.inbox": {
+    "message": "Šim kontam nav Iesūtnes."
+  },
+  "mail.missing.junk": {
+    "message": "Šim kontam nav nevēlamā e-pasta mapes."
+  },
+  "mail.missing.trash": {
+    "message": "Šim kontam nav miskastes mapes."
+  },
+  "mail.move_failed": {
+    "message": "Nav pārvietots: {reason}"
+  },
+  "mail.new.count": {
+    "message": "{count, plural, zero {# jaunu ziņojumu} one {# jauns ziņojums} other {# jauni ziņojumi}}"
+  },
+  "mail.no_subject": {
+    "message": "(Nav tēmas)"
+  },
+  "mail.search.in_all_accounts": {
+    "message": "“{query}” visos kontos"
+  },
+  "mail.search.in_all_folders": {
+    "message": "“{query}” visās mapēs"
+  },
+  "mail.search.in_folder": {
+    "message": "“{query}” mapē {folder}"
+  },
+  "mail.search.scope.account": {
+    "message": "Visas mapes"
+  },
+  "mail.search.scope.all": {
+    "message": "Visi konti"
+  },
+  "mail.search.scope.folder": {
+    "message": "Šī mape"
+  },
+  "mail.sort": {
+    "message": "Kārtot"
+  },
+  "mail.sort.a_first": {
+    "message": "A augšā"
+  },
+  "mail.sort.date": {
+    "message": "Datums"
+  },
+  "mail.sort.from": {
+    "message": "No"
+  },
+  "mail.sort.newest_first": {
+    "message": "Jaunākie augšā"
+  },
+  "mail.sort.oldest_first": {
+    "message": "Vecākie augšā"
+  },
+  "mail.sort.subject": {
+    "message": "Tēma"
+  },
+  "mail.sort.z_first": {
+    "message": "Z augšā"
+  },
+  "mail.tab.drop_here": {
+    "message": "Nometiet šeit, lai atvērtu jaunā cilnē"
+  },
+  "mail.tab.messages": {
+    "message": "{count, plural, zero {# ziņojumu} one {# ziņojums} other {# ziņojumi}}"
+  },
+  "mail.tab.no_message": {
+    "message": "Nav ziņojuma"
+  },
+  "mail.undo": {
+    "message": "Atsaukt"
+  },
+  "menu.edit": {
+    "message": "Rediģēt"
+  },
+  "menu.file": {
+    "message": "Fails"
+  },
+  "menu.folder": {
+    "message": "Mape"
+  },
+  "menu.go": {
+    "message": "Pāriet"
+  },
+  "menu.help": {
+    "message": "Palīdzība"
+  },
+  "menu.hide_app": {
+    "message": "Paslēpt Sirona Mail"
+  },
+  "menu.hide_others": {
+    "message": "Paslēpt citus"
+  },
+  "menu.message": {
+    "message": "Ziņojums"
+  },
+  "menu.minimize": {
+    "message": "Minimizēt"
+  },
+  "menu.services": {
+    "message": "Pakalpojumi"
+  },
+  "menu.show_all": {
+    "message": "Rādīt visu"
+  },
+  "menu.tools": {
+    "message": "Rīki"
+  },
+  "menu.view": {
+    "message": "Skatīt"
+  },
+  "menu.zoom": {
+    "message": "Tālummaiņa"
+  },
+  "notes.change_failed": {
+    "message": "Neizdevās saglabāt piezīmi: {reason}"
+  },
+  "notes.delete": {
+    "message": "Dzēst piezīmi"
+  },
+  "notes.empty": {
+    "message": "Vēl nav piezīmju."
+  },
+  "notes.loading": {
+    "message": "Notiek piezīmju ielāde…"
+  },
+  "notes.no_results": {
+    "message": "Neviena piezīme neatbilst."
+  },
+  "notes.none_open": {
+    "message": "Izvēlieties piezīmi vai uzrakstiet jaunu."
+  },
+  "notify.calendar.not_changed": {
+    "message": "Kalendārs netika mainīts: {reason}"
+  },
+  "notify.calendar_file.failed": {
+    "message": "Kalendāra fails netika apstrādāts: {reason}"
+  },
+  "notify.contact.not_changed": {
+    "message": "Kontaktpersona netika mainīta: {reason}"
+  },
+  "notify.contacts_file.failed": {
+    "message": "Kontaktpersonu fails netika apstrādāts: {reason}"
+  },
+  "notify.labels.not_changed": {
+    "message": "Etiķetes nav mainītas: {reason}"
+  },
+  "notify.reminder.no_title": {
+    "message": "(Bez nosaukuma)"
+  },
+  "notify.reminder.snooze": {
+    "message": "Atlikt uz {minutes} min"
+  },
+  "notify.rule.not_saved": {
+    "message": "Kārtula netika saglabāta: {reason}"
+  },
+  "outbox.account_gone": {
+    "message": "Konta {account} tā nosūtīšanai vairs nav; tas ir atkal atvērts."
+  },
+  "outbox.failed": {
+    "message": "“{subject}” netika nosūtīts: {reason}. Tas ir atkal atvērts."
+  },
+  "outbox.later": {
+    "message": "Tas tiks nosūtīts {when}, kamēr šī lietotne darbojas. Lai to apturētu, atveriet tā melnrakstu."
+  },
+  "outbox.save_failed": {
+    "message": "Izsūtne netika saglabāta: {reason}"
+  },
+  "outbox.sending": {
+    "message": "Notiek sūtīšana…"
+  },
+  "outbox.undo": {
+    "message": "Atsaukt"
+  },
+  "outbox.unscheduled": {
+    "message": "Tas netiks nosūtīts vēlāk."
+  },
+  "print.cc": {
+    "message": "Kopija"
+  },
+  "print.date": {
+    "message": "%A, %Y. gada %-d. %B %H:%M"
+  },
+  "print.date_label": {
+    "message": "Datums"
+  },
+  "print.from": {
+    "message": "No"
+  },
+  "print.open_first": {
+    "message": "Atveriet ziņojumu un pēc tam drukājiet."
+  },
+  "print.to": {
+    "message": "Kam"
+  },
+  "print.write_failed": {
+    "message": "Neizdevās ierakstīt drukājamo lapu: {reason}"
+  },
+  "profile.backup.done": {
+    "message": "Profila dublējums saglabāts: {path}"
+  },
+  "profile.backup.failed": {
+    "message": "Dublēšana neizdevās: {reason}"
+  },
+  "profile.backup.here": {
+    "message": "Dublēt šeit"
+  },
+  "profile.backup.picker_failed": {
+    "message": "Neizdevās atvērt mapju atlasītāju: {reason}"
+  },
+  "profile.cancel": {
+    "message": "Atcelt"
+  },
+  "profile.change.button": {
+    "message": "Mainīt paroli"
+  },
+  "profile.change.done": {
+    "message": "Galvenā parole nomainīta."
+  },
+  "profile.change.title": {
+    "message": "Galvenās paroles maiņa"
+  },
+  "profile.field.current": {
+    "message": "Pašreizējā parole"
+  },
+  "profile.field.master": {
+    "message": "Galvenā parole"
+  },
+  "profile.field.new": {
+    "message": "Jaunā parole"
+  },
+  "profile.field.repeat": {
+    "message": "Atkārtojiet"
+  },
+  "profile.forget.button": {
+    "message": "Aizmirst pierakstīšanās datus"
+  },
+  "profile.forget.text": {
+    "message": "Jūsu konti, pasts un iestatījumi paliek; katrā kontā jāpierakstās vēlreiz."
+  },
+  "profile.forget.title": {
+    "message": "Vai aizmirst saglabātos pierakstīšanās datus?"
+  },
+  "profile.forgot": {
+    "message": "Aizmirsu to"
+  },
+  "profile.problem.differ": {
+    "message": "Paroles atšķiras."
+  },
+  "profile.problem.not_saved": {
+    "message": "Profilu neizdevās saglabāt."
+  },
+  "profile.problem.too_short": {
+    "message": "Vismaz 8 rakstzīmes."
+  },
+  "profile.problem.wrong": {
+    "message": "Šī nav galvenā parole."
+  },
+  "profile.remove.about": {
+    "message": "Saglabātie pierakstīšanās dati tad darbosies tikai šajā datorā."
+  },
+  "profile.remove.button": {
+    "message": "Noņemt paroli"
+  },
+  "profile.remove.done": {
+    "message": "Galvenā parole noņemta."
+  },
+  "profile.remove.title": {
+    "message": "Galvenās paroles noņemšana"
+  },
+  "profile.set.about": {
+    "message": "Tā aizslēdz saglabātos pierakstīšanās datus. Pēc šī profila atjaunošanas jaunā sistēmā to ievadāt vienreiz un turpināt no vietas, kur apstājāties. Ja to aizmirsīsit, to nevarēs atgūt."
+  },
+  "profile.set.button": {
+    "message": "Iestatīt paroli"
+  },
+  "profile.set.done": {
+    "message": "Galvenā parole iestatīta."
+  },
+  "profile.set.title": {
+    "message": "Galvenās paroles iestatīšana"
+  },
+  "profile.unlock.about": {
+    "message": "Lai izmantotu saglabātos pierakstīšanās datus, ievadiet šī profila galveno paroli."
+  },
+  "profile.unlock.button": {
+    "message": "Atbloķēt"
+  },
+  "profile.unlock.done": {
+    "message": "Saglabātie pierakstīšanās dati ir atbloķēti."
+  },
+  "profile.unlock.title": {
+    "message": "Atbloķējiet savu profilu"
+  },
+  "profile.working": {
+    "message": "Apstrādā…"
+  },
+  "rail.accounts": {
+    "message": "Konti"
+  },
+  "rail.add_account": {
+    "message": "Pievienot kontu"
+  },
+  "rail.menu.about": {
+    "message": "Par Sirona Mail"
+  },
+  "rail.menu.accounts": {
+    "message": "Konti…"
+  },
+  "rail.menu.add_account": {
+    "message": "Pievienot kontu…"
+  },
+  "rail.menu.rules": {
+    "message": "Kārtulas…"
+  },
+  "rail.menu.settings": {
+    "message": "Iestatījumi…"
+  },
+  "rail.menu.shortcuts": {
+    "message": "Īsinājumtaustiņi"
+  },
+  "rail.narrow": {
+    "message": "Tikai ikonas"
+  },
+  "rail.settings": {
+    "message": "Iestatījumi"
+  },
+  "rail.switcher_keys": {
+    "message": "{key}1…9 pārslēdz · {key}0 atver"
+  },
+  "rail.wide": {
+    "message": "Rādīt nosaukumus blakus ikonām"
+  },
+  "reading.add_contact": {
+    "message": "Pievienot kontaktpersonām"
+  },
+  "reading.conversation": {
+    "message": "Arī šajā sarunā"
+  },
+  "reading.copy": {
+    "message": "Kopēt"
+  },
+  "reading.date": {
+    "message": "%a %d.%m.%Y. %H:%M"
+  },
+  "reading.edit_draft": {
+    "message": "Rediģēt melnrakstu"
+  },
+  "reading.forward": {
+    "message": "Pārsūtīt"
+  },
+  "reading.link.open": {
+    "message": "Tomēr atvērt"
+  },
+  "reading.link.text": {
+    "message": "Tā tekstā rakstīts {named}, bet tā ved uz {url}. Pasts, kas slēpj saites mērķi, bieži ir krāpniecība."
+  },
+  "reading.link.title": {
+    "message": "Šī saite atver {url}"
+  },
+  "reading.loading": {
+    "message": "Ielādē…"
+  },
+  "reading.none": {
+    "message": "Atlasiet lasāmo vienumu"
+  },
+  "reading.pictures.always": {
+    "message": "Vienmēr no šī sūtītāja"
+  },
+  "reading.pictures.hidden": {
+    "message": "Attēli no interneta ir paslēpti, lai aizsargātu jūsu privātumu."
+  },
+  "reading.pictures.show": {
+    "message": "Rādīt attēlus"
+  },
+  "reading.reply": {
+    "message": "Atbildēt"
+  },
+  "reading.reply_all": {
+    "message": "Atbildēt visiem"
+  },
+  "reading.selected": {
+    "message": "{count, plural, zero {atlasīti # ziņojumi} one {atlasīts # ziņojums} other {atlasīti # ziņojumi}}"
+  },
+  "reading.to": {
+    "message": "Kam: {address}"
+  },
+  "receipts.asked": {
+    "message": "Sūtītājs lūdza paziņot, kad to izlasīsit."
+  },
+  "receipts.ignore": {
+    "message": "Ignorēt"
+  },
+  "receipts.send": {
+    "message": "Sūtīt apstiprinājumu"
+  },
+  "respond.quote.date": {
+    "message": "%a %d.%m.%Y. %H:%M"
+  },
+  "respond.quote.header": {
+    "message": "{date} {from} rakstīja:"
+  },
+  "ribbon.accounts": {
+    "message": "Konti"
+  },
+  "ribbon.actions": {
+    "message": "Darbības"
+  },
+  "ribbon.ai": {
+    "message": "AI"
+  },
+  "ribbon.arrange": {
+    "message": "Sakārtot"
+  },
+  "ribbon.clean_up": {
+    "message": "Tīrīšana"
+  },
+  "ribbon.delete": {
+    "message": "Dzēst"
+  },
+  "ribbon.go_to": {
+    "message": "Pāriet uz"
+  },
+  "ribbon.home": {
+    "message": "Sākums"
+  },
+  "ribbon.import": {
+    "message": "Importēšana"
+  },
+  "ribbon.mail": {
+    "message": "Pasts"
+  },
+  "ribbon.move": {
+    "message": "Pārvietot"
+  },
+  "ribbon.new": {
+    "message": "Jauns"
+  },
+  "ribbon.options": {
+    "message": "Opcijas"
+  },
+  "ribbon.reading": {
+    "message": "Lasīšana"
+  },
+  "ribbon.respond": {
+    "message": "Atbildēšana"
+  },
+  "ribbon.send_receive": {
+    "message": "Sūtīt/saņemt"
+  },
+  "ribbon.share": {
+    "message": "Kopīgot"
+  },
+  "ribbon.show": {
+    "message": "Rādīt"
+  },
+  "ribbon.tags": {
+    "message": "Tagi"
+  },
+  "ribbon.zoom": {
+    "message": "Tālummaiņa"
+  },
+  "rules.account_read_failed": {
+    "message": "Neizdevās nolasīt konta kārtulas: {reason}"
+  },
+  "rules.attachment": {
+    "message": "Ir pielikums"
+  },
+  "rules.bad_forward": {
+    "message": "Laukā Pārsūtīt uz vajadzīga e-pasta adrese."
+  },
+  "rules.cancel": {
+    "message": "Atcelt"
+  },
+  "rules.close": {
+    "message": "Aizvērt"
+  },
+  "rules.delete": {
+    "message": "Dzēst"
+  },
+  "rules.delete.title": {
+    "message": "Vai izdzēst šo kārtulu?"
+  },
+  "rules.dont_move": {
+    "message": "Nepārvietot"
+  },
+  "rules.edit": {
+    "message": "Kārtulas rediģēšana"
+  },
+  "rules.empty": {
+    "message": "Vēl nav kārtulu."
+  },
+  "rules.field.forward": {
+    "message": "Pārsūtīt uz"
+  },
+  "rules.field.from": {
+    "message": "No satur"
+  },
+  "rules.field.move_to": {
+    "message": "Pārvietot uz"
+  },
+  "rules.field.name": {
+    "message": "Nosaukums"
+  },
+  "rules.field.subject": {
+    "message": "Tēma satur"
+  },
+  "rules.field.to": {
+    "message": "Kam satur"
+  },
+  "rules.flag": {
+    "message": "Atzīmēt ar karodziņu"
+  },
+  "rules.forward.local": {
+    "message": "Pārsūtīšanai vajadzīgas serverī glabātas kārtulas; šī konta kārtulas darbojas lietotnē."
+  },
+  "rules.heading.then": {
+    "message": "DARIET ŠO"
+  },
+  "rules.heading.when": {
+    "message": "KAD PIENĀK JAUNS ZIŅOJUMS"
+  },
+  "rules.local": {
+    "message": "Šis serveris neglabā kārtulas, tāpēc Sirona Mail tās izpilda jaunam Iesūtnes pastam, kamēr tā ir atvērta."
+  },
+  "rules.locked": {
+    "message": "Dara vairāk, nekā šeit redzams; mainiet to tīmeklī."
+  },
+  "rules.main_closed": {
+    "message": "Galvenais logs ir aizvērts."
+  },
+  "rules.mark_read": {
+    "message": "Atzīmēt kā lasītu"
+  },
+  "rules.need_then": {
+    "message": "Norādiet, ko darīt: pārvietot, atzīmēt kā lasītu vai dzēst."
+  },
+  "rules.need_when": {
+    "message": "Norādiet, kuram pastam: aizpildiet No, Kam vai Tēma."
+  },
+  "rules.new": {
+    "message": "Jauna kārtula"
+  },
+  "rules.off": {
+    "message": "Izslēgta"
+  },
+  "rules.raise": {
+    "message": "Pārvietot augšup: to pārbauda pirms iepriekšējās"
+  },
+  "rules.read_failed": {
+    "message": "Neizdevās nolasīt kārtulas: {reason}"
+  },
+  "rules.reading": {
+    "message": "Notiek kārtulu nolasīšana…"
+  },
+  "rules.run": {
+    "message": "Izpildīt Iesūtnē tūlīt"
+  },
+  "rules.sample": {
+    "message": "Paraugkontos kārtulas netiek glabātas. Vispirms pievienojiet savu kontu."
+  },
+  "rules.save": {
+    "message": "Saglabāt"
+  },
+  "rules.still_reading": {
+    "message": "Šī konta kārtulas vēl tiek nolasītas; pēc brīža mēģiniet vēlreiz."
+  },
+  "rules.summary.attachment": {
+    "message": "ir pielikums"
+  },
+  "rules.summary.delete": {
+    "message": "dzēst"
+  },
+  "rules.summary.every": {
+    "message": "Katrs ziņojums"
+  },
+  "rules.summary.flag": {
+    "message": "atzīmēt ar karodziņu"
+  },
+  "rules.summary.forward": {
+    "message": "pārsūtīt uz {to}"
+  },
+  "rules.summary.from": {
+    "message": "No satur “{text}”"
+  },
+  "rules.summary.mark_read": {
+    "message": "atzīmēt kā lasītu"
+  },
+  "rules.summary.move_to": {
+    "message": "pārvietot uz {folder}"
+  },
+  "rules.summary.subject": {
+    "message": "Tēma satur “{text}”"
+  },
+  "rules.summary.to": {
+    "message": "Kam satur “{text}”"
+  },
+  "rules.title": {
+    "message": "{account} kārtulas"
+  },
+  "settings.ai.hint": {
+    "message": "Izslēgts, līdz ieslēdzat. Izvēlieties savu AI pakalpojumu un ielīmējiet API atslēgu no sava konta tur; pēc tam tiek parādīti tā modeļi. Teksts nonāk tikai šajā pakalpojumā. Ar Ollama vai LM Studio šajā datorā nekas to nepamet."
+  },
+  "settings.ai.key": {
+    "message": "API atslēga"
+  },
+  "settings.ai.key_saved": {
+    "message": "Saglabāts; rakstiet, lai aizstātu, notīriet, lai noņemtu"
+  },
+  "settings.ai.model": {
+    "message": "Modelis"
+  },
+  "settings.ai.never": {
+    "message": "Nekad netiek sūtīts: šifrēts pasts, pierakstīšanās kodi, paroļu atiestatīšana un nevēlamais e-pasts. No ziņojuma tiek sūtītas ne vairāk kā 12 000 rakstzīmes."
+  },
+  "settings.ai.not_allowed": {
+    "message": "Vienkāršs http:// ir atļauts tikai serverim šajā datorā; izmantojiet https://."
+  },
+  "settings.ai.on": {
+    "message": "Izmantot AI"
+  },
+  "settings.ai.review": {
+    "message": "Rādīt, ko rakstīšanas loga AI sūta, pirms tas tiek nosūtīts"
+  },
+  "settings.ai.review_group": {
+    "message": "Pirms sūtīšanas"
+  },
+  "settings.ai.sent": {
+    "message": "Pēdējās 30 dienās nosūtītais"
+  },
+  "settings.ai.sent_hint": {
+    "message": "Katrs pieprasījums tieši tā, kā tas nosūtīts, glabāts šajā datorā."
+  },
+  "settings.ai.server": {
+    "message": "Adrese"
+  },
+  "settings.ai.server_group": {
+    "message": "Modeļa serveris"
+  },
+  "settings.apply": {
+    "message": "Lietot"
+  },
+  "settings.autostart": {
+    "message": "Startēt kopā ar sistēmu"
+  },
+  "settings.autostart.failed": {
+    "message": "Neizdevās iestatīt startēšanu ar sistēmu: {reason}"
+  },
+  "settings.badge": {
+    "message": "Lietotnes ikona"
+  },
+  "settings.badge.show": {
+    "message": "Rādīt nelasīto skaitu uz uzdevumjoslas ikonas"
+  },
+  "settings.blocked": {
+    "message": "Bloķētie sūtītāji"
+  },
+  "settings.blocked.list": {
+    "message": "Bloķēti"
+  },
+  "settings.cancel": {
+    "message": "Atcelt"
+  },
+  "settings.command_bar.ribbon": {
+    "message": "Lente"
+  },
+  "settings.command_bar.simplified": {
+    "message": "Vienkāršotā lente"
+  },
+  "settings.command_bar.toolbar": {
+    "message": "Rīkjosla"
+  },
+  "settings.commands": {
+    "message": "Komandas"
+  },
+  "settings.density": {
+    "message": "Blīvums"
+  },
+  "settings.density.compact": {
+    "message": "Kompakts"
+  },
+  "settings.density.normal": {
+    "message": "Normālā"
+  },
+  "settings.density.roomy": {
+    "message": "Plašs"
+  },
+  "settings.directory": {
+    "message": "Uzņēmuma direktorijs (LDAP)"
+  },
+  "settings.directory.address": {
+    "message": "Serveris"
+  },
+  "settings.directory.base": {
+    "message": "Meklēšanas bāze"
+  },
+  "settings.directory.hint": {
+    "message": "Tur atrastās personas tiek ieteiktas, rakstot adresi."
+  },
+  "settings.directory.password": {
+    "message": "Parole"
+  },
+  "settings.directory.user": {
+    "message": "Lietotājs"
+  },
+  "settings.empty": {
+    "message": "Miskaste un nevēlamais pasts"
+  },
+  "settings.empty.after": {
+    "message": "Dzēst pastu no miskastes un nevēlamā pasta pēc"
+  },
+  "settings.empty.days": {
+    "message": "dienām"
+  },
+  "settings.empty.hint": {
+    "message": "Skaita no brīža, kad lietotne to tur pirmoreiz ieraudzīja, kamēr lietotne darbojas."
+  },
+  "settings.first_day": {
+    "message": "Nedēļas pirmā diena"
+  },
+  "settings.first_day.monday": {
+    "message": "Pirmdiena"
+  },
+  "settings.first_day.saturday": {
+    "message": "Sestdiena"
+  },
+  "settings.first_day.sunday": {
+    "message": "Svētdiena"
+  },
+  "settings.forget": {
+    "message": "Aizmirst"
+  },
+  "settings.language": {
+    "message": "Valoda"
+  },
+  "settings.language.system": {
+    "message": "Kā sistēmā"
+  },
+  "settings.mark_read": {
+    "message": "Atzīmēšana kā lasītu"
+  },
+  "settings.mark_read.after": {
+    "message": "Atzīmēt kā lasītu pēc"
+  },
+  "settings.mark_read.seconds": {
+    "message": "sekundēm"
+  },
+  "settings.master": {
+    "message": "Galvenā parole"
+  },
+  "settings.master.change": {
+    "message": "Mainīt…"
+  },
+  "settings.master.forget_here": {
+    "message": "Aizmirst šajā datorā"
+  },
+  "settings.master.forgotten": {
+    "message": "Nākamajā startēšanas reizē tiks prasīta galvenā parole."
+  },
+  "settings.master.locked": {
+    "message": "Saglabātie pierakstīšanās dati ir bloķēti. Ievadiet galveno paroli, lai tos izmantotu šajā datorā."
+  },
+  "settings.master.none": {
+    "message": "Bez galvenās paroles saglabātie pierakstīšanās dati darbojas tikai šajā datorā. Pēc jaunas sistēmas instalēšanas katrā kontā jāpierakstās vēlreiz."
+  },
+  "settings.master.remove": {
+    "message": "Noņemt…"
+  },
+  "settings.master.set": {
+    "message": "Saglabātie pierakstīšanās dati ir aizslēgti ar galveno paroli. Pēc profila atjaunošanas ievadiet to vienreiz, lai turpinātu."
+  },
+  "settings.master.set_button": {
+    "message": "Iestatīt galveno paroli…"
+  },
+  "settings.master.unlock": {
+    "message": "Atbloķēt…"
+  },
+  "settings.menu_bar": {
+    "message": "Rādīt izvēļņu joslu"
+  },
+  "settings.ok": {
+    "message": "Labi"
+  },
+  "settings.page.ai": {
+    "message": "AI asistents"
+  },
+  "settings.page.appearance": {
+    "message": "Izskats"
+  },
+  "settings.page.calendar": {
+    "message": "Kalendārs"
+  },
+  "settings.page.mail": {
+    "message": "Pasts"
+  },
+  "settings.page.profile": {
+    "message": "Profils"
+  },
+  "settings.pictures": {
+    "message": "Attēli"
+  },
+  "settings.pictures.always": {
+    "message": "Vienmēr rādīt attēlus"
+  },
+  "settings.pictures.hint": {
+    "message": "Attēli no interneta var paziņot sūtītājam, ka atvērāt ziņojumu."
+  },
+  "settings.pictures.trusted": {
+    "message": "Vienmēr rādīti no"
+  },
+  "settings.profile.back_up": {
+    "message": "Dublēt profilu…"
+  },
+  "settings.profile.folder": {
+    "message": "Profila mape"
+  },
+  "settings.profile.move_hint": {
+    "message": "Lai pārceltos uz jaunu datoru, atjaunojiet dublējumu tur esošajā profila mapē."
+  },
+  "settings.templates": {
+    "message": "Veidnes"
+  },
+  "settings.templates.remove": {
+    "message": "Noņemt"
+  },
+  "settings.text_size": {
+    "message": "Teksta lielums"
+  },
+  "settings.text_size.larger": {
+    "message": "Lielāks"
+  },
+  "settings.text_size.largest": {
+    "message": "Vislielākais"
+  },
+  "settings.text_size.normal": {
+    "message": "Normālā"
+  },
+  "settings.text_size.smaller": {
+    "message": "Mazāks"
+  },
+  "settings.theme": {
+    "message": "Motīvs"
+  },
+  "settings.theme.dark": {
+    "message": "Tumšs"
+  },
+  "settings.theme.light": {
+    "message": "Gaišs"
+  },
+  "settings.theme.system": {
+    "message": "Sistēmas"
+  },
+  "settings.title": {
+    "message": "Iestatījumi"
+  },
+  "settings.tray.show": {
+    "message": "Rādīt ikonu sistēmas teknē"
+  },
+  "settings.undo_send": {
+    "message": "Sūtīšanas atsaukšana"
+  },
+  "settings.undo_send.off": {
+    "message": "Izslēgta"
+  },
+  "settings.undo_send.seconds": {
+    "message": "{seconds} s"
+  },
+  "settings.updates": {
+    "message": "Atjauninājumi"
+  },
+  "settings.updates.check": {
+    "message": "Paziņot, kad iznāk jauna versija"
+  },
+  "settings.work_hours": {
+    "message": "Darba laiks"
+  },
+  "settings.zone": {
+    "message": "Otrā laika josla"
+  },
+  "settings.zone.find": {
+    "message": "Atrast pilsētu"
+  },
+  "settings.zone.none": {
+    "message": "Nav"
+  },
+  "share.choose": {
+    "message": "Izvēlieties kontus, ko nodot."
+  },
+  "share.code_apart": {
+    "message": "Kodu nododiet atsevišķi no teksta, piem., pasakiet to; teksts vien neko neatver."
+  },
+  "share.copy": {
+    "message": "Kopēt tekstu"
+  },
+  "share.how": {
+    "message": "Otrā ierīcē: Konti › Pievienot no citas ierīces, pēc tam šis kods."
+  },
+  "share.make": {
+    "message": "Izveidot kodu"
+  },
+  "share.making": {
+    "message": "Veido…"
+  },
+  "share.no_oauth": {
+    "message": "Google un Microsoft pierakstīšanās netiek nodota: otra ierīce pierakstās pati."
+  },
+  "share.no_qr": {
+    "message": "Pārāk garš QR kodam; nododiet tekstu vai failu."
+  },
+  "share.not_saved": {
+    "message": "Nav saglabāts: {reason}"
+  },
+  "share.passwords": {
+    "message": "Kopā ar parolēm"
+  },
+  "share.receive.about": {
+    "message": "Ielīmējiet no otras ierīces kopīgoto tekstu vai atveriet tās failu."
+  },
+  "share.receive.add": {
+    "message": "Pievienot kontus"
+  },
+  "share.receive.added": {
+    "message": "{count, plural, =0 {Visi šie konti jau ir šeit.} zero {Pievienoti # konti.} one {Pievienots # konts.} other {Pievienoti # konti.}}"
+  },
+  "share.receive.code": {
+    "message": "Kods"
+  },
+  "share.receive.not_added": {
+    "message": "{address} netika pievienota: {reason}"
+  },
+  "share.receive.open": {
+    "message": "Atvērt failu…"
+  },
+  "share.receive.opening": {
+    "message": "Notiek atvēršana…"
+  },
+  "share.receive.title": {
+    "message": "Pievienošana no citas ierīces"
+  },
+  "share.receive.unreadable": {
+    "message": "Neizdevās nolasīt failu: {reason}"
+  },
+  "share.save": {
+    "message": "Saglabāt failā…"
+  },
+  "share.saved": {
+    "message": "Saglabāts: {path}."
+  },
+  "share.title": {
+    "message": "Kontu kopīgošana"
+  },
+  "shared.add": {
+    "message": "Pievienot"
+  },
+  "shared.address": {
+    "message": "Adrese"
+  },
+  "shared.asking": {
+    "message": "Vaicā serverim…"
+  },
+  "shared.bad_address": {
+    "message": "Ierakstiet vienu e-pasta adresi."
+  },
+  "shared.exists": {
+    "message": "Šī adrese šeit jau ir atvērta."
+  },
+  "shared.intro.address": {
+    "message": "Ierakstiet pastkastes adresi, ko {owner} drīkst atvērt, piemēram, komandas koplietoto pastkasti. Pierakstīšanās notiek kā {owner}."
+  },
+  "shared.intro.listed": {
+    "message": "Pastkastes, ko citi kopīgojuši ar šo kontu tā serverī. Izvēlieties vienu:"
+  },
+  "shared.list_failed": {
+    "message": "Neizdevās iegūt koplietoto pastkastu sarakstu: {reason}"
+  },
+  "shared.name": {
+    "message": "Nosaukums"
+  },
+  "shared.none": {
+    "message": "Serveris nerāda nevienu ar šo kontu kopīgotu pastkasti."
+  },
+  "shared.note": {
+    "message": "No tās sūtītais pasts aiziet ar šo adresi; serverim jāļauj šim kontam sūtīt tās vārdā."
+  },
+  "shared.pick_one": {
+    "message": "Izvēlieties pastkasti no saraksta."
+  },
+  "shared.title": {
+    "message": "Koplietotas pastkastes pievienošana"
+  },
+  "shared.unoffered": {
+    "message": "Šis konts nevar atvērt koplietotas pastkastes: Gmail un POP3 tādu nav."
+  },
+  "snooze.button": {
+    "message": "Atlikt"
+  },
+  "snooze.done": {
+    "message": "Atlikts līdz {when}."
+  },
+  "snooze.folder_failed": {
+    "message": "Neizdevās izveidot mapi {folder}."
+  },
+  "snooze.later_today": {
+    "message": "Vēlāk šodien"
+  },
+  "snooze.next_week": {
+    "message": "Nākamnedēļ"
+  },
+  "snooze.pick": {
+    "message": "Izvēlēties datumu un laiku…"
+  },
+  "snooze.pick.action": {
+    "message": "Atlikt"
+  },
+  "snooze.pick.title": {
+    "message": "Atlikt līdz"
+  },
+  "snooze.save_failed": {
+    "message": "Atlikumi netika saglabāti: {reason}"
+  },
+  "snooze.this_weekend": {
+    "message": "Šajā nedēļas nogalē"
+  },
+  "snooze.tomorrow": {
+    "message": "Rīt"
+  },
+  "snooze.when": {
+    "message": "%a, %-d. %b, %H:%M"
+  },
+  "tasks.cancel": {
+    "message": "Atcelt"
+  },
+  "tasks.change_failed": {
+    "message": "Uzdevums netika mainīts: {reason}"
+  },
+  "tasks.completed": {
+    "message": "Pabeigtie ({count})"
+  },
+  "tasks.delete": {
+    "message": "Dzēst"
+  },
+  "tasks.dialog.edit": {
+    "message": "Uzdevuma rediģēšana"
+  },
+  "tasks.due": {
+    "message": "Termiņš {due}"
+  },
+  "tasks.edit": {
+    "message": "Rediģēt"
+  },
+  "tasks.empty": {
+    "message": "Šajā sarakstā nav uzdevumu."
+  },
+  "tasks.field.due": {
+    "message": "Termiņš"
+  },
+  "tasks.field.notes": {
+    "message": "Piezīmes"
+  },
+  "tasks.field.title": {
+    "message": "Nosaukums"
+  },
+  "tasks.loading": {
+    "message": "Ielādē…"
+  },
+  "tasks.no_due": {
+    "message": "Nav termiņa"
+  },
+  "tasks.no_lists": {
+    "message": "Šim kontam nav uzdevumu sarakstu."
+  },
+  "tasks.no_results": {
+    "message": "Neviens uzdevums neatbilst."
+  },
+  "tasks.save": {
+    "message": "Saglabāt"
+  },
+  "tasks.title": {
+    "message": "Uzdevumi"
+  },
+  "templates.no_subject": {
+    "message": "(Nav tēmas)"
+  },
+  "time.at": {
+    "message": "Plkst."
+  },
+  "time.cancel": {
+    "message": "Atcelt"
+  },
+  "time.in_past": {
+    "message": "Izvēlieties laiku, kas vēl ir priekšā."
+  },
+  "toolbar.archive": {
+    "message": "Arhivēt"
+  },
+  "toolbar.back": {
+    "message": "Atpakaļ"
+  },
+  "toolbar.delete": {
+    "message": "Dzēst"
+  },
+  "toolbar.export_contacts": {
+    "message": "Eksportēt…"
+  },
+  "toolbar.export_contacts.tip": {
+    "message": "Saglabāt visus .vcf failā"
+  },
+  "toolbar.flag": {
+    "message": "Karodziņš"
+  },
+  "toolbar.forward": {
+    "message": "Uz priekšu"
+  },
+  "toolbar.forward_mail": {
+    "message": "Pārsūtīt"
+  },
+  "toolbar.icon_size": {
+    "message": "Ikonu lielums"
+  },
+  "toolbar.icon_size.default": {
+    "message": "Noklusējums"
+  },
+  "toolbar.icon_size.huge": {
+    "message": "Milzīgas (48×48)"
+  },
+  "toolbar.icon_size.large": {
+    "message": "Lielas (32×32)"
+  },
+  "toolbar.icon_size.medium": {
+    "message": "Vidējas (22×22)"
+  },
+  "toolbar.icon_size.small": {
+    "message": "Mazas (16×16)"
+  },
+  "toolbar.import_contacts": {
+    "message": "Importēt…"
+  },
+  "toolbar.import_contacts.tip": {
+    "message": "Pievienot personas no .vcf faila"
+  },
+  "toolbar.label": {
+    "message": "Etiķete"
+  },
+  "toolbar.label.remove": {
+    "message": "Noņemt “{name}”"
+  },
+  "toolbar.light_mail": {
+    "message": "Gaišs pasts"
+  },
+  "toolbar.light_mail.off": {
+    "message": "Rādīt pastu tumšajā režīmā"
+  },
+  "toolbar.light_mail.on": {
+    "message": "Rādīt pastu gaišajā režīmā"
+  },
+  "toolbar.move": {
+    "message": "Pārvietot"
+  },
+  "toolbar.new_contact": {
+    "message": "Jauna kontaktpersona"
+  },
+  "toolbar.new_event": {
+    "message": "Jauns notikums"
+  },
+  "toolbar.new_group": {
+    "message": "Jauna grupa"
+  },
+  "toolbar.new_mail": {
+    "message": "Jauns ziņojums"
+  },
+  "toolbar.new_note": {
+    "message": "Jauna piezīme"
+  },
+  "toolbar.new_task": {
+    "message": "Jauns uzdevums"
+  },
+  "toolbar.not_junk": {
+    "message": "Nav nevēlams"
+  },
+  "toolbar.read_unread": {
+    "message": "Lasīts / nelasīts"
+  },
+  "toolbar.reply": {
+    "message": "Atbildēt"
+  },
+  "toolbar.reply_all": {
+    "message": "Atbildēt visiem"
+  },
+  "toolbar.report_junk": {
+    "message": "Ziņot"
+  },
+  "toolbar.side_pane": {
+    "message": "Rādīt vai paslēpt sānu rūti"
+  },
+  "toolbar.style.icons": {
+    "message": "Tikai ikonas"
+  },
+  "toolbar.style.icons_text": {
+    "message": "Ikonas un teksts"
+  },
+  "toolbar.style.text": {
+    "message": "Tikai teksts"
+  },
+  "toolbar.style.text_under": {
+    "message": "Teksts zem ikonām"
+  },
+  "toolbar.tasks": {
+    "message": "Uzdevumi"
+  },
+  "toolbar.text_position": {
+    "message": "Teksta novietojums"
+  },
+  "toolbar.today": {
+    "message": "Šodien"
+  },
+  "tray.new_mail": {
+    "message": "Jauns ziņojums"
+  },
+  "tray.no_unread": {
+    "message": "Nav nelasīta pasta"
+  },
+  "tray.open": {
+    "message": "Atvērt Sirona Mail"
+  },
+  "tray.quit": {
+    "message": "Iziet"
+  },
+  "tray.unread": {
+    "message": "Nelasīti: {count}"
+  },
+  "unsubscribe.button": {
+    "message": "Atteikties"
+  },
+  "unsubscribe.done": {
+    "message": "Abonements atcelts. Sarakstam tas var aizņemt dažas dienas."
+  },
+  "unsubscribe.failed": {
+    "message": "Abonements netika atcelts: {reason}"
+  },
+  "unsubscribe.list": {
+    "message": "Šis ziņojums nāk no adresātu saraksta."
+  },
+  "unsubscribe.text": {
+    "message": "Sarakstam tiek paziņots uzreiz; neviena lapa netiek atvērta."
+  },
+  "unsubscribe.title": {
+    "message": "Vai atcelt abonementu no {sender}?"
+  },
+  "viewer.status.attachments": {
+    "message": "{count, plural, zero {# pielikumu} one {# pielikums} other {# pielikumi}}"
+  },
+  "viewer.status.fitted": {
+    "message": "Samazināts, lai ietilptu ({percent}%)"
+  },
+  "viewer.status.html": {
+    "message": "HTML"
+  },
+  "viewer.status.pictures_blocked": {
+    "message": "Attālie attēli bloķēti"
+  },
+  "viewer.status.pictures_shown": {
+    "message": "Attālie attēli parādīti"
+  },
+  "viewer.status.plain": {
+    "message": "Vienkāršs teksts"
+  },
+  "viewer.zoom.in": {
+    "message": "Tuvināt"
+  },
+  "viewer.zoom.out": {
+    "message": "Tālināt"
+  },
+  "viewer.zoom.reset": {
+    "message": "Atpakaļ uz 100%"
+  },
+  "common.close": {
+    "message": "Aizvērt"
+  },
+  "common.more": {
+    "message": "Citas darbības"
+  },
+  "calendar.month.previous": {
+    "message": "Iepriekšējais mēnesis"
+  },
+  "calendar.month.next": {
+    "message": "Nākamais mēnesis"
+  },
+  "settings.ai.key_paste": {
+    "message": "Ielīmējiet atslēgu no pakalpojuma vietnes"
+  },
+  "settings.ai.model_choose": {
+    "message": "Izvēlieties modeli"
+  },
+  "settings.ai.model_find": {
+    "message": "Atrast modeli"
+  },
+  "settings.ai.model_hint": {
+    "message": "Modeļa nosaukums"
+  },
+  "settings.ai.other": {
+    "message": "Cits serveris…"
+  },
+  "settings.ai.service": {
+    "message": "Pakalpojums"
+  },
+  "settings.ai.models_failed": {
+    "message": "Pakalpojums nedeva modeļu sarakstu: {reason}"
+  },
+  "ai.translate.asking": {
+    "message": "Notiek tulkošana: {to}…"
+  },
+  "ai.translate.done": {
+    "message": "Tulkots: {from} → {to}"
+  },
+  "ai.translate.into": {
+    "message": "Tulkojums: {to}"
+  },
+  "ai.translate.language": {
+    "message": "Tulkot uz"
+  },
+  "ai.translate.original": {
+    "message": "Rādīt oriģinālu"
+  },
+  "ai.translate.check": {
+    "message": "Tulkojis {model}, kas var kļūdīties; pārbaudiet svarīgo."
+  },
+  "ai.translate.nothing": {
+    "message": "Šajā ziņojumā nav tulkojama teksta."
+  },
+  "mail.group.this_week": {
+    "message": "Šonedēļ"
+  },
+  "mail.group.this_month": {
+    "message": "Šomēnes"
+  },
+  "mail.group.last_month": {
+    "message": "Pagājušais mēnesis"
+  },
+  "settings.ai.sent_open": {
+    "message": "{count, plural, =0 {Nekas nav nosūtīts} zero {Rādīt # pieprasījumus…} one {Rādīt # pieprasījumu…} other {Rādīt # pieprasījumus…}}"
+  },
+  "attachments.download": {
+    "message": "Lejupielādēt"
+  },
+  "attachments.print": {
+    "message": "Drukāt"
+  },
+  "ribbon.reading_pane.right": {
+    "message": "Rādīt labajā pusē"
+  },
+  "ribbon.reading_pane.bottom": {
+    "message": "Rādīt apakšā"
+  },
+  "ribbon.reading_pane.off": {
+    "message": "Aizpildīt ekrānu"
+  },
+  "ribbon.reading_pane.popout": {
+    "message": "Tikai atsevišķā logā"
+  },
+  "ribbon.density.roomy": {
+    "message": "Plašs"
+  },
+  "ribbon.density.cozy": {
+    "message": "Ērts"
+  },
+  "ribbon.density.compact": {
+    "message": "Kompakts"
+  },
+  "ribbon.view_settings": {
+    "message": "Skata iestatījumi"
+  },
+  "ribbon.conversations": {
+    "message": "Sarunas"
+  },
+  "ribbon.message_preview": {
+    "message": "Ziņojuma priekšskatījums"
+  },
+  "ribbon.ribbon": {
+    "message": "Lente"
+  },
+  "ribbon.folder_pane": {
+    "message": "Mapju rūts"
+  },
+  "ribbon.reading_pane": {
+    "message": "Lasīšanas rūts"
+  },
+  "ribbon.density": {
+    "message": "Blīvums"
+  },
+  "ribbon.settings": {
+    "message": "Iestatījumi"
+  },
+  "ribbon.messages": {
+    "message": "Ziņojumi"
+  },
+  "ribbon.layout": {
+    "message": "Izkārtojums"
+  },
+  "mail.column.from": {
+    "message": "No"
+  },
+  "mail.column.subject": {
+    "message": "Tēma"
+  },
+  "mail.column.received": {
+    "message": "Saņemts"
+  },
+  "reading.close": {
+    "message": "Aizvērt"
+  },
+  "reading.previous": {
+    "message": "Iepriekšējais ziņojums"
+  },
+  "reading.next": {
+    "message": "Nākamais ziņojums"
+  },
+  "toolbar.block": {
+    "message": "Bloķēt"
+  },
+  "toolbar.meeting": {
+    "message": "Sapulce"
+  },
+  "toolbar.meeting.tip": {
+    "message": "Atbildēt ar sapulci: tiek uzaicināti visi šī ziņojuma dalībnieki"
+  },
+  "toolbar.categorize": {
+    "message": "Kategorizēt"
+  },
+  "toolbar.print": {
+    "message": "Drukāt"
+  },
+  "ribbon.print": {
+    "message": "Drukāt"
+  },
+  "calendar.span.days": {
+    "message": "{count} dienas"
+  },
+  "calendar.span.day_count": {
+    "message": "{count, plural, zero {# dienu} one {# diena} other {# dienas}}"
+  },
+  "ribbon.time_scale": {
+    "message": "Laika skala"
+  },
+  "ribbon.time_scale.minutes": {
+    "message": "{minutes} minūtes"
+  },
+  "ribbon.calendar_settings": {
+    "message": "Kalendāra iestatījumi"
+  },
+  "settings.time_scale": {
+    "message": "Laika skala"
+  },
+  "settings.week_numbers": {
+    "message": "Rādīt nedēļu numurus"
+  },
+  "contacts.favourites": {
+    "message": "Izlase"
+  },
+  "toolbar.email_contact": {
+    "message": "E-pasts"
+  },
+  "toolbar.share_vcard": {
+    "message": "Kopīgot kā vCard"
+  },
+  "toolbar.favourite": {
+    "message": "Izlase"
+  },
+  "ribbon.name_order": {
+    "message": "Rādīt vārdus"
+  },
+  "ribbon.name_order.first": {
+    "message": "Vispirms vārds"
+  },
+  "ribbon.name_order.last": {
+    "message": "Vispirms uzvārds"
+  }
+}

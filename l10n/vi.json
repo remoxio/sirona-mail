@@ -1,0 +1,3644 @@
+{
+  "about.close": {
+    "message": "Đóng"
+  },
+  "about.libraries": {
+    "message": "Thư viện"
+  },
+  "about.licence.lead": {
+    "message": "Phần mềm tự do theo"
+  },
+  "about.made_with": {
+    "message": "Được tạo bằng"
+  },
+  "about.part.async_imap": {
+    "message": "Giao tiếp với máy chủ IMAP."
+  },
+  "about.part.blitz": {
+    "message": "Hiển thị thư HTML."
+  },
+  "about.part.calcard": {
+    "message": "Đọc và ghi lịch và danh thiếp liên hệ."
+  },
+  "about.part.chrono": {
+    "message": "Ngày tháng và múi giờ."
+  },
+  "about.part.gpui": {
+    "message": "Vẽ các cửa sổ."
+  },
+  "about.part.gpui_kit": {
+    "message": "Nút, danh sách, menu và hộp thoại."
+  },
+  "about.part.hickory": {
+    "message": "Tìm máy chủ thư của một địa chỉ."
+  },
+  "about.part.keyring": {
+    "message": "Lưu mật khẩu trong chùm khóa của hệ thống."
+  },
+  "about.part.lettre": {
+    "message": "Gửi thư qua SMTP."
+  },
+  "about.part.lucide": {
+    "message": "Các biểu tượng."
+  },
+  "about.part.mail_parser": {
+    "message": "Đọc và ghi thư."
+  },
+  "about.part.reqwest": {
+    "message": "Giao tiếp với Microsoft Graph, Gmail và lịch trên web."
+  },
+  "about.part.roxmltree": {
+    "message": "Đọc phản hồi CalDAV và CardDAV."
+  },
+  "about.part.rusqlite": {
+    "message": "Lưu thư để đọc ngoại tuyến."
+  },
+  "about.part.rustcrypto": {
+    "message": "Khóa hồ sơ bằng mật khẩu chính."
+  },
+  "about.part.rustls": {
+    "message": "Mã hóa mọi kết nối."
+  },
+  "about.part.serde": {
+    "message": "Đọc và ghi cài đặt."
+  },
+  "about.part.simple_icons": {
+    "message": "Logo Apple trong danh sách tài khoản."
+  },
+  "about.part.spellbook": {
+    "message": "Kiểm tra chính tả bằng từ điển Hunspell."
+  },
+  "about.part.tokio": {
+    "message": "Chạy các tác vụ mạng."
+  },
+  "about.part.vello": {
+    "message": "Vẽ thư HTML và dàn trang văn bản."
+  },
+  "about.part.zbus": {
+    "message": "Giao tiếp với màn hình nền Linux."
+  },
+  "about.shipped": {
+    "message": "Đi kèm ứng dụng"
+  },
+  "about.tagline": {
+    "message": "Thư, lịch và danh bạ cho các tài khoản của bạn, ngay trên máy tính."
+  },
+  "about.title": {
+    "message": "Giới thiệu về {name}"
+  },
+  "about.trademarks": {
+    "message": "Google và Gmail là nhãn hiệu của Google LLC. Microsoft và Outlook là nhãn hiệu của nhóm công ty Microsoft. Apple và iCloud là nhãn hiệu của Apple Inc., đã đăng ký tại Hoa Kỳ và các quốc gia khác. Yahoo, AOL và Fastmail là nhãn hiệu của chủ sở hữu tương ứng. Tên và logo của họ chỉ cho biết tài khoản thuộc dịch vụ nào; Sirona Mail không liên kết với họ và không được họ xác nhận."
+  },
+  "about.trademarks.title": {
+    "message": "Nhãn hiệu"
+  },
+  "about.version": {
+    "message": "Phiên bản {version}"
+  },
+  "account.add.title": {
+    "message": "Thêm tài khoản mới"
+  },
+  "account.button.back": {
+    "message": "Quay lại"
+  },
+  "account.button.cancel": {
+    "message": "Hủy"
+  },
+  "account.button.finish": {
+    "message": "Hoàn tất"
+  },
+  "account.button.next": {
+    "message": "Tiếp"
+  },
+  "account.button.save": {
+    "message": "Lưu"
+  },
+  "account.check.checking": {
+    "message": "Đang kiểm tra máy chủ…"
+  },
+  "account.check.failed": {
+    "message": "{reason} Hãy sửa lại, hoặc bấm Lưu lần nữa để giữ nguyên."
+  },
+  "account.edit.title": {
+    "message": "Sửa tài khoản"
+  },
+  "account.field.address": {
+    "message": "Địa chỉ email"
+  },
+  "account.field.aliases": {
+    "message": "Địa chỉ khác"
+  },
+  "account.field.aliases.placeholder": {
+    "message": "Các địa chỉ khác để gửi thư, nếu có"
+  },
+  "account.field.apple": {
+    "message": "Tài khoản Apple"
+  },
+  "account.field.apple.placeholder": {
+    "message": "Địa chỉ email bạn dùng để đăng nhập Apple"
+  },
+  "account.field.caldav.placeholder": {
+    "message": "Máy chủ CalDAV: https://…"
+  },
+  "account.field.carddav.placeholder": {
+    "message": "Máy chủ CardDAV: https://…"
+  },
+  "account.field.client_id": {
+    "message": "ID ứng dụng khách"
+  },
+  "account.field.client_secret": {
+    "message": "Bí mật ứng dụng khách"
+  },
+  "account.field.colour": {
+    "message": "Màu"
+  },
+  "account.field.ews": {
+    "message": "Máy chủ Exchange"
+  },
+  "account.field.icon": {
+    "message": "Biểu tượng"
+  },
+  "account.field.imap": {
+    "message": "Máy chủ IMAP"
+  },
+  "account.field.incoming": {
+    "message": "Nhận thư qua"
+  },
+  "account.field.jmap": {
+    "message": "Máy chủ JMAP"
+  },
+  "account.field.name": {
+    "message": "Tên tài khoản"
+  },
+  "account.field.name.placeholder": {
+    "message": "Tên miền của địa chỉ"
+  },
+  "account.field.password": {
+    "message": "Mật khẩu"
+  },
+  "account.field.password.new": {
+    "message": "Mật khẩu mới"
+  },
+  "account.field.password.unchanged": {
+    "message": "Giữ nguyên"
+  },
+  "account.field.pop3": {
+    "message": "Máy chủ POP3"
+  },
+  "account.field.sender": {
+    "message": "Tên của bạn"
+  },
+  "account.field.sender.placeholder": {
+    "message": "Tên của bạn"
+  },
+  "account.field.signature": {
+    "message": "Chữ ký"
+  },
+  "account.field.smtp": {
+    "message": "Máy chủ SMTP"
+  },
+  "account.field.username": {
+    "message": "Tên người dùng"
+  },
+  "account.field.username.placeholder": {
+    "message": "Địa chỉ email"
+  },
+  "account.finish.note": {
+    "message": "Hoàn tất sẽ mở tài khoản. Các thư mục và thư mới nhất được tải trước, sau đó đến lịch và danh bạ."
+  },
+  "account.finish.note.google": {
+    "message": "Hoàn tất sẽ mở trình duyệt để đăng nhập Google, rồi mở tài khoản. Các thư mục và thư mới nhất được tải trước, sau đó đến lịch và danh bạ."
+  },
+  "account.finish.note.microsoft": {
+    "message": "Hoàn tất sẽ mở trình duyệt để đăng nhập Microsoft, rồi mở tài khoản. Các thư mục và thư mới nhất được tải trước, sau đó đến lịch và danh bạ."
+  },
+  "account.hint.apple": {
+    "message": "Dùng cho lịch và danh bạ, khi khác với địa chỉ iCloud Mail."
+  },
+  "account.hint.ews": {
+    "message": "Địa chỉ máy chủ, ví dụ mail.example.com; /EWS/Exchange.asmx sẽ được thêm vào. Exchange và grommunio cũng cung cấp lịch và danh bạ."
+  },
+  "account.hint.ews_username": {
+    "message": "Thường là DOMAIN\\name hoặc địa chỉ đầy đủ; để trống nghĩa là dùng địa chỉ."
+  },
+  "account.hint.google": {
+    "message": "Của ứng dụng Google của bạn, như README › Google sign-in hướng dẫn. Bạn đăng nhập trong trình duyệt."
+  },
+  "account.hint.jmap": {
+    "message": "Địa chỉ máy chủ, ví dụ api.fastmail.com; phiên sẽ được tra cứu tại đó."
+  },
+  "account.hint.microsoft": {
+    "message": "Của ứng dụng Microsoft Entra của bạn. Bạn đăng nhập trong trình duyệt."
+  },
+  "account.hint.pop3": {
+    "message": "Chỉ Hộp thư đến, thư vẫn nằm trên máy chủ; dấu đã đọc lưu trên máy tính này."
+  },
+  "account.hint.token": {
+    "message": "Để trống khi mật khẩu là mã thông báo API."
+  },
+  "account.icon.address_first": {
+    "message": "Nhập địa chỉ trước; biểu tượng lấy từ trang web của tên miền."
+  },
+  "account.icon.looking": {
+    "message": "Đang tìm biểu tượng của {domain}…"
+  },
+  "account.icon.none": {
+    "message": "{domain} không có biểu tượng nào ứng dụng này dùng được."
+  },
+  "account.icon.not_picture": {
+    "message": "Tệp đó không phải là ảnh mà ứng dụng này đọc được."
+  },
+  "account.icon.photo": {
+    "message": "Ảnh tài khoản"
+  },
+  "account.icon.photo.looking": {
+    "message": "Đang lấy ảnh tài khoản…"
+  },
+  "account.icon.photo.none": {
+    "message": "Không nhận được ảnh. Tài khoản Google đăng nhập trước phiên bản này phải đăng nhập lại để cho phép."
+  },
+  "account.icon.photo.tooltip": {
+    "message": "Ảnh của tài khoản bạn dùng để đăng nhập"
+  },
+  "account.icon.picture": {
+    "message": "Ảnh…"
+  },
+  "account.icon.site": {
+    "message": "Biểu tượng trang web"
+  },
+  "account.icon.site.tooltip": {
+    "message": "Biểu tượng của trang web tại tên miền của địa chỉ"
+  },
+  "account.icon.use": {
+    "message": "Dùng"
+  },
+  "account.lookup.exchange": {
+    "message": "{domain} chạy Exchange ({source}): địa chỉ và tên đăng nhập của bạn đã được điền."
+  },
+  "account.lookup.found": {
+    "message": "Tìm thấy trong {source}. Hãy kiểm tra rồi bấm Tiếp."
+  },
+  "account.lookup.google": {
+    "message": "Thư của {domain} nằm ở Google ({source}), nên đăng nhập bằng Google."
+  },
+  "account.lookup.looking": {
+    "message": "Đang tra cứu máy chủ của {domain}…"
+  },
+  "account.lookup.microsoft": {
+    "message": "Thư của {domain} nằm ở Microsoft ({source}), nên đăng nhập bằng Microsoft."
+  },
+  "account.lookup.none": {
+    "message": "Không tìm thấy thiết lập cho {domain}. Hãy nhập máy chủ."
+  },
+  "account.manager.about": {
+    "message": "Bật hoặc tắt các mô-đun của từng tài khoản. Thanh thẻ hiển thị tài khoản theo thứ tự này."
+  },
+  "account.manager.add": {
+    "message": "Thêm tài khoản…"
+  },
+  "account.manager.add_shared": {
+    "message": "Thêm hộp thư dùng chung…"
+  },
+  "account.manager.auto_reply": {
+    "message": "Trả lời tự động…"
+  },
+  "account.manager.close": {
+    "message": "Đóng"
+  },
+  "account.manager.column.account": {
+    "message": "Tài khoản"
+  },
+  "account.manager.column.status": {
+    "message": "Trạng thái"
+  },
+  "account.manager.edit": {
+    "message": "Sửa…"
+  },
+  "account.manager.move_down": {
+    "message": "Chuyển xuống"
+  },
+  "account.manager.move_up": {
+    "message": "Chuyển lên"
+  },
+  "account.manager.receive": {
+    "message": "Từ thiết bị khác…"
+  },
+  "account.manager.remove": {
+    "message": "Xóa…"
+  },
+  "account.manager.rules": {
+    "message": "Quy tắc…"
+  },
+  "account.manager.samples": {
+    "message": "Các tài khoản mẫu được hiển thị cho đến khi bạn thêm tài khoản của mình."
+  },
+  "account.manager.share": {
+    "message": "Chia sẻ…"
+  },
+  "account.manager.title": {
+    "message": "Tài khoản"
+  },
+  "account.password.aol": {
+    "message": "Mật khẩu ứng dụng: AOL Account security › Generate app password."
+  },
+  "account.password.fastmail": {
+    "message": "Mật khẩu ứng dụng: Fastmail Settings › Privacy & Security › App passwords."
+  },
+  "account.password.icloud": {
+    "message": "Mật khẩu dành riêng cho ứng dụng: account.apple.com › Sign-In and Security."
+  },
+  "account.password.yahoo": {
+    "message": "Mật khẩu ứng dụng: Yahoo Account security › Generate app password."
+  },
+  "account.problem.address": {
+    "message": "Nhập địa chỉ email của tài khoản."
+  },
+  "account.problem.aliases": {
+    "message": "Địa chỉ khác: {reason}"
+  },
+  "account.problem.caldav": {
+    "message": "Nhập địa chỉ máy chủ lịch, hoặc để Lịch ở trạng thái tắt."
+  },
+  "account.problem.carddav": {
+    "message": "Nhập địa chỉ máy chủ danh bạ, hoặc để Danh bạ ở trạng thái tắt."
+  },
+  "account.problem.ews_server": {
+    "message": "Nhập địa chỉ máy chủ Exchange."
+  },
+  "account.problem.google_app": {
+    "message": "Đăng nhập Google cần ID ứng dụng khách và bí mật của ứng dụng của bạn (README › Google sign-in)."
+  },
+  "account.problem.imap_server": {
+    "message": "Nhập máy chủ IMAP."
+  },
+  "account.problem.jmap_server": {
+    "message": "Nhập địa chỉ phiên JMAP."
+  },
+  "account.problem.locked": {
+    "message": "Thông tin đăng nhập đã lưu đang bị khóa. Hãy mở khóa trong Cài đặt › Hồ sơ trước."
+  },
+  "account.problem.microsoft_app": {
+    "message": "Đăng nhập Microsoft cần ID ứng dụng khách của ứng dụng của bạn."
+  },
+  "account.problem.no_service": {
+    "message": "Bật ít nhất một mục."
+  },
+  "account.problem.password": {
+    "message": "Nhập mật khẩu."
+  },
+  "account.problem.password_not_saved": {
+    "message": "Không lưu được mật khẩu vào hồ sơ."
+  },
+  "account.problem.pop3_server": {
+    "message": "Nhập máy chủ POP3."
+  },
+  "account.problem.port": {
+    "message": "{text} không phải là số cổng."
+  },
+  "account.problem.sending_remove": {
+    "message": "Đang gửi một thư. Hãy xóa tài khoản sau khi thư đã gửi đi."
+  },
+  "account.problem.sending_save": {
+    "message": "Đang gửi một thư. Hãy lưu lại sau khi thư đã gửi đi."
+  },
+  "account.problem.window_closed": {
+    "message": "Cửa sổ chính đã đóng."
+  },
+  "account.provider.fastmail.about": {
+    "message": "Thư, lịch và danh bạ Fastmail"
+  },
+  "account.provider.google.about": {
+    "message": "Gmail hoặc Google Workspace"
+  },
+  "account.provider.icloud.about": {
+    "message": "iCloud Mail, Lịch và Danh bạ"
+  },
+  "account.provider.microsoft.about": {
+    "message": "Outlook.com, Microsoft 365 (cơ quan hoặc trường học)"
+  },
+  "account.provider.other": {
+    "message": "Tài khoản email khác"
+  },
+  "account.provider.other.about": {
+    "message": "Nhà cung cấp bất kỳ; máy chủ sẽ được tra cứu"
+  },
+  "account.provider.yahoo.about": {
+    "message": "Thư và Lịch Yahoo"
+  },
+  "account.remove.confirm": {
+    "message": "Xóa"
+  },
+  "account.remove.text": {
+    "message": "{address} sẽ bị xóa khỏi Sirona Mail cùng thông tin đăng nhập đã lưu và thư, lịch, danh bạ lưu trên máy tính này. Dữ liệu vẫn còn trên máy chủ."
+  },
+  "account.remove.title": {
+    "message": "Xóa {name}?"
+  },
+  "account.service.calendar.about": {
+    "message": "Sự kiện trong các lịch của tài khoản, ở mô-đun Lịch."
+  },
+  "account.service.contacts.about": {
+    "message": "Các sổ địa chỉ của tài khoản, ở mô-đun Danh bạ."
+  },
+  "account.service.mail.about": {
+    "message": "Thư mục và thư của tài khoản, ở mô-đun Thư."
+  },
+  "account.service.no_server": {
+    "message": "Chưa đặt máy chủ cho mục này. Thêm bằng Sửa…."
+  },
+  "account.service.not_offered": {
+    "message": "Nhà cung cấp này không cho ứng dụng khác sử dụng."
+  },
+  "account.service.notes.about": {
+    "message": "Ghi chú của tài khoản, ở mô-đun Ghi chú (Exchange và grommunio)."
+  },
+  "account.service.tasks.about": {
+    "message": "Danh sách tác vụ của tài khoản, ở mô-đun Tác vụ."
+  },
+  "account.service.unoffered": {
+    "message": "Máy chủ không cung cấp mục này cho tài khoản nên đã bị tắt. Sửa và lưu tài khoản để hỏi lại."
+  },
+  "account.status.connected": {
+    "message": "Đã kết nối"
+  },
+  "account.status.connecting": {
+    "message": "Đang kết nối…"
+  },
+  "account.status.failed": {
+    "message": "Lỗi"
+  },
+  "account.status.not_opened": {
+    "message": "Chưa mở"
+  },
+  "account.status.off": {
+    "message": "Tắt"
+  },
+  "account.status.sign_in": {
+    "message": "Cần đăng nhập"
+  },
+  "account.status.signing_in": {
+    "message": "Đang đăng nhập…"
+  },
+  "account.step.connect.about": {
+    "message": "Đăng nhập và cho biết thư nằm ở đâu."
+  },
+  "account.step.connect.title": {
+    "message": "Kết nối"
+  },
+  "account.step.finish.about": {
+    "message": "Đặt tên tài khoản và chọn cách hiển thị."
+  },
+  "account.step.finish.title": {
+    "message": "Hoàn tất"
+  },
+  "account.step.provider.about": {
+    "message": "Chọn nhà cung cấp email để tiếp tục."
+  },
+  "account.step.provider.title": {
+    "message": "Nhà cung cấp"
+  },
+  "account.step.services.about": {
+    "message": "Chọn những gì tài khoản mang lại."
+  },
+  "account.step.services.title": {
+    "message": "Dịch vụ"
+  },
+  "ai.asking": {
+    "message": "Đang hỏi {model}…"
+  },
+  "ai.copy": {
+    "message": "Sao chép"
+  },
+  "ai.failed": {
+    "message": "Máy chủ mô hình trả lời: {reason}"
+  },
+  "ai.held.encrypted": {
+    "message": "Thư được mã hóa không bao giờ được gửi đến mô hình."
+  },
+  "ai.held.junk": {
+    "message": "Thư trong Thư rác không bao giờ được gửi đến mô hình."
+  },
+  "ai.held.secret": {
+    "message": "Mã đăng nhập và thư đặt lại mật khẩu không bao giờ được gửi đến mô hình."
+  },
+  "ai.not_allowed": {
+    "message": "Chỉ cho phép http:// thường với máy chủ trên máy tính này."
+  },
+  "ai.review.more": {
+    "message": "{count, plural, other {Thêm # ký tự, xem trong Cài đặt › AI sau khi gửi}}"
+  },
+  "ai.review.send": {
+    "message": "Gửi"
+  },
+  "ai.review.server": {
+    "message": "Máy chủ: {server}"
+  },
+  "ai.review.stop": {
+    "message": "Không hỏi lại"
+  },
+  "ai.review.title": {
+    "message": "Gửi nội dung này đến {model}?"
+  },
+  "ai.summary": {
+    "message": "Tóm tắt"
+  },
+  "app.no_tabs": {
+    "message": "Không tài khoản nào bật mô-đun. Hãy bật trong Tài khoản, trên menu bánh răng."
+  },
+  "app.password.placeholder": {
+    "message": "Mật khẩu"
+  },
+  "app.quit": {
+    "message": "Thoát"
+  },
+  "app.samples.banner": {
+    "message": "Tài khoản mẫu. Thêm tài khoản của bạn từ danh sách tài khoản ở đầu thanh bên."
+  },
+  "app.samples.failed": {
+    "message": "Tài khoản mẫu: {reason}"
+  },
+  "app.search.calendar": {
+    "message": "Tìm trong lịch"
+  },
+  "app.search.contacts": {
+    "message": "Tìm trong danh bạ"
+  },
+  "app.search.mail": {
+    "message": "Tìm trong thư"
+  },
+  "app.search.notes": {
+    "message": "Tìm trong ghi chú"
+  },
+  "app.search.tasks": {
+    "message": "Tìm trong tác vụ"
+  },
+  "app.signins_reset": {
+    "message": "Không mở được thông tin đăng nhập đã lưu trên máy tính này. Hãy đăng nhập lại vào các tài khoản. Đặt mật khẩu chính trong Cài đặt › Hồ sơ để tránh việc này lần sau."
+  },
+  "app.task.add.placeholder": {
+    "message": "Thêm tác vụ"
+  },
+  "app.unoffered.notes": {
+    "message": "{account} không có ghi chú nào Sirona Mail truy cập được, nên mô-đun Ghi chú bị tắt."
+  },
+  "app.unoffered.tasks": {
+    "message": "{account} không có tác vụ nào Sirona Mail truy cập được, nên mô-đun Tác vụ bị tắt."
+  },
+  "app.update.available": {
+    "message": "Đã có {name} {version}."
+  },
+  "app.update.bad_checksum": {
+    "message": "Bản tải xuống không khớp mã kiểm tra nên không được cài đặt."
+  },
+  "app.update.failed": {
+    "message": "Chưa cài đặt bản cập nhật: {reason}"
+  },
+  "app.update.install": {
+    "message": "Cài đặt"
+  },
+  "app.update.installed": {
+    "message": "{name} mới đã sẵn sàng. Khởi động lại để dùng."
+  },
+  "app.update.installing": {
+    "message": "Đang tải phiên bản {version}…"
+  },
+  "app.update.no_checksum": {
+    "message": "Bản phát hành không liệt kê mã kiểm tra cho chương trình của máy tính này nên không được cài đặt."
+  },
+  "app.update.no_file": {
+    "message": "Bản phát hành này không có chương trình cho máy tính này; hãy tải từ trang của bản phát hành."
+  },
+  "app.update.not_writable": {
+    "message": "Không ghi được vào {folder}; nếu hệ thống đã cài ứng dụng, hãy cập nhật bằng trình quản lý gói của hệ thống."
+  },
+  "app.update.restart": {
+    "message": "Khởi động lại"
+  },
+  "app.update.whats_new": {
+    "message": "Xem có gì mới"
+  },
+  "app.view.calendar": {
+    "message": "Lịch"
+  },
+  "app.view.contacts": {
+    "message": "Danh bạ"
+  },
+  "app.view.mail": {
+    "message": "Thư"
+  },
+  "app.view.notes": {
+    "message": "Ghi chú"
+  },
+  "app.view.tasks": {
+    "message": "Tác vụ"
+  },
+  "attachments.message_file": {
+    "message": "thư"
+  },
+  "attachments.open_as": {
+    "message": "Mở bằng…"
+  },
+  "attachments.open_external": {
+    "message": "Mở bằng ứng dụng mặc định"
+  },
+  "attachments.open_preview": {
+    "message": "Xem trước"
+  },
+  "attachments.open_tab": {
+    "message": "Mở trong thẻ mới"
+  },
+  "attachments.preview.close": {
+    "message": "Đóng"
+  },
+  "attachments.preview.open": {
+    "message": "Mở bằng ứng dụng khác"
+  },
+  "attachments.save": {
+    "message": "Lưu…"
+  },
+  "attachments.save_all": {
+    "message": "Lưu tất cả…"
+  },
+  "attachments.save_dialog_failed": {
+    "message": "Không mở được hộp thoại lưu: {reason}"
+  },
+  "attachments.save_failed": {
+    "message": "Không lưu được {file}: {reason}"
+  },
+  "attachments.save_here": {
+    "message": "Lưu vào đây"
+  },
+  "attachments.source_file": {
+    "message": "nguồn thư"
+  },
+  "attachments.winmail_unreadable": {
+    "message": "Không đọc được winmail.dat này."
+  },
+  "auto_reply.cancel": {
+    "message": "Hủy"
+  },
+  "auto_reply.contacts_only": {
+    "message": "Chỉ trả lời người trong danh bạ của tôi"
+  },
+  "auto_reply.exchange.address": {
+    "message": "Trả lời tự động yêu cầu tên đăng nhập của tài khoản là địa chỉ email."
+  },
+  "auto_reply.first_day": {
+    "message": "Ngày bắt đầu"
+  },
+  "auto_reply.first_day.none": {
+    "message": "Từ bây giờ"
+  },
+  "auto_reply.last_before_first": {
+    "message": "Ngày cuối đứng trước ngày đầu."
+  },
+  "auto_reply.last_day": {
+    "message": "Ngày cuối"
+  },
+  "auto_reply.last_day.none": {
+    "message": "Đến khi tắt"
+  },
+  "auto_reply.main_closed": {
+    "message": "Cửa sổ chính đã đóng."
+  },
+  "auto_reply.message": {
+    "message": "Thư"
+  },
+  "auto_reply.no_text": {
+    "message": "Hãy viết nội dung trả lời để gửi."
+  },
+  "auto_reply.on": {
+    "message": "Gửi trả lời tự động"
+  },
+  "auto_reply.read_failed": {
+    "message": "Không đọc được cài đặt: {reason}"
+  },
+  "auto_reply.reading": {
+    "message": "Đang đọc cài đặt…"
+  },
+  "auto_reply.save": {
+    "message": "Lưu"
+  },
+  "auto_reply.save_failed": {
+    "message": "Chưa lưu: {reason}"
+  },
+  "auto_reply.saving": {
+    "message": "Đang lưu…"
+  },
+  "auto_reply.subject": {
+    "message": "Chủ đề"
+  },
+  "auto_reply.title": {
+    "message": "Trả lời tự động"
+  },
+  "calendar.agenda.empty": {
+    "message": "Không có kế hoạch nào"
+  },
+  "calendar.agenda.today": {
+    "message": "Hôm nay, {day}"
+  },
+  "calendar.all_day": {
+    "message": "Cả ngày"
+  },
+  "calendar.birthday": {
+    "message": "Sinh nhật của {name}"
+  },
+  "calendar.birthday.age": {
+    "message": "Sinh nhật của {name} ({age})"
+  },
+  "calendar.birthdays": {
+    "message": "Sinh nhật"
+  },
+  "calendar.card.accepted": {
+    "message": "Đã chấp nhận"
+  },
+  "calendar.card.declined": {
+    "message": "Đã từ chối"
+  },
+  "calendar.card.delete": {
+    "message": "Xóa"
+  },
+  "calendar.card.edit": {
+    "message": "Sửa"
+  },
+  "calendar.card.join": {
+    "message": "Tham gia"
+  },
+  "calendar.card.more_people": {
+    "message": "{count, plural, other {và # người nữa}}"
+  },
+  "calendar.card.no_reply": {
+    "message": "Chưa trả lời"
+  },
+  "calendar.card.organizer": {
+    "message": "Người tổ chức"
+  },
+  "calendar.card.tentative": {
+    "message": "Tạm chấp nhận"
+  },
+  "calendar.changed_elsewhere": {
+    "message": "sự kiện đã bị thay đổi hoặc xóa ở nơi khác trong lúc đó. Lịch hiện đã hiển thị đúng hiện trạng."
+  },
+  "calendar.country.australia": {
+    "message": "Úc"
+  },
+  "calendar.country.austria": {
+    "message": "Áo"
+  },
+  "calendar.country.brazil": {
+    "message": "Brazil"
+  },
+  "calendar.country.bulgaria": {
+    "message": "Bulgaria"
+  },
+  "calendar.country.canada": {
+    "message": "Canada"
+  },
+  "calendar.country.china": {
+    "message": "Trung Quốc"
+  },
+  "calendar.country.croatia": {
+    "message": "Croatia"
+  },
+  "calendar.country.czechia": {
+    "message": "Séc"
+  },
+  "calendar.country.denmark": {
+    "message": "Đan Mạch"
+  },
+  "calendar.country.finland": {
+    "message": "Phần Lan"
+  },
+  "calendar.country.france": {
+    "message": "Pháp"
+  },
+  "calendar.country.germany": {
+    "message": "Đức"
+  },
+  "calendar.country.greece": {
+    "message": "Hy Lạp"
+  },
+  "calendar.country.hungary": {
+    "message": "Hungary"
+  },
+  "calendar.country.india": {
+    "message": "Ấn Độ"
+  },
+  "calendar.country.ireland": {
+    "message": "Ireland"
+  },
+  "calendar.country.italy": {
+    "message": "Ý"
+  },
+  "calendar.country.japan": {
+    "message": "Nhật Bản"
+  },
+  "calendar.country.latvia": {
+    "message": "Latvia"
+  },
+  "calendar.country.lithuania": {
+    "message": "Litva"
+  },
+  "calendar.country.mexico": {
+    "message": "Mexico"
+  },
+  "calendar.country.netherlands": {
+    "message": "Hà Lan"
+  },
+  "calendar.country.new_zealand": {
+    "message": "New Zealand"
+  },
+  "calendar.country.norway": {
+    "message": "Na Uy"
+  },
+  "calendar.country.poland": {
+    "message": "Ba Lan"
+  },
+  "calendar.country.portugal": {
+    "message": "Bồ Đào Nha"
+  },
+  "calendar.country.romania": {
+    "message": "Romania"
+  },
+  "calendar.country.russia": {
+    "message": "Nga"
+  },
+  "calendar.country.slovakia": {
+    "message": "Slovakia"
+  },
+  "calendar.country.slovenia": {
+    "message": "Slovenia"
+  },
+  "calendar.country.spain": {
+    "message": "Tây Ban Nha"
+  },
+  "calendar.country.sweden": {
+    "message": "Thụy Điển"
+  },
+  "calendar.country.switzerland": {
+    "message": "Thụy Sĩ"
+  },
+  "calendar.country.turkey": {
+    "message": "Thổ Nhĩ Kỳ"
+  },
+  "calendar.country.ukraine": {
+    "message": "Ukraina"
+  },
+  "calendar.country.united_kingdom": {
+    "message": "Vương quốc Anh"
+  },
+  "calendar.country.united_states": {
+    "message": "Hoa Kỳ"
+  },
+  "calendar.date.agenda": {
+    "message": "%A, %-d tháng %-m"
+  },
+  "calendar.date.month": {
+    "message": "%B"
+  },
+  "calendar.date.short": {
+    "message": "%a, %-d thg %-m"
+  },
+  "calendar.date.short_time": {
+    "message": "%a, %-d thg %-m, %H:%M"
+  },
+  "calendar.date.short_year": {
+    "message": "%a, %-d thg %-m, %Y"
+  },
+  "calendar.date.weekday": {
+    "message": "%a"
+  },
+  "calendar.delete.button": {
+    "message": "Xóa"
+  },
+  "calendar.delete.text": {
+    "message": "Lịch và mọi sự kiện trong đó sẽ bị xóa trên máy chủ."
+  },
+  "calendar.delete.title": {
+    "message": "Xóa {name}?"
+  },
+  "calendar.dialog.cancel": {
+    "message": "Hủy"
+  },
+  "calendar.dialog.checking": {
+    "message": "Đang kiểm tra liên kết…"
+  },
+  "calendar.dialog.colour": {
+    "message": "Màu"
+  },
+  "calendar.dialog.country": {
+    "message": "Quốc gia"
+  },
+  "calendar.dialog.edit": {
+    "message": "Sửa lịch"
+  },
+  "calendar.dialog.holidays": {
+    "message": "Thêm ngày lễ"
+  },
+  "calendar.dialog.link": {
+    "message": "Liên kết"
+  },
+  "calendar.dialog.link_placeholder": {
+    "message": "https://… hoặc webcal://…"
+  },
+  "calendar.dialog.name": {
+    "message": "Tên"
+  },
+  "calendar.dialog.name_or_own": {
+    "message": "Tên (để trống sẽ dùng tên của lịch)"
+  },
+  "calendar.dialog.new": {
+    "message": "Lịch mới"
+  },
+  "calendar.dialog.no_link": {
+    "message": "Dán liên kết của lịch."
+  },
+  "calendar.dialog.no_name": {
+    "message": "Hãy đặt tên."
+  },
+  "calendar.dialog.not_a_calendar": {
+    "message": "Liên kết không trả về lịch: {reason}"
+  },
+  "calendar.dialog.save": {
+    "message": "Lưu"
+  },
+  "calendar.dialog.subscribe": {
+    "message": "Đăng ký lịch"
+  },
+  "calendar.dialog.subscribe_button": {
+    "message": "Đăng ký"
+  },
+  "calendar.holidays.name": {
+    "message": "Ngày lễ ở {country}"
+  },
+  "calendar.import.button": {
+    "message": "Nhập"
+  },
+  "calendar.list.add": {
+    "message": "Thêm lịch"
+  },
+  "calendar.list.delete": {
+    "message": "Xóa…"
+  },
+  "calendar.list.edit": {
+    "message": "Sửa…"
+  },
+  "calendar.list.empty": {
+    "message": "Tài khoản này không có lịch."
+  },
+  "calendar.list.export": {
+    "message": "Xuất…"
+  },
+  "calendar.list.heading": {
+    "message": "LỊCH CỦA TÔI"
+  },
+  "calendar.list.holidays": {
+    "message": "Thêm ngày lễ…"
+  },
+  "calendar.list.import": {
+    "message": "Nhập sự kiện…"
+  },
+  "calendar.list.new": {
+    "message": "Lịch mới…"
+  },
+  "calendar.list.subscribe": {
+    "message": "Đăng ký lịch…"
+  },
+  "calendar.list.unsubscribe": {
+    "message": "Hủy đăng ký…"
+  },
+  "calendar.loading": {
+    "message": "Đang tải…"
+  },
+  "calendar.mini.weekdays": {
+    "message": "T2 T3 T4 T5 T6 T7 CN"
+  },
+  "calendar.month.more": {
+    "message": "{count} mục nữa"
+  },
+  "calendar.search.none": {
+    "message": "Không có sự kiện phù hợp"
+  },
+  "calendar.span.agenda": {
+    "message": "Lịch biểu"
+  },
+  "calendar.span.day": {
+    "message": "Ngày"
+  },
+  "calendar.span.month": {
+    "message": "Tháng"
+  },
+  "calendar.span.week": {
+    "message": "Tuần"
+  },
+  "calendar.span.work_week": {
+    "message": "Tuần làm việc"
+  },
+  "calendar.span.year": {
+    "message": "Năm"
+  },
+  "calendar.subscribe.sample_account": {
+    "message": "Tài khoản mẫu không lưu đăng ký. Hãy thêm tài khoản của bạn trước."
+  },
+  "calendar.subscribed": {
+    "message": "Lịch đã đăng ký"
+  },
+  "calendar.unsubscribe.button": {
+    "message": "Hủy đăng ký"
+  },
+  "calendar.unsubscribe.text": {
+    "message": "Các sự kiện của lịch sẽ rời khỏi lịch của tài khoản này. Nguồn gốc không thay đổi."
+  },
+  "calendar.unsubscribe.title": {
+    "message": "Hủy đăng ký {name}?"
+  },
+  "calendar.week_number": {
+    "message": "T{week}"
+  },
+  "calendar.when.all_day": {
+    "message": "{day} · Cả ngày"
+  },
+  "calendar.when.all_days": {
+    "message": "{first} – {last} · Cả ngày"
+  },
+  "calendar.when.range": {
+    "message": "{from} – {to}"
+  },
+  "calendar.when.times": {
+    "message": "{day} · {from} – {to}"
+  },
+  "command.ahead": {
+    "message": "Tiến tới"
+  },
+  "command.back": {
+    "message": "Quay lại"
+  },
+  "command.close_tab": {
+    "message": "Đóng thẻ"
+  },
+  "command.collapse_ribbon": {
+    "message": "Thu gọn dải băng"
+  },
+  "command.delete_folder": {
+    "message": "Xóa thư mục…"
+  },
+  "command.empty_folder": {
+    "message": "Làm trống thư mục…"
+  },
+  "command.find": {
+    "message": "Tìm"
+  },
+  "command.import_mail": {
+    "message": "Nhập thư…"
+  },
+  "command.mark_all_read": {
+    "message": "Đánh dấu tất cả là đã đọc"
+  },
+  "command.new_contact": {
+    "message": "Liên hệ mới"
+  },
+  "command.new_event": {
+    "message": "Sự kiện mới"
+  },
+  "command.new_folder": {
+    "message": "Thư mục mới…"
+  },
+  "command.new_mail": {
+    "message": "Thư mới"
+  },
+  "command.new_note": {
+    "message": "Ghi chú mới"
+  },
+  "command.new_task": {
+    "message": "Tác vụ mới"
+  },
+  "command.next_mail": {
+    "message": "Thư tiếp theo"
+  },
+  "command.next_tab": {
+    "message": "Thẻ tiếp theo"
+  },
+  "command.previous_mail": {
+    "message": "Thư trước"
+  },
+  "command.previous_tab": {
+    "message": "Thẻ trước"
+  },
+  "command.quit": {
+    "message": "Thoát"
+  },
+  "command.rename_folder": {
+    "message": "Đổi tên thư mục…"
+  },
+  "command.select_all": {
+    "message": "Chọn tất cả thư"
+  },
+  "command.send_receive": {
+    "message": "Kiểm tra thư mới"
+  },
+  "command.settings": {
+    "message": "Cài đặt…"
+  },
+  "command.side_pane": {
+    "message": "Ngăn bên"
+  },
+  "command.summarize": {
+    "message": "Tóm tắt"
+  },
+  "command.translate": {
+    "message": "Dịch"
+  },
+  "command.zoom_reset": {
+    "message": "Kích thước thực"
+  },
+  "composer.account_gone": {
+    "message": "{address} đã bị xóa khỏi tài khoản nên không thể gửi."
+  },
+  "composer.ai": {
+    "message": "AI"
+  },
+  "composer.ai.ask": {
+    "message": "Hỏi"
+  },
+  "composer.ai.asking": {
+    "message": "Đang hỏi…"
+  },
+  "composer.ai.discard": {
+    "message": "Hủy bỏ"
+  },
+  "composer.ai.keep": {
+    "message": "Chèn"
+  },
+  "composer.ai.placeholder": {
+    "message": "Nội dung cần viết gì? Nếu đã chọn văn bản: cần sửa thế nào"
+  },
+  "composer.ai.tooltip": {
+    "message": "Viết từ ghi chú, hoặc viết lại văn bản đã chọn"
+  },
+  "composer.attach": {
+    "message": "Đính kèm tệp"
+  },
+  "composer.attach.chooser_failed": {
+    "message": "Không mở được trình chọn tệp: {reason}"
+  },
+  "composer.attach.failed": {
+    "message": "Không thể đính kèm “{name}”: {reason}"
+  },
+  "composer.attach.folder": {
+    "message": "“{name}” là thư mục; chỉ đính kèm được tệp."
+  },
+  "composer.attach.prompt": {
+    "message": "Đính kèm"
+  },
+  "composer.attachment.remove": {
+    "message": "Xóa"
+  },
+  "composer.bad_address": {
+    "message": "{field}: “{wrong}” không phải là địa chỉ email."
+  },
+  "composer.cannot_save": {
+    "message": "Không lưu được thư nháp vì tài khoản hoặc cửa sổ chính không còn. Hãy sao chép văn bản, hoặc Hủy bỏ."
+  },
+  "composer.check.no_subject": {
+    "message": "Thư không có chủ đề."
+  },
+  "composer.check.promised_file": {
+    "message": "Thư có nhắc “{word}” nhưng chưa đính kèm gì."
+  },
+  "composer.check.send_anyway": {
+    "message": "Vẫn gửi?"
+  },
+  "composer.check.send_untitled": {
+    "message": "Gửi mà không có chủ đề?"
+  },
+  "composer.discard": {
+    "message": "Hủy bỏ"
+  },
+  "composer.discard.text": {
+    "message": "Thư sẽ không được gửi và thư nháp bị xóa."
+  },
+  "composer.discard.title": {
+    "message": "Hủy bỏ thư này?"
+  },
+  "composer.draft_failed": {
+    "message": "Chưa lưu thư nháp: {reason}"
+  },
+  "composer.field.bcc": {
+    "message": "Bcc"
+  },
+  "composer.field.cc": {
+    "message": "Cc"
+  },
+  "composer.field.from": {
+    "message": "Từ"
+  },
+  "composer.field.subject": {
+    "message": "Chủ đề"
+  },
+  "composer.field.to": {
+    "message": "Đến"
+  },
+  "composer.format.bold": {
+    "message": "Đậm"
+  },
+  "composer.format.bullets": {
+    "message": "Danh sách dấu đầu dòng"
+  },
+  "composer.format.clear": {
+    "message": "Xóa định dạng"
+  },
+  "composer.format.color": {
+    "message": "Màu chữ"
+  },
+  "composer.format.color.none": {
+    "message": "Không có"
+  },
+  "composer.format.highlight": {
+    "message": "Tô sáng"
+  },
+  "composer.format.italic": {
+    "message": "Nghiêng"
+  },
+  "composer.format.link": {
+    "message": "Liên kết"
+  },
+  "composer.format.link.address": {
+    "message": "Liên kết đến"
+  },
+  "composer.format.link.apply": {
+    "message": "Áp dụng"
+  },
+  "composer.format.link.remove": {
+    "message": "Bỏ liên kết"
+  },
+  "composer.format.numbers": {
+    "message": "Danh sách đánh số"
+  },
+  "composer.format.picture": {
+    "message": "Chèn ảnh"
+  },
+  "composer.format.font": {
+    "message": "Phông chữ"
+  },
+  "composer.format.font.reader": {
+    "message": "Phông mặc định"
+  },
+  "composer.format.size": {
+    "message": "Cỡ chữ"
+  },
+  "composer.format.size.reader": {
+    "message": "Mặc định"
+  },
+  "composer.format.pasted": {
+    "message": "Hình ảnh đã dán"
+  },
+  "composer.format.picture.not_image": {
+    "message": "{name} không phải là ảnh; hãy đính kèm thay vì chèn."
+  },
+  "composer.format.strike": {
+    "message": "Gạch ngang"
+  },
+  "composer.format.underline": {
+    "message": "Gạch chân"
+  },
+  "composer.later": {
+    "message": "Gửi sau"
+  },
+  "composer.later.pick": {
+    "message": "Chọn ngày và giờ…"
+  },
+  "composer.later.title": {
+    "message": "Gửi lúc"
+  },
+  "composer.main_closed": {
+    "message": "Cửa sổ chính đã đóng nên không gửi được thư."
+  },
+  "composer.message_not_sent": {
+    "message": "Một thư chưa được gửi: {reason}"
+  },
+  "composer.new": {
+    "message": "Thư mới"
+  },
+  "composer.no_recipient": {
+    "message": "Thêm ít nhất một người nhận."
+  },
+  "composer.no_sender": {
+    "message": "Không tài khoản nào ở đây gửi được thư. Bật Thư cho một tài khoản trong Tài khoản."
+  },
+  "composer.not_sent": {
+    "message": "Chưa gửi: {reason}"
+  },
+  "composer.open_failed": {
+    "message": "Không mở được cửa sổ thư mới: {reason}"
+  },
+  "composer.receipt": {
+    "message": "Xác nhận đã đọc"
+  },
+  "composer.receipt.tooltip": {
+    "message": "Yêu cầu báo khi thư được đọc; nhiều ứng dụng bỏ qua yêu cầu này"
+  },
+  "composer.send": {
+    "message": "Gửi"
+  },
+  "composer.sending": {
+    "message": "Đang gửi…"
+  },
+  "composer.suggestion.group": {
+    "message": "nhóm · {count, plural, other {# người}}"
+  },
+  "composer.templates": {
+    "message": "Mẫu"
+  },
+  "composer.templates.save": {
+    "message": "Lưu làm mẫu"
+  },
+  "composer.templates.saved": {
+    "message": "Đã lưu thành mẫu “{name}”."
+  },
+  "contacts.all": {
+    "message": "Danh bạ"
+  },
+  "contacts.bad_address": {
+    "message": "“{address}” không phải là địa chỉ."
+  },
+  "contacts.book.default": {
+    "message": "Danh bạ của tôi"
+  },
+  "contacts.cancel": {
+    "message": "Hủy"
+  },
+  "contacts.card.birthday": {
+    "message": "Sinh nhật"
+  },
+  "contacts.card.email": {
+    "message": "EMAIL"
+  },
+  "contacts.card.people": {
+    "message": "NGƯỜI"
+  },
+  "contacts.card.phone": {
+    "message": "ĐIỆN THOẠI"
+  },
+  "contacts.delete": {
+    "message": "Xóa"
+  },
+  "contacts.delete.button": {
+    "message": "Xóa"
+  },
+  "contacts.delete.text": {
+    "message": "Liên hệ sẽ bị xóa khỏi sổ địa chỉ của tài khoản."
+  },
+  "contacts.delete.title": {
+    "message": "Xóa {name}?"
+  },
+  "contacts.directory": {
+    "message": "Danh bạ"
+  },
+  "contacts.edit": {
+    "message": "Sửa"
+  },
+  "contacts.edit.title": {
+    "message": "Sửa liên hệ"
+  },
+  "contacts.exchange.too_many": {
+    "message": "Exchange chỉ lưu ba địa chỉ và ba số điện thoại cho mỗi liên hệ."
+  },
+  "contacts.export.file": {
+    "message": "danh bạ"
+  },
+  "contacts.field.email": {
+    "message": "Email"
+  },
+  "contacts.field.name": {
+    "message": "Tên"
+  },
+  "contacts.field.one_per_line": {
+    "message": "mỗi dòng một mục"
+  },
+  "contacts.field.organization": {
+    "message": "Tổ chức"
+  },
+  "contacts.field.phone": {
+    "message": "Điện thoại"
+  },
+  "contacts.field.photo": {
+    "message": "Ảnh"
+  },
+  "contacts.group.edit.title": {
+    "message": "Sửa nhóm"
+  },
+  "contacts.group.empty": {
+    "message": "Thêm ít nhất một người vào nhóm."
+  },
+  "contacts.group.members": {
+    "message": "Người"
+  },
+  "contacts.group.members_hint": {
+    "message": "Mỗi dòng một người: Tên <địa chỉ>"
+  },
+  "contacts.group.new.title": {
+    "message": "Nhóm mới"
+  },
+  "contacts.group.no_card": {
+    "message": "Apple chỉ giữ trong nhóm những người có danh thiếp liên hệ; hãy thêm trước cho: {addresses}"
+  },
+  "contacts.group.people": {
+    "message": "{count, plural, other {# người}}"
+  },
+  "contacts.group.unsupported": {
+    "message": "Không thể tạo hoặc sửa nhóm trên tài khoản này."
+  },
+  "contacts.import.button": {
+    "message": "Nhập"
+  },
+  "contacts.loading": {
+    "message": "Đang tải…"
+  },
+  "contacts.missing_name": {
+    "message": "Nhập tên hoặc địa chỉ."
+  },
+  "contacts.new.title": {
+    "message": "Liên hệ mới"
+  },
+  "contacts.none": {
+    "message": "Không có liên hệ"
+  },
+  "contacts.none_match": {
+    "message": "Không có liên hệ phù hợp"
+  },
+  "contacts.photo.choose": {
+    "message": "Chọn ảnh…"
+  },
+  "contacts.photo.not_picture": {
+    "message": "Tệp đó không phải là ảnh mà ứng dụng này đọc được."
+  },
+  "contacts.photo.remove": {
+    "message": "Xóa"
+  },
+  "contacts.save": {
+    "message": "Lưu"
+  },
+  "contacts.select": {
+    "message": "Chọn một liên hệ"
+  },
+  "contacts.window_closed": {
+    "message": "Cửa sổ chính đã đóng."
+  },
+  "contacts.write_to_all": {
+    "message": "Gửi thư cho tất cả"
+  },
+  "dates.full": {
+    "message": "%A, %-d tháng %-m, %Y"
+  },
+  "dates.month_year": {
+    "message": "%B %Y"
+  },
+  "dates.range": {
+    "message": "{first} – {last}"
+  },
+  "dates.range.date": {
+    "message": "%-d tháng %-m, %Y"
+  },
+  "dates.range.day_year": {
+    "message": "%-d, %Y"
+  },
+  "dates.range.month_day": {
+    "message": "%-d tháng %-m"
+  },
+  "dates.range.month_day_year": {
+    "message": "%-d tháng %-m, %Y"
+  },
+  "dates.weekday_time": {
+    "message": "%a %H:%M"
+  },
+  "event.add_meeting_link": {
+    "message": "Thêm liên kết cuộc họp"
+  },
+  "event.availability.asking": {
+    "message": "Đang hỏi…"
+  },
+  "event.availability.day_after": {
+    "message": "Hôm sau"
+  },
+  "event.availability.day_before": {
+    "message": "Hôm trước"
+  },
+  "event.availability.free_at": {
+    "message": "Mọi người đều rảnh lúc"
+  },
+  "event.availability.no_free_time": {
+    "message": "Không có giờ nào từ 7:00 đến 21:00 mọi người đều rảnh."
+  },
+  "event.availability.unknown": {
+    "message": "không rõ"
+  },
+  "event.calendars_loading": {
+    "message": "Lịch vẫn đang tải."
+  },
+  "event.cancel": {
+    "message": "Hủy"
+  },
+  "event.check_availability": {
+    "message": "Kiểm tra lịch rảnh"
+  },
+  "event.delete.button": {
+    "message": "Xóa"
+  },
+  "event.delete.text": {
+    "message": "Sự kiện sẽ bị xóa khỏi lịch trên máy chủ."
+  },
+  "event.delete.title": {
+    "message": "Xóa {title}?"
+  },
+  "event.delete.title_untitled": {
+    "message": "Xóa sự kiện này?"
+  },
+  "event.dialog.edit": {
+    "message": "Sửa sự kiện"
+  },
+  "event.dialog.edit_all": {
+    "message": "Sửa tất cả sự kiện"
+  },
+  "event.dialog.edit_one": {
+    "message": "Sửa sự kiện này"
+  },
+  "event.dialog.new": {
+    "message": "Sự kiện mới"
+  },
+  "event.end_before_start": {
+    "message": "Thời điểm kết thúc đứng trước thời điểm bắt đầu."
+  },
+  "event.field.all_day": {
+    "message": "Cả ngày"
+  },
+  "event.field.calendar": {
+    "message": "Lịch"
+  },
+  "event.field.end": {
+    "message": "Kết thúc"
+  },
+  "event.field.every": {
+    "message": "Mỗi"
+  },
+  "event.field.invite": {
+    "message": "Mời"
+  },
+  "event.field.notes": {
+    "message": "Ghi chú"
+  },
+  "event.field.place": {
+    "message": "Địa điểm"
+  },
+  "event.field.private": {
+    "message": "Riêng tư"
+  },
+  "event.field.reminder": {
+    "message": "Lời nhắc"
+  },
+  "event.field.repeat": {
+    "message": "Lặp lại"
+  },
+  "event.field.show_as": {
+    "message": "Hiển thị là"
+  },
+  "event.field.start": {
+    "message": "Bắt đầu"
+  },
+  "event.field.title": {
+    "message": "Tiêu đề"
+  },
+  "event.field.until": {
+    "message": "Đến"
+  },
+  "event.field.zone": {
+    "message": "Múi giờ"
+  },
+  "event.invite.bad_addresses": {
+    "message": "Một số địa chỉ mời không đúng."
+  },
+  "event.invite.none_yet": {
+    "message": "Hãy nhập người được mời trước."
+  },
+  "event.invite.placeholder": {
+    "message": "Địa chỉ cần mời, nếu có"
+  },
+  "event.main_window_closed": {
+    "message": "Cửa sổ chính đã đóng."
+  },
+  "event.no_days": {
+    "message": "Chọn ngày."
+  },
+  "event.no_title": {
+    "message": "(Không có tiêu đề)"
+  },
+  "event.no_writable_calendar": {
+    "message": "Tài khoản này không có lịch nào thêm được sự kiện."
+  },
+  "event.reminder.at_start": {
+    "message": "Lúc bắt đầu"
+  },
+  "event.reminder.days": {
+    "message": "{count, plural, other {trước # ngày}}"
+  },
+  "event.reminder.hours": {
+    "message": "{count, plural, other {trước # giờ}}"
+  },
+  "event.reminder.minutes": {
+    "message": "{count, plural, other {trước # phút}}"
+  },
+  "event.reminder.none": {
+    "message": "Không có"
+  },
+  "event.reminder.weeks": {
+    "message": "{count, plural, other {trước # tuần}}"
+  },
+  "event.repeat.as_it_is": {
+    "message": "Giữ nguyên"
+  },
+  "event.repeat.bad_every": {
+    "message": "Chu kỳ lặp lại phải từ 1 đến 99."
+  },
+  "event.repeat.daily": {
+    "message": "Hằng ngày"
+  },
+  "event.repeat.every_n": {
+    "message": "Mỗi {count} {unit}"
+  },
+  "event.repeat.monthly": {
+    "message": "Hằng tháng"
+  },
+  "event.repeat.never": {
+    "message": "Không bao giờ"
+  },
+  "event.repeat.no_end": {
+    "message": "Không kết thúc"
+  },
+  "event.repeat.repeats": {
+    "message": "Lặp lại"
+  },
+  "event.repeat.unit.days": {
+    "message": "ngày"
+  },
+  "event.repeat.unit.months": {
+    "message": "tháng"
+  },
+  "event.repeat.unit.weeks": {
+    "message": "tuần"
+  },
+  "event.repeat.unit.years": {
+    "message": "năm"
+  },
+  "event.repeat.until": {
+    "message": "đến {day}"
+  },
+  "event.repeat.until_before_start": {
+    "message": "Chuỗi lặp kết thúc trước khi sự kiện bắt đầu."
+  },
+  "event.repeat.weekdays": {
+    "message": "Mỗi ngày trong tuần làm việc"
+  },
+  "event.repeat.weekly": {
+    "message": "Hằng tuần"
+  },
+  "event.repeat.yearly": {
+    "message": "Hằng năm"
+  },
+  "event.save": {
+    "message": "Lưu"
+  },
+  "event.series.all": {
+    "message": "Tất cả sự kiện"
+  },
+  "event.series.cancel": {
+    "message": "Hủy"
+  },
+  "event.series.delete.text": {
+    "message": "Chỉ xóa sự kiện này, hay mọi sự kiện trong chuỗi?"
+  },
+  "event.series.delete.title": {
+    "message": "Xóa sự kiện lặp lại"
+  },
+  "event.series.edit.text": {
+    "message": "Chỉ thay đổi sự kiện này, hay mọi sự kiện trong chuỗi?"
+  },
+  "event.series.edit.title": {
+    "message": "Sửa sự kiện lặp lại"
+  },
+  "event.series.move.text": {
+    "message": "Chỉ di chuyển sự kiện này, hay mọi sự kiện trong chuỗi?"
+  },
+  "event.series.move.title": {
+    "message": "Di chuyển sự kiện lặp lại"
+  },
+  "event.series.this": {
+    "message": "Sự kiện này"
+  },
+  "event.show_as.away": {
+    "message": "Vắng mặt"
+  },
+  "event.show_as.busy": {
+    "message": "Bận"
+  },
+  "event.show_as.free": {
+    "message": "Rảnh"
+  },
+  "event.show_as.tentative": {
+    "message": "Dự kiến"
+  },
+  "folder.cancel": {
+    "message": "Hủy"
+  },
+  "folder.connecting": {
+    "message": "Đang kết nối…"
+  },
+  "folder.delete.button": {
+    "message": "Xóa"
+  },
+  "folder.delete.label.text": {
+    "message": "Thư trong đó vẫn còn trong Tất cả thư."
+  },
+  "folder.delete.label.title": {
+    "message": "Xóa nhãn {label}?"
+  },
+  "folder.delete.text": {
+    "message": "Thư mục, các thư mục con và toàn bộ thư trong đó sẽ bị xóa trên máy chủ."
+  },
+  "folder.delete.title": {
+    "message": "Xóa vĩnh viễn {folder}?"
+  },
+  "folder.delete.to_trash.text": {
+    "message": "Thư mục và thư trong đó sẽ chuyển vào {trash}, từ đó có thể khôi phục."
+  },
+  "folder.delete.to_trash.title": {
+    "message": "Chuyển {folder} vào {trash}?"
+  },
+  "folder.empty.button": {
+    "message": "Làm trống"
+  },
+  "folder.empty.text": {
+    "message": "Toàn bộ thư trong đó sẽ bị xóa vĩnh viễn."
+  },
+  "folder.empty.title": {
+    "message": "Làm trống {folder}?"
+  },
+  "folder.failed.create": {
+    "message": "Chưa tạo được thư mục: {reason}"
+  },
+  "folder.failed.delete": {
+    "message": "Chưa xóa được thư mục: {reason}"
+  },
+  "folder.failed.empty": {
+    "message": "Chưa làm trống được thư mục: {reason}"
+  },
+  "folder.failed.move": {
+    "message": "Chưa di chuyển được thư mục: {reason}"
+  },
+  "folder.failed.rename": {
+    "message": "Chưa đổi tên được thư mục: {reason}"
+  },
+  "folder.heading": {
+    "message": "THƯ MỤC"
+  },
+  "folder.import.button": {
+    "message": "Nhập"
+  },
+  "folder.import.done": {
+    "message": "{count, plural, other {Đã nhập # thư.}}"
+  },
+  "folder.import.failed": {
+    "message": "Chưa nhập được thư: {reason}"
+  },
+  "folder.loading": {
+    "message": "Đang tải…"
+  },
+  "folder.menu.delete": {
+    "message": "Xóa thư mục"
+  },
+  "folder.menu.empty": {
+    "message": "Làm trống thư mục"
+  },
+  "folder.menu.import": {
+    "message": "Nhập thư…"
+  },
+  "folder.menu.new": {
+    "message": "Thư mục mới…"
+  },
+  "folder.menu.rename": {
+    "message": "Đổi tên…"
+  },
+  "folder.name.missing": {
+    "message": "Hãy đặt tên."
+  },
+  "folder.name.placeholder": {
+    "message": "Tên"
+  },
+  "folder.new.tip": {
+    "message": "Thư mục mới"
+  },
+  "folder.new.title": {
+    "message": "Thư mục mới"
+  },
+  "folder.rename.title": {
+    "message": "Đổi tên thư mục"
+  },
+  "folder.retry": {
+    "message": "Thử lại"
+  },
+  "folder.role.all": {
+    "message": "Tất cả thư"
+  },
+  "folder.role.archive": {
+    "message": "Lưu trữ"
+  },
+  "folder.role.drafts": {
+    "message": "Thư nháp"
+  },
+  "folder.role.flagged": {
+    "message": "Đã gắn cờ"
+  },
+  "folder.role.important": {
+    "message": "Quan trọng"
+  },
+  "folder.role.inbox": {
+    "message": "Hộp thư đến"
+  },
+  "folder.role.junk": {
+    "message": "Thư rác"
+  },
+  "folder.role.sent": {
+    "message": "Mục đã gửi"
+  },
+  "folder.role.trash": {
+    "message": "Mục đã xóa"
+  },
+  "folder.save": {
+    "message": "Lưu"
+  },
+  "folder.sign_in.browser": {
+    "message": "Sirona Mail mở {provider} trong trình duyệt. Hãy đăng nhập tại đó và cho phép truy cập thư, lịch và danh bạ."
+  },
+  "folder.sign_in.button": {
+    "message": "Đăng nhập"
+  },
+  "folder.sign_in.open_again": {
+    "message": "Mở lại {provider}"
+  },
+  "folder.sign_in.password": {
+    "message": "Nhập mật khẩu tài khoản. Một số nhà cung cấp, như iCloud, cần mật khẩu dành riêng cho ứng dụng lấy từ cài đặt bảo mật của tài khoản."
+  },
+  "folder.sign_in.title": {
+    "message": "Đăng nhập vào {address}"
+  },
+  "folder.sign_in.waiting": {
+    "message": "Hoàn tất đăng nhập trên trang {provider} trong trình duyệt."
+  },
+  "folder.sign_in.with": {
+    "message": "Đăng nhập bằng {provider}"
+  },
+  "invitation.accept": {
+    "message": "Chấp nhận"
+  },
+  "invitation.answer_failed": {
+    "message": "Chưa trả lời được lời mời: {reason}"
+  },
+  "invitation.answering": {
+    "message": "Đang trả lời…"
+  },
+  "invitation.cancelled": {
+    "message": "Sự kiện này đã bị hủy."
+  },
+  "invitation.decline": {
+    "message": "Từ chối"
+  },
+  "invitation.mail.cancel.subject": {
+    "message": "Đã hủy: {title}"
+  },
+  "invitation.mail.cancel.text": {
+    "message": "{who} đã hủy {title}, {when}."
+  },
+  "invitation.mail.subject": {
+    "message": "Lời mời: {title}"
+  },
+  "invitation.mail.text": {
+    "message": "{who} mời bạn: {title}, {when}."
+  },
+  "invitation.mail.update.subject": {
+    "message": "Đã cập nhật: {title}"
+  },
+  "invitation.mail.update.text": {
+    "message": "{who} đã thay đổi {title}. Thời gian hiện là {when}."
+  },
+  "invitation.organizer": {
+    "message": "Người tổ chức: {who}"
+  },
+  "invitation.remove": {
+    "message": "Xóa khỏi lịch"
+  },
+  "invitation.removed": {
+    "message": "Đã xóa khỏi lịch của bạn."
+  },
+  "invitation.reply.subject": {
+    "message": "{answer, select, accepted {Đã chấp nhận} tentative {Tạm chấp nhận} other {Đã từ chối}}: {title}"
+  },
+  "invitation.reply.text": {
+    "message": "{answer, select, accepted {{who} đã chấp nhận lời mời.} tentative {{who} đã tạm chấp nhận lời mời.} other {{who} đã từ chối lời mời.}}"
+  },
+  "invitation.sent": {
+    "message": "Lời mời đang được gửi đi."
+  },
+  "invitation.tentative": {
+    "message": "Tạm chấp nhận"
+  },
+  "invitation.they_answered": {
+    "message": "{answer, select, accepted {{who} đã chấp nhận.} tentative {{who} đã tạm chấp nhận.} declined {{who} đã từ chối.} other {{who} đã trả lời.}}"
+  },
+  "invitation.you_answered": {
+    "message": "{answer, select, accepted {Bạn đã chấp nhận.} tentative {Bạn đã tạm chấp nhận.} declined {Bạn đã từ chối.} other {Bạn đã trả lời.}}"
+  },
+  "keys.accounts": {
+    "message": "Chuyển sang tài khoản ở vị trí đó"
+  },
+  "keys.archive": {
+    "message": "Lưu trữ thư đã chọn"
+  },
+  "keys.close_tab": {
+    "message": "Đóng thẻ thư"
+  },
+  "keys.delete": {
+    "message": "Xóa thư đã chọn"
+  },
+  "keys.forward": {
+    "message": "Chuyển tiếp"
+  },
+  "keys.move": {
+    "message": "Di chuyển trong danh sách thư"
+  },
+  "keys.new_mail": {
+    "message": "Thư mới"
+  },
+  "keys.reply": {
+    "message": "Trả lời"
+  },
+  "keys.reply_all": {
+    "message": "Trả lời tất cả"
+  },
+  "keys.search": {
+    "message": "Tìm"
+  },
+  "keys.select_all": {
+    "message": "Chọn mọi thư trong danh sách"
+  },
+  "keys.select_more": {
+    "message": "Chọn thêm thư"
+  },
+  "keys.send": {
+    "message": "Gửi (trong cửa sổ soạn thư)"
+  },
+  "keys.settings": {
+    "message": "Cài đặt"
+  },
+  "keys.spans": {
+    "message": "Ngày, tuần làm việc, tuần, tháng, năm, lịch biểu"
+  },
+  "keys.step": {
+    "message": "Lùi và tiến lịch"
+  },
+  "keys.switcher": {
+    "message": "Liệt kê tài khoản; phím mũi tên và Enter để chọn, Esc để đóng"
+  },
+  "keys.tabs": {
+    "message": "Thẻ thư tiếp theo (Shift: trước)"
+  },
+  "keys.title": {
+    "message": "Phím tắt"
+  },
+  "keys.today": {
+    "message": "Đưa lịch về hôm nay"
+  },
+  "keys.views": {
+    "message": "Thư, lịch, danh bạ"
+  },
+  "mail.categories.bad_name": {
+    "message": "Không thể giữ “{name}” làm thể loại ở đây."
+  },
+  "mail.categories.unsupported": {
+    "message": "Tài khoản này không lưu thể loại."
+  },
+  "mail.code.copied": {
+    "message": "Đã sao chép {code}."
+  },
+  "mail.code.copy": {
+    "message": "Sao chép mã"
+  },
+  "mail.delete_for_good.button": {
+    "message": "Xóa"
+  },
+  "mail.delete_for_good.text": {
+    "message": "Không thể khôi phục lại."
+  },
+  "mail.delete_for_good.title": {
+    "message": "{count, plural, =1 {Xóa vĩnh viễn thư này?} other {Xóa vĩnh viễn # thư?}}"
+  },
+  "mail.done.archived": {
+    "message": "Đã lưu trữ."
+  },
+  "mail.done.deleted": {
+    "message": "Đã xóa."
+  },
+  "mail.done.labelled": {
+    "message": "Đã gắn nhãn {label}."
+  },
+  "mail.done.moved": {
+    "message": "Đã chuyển vào {folder}."
+  },
+  "mail.done.to_junk": {
+    "message": "Đã chuyển vào Thư rác."
+  },
+  "mail.done.to_trash": {
+    "message": "Đã chuyển vào Thùng rác."
+  },
+  "mail.done.unlabelled": {
+    "message": "Đã gỡ nhãn {label}."
+  },
+  "mail.filter": {
+    "message": "Lọc"
+  },
+  "mail.filter.all": {
+    "message": "Tất cả"
+  },
+  "mail.filter.attachments": {
+    "message": "Có tệp"
+  },
+  "mail.filter.flagged": {
+    "message": "Đã gắn cờ"
+  },
+  "mail.filter.to_me": {
+    "message": "Gửi cho tôi"
+  },
+  "mail.filter.unread": {
+    "message": "Chưa đọc"
+  },
+  "mail.folder.unknown": {
+    "message": "thư mục"
+  },
+  "mail.group.last_week": {
+    "message": "Tuần trước"
+  },
+  "mail.group.today": {
+    "message": "Hôm nay"
+  },
+  "mail.group.yesterday": {
+    "message": "Hôm qua"
+  },
+  "mail.labels_gmail_only": {
+    "message": "chỉ Gmail có nhãn"
+  },
+  "mail.list.conversations": {
+    "message": "Hiển thị theo cuộc hội thoại"
+  },
+  "mail.list.empty": {
+    "message": "Không có gì trong {folder}"
+  },
+  "mail.list.empty.attachments": {
+    "message": "Không có thư kèm tệp trong {folder}"
+  },
+  "mail.list.empty.flagged": {
+    "message": "Không có thư gắn cờ trong {folder}"
+  },
+  "mail.list.empty.to_me": {
+    "message": "Không có thư gửi cho bạn trong {folder}"
+  },
+  "mail.list.empty.unread": {
+    "message": "Không có thư chưa đọc trong {folder}"
+  },
+  "mail.list.loading": {
+    "message": "Đang tải…"
+  },
+  "mail.list.no_results": {
+    "message": "Không có kết quả"
+  },
+  "mail.list.no_results_in": {
+    "message": "Không có kết quả trong {folder}"
+  },
+  "mail.list.searching": {
+    "message": "Đang tìm…"
+  },
+  "mail.menu.archive": {
+    "message": "Lưu trữ"
+  },
+  "mail.menu.block_sender": {
+    "message": "Chặn người gửi"
+  },
+  "mail.menu.categories": {
+    "message": "Thể loại"
+  },
+  "mail.menu.create_rule": {
+    "message": "Tạo quy tắc…"
+  },
+  "mail.menu.delete": {
+    "message": "Xóa"
+  },
+  "mail.menu.flag": {
+    "message": "Gắn cờ"
+  },
+  "mail.menu.open_tab": {
+    "message": "Mở trong thẻ mới"
+  },
+  "mail.menu.open_window": {
+    "message": "Mở trong cửa sổ mới"
+  },
+  "mail.menu.print": {
+    "message": "In…"
+  },
+  "mail.menu.save_eml": {
+    "message": "Lưu dưới dạng .eml…"
+  },
+  "mail.menu.unflag": {
+    "message": "Bỏ cờ"
+  },
+  "mail.menu.view_source": {
+    "message": "Xem nguồn"
+  },
+  "mail.missing.all_mail": {
+    "message": "Tài khoản này không có thư mục Tất cả thư."
+  },
+  "mail.missing.archive": {
+    "message": "Tài khoản này không có thư mục Lưu trữ."
+  },
+  "mail.missing.inbox": {
+    "message": "Tài khoản này không có Hộp thư đến."
+  },
+  "mail.missing.junk": {
+    "message": "Tài khoản này không có thư mục Thư rác."
+  },
+  "mail.missing.trash": {
+    "message": "Tài khoản này không có Thùng rác."
+  },
+  "mail.move_failed": {
+    "message": "Chưa di chuyển: {reason}"
+  },
+  "mail.new.count": {
+    "message": "{count, plural, other {# thư mới}}"
+  },
+  "mail.no_subject": {
+    "message": "(Không có chủ đề)"
+  },
+  "mail.search.in_all_accounts": {
+    "message": "“{query}” trong mọi tài khoản"
+  },
+  "mail.search.in_all_folders": {
+    "message": "“{query}” trong mọi thư mục"
+  },
+  "mail.search.in_folder": {
+    "message": "“{query}” trong {folder}"
+  },
+  "mail.search.scope.account": {
+    "message": "Tất cả thư mục"
+  },
+  "mail.search.scope.all": {
+    "message": "Tất cả tài khoản"
+  },
+  "mail.search.scope.folder": {
+    "message": "Thư mục này"
+  },
+  "mail.sort": {
+    "message": "Sắp xếp"
+  },
+  "mail.sort.a_first": {
+    "message": "A ở trên cùng"
+  },
+  "mail.sort.date": {
+    "message": "Ngày"
+  },
+  "mail.sort.from": {
+    "message": "Từ"
+  },
+  "mail.sort.newest_first": {
+    "message": "Mới nhất ở trên"
+  },
+  "mail.sort.oldest_first": {
+    "message": "Cũ nhất ở trên"
+  },
+  "mail.sort.subject": {
+    "message": "Chủ đề"
+  },
+  "mail.sort.z_first": {
+    "message": "Z ở trên cùng"
+  },
+  "mail.tab.drop_here": {
+    "message": "Thả vào đây để mở trong thẻ mới"
+  },
+  "mail.tab.messages": {
+    "message": "{count, plural, other {# thư}}"
+  },
+  "mail.tab.no_message": {
+    "message": "Không có thư"
+  },
+  "mail.undo": {
+    "message": "Hoàn tác"
+  },
+  "menu.edit": {
+    "message": "Sửa"
+  },
+  "menu.file": {
+    "message": "Tệp"
+  },
+  "menu.folder": {
+    "message": "Thư mục"
+  },
+  "menu.go": {
+    "message": "Đi tới"
+  },
+  "menu.help": {
+    "message": "Trợ giúp"
+  },
+  "menu.hide_app": {
+    "message": "Ẩn Sirona Mail"
+  },
+  "menu.hide_others": {
+    "message": "Ẩn các ứng dụng khác"
+  },
+  "menu.message": {
+    "message": "Thư"
+  },
+  "menu.minimize": {
+    "message": "Thu nhỏ"
+  },
+  "menu.services": {
+    "message": "Dịch vụ"
+  },
+  "menu.show_all": {
+    "message": "Hiển thị tất cả"
+  },
+  "menu.tools": {
+    "message": "Công cụ"
+  },
+  "menu.view": {
+    "message": "Xem"
+  },
+  "menu.zoom": {
+    "message": "Thu/Phóng"
+  },
+  "notes.change_failed": {
+    "message": "Không lưu được ghi chú: {reason}"
+  },
+  "notes.delete": {
+    "message": "Xóa ghi chú"
+  },
+  "notes.empty": {
+    "message": "Chưa có ghi chú."
+  },
+  "notes.loading": {
+    "message": "Đang tải ghi chú…"
+  },
+  "notes.no_results": {
+    "message": "Không có ghi chú phù hợp."
+  },
+  "notes.none_open": {
+    "message": "Chọn một ghi chú, hoặc viết ghi chú mới."
+  },
+  "notify.calendar.not_changed": {
+    "message": "Chưa thay đổi được lịch: {reason}"
+  },
+  "notify.calendar_file.failed": {
+    "message": "Chưa xử lý được tệp lịch: {reason}"
+  },
+  "notify.contact.not_changed": {
+    "message": "Chưa thay đổi được liên hệ: {reason}"
+  },
+  "notify.contacts_file.failed": {
+    "message": "Chưa xử lý được tệp danh bạ: {reason}"
+  },
+  "notify.labels.not_changed": {
+    "message": "Chưa thay đổi nhãn: {reason}"
+  },
+  "notify.reminder.no_title": {
+    "message": "(Không có tiêu đề)"
+  },
+  "notify.reminder.snooze": {
+    "message": "Báo lại sau {minutes} phút"
+  },
+  "notify.rule.not_saved": {
+    "message": "Chưa lưu được quy tắc: {reason}"
+  },
+  "outbox.account_gone": {
+    "message": "{account} không còn ở đây để gửi; thư đã được mở lại."
+  },
+  "outbox.failed": {
+    "message": "Chưa gửi “{subject}”: {reason}. Thư đã được mở lại."
+  },
+  "outbox.later": {
+    "message": "Thư sẽ được gửi {when}, khi ứng dụng này đang chạy. Mở thư nháp để dừng."
+  },
+  "outbox.save_failed": {
+    "message": "Chưa lưu được Hộp thư đi: {reason}"
+  },
+  "outbox.sending": {
+    "message": "Đang gửi…"
+  },
+  "outbox.undo": {
+    "message": "Hoàn tác"
+  },
+  "outbox.unscheduled": {
+    "message": "Thư sẽ không được gửi sau."
+  },
+  "print.cc": {
+    "message": "Cc"
+  },
+  "print.date": {
+    "message": "%A, %-d tháng %-m, %Y %H:%M"
+  },
+  "print.date_label": {
+    "message": "Ngày"
+  },
+  "print.from": {
+    "message": "Từ"
+  },
+  "print.open_first": {
+    "message": "Hãy mở thư trước rồi in."
+  },
+  "print.to": {
+    "message": "Đến"
+  },
+  "print.write_failed": {
+    "message": "Không ghi được trang cần in: {reason}"
+  },
+  "profile.backup.done": {
+    "message": "Đã sao lưu hồ sơ vào {path}"
+  },
+  "profile.backup.failed": {
+    "message": "Sao lưu thất bại: {reason}"
+  },
+  "profile.backup.here": {
+    "message": "Sao lưu vào đây"
+  },
+  "profile.backup.picker_failed": {
+    "message": "Không mở được trình chọn thư mục: {reason}"
+  },
+  "profile.cancel": {
+    "message": "Hủy"
+  },
+  "profile.change.button": {
+    "message": "Đổi mật khẩu"
+  },
+  "profile.change.done": {
+    "message": "Đã đổi mật khẩu chính."
+  },
+  "profile.change.title": {
+    "message": "Đổi mật khẩu chính"
+  },
+  "profile.field.current": {
+    "message": "Mật khẩu hiện tại"
+  },
+  "profile.field.master": {
+    "message": "Mật khẩu chính"
+  },
+  "profile.field.new": {
+    "message": "Mật khẩu mới"
+  },
+  "profile.field.repeat": {
+    "message": "Nhập lại"
+  },
+  "profile.forget.button": {
+    "message": "Quên đăng nhập"
+  },
+  "profile.forget.text": {
+    "message": "Tài khoản, thư và cài đặt vẫn giữ; bạn đăng nhập lại từng tài khoản."
+  },
+  "profile.forget.title": {
+    "message": "Quên các thông tin đăng nhập đã lưu?"
+  },
+  "profile.forgot": {
+    "message": "Tôi đã quên"
+  },
+  "profile.problem.differ": {
+    "message": "Hai mật khẩu không khớp."
+  },
+  "profile.problem.not_saved": {
+    "message": "Không lưu được hồ sơ."
+  },
+  "profile.problem.too_short": {
+    "message": "Ít nhất 8 ký tự."
+  },
+  "profile.problem.wrong": {
+    "message": "Đó không phải mật khẩu chính."
+  },
+  "profile.remove.about": {
+    "message": "Khi đó thông tin đăng nhập đã lưu chỉ dùng được trên máy tính này."
+  },
+  "profile.remove.button": {
+    "message": "Xóa mật khẩu"
+  },
+  "profile.remove.done": {
+    "message": "Đã xóa mật khẩu chính."
+  },
+  "profile.remove.title": {
+    "message": "Xóa mật khẩu chính"
+  },
+  "profile.set.about": {
+    "message": "Mật khẩu này khóa thông tin đăng nhập đã lưu. Sau khi khôi phục hồ sơ trên hệ thống mới, bạn nhập một lần và tiếp tục như trước. Nếu quên thì không thể khôi phục."
+  },
+  "profile.set.button": {
+    "message": "Đặt mật khẩu"
+  },
+  "profile.set.done": {
+    "message": "Đã đặt mật khẩu chính."
+  },
+  "profile.set.title": {
+    "message": "Đặt mật khẩu chính"
+  },
+  "profile.unlock.about": {
+    "message": "Nhập mật khẩu chính của hồ sơ này để dùng thông tin đăng nhập đã lưu."
+  },
+  "profile.unlock.button": {
+    "message": "Mở khóa"
+  },
+  "profile.unlock.done": {
+    "message": "Đã mở khóa thông tin đăng nhập đã lưu."
+  },
+  "profile.unlock.title": {
+    "message": "Mở khóa hồ sơ"
+  },
+  "profile.working": {
+    "message": "Đang xử lý…"
+  },
+  "rail.accounts": {
+    "message": "Tài khoản"
+  },
+  "rail.add_account": {
+    "message": "Thêm tài khoản"
+  },
+  "rail.menu.about": {
+    "message": "Giới thiệu về Sirona Mail"
+  },
+  "rail.menu.accounts": {
+    "message": "Tài khoản…"
+  },
+  "rail.menu.add_account": {
+    "message": "Thêm tài khoản…"
+  },
+  "rail.menu.rules": {
+    "message": "Quy tắc…"
+  },
+  "rail.menu.settings": {
+    "message": "Cài đặt…"
+  },
+  "rail.menu.shortcuts": {
+    "message": "Phím tắt"
+  },
+  "rail.narrow": {
+    "message": "Chỉ biểu tượng"
+  },
+  "rail.settings": {
+    "message": "Cài đặt"
+  },
+  "rail.switcher_keys": {
+    "message": "{key}1…9 chuyển · {key}0 mở"
+  },
+  "rail.wide": {
+    "message": "Hiện tên bên cạnh biểu tượng"
+  },
+  "reading.add_contact": {
+    "message": "Thêm vào danh bạ"
+  },
+  "reading.conversation": {
+    "message": "Cũng trong cuộc hội thoại này"
+  },
+  "reading.copy": {
+    "message": "Sao chép"
+  },
+  "reading.date": {
+    "message": "%a %d/%m/%Y %H:%M"
+  },
+  "reading.edit_draft": {
+    "message": "Sửa thư nháp"
+  },
+  "reading.forward": {
+    "message": "Chuyển tiếp"
+  },
+  "reading.link.open": {
+    "message": "Vẫn mở"
+  },
+  "reading.link.text": {
+    "message": "Văn bản ghi {named} nhưng lại dẫn đến {url}. Thư che giấu đích của liên kết thường là lừa đảo."
+  },
+  "reading.link.title": {
+    "message": "Liên kết này mở {url}"
+  },
+  "reading.loading": {
+    "message": "Đang tải…"
+  },
+  "reading.none": {
+    "message": "Chọn một mục để đọc"
+  },
+  "reading.pictures.always": {
+    "message": "Luôn hiện từ người gửi này"
+  },
+  "reading.pictures.hidden": {
+    "message": "Ảnh từ internet đã bị ẩn để bảo vệ quyền riêng tư của bạn."
+  },
+  "reading.pictures.show": {
+    "message": "Hiện ảnh"
+  },
+  "reading.reply": {
+    "message": "Trả lời"
+  },
+  "reading.reply_all": {
+    "message": "Trả lời tất cả"
+  },
+  "reading.selected": {
+    "message": "{count, plural, other {Đã chọn # thư}}"
+  },
+  "reading.to": {
+    "message": "Đến: {address}"
+  },
+  "receipts.asked": {
+    "message": "Người gửi yêu cầu được báo khi bạn đọc thư này."
+  },
+  "receipts.ignore": {
+    "message": "Bỏ qua"
+  },
+  "receipts.send": {
+    "message": "Gửi xác nhận"
+  },
+  "respond.quote.date": {
+    "message": "%a %d/%m/%Y %H:%M"
+  },
+  "respond.quote.header": {
+    "message": "Vào {date}, {from} đã viết:"
+  },
+  "ribbon.accounts": {
+    "message": "Tài khoản"
+  },
+  "ribbon.actions": {
+    "message": "Hành động"
+  },
+  "ribbon.ai": {
+    "message": "AI"
+  },
+  "ribbon.arrange": {
+    "message": "Sắp xếp"
+  },
+  "ribbon.clean_up": {
+    "message": "Dọn dẹp"
+  },
+  "ribbon.delete": {
+    "message": "Xóa"
+  },
+  "ribbon.go_to": {
+    "message": "Đi tới"
+  },
+  "ribbon.home": {
+    "message": "Trang đầu"
+  },
+  "ribbon.import": {
+    "message": "Nhập"
+  },
+  "ribbon.mail": {
+    "message": "Thư"
+  },
+  "ribbon.move": {
+    "message": "Di chuyển"
+  },
+  "ribbon.new": {
+    "message": "Mới"
+  },
+  "ribbon.options": {
+    "message": "Tùy chọn"
+  },
+  "ribbon.reading": {
+    "message": "Đọc"
+  },
+  "ribbon.respond": {
+    "message": "Phản hồi"
+  },
+  "ribbon.send_receive": {
+    "message": "Gửi / Nhận"
+  },
+  "ribbon.share": {
+    "message": "Chia sẻ"
+  },
+  "ribbon.show": {
+    "message": "Hiện"
+  },
+  "ribbon.tags": {
+    "message": "Thẻ gắn"
+  },
+  "ribbon.zoom": {
+    "message": "Thu/Phóng"
+  },
+  "rules.account_read_failed": {
+    "message": "Không đọc được quy tắc của tài khoản: {reason}"
+  },
+  "rules.attachment": {
+    "message": "Có tệp đính kèm"
+  },
+  "rules.bad_forward": {
+    "message": "Chuyển tiếp đến cần một địa chỉ email."
+  },
+  "rules.cancel": {
+    "message": "Hủy"
+  },
+  "rules.close": {
+    "message": "Đóng"
+  },
+  "rules.delete": {
+    "message": "Xóa"
+  },
+  "rules.delete.title": {
+    "message": "Xóa quy tắc này?"
+  },
+  "rules.dont_move": {
+    "message": "Không di chuyển"
+  },
+  "rules.edit": {
+    "message": "Sửa quy tắc"
+  },
+  "rules.empty": {
+    "message": "Chưa có quy tắc."
+  },
+  "rules.field.forward": {
+    "message": "Chuyển tiếp đến"
+  },
+  "rules.field.from": {
+    "message": "Người gửi chứa"
+  },
+  "rules.field.move_to": {
+    "message": "Chuyển vào"
+  },
+  "rules.field.name": {
+    "message": "Tên"
+  },
+  "rules.field.subject": {
+    "message": "Chủ đề chứa"
+  },
+  "rules.field.to": {
+    "message": "Người nhận chứa"
+  },
+  "rules.flag": {
+    "message": "Gắn cờ"
+  },
+  "rules.forward.local": {
+    "message": "Chuyển tiếp cần quy tắc lưu trên máy chủ; quy tắc của tài khoản này chạy trong ứng dụng."
+  },
+  "rules.heading.then": {
+    "message": "THỰC HIỆN"
+  },
+  "rules.heading.when": {
+    "message": "KHI CÓ THƯ MỚI ĐẾN"
+  },
+  "rules.local": {
+    "message": "Máy chủ này không lưu quy tắc, nên Sirona Mail chạy chúng trên thư mới trong Hộp thư đến khi đang mở."
+  },
+  "rules.locked": {
+    "message": "Làm nhiều hơn những gì hiển thị; hãy thay đổi trên web."
+  },
+  "rules.main_closed": {
+    "message": "Cửa sổ chính đã đóng."
+  },
+  "rules.mark_read": {
+    "message": "Đánh dấu là đã đọc"
+  },
+  "rules.need_then": {
+    "message": "Hãy chọn việc cần làm: di chuyển, đánh dấu đã đọc hoặc xóa."
+  },
+  "rules.need_when": {
+    "message": "Hãy cho biết thư nào: điền Từ, Đến hoặc Chủ đề."
+  },
+  "rules.new": {
+    "message": "Quy tắc mới"
+  },
+  "rules.off": {
+    "message": "Tắt"
+  },
+  "rules.raise": {
+    "message": "Chuyển lên: được kiểm tra trước quy tắc ở trên"
+  },
+  "rules.read_failed": {
+    "message": "Không đọc được quy tắc: {reason}"
+  },
+  "rules.reading": {
+    "message": "Đang đọc quy tắc…"
+  },
+  "rules.run": {
+    "message": "Chạy trên Hộp thư đến ngay"
+  },
+  "rules.sample": {
+    "message": "Tài khoản mẫu không lưu quy tắc. Hãy thêm tài khoản của bạn trước."
+  },
+  "rules.save": {
+    "message": "Lưu"
+  },
+  "rules.still_reading": {
+    "message": "Vẫn đang đọc quy tắc của tài khoản này; hãy thử lại sau giây lát."
+  },
+  "rules.summary.attachment": {
+    "message": "có tệp đính kèm"
+  },
+  "rules.summary.delete": {
+    "message": "xóa"
+  },
+  "rules.summary.every": {
+    "message": "Mọi thư"
+  },
+  "rules.summary.flag": {
+    "message": "gắn cờ"
+  },
+  "rules.summary.forward": {
+    "message": "chuyển tiếp đến {to}"
+  },
+  "rules.summary.from": {
+    "message": "Người gửi chứa “{text}”"
+  },
+  "rules.summary.mark_read": {
+    "message": "đánh dấu đã đọc"
+  },
+  "rules.summary.move_to": {
+    "message": "chuyển vào {folder}"
+  },
+  "rules.summary.subject": {
+    "message": "Chủ đề chứa “{text}”"
+  },
+  "rules.summary.to": {
+    "message": "Người nhận chứa “{text}”"
+  },
+  "rules.title": {
+    "message": "Quy tắc cho {account}"
+  },
+  "settings.ai.hint": {
+    "message": "Tắt cho đến khi được bật. Chọn dịch vụ AI và dán khóa API từ tài khoản của bạn tại đó; các mô hình sẽ được liệt kê. Văn bản chỉ gửi đến dịch vụ đó. Với Ollama hoặc LM Studio trên máy tính này, không có gì rời khỏi máy."
+  },
+  "settings.ai.key": {
+    "message": "Khóa API"
+  },
+  "settings.ai.key_saved": {
+    "message": "Đã lưu; gõ để thay, xóa trống để gỡ bỏ"
+  },
+  "settings.ai.model": {
+    "message": "Mô hình"
+  },
+  "settings.ai.never": {
+    "message": "Không bao giờ gửi: thư mã hóa, mã đăng nhập, thư đặt lại mật khẩu và thư trong Thư rác. Mỗi thư gửi tối đa 12.000 ký tự."
+  },
+  "settings.ai.not_allowed": {
+    "message": "Chỉ cho phép http:// thường với máy chủ trên máy tính này; hãy dùng https://."
+  },
+  "settings.ai.on": {
+    "message": "Dùng AI"
+  },
+  "settings.ai.review": {
+    "message": "Hiển thị những gì tính năng viết bằng AI sẽ gửi trước khi gửi"
+  },
+  "settings.ai.review_group": {
+    "message": "Trước khi gửi"
+  },
+  "settings.ai.sent": {
+    "message": "Đã gửi trong 30 ngày qua"
+  },
+  "settings.ai.sent_hint": {
+    "message": "Mọi yêu cầu đúng như đã gửi, lưu trên máy tính này."
+  },
+  "settings.ai.server": {
+    "message": "Địa chỉ"
+  },
+  "settings.ai.server_group": {
+    "message": "Máy chủ mô hình"
+  },
+  "settings.apply": {
+    "message": "Áp dụng"
+  },
+  "settings.autostart": {
+    "message": "Khởi động cùng hệ thống"
+  },
+  "settings.autostart.failed": {
+    "message": "Không đặt được khởi động cùng hệ thống: {reason}"
+  },
+  "settings.badge": {
+    "message": "Biểu tượng ứng dụng"
+  },
+  "settings.badge.show": {
+    "message": "Hiện số thư chưa đọc trên biểu tượng thanh tác vụ"
+  },
+  "settings.blocked": {
+    "message": "Người gửi bị chặn"
+  },
+  "settings.blocked.list": {
+    "message": "Đã chặn"
+  },
+  "settings.cancel": {
+    "message": "Hủy"
+  },
+  "settings.command_bar.ribbon": {
+    "message": "Dải băng"
+  },
+  "settings.command_bar.simplified": {
+    "message": "Dải băng đơn giản"
+  },
+  "settings.command_bar.toolbar": {
+    "message": "Thanh công cụ"
+  },
+  "settings.commands": {
+    "message": "Lệnh"
+  },
+  "settings.density": {
+    "message": "Mật độ"
+  },
+  "settings.density.compact": {
+    "message": "Gọn"
+  },
+  "settings.density.normal": {
+    "message": "Bình thường"
+  },
+  "settings.density.roomy": {
+    "message": "Rộng rãi"
+  },
+  "settings.directory": {
+    "message": "Danh bạ công ty (LDAP)"
+  },
+  "settings.directory.address": {
+    "message": "Máy chủ"
+  },
+  "settings.directory.base": {
+    "message": "Cơ sở tìm kiếm"
+  },
+  "settings.directory.hint": {
+    "message": "Những người tìm thấy ở đó được gợi ý khi bạn nhập địa chỉ."
+  },
+  "settings.directory.password": {
+    "message": "Mật khẩu"
+  },
+  "settings.directory.user": {
+    "message": "Người dùng"
+  },
+  "settings.empty": {
+    "message": "Thùng rác và Thư rác"
+  },
+  "settings.empty.after": {
+    "message": "Xóa thư khỏi Thùng rác và Thư rác sau"
+  },
+  "settings.empty.days": {
+    "message": "ngày"
+  },
+  "settings.empty.hint": {
+    "message": "Tính từ khi ứng dụng này thấy thư ở đó lần đầu, trong lúc ứng dụng chạy."
+  },
+  "settings.first_day": {
+    "message": "Ngày đầu tuần"
+  },
+  "settings.first_day.monday": {
+    "message": "Thứ Hai"
+  },
+  "settings.first_day.saturday": {
+    "message": "Thứ Bảy"
+  },
+  "settings.first_day.sunday": {
+    "message": "Chủ Nhật"
+  },
+  "settings.forget": {
+    "message": "Quên"
+  },
+  "settings.language": {
+    "message": "Ngôn ngữ"
+  },
+  "settings.language.system": {
+    "message": "Theo hệ thống"
+  },
+  "settings.mark_read": {
+    "message": "Đánh dấu là đã đọc"
+  },
+  "settings.mark_read.after": {
+    "message": "Đánh dấu đã đọc sau"
+  },
+  "settings.mark_read.seconds": {
+    "message": "giây"
+  },
+  "settings.master": {
+    "message": "Mật khẩu chính"
+  },
+  "settings.master.change": {
+    "message": "Đổi…"
+  },
+  "settings.master.forget_here": {
+    "message": "Quên trên máy tính này"
+  },
+  "settings.master.forgotten": {
+    "message": "Lần khởi động sau sẽ hỏi mật khẩu chính."
+  },
+  "settings.master.locked": {
+    "message": "Thông tin đăng nhập đã lưu đang bị khóa. Nhập mật khẩu chính để dùng trên máy tính này."
+  },
+  "settings.master.none": {
+    "message": "Không có mật khẩu chính, thông tin đăng nhập đã lưu chỉ dùng được trên máy tính này. Sau khi cài lại hệ thống, bạn phải đăng nhập lại từng tài khoản."
+  },
+  "settings.master.remove": {
+    "message": "Xóa…"
+  },
+  "settings.master.set": {
+    "message": "Thông tin đăng nhập đã lưu được khóa bằng mật khẩu chính của bạn. Sau khi khôi phục hồ sơ này, nhập một lần để tiếp tục."
+  },
+  "settings.master.set_button": {
+    "message": "Đặt mật khẩu chính…"
+  },
+  "settings.master.unlock": {
+    "message": "Mở khóa…"
+  },
+  "settings.menu_bar": {
+    "message": "Hiện thanh menu"
+  },
+  "settings.ok": {
+    "message": "OK"
+  },
+  "settings.page.ai": {
+    "message": "Trợ lý AI"
+  },
+  "settings.page.appearance": {
+    "message": "Giao diện"
+  },
+  "settings.page.calendar": {
+    "message": "Lịch"
+  },
+  "settings.page.mail": {
+    "message": "Thư"
+  },
+  "settings.page.profile": {
+    "message": "Hồ sơ"
+  },
+  "settings.pictures": {
+    "message": "Hình ảnh"
+  },
+  "settings.pictures.always": {
+    "message": "Luôn hiện ảnh"
+  },
+  "settings.pictures.hint": {
+    "message": "Ảnh từ internet có thể cho người gửi biết bạn đã mở thư."
+  },
+  "settings.pictures.trusted": {
+    "message": "Luôn hiện từ"
+  },
+  "settings.profile.back_up": {
+    "message": "Sao lưu hồ sơ…"
+  },
+  "settings.profile.folder": {
+    "message": "Thư mục hồ sơ"
+  },
+  "settings.profile.move_hint": {
+    "message": "Để chuyển sang máy tính mới, hãy khôi phục bản sao lưu vào thư mục hồ sơ trên máy đó."
+  },
+  "settings.templates": {
+    "message": "Mẫu"
+  },
+  "settings.templates.remove": {
+    "message": "Xóa"
+  },
+  "settings.text_size": {
+    "message": "Cỡ chữ"
+  },
+  "settings.text_size.larger": {
+    "message": "Lớn hơn"
+  },
+  "settings.text_size.largest": {
+    "message": "Lớn nhất"
+  },
+  "settings.text_size.normal": {
+    "message": "Bình thường"
+  },
+  "settings.text_size.smaller": {
+    "message": "Nhỏ hơn"
+  },
+  "settings.theme": {
+    "message": "Chủ đề màu"
+  },
+  "settings.theme.dark": {
+    "message": "Tối"
+  },
+  "settings.theme.light": {
+    "message": "Sáng"
+  },
+  "settings.theme.system": {
+    "message": "Hệ thống"
+  },
+  "settings.title": {
+    "message": "Cài đặt"
+  },
+  "settings.tray.show": {
+    "message": "Hiện biểu tượng ở khay hệ thống"
+  },
+  "settings.undo_send": {
+    "message": "Hoàn tác gửi"
+  },
+  "settings.undo_send.off": {
+    "message": "Tắt"
+  },
+  "settings.undo_send.seconds": {
+    "message": "{seconds} giây"
+  },
+  "settings.updates": {
+    "message": "Cập nhật"
+  },
+  "settings.updates.check": {
+    "message": "Báo cho tôi khi có phiên bản mới"
+  },
+  "settings.work_hours": {
+    "message": "Giờ làm việc"
+  },
+  "settings.zone": {
+    "message": "Múi giờ thứ hai"
+  },
+  "settings.zone.find": {
+    "message": "Tìm thành phố"
+  },
+  "settings.zone.none": {
+    "message": "Không có"
+  },
+  "share.choose": {
+    "message": "Chọn các tài khoản cần chuyển."
+  },
+  "share.code_apart": {
+    "message": "Đưa mã riêng với văn bản, ví dụ đọc miệng; chỉ văn bản thì không mở được gì."
+  },
+  "share.copy": {
+    "message": "Sao chép văn bản"
+  },
+  "share.how": {
+    "message": "Trên thiết bị kia: Tài khoản › Thêm từ thiết bị khác, rồi nhập mã này."
+  },
+  "share.make": {
+    "message": "Tạo mã"
+  },
+  "share.making": {
+    "message": "Đang tạo…"
+  },
+  "share.no_oauth": {
+    "message": "Đăng nhập Google và Microsoft không được chuyển sang: thiết bị kia tự đăng nhập."
+  },
+  "share.no_qr": {
+    "message": "Quá dài cho mã QR; hãy chuyển văn bản hoặc tệp."
+  },
+  "share.not_saved": {
+    "message": "Chưa lưu: {reason}"
+  },
+  "share.passwords": {
+    "message": "Kèm mật khẩu"
+  },
+  "share.receive.about": {
+    "message": "Dán văn bản được chia sẻ từ thiết bị kia, hoặc mở tệp của nó."
+  },
+  "share.receive.add": {
+    "message": "Thêm tài khoản"
+  },
+  "share.receive.added": {
+    "message": "{count, plural, =0 {Tất cả tài khoản này đã có ở đây.} other {Đã thêm # tài khoản.}}"
+  },
+  "share.receive.code": {
+    "message": "Mã"
+  },
+  "share.receive.not_added": {
+    "message": "Chưa thêm {address}: {reason}"
+  },
+  "share.receive.open": {
+    "message": "Mở tệp…"
+  },
+  "share.receive.opening": {
+    "message": "Đang mở…"
+  },
+  "share.receive.title": {
+    "message": "Thêm từ thiết bị khác"
+  },
+  "share.receive.unreadable": {
+    "message": "Không đọc được tệp: {reason}"
+  },
+  "share.save": {
+    "message": "Lưu vào tệp…"
+  },
+  "share.saved": {
+    "message": "Đã lưu thành {path}."
+  },
+  "share.title": {
+    "message": "Chia sẻ tài khoản"
+  },
+  "shared.add": {
+    "message": "Thêm"
+  },
+  "shared.address": {
+    "message": "Địa chỉ"
+  },
+  "shared.asking": {
+    "message": "Đang hỏi máy chủ…"
+  },
+  "shared.bad_address": {
+    "message": "Nhập một địa chỉ email."
+  },
+  "shared.exists": {
+    "message": "Địa chỉ này đã được mở ở đây."
+  },
+  "shared.intro.address": {
+    "message": "Nhập địa chỉ hộp thư mà {owner} được mở, chẳng hạn hộp thư dùng chung của nhóm. Hộp thư đăng nhập bằng {owner}."
+  },
+  "shared.intro.listed": {
+    "message": "Các hộp thư người khác chia sẻ với tài khoản này trên máy chủ. Chọn một:"
+  },
+  "shared.list_failed": {
+    "message": "Không liệt kê được hộp thư dùng chung: {reason}"
+  },
+  "shared.name": {
+    "message": "Tên"
+  },
+  "shared.none": {
+    "message": "Máy chủ không liệt kê hộp thư nào được chia sẻ với tài khoản này."
+  },
+  "shared.note": {
+    "message": "Thư gửi từ hộp thư này đi dưới địa chỉ này; máy chủ phải cho phép tài khoản này gửi thay."
+  },
+  "shared.pick_one": {
+    "message": "Chọn một hộp thư trong danh sách."
+  },
+  "shared.title": {
+    "message": "Thêm hộp thư dùng chung"
+  },
+  "shared.unoffered": {
+    "message": "Tài khoản này không mở được hộp thư dùng chung: Gmail và POP3 không có."
+  },
+  "snooze.button": {
+    "message": "Tạm ẩn"
+  },
+  "snooze.done": {
+    "message": "Đã tạm ẩn đến {when}."
+  },
+  "snooze.folder_failed": {
+    "message": "Không tạo được thư mục {folder}."
+  },
+  "snooze.later_today": {
+    "message": "Lát nữa trong hôm nay"
+  },
+  "snooze.next_week": {
+    "message": "Tuần sau"
+  },
+  "snooze.pick": {
+    "message": "Chọn ngày và giờ…"
+  },
+  "snooze.pick.action": {
+    "message": "Tạm ẩn"
+  },
+  "snooze.pick.title": {
+    "message": "Tạm ẩn đến"
+  },
+  "snooze.save_failed": {
+    "message": "Chưa lưu được các mục tạm ẩn: {reason}"
+  },
+  "snooze.this_weekend": {
+    "message": "Cuối tuần này"
+  },
+  "snooze.tomorrow": {
+    "message": "Ngày mai"
+  },
+  "snooze.when": {
+    "message": "%a, %-d thg %-m, %H:%M"
+  },
+  "tasks.cancel": {
+    "message": "Hủy"
+  },
+  "tasks.change_failed": {
+    "message": "Chưa thay đổi được tác vụ: {reason}"
+  },
+  "tasks.completed": {
+    "message": "Đã hoàn thành ({count})"
+  },
+  "tasks.delete": {
+    "message": "Xóa"
+  },
+  "tasks.dialog.edit": {
+    "message": "Sửa tác vụ"
+  },
+  "tasks.due": {
+    "message": "Đến hạn {due}"
+  },
+  "tasks.edit": {
+    "message": "Sửa"
+  },
+  "tasks.empty": {
+    "message": "Không có tác vụ trong danh sách này."
+  },
+  "tasks.field.due": {
+    "message": "Hạn"
+  },
+  "tasks.field.notes": {
+    "message": "Ghi chú"
+  },
+  "tasks.field.title": {
+    "message": "Tiêu đề"
+  },
+  "tasks.loading": {
+    "message": "Đang tải…"
+  },
+  "tasks.no_due": {
+    "message": "Không có hạn"
+  },
+  "tasks.no_lists": {
+    "message": "Tài khoản này không có danh sách tác vụ."
+  },
+  "tasks.no_results": {
+    "message": "Không có tác vụ phù hợp."
+  },
+  "tasks.save": {
+    "message": "Lưu"
+  },
+  "tasks.title": {
+    "message": "Tác vụ"
+  },
+  "templates.no_subject": {
+    "message": "(Không có chủ đề)"
+  },
+  "time.at": {
+    "message": "Lúc"
+  },
+  "time.cancel": {
+    "message": "Hủy"
+  },
+  "time.in_past": {
+    "message": "Chọn một thời điểm còn ở phía trước."
+  },
+  "toolbar.archive": {
+    "message": "Lưu trữ"
+  },
+  "toolbar.back": {
+    "message": "Quay lại"
+  },
+  "toolbar.delete": {
+    "message": "Xóa"
+  },
+  "toolbar.export_contacts": {
+    "message": "Xuất…"
+  },
+  "toolbar.export_contacts.tip": {
+    "message": "Lưu tất cả mọi người vào tệp .vcf"
+  },
+  "toolbar.flag": {
+    "message": "Gắn cờ"
+  },
+  "toolbar.forward": {
+    "message": "Tiến tới"
+  },
+  "toolbar.forward_mail": {
+    "message": "Chuyển tiếp"
+  },
+  "toolbar.icon_size": {
+    "message": "Cỡ biểu tượng"
+  },
+  "toolbar.icon_size.default": {
+    "message": "Mặc định"
+  },
+  "toolbar.icon_size.huge": {
+    "message": "Rất lớn (48×48)"
+  },
+  "toolbar.icon_size.large": {
+    "message": "Lớn (32×32)"
+  },
+  "toolbar.icon_size.medium": {
+    "message": "Vừa (22×22)"
+  },
+  "toolbar.icon_size.small": {
+    "message": "Nhỏ (16×16)"
+  },
+  "toolbar.import_contacts": {
+    "message": "Nhập…"
+  },
+  "toolbar.import_contacts.tip": {
+    "message": "Thêm những người trong tệp .vcf"
+  },
+  "toolbar.label": {
+    "message": "Nhãn"
+  },
+  "toolbar.label.remove": {
+    "message": "Gỡ “{name}”"
+  },
+  "toolbar.light_mail": {
+    "message": "Thư nền sáng"
+  },
+  "toolbar.light_mail.off": {
+    "message": "Hiện thư ở chế độ tối"
+  },
+  "toolbar.light_mail.on": {
+    "message": "Hiện thư ở chế độ sáng"
+  },
+  "toolbar.move": {
+    "message": "Di chuyển"
+  },
+  "toolbar.new_contact": {
+    "message": "Liên hệ mới"
+  },
+  "toolbar.new_event": {
+    "message": "Sự kiện mới"
+  },
+  "toolbar.new_group": {
+    "message": "Nhóm mới"
+  },
+  "toolbar.new_mail": {
+    "message": "Thư mới"
+  },
+  "toolbar.new_note": {
+    "message": "Ghi chú mới"
+  },
+  "toolbar.new_task": {
+    "message": "Tác vụ mới"
+  },
+  "toolbar.not_junk": {
+    "message": "Không phải thư rác"
+  },
+  "toolbar.read_unread": {
+    "message": "Đã đọc / Chưa đọc"
+  },
+  "toolbar.reply": {
+    "message": "Trả lời"
+  },
+  "toolbar.reply_all": {
+    "message": "Trả lời tất cả"
+  },
+  "toolbar.report_junk": {
+    "message": "Báo cáo"
+  },
+  "toolbar.side_pane": {
+    "message": "Hiện hoặc ẩn ngăn bên"
+  },
+  "toolbar.style.icons": {
+    "message": "Chỉ biểu tượng"
+  },
+  "toolbar.style.icons_text": {
+    "message": "Biểu tượng và văn bản"
+  },
+  "toolbar.style.text": {
+    "message": "Chỉ văn bản"
+  },
+  "toolbar.style.text_under": {
+    "message": "Chữ dưới biểu tượng"
+  },
+  "toolbar.tasks": {
+    "message": "Tác vụ"
+  },
+  "toolbar.text_position": {
+    "message": "Vị trí chữ"
+  },
+  "toolbar.today": {
+    "message": "Hôm nay"
+  },
+  "tray.new_mail": {
+    "message": "Thư mới"
+  },
+  "tray.no_unread": {
+    "message": "Không có thư chưa đọc"
+  },
+  "tray.open": {
+    "message": "Mở Sirona Mail"
+  },
+  "tray.quit": {
+    "message": "Thoát"
+  },
+  "tray.unread": {
+    "message": "{count} chưa đọc"
+  },
+  "unsubscribe.button": {
+    "message": "Hủy đăng ký"
+  },
+  "unsubscribe.done": {
+    "message": "Đã hủy đăng ký. Danh sách có thể cần vài ngày để cập nhật."
+  },
+  "unsubscribe.failed": {
+    "message": "Chưa hủy đăng ký: {reason}"
+  },
+  "unsubscribe.list": {
+    "message": "Thư này đến từ danh sách gửi thư."
+  },
+  "unsubscribe.text": {
+    "message": "Danh sách được báo ngay; không trang nào mở ra."
+  },
+  "unsubscribe.title": {
+    "message": "Hủy đăng ký nhận thư từ {sender}?"
+  },
+  "viewer.status.attachments": {
+    "message": "{count, plural, other {# tệp đính kèm}}"
+  },
+  "viewer.status.fitted": {
+    "message": "Thu nhỏ cho vừa ({percent}%)"
+  },
+  "viewer.status.html": {
+    "message": "HTML"
+  },
+  "viewer.status.pictures_blocked": {
+    "message": "Đã chặn ảnh từ xa"
+  },
+  "viewer.status.pictures_shown": {
+    "message": "Đang hiện ảnh từ xa"
+  },
+  "viewer.status.plain": {
+    "message": "Văn bản thuần"
+  },
+  "viewer.zoom.in": {
+    "message": "Phóng to"
+  },
+  "viewer.zoom.out": {
+    "message": "Thu nhỏ"
+  },
+  "viewer.zoom.reset": {
+    "message": "Về 100%"
+  },
+  "common.close": {
+    "message": "Đóng"
+  },
+  "common.more": {
+    "message": "Thêm thao tác"
+  },
+  "calendar.month.previous": {
+    "message": "Tháng trước"
+  },
+  "calendar.month.next": {
+    "message": "Tháng sau"
+  },
+  "settings.ai.key_paste": {
+    "message": "Dán khóa từ trang web của dịch vụ"
+  },
+  "settings.ai.model_choose": {
+    "message": "Chọn mô hình"
+  },
+  "settings.ai.model_find": {
+    "message": "Tìm mô hình"
+  },
+  "settings.ai.model_hint": {
+    "message": "Tên mô hình"
+  },
+  "settings.ai.other": {
+    "message": "Máy chủ khác…"
+  },
+  "settings.ai.service": {
+    "message": "Dịch vụ"
+  },
+  "settings.ai.models_failed": {
+    "message": "Dịch vụ không trả về danh sách mô hình: {reason}"
+  },
+  "ai.translate.asking": {
+    "message": "Đang dịch sang {to}…"
+  },
+  "ai.translate.done": {
+    "message": "Đã dịch: {from} → {to}"
+  },
+  "ai.translate.into": {
+    "message": "Bản dịch sang {to}"
+  },
+  "ai.translate.language": {
+    "message": "Dịch sang"
+  },
+  "ai.translate.original": {
+    "message": "Hiện bản gốc"
+  },
+  "ai.translate.check": {
+    "message": "Được dịch bởi {model}, có thể có sai sót; hãy kiểm tra những điểm quan trọng."
+  },
+  "ai.translate.nothing": {
+    "message": "Thư này không có văn bản để dịch."
+  },
+  "mail.group.this_week": {
+    "message": "Tuần này"
+  },
+  "mail.group.this_month": {
+    "message": "Tháng này"
+  },
+  "mail.group.last_month": {
+    "message": "Tháng trước"
+  },
+  "settings.ai.sent_open": {
+    "message": "{count, plural, =0 {Chưa gửi gì} other {Hiện # yêu cầu…}}"
+  },
+  "attachments.download": {
+    "message": "Tải về"
+  },
+  "attachments.print": {
+    "message": "In"
+  },
+  "ribbon.reading_pane.right": {
+    "message": "Hiện ở bên phải"
+  },
+  "ribbon.reading_pane.bottom": {
+    "message": "Hiện ở dưới"
+  },
+  "ribbon.reading_pane.off": {
+    "message": "Lấp đầy màn hình"
+  },
+  "ribbon.reading_pane.popout": {
+    "message": "Chỉ cửa sổ riêng"
+  },
+  "ribbon.density.roomy": {
+    "message": "Rộng rãi"
+  },
+  "ribbon.density.cozy": {
+    "message": "Thoải mái"
+  },
+  "ribbon.density.compact": {
+    "message": "Gọn"
+  },
+  "ribbon.view_settings": {
+    "message": "Cài đặt dạng xem"
+  },
+  "ribbon.conversations": {
+    "message": "Cuộc hội thoại"
+  },
+  "ribbon.message_preview": {
+    "message": "Xem trước thư"
+  },
+  "ribbon.ribbon": {
+    "message": "Dải băng"
+  },
+  "ribbon.folder_pane": {
+    "message": "Ngăn thư mục"
+  },
+  "ribbon.reading_pane": {
+    "message": "Ngăn đọc"
+  },
+  "ribbon.density": {
+    "message": "Mật độ"
+  },
+  "ribbon.settings": {
+    "message": "Cài đặt"
+  },
+  "ribbon.messages": {
+    "message": "Thư"
+  },
+  "ribbon.layout": {
+    "message": "Bố cục"
+  },
+  "mail.column.from": {
+    "message": "Từ"
+  },
+  "mail.column.subject": {
+    "message": "Chủ đề"
+  },
+  "mail.column.received": {
+    "message": "Đã nhận"
+  },
+  "reading.close": {
+    "message": "Đóng"
+  },
+  "reading.previous": {
+    "message": "Thư trước"
+  },
+  "reading.next": {
+    "message": "Thư tiếp theo"
+  },
+  "toolbar.block": {
+    "message": "Chặn"
+  },
+  "toolbar.meeting": {
+    "message": "Cuộc họp"
+  },
+  "toolbar.meeting.tip": {
+    "message": "Trả lời bằng cuộc họp: mời mọi người trong thư này"
+  },
+  "toolbar.categorize": {
+    "message": "Phân loại"
+  },
+  "toolbar.print": {
+    "message": "In"
+  },
+  "ribbon.print": {
+    "message": "In"
+  },
+  "calendar.span.days": {
+    "message": "{count} ngày"
+  },
+  "calendar.span.day_count": {
+    "message": "{count, plural, other {# ngày}}"
+  },
+  "ribbon.time_scale": {
+    "message": "Thang thời gian"
+  },
+  "ribbon.time_scale.minutes": {
+    "message": "{minutes} phút"
+  },
+  "ribbon.calendar_settings": {
+    "message": "Cài đặt lịch"
+  },
+  "settings.time_scale": {
+    "message": "Thang thời gian"
+  },
+  "settings.week_numbers": {
+    "message": "Hiện số tuần"
+  },
+  "contacts.favourites": {
+    "message": "Mục ưa thích"
+  },
+  "toolbar.email_contact": {
+    "message": "Email"
+  },
+  "toolbar.share_vcard": {
+    "message": "Chia sẻ dạng vCard"
+  },
+  "toolbar.favourite": {
+    "message": "Ưa thích"
+  },
+  "ribbon.name_order": {
+    "message": "Hiển thị tên"
+  },
+  "ribbon.name_order.first": {
+    "message": "Tên trước"
+  },
+  "ribbon.name_order.last": {
+    "message": "Họ trước"
+  }
+}

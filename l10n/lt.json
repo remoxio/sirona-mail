@@ -1,0 +1,3644 @@
+{
+  "about.close": {
+    "message": "Uždaryti"
+  },
+  "about.libraries": {
+    "message": "Bibliotekos"
+  },
+  "about.licence.lead": {
+    "message": "Nemokama programinė įranga pagal"
+  },
+  "about.made_with": {
+    "message": "Sukurta naudojant"
+  },
+  "about.part.async_imap": {
+    "message": "Ryšys su IMAP serveriais."
+  },
+  "about.part.blitz": {
+    "message": "Rodo HTML laiškus."
+  },
+  "about.part.calcard": {
+    "message": "Skaito ir rašo kalendorius ir kontaktų korteles."
+  },
+  "about.part.chrono": {
+    "message": "Datos ir laiko juostos."
+  },
+  "about.part.gpui": {
+    "message": "Piešia langus."
+  },
+  "about.part.gpui_kit": {
+    "message": "Mygtukai, sąrašai, meniu ir dialogo langai."
+  },
+  "about.part.hickory": {
+    "message": "Randa adreso pašto serverius."
+  },
+  "about.part.keyring": {
+    "message": "Saugo slaptažodžius sistemos raktinėje."
+  },
+  "about.part.lettre": {
+    "message": "Siunčia laiškus per SMTP."
+  },
+  "about.part.lucide": {
+    "message": "Piktogramos."
+  },
+  "about.part.mail_parser": {
+    "message": "Skaito ir rašo laiškus."
+  },
+  "about.part.reqwest": {
+    "message": "Ryšys su Microsoft Graph, Gmail ir žiniatinklio kalendoriais."
+  },
+  "about.part.roxmltree": {
+    "message": "Skaito CalDAV ir CardDAV atsakymus."
+  },
+  "about.part.rusqlite": {
+    "message": "Saugo laiškus skaityti neprisijungus."
+  },
+  "about.part.rustcrypto": {
+    "message": "Užrakina profilį pagrindiniu slaptažodžiu."
+  },
+  "about.part.rustls": {
+    "message": "Šifruoja kiekvieną ryšį."
+  },
+  "about.part.serde": {
+    "message": "Skaito ir rašo nustatymus."
+  },
+  "about.part.simple_icons": {
+    "message": "Apple logotipas paskyrų sąraše."
+  },
+  "about.part.spellbook": {
+    "message": "Tikrina rašybą naudodamas Hunspell žodynus."
+  },
+  "about.part.tokio": {
+    "message": "Vykdo tinklo darbus."
+  },
+  "about.part.vello": {
+    "message": "Piešia HTML laiškus ir išdėsto jų tekstą."
+  },
+  "about.part.zbus": {
+    "message": "Ryšys su Linux darbalaukiu."
+  },
+  "about.shipped": {
+    "message": "Pristatoma kartu"
+  },
+  "about.tagline": {
+    "message": "Paštas, kalendorius ir kontaktai jūsų paskyroms, jūsų darbalaukyje."
+  },
+  "about.title": {
+    "message": "Apie {name}"
+  },
+  "about.trademarks": {
+    "message": "Google ir Gmail yra Google LLC prekių ženklai. Microsoft ir Outlook yra Microsoft įmonių grupės prekių ženklai. Apple ir iCloud yra Apple Inc. prekių ženklai, registruoti JAV ir kitose šalyse. Yahoo, AOL ir Fastmail yra jų savininkų prekių ženklai. Jų pavadinimai ir logotipai tik parodo, kokiai paslaugai priklauso paskyra; Sirona Mail nėra su jais susijusi ir jie jos neremia."
+  },
+  "about.trademarks.title": {
+    "message": "Prekių ženklai"
+  },
+  "about.version": {
+    "message": "Versija {version}"
+  },
+  "account.add.title": {
+    "message": "Pridėti naują paskyrą"
+  },
+  "account.button.back": {
+    "message": "Atgal"
+  },
+  "account.button.cancel": {
+    "message": "Atšaukti"
+  },
+  "account.button.finish": {
+    "message": "Baigti"
+  },
+  "account.button.next": {
+    "message": "Toliau"
+  },
+  "account.button.save": {
+    "message": "Įrašyti"
+  },
+  "account.check.checking": {
+    "message": "Tikrinami serveriai…"
+  },
+  "account.check.failed": {
+    "message": "{reason} Pataisykite arba dar kartą įrašykite, kad liktų kaip yra."
+  },
+  "account.edit.title": {
+    "message": "Redaguoti paskyrą"
+  },
+  "account.field.address": {
+    "message": "El. pašto adresas"
+  },
+  "account.field.aliases": {
+    "message": "Kiti adresai"
+  },
+  "account.field.aliases.placeholder": {
+    "message": "Papildomi adresai, iš kurių siųsti, jei yra"
+  },
+  "account.field.apple": {
+    "message": "Apple paskyra"
+  },
+  "account.field.apple.placeholder": {
+    "message": "El. pašto adresas, kuriuo jungiatės prie Apple"
+  },
+  "account.field.caldav.placeholder": {
+    "message": "CalDAV serveris: https://…"
+  },
+  "account.field.carddav.placeholder": {
+    "message": "CardDAV serveris: https://…"
+  },
+  "account.field.client_id": {
+    "message": "Kliento ID"
+  },
+  "account.field.client_secret": {
+    "message": "Kliento paslaptis"
+  },
+  "account.field.colour": {
+    "message": "Spalva"
+  },
+  "account.field.ews": {
+    "message": "Exchange serveris"
+  },
+  "account.field.icon": {
+    "message": "Piktograma"
+  },
+  "account.field.imap": {
+    "message": "IMAP serveris"
+  },
+  "account.field.incoming": {
+    "message": "Paštas per"
+  },
+  "account.field.jmap": {
+    "message": "JMAP serveris"
+  },
+  "account.field.name": {
+    "message": "Paskyros pavadinimas"
+  },
+  "account.field.name.placeholder": {
+    "message": "Adreso domenas"
+  },
+  "account.field.password": {
+    "message": "Slaptažodis"
+  },
+  "account.field.password.new": {
+    "message": "Naujas slaptažodis"
+  },
+  "account.field.password.unchanged": {
+    "message": "Nekeisti"
+  },
+  "account.field.pop3": {
+    "message": "POP3 serveris"
+  },
+  "account.field.sender": {
+    "message": "Jūsų vardas"
+  },
+  "account.field.sender.placeholder": {
+    "message": "Jūsų vardas"
+  },
+  "account.field.signature": {
+    "message": "Parašas"
+  },
+  "account.field.smtp": {
+    "message": "SMTP serveris"
+  },
+  "account.field.username": {
+    "message": "Vartotojo vardas"
+  },
+  "account.field.username.placeholder": {
+    "message": "El. pašto adresas"
+  },
+  "account.finish.note": {
+    "message": "Spustelėjus „Baigti“ paskyra atidaroma. Pirmiausia įkeliami aplankai ir naujausi laiškai, tada kalendoriai ir kontaktai."
+  },
+  "account.finish.note.google": {
+    "message": "Spustelėjus „Baigti“ atidaroma naršyklė prisijungti prie Google, tada paskyra. Pirmiausia įkeliami aplankai ir naujausi laiškai, tada kalendoriai ir kontaktai."
+  },
+  "account.finish.note.microsoft": {
+    "message": "Spustelėjus „Baigti“ atidaroma naršyklė prisijungti prie Microsoft, tada paskyra. Pirmiausia įkeliami aplankai ir naujausi laiškai, tada kalendoriai ir kontaktai."
+  },
+  "account.hint.apple": {
+    "message": "Kalendoriams ir kontaktams, kai skiriasi nuo iCloud Mail adreso."
+  },
+  "account.hint.ews": {
+    "message": "Serverio adresas, pvz., mail.example.com; /EWS/Exchange.asmx pridedama automatiškai. Exchange ir grommunio teikia ir kalendorių bei kontaktus."
+  },
+  "account.hint.ews_username": {
+    "message": "Dažnai DOMAIN\name arba visas adresas; tuščia reiškia adresą."
+  },
+  "account.hint.google": {
+    "message": "Jūsų Google programos duomenys, kaip aprašyta README › Google sign-in. Prisijungiate naršyklėje."
+  },
+  "account.hint.jmap": {
+    "message": "Serverio adresas, pvz., api.fastmail.com; ten ieškoma seanso."
+  },
+  "account.hint.microsoft": {
+    "message": "Jūsų Microsoft Entra programos duomenys. Prisijungiate naršyklėje."
+  },
+  "account.hint.pop3": {
+    "message": "Tik „Gauta“, laiškai lieka serveryje; skaitymo žymos lieka šiame kompiuteryje."
+  },
+  "account.hint.token": {
+    "message": "Jei slaptažodis yra API atpažinimo ženklas, palikite tuščią."
+  },
+  "account.icon.address_first": {
+    "message": "Pirmiausia įveskite adresą; piktograma paimama iš jo domeno svetainės."
+  },
+  "account.icon.looking": {
+    "message": "Ieškoma {domain} piktogramos…"
+  },
+  "account.icon.none": {
+    "message": "{domain} neturi piktogramos, kurią ši programa galėtų naudoti."
+  },
+  "account.icon.not_picture": {
+    "message": "Šiame faile nėra paveikslėlio, kurį ši programa galėtų perskaityti."
+  },
+  "account.icon.photo": {
+    "message": "Paskyros nuotrauka"
+  },
+  "account.icon.photo.looking": {
+    "message": "Gaunama paskyros nuotrauka…"
+  },
+  "account.icon.photo.none": {
+    "message": "Nuotrauka negauta. Iki šios versijos prisijungusi Google paskyra turi prisijungti iš naujo, kad tai leistų."
+  },
+  "account.icon.photo.tooltip": {
+    "message": "Paskyros, kuria prisijungiate, nuotrauka"
+  },
+  "account.icon.picture": {
+    "message": "Paveikslėlis…"
+  },
+  "account.icon.site": {
+    "message": "Svetainės piktograma"
+  },
+  "account.icon.site.tooltip": {
+    "message": "Adreso domeno svetainės piktograma"
+  },
+  "account.icon.use": {
+    "message": "Naudoti"
+  },
+  "account.lookup.exchange": {
+    "message": "{domain} naudoja Exchange ({source}): adresas ir prisijungimo vardas jau įrašyti."
+  },
+  "account.lookup.found": {
+    "message": "Rasta šaltinyje: {source}. Patikrinkite, tada spustelėkite „Toliau“."
+  },
+  "account.lookup.google": {
+    "message": "{domain} paštas yra Google ({source}), todėl prisijungiama su Google."
+  },
+  "account.lookup.looking": {
+    "message": "Ieškoma {domain} serverių…"
+  },
+  "account.lookup.microsoft": {
+    "message": "{domain} paštas yra Microsoft ({source}), todėl prisijungiama su Microsoft."
+  },
+  "account.lookup.none": {
+    "message": "Domenui {domain} nustatymų nerasta. Įveskite jo serverius."
+  },
+  "account.manager.about": {
+    "message": "Įjunkite arba išjunkite kiekvienos paskyros modulius. Skirtukų juostoje paskyros rodomos šia tvarka."
+  },
+  "account.manager.add": {
+    "message": "Pridėti paskyrą…"
+  },
+  "account.manager.add_shared": {
+    "message": "Pridėti bendrai naudojamą pašto dėžutę…"
+  },
+  "account.manager.auto_reply": {
+    "message": "Automatiniai atsakymai…"
+  },
+  "account.manager.close": {
+    "message": "Uždaryti"
+  },
+  "account.manager.column.account": {
+    "message": "Paskyra"
+  },
+  "account.manager.column.status": {
+    "message": "Būsena"
+  },
+  "account.manager.edit": {
+    "message": "Redaguoti…"
+  },
+  "account.manager.move_down": {
+    "message": "Perkelti žemyn"
+  },
+  "account.manager.move_up": {
+    "message": "Perkelti aukštyn"
+  },
+  "account.manager.receive": {
+    "message": "Iš kito įrenginio…"
+  },
+  "account.manager.remove": {
+    "message": "Šalinti…"
+  },
+  "account.manager.rules": {
+    "message": "Taisyklės…"
+  },
+  "account.manager.samples": {
+    "message": "Kol nepridėsite savų, rodomos pavyzdinės paskyros."
+  },
+  "account.manager.share": {
+    "message": "Bendrinti…"
+  },
+  "account.manager.title": {
+    "message": "Paskyros"
+  },
+  "account.password.aol": {
+    "message": "Programos slaptažodis: AOL „Account security“ › „Generate app password“."
+  },
+  "account.password.fastmail": {
+    "message": "Programos slaptažodis: Fastmail „Settings“ › „Privacy & Security“ › „App passwords“."
+  },
+  "account.password.icloud": {
+    "message": "Konkrečiai programai skirtas slaptažodis: account.apple.com › „Sign-In and Security“."
+  },
+  "account.password.yahoo": {
+    "message": "Programos slaptažodis: Yahoo „Account security“ › „Generate app password“."
+  },
+  "account.problem.address": {
+    "message": "Įveskite paskyros el. pašto adresą."
+  },
+  "account.problem.aliases": {
+    "message": "Kiti adresai: {reason}"
+  },
+  "account.problem.caldav": {
+    "message": "Įveskite kalendoriaus serverio adresą arba palikite kalendorių išjungtą."
+  },
+  "account.problem.carddav": {
+    "message": "Įveskite kontaktų serverio adresą arba palikite kontaktus išjungtus."
+  },
+  "account.problem.ews_server": {
+    "message": "Įveskite Exchange serverio adresą."
+  },
+  "account.problem.google_app": {
+    "message": "Prisijungimui su Google reikia jūsų programos kliento ID ir paslapties (README › Google sign-in)."
+  },
+  "account.problem.imap_server": {
+    "message": "Įveskite IMAP serverį."
+  },
+  "account.problem.jmap_server": {
+    "message": "Įveskite JMAP seanso adresą."
+  },
+  "account.problem.locked": {
+    "message": "Įrašyti prisijungimai užrakinti. Pirmiausia atrakinkite juos skiltyje Nustatymai › Profilis."
+  },
+  "account.problem.microsoft_app": {
+    "message": "Prisijungimui su Microsoft reikia jūsų programos kliento ID."
+  },
+  "account.problem.no_service": {
+    "message": "Įjunkite bent vieną iš jų."
+  },
+  "account.problem.password": {
+    "message": "Įveskite slaptažodį."
+  },
+  "account.problem.password_not_saved": {
+    "message": "Slaptažodžio nepavyko įrašyti profilyje."
+  },
+  "account.problem.pop3_server": {
+    "message": "Įveskite POP3 serverį."
+  },
+  "account.problem.port": {
+    "message": "{text} nėra prievado numeris."
+  },
+  "account.problem.sending_remove": {
+    "message": "Siunčiamas laiškas. Pašalinkite paskyrą, kai jis bus išsiųstas."
+  },
+  "account.problem.sending_save": {
+    "message": "Siunčiamas laiškas. Įrašykite dar kartą, kai jis bus išsiųstas."
+  },
+  "account.problem.window_closed": {
+    "message": "Pagrindinis langas uždarytas."
+  },
+  "account.provider.fastmail.about": {
+    "message": "Fastmail paštas, kalendoriai ir kontaktai"
+  },
+  "account.provider.google.about": {
+    "message": "Gmail arba Google Workspace"
+  },
+  "account.provider.icloud.about": {
+    "message": "iCloud Mail, Calendar ir Contacts"
+  },
+  "account.provider.microsoft.about": {
+    "message": "Outlook.com, Microsoft 365 (darbo arba mokyklos)"
+  },
+  "account.provider.other": {
+    "message": "Kita el. pašto paskyra"
+  },
+  "account.provider.other.about": {
+    "message": "Bet kuris teikėjas; jo serveriai surandami"
+  },
+  "account.provider.yahoo.about": {
+    "message": "Yahoo Mail ir Calendar"
+  },
+  "account.remove.confirm": {
+    "message": "Šalinti"
+  },
+  "account.remove.text": {
+    "message": "{address} pašalinama iš Sirona Mail kartu su įrašytu prisijungimu ir šiame kompiuteryje saugomais laiškais, kalendoriais bei kontaktais. Serveryje jie lieka."
+  },
+  "account.remove.title": {
+    "message": "Pašalinti {name}?"
+  },
+  "account.service.calendar.about": {
+    "message": "Jos kalendorių įvykiai, modulyje „Kalendorius“."
+  },
+  "account.service.contacts.about": {
+    "message": "Jos adresų knygos, modulyje „Kontaktai“."
+  },
+  "account.service.mail.about": {
+    "message": "Jos aplankai ir laiškai, modulyje „Paštas“."
+  },
+  "account.service.no_server": {
+    "message": "Jam nenustatytas serveris. Pridėkite jį per „Redaguoti…“."
+  },
+  "account.service.not_offered": {
+    "message": "Šis teikėjas to kitoms programoms nesiūlo."
+  },
+  "account.service.notes.about": {
+    "message": "Jos pastabos, modulyje „Pastabos“ (Exchange ir grommunio)."
+  },
+  "account.service.tasks.about": {
+    "message": "Jos užduočių sąrašai, modulyje „Užduotys“."
+  },
+  "account.service.unoffered": {
+    "message": "Serveris to šiai paskyrai nesiūlo, todėl funkcija išjungta. Redaguokite ir įrašykite paskyrą, kad būtų paklausta iš naujo."
+  },
+  "account.status.connected": {
+    "message": "Prisijungta"
+  },
+  "account.status.connecting": {
+    "message": "Jungiamasi…"
+  },
+  "account.status.failed": {
+    "message": "Nepavyko"
+  },
+  "account.status.not_opened": {
+    "message": "Dar neatidaryta"
+  },
+  "account.status.off": {
+    "message": "Išjungta"
+  },
+  "account.status.sign_in": {
+    "message": "Reikia prisijungti"
+  },
+  "account.status.signing_in": {
+    "message": "Prisijungiama…"
+  },
+  "account.step.connect.about": {
+    "message": "Prisijunkite ir nurodykite, kur yra paštas."
+  },
+  "account.step.connect.title": {
+    "message": "Prisijungti"
+  },
+  "account.step.finish.about": {
+    "message": "Pavadinkite paskyrą ir pasirinkite, kaip ji rodoma."
+  },
+  "account.step.finish.title": {
+    "message": "Baigimas"
+  },
+  "account.step.provider.about": {
+    "message": "Norėdami tęsti, pasirinkite el. pašto teikėją."
+  },
+  "account.step.provider.title": {
+    "message": "Teikėjas"
+  },
+  "account.step.services.about": {
+    "message": "Pasirinkite, ką suteikia paskyra."
+  },
+  "account.step.services.title": {
+    "message": "Paslaugos"
+  },
+  "ai.asking": {
+    "message": "Klausiama {model}…"
+  },
+  "ai.copy": {
+    "message": "Kopijuoti"
+  },
+  "ai.failed": {
+    "message": "Modelio serveris atsakė: {reason}"
+  },
+  "ai.held.encrypted": {
+    "message": "Šifruoti laiškai niekada nesiunčiami modeliui."
+  },
+  "ai.held.junk": {
+    "message": "Šlamšto aplanko laiškai niekada nesiunčiami modeliui."
+  },
+  "ai.held.secret": {
+    "message": "Prisijungimo kodai ir slaptažodžio atkūrimo laiškai niekada nesiunčiami modeliui."
+  },
+  "ai.not_allowed": {
+    "message": "Paprastas http:// leidžiamas tik šiame kompiuteryje veikiančiam serveriui."
+  },
+  "ai.review.more": {
+    "message": "{count, plural, one {Dar # simbolis, nurodytas skiltyje Nustatymai › DI po siuntimo} few {Dar # simboliai, nurodyti skiltyje Nustatymai › DI po siuntimo} many {Dar # simbolio, nurodyto skiltyje Nustatymai › DI po siuntimo} other {Dar # simbolių, nurodytų skiltyje Nustatymai › DI po siuntimo}}"
+  },
+  "ai.review.send": {
+    "message": "Siųsti"
+  },
+  "ai.review.server": {
+    "message": "Serveris: {server}"
+  },
+  "ai.review.stop": {
+    "message": "Daugiau neklausti"
+  },
+  "ai.review.title": {
+    "message": "Siųsti tai modeliui {model}?"
+  },
+  "ai.summary": {
+    "message": "Santrauka"
+  },
+  "app.no_tabs": {
+    "message": "Nė vienos paskyros moduliai neįjungti. Įjunkite juos lange „Paskyros“, krumpliaračio meniu."
+  },
+  "app.password.placeholder": {
+    "message": "Slaptažodis"
+  },
+  "app.quit": {
+    "message": "Išeiti"
+  },
+  "app.samples.banner": {
+    "message": "Pavyzdinės paskyros. Savą pridėkite iš paskyrų sąrašo juostos viršuje."
+  },
+  "app.samples.failed": {
+    "message": "Pavyzdinės paskyros: {reason}"
+  },
+  "app.search.calendar": {
+    "message": "Ieškoti kalendoriuje"
+  },
+  "app.search.contacts": {
+    "message": "Ieškoti kontaktų"
+  },
+  "app.search.mail": {
+    "message": "Ieškoti pašte"
+  },
+  "app.search.notes": {
+    "message": "Ieškoti pastabose"
+  },
+  "app.search.tasks": {
+    "message": "Ieškoti užduočių"
+  },
+  "app.signins_reset": {
+    "message": "Įrašytų prisijungimų šiame kompiuteryje atidaryti nepavyko. Prisijunkite prie paskyrų iš naujo. Kad taip nenutiktų kitąkart, skiltyje Nustatymai › Profilis nustatykite pagrindinį slaptažodį."
+  },
+  "app.task.add.placeholder": {
+    "message": "Pridėti užduotį"
+  },
+  "app.unoffered.notes": {
+    "message": "{account} neturi pastabų, kurias Sirona Mail galėtų pasiekti, todėl jos modulis „Pastabos“ išjungtas."
+  },
+  "app.unoffered.tasks": {
+    "message": "{account} neturi užduočių, kurias Sirona Mail galėtų pasiekti, todėl jos modulis „Užduotys“ išjungtas."
+  },
+  "app.update.available": {
+    "message": "Išleista {name} {version}."
+  },
+  "app.update.bad_checksum": {
+    "message": "Atsisiuntimas neatitinka kontrolinės sumos, todėl nebuvo įdiegtas."
+  },
+  "app.update.failed": {
+    "message": "Naujinimas neįdiegtas: {reason}"
+  },
+  "app.update.install": {
+    "message": "Įdiegti"
+  },
+  "app.update.installed": {
+    "message": "Naujoji {name} įdiegta. Paleiskite iš naujo, kad ją naudotumėte."
+  },
+  "app.update.installing": {
+    "message": "Atsisiunčiama versija {version}…"
+  },
+  "app.update.no_checksum": {
+    "message": "Leidime nėra šio kompiuterio programos kontrolinės sumos, todėl ji neįdiegta."
+  },
+  "app.update.no_file": {
+    "message": "Šiame leidime nėra programos šiam kompiuteriui; atsisiųskite ją iš leidimo puslapio."
+  },
+  "app.update.not_writable": {
+    "message": "Į {folder} negalima rašyti; jei programą įdiegė sistema, atnaujinkite ją sistemos paketų tvarkytuve."
+  },
+  "app.update.restart": {
+    "message": "Paleisti iš naujo"
+  },
+  "app.update.whats_new": {
+    "message": "Kas naujo"
+  },
+  "app.view.calendar": {
+    "message": "Kalendorius"
+  },
+  "app.view.contacts": {
+    "message": "Kontaktai"
+  },
+  "app.view.mail": {
+    "message": "Paštas"
+  },
+  "app.view.notes": {
+    "message": "Pastabos"
+  },
+  "app.view.tasks": {
+    "message": "Užduotys"
+  },
+  "attachments.message_file": {
+    "message": "laiškas"
+  },
+  "attachments.open_as": {
+    "message": "Atidaryti naudojant…"
+  },
+  "attachments.open_external": {
+    "message": "Atidaryti numatytąja programa"
+  },
+  "attachments.open_preview": {
+    "message": "Peržiūra"
+  },
+  "attachments.open_tab": {
+    "message": "Atidaryti naujame skirtuke"
+  },
+  "attachments.preview.close": {
+    "message": "Uždaryti"
+  },
+  "attachments.preview.open": {
+    "message": "Atidaryti kitoje programoje"
+  },
+  "attachments.save": {
+    "message": "Įrašyti…"
+  },
+  "attachments.save_all": {
+    "message": "Įrašyti visus…"
+  },
+  "attachments.save_dialog_failed": {
+    "message": "Nepavyko atidaryti įrašymo dialogo lango: {reason}"
+  },
+  "attachments.save_failed": {
+    "message": "Nepavyko įrašyti {file}: {reason}"
+  },
+  "attachments.save_here": {
+    "message": "Įrašyti čia"
+  },
+  "attachments.source_file": {
+    "message": "laiško šaltinis"
+  },
+  "attachments.winmail_unreadable": {
+    "message": "Šio winmail.dat failo nepavyko perskaityti."
+  },
+  "auto_reply.cancel": {
+    "message": "Atšaukti"
+  },
+  "auto_reply.contacts_only": {
+    "message": "Atsakyti tik žmonėms iš mano kontaktų"
+  },
+  "auto_reply.exchange.address": {
+    "message": "Automatiniams atsakymams paskyros prisijungimo vardas turi būti jos el. pašto adresas."
+  },
+  "auto_reply.first_day": {
+    "message": "Pirma diena"
+  },
+  "auto_reply.first_day.none": {
+    "message": "Nuo dabar"
+  },
+  "auto_reply.last_before_first": {
+    "message": "Paskutinė diena yra ankstesnė už pirmą."
+  },
+  "auto_reply.last_day": {
+    "message": "Paskutinė diena"
+  },
+  "auto_reply.last_day.none": {
+    "message": "Kol išjungsite"
+  },
+  "auto_reply.main_closed": {
+    "message": "Pagrindinis langas uždarytas."
+  },
+  "auto_reply.message": {
+    "message": "Laiškas"
+  },
+  "auto_reply.no_text": {
+    "message": "Parašykite siunčiamą atsakymą."
+  },
+  "auto_reply.on": {
+    "message": "Siųsti automatinius atsakymus"
+  },
+  "auto_reply.read_failed": {
+    "message": "Nepavyko perskaityti nustatymų: {reason}"
+  },
+  "auto_reply.reading": {
+    "message": "Skaitomi nustatymai…"
+  },
+  "auto_reply.save": {
+    "message": "Įrašyti"
+  },
+  "auto_reply.save_failed": {
+    "message": "Neįrašyta: {reason}"
+  },
+  "auto_reply.saving": {
+    "message": "Įrašoma…"
+  },
+  "auto_reply.subject": {
+    "message": "Tema"
+  },
+  "auto_reply.title": {
+    "message": "Automatiniai atsakymai"
+  },
+  "calendar.agenda.empty": {
+    "message": "Nieko nesuplanuota"
+  },
+  "calendar.agenda.today": {
+    "message": "Šiandien, {day}"
+  },
+  "calendar.all_day": {
+    "message": "Visa diena"
+  },
+  "calendar.birthday": {
+    "message": "{name} gimtadienis"
+  },
+  "calendar.birthday.age": {
+    "message": "{name} gimtadienis ({age})"
+  },
+  "calendar.birthdays": {
+    "message": "Gimtadieniai"
+  },
+  "calendar.card.accepted": {
+    "message": "Priėmė"
+  },
+  "calendar.card.declined": {
+    "message": "Atmetė"
+  },
+  "calendar.card.delete": {
+    "message": "Ištrinti"
+  },
+  "calendar.card.edit": {
+    "message": "Redaguoti"
+  },
+  "calendar.card.join": {
+    "message": "Prisijungti"
+  },
+  "calendar.card.more_people": {
+    "message": "{count, plural, one {ir dar #} few {ir dar #} many {ir dar #} other {ir dar #}}"
+  },
+  "calendar.card.no_reply": {
+    "message": "Neatsakė"
+  },
+  "calendar.card.organizer": {
+    "message": "Organizatorius"
+  },
+  "calendar.card.tentative": {
+    "message": "Preliminariai"
+  },
+  "calendar.changed_elsewhere": {
+    "message": "jis tuo tarpu buvo pakeistas arba ištrintas kitur. Kalendorius dabar rodo dabartinę būseną."
+  },
+  "calendar.country.australia": {
+    "message": "Australija"
+  },
+  "calendar.country.austria": {
+    "message": "Austrija"
+  },
+  "calendar.country.brazil": {
+    "message": "Brazilija"
+  },
+  "calendar.country.bulgaria": {
+    "message": "Bulgarija"
+  },
+  "calendar.country.canada": {
+    "message": "Kanada"
+  },
+  "calendar.country.china": {
+    "message": "Kinija"
+  },
+  "calendar.country.croatia": {
+    "message": "Kroatija"
+  },
+  "calendar.country.czechia": {
+    "message": "Čekija"
+  },
+  "calendar.country.denmark": {
+    "message": "Danija"
+  },
+  "calendar.country.finland": {
+    "message": "Suomija"
+  },
+  "calendar.country.france": {
+    "message": "Prancūzija"
+  },
+  "calendar.country.germany": {
+    "message": "Vokietija"
+  },
+  "calendar.country.greece": {
+    "message": "Graikija"
+  },
+  "calendar.country.hungary": {
+    "message": "Vengrija"
+  },
+  "calendar.country.india": {
+    "message": "Indija"
+  },
+  "calendar.country.ireland": {
+    "message": "Airija"
+  },
+  "calendar.country.italy": {
+    "message": "Italija"
+  },
+  "calendar.country.japan": {
+    "message": "Japonija"
+  },
+  "calendar.country.latvia": {
+    "message": "Latvija"
+  },
+  "calendar.country.lithuania": {
+    "message": "Lietuva"
+  },
+  "calendar.country.mexico": {
+    "message": "Meksika"
+  },
+  "calendar.country.netherlands": {
+    "message": "Nyderlandai"
+  },
+  "calendar.country.new_zealand": {
+    "message": "Naujoji Zelandija"
+  },
+  "calendar.country.norway": {
+    "message": "Norvegija"
+  },
+  "calendar.country.poland": {
+    "message": "Lenkija"
+  },
+  "calendar.country.portugal": {
+    "message": "Portugalija"
+  },
+  "calendar.country.romania": {
+    "message": "Rumunija"
+  },
+  "calendar.country.russia": {
+    "message": "Rusija"
+  },
+  "calendar.country.slovakia": {
+    "message": "Slovakija"
+  },
+  "calendar.country.slovenia": {
+    "message": "Slovėnija"
+  },
+  "calendar.country.spain": {
+    "message": "Ispanija"
+  },
+  "calendar.country.sweden": {
+    "message": "Švedija"
+  },
+  "calendar.country.switzerland": {
+    "message": "Šveicarija"
+  },
+  "calendar.country.turkey": {
+    "message": "Turkija"
+  },
+  "calendar.country.ukraine": {
+    "message": "Ukraina"
+  },
+  "calendar.country.united_kingdom": {
+    "message": "Jungtinė Karalystė"
+  },
+  "calendar.country.united_states": {
+    "message": "Jungtinės Valstijos"
+  },
+  "calendar.date.agenda": {
+    "message": "%A, %B %-d d."
+  },
+  "calendar.date.month": {
+    "message": "%B"
+  },
+  "calendar.date.short": {
+    "message": "%a, %b %-d d."
+  },
+  "calendar.date.short_time": {
+    "message": "%a, %b %-d d., %H:%M"
+  },
+  "calendar.date.short_year": {
+    "message": "%Y %b %-d d., %a"
+  },
+  "calendar.date.weekday": {
+    "message": "%a"
+  },
+  "calendar.delete.button": {
+    "message": "Ištrinti"
+  },
+  "calendar.delete.text": {
+    "message": "Kalendorius ir visi jo įvykiai ištrinami serveryje."
+  },
+  "calendar.delete.title": {
+    "message": "Ištrinti {name}?"
+  },
+  "calendar.dialog.cancel": {
+    "message": "Atšaukti"
+  },
+  "calendar.dialog.checking": {
+    "message": "Tikrinama nuoroda…"
+  },
+  "calendar.dialog.colour": {
+    "message": "Spalva"
+  },
+  "calendar.dialog.country": {
+    "message": "Šalis"
+  },
+  "calendar.dialog.edit": {
+    "message": "Redaguoti kalendorių"
+  },
+  "calendar.dialog.holidays": {
+    "message": "Pridėti šventes"
+  },
+  "calendar.dialog.link": {
+    "message": "Nuoroda"
+  },
+  "calendar.dialog.link_placeholder": {
+    "message": "https://… arba webcal://…"
+  },
+  "calendar.dialog.name": {
+    "message": "Pavadinimas"
+  },
+  "calendar.dialog.name_or_own": {
+    "message": "Pavadinimas (jei tuščia – kalendoriaus)"
+  },
+  "calendar.dialog.new": {
+    "message": "Naujas kalendorius"
+  },
+  "calendar.dialog.no_link": {
+    "message": "Įklijuokite kalendoriaus nuorodą."
+  },
+  "calendar.dialog.no_name": {
+    "message": "Įveskite pavadinimą."
+  },
+  "calendar.dialog.not_a_calendar": {
+    "message": "Nuoroda nepateikė kalendoriaus: {reason}"
+  },
+  "calendar.dialog.save": {
+    "message": "Įrašyti"
+  },
+  "calendar.dialog.subscribe": {
+    "message": "Prenumeruoti kalendorių"
+  },
+  "calendar.dialog.subscribe_button": {
+    "message": "Prenumeruoti"
+  },
+  "calendar.holidays.name": {
+    "message": "Šventės šalyje: {country}"
+  },
+  "calendar.import.button": {
+    "message": "Importuoti"
+  },
+  "calendar.list.add": {
+    "message": "Pridėti kalendorių"
+  },
+  "calendar.list.delete": {
+    "message": "Ištrinti…"
+  },
+  "calendar.list.edit": {
+    "message": "Redaguoti…"
+  },
+  "calendar.list.empty": {
+    "message": "Šiai paskyrai kalendorių nėra."
+  },
+  "calendar.list.export": {
+    "message": "Eksportuoti…"
+  },
+  "calendar.list.heading": {
+    "message": "MANO KALENDORIAI"
+  },
+  "calendar.list.holidays": {
+    "message": "Pridėti šventes…"
+  },
+  "calendar.list.import": {
+    "message": "Importuoti įvykius…"
+  },
+  "calendar.list.new": {
+    "message": "Naujas kalendorius…"
+  },
+  "calendar.list.subscribe": {
+    "message": "Prenumeruoti kalendorių…"
+  },
+  "calendar.list.unsubscribe": {
+    "message": "Atsisakyti prenumeratos…"
+  },
+  "calendar.loading": {
+    "message": "Įkeliama…"
+  },
+  "calendar.mini.weekdays": {
+    "message": "Pr An Tr Kt Pn Št Sk"
+  },
+  "calendar.month.more": {
+    "message": "Dar {count}"
+  },
+  "calendar.search.none": {
+    "message": "Atitinkančių įvykių nėra"
+  },
+  "calendar.span.agenda": {
+    "message": "Darbotvarkė"
+  },
+  "calendar.span.day": {
+    "message": "Diena"
+  },
+  "calendar.span.month": {
+    "message": "Mėnuo"
+  },
+  "calendar.span.week": {
+    "message": "Savaitė"
+  },
+  "calendar.span.work_week": {
+    "message": "Darbo savaitė"
+  },
+  "calendar.span.year": {
+    "message": "Metai"
+  },
+  "calendar.subscribe.sample_account": {
+    "message": "Pavyzdinėse paskyrose prenumeratos nesaugomos. Pirmiausia pridėkite savo paskyrą."
+  },
+  "calendar.subscribed": {
+    "message": "Prenumeruojamas"
+  },
+  "calendar.unsubscribe.button": {
+    "message": "Atsisakyti prenumeratos"
+  },
+  "calendar.unsubscribe.text": {
+    "message": "Jo įvykiai pašalinami iš šios paskyros kalendoriaus. Šaltinyje niekas nesikeičia."
+  },
+  "calendar.unsubscribe.title": {
+    "message": "Atsisakyti {name} prenumeratos?"
+  },
+  "calendar.week_number": {
+    "message": "{week} sav."
+  },
+  "calendar.when.all_day": {
+    "message": "{day} · Visa diena"
+  },
+  "calendar.when.all_days": {
+    "message": "{first} – {last} · Visa diena"
+  },
+  "calendar.when.range": {
+    "message": "{from} – {to}"
+  },
+  "calendar.when.times": {
+    "message": "{day} · {from} – {to}"
+  },
+  "command.ahead": {
+    "message": "Pirmyn"
+  },
+  "command.back": {
+    "message": "Atgal"
+  },
+  "command.close_tab": {
+    "message": "Uždaryti skirtuką"
+  },
+  "command.collapse_ribbon": {
+    "message": "Sutraukti juostelę"
+  },
+  "command.delete_folder": {
+    "message": "Ištrinti aplanką…"
+  },
+  "command.empty_folder": {
+    "message": "Ištuštinti aplanką…"
+  },
+  "command.find": {
+    "message": "Rasti"
+  },
+  "command.import_mail": {
+    "message": "Importuoti laiškus…"
+  },
+  "command.mark_all_read": {
+    "message": "Žymėti visus kaip skaitytus"
+  },
+  "command.new_contact": {
+    "message": "Naujas kontaktas"
+  },
+  "command.new_event": {
+    "message": "Naujas įvykis"
+  },
+  "command.new_folder": {
+    "message": "Naujas aplankas…"
+  },
+  "command.new_mail": {
+    "message": "Naujas laiškas"
+  },
+  "command.new_note": {
+    "message": "Nauja pastaba"
+  },
+  "command.new_task": {
+    "message": "Nauja užduotis"
+  },
+  "command.next_mail": {
+    "message": "Kitas laiškas"
+  },
+  "command.next_tab": {
+    "message": "Kitas skirtukas"
+  },
+  "command.previous_mail": {
+    "message": "Ankstesnis laiškas"
+  },
+  "command.previous_tab": {
+    "message": "Ankstesnis skirtukas"
+  },
+  "command.quit": {
+    "message": "Išeiti"
+  },
+  "command.rename_folder": {
+    "message": "Pervardyti aplanką…"
+  },
+  "command.select_all": {
+    "message": "Pažymėti visus laiškus"
+  },
+  "command.send_receive": {
+    "message": "Tikrinti, ar yra naujų laiškų"
+  },
+  "command.settings": {
+    "message": "Nustatymai…"
+  },
+  "command.side_pane": {
+    "message": "Šoninė sritis"
+  },
+  "command.summarize": {
+    "message": "Apibendrinti"
+  },
+  "command.translate": {
+    "message": "Versti"
+  },
+  "command.zoom_reset": {
+    "message": "Tikrasis dydis"
+  },
+  "composer.account_gone": {
+    "message": "{address} pašalintas iš paskyrų, todėl siųsti negali."
+  },
+  "composer.ai": {
+    "message": "DI"
+  },
+  "composer.ai.ask": {
+    "message": "Klausti"
+  },
+  "composer.ai.asking": {
+    "message": "Klausiama…"
+  },
+  "composer.ai.discard": {
+    "message": "Atmesti"
+  },
+  "composer.ai.keep": {
+    "message": "Įterpti"
+  },
+  "composer.ai.placeholder": {
+    "message": "Ką jame parašyti? Pažymėjus tekstą – kaip jį pakeisti"
+  },
+  "composer.ai.tooltip": {
+    "message": "Rašyti iš užrašų arba perrašyti pažymėtą tekstą"
+  },
+  "composer.attach": {
+    "message": "Pridėti failą"
+  },
+  "composer.attach.chooser_failed": {
+    "message": "Nepavyko atidaryti failo parinkiklio: {reason}"
+  },
+  "composer.attach.failed": {
+    "message": "Nepavyko pridėti „{name}“: {reason}"
+  },
+  "composer.attach.folder": {
+    "message": "„{name}“ yra aplankas; pridėti galima tik failus."
+  },
+  "composer.attach.prompt": {
+    "message": "Pridėti"
+  },
+  "composer.attachment.remove": {
+    "message": "Šalinti"
+  },
+  "composer.bad_address": {
+    "message": "{field}: „{wrong}“ nėra el. pašto adresas."
+  },
+  "composer.cannot_save": {
+    "message": "Juodraščio įrašyti negalima, nes nebėra jo paskyros arba pagrindinio lango. Nukopijuokite tekstą arba atmeskite."
+  },
+  "composer.check.no_subject": {
+    "message": "Nėra temos."
+  },
+  "composer.check.promised_file": {
+    "message": "Laiške rašoma „{word}“, bet niekas nepridėta."
+  },
+  "composer.check.send_anyway": {
+    "message": "Vis tiek siųsti?"
+  },
+  "composer.check.send_untitled": {
+    "message": "Siųsti be temos?"
+  },
+  "composer.discard": {
+    "message": "Atmesti"
+  },
+  "composer.discard.text": {
+    "message": "Laiškas neišsiunčiamas, o jo juodraštis ištrinamas."
+  },
+  "composer.discard.title": {
+    "message": "Atmesti šį laišką?"
+  },
+  "composer.draft_failed": {
+    "message": "Juodraštis neįrašytas: {reason}"
+  },
+  "composer.field.bcc": {
+    "message": "Nematoma kopija"
+  },
+  "composer.field.cc": {
+    "message": "Kopija"
+  },
+  "composer.field.from": {
+    "message": "Nuo"
+  },
+  "composer.field.subject": {
+    "message": "Tema"
+  },
+  "composer.field.to": {
+    "message": "Kam"
+  },
+  "composer.format.bold": {
+    "message": "Paryškintasis"
+  },
+  "composer.format.bullets": {
+    "message": "Ženklelių sąrašas"
+  },
+  "composer.format.clear": {
+    "message": "Valyti formatavimą"
+  },
+  "composer.format.color": {
+    "message": "Teksto spalva"
+  },
+  "composer.format.color.none": {
+    "message": "Nėra"
+  },
+  "composer.format.highlight": {
+    "message": "Paryškinimas"
+  },
+  "composer.format.italic": {
+    "message": "Kursyvas"
+  },
+  "composer.format.link": {
+    "message": "Nuoroda"
+  },
+  "composer.format.link.address": {
+    "message": "Susieti su"
+  },
+  "composer.format.link.apply": {
+    "message": "Taikyti"
+  },
+  "composer.format.link.remove": {
+    "message": "Šalinti nuorodą"
+  },
+  "composer.format.numbers": {
+    "message": "Sunumeruotas sąrašas"
+  },
+  "composer.format.picture": {
+    "message": "Įterpti paveikslėlį"
+  },
+  "composer.format.font": {
+    "message": "Šriftas"
+  },
+  "composer.format.font.reader": {
+    "message": "Numatytasis šriftas"
+  },
+  "composer.format.size": {
+    "message": "Šrifto dydis"
+  },
+  "composer.format.size.reader": {
+    "message": "Numatytieji"
+  },
+  "composer.format.pasted": {
+    "message": "Įklijuotas paveikslėlis"
+  },
+  "composer.format.picture.not_image": {
+    "message": "{name} nėra paveikslėlis; pridėkite jį kaip priedą."
+  },
+  "composer.format.strike": {
+    "message": "Perbraukimas"
+  },
+  "composer.format.underline": {
+    "message": "Pabraukimas"
+  },
+  "composer.later": {
+    "message": "Siųsti vėliau"
+  },
+  "composer.later.pick": {
+    "message": "Pasirinkti datą ir laiką…"
+  },
+  "composer.later.title": {
+    "message": "Siųsti"
+  },
+  "composer.main_closed": {
+    "message": "Pagrindinis langas uždarytas, todėl laiško išsiųsti negalima."
+  },
+  "composer.message_not_sent": {
+    "message": "Laiškas neišsiųstas: {reason}"
+  },
+  "composer.new": {
+    "message": "Naujas laiškas"
+  },
+  "composer.no_recipient": {
+    "message": "Pridėkite bent vieną gavėją."
+  },
+  "composer.no_sender": {
+    "message": "Nė viena paskyra čia nesiunčia pašto. Įjunkite vienai iš jų modulį „Paštas“ lange „Paskyros“."
+  },
+  "composer.not_sent": {
+    "message": "Neišsiųsta: {reason}"
+  },
+  "composer.open_failed": {
+    "message": "Nepavyko atidaryti naujo laiško lango: {reason}"
+  },
+  "composer.receipt": {
+    "message": "Skaitymo pažyma"
+  },
+  "composer.receipt.tooltip": {
+    "message": "Prašyti pranešti, kai laiškas perskaitytas; daugelio siuntėjų programos to nepaiso"
+  },
+  "composer.send": {
+    "message": "Siųsti"
+  },
+  "composer.sending": {
+    "message": "Siunčiama…"
+  },
+  "composer.suggestion.group": {
+    "message": "grupė · {count, plural, one {# asmuo} few {# asmenys} many {# asmens} other {# asmenų}}"
+  },
+  "composer.templates": {
+    "message": "Šablonai"
+  },
+  "composer.templates.save": {
+    "message": "Įrašyti kaip šabloną"
+  },
+  "composer.templates.saved": {
+    "message": "Įrašyta kaip šablonas „{name}“."
+  },
+  "contacts.all": {
+    "message": "Kontaktai"
+  },
+  "contacts.bad_address": {
+    "message": "„{address}“ nėra adresas."
+  },
+  "contacts.book.default": {
+    "message": "Mano kontaktai"
+  },
+  "contacts.cancel": {
+    "message": "Atšaukti"
+  },
+  "contacts.card.birthday": {
+    "message": "Gimtadienis"
+  },
+  "contacts.card.email": {
+    "message": "EL. PAŠTAS"
+  },
+  "contacts.card.people": {
+    "message": "ŽMONĖS"
+  },
+  "contacts.card.phone": {
+    "message": "TELEFONAS"
+  },
+  "contacts.delete": {
+    "message": "Ištrinti"
+  },
+  "contacts.delete.button": {
+    "message": "Ištrinti"
+  },
+  "contacts.delete.text": {
+    "message": "Kontaktas ištrinamas iš paskyros adresų knygos."
+  },
+  "contacts.delete.title": {
+    "message": "Ištrinti {name}?"
+  },
+  "contacts.directory": {
+    "message": "Katalogas"
+  },
+  "contacts.edit": {
+    "message": "Redaguoti"
+  },
+  "contacts.edit.title": {
+    "message": "Redaguoti kontaktą"
+  },
+  "contacts.exchange.too_many": {
+    "message": "Exchange saugo tris kontakto adresus ir tris telefono numerius."
+  },
+  "contacts.export.file": {
+    "message": "kontaktai"
+  },
+  "contacts.field.email": {
+    "message": "El. paštas"
+  },
+  "contacts.field.name": {
+    "message": "Pavadinimas"
+  },
+  "contacts.field.one_per_line": {
+    "message": "po vieną eilutėje"
+  },
+  "contacts.field.organization": {
+    "message": "Organizacija"
+  },
+  "contacts.field.phone": {
+    "message": "Telefonas"
+  },
+  "contacts.field.photo": {
+    "message": "Paveikslėlis"
+  },
+  "contacts.group.edit.title": {
+    "message": "Redaguoti grupę"
+  },
+  "contacts.group.empty": {
+    "message": "Į grupę įtraukite bent vieną asmenį."
+  },
+  "contacts.group.members": {
+    "message": "Žmonės"
+  },
+  "contacts.group.members_hint": {
+    "message": "Po vieną eilutėje: Vardas <adresas>"
+  },
+  "contacts.group.new.title": {
+    "message": "Nauja grupė"
+  },
+  "contacts.group.no_card": {
+    "message": "Apple grupėje laiko tik tuos, kurie turi kontakto kortelę; pirmiausia sukurkite ją: {addresses}"
+  },
+  "contacts.group.people": {
+    "message": "{count, plural, one {# asmuo} few {# asmenys} many {# asmens} other {# asmenų}}"
+  },
+  "contacts.group.unsupported": {
+    "message": "Šioje paskyroje grupių kurti ar keisti negalima."
+  },
+  "contacts.import.button": {
+    "message": "Importuoti"
+  },
+  "contacts.loading": {
+    "message": "Įkeliama…"
+  },
+  "contacts.missing_name": {
+    "message": "Įrašykite vardą arba adresą."
+  },
+  "contacts.new.title": {
+    "message": "Naujas kontaktas"
+  },
+  "contacts.none": {
+    "message": "Kontaktų nėra"
+  },
+  "contacts.none_match": {
+    "message": "Atitinkančių kontaktų nėra"
+  },
+  "contacts.photo.choose": {
+    "message": "Pasirinkti paveikslėlį…"
+  },
+  "contacts.photo.not_picture": {
+    "message": "Šiame faile nėra paveikslėlio, kurį ši programa galėtų perskaityti."
+  },
+  "contacts.photo.remove": {
+    "message": "Šalinti"
+  },
+  "contacts.save": {
+    "message": "Įrašyti"
+  },
+  "contacts.select": {
+    "message": "Pasirinkite kontaktą"
+  },
+  "contacts.window_closed": {
+    "message": "Pagrindinis langas uždarytas."
+  },
+  "contacts.write_to_all": {
+    "message": "Rašyti visiems"
+  },
+  "dates.full": {
+    "message": "%Y m. %B %-d d., %A"
+  },
+  "dates.month_year": {
+    "message": "%Y m. %B"
+  },
+  "dates.range": {
+    "message": "{first} – {last}"
+  },
+  "dates.range.date": {
+    "message": "%Y m. %B %-d d."
+  },
+  "dates.range.day_year": {
+    "message": "%-d d., %Y"
+  },
+  "dates.range.month_day": {
+    "message": "%B %-d d."
+  },
+  "dates.range.month_day_year": {
+    "message": "%Y m. %B %-d d."
+  },
+  "dates.weekday_time": {
+    "message": "%a %H:%M"
+  },
+  "event.add_meeting_link": {
+    "message": "Pridėti susitikimo nuorodą"
+  },
+  "event.availability.asking": {
+    "message": "Klausiama…"
+  },
+  "event.availability.day_after": {
+    "message": "Kita diena"
+  },
+  "event.availability.day_before": {
+    "message": "Ankstesnė diena"
+  },
+  "event.availability.free_at": {
+    "message": "Visi laisvi"
+  },
+  "event.availability.no_free_time": {
+    "message": "Nėra laiko tarp 7:00 ir 21:00, kai visi būtų laisvi."
+  },
+  "event.availability.unknown": {
+    "message": "nežinoma"
+  },
+  "event.calendars_loading": {
+    "message": "Kalendoriai dar įkeliami."
+  },
+  "event.cancel": {
+    "message": "Atšaukti"
+  },
+  "event.check_availability": {
+    "message": "Tikrinti užimtumą"
+  },
+  "event.delete.button": {
+    "message": "Ištrinti"
+  },
+  "event.delete.text": {
+    "message": "Jis ištrinamas iš kalendoriaus serveryje."
+  },
+  "event.delete.title": {
+    "message": "Ištrinti {title}?"
+  },
+  "event.delete.title_untitled": {
+    "message": "Ištrinti šį įvykį?"
+  },
+  "event.dialog.edit": {
+    "message": "Redaguoti įvykį"
+  },
+  "event.dialog.edit_all": {
+    "message": "Redaguoti visus įvykius"
+  },
+  "event.dialog.edit_one": {
+    "message": "Redaguoti šį įvykį"
+  },
+  "event.dialog.new": {
+    "message": "Naujas įvykis"
+  },
+  "event.end_before_start": {
+    "message": "Pabaiga yra ankstesnė už pradžią."
+  },
+  "event.field.all_day": {
+    "message": "Visa diena"
+  },
+  "event.field.calendar": {
+    "message": "Kalendorius"
+  },
+  "event.field.end": {
+    "message": "Pabaiga"
+  },
+  "event.field.every": {
+    "message": "Kas"
+  },
+  "event.field.invite": {
+    "message": "Kviesti"
+  },
+  "event.field.notes": {
+    "message": "Užrašai"
+  },
+  "event.field.place": {
+    "message": "Vieta"
+  },
+  "event.field.private": {
+    "message": "Privatus"
+  },
+  "event.field.reminder": {
+    "message": "Priminimas"
+  },
+  "event.field.repeat": {
+    "message": "Kartoti"
+  },
+  "event.field.show_as": {
+    "message": "Rodyti kaip"
+  },
+  "event.field.start": {
+    "message": "Pradžia"
+  },
+  "event.field.title": {
+    "message": "Pavadinimas"
+  },
+  "event.field.until": {
+    "message": "Iki"
+  },
+  "event.field.zone": {
+    "message": "Laiko juosta"
+  },
+  "event.invite.bad_addresses": {
+    "message": "Kai kurie kviečiamų adresai neteisingi."
+  },
+  "event.invite.none_yet": {
+    "message": "Pirmiausia įrašykite, ką kviesti."
+  },
+  "event.invite.placeholder": {
+    "message": "Kviečiami adresai, jei yra"
+  },
+  "event.main_window_closed": {
+    "message": "Pagrindinis langas uždarytas."
+  },
+  "event.no_days": {
+    "message": "Pasirinkite dienas."
+  },
+  "event.no_title": {
+    "message": "(Be pavadinimo)"
+  },
+  "event.no_writable_calendar": {
+    "message": "Šioje paskyroje nėra kalendoriaus, į kurį būtų galima pridėti įvykių."
+  },
+  "event.reminder.at_start": {
+    "message": "Prasidedant"
+  },
+  "event.reminder.days": {
+    "message": "{count, plural, one {# diena prieš} few {# dienos prieš} many {# dienos prieš} other {# dienų prieš}}"
+  },
+  "event.reminder.hours": {
+    "message": "{count, plural, one {# valanda prieš} few {# valandos prieš} many {# valandos prieš} other {# valandų prieš}}"
+  },
+  "event.reminder.minutes": {
+    "message": "{count, plural, one {# minutė prieš} few {# minutės prieš} many {# minutės prieš} other {# minučių prieš}}"
+  },
+  "event.reminder.none": {
+    "message": "Nėra"
+  },
+  "event.reminder.weeks": {
+    "message": "{count, plural, one {# savaitė prieš} few {# savaitės prieš} many {# savaitės prieš} other {# savaičių prieš}}"
+  },
+  "event.repeat.as_it_is": {
+    "message": "Kaip yra"
+  },
+  "event.repeat.bad_every": {
+    "message": "Kartojimas: kas 1–99."
+  },
+  "event.repeat.daily": {
+    "message": "Kasdien"
+  },
+  "event.repeat.every_n": {
+    "message": "Kas {count} {unit}"
+  },
+  "event.repeat.monthly": {
+    "message": "Kas mėnesį"
+  },
+  "event.repeat.never": {
+    "message": "Niekada"
+  },
+  "event.repeat.no_end": {
+    "message": "Be pabaigos"
+  },
+  "event.repeat.repeats": {
+    "message": "Kartojasi"
+  },
+  "event.repeat.unit.days": {
+    "message": "d."
+  },
+  "event.repeat.unit.months": {
+    "message": "mėn."
+  },
+  "event.repeat.unit.weeks": {
+    "message": "sav."
+  },
+  "event.repeat.unit.years": {
+    "message": "m."
+  },
+  "event.repeat.until": {
+    "message": "iki {day}"
+  },
+  "event.repeat.until_before_start": {
+    "message": "Kartojimas baigiasi anksčiau, nei prasideda įvykis."
+  },
+  "event.repeat.weekdays": {
+    "message": "Kiekvieną darbo dieną"
+  },
+  "event.repeat.weekly": {
+    "message": "Kas savaitę"
+  },
+  "event.repeat.yearly": {
+    "message": "Kasmet"
+  },
+  "event.save": {
+    "message": "Įrašyti"
+  },
+  "event.series.all": {
+    "message": "Visi įvykiai"
+  },
+  "event.series.cancel": {
+    "message": "Atšaukti"
+  },
+  "event.series.delete.text": {
+    "message": "Ištrinti tik šį įvykį ar visus serijos įvykius?"
+  },
+  "event.series.delete.title": {
+    "message": "Pasikartojančio įvykio naikinimas"
+  },
+  "event.series.edit.text": {
+    "message": "Keisti tik šį įvykį ar visus serijos įvykius?"
+  },
+  "event.series.edit.title": {
+    "message": "Pasikartojančio įvykio redagavimas"
+  },
+  "event.series.move.text": {
+    "message": "Perkelti tik šį įvykį ar visus serijos įvykius?"
+  },
+  "event.series.move.title": {
+    "message": "Pasikartojančio įvykio perkėlimas"
+  },
+  "event.series.this": {
+    "message": "Šis įvykis"
+  },
+  "event.show_as.away": {
+    "message": "Išvykęs"
+  },
+  "event.show_as.busy": {
+    "message": "Užimtas"
+  },
+  "event.show_as.free": {
+    "message": "Laisvas"
+  },
+  "event.show_as.tentative": {
+    "message": "Preliminaru"
+  },
+  "folder.cancel": {
+    "message": "Atšaukti"
+  },
+  "folder.connecting": {
+    "message": "Jungiamasi…"
+  },
+  "folder.delete.button": {
+    "message": "Ištrinti"
+  },
+  "folder.delete.label.text": {
+    "message": "Jos laiškai lieka aplanke „Visas paštas“."
+  },
+  "folder.delete.label.title": {
+    "message": "Ištrinti etiketę {label}?"
+  },
+  "folder.delete.text": {
+    "message": "Aplankas, jame esantys aplankai ir visi jų laiškai ištrinami serveryje."
+  },
+  "folder.delete.title": {
+    "message": "Ištrinti {folder} visam laikui?"
+  },
+  "folder.delete.to_trash.text": {
+    "message": "Aplankas ir jame esantys laiškai perkeliami į {trash}, iš kur juos galima atkurti."
+  },
+  "folder.delete.to_trash.title": {
+    "message": "Perkelti {folder} į {trash}?"
+  },
+  "folder.empty.button": {
+    "message": "Ištuštinti"
+  },
+  "folder.empty.text": {
+    "message": "Visi jame esantys laiškai ištrinami visam laikui."
+  },
+  "folder.empty.title": {
+    "message": "Ištuštinti {folder}?"
+  },
+  "folder.failed.create": {
+    "message": "Aplankas nesukurtas: {reason}"
+  },
+  "folder.failed.delete": {
+    "message": "Aplankas neištrintas: {reason}"
+  },
+  "folder.failed.empty": {
+    "message": "Aplankas neištuštintas: {reason}"
+  },
+  "folder.failed.move": {
+    "message": "Aplankas neperkeltas: {reason}"
+  },
+  "folder.failed.rename": {
+    "message": "Aplankas nepervardytas: {reason}"
+  },
+  "folder.heading": {
+    "message": "APLANKAI"
+  },
+  "folder.import.button": {
+    "message": "Importuoti"
+  },
+  "folder.import.done": {
+    "message": "{count, plural, one {Importuotas # laiškas.} few {Importuoti # laiškai.} many {Importuota # laiško.} other {Importuota # laiškų.}}"
+  },
+  "folder.import.failed": {
+    "message": "Laiškai neimportuoti: {reason}"
+  },
+  "folder.loading": {
+    "message": "Įkeliama…"
+  },
+  "folder.menu.delete": {
+    "message": "Ištrinti aplanką"
+  },
+  "folder.menu.empty": {
+    "message": "Ištuštinti aplanką"
+  },
+  "folder.menu.import": {
+    "message": "Importuoti laiškus…"
+  },
+  "folder.menu.new": {
+    "message": "Naujas aplankas…"
+  },
+  "folder.menu.rename": {
+    "message": "Pervardyti…"
+  },
+  "folder.name.missing": {
+    "message": "Įveskite pavadinimą."
+  },
+  "folder.name.placeholder": {
+    "message": "Pavadinimas"
+  },
+  "folder.new.tip": {
+    "message": "Naujas aplankas"
+  },
+  "folder.new.title": {
+    "message": "Naujas aplankas"
+  },
+  "folder.rename.title": {
+    "message": "Pervardyti aplanką"
+  },
+  "folder.retry": {
+    "message": "Bandyti dar kartą"
+  },
+  "folder.role.all": {
+    "message": "Visas paštas"
+  },
+  "folder.role.archive": {
+    "message": "Archyvas"
+  },
+  "folder.role.drafts": {
+    "message": "Juodraščiai"
+  },
+  "folder.role.flagged": {
+    "message": "Pažymėti vėliavėle"
+  },
+  "folder.role.important": {
+    "message": "Svarbūs"
+  },
+  "folder.role.inbox": {
+    "message": "Gauta"
+  },
+  "folder.role.junk": {
+    "message": "Šlamštas"
+  },
+  "folder.role.sent": {
+    "message": "Išsiųsta"
+  },
+  "folder.role.trash": {
+    "message": "Panaikinta"
+  },
+  "folder.save": {
+    "message": "Įrašyti"
+  },
+  "folder.sign_in.browser": {
+    "message": "Sirona Mail atidarys {provider} naršyklėje. Ten prisijunkite ir leiskite prieigą prie pašto, kalendoriaus ir kontaktų."
+  },
+  "folder.sign_in.button": {
+    "message": "Prisijungti"
+  },
+  "folder.sign_in.open_again": {
+    "message": "Atidaryti {provider} dar kartą"
+  },
+  "folder.sign_in.password": {
+    "message": "Įveskite paskyros slaptažodį. Kai kuriems teikėjams, pvz., iCloud, reikia programai skirto slaptažodžio iš paskyros saugos nustatymų."
+  },
+  "folder.sign_in.title": {
+    "message": "Prisijunkite prie {address}"
+  },
+  "folder.sign_in.waiting": {
+    "message": "Baikite prisijungti {provider} puslapyje naršyklėje."
+  },
+  "folder.sign_in.with": {
+    "message": "Prisijungti su {provider}"
+  },
+  "invitation.accept": {
+    "message": "Priimti"
+  },
+  "invitation.answer_failed": {
+    "message": "Į kvietimą neatsakyta: {reason}"
+  },
+  "invitation.answering": {
+    "message": "Atsakoma…"
+  },
+  "invitation.cancelled": {
+    "message": "Šis įvykis atšauktas."
+  },
+  "invitation.decline": {
+    "message": "Atmesti"
+  },
+  "invitation.mail.cancel.subject": {
+    "message": "Atšaukta: {title}"
+  },
+  "invitation.mail.cancel.text": {
+    "message": "{who} atšaukė {title}, {when}."
+  },
+  "invitation.mail.subject": {
+    "message": "Kvietimas: {title}"
+  },
+  "invitation.mail.text": {
+    "message": "{who} kviečia jus: {title}, {when}."
+  },
+  "invitation.mail.update.subject": {
+    "message": "Atnaujinta: {title}"
+  },
+  "invitation.mail.update.text": {
+    "message": "{who} pakeitė {title}. Dabar: {when}."
+  },
+  "invitation.organizer": {
+    "message": "Organizatorius: {who}"
+  },
+  "invitation.remove": {
+    "message": "Pašalinti iš kalendoriaus"
+  },
+  "invitation.removed": {
+    "message": "Pašalinta iš jūsų kalendoriaus."
+  },
+  "invitation.reply.subject": {
+    "message": "{answer, select, accepted {Priimta} tentative {Preliminariai} other {Atmesta}}: {title}"
+  },
+  "invitation.reply.text": {
+    "message": "{answer, select, accepted {{who} priėmė kvietimą.} tentative {{who} preliminariai priėmė kvietimą.} other {{who} atmetė kvietimą.}}"
+  },
+  "invitation.sent": {
+    "message": "Kvietimai siunčiami."
+  },
+  "invitation.tentative": {
+    "message": "Preliminariai"
+  },
+  "invitation.they_answered": {
+    "message": "{answer, select, accepted {{who} priėmė.} tentative {{who} preliminariai priėmė.} declined {{who} atmetė.} other {{who} atsakė.}}"
+  },
+  "invitation.you_answered": {
+    "message": "{answer, select, accepted {Priėmėte.} tentative {Priėmėte preliminariai.} declined {Atmetėte.} other {Atsakėte.}}"
+  },
+  "keys.accounts": {
+    "message": "Pereiti į toje vietoje esančią paskyrą"
+  },
+  "keys.archive": {
+    "message": "Archyvuoti pasirinktus laiškus"
+  },
+  "keys.close_tab": {
+    "message": "Uždaryti laiško skirtuką"
+  },
+  "keys.delete": {
+    "message": "Ištrinti pasirinktus laiškus"
+  },
+  "keys.forward": {
+    "message": "Persiųsti"
+  },
+  "keys.move": {
+    "message": "Judėti laiškų sąraše"
+  },
+  "keys.new_mail": {
+    "message": "Naujas laiškas"
+  },
+  "keys.reply": {
+    "message": "Atsakyti"
+  },
+  "keys.reply_all": {
+    "message": "Atsakyti visiems"
+  },
+  "keys.search": {
+    "message": "Rasti"
+  },
+  "keys.select_all": {
+    "message": "Pažymėti visus sąrašo laiškus"
+  },
+  "keys.select_more": {
+    "message": "Pažymėti daugiau laiškų"
+  },
+  "keys.send": {
+    "message": "Siųsti (laiško rašymo lange)"
+  },
+  "keys.settings": {
+    "message": "Nustatymai"
+  },
+  "keys.spans": {
+    "message": "Diena, darbo savaitė, savaitė, mėnuo, metai, darbotvarkė"
+  },
+  "keys.step": {
+    "message": "Kalendoriaus laikotarpis atgal ir pirmyn"
+  },
+  "keys.switcher": {
+    "message": "Paskyrų sąrašas; rodyklės ir Enter pasirenka, Esc uždaro"
+  },
+  "keys.tabs": {
+    "message": "Kitas laiško skirtukas (Shift: ankstesnis)"
+  },
+  "keys.title": {
+    "message": "Spartieji klavišai"
+  },
+  "keys.today": {
+    "message": "Kalendoriuje pereiti į šiandieną"
+  },
+  "keys.views": {
+    "message": "Paštas, kalendorius, kontaktai"
+  },
+  "mail.categories.bad_name": {
+    "message": "„{name}“ čia negali būti išsaugota kaip kategorija."
+  },
+  "mail.categories.unsupported": {
+    "message": "Ši paskyra kategorijų nesaugo."
+  },
+  "mail.code.copied": {
+    "message": "Nukopijuota: {code}."
+  },
+  "mail.code.copy": {
+    "message": "Kopijuoti kodą"
+  },
+  "mail.delete_for_good.button": {
+    "message": "Ištrinti"
+  },
+  "mail.delete_for_good.text": {
+    "message": "Jų susigrąžinti nebus galima."
+  },
+  "mail.delete_for_good.title": {
+    "message": "{count, plural, =1 {Ištrinti šį laišką visam laikui?} one {Ištrinti # laišką visam laikui?} few {Ištrinti # laiškus visam laikui?} many {Ištrinti # laiško visam laikui?} other {Ištrinti # laiškų visam laikui?}}"
+  },
+  "mail.done.archived": {
+    "message": "Suarchyvuota."
+  },
+  "mail.done.deleted": {
+    "message": "Ištrinta."
+  },
+  "mail.done.labelled": {
+    "message": "Priskirta etiketė {label}."
+  },
+  "mail.done.moved": {
+    "message": "Perkelta į {folder}."
+  },
+  "mail.done.to_junk": {
+    "message": "Perkelta į šlamštą."
+  },
+  "mail.done.to_trash": {
+    "message": "Perkelta į šiukšlinę."
+  },
+  "mail.done.unlabelled": {
+    "message": "Etiketė {label} pašalinta."
+  },
+  "mail.filter": {
+    "message": "Filtruoti"
+  },
+  "mail.filter.all": {
+    "message": "Visi"
+  },
+  "mail.filter.attachments": {
+    "message": "Su failais"
+  },
+  "mail.filter.flagged": {
+    "message": "Su vėliavėle"
+  },
+  "mail.filter.to_me": {
+    "message": "Man"
+  },
+  "mail.filter.unread": {
+    "message": "Neskaityti"
+  },
+  "mail.folder.unknown": {
+    "message": "aplankas"
+  },
+  "mail.group.last_week": {
+    "message": "Praėjusią savaitę"
+  },
+  "mail.group.today": {
+    "message": "Šiandien"
+  },
+  "mail.group.yesterday": {
+    "message": "Vakar"
+  },
+  "mail.labels_gmail_only": {
+    "message": "etiketės yra tik „Gmail“"
+  },
+  "mail.list.conversations": {
+    "message": "Rodyti kaip pokalbius"
+  },
+  "mail.list.empty": {
+    "message": "Aplankas {folder} tuščias"
+  },
+  "mail.list.empty.attachments": {
+    "message": "Aplanke {folder} nėra laiškų su failais"
+  },
+  "mail.list.empty.flagged": {
+    "message": "Aplanke {folder} nėra pažymėtų vėliavėle"
+  },
+  "mail.list.empty.to_me": {
+    "message": "Aplanke {folder} nėra jums skirtų"
+  },
+  "mail.list.empty.unread": {
+    "message": "Aplanke {folder} nėra neskaitytų"
+  },
+  "mail.list.loading": {
+    "message": "Įkeliama…"
+  },
+  "mail.list.no_results": {
+    "message": "Nerasta"
+  },
+  "mail.list.no_results_in": {
+    "message": "Aplanke {folder} nieko nerasta"
+  },
+  "mail.list.searching": {
+    "message": "Ieškoma…"
+  },
+  "mail.menu.archive": {
+    "message": "Archyvuoti"
+  },
+  "mail.menu.block_sender": {
+    "message": "Blokuoti siuntėją"
+  },
+  "mail.menu.categories": {
+    "message": "Kategorijos"
+  },
+  "mail.menu.create_rule": {
+    "message": "Kurti taisyklę…"
+  },
+  "mail.menu.delete": {
+    "message": "Ištrinti"
+  },
+  "mail.menu.flag": {
+    "message": "Žymėti vėliavėle"
+  },
+  "mail.menu.open_tab": {
+    "message": "Atidaryti naujame skirtuke"
+  },
+  "mail.menu.open_window": {
+    "message": "Atidaryti naujame lange"
+  },
+  "mail.menu.print": {
+    "message": "Spausdinti…"
+  },
+  "mail.menu.save_eml": {
+    "message": "Įrašyti kaip .eml…"
+  },
+  "mail.menu.unflag": {
+    "message": "Šalinti vėliavėlę"
+  },
+  "mail.menu.view_source": {
+    "message": "Peržiūrėti šaltinį"
+  },
+  "mail.missing.all_mail": {
+    "message": "Šioje paskyroje nėra aplanko „Visas paštas“."
+  },
+  "mail.missing.archive": {
+    "message": "Šioje paskyroje nėra archyvo aplanko."
+  },
+  "mail.missing.inbox": {
+    "message": "Šioje paskyroje nėra aplanko „Gauta“."
+  },
+  "mail.missing.junk": {
+    "message": "Šioje paskyroje nėra šlamšto aplanko."
+  },
+  "mail.missing.trash": {
+    "message": "Šioje paskyroje nėra šiukšlinės aplanko."
+  },
+  "mail.move_failed": {
+    "message": "Neperkelta: {reason}"
+  },
+  "mail.new.count": {
+    "message": "{count, plural, one {# naujas laiškas} few {# nauji laiškai} many {# naujo laiško} other {# naujų laiškų}}"
+  },
+  "mail.no_subject": {
+    "message": "(Nėra temos)"
+  },
+  "mail.search.in_all_accounts": {
+    "message": "„{query}“ visose paskyrose"
+  },
+  "mail.search.in_all_folders": {
+    "message": "„{query}“ visuose aplankuose"
+  },
+  "mail.search.in_folder": {
+    "message": "„{query}“ aplanke {folder}"
+  },
+  "mail.search.scope.account": {
+    "message": "Visi aplankai"
+  },
+  "mail.search.scope.all": {
+    "message": "Visos paskyros"
+  },
+  "mail.search.scope.folder": {
+    "message": "Šis aplankas"
+  },
+  "mail.sort": {
+    "message": "Rūšiuoti"
+  },
+  "mail.sort.a_first": {
+    "message": "A viršuje"
+  },
+  "mail.sort.date": {
+    "message": "Data"
+  },
+  "mail.sort.from": {
+    "message": "Siuntėjas"
+  },
+  "mail.sort.newest_first": {
+    "message": "Naujausi viršuje"
+  },
+  "mail.sort.oldest_first": {
+    "message": "Seniausi viršuje"
+  },
+  "mail.sort.subject": {
+    "message": "Tema"
+  },
+  "mail.sort.z_first": {
+    "message": "Z viršuje"
+  },
+  "mail.tab.drop_here": {
+    "message": "Numeskite čia, kad atidarytumėte naujame skirtuke"
+  },
+  "mail.tab.messages": {
+    "message": "{count, plural, one {# laiškas} few {# laiškai} many {# laiško} other {# laiškų}}"
+  },
+  "mail.tab.no_message": {
+    "message": "Nėra laiško"
+  },
+  "mail.undo": {
+    "message": "Anuliuoti"
+  },
+  "menu.edit": {
+    "message": "Redaguoti"
+  },
+  "menu.file": {
+    "message": "Failas"
+  },
+  "menu.folder": {
+    "message": "Aplankas"
+  },
+  "menu.go": {
+    "message": "Eiti"
+  },
+  "menu.help": {
+    "message": "Žinynas"
+  },
+  "menu.hide_app": {
+    "message": "Slėpti Sirona Mail"
+  },
+  "menu.hide_others": {
+    "message": "Slėpti kitas"
+  },
+  "menu.message": {
+    "message": "Laiškas"
+  },
+  "menu.minimize": {
+    "message": "Suskleisti"
+  },
+  "menu.services": {
+    "message": "Paslaugos"
+  },
+  "menu.show_all": {
+    "message": "Rodyti visas"
+  },
+  "menu.tools": {
+    "message": "Įrankiai"
+  },
+  "menu.view": {
+    "message": "Peržiūrėti"
+  },
+  "menu.zoom": {
+    "message": "Išdidinti"
+  },
+  "notes.change_failed": {
+    "message": "Nepavyko įrašyti pastabos: {reason}"
+  },
+  "notes.delete": {
+    "message": "Ištrinti pastabą"
+  },
+  "notes.empty": {
+    "message": "Pastabų dar nėra."
+  },
+  "notes.loading": {
+    "message": "Įkeliamos pastabos…"
+  },
+  "notes.no_results": {
+    "message": "Atitinkančių pastabų nėra."
+  },
+  "notes.none_open": {
+    "message": "Pasirinkite pastabą arba parašykite naują."
+  },
+  "notify.calendar.not_changed": {
+    "message": "Kalendorius nepakeistas: {reason}"
+  },
+  "notify.calendar_file.failed": {
+    "message": "Kalendoriaus failas neapdorotas: {reason}"
+  },
+  "notify.contact.not_changed": {
+    "message": "Kontaktas nepakeistas: {reason}"
+  },
+  "notify.contacts_file.failed": {
+    "message": "Kontaktų failas neapdorotas: {reason}"
+  },
+  "notify.labels.not_changed": {
+    "message": "Etiketės nepakeistos: {reason}"
+  },
+  "notify.reminder.no_title": {
+    "message": "(Be pavadinimo)"
+  },
+  "notify.reminder.snooze": {
+    "message": "Atidėti {minutes} min."
+  },
+  "notify.rule.not_saved": {
+    "message": "Taisyklė neįrašyta: {reason}"
+  },
+  "outbox.account_gone": {
+    "message": "Paskyros {account} nebėra, todėl laiško išsiųsti negalima; jis vėl atidarytas."
+  },
+  "outbox.failed": {
+    "message": "„{subject}“ neišsiųstas: {reason}. Jis vėl atidarytas."
+  },
+  "outbox.later": {
+    "message": "Bus išsiųsta {when}, jei programa veiks. Norėdami sustabdyti, atidarykite juodraštį."
+  },
+  "outbox.save_failed": {
+    "message": "Siunčiamų laiškų dėžutė neįrašyta: {reason}"
+  },
+  "outbox.sending": {
+    "message": "Siunčiama…"
+  },
+  "outbox.undo": {
+    "message": "Anuliuoti"
+  },
+  "outbox.unscheduled": {
+    "message": "Vėliau išsiųsta nebus."
+  },
+  "print.cc": {
+    "message": "Kopija"
+  },
+  "print.date": {
+    "message": "%Y m. %B %-d d., %A %H:%M"
+  },
+  "print.date_label": {
+    "message": "Data"
+  },
+  "print.from": {
+    "message": "Nuo"
+  },
+  "print.open_first": {
+    "message": "Atidarykite laišką, tada spausdinkite."
+  },
+  "print.to": {
+    "message": "Kam"
+  },
+  "print.write_failed": {
+    "message": "Nepavyko įrašyti spausdinamo puslapio: {reason}"
+  },
+  "profile.backup.done": {
+    "message": "Profilio atsarginė kopija sukurta: {path}"
+  },
+  "profile.backup.failed": {
+    "message": "Atsarginės kopijos sukurti nepavyko: {reason}"
+  },
+  "profile.backup.here": {
+    "message": "Kurti kopiją čia"
+  },
+  "profile.backup.picker_failed": {
+    "message": "Nepavyko atidaryti aplanko parinkiklio: {reason}"
+  },
+  "profile.cancel": {
+    "message": "Atšaukti"
+  },
+  "profile.change.button": {
+    "message": "Keisti slaptažodį"
+  },
+  "profile.change.done": {
+    "message": "Pagrindinis slaptažodis pakeistas."
+  },
+  "profile.change.title": {
+    "message": "Keisti pagrindinį slaptažodį"
+  },
+  "profile.field.current": {
+    "message": "Dabartinis slaptažodis"
+  },
+  "profile.field.master": {
+    "message": "Pagrindinis slaptažodis"
+  },
+  "profile.field.new": {
+    "message": "Naujas slaptažodis"
+  },
+  "profile.field.repeat": {
+    "message": "Pakartokite"
+  },
+  "profile.forget.button": {
+    "message": "Pamiršti prisijungimus"
+  },
+  "profile.forget.text": {
+    "message": "Paskyros, laiškai ir nustatymai lieka; prie kiekvienos paskyros prisijungsite iš naujo."
+  },
+  "profile.forget.title": {
+    "message": "Pamiršti įrašytus prisijungimus?"
+  },
+  "profile.forgot": {
+    "message": "Aš jį pamiršau"
+  },
+  "profile.problem.differ": {
+    "message": "Slaptažodžiai nesutampa."
+  },
+  "profile.problem.not_saved": {
+    "message": "Profilio įrašyti nepavyko."
+  },
+  "profile.problem.too_short": {
+    "message": "Ne mažiau kaip 8 simboliai."
+  },
+  "profile.problem.wrong": {
+    "message": "Tai ne pagrindinis slaptažodis."
+  },
+  "profile.remove.about": {
+    "message": "Tada įrašyti prisijungimai veiks tik šiame kompiuteryje."
+  },
+  "profile.remove.button": {
+    "message": "Šalinti slaptažodį"
+  },
+  "profile.remove.done": {
+    "message": "Pagrindinis slaptažodis pašalintas."
+  },
+  "profile.remove.title": {
+    "message": "Šalinti pagrindinį slaptažodį"
+  },
+  "profile.set.about": {
+    "message": "Jis užrakina jūsų įrašytus prisijungimus. Atkūrę šį profilį naujoje sistemoje, įvesite jį vieną kartą ir tęsite nuo ten, kur baigėte. Pamiršus jo atkurti neįmanoma."
+  },
+  "profile.set.button": {
+    "message": "Nustatyti slaptažodį"
+  },
+  "profile.set.done": {
+    "message": "Pagrindinis slaptažodis nustatytas."
+  },
+  "profile.set.title": {
+    "message": "Nustatyti pagrindinį slaptažodį"
+  },
+  "profile.unlock.about": {
+    "message": "Įveskite šio profilio pagrindinį slaptažodį, kad būtų galima naudoti įrašytus prisijungimus."
+  },
+  "profile.unlock.button": {
+    "message": "Atrakinti"
+  },
+  "profile.unlock.done": {
+    "message": "Įrašyti prisijungimai atrakinti."
+  },
+  "profile.unlock.title": {
+    "message": "Atrakinkite profilį"
+  },
+  "profile.working": {
+    "message": "Vykdoma…"
+  },
+  "rail.accounts": {
+    "message": "Paskyros"
+  },
+  "rail.add_account": {
+    "message": "Pridėti paskyrą"
+  },
+  "rail.menu.about": {
+    "message": "Apie Sirona Mail"
+  },
+  "rail.menu.accounts": {
+    "message": "Paskyros…"
+  },
+  "rail.menu.add_account": {
+    "message": "Pridėti paskyrą…"
+  },
+  "rail.menu.rules": {
+    "message": "Taisyklės…"
+  },
+  "rail.menu.settings": {
+    "message": "Nustatymai…"
+  },
+  "rail.menu.shortcuts": {
+    "message": "Spartieji klavišai"
+  },
+  "rail.narrow": {
+    "message": "Tik piktogramos"
+  },
+  "rail.settings": {
+    "message": "Nustatymai"
+  },
+  "rail.switcher_keys": {
+    "message": "{key}1…9 perjungia · {key}0 atidaro"
+  },
+  "rail.wide": {
+    "message": "Rodyti pavadinimus šalia piktogramų"
+  },
+  "reading.add_contact": {
+    "message": "Įtraukti į kontaktus"
+  },
+  "reading.conversation": {
+    "message": "Taip pat šiame pokalbyje"
+  },
+  "reading.copy": {
+    "message": "Kopijuoti"
+  },
+  "reading.date": {
+    "message": "%a %Y-%m-%d %H:%M"
+  },
+  "reading.edit_draft": {
+    "message": "Redaguoti juodraštį"
+  },
+  "reading.forward": {
+    "message": "Persiųsti"
+  },
+  "reading.link.open": {
+    "message": "Vis tiek atidaryti"
+  },
+  "reading.link.text": {
+    "message": "Tekste nurodyta {named}, bet nuoroda veda į {url}. Laiškai, slepiantys, kur veda nuoroda, dažnai yra sukčiavimas."
+  },
+  "reading.link.title": {
+    "message": "Ši nuoroda atidaro {url}"
+  },
+  "reading.loading": {
+    "message": "Įkeliama…"
+  },
+  "reading.none": {
+    "message": "Pasirinkite elementą, kurį norite skaityti"
+  },
+  "reading.pictures.always": {
+    "message": "Visada iš šio siuntėjo"
+  },
+  "reading.pictures.hidden": {
+    "message": "Siekiant apsaugoti jūsų privatumą, paveikslėliai iš interneto paslėpti."
+  },
+  "reading.pictures.show": {
+    "message": "Rodyti paveikslėlius"
+  },
+  "reading.reply": {
+    "message": "Atsakyti"
+  },
+  "reading.reply_all": {
+    "message": "Atsakyti visiems"
+  },
+  "reading.selected": {
+    "message": "{count, plural, one {Pasirinktas # laiškas} few {Pasirinkti # laiškai} many {Pasirinkta # laiško} other {Pasirinkta # laiškų}}"
+  },
+  "reading.to": {
+    "message": "Kam: {address}"
+  },
+  "receipts.asked": {
+    "message": "Siuntėjas prašė pranešti, kai tai perskaitysite."
+  },
+  "receipts.ignore": {
+    "message": "Nepaisyti"
+  },
+  "receipts.send": {
+    "message": "Siųsti pažymą"
+  },
+  "respond.quote.date": {
+    "message": "%a %Y-%m-%d %H:%M"
+  },
+  "respond.quote.header": {
+    "message": "{date} {from} rašė:"
+  },
+  "ribbon.accounts": {
+    "message": "Paskyros"
+  },
+  "ribbon.actions": {
+    "message": "Veiksmai"
+  },
+  "ribbon.ai": {
+    "message": "DI"
+  },
+  "ribbon.arrange": {
+    "message": "Tvarkyti"
+  },
+  "ribbon.clean_up": {
+    "message": "Valymas"
+  },
+  "ribbon.delete": {
+    "message": "Ištrinti"
+  },
+  "ribbon.go_to": {
+    "message": "Eiti į"
+  },
+  "ribbon.home": {
+    "message": "Pagrindinis"
+  },
+  "ribbon.import": {
+    "message": "Importavimas"
+  },
+  "ribbon.mail": {
+    "message": "Paštas"
+  },
+  "ribbon.move": {
+    "message": "Perkelti"
+  },
+  "ribbon.new": {
+    "message": "Naujas"
+  },
+  "ribbon.options": {
+    "message": "Parinktys"
+  },
+  "ribbon.reading": {
+    "message": "Skaitymas"
+  },
+  "ribbon.respond": {
+    "message": "Atsakymas"
+  },
+  "ribbon.send_receive": {
+    "message": "Siųsti / gauti"
+  },
+  "ribbon.share": {
+    "message": "Bendrinimas"
+  },
+  "ribbon.show": {
+    "message": "Rodyti"
+  },
+  "ribbon.tags": {
+    "message": "Žymės"
+  },
+  "ribbon.zoom": {
+    "message": "Išdidinti"
+  },
+  "rules.account_read_failed": {
+    "message": "Nepavyko perskaityti paskyros taisyklių: {reason}"
+  },
+  "rules.attachment": {
+    "message": "Yra priedas"
+  },
+  "rules.bad_forward": {
+    "message": "Laukui „Persiųsti“ reikia el. pašto adreso."
+  },
+  "rules.cancel": {
+    "message": "Atšaukti"
+  },
+  "rules.close": {
+    "message": "Uždaryti"
+  },
+  "rules.delete": {
+    "message": "Ištrinti"
+  },
+  "rules.delete.title": {
+    "message": "Ištrinti šią taisyklę?"
+  },
+  "rules.dont_move": {
+    "message": "Neperkelti"
+  },
+  "rules.edit": {
+    "message": "Redaguoti taisyklę"
+  },
+  "rules.empty": {
+    "message": "Taisyklių dar nėra."
+  },
+  "rules.field.forward": {
+    "message": "Persiųsti"
+  },
+  "rules.field.from": {
+    "message": "Siuntėjo lauke yra"
+  },
+  "rules.field.move_to": {
+    "message": "Perkelti į"
+  },
+  "rules.field.name": {
+    "message": "Pavadinimas"
+  },
+  "rules.field.subject": {
+    "message": "Temoje yra"
+  },
+  "rules.field.to": {
+    "message": "Gavėjo lauke yra"
+  },
+  "rules.flag": {
+    "message": "Pažymėti vėliavėle"
+  },
+  "rules.forward.local": {
+    "message": "Persiuntimui reikia serveryje saugomų taisyklių; šios paskyros taisykles vykdo programa."
+  },
+  "rules.heading.then": {
+    "message": "ATLIKTI TAI"
+  },
+  "rules.heading.when": {
+    "message": "KAI ATEINA NAUJAS LAIŠKAS"
+  },
+  "rules.local": {
+    "message": "Šis serveris taisyklių nesaugo, todėl Sirona Mail jas taiko naujiems aplanko „Gauta“ laiškams, kol veikia."
+  },
+  "rules.locked": {
+    "message": "Daro daugiau, nei čia rodoma; keiskite žiniatinklyje."
+  },
+  "rules.main_closed": {
+    "message": "Pagrindinis langas uždarytas."
+  },
+  "rules.mark_read": {
+    "message": "Pažymėti kaip skaitytą"
+  },
+  "rules.need_then": {
+    "message": "Nurodykite, ką daryti: perkelti, pažymėti kaip skaitytą ar ištrinti."
+  },
+  "rules.need_when": {
+    "message": "Nurodykite, kurie laiškai: užpildykite „Nuo“, „Kam“ arba „Tema“."
+  },
+  "rules.new": {
+    "message": "Nauja taisyklė"
+  },
+  "rules.off": {
+    "message": "Išjungta"
+  },
+  "rules.raise": {
+    "message": "Perkelti aukštyn: tikrinama anksčiau už esančią virš jos"
+  },
+  "rules.read_failed": {
+    "message": "Nepavyko perskaityti taisyklių: {reason}"
+  },
+  "rules.reading": {
+    "message": "Skaitomos taisyklės…"
+  },
+  "rules.run": {
+    "message": "Vykdyti aplanke „Gauta“ dabar"
+  },
+  "rules.sample": {
+    "message": "Pavyzdinėse paskyrose taisyklės nesaugomos. Pirmiausia pridėkite savo paskyrą."
+  },
+  "rules.save": {
+    "message": "Įrašyti"
+  },
+  "rules.still_reading": {
+    "message": "Šios paskyros taisyklės dar skaitomos; bandykite po akimirkos."
+  },
+  "rules.summary.attachment": {
+    "message": "yra priedas"
+  },
+  "rules.summary.delete": {
+    "message": "ištrinti"
+  },
+  "rules.summary.every": {
+    "message": "Kiekvienas laiškas"
+  },
+  "rules.summary.flag": {
+    "message": "pažymėti vėliavėle"
+  },
+  "rules.summary.forward": {
+    "message": "persiųsti adresu {to}"
+  },
+  "rules.summary.from": {
+    "message": "Siuntėjo lauke yra „{text}“"
+  },
+  "rules.summary.mark_read": {
+    "message": "pažymėti kaip skaitytą"
+  },
+  "rules.summary.move_to": {
+    "message": "perkelti į {folder}"
+  },
+  "rules.summary.subject": {
+    "message": "Temoje yra „{text}“"
+  },
+  "rules.summary.to": {
+    "message": "Gavėjo lauke yra „{text}“"
+  },
+  "rules.title": {
+    "message": "{account} taisyklės"
+  },
+  "settings.ai.hint": {
+    "message": "Išjungta, kol neįjungsite. Pasirinkite DI paslaugą ir įklijuokite API raktą iš savo paskyros joje; tada bus pateikti jos modeliai. Tekstas siunčiamas tik tai paslaugai. Naudojant Ollama ar LM Studio šiame kompiuteryje, niekas jo nepalieka."
+  },
+  "settings.ai.key": {
+    "message": "API raktas"
+  },
+  "settings.ai.key_saved": {
+    "message": "Įrašytas; įveskite, jei norite pakeisti, išvalykite, jei pašalinti"
+  },
+  "settings.ai.model": {
+    "message": "Modelis"
+  },
+  "settings.ai.never": {
+    "message": "Niekada nesiunčiama: šifruoti laiškai, prisijungimo kodai, slaptažodžio atkūrimo laiškai ir šlamšto aplanko laiškai. Siunčiama ne daugiau kaip 12 000 laiško simbolių."
+  },
+  "settings.ai.not_allowed": {
+    "message": "Paprastas http:// leidžiamas tik šiame kompiuteryje veikiančiam serveriui; naudokite https://."
+  },
+  "settings.ai.on": {
+    "message": "Naudoti DI"
+  },
+  "settings.ai.review": {
+    "message": "Prieš siunčiant rodyti, ką siunčia laiško rašymo DI"
+  },
+  "settings.ai.review_group": {
+    "message": "Prieš siunčiant"
+  },
+  "settings.ai.sent": {
+    "message": "Išsiųsta per pastarąsias 30 dienų"
+  },
+  "settings.ai.sent_hint": {
+    "message": "Kiekviena užklausa tiksliai tokia, kokia išsiųsta, saugoma šiame kompiuteryje."
+  },
+  "settings.ai.server": {
+    "message": "Adresas"
+  },
+  "settings.ai.server_group": {
+    "message": "Modelio serveris"
+  },
+  "settings.apply": {
+    "message": "Taikyti"
+  },
+  "settings.autostart": {
+    "message": "Paleisti kartu su sistema"
+  },
+  "settings.autostart.failed": {
+    "message": "Nepavyko nustatyti paleidimo kartu su sistema: {reason}"
+  },
+  "settings.badge": {
+    "message": "Programos piktograma"
+  },
+  "settings.badge.show": {
+    "message": "Rodyti neskaitytų skaičių ant užduočių juostos piktogramos"
+  },
+  "settings.blocked": {
+    "message": "Užblokuoti siuntėjai"
+  },
+  "settings.blocked.list": {
+    "message": "Užblokuoti"
+  },
+  "settings.cancel": {
+    "message": "Atšaukti"
+  },
+  "settings.command_bar.ribbon": {
+    "message": "Juostelė"
+  },
+  "settings.command_bar.simplified": {
+    "message": "Supaprastinta juostelė"
+  },
+  "settings.command_bar.toolbar": {
+    "message": "Įrankių juosta"
+  },
+  "settings.commands": {
+    "message": "Komandos"
+  },
+  "settings.density": {
+    "message": "Tankis"
+  },
+  "settings.density.compact": {
+    "message": "Glaustas"
+  },
+  "settings.density.normal": {
+    "message": "Normalus"
+  },
+  "settings.density.roomy": {
+    "message": "Erdvus"
+  },
+  "settings.directory": {
+    "message": "Įmonės katalogas (LDAP)"
+  },
+  "settings.directory.address": {
+    "message": "Serveris"
+  },
+  "settings.directory.base": {
+    "message": "Paieškos bazė"
+  },
+  "settings.directory.hint": {
+    "message": "Rašant adresą siūlomi ten rasti žmonės."
+  },
+  "settings.directory.password": {
+    "message": "Slaptažodis"
+  },
+  "settings.directory.user": {
+    "message": "Vartotojas"
+  },
+  "settings.empty": {
+    "message": "Šiukšlinė ir šlamštas"
+  },
+  "settings.empty.after": {
+    "message": "Ištrinti laiškus iš šiukšlinės ir šlamšto po"
+  },
+  "settings.empty.days": {
+    "message": "d."
+  },
+  "settings.empty.hint": {
+    "message": "Skaičiuojama nuo tada, kai programa pirmą kartą juos ten pamatė, programai veikiant."
+  },
+  "settings.first_day": {
+    "message": "Pirmoji savaitės diena"
+  },
+  "settings.first_day.monday": {
+    "message": "Pirmadienis"
+  },
+  "settings.first_day.saturday": {
+    "message": "Šeštadienis"
+  },
+  "settings.first_day.sunday": {
+    "message": "Sekmadienis"
+  },
+  "settings.forget": {
+    "message": "Pamiršti"
+  },
+  "settings.language": {
+    "message": "Kalba"
+  },
+  "settings.language.system": {
+    "message": "Kaip sistemoje"
+  },
+  "settings.mark_read": {
+    "message": "Žymėjimas kaip skaitytų"
+  },
+  "settings.mark_read.after": {
+    "message": "Žymėti kaip skaitytą po"
+  },
+  "settings.mark_read.seconds": {
+    "message": "s"
+  },
+  "settings.master": {
+    "message": "Pagrindinis slaptažodis"
+  },
+  "settings.master.change": {
+    "message": "Keisti…"
+  },
+  "settings.master.forget_here": {
+    "message": "Pamiršti šiame kompiuteryje"
+  },
+  "settings.master.forgotten": {
+    "message": "Kitą kartą paleidus bus paprašyta pagrindinio slaptažodžio."
+  },
+  "settings.master.locked": {
+    "message": "Įrašyti prisijungimai užrakinti. Įveskite pagrindinį slaptažodį, kad juos naudotumėte šiame kompiuteryje."
+  },
+  "settings.master.none": {
+    "message": "Be pagrindinio slaptažodžio įrašyti prisijungimai veikia tik šiame kompiuteryje. Iš naujo įdiegus sistemą prie kiekvienos paskyros prisijungsite iš naujo."
+  },
+  "settings.master.remove": {
+    "message": "Šalinti…"
+  },
+  "settings.master.set": {
+    "message": "Įrašyti prisijungimai užrakinti jūsų pagrindiniu slaptažodžiu. Atkūrę šį profilį, įveskite jį vieną kartą, kad tęstumėte."
+  },
+  "settings.master.set_button": {
+    "message": "Nustatyti pagrindinį slaptažodį…"
+  },
+  "settings.master.unlock": {
+    "message": "Atrakinti…"
+  },
+  "settings.menu_bar": {
+    "message": "Rodyti meniu juostą"
+  },
+  "settings.ok": {
+    "message": "Gerai"
+  },
+  "settings.page.ai": {
+    "message": "DI asistentas"
+  },
+  "settings.page.appearance": {
+    "message": "Išvaizda"
+  },
+  "settings.page.calendar": {
+    "message": "Kalendorius"
+  },
+  "settings.page.mail": {
+    "message": "Paštas"
+  },
+  "settings.page.profile": {
+    "message": "Profilis"
+  },
+  "settings.pictures": {
+    "message": "Paveikslėliai"
+  },
+  "settings.pictures.always": {
+    "message": "Visada rodyti paveikslėlius"
+  },
+  "settings.pictures.hint": {
+    "message": "Paveikslėliai iš interneto gali pranešti siuntėjui, kad atidarėte laišką."
+  },
+  "settings.pictures.trusted": {
+    "message": "Visada rodomi iš"
+  },
+  "settings.profile.back_up": {
+    "message": "Kurti profilio atsarginę kopiją…"
+  },
+  "settings.profile.folder": {
+    "message": "Profilio aplankas"
+  },
+  "settings.profile.move_hint": {
+    "message": "Norėdami persikelti į naują kompiuterį, ten atkurkite atsarginę kopiją į profilio aplanką."
+  },
+  "settings.templates": {
+    "message": "Šablonai"
+  },
+  "settings.templates.remove": {
+    "message": "Šalinti"
+  },
+  "settings.text_size": {
+    "message": "Teksto dydis"
+  },
+  "settings.text_size.larger": {
+    "message": "Didesnis"
+  },
+  "settings.text_size.largest": {
+    "message": "Didžiausias"
+  },
+  "settings.text_size.normal": {
+    "message": "Normalus"
+  },
+  "settings.text_size.smaller": {
+    "message": "Mažesnis"
+  },
+  "settings.theme": {
+    "message": "Tema"
+  },
+  "settings.theme.dark": {
+    "message": "Tamsi"
+  },
+  "settings.theme.light": {
+    "message": "Šviesi"
+  },
+  "settings.theme.system": {
+    "message": "Sistemos"
+  },
+  "settings.title": {
+    "message": "Nustatymai"
+  },
+  "settings.tray.show": {
+    "message": "Rodyti piktogramą sistemos dėkle"
+  },
+  "settings.undo_send": {
+    "message": "Siuntimo anuliavimas"
+  },
+  "settings.undo_send.off": {
+    "message": "Išjungta"
+  },
+  "settings.undo_send.seconds": {
+    "message": "{seconds} s"
+  },
+  "settings.updates": {
+    "message": "Naujinimai"
+  },
+  "settings.updates.check": {
+    "message": "Pranešti, kai išleidžiama nauja versija"
+  },
+  "settings.work_hours": {
+    "message": "Darbo valandos"
+  },
+  "settings.zone": {
+    "message": "Antroji laiko juosta"
+  },
+  "settings.zone.find": {
+    "message": "Rasti miestą"
+  },
+  "settings.zone.none": {
+    "message": "Nėra"
+  },
+  "share.choose": {
+    "message": "Pasirinkite perduodamas paskyras."
+  },
+  "share.code_apart": {
+    "message": "Kodą perduokite atskirai nuo teksto, pvz., pasakykite žodžiu; vien tekstas nieko neatidaro."
+  },
+  "share.copy": {
+    "message": "Kopijuoti tekstą"
+  },
+  "share.how": {
+    "message": "Kitame įrenginyje: Paskyros › Pridėti iš kito įrenginio, tada šis kodas."
+  },
+  "share.make": {
+    "message": "Sukurti kodą"
+  },
+  "share.making": {
+    "message": "Kuriama…"
+  },
+  "share.no_oauth": {
+    "message": "Google ir Microsoft prisijungimai neperduodami: kitas įrenginys prisijungia pats."
+  },
+  "share.no_qr": {
+    "message": "Per ilga QR kodui; perduokite tekstą arba failą."
+  },
+  "share.not_saved": {
+    "message": "Neįrašyta: {reason}"
+  },
+  "share.passwords": {
+    "message": "Su slaptažodžiais"
+  },
+  "share.receive.about": {
+    "message": "Įklijuokite iš kito įrenginio bendrintą tekstą arba atidarykite jo failą."
+  },
+  "share.receive.add": {
+    "message": "Pridėti paskyras"
+  },
+  "share.receive.added": {
+    "message": "{count, plural, =0 {Visos šios paskyros jau yra.} one {Pridėta # paskyra.} few {Pridėtos # paskyros.} many {Pridėta # paskyros.} other {Pridėta # paskyrų.}}"
+  },
+  "share.receive.code": {
+    "message": "Kodas"
+  },
+  "share.receive.not_added": {
+    "message": "{address} nepridėta: {reason}"
+  },
+  "share.receive.open": {
+    "message": "Atidaryti failą…"
+  },
+  "share.receive.opening": {
+    "message": "Atidaroma…"
+  },
+  "share.receive.title": {
+    "message": "Pridėti iš kito įrenginio"
+  },
+  "share.receive.unreadable": {
+    "message": "Failo nepavyko perskaityti: {reason}"
+  },
+  "share.save": {
+    "message": "Įrašyti į failą…"
+  },
+  "share.saved": {
+    "message": "Įrašyta kaip {path}."
+  },
+  "share.title": {
+    "message": "Bendrinti paskyras"
+  },
+  "shared.add": {
+    "message": "Pridėti"
+  },
+  "shared.address": {
+    "message": "Adresas"
+  },
+  "shared.asking": {
+    "message": "Klausiama serverio…"
+  },
+  "shared.bad_address": {
+    "message": "Įveskite vieną el. pašto adresą."
+  },
+  "shared.exists": {
+    "message": "Šis adresas čia jau atidarytas."
+  },
+  "shared.intro.address": {
+    "message": "Įveskite pašto dėžutės, kurią gali atidaryti {owner}, adresą, pvz., komandos bendrai naudojamos dėžutės. Prisijungiama kaip {owner}."
+  },
+  "shared.intro.listed": {
+    "message": "Pašto dėžutės, kurias kiti bendrina su šia paskyra serveryje. Pasirinkite vieną:"
+  },
+  "shared.list_failed": {
+    "message": "Nepavyko gauti bendrai naudojamų pašto dėžučių sąrašo: {reason}"
+  },
+  "shared.name": {
+    "message": "Pavadinimas"
+  },
+  "shared.none": {
+    "message": "Serveris nepateikia su šia paskyra bendrinamų pašto dėžučių."
+  },
+  "shared.note": {
+    "message": "Iš jos siunčiami laiškai išsiunčiami šiuo adresu; serveris turi leisti šiai paskyrai siųsti jos vardu."
+  },
+  "shared.pick_one": {
+    "message": "Pasirinkite pašto dėžutę iš sąrašo."
+  },
+  "shared.title": {
+    "message": "Pridėti bendrai naudojamą pašto dėžutę"
+  },
+  "shared.unoffered": {
+    "message": "Ši paskyra negali atidaryti bendrai naudojamų pašto dėžučių: Gmail ir POP3 jų neturi."
+  },
+  "snooze.button": {
+    "message": "Atidėti"
+  },
+  "snooze.done": {
+    "message": "Atidėta iki {when}."
+  },
+  "snooze.folder_failed": {
+    "message": "Nepavyko sukurti aplanko {folder}."
+  },
+  "snooze.later_today": {
+    "message": "Vėliau šiandien"
+  },
+  "snooze.next_week": {
+    "message": "Kitą savaitę"
+  },
+  "snooze.pick": {
+    "message": "Pasirinkti datą ir laiką…"
+  },
+  "snooze.pick.action": {
+    "message": "Atidėti"
+  },
+  "snooze.pick.title": {
+    "message": "Atidėti iki"
+  },
+  "snooze.save_failed": {
+    "message": "Atidėjimai neįrašyti: {reason}"
+  },
+  "snooze.this_weekend": {
+    "message": "Šį savaitgalį"
+  },
+  "snooze.tomorrow": {
+    "message": "Rytoj"
+  },
+  "snooze.when": {
+    "message": "%a %b %-d d., %H:%M"
+  },
+  "tasks.cancel": {
+    "message": "Atšaukti"
+  },
+  "tasks.change_failed": {
+    "message": "Užduotis nepakeista: {reason}"
+  },
+  "tasks.completed": {
+    "message": "Atlikta ({count})"
+  },
+  "tasks.delete": {
+    "message": "Ištrinti"
+  },
+  "tasks.dialog.edit": {
+    "message": "Redaguoti užduotį"
+  },
+  "tasks.due": {
+    "message": "Terminas {due}"
+  },
+  "tasks.edit": {
+    "message": "Redaguoti"
+  },
+  "tasks.empty": {
+    "message": "Šiame sąraše užduočių nėra."
+  },
+  "tasks.field.due": {
+    "message": "Terminas"
+  },
+  "tasks.field.notes": {
+    "message": "Užrašai"
+  },
+  "tasks.field.title": {
+    "message": "Pavadinimas"
+  },
+  "tasks.loading": {
+    "message": "Įkeliama…"
+  },
+  "tasks.no_due": {
+    "message": "Be termino"
+  },
+  "tasks.no_lists": {
+    "message": "Šioje paskyroje užduočių sąrašų nėra."
+  },
+  "tasks.no_results": {
+    "message": "Atitinkančių užduočių nėra."
+  },
+  "tasks.save": {
+    "message": "Įrašyti"
+  },
+  "tasks.title": {
+    "message": "Užduotys"
+  },
+  "templates.no_subject": {
+    "message": "(Nėra temos)"
+  },
+  "time.at": {
+    "message": "Kada"
+  },
+  "time.cancel": {
+    "message": "Atšaukti"
+  },
+  "time.in_past": {
+    "message": "Pasirinkite dar neatėjusį laiką."
+  },
+  "toolbar.archive": {
+    "message": "Archyvuoti"
+  },
+  "toolbar.back": {
+    "message": "Atgal"
+  },
+  "toolbar.delete": {
+    "message": "Ištrinti"
+  },
+  "toolbar.export_contacts": {
+    "message": "Eksportuoti…"
+  },
+  "toolbar.export_contacts.tip": {
+    "message": "Įrašyti visus į .vcf failą"
+  },
+  "toolbar.flag": {
+    "message": "Žymėti vėliavėle"
+  },
+  "toolbar.forward": {
+    "message": "Pirmyn"
+  },
+  "toolbar.forward_mail": {
+    "message": "Persiųsti"
+  },
+  "toolbar.icon_size": {
+    "message": "Piktogramų dydis"
+  },
+  "toolbar.icon_size.default": {
+    "message": "Numatytieji"
+  },
+  "toolbar.icon_size.huge": {
+    "message": "Milžiniškos (48×48)"
+  },
+  "toolbar.icon_size.large": {
+    "message": "Didelės (32×32)"
+  },
+  "toolbar.icon_size.medium": {
+    "message": "Vidutinės (22×22)"
+  },
+  "toolbar.icon_size.small": {
+    "message": "Mažos (16×16)"
+  },
+  "toolbar.import_contacts": {
+    "message": "Importuoti…"
+  },
+  "toolbar.import_contacts.tip": {
+    "message": "Pridėti .vcf faile esančius žmones"
+  },
+  "toolbar.label": {
+    "message": "Etiketė"
+  },
+  "toolbar.label.remove": {
+    "message": "Šalinti „{name}“"
+  },
+  "toolbar.light_mail": {
+    "message": "Šviesus laiškas"
+  },
+  "toolbar.light_mail.off": {
+    "message": "Rodyti laišką tamsiuoju režimu"
+  },
+  "toolbar.light_mail.on": {
+    "message": "Rodyti laišką šviesiuoju režimu"
+  },
+  "toolbar.move": {
+    "message": "Perkelti"
+  },
+  "toolbar.new_contact": {
+    "message": "Naujas kontaktas"
+  },
+  "toolbar.new_event": {
+    "message": "Naujas įvykis"
+  },
+  "toolbar.new_group": {
+    "message": "Nauja grupė"
+  },
+  "toolbar.new_mail": {
+    "message": "Naujas laiškas"
+  },
+  "toolbar.new_note": {
+    "message": "Nauja pastaba"
+  },
+  "toolbar.new_task": {
+    "message": "Nauja užduotis"
+  },
+  "toolbar.not_junk": {
+    "message": "Ne šlamštas"
+  },
+  "toolbar.read_unread": {
+    "message": "Skaityta / neskaityta"
+  },
+  "toolbar.reply": {
+    "message": "Atsakyti"
+  },
+  "toolbar.reply_all": {
+    "message": "Atsakyti visiems"
+  },
+  "toolbar.report_junk": {
+    "message": "Pranešti"
+  },
+  "toolbar.side_pane": {
+    "message": "Rodyti arba slėpti šoninę sritį"
+  },
+  "toolbar.style.icons": {
+    "message": "Tik piktogramos"
+  },
+  "toolbar.style.icons_text": {
+    "message": "Piktogramos ir tekstas"
+  },
+  "toolbar.style.text": {
+    "message": "Tik tekstas"
+  },
+  "toolbar.style.text_under": {
+    "message": "Tekstas po piktogramomis"
+  },
+  "toolbar.tasks": {
+    "message": "Užduotys"
+  },
+  "toolbar.text_position": {
+    "message": "Teksto vieta"
+  },
+  "toolbar.today": {
+    "message": "Šiandien"
+  },
+  "tray.new_mail": {
+    "message": "Naujas laiškas"
+  },
+  "tray.no_unread": {
+    "message": "Neskaitytų laiškų nėra"
+  },
+  "tray.open": {
+    "message": "Atidaryti Sirona Mail"
+  },
+  "tray.quit": {
+    "message": "Išeiti"
+  },
+  "tray.unread": {
+    "message": "Neskaitytų: {count}"
+  },
+  "unsubscribe.button": {
+    "message": "Atsisakyti prenumeratos"
+  },
+  "unsubscribe.done": {
+    "message": "Prenumeratos atsisakyta. Sąrašui tai gali užtrukti kelias dienas."
+  },
+  "unsubscribe.failed": {
+    "message": "Prenumeratos atsisakyti nepavyko: {reason}"
+  },
+  "unsubscribe.list": {
+    "message": "Šis laiškas gautas iš adresatų sąrašo."
+  },
+  "unsubscribe.text": {
+    "message": "Sąrašui pranešama iškart; joks puslapis neatidaromas."
+  },
+  "unsubscribe.title": {
+    "message": "Atsisakyti {sender} prenumeratos?"
+  },
+  "viewer.status.attachments": {
+    "message": "{count, plural, one {# priedas} few {# priedai} many {# priedo} other {# priedų}}"
+  },
+  "viewer.status.fitted": {
+    "message": "Sumažinta, kad tilptų ({percent} %)"
+  },
+  "viewer.status.html": {
+    "message": "HTML"
+  },
+  "viewer.status.pictures_blocked": {
+    "message": "Nuotoliniai paveikslėliai užblokuoti"
+  },
+  "viewer.status.pictures_shown": {
+    "message": "Nuotoliniai paveikslėliai rodomi"
+  },
+  "viewer.status.plain": {
+    "message": "Grynasis tekstas"
+  },
+  "viewer.zoom.in": {
+    "message": "Padidinti"
+  },
+  "viewer.zoom.out": {
+    "message": "Sumažinti"
+  },
+  "viewer.zoom.reset": {
+    "message": "Atgal į 100 %"
+  },
+  "common.close": {
+    "message": "Uždaryti"
+  },
+  "common.more": {
+    "message": "Daugiau veiksmų"
+  },
+  "calendar.month.previous": {
+    "message": "Ankstesnis mėnuo"
+  },
+  "calendar.month.next": {
+    "message": "Kitas mėnuo"
+  },
+  "settings.ai.key_paste": {
+    "message": "Įklijuokite raktą iš paslaugos svetainės"
+  },
+  "settings.ai.model_choose": {
+    "message": "Pasirinkite modelį"
+  },
+  "settings.ai.model_find": {
+    "message": "Rasti modelį"
+  },
+  "settings.ai.model_hint": {
+    "message": "Modelio pavadinimas"
+  },
+  "settings.ai.other": {
+    "message": "Kitas serveris…"
+  },
+  "settings.ai.service": {
+    "message": "Paslauga"
+  },
+  "settings.ai.models_failed": {
+    "message": "Paslauga nepateikė modelių sąrašo: {reason}"
+  },
+  "ai.translate.asking": {
+    "message": "Verčiama į {to}…"
+  },
+  "ai.translate.done": {
+    "message": "Išversta: {from} → {to}"
+  },
+  "ai.translate.into": {
+    "message": "Vertimas į {to}"
+  },
+  "ai.translate.language": {
+    "message": "Versti į"
+  },
+  "ai.translate.original": {
+    "message": "Rodyti originalą"
+  },
+  "ai.translate.check": {
+    "message": "Išvertė {model}, kuris gali klysti; svarbius dalykus patikrinkite."
+  },
+  "ai.translate.nothing": {
+    "message": "Šiame laiške nėra verstino teksto."
+  },
+  "mail.group.this_week": {
+    "message": "Šią savaitę"
+  },
+  "mail.group.this_month": {
+    "message": "Šį mėnesį"
+  },
+  "mail.group.last_month": {
+    "message": "Praėjusį mėnesį"
+  },
+  "settings.ai.sent_open": {
+    "message": "{count, plural, =0 {Nieko neišsiųsta} one {Rodyti # užklausą…} few {Rodyti # užklausas…} many {Rodyti # užklausos…} other {Rodyti # užklausų…}}"
+  },
+  "attachments.download": {
+    "message": "Atsisiųsti"
+  },
+  "attachments.print": {
+    "message": "Spausdinti"
+  },
+  "ribbon.reading_pane.right": {
+    "message": "Rodyti dešinėje"
+  },
+  "ribbon.reading_pane.bottom": {
+    "message": "Rodyti apačioje"
+  },
+  "ribbon.reading_pane.off": {
+    "message": "Visas ekranas"
+  },
+  "ribbon.reading_pane.popout": {
+    "message": "Tik atskirame lange"
+  },
+  "ribbon.density.roomy": {
+    "message": "Erdvus"
+  },
+  "ribbon.density.cozy": {
+    "message": "Jaukus"
+  },
+  "ribbon.density.compact": {
+    "message": "Glaustas"
+  },
+  "ribbon.view_settings": {
+    "message": "Rodinio parametrai"
+  },
+  "ribbon.conversations": {
+    "message": "Pokalbiai"
+  },
+  "ribbon.message_preview": {
+    "message": "Laiško peržiūra"
+  },
+  "ribbon.ribbon": {
+    "message": "Juostelė"
+  },
+  "ribbon.folder_pane": {
+    "message": "Aplankų sritis"
+  },
+  "ribbon.reading_pane": {
+    "message": "Skaitymo sritis"
+  },
+  "ribbon.density": {
+    "message": "Tankis"
+  },
+  "ribbon.settings": {
+    "message": "Nustatymai"
+  },
+  "ribbon.messages": {
+    "message": "Laiškai"
+  },
+  "ribbon.layout": {
+    "message": "Išdėstymas"
+  },
+  "mail.column.from": {
+    "message": "Nuo"
+  },
+  "mail.column.subject": {
+    "message": "Tema"
+  },
+  "mail.column.received": {
+    "message": "Gauta"
+  },
+  "reading.close": {
+    "message": "Uždaryti"
+  },
+  "reading.previous": {
+    "message": "Ankstesnis laiškas"
+  },
+  "reading.next": {
+    "message": "Kitas laiškas"
+  },
+  "toolbar.block": {
+    "message": "Blokuoti"
+  },
+  "toolbar.meeting": {
+    "message": "Susitikimas"
+  },
+  "toolbar.meeting.tip": {
+    "message": "Atsakyti susitikimu: pakviečiami visi šio laiško dalyviai"
+  },
+  "toolbar.categorize": {
+    "message": "Priskirti kategoriją"
+  },
+  "toolbar.print": {
+    "message": "Spausdinti"
+  },
+  "ribbon.print": {
+    "message": "Spausdinti"
+  },
+  "calendar.span.days": {
+    "message": "{count} d."
+  },
+  "calendar.span.day_count": {
+    "message": "{count, plural, one {# diena} few {# dienos} many {# dienos} other {# dienų}}"
+  },
+  "ribbon.time_scale": {
+    "message": "Laiko skalė"
+  },
+  "ribbon.time_scale.minutes": {
+    "message": "{minutes} min."
+  },
+  "ribbon.calendar_settings": {
+    "message": "Kalendoriaus parametrai"
+  },
+  "settings.time_scale": {
+    "message": "Laiko skalė"
+  },
+  "settings.week_numbers": {
+    "message": "Rodyti savaičių numerius"
+  },
+  "contacts.favourites": {
+    "message": "Parankiniai"
+  },
+  "toolbar.email_contact": {
+    "message": "Siųsti el. laišką"
+  },
+  "toolbar.share_vcard": {
+    "message": "Bendrinti kaip vCard"
+  },
+  "toolbar.favourite": {
+    "message": "Parankinis"
+  },
+  "ribbon.name_order": {
+    "message": "Rodyti vardus"
+  },
+  "ribbon.name_order.first": {
+    "message": "Pirmiausia vardas"
+  },
+  "ribbon.name_order.last": {
+    "message": "Pirmiausia pavardė"
+  }
+}

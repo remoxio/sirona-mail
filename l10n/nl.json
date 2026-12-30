@@ -1,0 +1,3644 @@
+{
+  "about.close": {
+    "message": "Sluiten"
+  },
+  "about.libraries": {
+    "message": "Bibliotheken"
+  },
+  "about.licence.lead": {
+    "message": "Vrije software onder de"
+  },
+  "about.made_with": {
+    "message": "Gemaakt met"
+  },
+  "about.part.async_imap": {
+    "message": "Communiceert met IMAP-servers."
+  },
+  "about.part.blitz": {
+    "message": "Geeft HTML-e-mail weer."
+  },
+  "about.part.calcard": {
+    "message": "Leest en schrijft agenda's en contactkaarten."
+  },
+  "about.part.chrono": {
+    "message": "Datums en tijdzones."
+  },
+  "about.part.gpui": {
+    "message": "Tekent de vensters."
+  },
+  "about.part.gpui_kit": {
+    "message": "Knoppen, lijsten, menu's en dialoogvensters."
+  },
+  "about.part.hickory": {
+    "message": "Vindt de mailservers van een adres."
+  },
+  "about.part.keyring": {
+    "message": "Bewaart wachtwoorden in de sleutelbos van het systeem."
+  },
+  "about.part.lettre": {
+    "message": "Verzendt e-mail via SMTP."
+  },
+  "about.part.lucide": {
+    "message": "De pictogrammen."
+  },
+  "about.part.mail_parser": {
+    "message": "Leest en schrijft berichten."
+  },
+  "about.part.reqwest": {
+    "message": "Communiceert met Microsoft Graph, Gmail en webagenda's."
+  },
+  "about.part.roxmltree": {
+    "message": "Leest CalDAV- en CardDAV-antwoorden."
+  },
+  "about.part.rusqlite": {
+    "message": "Bewaart e-mail om offline te lezen."
+  },
+  "about.part.rustcrypto": {
+    "message": "Vergrendelt het profiel met een hoofdwachtwoord."
+  },
+  "about.part.rustls": {
+    "message": "Versleutelt elke verbinding."
+  },
+  "about.part.serde": {
+    "message": "Leest en schrijft instellingen."
+  },
+  "about.part.simple_icons": {
+    "message": "Het Apple-logo in de accountlijst."
+  },
+  "about.part.spellbook": {
+    "message": "Controleert de spelling met Hunspell-woordenlijsten."
+  },
+  "about.part.tokio": {
+    "message": "Voert het netwerkwerk uit."
+  },
+  "about.part.vello": {
+    "message": "Tekent HTML-e-mail en maakt de tekst ervan op."
+  },
+  "about.part.zbus": {
+    "message": "Communiceert met het Linux-bureaublad."
+  },
+  "about.shipped": {
+    "message": "Meegeleverd"
+  },
+  "about.tagline": {
+    "message": "E-mail, agenda en contactpersonen voor uw accounts, op uw bureaublad."
+  },
+  "about.title": {
+    "message": "Over {name}"
+  },
+  "about.trademarks": {
+    "message": "Google en Gmail zijn handelsmerken van Google LLC. Microsoft en Outlook zijn handelsmerken van de Microsoft-bedrijvengroep. Apple en iCloud zijn handelsmerken van Apple Inc., geregistreerd in de VS en andere landen. Yahoo, AOL en Fastmail zijn handelsmerken van hun eigenaren. Hun namen en logo's geven alleen aan bij welke dienst een account hoort; Sirona Mail is niet aan hen gelieerd en wordt niet door hen onderschreven."
+  },
+  "about.trademarks.title": {
+    "message": "Handelsmerken"
+  },
+  "about.version": {
+    "message": "Versie {version}"
+  },
+  "account.add.title": {
+    "message": "Nieuw account toevoegen"
+  },
+  "account.button.back": {
+    "message": "Terug"
+  },
+  "account.button.cancel": {
+    "message": "Annuleren"
+  },
+  "account.button.finish": {
+    "message": "Voltooien"
+  },
+  "account.button.next": {
+    "message": "Volgende"
+  },
+  "account.button.save": {
+    "message": "Opslaan"
+  },
+  "account.check.checking": {
+    "message": "Servers controleren…"
+  },
+  "account.check.failed": {
+    "message": "{reason} Los het op, of kies nogmaals Opslaan om het zo te houden."
+  },
+  "account.edit.title": {
+    "message": "Account bewerken"
+  },
+  "account.field.address": {
+    "message": "E-mailadres"
+  },
+  "account.field.aliases": {
+    "message": "Andere adressen"
+  },
+  "account.field.aliases.placeholder": {
+    "message": "Meer adressen om vanaf te verzenden, indien van toepassing"
+  },
+  "account.field.apple": {
+    "message": "Apple Account"
+  },
+  "account.field.apple.placeholder": {
+    "message": "Het e-mailadres waarmee u zich bij Apple aanmeldt"
+  },
+  "account.field.caldav.placeholder": {
+    "message": "De CalDAV-server: https://…"
+  },
+  "account.field.carddav.placeholder": {
+    "message": "De CardDAV-server: https://…"
+  },
+  "account.field.client_id": {
+    "message": "Client-ID"
+  },
+  "account.field.client_secret": {
+    "message": "Clientgeheim"
+  },
+  "account.field.colour": {
+    "message": "Kleur"
+  },
+  "account.field.ews": {
+    "message": "Exchange-server"
+  },
+  "account.field.icon": {
+    "message": "Pictogram"
+  },
+  "account.field.imap": {
+    "message": "IMAP-server"
+  },
+  "account.field.incoming": {
+    "message": "E-mail via"
+  },
+  "account.field.jmap": {
+    "message": "JMAP-server"
+  },
+  "account.field.name": {
+    "message": "Accountnaam"
+  },
+  "account.field.name.placeholder": {
+    "message": "Het domein van het adres"
+  },
+  "account.field.password": {
+    "message": "Wachtwoord"
+  },
+  "account.field.password.new": {
+    "message": "Nieuw wachtwoord"
+  },
+  "account.field.password.unchanged": {
+    "message": "Ongewijzigd"
+  },
+  "account.field.pop3": {
+    "message": "POP3-server"
+  },
+  "account.field.sender": {
+    "message": "Uw naam"
+  },
+  "account.field.sender.placeholder": {
+    "message": "Uw naam"
+  },
+  "account.field.signature": {
+    "message": "Handtekening"
+  },
+  "account.field.smtp": {
+    "message": "SMTP-server"
+  },
+  "account.field.username": {
+    "message": "Gebruikersnaam"
+  },
+  "account.field.username.placeholder": {
+    "message": "Het e-mailadres"
+  },
+  "account.finish.note": {
+    "message": "Met Voltooien wordt het account geopend. Eerst komen de mappen en nieuwste e-mail, daarna de agenda's en contactpersonen."
+  },
+  "account.finish.note.google": {
+    "message": "Met Voltooien wordt de browser geopend om u bij Google aan te melden, daarna het account. Eerst komen de mappen en nieuwste e-mail, daarna de agenda's en contactpersonen."
+  },
+  "account.finish.note.microsoft": {
+    "message": "Met Voltooien wordt de browser geopend om u bij Microsoft aan te melden, daarna het account. Eerst komen de mappen en nieuwste e-mail, daarna de agenda's en contactpersonen."
+  },
+  "account.hint.apple": {
+    "message": "Voor agenda's en contactpersonen, als het afwijkt van het iCloud Mail-adres."
+  },
+  "account.hint.ews": {
+    "message": "Het adres ervan, bijv. mail.example.com; /EWS/Exchange.asmx wordt toegevoegd. Exchange en grommunio leveren ook de agenda en contactpersonen."
+  },
+  "account.hint.ews_username": {
+    "message": "Vaak DOMAIN\\naam of het volledige adres; leeg betekent het adres."
+  },
+  "account.hint.google": {
+    "message": "Die van uw Google-app, zoals in README › Google sign-in staat. U meldt zich aan in de browser."
+  },
+  "account.hint.jmap": {
+    "message": "Het adres ervan, bijv. api.fastmail.com; de sessie wordt daar opgezocht."
+  },
+  "account.hint.microsoft": {
+    "message": "Die van uw Microsoft Entra-app. U meldt zich aan in de browser."
+  },
+  "account.hint.pop3": {
+    "message": "Alleen Postvak IN, berichten blijven op de server; de gelezen-markeringen blijven op deze computer."
+  },
+  "account.hint.token": {
+    "message": "Laat leeg als het wachtwoord een API-token is."
+  },
+  "account.icon.address_first": {
+    "message": "Voer eerst het adres in; de website van het domein levert het pictogram."
+  },
+  "account.icon.looking": {
+    "message": "Pictogram van {domain} zoeken…"
+  },
+  "account.icon.none": {
+    "message": "{domain} heeft geen pictogram dat deze app kan gebruiken."
+  },
+  "account.icon.not_picture": {
+    "message": "Dat bestand is geen afbeelding die deze app kan lezen."
+  },
+  "account.icon.photo": {
+    "message": "Accountfoto"
+  },
+  "account.icon.photo.looking": {
+    "message": "Accountfoto ophalen…"
+  },
+  "account.icon.photo.none": {
+    "message": "Er is geen foto teruggekomen. Een Google-account dat vóór deze versie is aangemeld, moet zich opnieuw aanmelden om dit toe te staan."
+  },
+  "account.icon.photo.tooltip": {
+    "message": "De foto van het account waarmee u zich aanmeldt"
+  },
+  "account.icon.picture": {
+    "message": "Afbeelding…"
+  },
+  "account.icon.site": {
+    "message": "Sitepictogram"
+  },
+  "account.icon.site.tooltip": {
+    "message": "Het pictogram van de website op het domein van het adres"
+  },
+  "account.icon.use": {
+    "message": "Gebruiken"
+  },
+  "account.lookup.exchange": {
+    "message": "{domain} gebruikt Exchange ({source}): het adres en uw aanmeldnaam zijn ingevuld."
+  },
+  "account.lookup.found": {
+    "message": "Gevonden in {source}. Controleer ze en kies Volgende."
+  },
+  "account.lookup.google": {
+    "message": "De e-mail van {domain} staat bij Google ({source}), dus de aanmelding gaat via Google."
+  },
+  "account.lookup.looking": {
+    "message": "Servers van {domain} opzoeken…"
+  },
+  "account.lookup.microsoft": {
+    "message": "De e-mail van {domain} staat bij Microsoft ({source}), dus de aanmelding gaat via Microsoft."
+  },
+  "account.lookup.none": {
+    "message": "Geen instellingen gevonden voor {domain}. Voer de servers in."
+  },
+  "account.manager.about": {
+    "message": "Zet de modules van elk account aan of uit. De tabbalk toont de accounts in deze volgorde."
+  },
+  "account.manager.add": {
+    "message": "Account toevoegen…"
+  },
+  "account.manager.add_shared": {
+    "message": "Gedeeld postvak toevoegen…"
+  },
+  "account.manager.auto_reply": {
+    "message": "Automatische antwoorden…"
+  },
+  "account.manager.close": {
+    "message": "Sluiten"
+  },
+  "account.manager.column.account": {
+    "message": "Account"
+  },
+  "account.manager.column.status": {
+    "message": "Status"
+  },
+  "account.manager.edit": {
+    "message": "Bewerken…"
+  },
+  "account.manager.move_down": {
+    "message": "Omlaag"
+  },
+  "account.manager.move_up": {
+    "message": "Omhoog"
+  },
+  "account.manager.receive": {
+    "message": "Van een ander apparaat…"
+  },
+  "account.manager.remove": {
+    "message": "Verwijderen…"
+  },
+  "account.manager.rules": {
+    "message": "Regels…"
+  },
+  "account.manager.samples": {
+    "message": "Voorbeeldaccounts worden getoond totdat u eigen accounts toevoegt."
+  },
+  "account.manager.share": {
+    "message": "Delen…"
+  },
+  "account.manager.title": {
+    "message": "Accounts"
+  },
+  "account.password.aol": {
+    "message": "Een app-wachtwoord: bij AOL onder Account security › Generate app password."
+  },
+  "account.password.fastmail": {
+    "message": "Een app-wachtwoord: bij Fastmail onder Settings › Privacy & Security › App passwords."
+  },
+  "account.password.icloud": {
+    "message": "Een appspecifiek wachtwoord: account.apple.com › Inloggen en beveiliging."
+  },
+  "account.password.yahoo": {
+    "message": "Een app-wachtwoord: bij Yahoo onder Account security › Generate app password."
+  },
+  "account.problem.address": {
+    "message": "Voer het e-mailadres van het account in."
+  },
+  "account.problem.aliases": {
+    "message": "Andere adressen: {reason}"
+  },
+  "account.problem.caldav": {
+    "message": "Voer het adres van de agendaserver in, of laat Agenda uit."
+  },
+  "account.problem.carddav": {
+    "message": "Voer het adres van de contactenserver in, of laat Contactpersonen uit."
+  },
+  "account.problem.ews_server": {
+    "message": "Voer het adres van de Exchange-server in."
+  },
+  "account.problem.google_app": {
+    "message": "Voor aanmelden bij Google zijn de client-ID en het clientgeheim van uw app nodig (README › Google sign-in)."
+  },
+  "account.problem.imap_server": {
+    "message": "Voer de IMAP-server in."
+  },
+  "account.problem.jmap_server": {
+    "message": "Voer het adres van de JMAP-sessie in."
+  },
+  "account.problem.locked": {
+    "message": "Opgeslagen aanmeldingen zijn vergrendeld. Ontgrendel ze eerst in Instellingen › Profiel."
+  },
+  "account.problem.microsoft_app": {
+    "message": "Voor aanmelden bij Microsoft is de client-ID van uw app nodig."
+  },
+  "account.problem.no_service": {
+    "message": "Zet er ten minste één aan."
+  },
+  "account.problem.password": {
+    "message": "Voer het wachtwoord in."
+  },
+  "account.problem.password_not_saved": {
+    "message": "Het wachtwoord kon niet in het profiel worden opgeslagen."
+  },
+  "account.problem.pop3_server": {
+    "message": "Voer de POP3-server in."
+  },
+  "account.problem.port": {
+    "message": "{text} is geen poortnummer."
+  },
+  "account.problem.sending_remove": {
+    "message": "Er wordt een bericht verzonden. Verwijder het account zodra het weg is."
+  },
+  "account.problem.sending_save": {
+    "message": "Er wordt een bericht verzonden. Sla opnieuw op zodra het weg is."
+  },
+  "account.problem.window_closed": {
+    "message": "Het hoofdvenster is gesloten."
+  },
+  "account.provider.fastmail.about": {
+    "message": "E-mail, agenda's en contactpersonen van Fastmail"
+  },
+  "account.provider.google.about": {
+    "message": "Gmail of Google Workspace"
+  },
+  "account.provider.icloud.about": {
+    "message": "iCloud Mail, Agenda en Contactpersonen"
+  },
+  "account.provider.microsoft.about": {
+    "message": "Outlook.com, Microsoft 365 (werk of school)"
+  },
+  "account.provider.other": {
+    "message": "Ander e-mailaccount"
+  },
+  "account.provider.other.about": {
+    "message": "Elke provider; de servers worden opgezocht"
+  },
+  "account.provider.yahoo.about": {
+    "message": "Yahoo Mail en Agenda"
+  },
+  "account.remove.confirm": {
+    "message": "Verwijderen"
+  },
+  "account.remove.text": {
+    "message": "{address} wordt uit Sirona Mail verwijderd, samen met de opgeslagen aanmelding en de e-mail, agenda's en contactpersonen op deze computer. Op de server blijven ze staan."
+  },
+  "account.remove.title": {
+    "message": "{name} verwijderen?"
+  },
+  "account.service.calendar.about": {
+    "message": "De afspraken uit de agenda's, in de module Agenda."
+  },
+  "account.service.contacts.about": {
+    "message": "De adresboeken, in de module Contactpersonen."
+  },
+  "account.service.mail.about": {
+    "message": "De mappen en berichten, in de module E-mail."
+  },
+  "account.service.no_server": {
+    "message": "Er is geen server voor ingesteld. Voeg er een toe met Bewerken…."
+  },
+  "account.service.not_offered": {
+    "message": "Door deze provider niet aan andere apps aangeboden."
+  },
+  "account.service.notes.about": {
+    "message": "De notities, in de module Notities (Exchange en grommunio)."
+  },
+  "account.service.tasks.about": {
+    "message": "De takenlijsten, in de module Taken."
+  },
+  "account.service.unoffered": {
+    "message": "De server biedt dit niet aan voor het account, dus is het uitgezet. Bewerk en bewaar het account om opnieuw te vragen."
+  },
+  "account.status.connected": {
+    "message": "Verbonden"
+  },
+  "account.status.connecting": {
+    "message": "Verbinding maken…"
+  },
+  "account.status.failed": {
+    "message": "Mislukt"
+  },
+  "account.status.not_opened": {
+    "message": "Nog niet geopend"
+  },
+  "account.status.off": {
+    "message": "Uit"
+  },
+  "account.status.sign_in": {
+    "message": "Aanmelden vereist"
+  },
+  "account.status.signing_in": {
+    "message": "Aanmelden…"
+  },
+  "account.step.connect.about": {
+    "message": "Meld u aan en geef aan waar de e-mail staat."
+  },
+  "account.step.connect.title": {
+    "message": "Verbinden"
+  },
+  "account.step.finish.about": {
+    "message": "Geef het account een naam en kies hoe het wordt weergegeven."
+  },
+  "account.step.finish.title": {
+    "message": "Voltooien"
+  },
+  "account.step.provider.about": {
+    "message": "Selecteer uw e-mailprovider om door te gaan."
+  },
+  "account.step.provider.title": {
+    "message": "Provider"
+  },
+  "account.step.services.about": {
+    "message": "Kies wat het account meebrengt."
+  },
+  "account.step.services.title": {
+    "message": "Voorzieningen"
+  },
+  "ai.asking": {
+    "message": "{model} wordt gevraagd…"
+  },
+  "ai.copy": {
+    "message": "Kopiëren"
+  },
+  "ai.failed": {
+    "message": "De modelserver antwoordde: {reason}"
+  },
+  "ai.held.encrypted": {
+    "message": "Versleutelde e-mail wordt nooit naar het model gestuurd."
+  },
+  "ai.held.junk": {
+    "message": "E-mail in Ongewenste e-mail wordt nooit naar het model gestuurd."
+  },
+  "ai.held.secret": {
+    "message": "Aanmeldcodes en wachtwoordherstel worden nooit naar het model gestuurd."
+  },
+  "ai.not_allowed": {
+    "message": "Gewoon http:// is alleen toegestaan voor een server op deze computer."
+  },
+  "ai.review.more": {
+    "message": "{count, plural, one {nog # teken, na verzenden vermeld in Instellingen › AI} other {nog # tekens, na verzenden vermeld in Instellingen › AI}}"
+  },
+  "ai.review.send": {
+    "message": "Verzenden"
+  },
+  "ai.review.server": {
+    "message": "Server: {server}"
+  },
+  "ai.review.stop": {
+    "message": "Niet meer vragen"
+  },
+  "ai.review.title": {
+    "message": "Dit naar {model} verzenden?"
+  },
+  "ai.summary": {
+    "message": "Samenvatting"
+  },
+  "app.no_tabs": {
+    "message": "Bij geen enkel account staat een module aan. Zet ze aan bij Accounts, in het tandwielmenu."
+  },
+  "app.password.placeholder": {
+    "message": "Wachtwoord"
+  },
+  "app.quit": {
+    "message": "Afsluiten"
+  },
+  "app.samples.banner": {
+    "message": "Voorbeeldaccounts. Voeg uw eigen toe via de accountlijst boven aan de balk."
+  },
+  "app.samples.failed": {
+    "message": "Voorbeeldaccounts: {reason}"
+  },
+  "app.search.calendar": {
+    "message": "Agenda doorzoeken"
+  },
+  "app.search.contacts": {
+    "message": "Contactpersonen zoeken"
+  },
+  "app.search.mail": {
+    "message": "E-mail zoeken"
+  },
+  "app.search.notes": {
+    "message": "Notities zoeken"
+  },
+  "app.search.tasks": {
+    "message": "Taken zoeken"
+  },
+  "app.signins_reset": {
+    "message": "Opgeslagen aanmeldingen konden op deze computer niet worden geopend. Meld u opnieuw aan bij uw accounts. Stel in Instellingen › Profiel een hoofdwachtwoord in om dit voortaan te voorkomen."
+  },
+  "app.task.add.placeholder": {
+    "message": "Een taak toevoegen"
+  },
+  "app.unoffered.notes": {
+    "message": "{account} heeft geen notities die Sirona Mail kan bereiken, dus de module Notities is uitgezet."
+  },
+  "app.unoffered.tasks": {
+    "message": "{account} heeft geen taken die Sirona Mail kan bereiken, dus de module Taken is uitgezet."
+  },
+  "app.update.available": {
+    "message": "{name} {version} is uit."
+  },
+  "app.update.bad_checksum": {
+    "message": "De download komt niet overeen met de controlesom en is daarom niet geïnstalleerd."
+  },
+  "app.update.failed": {
+    "message": "De update is niet geïnstalleerd: {reason}"
+  },
+  "app.update.install": {
+    "message": "Installeren"
+  },
+  "app.update.installed": {
+    "message": "De nieuwe {name} staat klaar. Start opnieuw om hem te gebruiken."
+  },
+  "app.update.installing": {
+    "message": "Versie {version} downloaden…"
+  },
+  "app.update.no_checksum": {
+    "message": "De release vermeldt geen controlesom voor het programma voor deze computer, dus is het niet geïnstalleerd."
+  },
+  "app.update.no_file": {
+    "message": "Deze release heeft geen programma voor deze computer; download het van de releasepagina."
+  },
+  "app.update.not_writable": {
+    "message": "Er kan niet naar {folder} worden geschreven; als het systeem de app heeft geïnstalleerd, werk deze dan bij met het pakketbeheer van het systeem."
+  },
+  "app.update.restart": {
+    "message": "Opnieuw starten"
+  },
+  "app.update.whats_new": {
+    "message": "Wat is er nieuw"
+  },
+  "app.view.calendar": {
+    "message": "Agenda"
+  },
+  "app.view.contacts": {
+    "message": "Contactpersonen"
+  },
+  "app.view.mail": {
+    "message": "E-mail"
+  },
+  "app.view.notes": {
+    "message": "Notities"
+  },
+  "app.view.tasks": {
+    "message": "Taken"
+  },
+  "attachments.message_file": {
+    "message": "bericht"
+  },
+  "attachments.open_as": {
+    "message": "Openen in…"
+  },
+  "attachments.open_external": {
+    "message": "Openen in standaardapp"
+  },
+  "attachments.open_preview": {
+    "message": "Voorbeeld"
+  },
+  "attachments.open_tab": {
+    "message": "Openen in nieuw tabblad"
+  },
+  "attachments.preview.close": {
+    "message": "Sluiten"
+  },
+  "attachments.preview.open": {
+    "message": "Openen in een andere app"
+  },
+  "attachments.save": {
+    "message": "Opslaan…"
+  },
+  "attachments.save_all": {
+    "message": "Alles opslaan…"
+  },
+  "attachments.save_dialog_failed": {
+    "message": "Het opslagvenster kon niet worden geopend: {reason}"
+  },
+  "attachments.save_failed": {
+    "message": "{file} kon niet worden opgeslagen: {reason}"
+  },
+  "attachments.save_here": {
+    "message": "Hier opslaan"
+  },
+  "attachments.source_file": {
+    "message": "berichtbron"
+  },
+  "attachments.winmail_unreadable": {
+    "message": "Dit winmail.dat-bestand kon niet worden gelezen."
+  },
+  "auto_reply.cancel": {
+    "message": "Annuleren"
+  },
+  "auto_reply.contacts_only": {
+    "message": "Alleen mensen in mijn contactpersonen beantwoorden"
+  },
+  "auto_reply.exchange.address": {
+    "message": "Voor automatische antwoorden moet de aanmelding van het account het e-mailadres zijn."
+  },
+  "auto_reply.first_day": {
+    "message": "Eerste dag"
+  },
+  "auto_reply.first_day.none": {
+    "message": "Vanaf nu"
+  },
+  "auto_reply.last_before_first": {
+    "message": "De laatste dag valt vóór de eerste."
+  },
+  "auto_reply.last_day": {
+    "message": "Laatste dag"
+  },
+  "auto_reply.last_day.none": {
+    "message": "Tot u het uitschakelt"
+  },
+  "auto_reply.main_closed": {
+    "message": "Het hoofdvenster is gesloten."
+  },
+  "auto_reply.message": {
+    "message": "Bericht"
+  },
+  "auto_reply.no_text": {
+    "message": "Schrijf het antwoord dat moet worden verzonden."
+  },
+  "auto_reply.on": {
+    "message": "Automatische antwoorden verzenden"
+  },
+  "auto_reply.read_failed": {
+    "message": "De instellingen konden niet worden gelezen: {reason}"
+  },
+  "auto_reply.reading": {
+    "message": "Instellingen lezen…"
+  },
+  "auto_reply.save": {
+    "message": "Opslaan"
+  },
+  "auto_reply.save_failed": {
+    "message": "Niet opgeslagen: {reason}"
+  },
+  "auto_reply.saving": {
+    "message": "Opslaan…"
+  },
+  "auto_reply.subject": {
+    "message": "Onderwerp"
+  },
+  "auto_reply.title": {
+    "message": "Automatische antwoorden"
+  },
+  "calendar.agenda.empty": {
+    "message": "Niets gepland"
+  },
+  "calendar.agenda.today": {
+    "message": "Vandaag, {day}"
+  },
+  "calendar.all_day": {
+    "message": "Hele dag"
+  },
+  "calendar.birthday": {
+    "message": "Verjaardag van {name}"
+  },
+  "calendar.birthday.age": {
+    "message": "Verjaardag van {name} ({age})"
+  },
+  "calendar.birthdays": {
+    "message": "Verjaardagen"
+  },
+  "calendar.card.accepted": {
+    "message": "Geaccepteerd"
+  },
+  "calendar.card.declined": {
+    "message": "Geweigerd"
+  },
+  "calendar.card.delete": {
+    "message": "Verwijderen"
+  },
+  "calendar.card.edit": {
+    "message": "Bewerken"
+  },
+  "calendar.card.join": {
+    "message": "Deelnemen"
+  },
+  "calendar.card.more_people": {
+    "message": "{count, plural, one {en # meer} other {en # meer}}"
+  },
+  "calendar.card.no_reply": {
+    "message": "Geen reactie"
+  },
+  "calendar.card.organizer": {
+    "message": "Organisator"
+  },
+  "calendar.card.tentative": {
+    "message": "Voorlopig"
+  },
+  "calendar.changed_elsewhere": {
+    "message": "het is intussen elders gewijzigd of verwijderd. De agenda toont het nu zoals het is."
+  },
+  "calendar.country.australia": {
+    "message": "Australië"
+  },
+  "calendar.country.austria": {
+    "message": "Oostenrijk"
+  },
+  "calendar.country.brazil": {
+    "message": "Brazilië"
+  },
+  "calendar.country.bulgaria": {
+    "message": "Bulgarije"
+  },
+  "calendar.country.canada": {
+    "message": "Canada"
+  },
+  "calendar.country.china": {
+    "message": "China"
+  },
+  "calendar.country.croatia": {
+    "message": "Kroatië"
+  },
+  "calendar.country.czechia": {
+    "message": "Tsjechië"
+  },
+  "calendar.country.denmark": {
+    "message": "Denemarken"
+  },
+  "calendar.country.finland": {
+    "message": "Finland"
+  },
+  "calendar.country.france": {
+    "message": "Frankrijk"
+  },
+  "calendar.country.germany": {
+    "message": "Duitsland"
+  },
+  "calendar.country.greece": {
+    "message": "Griekenland"
+  },
+  "calendar.country.hungary": {
+    "message": "Hongarije"
+  },
+  "calendar.country.india": {
+    "message": "India"
+  },
+  "calendar.country.ireland": {
+    "message": "Ierland"
+  },
+  "calendar.country.italy": {
+    "message": "Italië"
+  },
+  "calendar.country.japan": {
+    "message": "Japan"
+  },
+  "calendar.country.latvia": {
+    "message": "Letland"
+  },
+  "calendar.country.lithuania": {
+    "message": "Litouwen"
+  },
+  "calendar.country.mexico": {
+    "message": "Mexico"
+  },
+  "calendar.country.netherlands": {
+    "message": "Nederland"
+  },
+  "calendar.country.new_zealand": {
+    "message": "Nieuw-Zeeland"
+  },
+  "calendar.country.norway": {
+    "message": "Noorwegen"
+  },
+  "calendar.country.poland": {
+    "message": "Polen"
+  },
+  "calendar.country.portugal": {
+    "message": "Portugal"
+  },
+  "calendar.country.romania": {
+    "message": "Roemenië"
+  },
+  "calendar.country.russia": {
+    "message": "Rusland"
+  },
+  "calendar.country.slovakia": {
+    "message": "Slowakije"
+  },
+  "calendar.country.slovenia": {
+    "message": "Slovenië"
+  },
+  "calendar.country.spain": {
+    "message": "Spanje"
+  },
+  "calendar.country.sweden": {
+    "message": "Zweden"
+  },
+  "calendar.country.switzerland": {
+    "message": "Zwitserland"
+  },
+  "calendar.country.turkey": {
+    "message": "Turkije"
+  },
+  "calendar.country.ukraine": {
+    "message": "Oekraïne"
+  },
+  "calendar.country.united_kingdom": {
+    "message": "Verenigd Koninkrijk"
+  },
+  "calendar.country.united_states": {
+    "message": "Verenigde Staten"
+  },
+  "calendar.date.agenda": {
+    "message": "%A %-d %B"
+  },
+  "calendar.date.month": {
+    "message": "%B"
+  },
+  "calendar.date.short": {
+    "message": "%a %-d %b"
+  },
+  "calendar.date.short_time": {
+    "message": "%a %-d %b, %H:%M"
+  },
+  "calendar.date.short_year": {
+    "message": "%a %-d %b %Y"
+  },
+  "calendar.date.weekday": {
+    "message": "%a"
+  },
+  "calendar.delete.button": {
+    "message": "Verwijderen"
+  },
+  "calendar.delete.text": {
+    "message": "De agenda en alle afspraken erin worden op de server verwijderd."
+  },
+  "calendar.delete.title": {
+    "message": "{name} verwijderen?"
+  },
+  "calendar.dialog.cancel": {
+    "message": "Annuleren"
+  },
+  "calendar.dialog.checking": {
+    "message": "Koppeling controleren…"
+  },
+  "calendar.dialog.colour": {
+    "message": "Kleur"
+  },
+  "calendar.dialog.country": {
+    "message": "Land"
+  },
+  "calendar.dialog.edit": {
+    "message": "Agenda bewerken"
+  },
+  "calendar.dialog.holidays": {
+    "message": "Feestdagen toevoegen"
+  },
+  "calendar.dialog.link": {
+    "message": "Link"
+  },
+  "calendar.dialog.link_placeholder": {
+    "message": "https://… of webcal://…"
+  },
+  "calendar.dialog.name": {
+    "message": "Naam"
+  },
+  "calendar.dialog.name_or_own": {
+    "message": "Naam (die van de agenda indien leeg)"
+  },
+  "calendar.dialog.new": {
+    "message": "Nieuwe agenda"
+  },
+  "calendar.dialog.no_link": {
+    "message": "Plak de koppeling van de agenda."
+  },
+  "calendar.dialog.no_name": {
+    "message": "Geef deze een naam."
+  },
+  "calendar.dialog.not_a_calendar": {
+    "message": "De koppeling leverde geen agenda op: {reason}"
+  },
+  "calendar.dialog.save": {
+    "message": "Opslaan"
+  },
+  "calendar.dialog.subscribe": {
+    "message": "Abonneren op een agenda"
+  },
+  "calendar.dialog.subscribe_button": {
+    "message": "Abonneren"
+  },
+  "calendar.holidays.name": {
+    "message": "Feestdagen in {country}"
+  },
+  "calendar.import.button": {
+    "message": "Importeren"
+  },
+  "calendar.list.add": {
+    "message": "Een agenda toevoegen"
+  },
+  "calendar.list.delete": {
+    "message": "Verwijderen…"
+  },
+  "calendar.list.edit": {
+    "message": "Bewerken…"
+  },
+  "calendar.list.empty": {
+    "message": "Geen agenda's voor dit account."
+  },
+  "calendar.list.export": {
+    "message": "Exporteren…"
+  },
+  "calendar.list.heading": {
+    "message": "MIJN AGENDA'S"
+  },
+  "calendar.list.holidays": {
+    "message": "Feestdagen toevoegen…"
+  },
+  "calendar.list.import": {
+    "message": "Afspraken importeren…"
+  },
+  "calendar.list.new": {
+    "message": "Nieuwe agenda…"
+  },
+  "calendar.list.subscribe": {
+    "message": "Abonneren op een agenda…"
+  },
+  "calendar.list.unsubscribe": {
+    "message": "Abonnement opzeggen…"
+  },
+  "calendar.loading": {
+    "message": "Laden…"
+  },
+  "calendar.mini.weekdays": {
+    "message": "ma di wo do vr za zo"
+  },
+  "calendar.month.more": {
+    "message": "nog {count}"
+  },
+  "calendar.search.none": {
+    "message": "Geen overeenkomende afspraken"
+  },
+  "calendar.span.agenda": {
+    "message": "Agenda"
+  },
+  "calendar.span.day": {
+    "message": "Dag"
+  },
+  "calendar.span.month": {
+    "message": "Maand"
+  },
+  "calendar.span.week": {
+    "message": "Week"
+  },
+  "calendar.span.work_week": {
+    "message": "Werkweek"
+  },
+  "calendar.span.year": {
+    "message": "Jaar"
+  },
+  "calendar.subscribe.sample_account": {
+    "message": "De voorbeeldaccounts bewaren geen abonnementen. Voeg eerst uw eigen account toe."
+  },
+  "calendar.subscribed": {
+    "message": "Geabonneerd"
+  },
+  "calendar.unsubscribe.button": {
+    "message": "Abonnement opzeggen"
+  },
+  "calendar.unsubscribe.text": {
+    "message": "De afspraken verdwijnen uit de agenda van dit account. Bij de bron verandert niets."
+  },
+  "calendar.unsubscribe.title": {
+    "message": "Abonnement op {name} opzeggen?"
+  },
+  "calendar.week_number": {
+    "message": "W{week}"
+  },
+  "calendar.when.all_day": {
+    "message": "{day} · Hele dag"
+  },
+  "calendar.when.all_days": {
+    "message": "{first} – {last} · Hele dag"
+  },
+  "calendar.when.range": {
+    "message": "{from} – {to}"
+  },
+  "calendar.when.times": {
+    "message": "{day} · {from} – {to}"
+  },
+  "command.ahead": {
+    "message": "Vooruit"
+  },
+  "command.back": {
+    "message": "Terug"
+  },
+  "command.close_tab": {
+    "message": "Tabblad sluiten"
+  },
+  "command.collapse_ribbon": {
+    "message": "Lint samenvouwen"
+  },
+  "command.delete_folder": {
+    "message": "Map verwijderen…"
+  },
+  "command.empty_folder": {
+    "message": "Map leegmaken…"
+  },
+  "command.find": {
+    "message": "Zoek"
+  },
+  "command.import_mail": {
+    "message": "E-mail importeren…"
+  },
+  "command.mark_all_read": {
+    "message": "Alles als gelezen markeren"
+  },
+  "command.new_contact": {
+    "message": "Nieuwe contactpersoon"
+  },
+  "command.new_event": {
+    "message": "Nieuwe afspraak"
+  },
+  "command.new_folder": {
+    "message": "Nieuwe map…"
+  },
+  "command.new_mail": {
+    "message": "Nieuwe e-mail"
+  },
+  "command.new_note": {
+    "message": "Nieuwe notitie"
+  },
+  "command.new_task": {
+    "message": "Nieuwe taak"
+  },
+  "command.next_mail": {
+    "message": "Volgende e-mail"
+  },
+  "command.next_tab": {
+    "message": "Volgend tabblad"
+  },
+  "command.previous_mail": {
+    "message": "Vorige e-mail"
+  },
+  "command.previous_tab": {
+    "message": "Vorig tabblad"
+  },
+  "command.quit": {
+    "message": "Afsluiten"
+  },
+  "command.rename_folder": {
+    "message": "Naam van map wijzigen…"
+  },
+  "command.select_all": {
+    "message": "Alle e-mail selecteren"
+  },
+  "command.send_receive": {
+    "message": "Op nieuwe e-mail controleren"
+  },
+  "command.settings": {
+    "message": "Instellingen…"
+  },
+  "command.side_pane": {
+    "message": "Zijvenster"
+  },
+  "command.summarize": {
+    "message": "Samenvatten"
+  },
+  "command.translate": {
+    "message": "Vertalen"
+  },
+  "command.zoom_reset": {
+    "message": "Ware grootte"
+  },
+  "composer.account_gone": {
+    "message": "{address} is uit de accounts verwijderd en kan daarom niet verzenden."
+  },
+  "composer.ai": {
+    "message": "AI"
+  },
+  "composer.ai.ask": {
+    "message": "Vragen"
+  },
+  "composer.ai.asking": {
+    "message": "Vragen…"
+  },
+  "composer.ai.discard": {
+    "message": "Negeren"
+  },
+  "composer.ai.keep": {
+    "message": "Invoegen"
+  },
+  "composer.ai.placeholder": {
+    "message": "Wat moet erin staan? Bij geselecteerde tekst: hoe deze moet veranderen"
+  },
+  "composer.ai.tooltip": {
+    "message": "Schrijven op basis van notities, of de geselecteerde tekst herschrijven"
+  },
+  "composer.attach": {
+    "message": "Bestand bijvoegen"
+  },
+  "composer.attach.chooser_failed": {
+    "message": "De bestandskiezer kon niet worden geopend: {reason}"
+  },
+  "composer.attach.failed": {
+    "message": "‘{name}’ kan niet worden bijgevoegd: {reason}"
+  },
+  "composer.attach.folder": {
+    "message": "‘{name}’ is een map; alleen bestanden kunnen worden bijgevoegd."
+  },
+  "composer.attach.prompt": {
+    "message": "Bijvoegen"
+  },
+  "composer.attachment.remove": {
+    "message": "Verwijderen"
+  },
+  "composer.bad_address": {
+    "message": "{field}: ‘{wrong}’ is geen e-mailadres."
+  },
+  "composer.cannot_save": {
+    "message": "Het concept kan niet worden opgeslagen, omdat het account of het hoofdvenster verdwenen is. Kopieer de tekst, of kies Negeren."
+  },
+  "composer.check.no_subject": {
+    "message": "Er is geen onderwerp."
+  },
+  "composer.check.promised_file": {
+    "message": "Er staat ‘{word}’, maar er is niets bijgevoegd."
+  },
+  "composer.check.send_anyway": {
+    "message": "Toch verzenden?"
+  },
+  "composer.check.send_untitled": {
+    "message": "Verzenden zonder onderwerp?"
+  },
+  "composer.discard": {
+    "message": "Negeren"
+  },
+  "composer.discard.text": {
+    "message": "Het bericht wordt niet verzonden en het concept wordt verwijderd."
+  },
+  "composer.discard.title": {
+    "message": "Dit bericht negeren?"
+  },
+  "composer.draft_failed": {
+    "message": "Het concept is niet opgeslagen: {reason}"
+  },
+  "composer.field.bcc": {
+    "message": "Bcc"
+  },
+  "composer.field.cc": {
+    "message": "Cc"
+  },
+  "composer.field.from": {
+    "message": "Van"
+  },
+  "composer.field.subject": {
+    "message": "Onderwerp"
+  },
+  "composer.field.to": {
+    "message": "Aan"
+  },
+  "composer.format.bold": {
+    "message": "Vet"
+  },
+  "composer.format.bullets": {
+    "message": "Lijst met opsommingstekens"
+  },
+  "composer.format.clear": {
+    "message": "Opmaak wissen"
+  },
+  "composer.format.color": {
+    "message": "Tekstkleur"
+  },
+  "composer.format.color.none": {
+    "message": "Geen"
+  },
+  "composer.format.highlight": {
+    "message": "Markeren"
+  },
+  "composer.format.italic": {
+    "message": "Cursief"
+  },
+  "composer.format.link": {
+    "message": "Link"
+  },
+  "composer.format.link.address": {
+    "message": "Koppelen aan"
+  },
+  "composer.format.link.apply": {
+    "message": "Toepassen"
+  },
+  "composer.format.link.remove": {
+    "message": "Koppeling verwijderen"
+  },
+  "composer.format.numbers": {
+    "message": "Genummerde lijst"
+  },
+  "composer.format.picture": {
+    "message": "Afbeelding invoegen"
+  },
+  "composer.format.font": {
+    "message": "Lettertype"
+  },
+  "composer.format.font.reader": {
+    "message": "Standaardlettertype"
+  },
+  "composer.format.size": {
+    "message": "Tekengrootte"
+  },
+  "composer.format.size.reader": {
+    "message": "Standaard"
+  },
+  "composer.format.pasted": {
+    "message": "Geplakte afbeelding"
+  },
+  "composer.format.picture.not_image": {
+    "message": "{name} is geen afbeelding; voeg het als bijlage toe."
+  },
+  "composer.format.strike": {
+    "message": "Doorhalen"
+  },
+  "composer.format.underline": {
+    "message": "Onderstrepen"
+  },
+  "composer.later": {
+    "message": "Later verzenden"
+  },
+  "composer.later.pick": {
+    "message": "Datum en tijd kiezen…"
+  },
+  "composer.later.title": {
+    "message": "Verzenden om"
+  },
+  "composer.main_closed": {
+    "message": "Het hoofdvenster is gesloten, dus het bericht kan niet worden verzonden."
+  },
+  "composer.message_not_sent": {
+    "message": "Een bericht is niet verzonden: {reason}"
+  },
+  "composer.new": {
+    "message": "Nieuw bericht"
+  },
+  "composer.no_recipient": {
+    "message": "Voeg ten minste één geadresseerde toe."
+  },
+  "composer.no_sender": {
+    "message": "Geen account hier verzendt e-mail. Zet E-mail voor een account aan bij Accounts."
+  },
+  "composer.not_sent": {
+    "message": "Niet verzonden: {reason}"
+  },
+  "composer.open_failed": {
+    "message": "Het venster voor een nieuw bericht kon niet worden geopend: {reason}"
+  },
+  "composer.receipt": {
+    "message": "Leesbevestiging"
+  },
+  "composer.receipt.tooltip": {
+    "message": "Vraag om een melding wanneer het gelezen is; veel apps van ontvangers negeren dit"
+  },
+  "composer.send": {
+    "message": "Verzenden"
+  },
+  "composer.sending": {
+    "message": "Verzenden…"
+  },
+  "composer.suggestion.group": {
+    "message": "groep · {count, plural, one {# persoon} other {# personen}}"
+  },
+  "composer.templates": {
+    "message": "Sjablonen"
+  },
+  "composer.templates.save": {
+    "message": "Opslaan als sjabloon"
+  },
+  "composer.templates.saved": {
+    "message": "Opgeslagen als de sjabloon ‘{name}’."
+  },
+  "contacts.all": {
+    "message": "Contactpersonen"
+  },
+  "contacts.bad_address": {
+    "message": "‘{address}’ is geen adres."
+  },
+  "contacts.book.default": {
+    "message": "Mijn contactpersonen"
+  },
+  "contacts.cancel": {
+    "message": "Annuleren"
+  },
+  "contacts.card.birthday": {
+    "message": "Verjaardag"
+  },
+  "contacts.card.email": {
+    "message": "E-MAIL"
+  },
+  "contacts.card.people": {
+    "message": "PERSONEN"
+  },
+  "contacts.card.phone": {
+    "message": "TELEFOON"
+  },
+  "contacts.delete": {
+    "message": "Verwijderen"
+  },
+  "contacts.delete.button": {
+    "message": "Verwijderen"
+  },
+  "contacts.delete.text": {
+    "message": "De contactpersoon wordt uit het adresboek van het account verwijderd."
+  },
+  "contacts.delete.title": {
+    "message": "{name} verwijderen?"
+  },
+  "contacts.directory": {
+    "message": "Adreslijst"
+  },
+  "contacts.edit": {
+    "message": "Bewerken"
+  },
+  "contacts.edit.title": {
+    "message": "Contactpersoon bewerken"
+  },
+  "contacts.exchange.too_many": {
+    "message": "Exchange bewaart drie adressen en drie telefoonnummers per contactpersoon."
+  },
+  "contacts.export.file": {
+    "message": "contactpersonen"
+  },
+  "contacts.field.email": {
+    "message": "E-mail"
+  },
+  "contacts.field.name": {
+    "message": "Naam"
+  },
+  "contacts.field.one_per_line": {
+    "message": "één per regel"
+  },
+  "contacts.field.organization": {
+    "message": "Organisatie"
+  },
+  "contacts.field.phone": {
+    "message": "Telefoon"
+  },
+  "contacts.field.photo": {
+    "message": "Afbeelding"
+  },
+  "contacts.group.edit.title": {
+    "message": "Groep bewerken"
+  },
+  "contacts.group.empty": {
+    "message": "Voeg ten minste één persoon aan de groep toe."
+  },
+  "contacts.group.members": {
+    "message": "Personen"
+  },
+  "contacts.group.members_hint": {
+    "message": "Eén per regel: naam <adres>"
+  },
+  "contacts.group.new.title": {
+    "message": "Nieuwe groep"
+  },
+  "contacts.group.no_card": {
+    "message": "Apple bewaart in een groep alleen mensen met een contactkaart; voeg er eerst een toe voor: {addresses}"
+  },
+  "contacts.group.people": {
+    "message": "{count, plural, one {# persoon} other {# personen}}"
+  },
+  "contacts.group.unsupported": {
+    "message": "In dit account kunnen geen groepen worden gemaakt of gewijzigd."
+  },
+  "contacts.import.button": {
+    "message": "Importeren"
+  },
+  "contacts.loading": {
+    "message": "Laden…"
+  },
+  "contacts.missing_name": {
+    "message": "Voer een naam of adres in."
+  },
+  "contacts.new.title": {
+    "message": "Nieuwe contactpersoon"
+  },
+  "contacts.none": {
+    "message": "Geen contactpersonen"
+  },
+  "contacts.none_match": {
+    "message": "Geen overeenkomende contactpersonen"
+  },
+  "contacts.photo.choose": {
+    "message": "Afbeelding kiezen…"
+  },
+  "contacts.photo.not_picture": {
+    "message": "Dat bestand is geen afbeelding die deze app kan lezen."
+  },
+  "contacts.photo.remove": {
+    "message": "Verwijderen"
+  },
+  "contacts.save": {
+    "message": "Opslaan"
+  },
+  "contacts.select": {
+    "message": "Selecteer een contactpersoon"
+  },
+  "contacts.window_closed": {
+    "message": "Het hoofdvenster is gesloten."
+  },
+  "contacts.write_to_all": {
+    "message": "Aan allen schrijven"
+  },
+  "dates.full": {
+    "message": "%A %-d %B %Y"
+  },
+  "dates.month_year": {
+    "message": "%B %Y"
+  },
+  "dates.range": {
+    "message": "{first} – {last}"
+  },
+  "dates.range.date": {
+    "message": "%-d %B %Y"
+  },
+  "dates.range.day_year": {
+    "message": "%-d %Y"
+  },
+  "dates.range.month_day": {
+    "message": "%-d %B"
+  },
+  "dates.range.month_day_year": {
+    "message": "%-d %B %Y"
+  },
+  "dates.weekday_time": {
+    "message": "%a %H:%M"
+  },
+  "event.add_meeting_link": {
+    "message": "Vergaderkoppeling toevoegen"
+  },
+  "event.availability.asking": {
+    "message": "Vragen…"
+  },
+  "event.availability.day_after": {
+    "message": "Dag later"
+  },
+  "event.availability.day_before": {
+    "message": "Dag eerder"
+  },
+  "event.availability.free_at": {
+    "message": "Iedereen beschikbaar om"
+  },
+  "event.availability.no_free_time": {
+    "message": "Er is geen tijd tussen 7:00 en 21:00 waarop iedereen beschikbaar is."
+  },
+  "event.availability.unknown": {
+    "message": "onbekend"
+  },
+  "event.calendars_loading": {
+    "message": "De agenda's worden nog geladen."
+  },
+  "event.cancel": {
+    "message": "Annuleren"
+  },
+  "event.check_availability": {
+    "message": "Beschikbaarheid controleren"
+  },
+  "event.delete.button": {
+    "message": "Verwijderen"
+  },
+  "event.delete.text": {
+    "message": "Het wordt uit de agenda op de server verwijderd."
+  },
+  "event.delete.title": {
+    "message": "{title} verwijderen?"
+  },
+  "event.delete.title_untitled": {
+    "message": "Deze afspraak verwijderen?"
+  },
+  "event.dialog.edit": {
+    "message": "Afspraak bewerken"
+  },
+  "event.dialog.edit_all": {
+    "message": "Alle afspraken bewerken"
+  },
+  "event.dialog.edit_one": {
+    "message": "Deze afspraak bewerken"
+  },
+  "event.dialog.new": {
+    "message": "Nieuwe afspraak"
+  },
+  "event.end_before_start": {
+    "message": "Het einde valt vóór het begin."
+  },
+  "event.field.all_day": {
+    "message": "Hele dag"
+  },
+  "event.field.calendar": {
+    "message": "Agenda"
+  },
+  "event.field.end": {
+    "message": "Einde"
+  },
+  "event.field.every": {
+    "message": "Elke"
+  },
+  "event.field.invite": {
+    "message": "Uitnodigen"
+  },
+  "event.field.notes": {
+    "message": "Notities"
+  },
+  "event.field.place": {
+    "message": "Locatie"
+  },
+  "event.field.private": {
+    "message": "Privé"
+  },
+  "event.field.reminder": {
+    "message": "Herinnering"
+  },
+  "event.field.repeat": {
+    "message": "Herhalen"
+  },
+  "event.field.show_as": {
+    "message": "Weergeven als"
+  },
+  "event.field.start": {
+    "message": "Begin"
+  },
+  "event.field.title": {
+    "message": "Titel"
+  },
+  "event.field.until": {
+    "message": "Tot"
+  },
+  "event.field.zone": {
+    "message": "Tijdzone"
+  },
+  "event.invite.bad_addresses": {
+    "message": "Sommige van de uit te nodigen adressen kloppen niet."
+  },
+  "event.invite.none_yet": {
+    "message": "Voer eerst in wie u wilt uitnodigen."
+  },
+  "event.invite.placeholder": {
+    "message": "Uit te nodigen adressen, indien van toepassing"
+  },
+  "event.main_window_closed": {
+    "message": "Het hoofdvenster is gesloten."
+  },
+  "event.no_days": {
+    "message": "Kies de dagen."
+  },
+  "event.no_title": {
+    "message": "(Geen titel)"
+  },
+  "event.no_writable_calendar": {
+    "message": "Dit account heeft geen agenda waaraan afspraken kunnen worden toegevoegd."
+  },
+  "event.reminder.at_start": {
+    "message": "Bij aanvang"
+  },
+  "event.reminder.days": {
+    "message": "{count, plural, one {# dag van tevoren} other {# dagen van tevoren}}"
+  },
+  "event.reminder.hours": {
+    "message": "{count, plural, one {# uur van tevoren} other {# uur van tevoren}}"
+  },
+  "event.reminder.minutes": {
+    "message": "{count, plural, one {# minuut van tevoren} other {# minuten van tevoren}}"
+  },
+  "event.reminder.none": {
+    "message": "Geen"
+  },
+  "event.reminder.weeks": {
+    "message": "{count, plural, one {# week van tevoren} other {# weken van tevoren}}"
+  },
+  "event.repeat.as_it_is": {
+    "message": "Zoals het is"
+  },
+  "event.repeat.bad_every": {
+    "message": "Herhaal elke 1 tot 99."
+  },
+  "event.repeat.daily": {
+    "message": "Elke dag"
+  },
+  "event.repeat.every_n": {
+    "message": "Elke {count} {unit}"
+  },
+  "event.repeat.monthly": {
+    "message": "Elke maand"
+  },
+  "event.repeat.never": {
+    "message": "Nooit"
+  },
+  "event.repeat.no_end": {
+    "message": "Geen einde"
+  },
+  "event.repeat.repeats": {
+    "message": "Wordt herhaald"
+  },
+  "event.repeat.unit.days": {
+    "message": "dagen"
+  },
+  "event.repeat.unit.months": {
+    "message": "maanden"
+  },
+  "event.repeat.unit.weeks": {
+    "message": "weken"
+  },
+  "event.repeat.unit.years": {
+    "message": "jaar"
+  },
+  "event.repeat.until": {
+    "message": "tot {day}"
+  },
+  "event.repeat.until_before_start": {
+    "message": "De herhaling eindigt voordat de afspraak begint."
+  },
+  "event.repeat.weekdays": {
+    "message": "Elke werkdag"
+  },
+  "event.repeat.weekly": {
+    "message": "Elke week"
+  },
+  "event.repeat.yearly": {
+    "message": "Elk jaar"
+  },
+  "event.save": {
+    "message": "Opslaan"
+  },
+  "event.series.all": {
+    "message": "Alle afspraken"
+  },
+  "event.series.cancel": {
+    "message": "Annuleren"
+  },
+  "event.series.delete.text": {
+    "message": "Alleen deze afspraak verwijderen, of alle afspraken van de reeks?"
+  },
+  "event.series.delete.title": {
+    "message": "Terugkerende afspraak verwijderen"
+  },
+  "event.series.edit.text": {
+    "message": "Alleen deze afspraak wijzigen, of alle afspraken van de reeks?"
+  },
+  "event.series.edit.title": {
+    "message": "Terugkerende afspraak bewerken"
+  },
+  "event.series.move.text": {
+    "message": "Alleen deze afspraak verplaatsen, of alle afspraken van de reeks?"
+  },
+  "event.series.move.title": {
+    "message": "Terugkerende afspraak verplaatsen"
+  },
+  "event.series.this": {
+    "message": "Deze afspraak"
+  },
+  "event.show_as.away": {
+    "message": "Niet aanwezig"
+  },
+  "event.show_as.busy": {
+    "message": "Bezet"
+  },
+  "event.show_as.free": {
+    "message": "Beschikbaar"
+  },
+  "event.show_as.tentative": {
+    "message": "Voorlopig"
+  },
+  "folder.cancel": {
+    "message": "Annuleren"
+  },
+  "folder.connecting": {
+    "message": "Verbinding maken…"
+  },
+  "folder.delete.button": {
+    "message": "Verwijderen"
+  },
+  "folder.delete.label.text": {
+    "message": "De berichten blijven in Alle berichten."
+  },
+  "folder.delete.label.title": {
+    "message": "Label {label} verwijderen?"
+  },
+  "folder.delete.text": {
+    "message": "De map, de mappen erin en alle e-mail daarin worden op de server verwijderd."
+  },
+  "folder.delete.title": {
+    "message": "{folder} definitief verwijderen?"
+  },
+  "folder.delete.to_trash.text": {
+    "message": "De map en de e-mail erin gaan naar {trash}, vanwaar u ze kunt terughalen."
+  },
+  "folder.delete.to_trash.title": {
+    "message": "{folder} naar {trash} verplaatsen?"
+  },
+  "folder.empty.button": {
+    "message": "Leegmaken"
+  },
+  "folder.empty.text": {
+    "message": "Alle e-mail erin wordt definitief verwijderd."
+  },
+  "folder.empty.title": {
+    "message": "{folder} leegmaken?"
+  },
+  "folder.failed.create": {
+    "message": "De map is niet gemaakt: {reason}"
+  },
+  "folder.failed.delete": {
+    "message": "De map is niet verwijderd: {reason}"
+  },
+  "folder.failed.empty": {
+    "message": "De map is niet leeggemaakt: {reason}"
+  },
+  "folder.failed.move": {
+    "message": "De map is niet verplaatst: {reason}"
+  },
+  "folder.failed.rename": {
+    "message": "De naam van de map is niet gewijzigd: {reason}"
+  },
+  "folder.heading": {
+    "message": "MAPPEN"
+  },
+  "folder.import.button": {
+    "message": "Importeren"
+  },
+  "folder.import.done": {
+    "message": "{count, plural, one {# bericht geïmporteerd.} other {# berichten geïmporteerd.}}"
+  },
+  "folder.import.failed": {
+    "message": "De e-mail is niet geïmporteerd: {reason}"
+  },
+  "folder.loading": {
+    "message": "Laden…"
+  },
+  "folder.menu.delete": {
+    "message": "Map verwijderen"
+  },
+  "folder.menu.empty": {
+    "message": "Map leegmaken"
+  },
+  "folder.menu.import": {
+    "message": "E-mail importeren…"
+  },
+  "folder.menu.new": {
+    "message": "Nieuwe map…"
+  },
+  "folder.menu.rename": {
+    "message": "Naam wijzigen…"
+  },
+  "folder.name.missing": {
+    "message": "Geef deze een naam."
+  },
+  "folder.name.placeholder": {
+    "message": "Naam"
+  },
+  "folder.new.tip": {
+    "message": "Nieuwe map"
+  },
+  "folder.new.title": {
+    "message": "Nieuwe map"
+  },
+  "folder.rename.title": {
+    "message": "Naam van map wijzigen"
+  },
+  "folder.retry": {
+    "message": "Opnieuw proberen"
+  },
+  "folder.role.all": {
+    "message": "Alle berichten"
+  },
+  "folder.role.archive": {
+    "message": "Archief"
+  },
+  "folder.role.drafts": {
+    "message": "Concepten"
+  },
+  "folder.role.flagged": {
+    "message": "Gemarkeerd"
+  },
+  "folder.role.important": {
+    "message": "Belangrijk"
+  },
+  "folder.role.inbox": {
+    "message": "Postvak IN"
+  },
+  "folder.role.junk": {
+    "message": "Ongewenste e-mail"
+  },
+  "folder.role.sent": {
+    "message": "Verzonden items"
+  },
+  "folder.role.trash": {
+    "message": "Verwijderde items"
+  },
+  "folder.save": {
+    "message": "Opslaan"
+  },
+  "folder.sign_in.browser": {
+    "message": "Sirona Mail opent {provider} in uw browser. Meld u daar aan en sta toegang tot e-mail, agenda en contactpersonen toe."
+  },
+  "folder.sign_in.button": {
+    "message": "Aanmelden"
+  },
+  "folder.sign_in.open_again": {
+    "message": "{provider} opnieuw openen"
+  },
+  "folder.sign_in.password": {
+    "message": "Voer het wachtwoord van het account in. Sommige providers, zoals iCloud, vereisen een appspecifiek wachtwoord uit de beveiligingsinstellingen van het account."
+  },
+  "folder.sign_in.title": {
+    "message": "Aanmelden bij {address}"
+  },
+  "folder.sign_in.waiting": {
+    "message": "Voltooi het aanmelden op de pagina van {provider} in uw browser."
+  },
+  "folder.sign_in.with": {
+    "message": "Aanmelden met {provider}"
+  },
+  "invitation.accept": {
+    "message": "Accepteren"
+  },
+  "invitation.answer_failed": {
+    "message": "De uitnodiging is niet beantwoord: {reason}"
+  },
+  "invitation.answering": {
+    "message": "Beantwoorden…"
+  },
+  "invitation.cancelled": {
+    "message": "Deze afspraak is geannuleerd."
+  },
+  "invitation.decline": {
+    "message": "Weigeren"
+  },
+  "invitation.mail.cancel.subject": {
+    "message": "Geannuleerd: {title}"
+  },
+  "invitation.mail.cancel.text": {
+    "message": "{who} heeft {title}, {when}, geannuleerd."
+  },
+  "invitation.mail.subject": {
+    "message": "Uitnodiging: {title}"
+  },
+  "invitation.mail.text": {
+    "message": "{who} nodigt u uit: {title}, {when}."
+  },
+  "invitation.mail.update.subject": {
+    "message": "Bijgewerkt: {title}"
+  },
+  "invitation.mail.update.text": {
+    "message": "{who} heeft {title} gewijzigd. Het is nu {when}."
+  },
+  "invitation.organizer": {
+    "message": "Organisator: {who}"
+  },
+  "invitation.remove": {
+    "message": "Uit agenda verwijderen"
+  },
+  "invitation.removed": {
+    "message": "Verwijderd uit uw agenda."
+  },
+  "invitation.reply.subject": {
+    "message": "{answer, select, accepted {Geaccepteerd} tentative {Voorlopig} other {Geweigerd}}: {title}"
+  },
+  "invitation.reply.text": {
+    "message": "{answer, select, accepted {{who} heeft de uitnodiging geaccepteerd.} tentative {{who} heeft de uitnodiging voorlopig geaccepteerd.} other {{who} heeft de uitnodiging geweigerd.}}"
+  },
+  "invitation.sent": {
+    "message": "De uitnodigingen worden verzonden."
+  },
+  "invitation.tentative": {
+    "message": "Voorlopig"
+  },
+  "invitation.they_answered": {
+    "message": "{answer, select, accepted {{who} heeft geaccepteerd.} tentative {{who} heeft voorlopig geaccepteerd.} declined {{who} heeft geweigerd.} other {{who} heeft geantwoord.}}"
+  },
+  "invitation.you_answered": {
+    "message": "{answer, select, accepted {U hebt geaccepteerd.} tentative {U hebt voorlopig geaccepteerd.} declined {U hebt geweigerd.} other {U hebt geantwoord.}}"
+  },
+  "keys.accounts": {
+    "message": "Naar het account op die plek gaan"
+  },
+  "keys.archive": {
+    "message": "De gekozen e-mail archiveren"
+  },
+  "keys.close_tab": {
+    "message": "Het e-mailtabblad sluiten"
+  },
+  "keys.delete": {
+    "message": "De gekozen e-mail verwijderen"
+  },
+  "keys.forward": {
+    "message": "Doorsturen"
+  },
+  "keys.move": {
+    "message": "Door de e-maillijst bewegen"
+  },
+  "keys.new_mail": {
+    "message": "Nieuwe e-mail"
+  },
+  "keys.reply": {
+    "message": "Beantwoorden"
+  },
+  "keys.reply_all": {
+    "message": "Allen beantwoorden"
+  },
+  "keys.search": {
+    "message": "Zoek"
+  },
+  "keys.select_all": {
+    "message": "Alle e-mail in de lijst kiezen"
+  },
+  "keys.select_more": {
+    "message": "Meer e-mail kiezen"
+  },
+  "keys.send": {
+    "message": "Verzenden, in het opstelvenster"
+  },
+  "keys.settings": {
+    "message": "Instellingen"
+  },
+  "keys.spans": {
+    "message": "Dag, werkweek, week, maand, jaar, agenda"
+  },
+  "keys.step": {
+    "message": "Agenda terug en vooruit"
+  },
+  "keys.switcher": {
+    "message": "De accounts weergeven; pijlen en Enter kiezen, Esc sluit"
+  },
+  "keys.tabs": {
+    "message": "Volgend e-mailtabblad (Shift: vorige)"
+  },
+  "keys.title": {
+    "message": "Sneltoetsen"
+  },
+  "keys.today": {
+    "message": "Agenda naar vandaag"
+  },
+  "keys.views": {
+    "message": "E-mail, agenda, contactpersonen"
+  },
+  "mail.categories.bad_name": {
+    "message": "‘{name}’ kan hier niet als categorie worden bewaard."
+  },
+  "mail.categories.unsupported": {
+    "message": "Dit account bewaart geen categorieën."
+  },
+  "mail.code.copied": {
+    "message": "{code} gekopieerd."
+  },
+  "mail.code.copy": {
+    "message": "Code kopiëren"
+  },
+  "mail.delete_for_good.button": {
+    "message": "Verwijderen"
+  },
+  "mail.delete_for_good.text": {
+    "message": "Ze kunnen niet worden teruggehaald."
+  },
+  "mail.delete_for_good.title": {
+    "message": "{count, plural, =1 {Dit bericht definitief verwijderen?} other {# berichten definitief verwijderen?}}"
+  },
+  "mail.done.archived": {
+    "message": "Gearchiveerd."
+  },
+  "mail.done.deleted": {
+    "message": "Verwijderd."
+  },
+  "mail.done.labelled": {
+    "message": "Label {label} toegevoegd."
+  },
+  "mail.done.moved": {
+    "message": "Verplaatst naar {folder}."
+  },
+  "mail.done.to_junk": {
+    "message": "Verplaatst naar Ongewenste e-mail."
+  },
+  "mail.done.to_trash": {
+    "message": "Verplaatst naar Verwijderde items."
+  },
+  "mail.done.unlabelled": {
+    "message": "Label {label} verwijderd."
+  },
+  "mail.filter": {
+    "message": "Filteren"
+  },
+  "mail.filter.all": {
+    "message": "Alle"
+  },
+  "mail.filter.attachments": {
+    "message": "Met bestanden"
+  },
+  "mail.filter.flagged": {
+    "message": "Gemarkeerd"
+  },
+  "mail.filter.to_me": {
+    "message": "Aan mij"
+  },
+  "mail.filter.unread": {
+    "message": "Ongelezen"
+  },
+  "mail.folder.unknown": {
+    "message": "de map"
+  },
+  "mail.group.last_week": {
+    "message": "Vorige week"
+  },
+  "mail.group.today": {
+    "message": "Vandaag"
+  },
+  "mail.group.yesterday": {
+    "message": "Gisteren"
+  },
+  "mail.labels_gmail_only": {
+    "message": "alleen Gmail heeft labels"
+  },
+  "mail.list.conversations": {
+    "message": "Als gesprekken weergeven"
+  },
+  "mail.list.empty": {
+    "message": "Niets in {folder}"
+  },
+  "mail.list.empty.attachments": {
+    "message": "Niets met bestanden in {folder}"
+  },
+  "mail.list.empty.flagged": {
+    "message": "Niets gemarkeerd in {folder}"
+  },
+  "mail.list.empty.to_me": {
+    "message": "Niets aan u in {folder}"
+  },
+  "mail.list.empty.unread": {
+    "message": "Niets ongelezen in {folder}"
+  },
+  "mail.list.loading": {
+    "message": "Laden…"
+  },
+  "mail.list.no_results": {
+    "message": "Geen resultaten"
+  },
+  "mail.list.no_results_in": {
+    "message": "Geen resultaten in {folder}"
+  },
+  "mail.list.searching": {
+    "message": "Zoeken…"
+  },
+  "mail.menu.archive": {
+    "message": "Archiveren"
+  },
+  "mail.menu.block_sender": {
+    "message": "Afzender blokkeren"
+  },
+  "mail.menu.categories": {
+    "message": "Categorieën"
+  },
+  "mail.menu.create_rule": {
+    "message": "Regel maken…"
+  },
+  "mail.menu.delete": {
+    "message": "Verwijderen"
+  },
+  "mail.menu.flag": {
+    "message": "Markeren"
+  },
+  "mail.menu.open_tab": {
+    "message": "Openen in nieuw tabblad"
+  },
+  "mail.menu.open_window": {
+    "message": "Openen in nieuw venster"
+  },
+  "mail.menu.print": {
+    "message": "Afdrukken…"
+  },
+  "mail.menu.save_eml": {
+    "message": "Opslaan als .eml…"
+  },
+  "mail.menu.unflag": {
+    "message": "Markering wissen"
+  },
+  "mail.menu.view_source": {
+    "message": "Bron weergeven"
+  },
+  "mail.missing.all_mail": {
+    "message": "Dit account heeft geen map Alle berichten."
+  },
+  "mail.missing.archive": {
+    "message": "Dit account heeft geen map Archief."
+  },
+  "mail.missing.inbox": {
+    "message": "Dit account heeft geen Postvak IN."
+  },
+  "mail.missing.junk": {
+    "message": "Dit account heeft geen map Ongewenste e-mail."
+  },
+  "mail.missing.trash": {
+    "message": "Dit account heeft geen map Verwijderde items."
+  },
+  "mail.move_failed": {
+    "message": "Niet verplaatst: {reason}"
+  },
+  "mail.new.count": {
+    "message": "{count, plural, one {# nieuw bericht} other {# nieuwe berichten}}"
+  },
+  "mail.no_subject": {
+    "message": "(Geen onderwerp)"
+  },
+  "mail.search.in_all_accounts": {
+    "message": "‘{query}’ in alle accounts"
+  },
+  "mail.search.in_all_folders": {
+    "message": "‘{query}’ in alle mappen"
+  },
+  "mail.search.in_folder": {
+    "message": "‘{query}’ in {folder}"
+  },
+  "mail.search.scope.account": {
+    "message": "Alle mappen"
+  },
+  "mail.search.scope.all": {
+    "message": "Alle accounts"
+  },
+  "mail.search.scope.folder": {
+    "message": "Deze map"
+  },
+  "mail.sort": {
+    "message": "Sorteren"
+  },
+  "mail.sort.a_first": {
+    "message": "A bovenaan"
+  },
+  "mail.sort.date": {
+    "message": "Datum"
+  },
+  "mail.sort.from": {
+    "message": "Van"
+  },
+  "mail.sort.newest_first": {
+    "message": "Nieuwste bovenaan"
+  },
+  "mail.sort.oldest_first": {
+    "message": "Oudste bovenaan"
+  },
+  "mail.sort.subject": {
+    "message": "Onderwerp"
+  },
+  "mail.sort.z_first": {
+    "message": "Z bovenaan"
+  },
+  "mail.tab.drop_here": {
+    "message": "Hier neerzetten om in een nieuw tabblad te openen"
+  },
+  "mail.tab.messages": {
+    "message": "{count, plural, one {# bericht} other {# berichten}}"
+  },
+  "mail.tab.no_message": {
+    "message": "Geen bericht"
+  },
+  "mail.undo": {
+    "message": "Ongedaan maken"
+  },
+  "menu.edit": {
+    "message": "Bewerken"
+  },
+  "menu.file": {
+    "message": "Bestand"
+  },
+  "menu.folder": {
+    "message": "Map"
+  },
+  "menu.go": {
+    "message": "Ga"
+  },
+  "menu.help": {
+    "message": "Help"
+  },
+  "menu.hide_app": {
+    "message": "Sirona Mail verbergen"
+  },
+  "menu.hide_others": {
+    "message": "Verberg andere"
+  },
+  "menu.message": {
+    "message": "Bericht"
+  },
+  "menu.minimize": {
+    "message": "Minimaliseer"
+  },
+  "menu.services": {
+    "message": "Voorzieningen"
+  },
+  "menu.show_all": {
+    "message": "Toon alles"
+  },
+  "menu.tools": {
+    "message": "Hulpmiddelen"
+  },
+  "menu.view": {
+    "message": "Beeld"
+  },
+  "menu.zoom": {
+    "message": "Zoom"
+  },
+  "notes.change_failed": {
+    "message": "De notitie kon niet worden opgeslagen: {reason}"
+  },
+  "notes.delete": {
+    "message": "Notitie verwijderen"
+  },
+  "notes.empty": {
+    "message": "Nog geen notities."
+  },
+  "notes.loading": {
+    "message": "Notities laden…"
+  },
+  "notes.no_results": {
+    "message": "Geen overeenkomende notitie."
+  },
+  "notes.none_open": {
+    "message": "Kies een notitie, of schrijf een nieuwe."
+  },
+  "notify.calendar.not_changed": {
+    "message": "De agenda is niet gewijzigd: {reason}"
+  },
+  "notify.calendar_file.failed": {
+    "message": "Het agendabestand is niet verwerkt: {reason}"
+  },
+  "notify.contact.not_changed": {
+    "message": "De contactpersoon is niet gewijzigd: {reason}"
+  },
+  "notify.contacts_file.failed": {
+    "message": "Het contactpersonenbestand is niet verwerkt: {reason}"
+  },
+  "notify.labels.not_changed": {
+    "message": "Labels niet gewijzigd: {reason}"
+  },
+  "notify.reminder.no_title": {
+    "message": "(Geen titel)"
+  },
+  "notify.reminder.snooze": {
+    "message": "{minutes} min. uitstellen"
+  },
+  "notify.rule.not_saved": {
+    "message": "De regel is niet opgeslagen: {reason}"
+  },
+  "outbox.account_gone": {
+    "message": "{account} is er niet meer om het te verzenden; het is weer geopend."
+  },
+  "outbox.failed": {
+    "message": "‘{subject}’ is niet verzonden: {reason}. Het is weer geopend."
+  },
+  "outbox.later": {
+    "message": "Het wordt {when} verzonden zolang deze app draait. Open het concept om dit te stoppen."
+  },
+  "outbox.save_failed": {
+    "message": "Postvak UIT is niet opgeslagen: {reason}"
+  },
+  "outbox.sending": {
+    "message": "Verzenden…"
+  },
+  "outbox.undo": {
+    "message": "Ongedaan maken"
+  },
+  "outbox.unscheduled": {
+    "message": "Het wordt niet later verzonden."
+  },
+  "print.cc": {
+    "message": "Cc"
+  },
+  "print.date": {
+    "message": "%A %-d %B %Y %H:%M"
+  },
+  "print.date_label": {
+    "message": "Datum"
+  },
+  "print.from": {
+    "message": "Van"
+  },
+  "print.open_first": {
+    "message": "Open het bericht en druk het daarna af."
+  },
+  "print.to": {
+    "message": "Aan"
+  },
+  "print.write_failed": {
+    "message": "De af te drukken pagina kon niet worden geschreven: {reason}"
+  },
+  "profile.backup.done": {
+    "message": "Back-up van profiel opgeslagen in {path}"
+  },
+  "profile.backup.failed": {
+    "message": "De back-up is mislukt: {reason}"
+  },
+  "profile.backup.here": {
+    "message": "Hier back-up maken"
+  },
+  "profile.backup.picker_failed": {
+    "message": "De mapkiezer kon niet worden geopend: {reason}"
+  },
+  "profile.cancel": {
+    "message": "Annuleren"
+  },
+  "profile.change.button": {
+    "message": "Wachtwoord wijzigen"
+  },
+  "profile.change.done": {
+    "message": "Hoofdwachtwoord gewijzigd."
+  },
+  "profile.change.title": {
+    "message": "Hoofdwachtwoord wijzigen"
+  },
+  "profile.field.current": {
+    "message": "Huidig wachtwoord"
+  },
+  "profile.field.master": {
+    "message": "Hoofdwachtwoord"
+  },
+  "profile.field.new": {
+    "message": "Nieuw wachtwoord"
+  },
+  "profile.field.repeat": {
+    "message": "Herhaal"
+  },
+  "profile.forget.button": {
+    "message": "Aanmeldingen vergeten"
+  },
+  "profile.forget.text": {
+    "message": "Uw accounts, e-mail en instellingen blijven; u meldt zich opnieuw bij elk account aan."
+  },
+  "profile.forget.title": {
+    "message": "Opgeslagen aanmeldingen vergeten?"
+  },
+  "profile.forgot": {
+    "message": "Ik ben het vergeten"
+  },
+  "profile.problem.differ": {
+    "message": "De twee wachtwoorden komen niet overeen."
+  },
+  "profile.problem.not_saved": {
+    "message": "Het profiel kon niet worden opgeslagen."
+  },
+  "profile.problem.too_short": {
+    "message": "Minstens 8 tekens."
+  },
+  "profile.problem.wrong": {
+    "message": "Dat is niet het hoofdwachtwoord."
+  },
+  "profile.remove.about": {
+    "message": "Opgeslagen aanmeldingen werken dan alleen op deze computer."
+  },
+  "profile.remove.button": {
+    "message": "Wachtwoord verwijderen"
+  },
+  "profile.remove.done": {
+    "message": "Hoofdwachtwoord verwijderd."
+  },
+  "profile.remove.title": {
+    "message": "Hoofdwachtwoord verwijderen"
+  },
+  "profile.set.about": {
+    "message": "Het vergrendelt uw opgeslagen aanmeldingen. Nadat u dit profiel op een nieuw systeem hebt hersteld, voert u het eenmaal in en gaat u verder waar u was gebleven. Als u het vergeet, kan het niet worden hersteld."
+  },
+  "profile.set.button": {
+    "message": "Wachtwoord instellen"
+  },
+  "profile.set.done": {
+    "message": "Hoofdwachtwoord ingesteld."
+  },
+  "profile.set.title": {
+    "message": "Hoofdwachtwoord instellen"
+  },
+  "profile.unlock.about": {
+    "message": "Voer het hoofdwachtwoord van dit profiel in om de opgeslagen aanmeldingen te gebruiken."
+  },
+  "profile.unlock.button": {
+    "message": "Ontgrendelen"
+  },
+  "profile.unlock.done": {
+    "message": "Opgeslagen aanmeldingen ontgrendeld."
+  },
+  "profile.unlock.title": {
+    "message": "Uw profiel ontgrendelen"
+  },
+  "profile.working": {
+    "message": "Bezig…"
+  },
+  "rail.accounts": {
+    "message": "Accounts"
+  },
+  "rail.add_account": {
+    "message": "Account toevoegen"
+  },
+  "rail.menu.about": {
+    "message": "Over Sirona Mail"
+  },
+  "rail.menu.accounts": {
+    "message": "Accounts…"
+  },
+  "rail.menu.add_account": {
+    "message": "Account toevoegen…"
+  },
+  "rail.menu.rules": {
+    "message": "Regels…"
+  },
+  "rail.menu.settings": {
+    "message": "Instellingen…"
+  },
+  "rail.menu.shortcuts": {
+    "message": "Sneltoetsen"
+  },
+  "rail.narrow": {
+    "message": "Alleen pictogrammen"
+  },
+  "rail.settings": {
+    "message": "Instellingen"
+  },
+  "rail.switcher_keys": {
+    "message": "{key}1…9 wisselen · {key}0 opent"
+  },
+  "rail.wide": {
+    "message": "Namen naast de pictogrammen tonen"
+  },
+  "reading.add_contact": {
+    "message": "Aan contactpersonen toevoegen"
+  },
+  "reading.conversation": {
+    "message": "Ook in dit gesprek"
+  },
+  "reading.copy": {
+    "message": "Kopiëren"
+  },
+  "reading.date": {
+    "message": "%a %d-%m-%Y %H:%M"
+  },
+  "reading.edit_draft": {
+    "message": "Concept bewerken"
+  },
+  "reading.forward": {
+    "message": "Doorsturen"
+  },
+  "reading.link.open": {
+    "message": "Toch openen"
+  },
+  "reading.link.text": {
+    "message": "In de tekst staat {named}, maar de koppeling gaat naar {url}. E-mail die verbergt waar een koppeling naartoe leidt, is vaak oplichting."
+  },
+  "reading.link.title": {
+    "message": "Deze koppeling opent {url}"
+  },
+  "reading.loading": {
+    "message": "Laden…"
+  },
+  "reading.none": {
+    "message": "Selecteer een item om te lezen"
+  },
+  "reading.pictures.always": {
+    "message": "Altijd van afzender"
+  },
+  "reading.pictures.hidden": {
+    "message": "Afbeeldingen van internet zijn verborgen om uw privacy te beschermen."
+  },
+  "reading.pictures.show": {
+    "message": "Afbeeldingen weergeven"
+  },
+  "reading.reply": {
+    "message": "Beantwoorden"
+  },
+  "reading.reply_all": {
+    "message": "Allen beantwoorden"
+  },
+  "reading.selected": {
+    "message": "{count, plural, one {# bericht geselecteerd} other {# berichten geselecteerd}}"
+  },
+  "reading.to": {
+    "message": "Aan: {address}"
+  },
+  "receipts.asked": {
+    "message": "De afzender heeft gevraagd om een melding wanneer u dit leest."
+  },
+  "receipts.ignore": {
+    "message": "Negeren"
+  },
+  "receipts.send": {
+    "message": "Bevestiging verzenden"
+  },
+  "respond.quote.date": {
+    "message": "%a %d-%m-%Y %H:%M"
+  },
+  "respond.quote.header": {
+    "message": "Op {date} schreef {from}:"
+  },
+  "ribbon.accounts": {
+    "message": "Accounts"
+  },
+  "ribbon.actions": {
+    "message": "Acties"
+  },
+  "ribbon.ai": {
+    "message": "AI"
+  },
+  "ribbon.arrange": {
+    "message": "Rangschikken"
+  },
+  "ribbon.clean_up": {
+    "message": "Opschonen"
+  },
+  "ribbon.delete": {
+    "message": "Verwijderen"
+  },
+  "ribbon.go_to": {
+    "message": "Ga naar"
+  },
+  "ribbon.home": {
+    "message": "Start"
+  },
+  "ribbon.import": {
+    "message": "Importeren"
+  },
+  "ribbon.mail": {
+    "message": "E-mail"
+  },
+  "ribbon.move": {
+    "message": "Verplaatsen"
+  },
+  "ribbon.new": {
+    "message": "Nieuw"
+  },
+  "ribbon.options": {
+    "message": "Opties"
+  },
+  "ribbon.reading": {
+    "message": "Lezen"
+  },
+  "ribbon.respond": {
+    "message": "Reageren"
+  },
+  "ribbon.send_receive": {
+    "message": "Verzenden/ontvangen"
+  },
+  "ribbon.share": {
+    "message": "Delen"
+  },
+  "ribbon.show": {
+    "message": "Tonen"
+  },
+  "ribbon.tags": {
+    "message": "Labels"
+  },
+  "ribbon.zoom": {
+    "message": "Zoom"
+  },
+  "rules.account_read_failed": {
+    "message": "De regels van het account konden niet worden gelezen: {reason}"
+  },
+  "rules.attachment": {
+    "message": "Heeft een bijlage"
+  },
+  "rules.bad_forward": {
+    "message": "Doorsturen naar heeft een e-mailadres nodig."
+  },
+  "rules.cancel": {
+    "message": "Annuleren"
+  },
+  "rules.close": {
+    "message": "Sluiten"
+  },
+  "rules.delete": {
+    "message": "Verwijderen"
+  },
+  "rules.delete.title": {
+    "message": "Deze regel verwijderen?"
+  },
+  "rules.dont_move": {
+    "message": "Niet verplaatsen"
+  },
+  "rules.edit": {
+    "message": "Regel bewerken"
+  },
+  "rules.empty": {
+    "message": "Nog geen regels."
+  },
+  "rules.field.forward": {
+    "message": "Doorsturen naar"
+  },
+  "rules.field.from": {
+    "message": "Van bevat"
+  },
+  "rules.field.move_to": {
+    "message": "Verplaatsen naar"
+  },
+  "rules.field.name": {
+    "message": "Naam"
+  },
+  "rules.field.subject": {
+    "message": "Onderwerp bevat"
+  },
+  "rules.field.to": {
+    "message": "Aan bevat"
+  },
+  "rules.flag": {
+    "message": "Markeren met vlag"
+  },
+  "rules.forward.local": {
+    "message": "Voor doorsturen zijn regels op de server nodig; de regels van dit account worden in de app uitgevoerd."
+  },
+  "rules.heading.then": {
+    "message": "DOE DIT"
+  },
+  "rules.heading.when": {
+    "message": "WANNEER ER EEN NIEUW BERICHT BINNENKOMT"
+  },
+  "rules.local": {
+    "message": "Deze server bewaart geen regels, dus voert Sirona Mail ze uit op nieuwe e-mail in Postvak IN zolang het geopend is."
+  },
+  "rules.locked": {
+    "message": "Doet meer dan hier wordt getoond; wijzig het op het web."
+  },
+  "rules.main_closed": {
+    "message": "Het hoofdvenster is gesloten."
+  },
+  "rules.mark_read": {
+    "message": "Als gelezen markeren"
+  },
+  "rules.need_then": {
+    "message": "Geef aan wat er moet gebeuren: verplaatsen, als gelezen markeren of verwijderen."
+  },
+  "rules.need_when": {
+    "message": "Geef aan welke e-mail: vul Van, Aan of Onderwerp in."
+  },
+  "rules.new": {
+    "message": "Nieuwe regel"
+  },
+  "rules.off": {
+    "message": "Uit"
+  },
+  "rules.raise": {
+    "message": "Omhoog: wordt vóór de regel erboven gecontroleerd"
+  },
+  "rules.read_failed": {
+    "message": "De regels konden niet worden gelezen: {reason}"
+  },
+  "rules.reading": {
+    "message": "Regels lezen…"
+  },
+  "rules.run": {
+    "message": "Nu op Postvak IN uitvoeren"
+  },
+  "rules.sample": {
+    "message": "De voorbeeldaccounts bewaren geen regels. Voeg eerst uw eigen account toe."
+  },
+  "rules.save": {
+    "message": "Opslaan"
+  },
+  "rules.still_reading": {
+    "message": "De regels van dit account worden nog gelezen; probeer het zo opnieuw."
+  },
+  "rules.summary.attachment": {
+    "message": "heeft een bijlage"
+  },
+  "rules.summary.delete": {
+    "message": "verwijderen"
+  },
+  "rules.summary.every": {
+    "message": "Elk bericht"
+  },
+  "rules.summary.flag": {
+    "message": "markeren met vlag"
+  },
+  "rules.summary.forward": {
+    "message": "doorsturen naar {to}"
+  },
+  "rules.summary.from": {
+    "message": "Van bevat ‘{text}’"
+  },
+  "rules.summary.mark_read": {
+    "message": "als gelezen markeren"
+  },
+  "rules.summary.move_to": {
+    "message": "verplaatsen naar {folder}"
+  },
+  "rules.summary.subject": {
+    "message": "Onderwerp bevat ‘{text}’"
+  },
+  "rules.summary.to": {
+    "message": "Aan bevat ‘{text}’"
+  },
+  "rules.title": {
+    "message": "Regels voor {account}"
+  },
+  "settings.ai.hint": {
+    "message": "Uit totdat u het aanzet. Kies uw AI-service en plak de API-sleutel uit uw account daar; de modellen worden dan weergegeven. Tekst gaat alleen naar die service. Met Ollama of LM Studio op deze computer verlaat niets de computer."
+  },
+  "settings.ai.key": {
+    "message": "API-sleutel"
+  },
+  "settings.ai.key_saved": {
+    "message": "Opgeslagen; typ om te vervangen, wis om te verwijderen"
+  },
+  "settings.ai.model": {
+    "message": "Model"
+  },
+  "settings.ai.never": {
+    "message": "Nooit verzonden: versleutelde e-mail, aanmeldcodes, wachtwoordherstel en e-mail in Ongewenste e-mail. Er gaan hooguit 12.000 tekens van een e-mail."
+  },
+  "settings.ai.not_allowed": {
+    "message": "Gewoon http:// is alleen toegestaan voor een server op deze computer; gebruik https://."
+  },
+  "settings.ai.on": {
+    "message": "AI gebruiken"
+  },
+  "settings.ai.review": {
+    "message": "Eerst tonen wat het AI-schrijven in het opstelvenster verzendt"
+  },
+  "settings.ai.review_group": {
+    "message": "Vóór verzenden"
+  },
+  "settings.ai.sent": {
+    "message": "Verzonden in de afgelopen 30 dagen"
+  },
+  "settings.ai.sent_hint": {
+    "message": "Elk verzoek precies zoals het is verzonden, bewaard op deze computer."
+  },
+  "settings.ai.server": {
+    "message": "Adres"
+  },
+  "settings.ai.server_group": {
+    "message": "Modelserver"
+  },
+  "settings.apply": {
+    "message": "Toepassen"
+  },
+  "settings.autostart": {
+    "message": "Starten met het systeem"
+  },
+  "settings.autostart.failed": {
+    "message": "Starten met het systeem kon niet worden ingesteld: {reason}"
+  },
+  "settings.badge": {
+    "message": "App-pictogram"
+  },
+  "settings.badge.show": {
+    "message": "Aantal ongelezen berichten op het taakbalkpictogram tonen"
+  },
+  "settings.blocked": {
+    "message": "Geblokkeerde afzenders"
+  },
+  "settings.blocked.list": {
+    "message": "Geblokkeerd"
+  },
+  "settings.cancel": {
+    "message": "Annuleren"
+  },
+  "settings.command_bar.ribbon": {
+    "message": "Lint"
+  },
+  "settings.command_bar.simplified": {
+    "message": "Vereenvoudigd lint"
+  },
+  "settings.command_bar.toolbar": {
+    "message": "Werkbalk"
+  },
+  "settings.commands": {
+    "message": "Opdrachten"
+  },
+  "settings.density": {
+    "message": "Dichtheid"
+  },
+  "settings.density.compact": {
+    "message": "Compact"
+  },
+  "settings.density.normal": {
+    "message": "Normaal"
+  },
+  "settings.density.roomy": {
+    "message": "Ruim"
+  },
+  "settings.directory": {
+    "message": "Bedrijfsadreslijst (LDAP)"
+  },
+  "settings.directory.address": {
+    "message": "Server"
+  },
+  "settings.directory.base": {
+    "message": "Zoekbasis"
+  },
+  "settings.directory.hint": {
+    "message": "Mensen die daar worden gevonden, worden voorgesteld wanneer u een adres typt."
+  },
+  "settings.directory.password": {
+    "message": "Wachtwoord"
+  },
+  "settings.directory.user": {
+    "message": "Gebruiker"
+  },
+  "settings.empty": {
+    "message": "Verwijderde items en Ongewenste e-mail"
+  },
+  "settings.empty.after": {
+    "message": "E-mail in Verwijderde items en Ongewenste e-mail verwijderen na"
+  },
+  "settings.empty.days": {
+    "message": "dagen"
+  },
+  "settings.empty.hint": {
+    "message": "Geteld vanaf het moment dat deze app het daar voor het eerst zag, terwijl de app draait."
+  },
+  "settings.first_day": {
+    "message": "Eerste dag van de week"
+  },
+  "settings.first_day.monday": {
+    "message": "Maandag"
+  },
+  "settings.first_day.saturday": {
+    "message": "Zaterdag"
+  },
+  "settings.first_day.sunday": {
+    "message": "Zondag"
+  },
+  "settings.forget": {
+    "message": "Vergeten"
+  },
+  "settings.language": {
+    "message": "Taal"
+  },
+  "settings.language.system": {
+    "message": "Zoals het systeem"
+  },
+  "settings.mark_read": {
+    "message": "Markeren als gelezen"
+  },
+  "settings.mark_read.after": {
+    "message": "Als gelezen markeren na"
+  },
+  "settings.mark_read.seconds": {
+    "message": "seconden"
+  },
+  "settings.master": {
+    "message": "Hoofdwachtwoord"
+  },
+  "settings.master.change": {
+    "message": "Wijzigen…"
+  },
+  "settings.master.forget_here": {
+    "message": "Vergeten op deze computer"
+  },
+  "settings.master.forgotten": {
+    "message": "Bij de volgende start wordt om het hoofdwachtwoord gevraagd."
+  },
+  "settings.master.locked": {
+    "message": "Opgeslagen aanmeldingen zijn vergrendeld. Voer het hoofdwachtwoord in om ze op deze computer te gebruiken."
+  },
+  "settings.master.none": {
+    "message": "Zonder hoofdwachtwoord werken opgeslagen aanmeldingen alleen op deze computer. Na een nieuwe systeeminstallatie meldt u zich opnieuw bij elk account aan."
+  },
+  "settings.master.remove": {
+    "message": "Verwijderen…"
+  },
+  "settings.master.set": {
+    "message": "Opgeslagen aanmeldingen zijn met uw hoofdwachtwoord vergrendeld. Voer het na het herstellen van dit profiel eenmaal in om door te gaan."
+  },
+  "settings.master.set_button": {
+    "message": "Hoofdwachtwoord instellen…"
+  },
+  "settings.master.unlock": {
+    "message": "Ontgrendelen…"
+  },
+  "settings.menu_bar": {
+    "message": "De menubalk weergeven"
+  },
+  "settings.ok": {
+    "message": "OK"
+  },
+  "settings.page.ai": {
+    "message": "AI-assistent"
+  },
+  "settings.page.appearance": {
+    "message": "Uiterlijk"
+  },
+  "settings.page.calendar": {
+    "message": "Agenda"
+  },
+  "settings.page.mail": {
+    "message": "E-mail"
+  },
+  "settings.page.profile": {
+    "message": "Profiel"
+  },
+  "settings.pictures": {
+    "message": "Afbeeldingen"
+  },
+  "settings.pictures.always": {
+    "message": "Afbeeldingen altijd weergeven"
+  },
+  "settings.pictures.hint": {
+    "message": "Afbeeldingen van internet kunnen de afzender laten weten dat u de e-mail hebt geopend."
+  },
+  "settings.pictures.trusted": {
+    "message": "Altijd weergegeven van"
+  },
+  "settings.profile.back_up": {
+    "message": "Back-up van profiel maken…"
+  },
+  "settings.profile.folder": {
+    "message": "Profielmap"
+  },
+  "settings.profile.move_hint": {
+    "message": "Om naar een nieuwe computer te verhuizen, zet u daar een back-up terug in de profielmap."
+  },
+  "settings.templates": {
+    "message": "Sjablonen"
+  },
+  "settings.templates.remove": {
+    "message": "Verwijderen"
+  },
+  "settings.text_size": {
+    "message": "Tekstgrootte"
+  },
+  "settings.text_size.larger": {
+    "message": "Groter"
+  },
+  "settings.text_size.largest": {
+    "message": "Grootst"
+  },
+  "settings.text_size.normal": {
+    "message": "Normaal"
+  },
+  "settings.text_size.smaller": {
+    "message": "Kleiner"
+  },
+  "settings.theme": {
+    "message": "Thema"
+  },
+  "settings.theme.dark": {
+    "message": "Donker"
+  },
+  "settings.theme.light": {
+    "message": "Licht"
+  },
+  "settings.theme.system": {
+    "message": "Systeem"
+  },
+  "settings.title": {
+    "message": "Instellingen"
+  },
+  "settings.tray.show": {
+    "message": "Pictogram in het systeemvak weergeven"
+  },
+  "settings.undo_send": {
+    "message": "Verzenden ongedaan maken"
+  },
+  "settings.undo_send.off": {
+    "message": "Uit"
+  },
+  "settings.undo_send.seconds": {
+    "message": "{seconds} s"
+  },
+  "settings.updates": {
+    "message": "Updates"
+  },
+  "settings.updates.check": {
+    "message": "Melden wanneer er een nieuwe versie is"
+  },
+  "settings.work_hours": {
+    "message": "Werktijden"
+  },
+  "settings.zone": {
+    "message": "Tweede tijdzone"
+  },
+  "settings.zone.find": {
+    "message": "Zoek een plaats"
+  },
+  "settings.zone.none": {
+    "message": "Geen"
+  },
+  "share.choose": {
+    "message": "Kies de accounts die u wilt doorgeven."
+  },
+  "share.code_apart": {
+    "message": "Geef de code los van de tekst door, bijv. mondeling; met alleen de tekst gaat niets open."
+  },
+  "share.copy": {
+    "message": "De tekst kopiëren"
+  },
+  "share.how": {
+    "message": "Op het andere apparaat: Accounts › Toevoegen vanaf een ander apparaat, daarna deze code."
+  },
+  "share.make": {
+    "message": "Code maken"
+  },
+  "share.making": {
+    "message": "Maken…"
+  },
+  "share.no_oauth": {
+    "message": "Aanmeldingen bij Google en Microsoft worden niet doorgegeven: het andere apparaat meldt zich zelf aan."
+  },
+  "share.no_qr": {
+    "message": "Te lang voor een QR-code; geef de tekst of het bestand door."
+  },
+  "share.not_saved": {
+    "message": "Niet opgeslagen: {reason}"
+  },
+  "share.passwords": {
+    "message": "Met de wachtwoorden"
+  },
+  "share.receive.about": {
+    "message": "Plak de tekst die vanaf het andere apparaat is gedeeld, of open het bestand ervan."
+  },
+  "share.receive.add": {
+    "message": "De accounts toevoegen"
+  },
+  "share.receive.added": {
+    "message": "{count, plural, =0 {Al deze accounts zijn hier al aanwezig.} one {# account is toegevoegd.} other {# accounts zijn toegevoegd.}}"
+  },
+  "share.receive.code": {
+    "message": "Code"
+  },
+  "share.receive.not_added": {
+    "message": "{address} is niet toegevoegd: {reason}"
+  },
+  "share.receive.open": {
+    "message": "Een bestand openen…"
+  },
+  "share.receive.opening": {
+    "message": "Openen…"
+  },
+  "share.receive.title": {
+    "message": "Toevoegen vanaf een ander apparaat"
+  },
+  "share.receive.unreadable": {
+    "message": "Het bestand kon niet worden gelezen: {reason}"
+  },
+  "share.save": {
+    "message": "Opslaan in een bestand…"
+  },
+  "share.saved": {
+    "message": "Opgeslagen als {path}."
+  },
+  "share.title": {
+    "message": "Accounts delen"
+  },
+  "shared.add": {
+    "message": "Toevoegen"
+  },
+  "shared.address": {
+    "message": "Adres"
+  },
+  "shared.asking": {
+    "message": "De server wordt gevraagd…"
+  },
+  "shared.bad_address": {
+    "message": "Typ één e-mailadres."
+  },
+  "shared.exists": {
+    "message": "Dit adres is hier al geopend."
+  },
+  "shared.intro.address": {
+    "message": "Typ het adres van een postvak dat {owner} mag openen, zoals het gedeelde postvak van een team. Er wordt aangemeld als {owner}."
+  },
+  "shared.intro.listed": {
+    "message": "Postvakken die anderen op de server met dit account hebben gedeeld. Kies er een:"
+  },
+  "shared.list_failed": {
+    "message": "De gedeelde postvakken konden niet worden weergegeven: {reason}"
+  },
+  "shared.name": {
+    "message": "Naam"
+  },
+  "shared.none": {
+    "message": "De server toont geen postvakken die met dit account zijn gedeeld."
+  },
+  "shared.note": {
+    "message": "E-mail die u daaruit verzendt, gaat als dit adres; de server moet dit account toestaan als dit adres te verzenden."
+  },
+  "shared.pick_one": {
+    "message": "Kies een postvak uit de lijst."
+  },
+  "shared.title": {
+    "message": "Gedeeld postvak toevoegen"
+  },
+  "shared.unoffered": {
+    "message": "Dit account kan geen gedeelde postvakken openen: Gmail en POP3 hebben die niet."
+  },
+  "snooze.button": {
+    "message": "Uitstellen"
+  },
+  "snooze.done": {
+    "message": "Uitgesteld tot {when}."
+  },
+  "snooze.folder_failed": {
+    "message": "De map {folder} kon niet worden gemaakt."
+  },
+  "snooze.later_today": {
+    "message": "Later vandaag"
+  },
+  "snooze.next_week": {
+    "message": "Volgende week"
+  },
+  "snooze.pick": {
+    "message": "Datum en tijd kiezen…"
+  },
+  "snooze.pick.action": {
+    "message": "Uitstellen"
+  },
+  "snooze.pick.title": {
+    "message": "Uitstellen tot"
+  },
+  "snooze.save_failed": {
+    "message": "Uitstellingen zijn niet opgeslagen: {reason}"
+  },
+  "snooze.this_weekend": {
+    "message": "Dit weekend"
+  },
+  "snooze.tomorrow": {
+    "message": "Morgen"
+  },
+  "snooze.when": {
+    "message": "%a %-d %b, %H:%M"
+  },
+  "tasks.cancel": {
+    "message": "Annuleren"
+  },
+  "tasks.change_failed": {
+    "message": "De taak is niet gewijzigd: {reason}"
+  },
+  "tasks.completed": {
+    "message": "Voltooid ({count})"
+  },
+  "tasks.delete": {
+    "message": "Verwijderen"
+  },
+  "tasks.dialog.edit": {
+    "message": "Taak bewerken"
+  },
+  "tasks.due": {
+    "message": "Vervalt {due}"
+  },
+  "tasks.edit": {
+    "message": "Bewerken"
+  },
+  "tasks.empty": {
+    "message": "Geen taken in deze lijst."
+  },
+  "tasks.field.due": {
+    "message": "Vervaldatum"
+  },
+  "tasks.field.notes": {
+    "message": "Notities"
+  },
+  "tasks.field.title": {
+    "message": "Titel"
+  },
+  "tasks.loading": {
+    "message": "Laden…"
+  },
+  "tasks.no_due": {
+    "message": "Geen vervaldatum"
+  },
+  "tasks.no_lists": {
+    "message": "Dit account heeft geen takenlijsten."
+  },
+  "tasks.no_results": {
+    "message": "Geen overeenkomende taak."
+  },
+  "tasks.save": {
+    "message": "Opslaan"
+  },
+  "tasks.title": {
+    "message": "Taken"
+  },
+  "templates.no_subject": {
+    "message": "(Geen onderwerp)"
+  },
+  "time.at": {
+    "message": "Om"
+  },
+  "time.cancel": {
+    "message": "Annuleren"
+  },
+  "time.in_past": {
+    "message": "Kies een tijd die nog in de toekomst ligt."
+  },
+  "toolbar.archive": {
+    "message": "Archiveren"
+  },
+  "toolbar.back": {
+    "message": "Terug"
+  },
+  "toolbar.delete": {
+    "message": "Verwijderen"
+  },
+  "toolbar.export_contacts": {
+    "message": "Exporteren…"
+  },
+  "toolbar.export_contacts.tip": {
+    "message": "Iedereen opslaan in een .vcf-bestand"
+  },
+  "toolbar.flag": {
+    "message": "Markeren"
+  },
+  "toolbar.forward": {
+    "message": "Vooruit"
+  },
+  "toolbar.forward_mail": {
+    "message": "Doorsturen"
+  },
+  "toolbar.icon_size": {
+    "message": "Pictogramgrootte"
+  },
+  "toolbar.icon_size.default": {
+    "message": "Standaard"
+  },
+  "toolbar.icon_size.huge": {
+    "message": "Zeer groot (48×48)"
+  },
+  "toolbar.icon_size.large": {
+    "message": "Groot (32×32)"
+  },
+  "toolbar.icon_size.medium": {
+    "message": "Gemiddeld (22×22)"
+  },
+  "toolbar.icon_size.small": {
+    "message": "Klein (16×16)"
+  },
+  "toolbar.import_contacts": {
+    "message": "Importeren…"
+  },
+  "toolbar.import_contacts.tip": {
+    "message": "De mensen uit een .vcf-bestand toevoegen"
+  },
+  "toolbar.label": {
+    "message": "Label"
+  },
+  "toolbar.label.remove": {
+    "message": "‘{name}’ verwijderen"
+  },
+  "toolbar.light_mail": {
+    "message": "Lichte e-mail"
+  },
+  "toolbar.light_mail.off": {
+    "message": "E-mail in donkere modus weergeven"
+  },
+  "toolbar.light_mail.on": {
+    "message": "E-mail in lichte modus weergeven"
+  },
+  "toolbar.move": {
+    "message": "Verplaatsen"
+  },
+  "toolbar.new_contact": {
+    "message": "Nieuwe contactpersoon"
+  },
+  "toolbar.new_event": {
+    "message": "Nieuwe afspraak"
+  },
+  "toolbar.new_group": {
+    "message": "Nieuwe groep"
+  },
+  "toolbar.new_mail": {
+    "message": "Nieuwe e-mail"
+  },
+  "toolbar.new_note": {
+    "message": "Nieuwe notitie"
+  },
+  "toolbar.new_task": {
+    "message": "Nieuwe taak"
+  },
+  "toolbar.not_junk": {
+    "message": "Geen ongewenste e-mail"
+  },
+  "toolbar.read_unread": {
+    "message": "Gelezen/ongelezen"
+  },
+  "toolbar.reply": {
+    "message": "Beantwoorden"
+  },
+  "toolbar.reply_all": {
+    "message": "Allen beantwoorden"
+  },
+  "toolbar.report_junk": {
+    "message": "Rapporteren"
+  },
+  "toolbar.side_pane": {
+    "message": "Zijvenster weergeven of verbergen"
+  },
+  "toolbar.style.icons": {
+    "message": "Alleen pictogrammen"
+  },
+  "toolbar.style.icons_text": {
+    "message": "Pictogrammen en tekst"
+  },
+  "toolbar.style.text": {
+    "message": "Alleen tekst"
+  },
+  "toolbar.style.text_under": {
+    "message": "Tekst onder pictogrammen"
+  },
+  "toolbar.tasks": {
+    "message": "Taken"
+  },
+  "toolbar.text_position": {
+    "message": "Tekstpositie"
+  },
+  "toolbar.today": {
+    "message": "Vandaag"
+  },
+  "tray.new_mail": {
+    "message": "Nieuwe e-mail"
+  },
+  "tray.no_unread": {
+    "message": "Geen ongelezen e-mail"
+  },
+  "tray.open": {
+    "message": "Sirona Mail openen"
+  },
+  "tray.quit": {
+    "message": "Afsluiten"
+  },
+  "tray.unread": {
+    "message": "{count} ongelezen"
+  },
+  "unsubscribe.button": {
+    "message": "Afmelden"
+  },
+  "unsubscribe.done": {
+    "message": "Afgemeld. Het kan voor de lijst een paar dagen duren."
+  },
+  "unsubscribe.failed": {
+    "message": "Niet afgemeld: {reason}"
+  },
+  "unsubscribe.list": {
+    "message": "Deze e-mail komt van een mailinglijst."
+  },
+  "unsubscribe.text": {
+    "message": "De lijst wordt direct op de hoogte gebracht; er wordt geen pagina geopend."
+  },
+  "unsubscribe.title": {
+    "message": "Afmelden bij {sender}?"
+  },
+  "viewer.status.attachments": {
+    "message": "{count, plural, one {# bijlage} other {# bijlagen}}"
+  },
+  "viewer.status.fitted": {
+    "message": "Passend verkleind ({percent}%)"
+  },
+  "viewer.status.html": {
+    "message": "HTML"
+  },
+  "viewer.status.pictures_blocked": {
+    "message": "Externe afbeeldingen geblokkeerd"
+  },
+  "viewer.status.pictures_shown": {
+    "message": "Externe afbeeldingen weergegeven"
+  },
+  "viewer.status.plain": {
+    "message": "Tekst zonder opmaak"
+  },
+  "viewer.zoom.in": {
+    "message": "Inzoomen"
+  },
+  "viewer.zoom.out": {
+    "message": "Uitzoomen"
+  },
+  "viewer.zoom.reset": {
+    "message": "Terug naar 100%"
+  },
+  "common.close": {
+    "message": "Sluiten"
+  },
+  "common.more": {
+    "message": "Meer acties"
+  },
+  "calendar.month.previous": {
+    "message": "Vorige maand"
+  },
+  "calendar.month.next": {
+    "message": "Volgende maand"
+  },
+  "settings.ai.key_paste": {
+    "message": "Plak de sleutel van de website van de service"
+  },
+  "settings.ai.model_choose": {
+    "message": "Kies een model"
+  },
+  "settings.ai.model_find": {
+    "message": "Zoek een model"
+  },
+  "settings.ai.model_hint": {
+    "message": "De naam van het model"
+  },
+  "settings.ai.other": {
+    "message": "Andere server…"
+  },
+  "settings.ai.service": {
+    "message": "Service"
+  },
+  "settings.ai.models_failed": {
+    "message": "De service gaf geen modellijst: {reason}"
+  },
+  "ai.translate.asking": {
+    "message": "Vertalen naar {to}…"
+  },
+  "ai.translate.done": {
+    "message": "Vertaald: {from} → {to}"
+  },
+  "ai.translate.into": {
+    "message": "Vertaling naar {to}"
+  },
+  "ai.translate.language": {
+    "message": "Vertalen naar"
+  },
+  "ai.translate.original": {
+    "message": "Origineel weergeven"
+  },
+  "ai.translate.check": {
+    "message": "Vertaald door {model}, dat fouten kan maken; controleer wat belangrijk is."
+  },
+  "ai.translate.nothing": {
+    "message": "Deze e-mail bevat geen tekst om te vertalen."
+  },
+  "mail.group.this_week": {
+    "message": "Deze week"
+  },
+  "mail.group.this_month": {
+    "message": "Deze maand"
+  },
+  "mail.group.last_month": {
+    "message": "Vorige maand"
+  },
+  "settings.ai.sent_open": {
+    "message": "{count, plural, =0 {Niets verzonden} one {# verzoek weergeven…} other {# verzoeken weergeven…}}"
+  },
+  "attachments.download": {
+    "message": "Downloaden"
+  },
+  "attachments.print": {
+    "message": "Afdrukken"
+  },
+  "ribbon.reading_pane.right": {
+    "message": "Rechts weergeven"
+  },
+  "ribbon.reading_pane.bottom": {
+    "message": "Onderaan weergeven"
+  },
+  "ribbon.reading_pane.off": {
+    "message": "Scherm vullen"
+  },
+  "ribbon.reading_pane.popout": {
+    "message": "Alleen pop-out"
+  },
+  "ribbon.density.roomy": {
+    "message": "Ruim"
+  },
+  "ribbon.density.cozy": {
+    "message": "Comfortabel"
+  },
+  "ribbon.density.compact": {
+    "message": "Compact"
+  },
+  "ribbon.view_settings": {
+    "message": "Weergave-instellingen"
+  },
+  "ribbon.conversations": {
+    "message": "Gesprekken"
+  },
+  "ribbon.message_preview": {
+    "message": "Berichtvoorbeeld"
+  },
+  "ribbon.ribbon": {
+    "message": "Lint"
+  },
+  "ribbon.folder_pane": {
+    "message": "Mappenvenster"
+  },
+  "ribbon.reading_pane": {
+    "message": "Leesvenster"
+  },
+  "ribbon.density": {
+    "message": "Dichtheid"
+  },
+  "ribbon.settings": {
+    "message": "Instellingen"
+  },
+  "ribbon.messages": {
+    "message": "Berichten"
+  },
+  "ribbon.layout": {
+    "message": "Indeling"
+  },
+  "mail.column.from": {
+    "message": "Van"
+  },
+  "mail.column.subject": {
+    "message": "Onderwerp"
+  },
+  "mail.column.received": {
+    "message": "Ontvangen"
+  },
+  "reading.close": {
+    "message": "Sluiten"
+  },
+  "reading.previous": {
+    "message": "Vorige e-mail"
+  },
+  "reading.next": {
+    "message": "Volgende e-mail"
+  },
+  "toolbar.block": {
+    "message": "Blokkeren"
+  },
+  "toolbar.meeting": {
+    "message": "Vergadering"
+  },
+  "toolbar.meeting.tip": {
+    "message": "Met een vergadering beantwoorden: iedereen op deze e-mail wordt uitgenodigd"
+  },
+  "toolbar.categorize": {
+    "message": "Categoriseren"
+  },
+  "toolbar.print": {
+    "message": "Afdrukken"
+  },
+  "ribbon.print": {
+    "message": "Afdrukken"
+  },
+  "calendar.span.days": {
+    "message": "{count} dagen"
+  },
+  "calendar.span.day_count": {
+    "message": "{count, plural, one {# dag} other {# dagen}}"
+  },
+  "ribbon.time_scale": {
+    "message": "Tijdschaal"
+  },
+  "ribbon.time_scale.minutes": {
+    "message": "{minutes} minuten"
+  },
+  "ribbon.calendar_settings": {
+    "message": "Agenda-instellingen"
+  },
+  "settings.time_scale": {
+    "message": "Tijdschaal"
+  },
+  "settings.week_numbers": {
+    "message": "Weeknummers weergeven"
+  },
+  "contacts.favourites": {
+    "message": "Favorieten"
+  },
+  "toolbar.email_contact": {
+    "message": "E-mail"
+  },
+  "toolbar.share_vcard": {
+    "message": "Delen als vCard"
+  },
+  "toolbar.favourite": {
+    "message": "Favoriet"
+  },
+  "ribbon.name_order": {
+    "message": "Namen weergeven"
+  },
+  "ribbon.name_order.first": {
+    "message": "Voornaam eerst"
+  },
+  "ribbon.name_order.last": {
+    "message": "Achternaam eerst"
+  }
+}

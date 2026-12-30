@@ -1,0 +1,3644 @@
+{
+  "about.close": {
+    "message": "關閉"
+  },
+  "about.libraries": {
+    "message": "函式庫"
+  },
+  "about.licence.lead": {
+    "message": "本軟體為自由軟體，授權條款："
+  },
+  "about.made_with": {
+    "message": "使用的專案"
+  },
+  "about.part.async_imap": {
+    "message": "與 IMAP 伺服器通訊。"
+  },
+  "about.part.blitz": {
+    "message": "顯示 HTML 郵件。"
+  },
+  "about.part.calcard": {
+    "message": "讀寫行事曆和連絡人名片。"
+  },
+  "about.part.chrono": {
+    "message": "日期與時區。"
+  },
+  "about.part.gpui": {
+    "message": "繪製視窗。"
+  },
+  "about.part.gpui_kit": {
+    "message": "按鈕、清單、功能表和對話方塊。"
+  },
+  "about.part.hickory": {
+    "message": "尋找電子郵件地址的郵件伺服器。"
+  },
+  "about.part.keyring": {
+    "message": "將密碼儲存在系統鑰匙圈中。"
+  },
+  "about.part.lettre": {
+    "message": "透過 SMTP 傳送郵件。"
+  },
+  "about.part.lucide": {
+    "message": "圖示。"
+  },
+  "about.part.mail_parser": {
+    "message": "讀寫郵件。"
+  },
+  "about.part.reqwest": {
+    "message": "與 Microsoft Graph、Gmail 和網路行事曆通訊。"
+  },
+  "about.part.roxmltree": {
+    "message": "讀取 CalDAV 和 CardDAV 回應。"
+  },
+  "about.part.rusqlite": {
+    "message": "保存郵件供離線閱讀。"
+  },
+  "about.part.rustcrypto": {
+    "message": "以主密碼鎖定設定檔。"
+  },
+  "about.part.rustls": {
+    "message": "加密每一個連線。"
+  },
+  "about.part.serde": {
+    "message": "讀寫設定。"
+  },
+  "about.part.simple_icons": {
+    "message": "帳戶清單上的 Apple 標誌。"
+  },
+  "about.part.spellbook": {
+    "message": "使用 Hunspell 字典檢查拼字。"
+  },
+  "about.part.tokio": {
+    "message": "執行網路工作。"
+  },
+  "about.part.vello": {
+    "message": "繪製 HTML 郵件並排版其文字。"
+  },
+  "about.part.zbus": {
+    "message": "與 Linux 桌面通訊。"
+  },
+  "about.shipped": {
+    "message": "隨附元件"
+  },
+  "about.tagline": {
+    "message": "在桌面上處理您帳戶的郵件、行事曆和連絡人。"
+  },
+  "about.title": {
+    "message": "關於 {name}"
+  },
+  "about.trademarks": {
+    "message": "Google 和 Gmail 是 Google LLC 的商標。Microsoft 和 Outlook 是 Microsoft 集團公司的商標。Apple 和 iCloud 是 Apple Inc. 在美國及其他國家/地區註冊的商標。Yahoo、AOL 和 Fastmail 是其各自擁有者的商標。這些名稱和標誌僅用於表示帳戶所屬的服務；Sirona Mail 與上述公司沒有任何關係，亦未獲其背書。"
+  },
+  "about.trademarks.title": {
+    "message": "商標"
+  },
+  "about.version": {
+    "message": "版本 {version}"
+  },
+  "account.add.title": {
+    "message": "新增帳戶"
+  },
+  "account.button.back": {
+    "message": "返回"
+  },
+  "account.button.cancel": {
+    "message": "取消"
+  },
+  "account.button.finish": {
+    "message": "完成"
+  },
+  "account.button.next": {
+    "message": "下一步"
+  },
+  "account.button.save": {
+    "message": "儲存"
+  },
+  "account.check.checking": {
+    "message": "正在檢查伺服器…"
+  },
+  "account.check.failed": {
+    "message": "{reason} 請修正，或再按一次「儲存」以保留現狀。"
+  },
+  "account.edit.title": {
+    "message": "編輯帳戶"
+  },
+  "account.field.address": {
+    "message": "電子郵件地址"
+  },
+  "account.field.aliases": {
+    "message": "其他地址"
+  },
+  "account.field.aliases.placeholder": {
+    "message": "其他寄件地址（如有）"
+  },
+  "account.field.apple": {
+    "message": "Apple 帳戶"
+  },
+  "account.field.apple.placeholder": {
+    "message": "用來登入 Apple 的電子郵件地址"
+  },
+  "account.field.caldav.placeholder": {
+    "message": "CalDAV 伺服器：https://…"
+  },
+  "account.field.carddav.placeholder": {
+    "message": "CardDAV 伺服器：https://…"
+  },
+  "account.field.client_id": {
+    "message": "用戶端 ID"
+  },
+  "account.field.client_secret": {
+    "message": "用戶端密碼"
+  },
+  "account.field.colour": {
+    "message": "色彩"
+  },
+  "account.field.ews": {
+    "message": "Exchange 伺服器"
+  },
+  "account.field.icon": {
+    "message": "圖示"
+  },
+  "account.field.imap": {
+    "message": "IMAP 伺服器"
+  },
+  "account.field.incoming": {
+    "message": "收信方式"
+  },
+  "account.field.jmap": {
+    "message": "JMAP 伺服器"
+  },
+  "account.field.name": {
+    "message": "帳戶名稱"
+  },
+  "account.field.name.placeholder": {
+    "message": "地址的網域"
+  },
+  "account.field.password": {
+    "message": "密碼"
+  },
+  "account.field.password.new": {
+    "message": "新密碼"
+  },
+  "account.field.password.unchanged": {
+    "message": "不變"
+  },
+  "account.field.pop3": {
+    "message": "POP3 伺服器"
+  },
+  "account.field.sender": {
+    "message": "您的姓名"
+  },
+  "account.field.sender.placeholder": {
+    "message": "您的姓名"
+  },
+  "account.field.signature": {
+    "message": "簽名"
+  },
+  "account.field.smtp": {
+    "message": "SMTP 伺服器"
+  },
+  "account.field.username": {
+    "message": "使用者名稱"
+  },
+  "account.field.username.placeholder": {
+    "message": "電子郵件地址"
+  },
+  "account.finish.note": {
+    "message": "按下「完成」後會開啟帳戶。先載入資料夾和最新郵件，接著是行事曆和連絡人。"
+  },
+  "account.finish.note.google": {
+    "message": "按下「完成」後會開啟瀏覽器登入 Google，接著開啟帳戶。先載入資料夾和最新郵件，再來是行事曆和連絡人。"
+  },
+  "account.finish.note.microsoft": {
+    "message": "按下「完成」後會開啟瀏覽器登入 Microsoft，接著開啟帳戶。先載入資料夾和最新郵件，再來是行事曆和連絡人。"
+  },
+  "account.hint.apple": {
+    "message": "用於行事曆和連絡人（當它與 iCloud 郵件地址不同時）。"
+  },
+  "account.hint.ews": {
+    "message": "伺服器位址，例如 mail.example.com；會自動加上 /EWS/Exchange.asmx。Exchange 和 grommunio 也提供行事曆和連絡人。"
+  },
+  "account.hint.ews_username": {
+    "message": "通常為 DOMAIN\\\name 或完整地址；留空表示使用電子郵件地址。"
+  },
+  "account.hint.google": {
+    "message": "您的 Google 應用程式的憑證，請參閱 README › Google 登入。您會在瀏覽器中登入。"
+  },
+  "account.hint.jmap": {
+    "message": "伺服器位址，例如 api.fastmail.com；會在該處查詢工作階段。"
+  },
+  "account.hint.microsoft": {
+    "message": "您的 Microsoft Entra 應用程式的 ID。您會在瀏覽器中登入。"
+  },
+  "account.hint.pop3": {
+    "message": "僅收件匣，郵件保留在伺服器上；已讀標記只保存在這台電腦。"
+  },
+  "account.hint.token": {
+    "message": "若密碼是 API 權杖，請留空。"
+  },
+  "account.icon.address_first": {
+    "message": "請先輸入地址；圖示取自其網域的網站。"
+  },
+  "account.icon.looking": {
+    "message": "正在尋找 {domain} 的圖示…"
+  },
+  "account.icon.none": {
+    "message": "{domain} 沒有此應用程式可用的圖示。"
+  },
+  "account.icon.not_picture": {
+    "message": "此檔案不是此應用程式可讀取的圖片。"
+  },
+  "account.icon.photo": {
+    "message": "帳戶大頭貼"
+  },
+  "account.icon.photo.looking": {
+    "message": "正在取得帳戶大頭貼…"
+  },
+  "account.icon.photo.none": {
+    "message": "未傳回任何圖片。在此版本之前登入的 Google 帳戶必須重新登入以授權。"
+  },
+  "account.icon.photo.tooltip": {
+    "message": "您登入所用帳戶的相片"
+  },
+  "account.icon.picture": {
+    "message": "圖片…"
+  },
+  "account.icon.site": {
+    "message": "網站圖示"
+  },
+  "account.icon.site.tooltip": {
+    "message": "地址網域所屬網站的圖示"
+  },
+  "account.icon.use": {
+    "message": "使用"
+  },
+  "account.lookup.exchange": {
+    "message": "{domain} 使用 Exchange（{source}）：已填入其位址和您的登入名稱。"
+  },
+  "account.lookup.found": {
+    "message": "在 {source} 中找到。請確認後按「下一步」。"
+  },
+  "account.lookup.google": {
+    "message": "{domain} 的郵件託管於 Google（{source}），因此使用 Google 登入。"
+  },
+  "account.lookup.looking": {
+    "message": "正在尋找 {domain} 的伺服器…"
+  },
+  "account.lookup.microsoft": {
+    "message": "{domain} 的郵件託管於 Microsoft（{source}），因此使用 Microsoft 登入。"
+  },
+  "account.lookup.none": {
+    "message": "找不到 {domain} 的設定。請輸入其伺服器。"
+  },
+  "account.manager.about": {
+    "message": "開啟或關閉各帳戶的模組。索引標籤列依此順序顯示帳戶。"
+  },
+  "account.manager.add": {
+    "message": "新增帳戶…"
+  },
+  "account.manager.add_shared": {
+    "message": "新增共用信箱…"
+  },
+  "account.manager.auto_reply": {
+    "message": "自動回覆…"
+  },
+  "account.manager.close": {
+    "message": "關閉"
+  },
+  "account.manager.column.account": {
+    "message": "帳戶"
+  },
+  "account.manager.column.status": {
+    "message": "狀態"
+  },
+  "account.manager.edit": {
+    "message": "編輯…"
+  },
+  "account.manager.move_down": {
+    "message": "下移"
+  },
+  "account.manager.move_up": {
+    "message": "上移"
+  },
+  "account.manager.receive": {
+    "message": "從其他裝置接收…"
+  },
+  "account.manager.remove": {
+    "message": "移除…"
+  },
+  "account.manager.rules": {
+    "message": "規則…"
+  },
+  "account.manager.samples": {
+    "message": "在您新增自己的帳戶之前，會顯示範例帳戶。"
+  },
+  "account.manager.share": {
+    "message": "分享…"
+  },
+  "account.manager.title": {
+    "message": "帳戶"
+  },
+  "account.password.aol": {
+    "message": "應用程式密碼：AOL 的 Account security › Generate app password。"
+  },
+  "account.password.fastmail": {
+    "message": "應用程式密碼：Fastmail 的 Settings › Privacy & Security › App passwords。"
+  },
+  "account.password.icloud": {
+    "message": "App 專用密碼：account.apple.com ›「登入與安全性」。"
+  },
+  "account.password.yahoo": {
+    "message": "應用程式密碼：Yahoo 的 Account security › Generate app password。"
+  },
+  "account.problem.address": {
+    "message": "請輸入帳戶的電子郵件地址。"
+  },
+  "account.problem.aliases": {
+    "message": "其他地址：{reason}"
+  },
+  "account.problem.caldav": {
+    "message": "請輸入行事曆伺服器位址，或讓行事曆保持關閉。"
+  },
+  "account.problem.carddav": {
+    "message": "請輸入連絡人伺服器位址，或讓連絡人保持關閉。"
+  },
+  "account.problem.ews_server": {
+    "message": "請輸入 Exchange 伺服器位址。"
+  },
+  "account.problem.google_app": {
+    "message": "Google 登入需要您應用程式的用戶端 ID 和密碼（README › Google 登入）。"
+  },
+  "account.problem.imap_server": {
+    "message": "請輸入 IMAP 伺服器。"
+  },
+  "account.problem.jmap_server": {
+    "message": "請輸入 JMAP 工作階段位址。"
+  },
+  "account.problem.locked": {
+    "message": "已儲存的登入資訊已鎖定。請先在「設定 › 設定檔」中解鎖。"
+  },
+  "account.problem.microsoft_app": {
+    "message": "Microsoft 登入需要您應用程式的用戶端 ID。"
+  },
+  "account.problem.no_service": {
+    "message": "請至少開啟其中一項。"
+  },
+  "account.problem.password": {
+    "message": "請輸入密碼。"
+  },
+  "account.problem.password_not_saved": {
+    "message": "無法將密碼儲存到設定檔。"
+  },
+  "account.problem.pop3_server": {
+    "message": "請輸入 POP3 伺服器。"
+  },
+  "account.problem.port": {
+    "message": "{text} 不是連接埠號碼。"
+  },
+  "account.problem.sending_remove": {
+    "message": "正在傳送郵件。請於傳送完成後再移除帳戶。"
+  },
+  "account.problem.sending_save": {
+    "message": "正在傳送郵件。請於傳送完成後再儲存一次。"
+  },
+  "account.problem.window_closed": {
+    "message": "主視窗已關閉。"
+  },
+  "account.provider.fastmail.about": {
+    "message": "Fastmail 郵件、行事曆和連絡人"
+  },
+  "account.provider.google.about": {
+    "message": "Gmail 或 Google Workspace"
+  },
+  "account.provider.icloud.about": {
+    "message": "iCloud 郵件、行事曆和聯絡資訊"
+  },
+  "account.provider.microsoft.about": {
+    "message": "Outlook.com、Microsoft 365（公司或學校）"
+  },
+  "account.provider.other": {
+    "message": "其他電子郵件帳戶"
+  },
+  "account.provider.other.about": {
+    "message": "任何供應商；自動查詢伺服器"
+  },
+  "account.provider.yahoo.about": {
+    "message": "Yahoo 郵件和行事曆"
+  },
+  "account.remove.confirm": {
+    "message": "移除"
+  },
+  "account.remove.text": {
+    "message": "{address} 將從 Sirona Mail 移除，包括已儲存的登入資訊，以及保存在這台電腦上的郵件、行事曆和連絡人。伺服器上的資料會保留。"
+  },
+  "account.remove.title": {
+    "message": "要移除 {name} 嗎？"
+  },
+  "account.service.calendar.about": {
+    "message": "在「行事曆」模組中顯示其行事曆的活動。"
+  },
+  "account.service.contacts.about": {
+    "message": "在「連絡人」模組中顯示其通訊錄。"
+  },
+  "account.service.mail.about": {
+    "message": "在「郵件」模組中顯示其資料夾和郵件。"
+  },
+  "account.service.no_server": {
+    "message": "尚未為其設定伺服器。請用「編輯…」新增。"
+  },
+  "account.service.not_offered": {
+    "message": "此供應商未提供給其他應用程式。"
+  },
+  "account.service.notes.about": {
+    "message": "在「記事」模組中顯示其記事（Exchange 和 grommunio）。"
+  },
+  "account.service.tasks.about": {
+    "message": "在「工作」模組中顯示其工作清單。"
+  },
+  "account.service.unoffered": {
+    "message": "伺服器未向此帳戶提供此功能，因此已關閉。編輯並儲存帳戶即可重新詢問。"
+  },
+  "account.status.connected": {
+    "message": "已連線"
+  },
+  "account.status.connecting": {
+    "message": "正在連線…"
+  },
+  "account.status.failed": {
+    "message": "失敗"
+  },
+  "account.status.not_opened": {
+    "message": "尚未開啟"
+  },
+  "account.status.off": {
+    "message": "關閉"
+  },
+  "account.status.sign_in": {
+    "message": "需要登入"
+  },
+  "account.status.signing_in": {
+    "message": "正在登入…"
+  },
+  "account.step.connect.about": {
+    "message": "登入並指定郵件所在位置。"
+  },
+  "account.step.connect.title": {
+    "message": "連線"
+  },
+  "account.step.finish.about": {
+    "message": "命名帳戶並選擇顯示方式。"
+  },
+  "account.step.finish.title": {
+    "message": "完成"
+  },
+  "account.step.provider.about": {
+    "message": "選取您的電子郵件供應商以繼續。"
+  },
+  "account.step.provider.title": {
+    "message": "供應商"
+  },
+  "account.step.services.about": {
+    "message": "選擇帳戶要帶入的內容。"
+  },
+  "account.step.services.title": {
+    "message": "服務"
+  },
+  "ai.asking": {
+    "message": "正在詢問 {model}…"
+  },
+  "ai.copy": {
+    "message": "複製"
+  },
+  "ai.failed": {
+    "message": "模型伺服器回應：{reason}"
+  },
+  "ai.held.encrypted": {
+    "message": "加密郵件絕不會傳送給模型。"
+  },
+  "ai.held.junk": {
+    "message": "垃圾郵件中的郵件絕不會傳送給模型。"
+  },
+  "ai.held.secret": {
+    "message": "登入驗證碼和密碼重設郵件絕不會傳送給模型。"
+  },
+  "ai.not_allowed": {
+    "message": "僅本機上的伺服器可使用 http://。"
+  },
+  "ai.review.more": {
+    "message": "{count, plural, other {另有 # 個字元，傳送後列在「設定 › AI」中}}"
+  },
+  "ai.review.send": {
+    "message": "傳送"
+  },
+  "ai.review.server": {
+    "message": "伺服器：{server}"
+  },
+  "ai.review.stop": {
+    "message": "不再詢問"
+  },
+  "ai.review.title": {
+    "message": "要將此內容傳送給 {model} 嗎？"
+  },
+  "ai.summary": {
+    "message": "摘要"
+  },
+  "app.no_tabs": {
+    "message": "沒有任何帳戶開啟模組。請在齒輪功能表的「帳戶」中開啟。"
+  },
+  "app.password.placeholder": {
+    "message": "密碼"
+  },
+  "app.quit": {
+    "message": "結束"
+  },
+  "app.samples.banner": {
+    "message": "範例帳戶。請從導覽列頂端的帳戶清單新增您自己的帳戶。"
+  },
+  "app.samples.failed": {
+    "message": "範例帳戶：{reason}"
+  },
+  "app.search.calendar": {
+    "message": "搜尋行事曆"
+  },
+  "app.search.contacts": {
+    "message": "搜尋連絡人"
+  },
+  "app.search.mail": {
+    "message": "搜尋郵件"
+  },
+  "app.search.notes": {
+    "message": "搜尋記事"
+  },
+  "app.search.tasks": {
+    "message": "搜尋工作"
+  },
+  "app.signins_reset": {
+    "message": "無法在這台電腦上開啟已儲存的登入資訊。請重新登入您的帳戶。若要避免再次發生，請在「設定 › 設定檔」中設定主密碼。"
+  },
+  "app.task.add.placeholder": {
+    "message": "新增工作"
+  },
+  "app.unoffered.notes": {
+    "message": "{account} 沒有 Sirona Mail 可存取的記事，因此其「記事」模組已關閉。"
+  },
+  "app.unoffered.tasks": {
+    "message": "{account} 沒有 Sirona Mail 可存取的工作，因此其「工作」模組已關閉。"
+  },
+  "app.update.available": {
+    "message": "{name} {version} 已推出。"
+  },
+  "app.update.bad_checksum": {
+    "message": "下載內容與其總和檢查碼不符，因此未安裝。"
+  },
+  "app.update.failed": {
+    "message": "未安裝更新：{reason}"
+  },
+  "app.update.install": {
+    "message": "安裝"
+  },
+  "app.update.installed": {
+    "message": "新版 {name} 已就緒。重新啟動即可使用。"
+  },
+  "app.update.installing": {
+    "message": "正在下載版本 {version}…"
+  },
+  "app.update.no_checksum": {
+    "message": "此版本未列出本機程式的總和檢查碼，因此未安裝。"
+  },
+  "app.update.no_file": {
+    "message": "此版本沒有適用於這台電腦的程式；請從其頁面下載。"
+  },
+  "app.update.not_writable": {
+    "message": "無法寫入 {folder}；若此應用程式由系統安裝，請使用系統的套件管理員更新。"
+  },
+  "app.update.restart": {
+    "message": "重新啟動"
+  },
+  "app.update.whats_new": {
+    "message": "查看新功能"
+  },
+  "app.view.calendar": {
+    "message": "行事曆"
+  },
+  "app.view.contacts": {
+    "message": "連絡人"
+  },
+  "app.view.mail": {
+    "message": "郵件"
+  },
+  "app.view.notes": {
+    "message": "記事"
+  },
+  "app.view.tasks": {
+    "message": "工作"
+  },
+  "attachments.message_file": {
+    "message": "郵件"
+  },
+  "attachments.open_as": {
+    "message": "開啟方式…"
+  },
+  "attachments.open_external": {
+    "message": "以預設應用程式開啟"
+  },
+  "attachments.open_preview": {
+    "message": "預覽"
+  },
+  "attachments.open_tab": {
+    "message": "在新索引標籤中開啟"
+  },
+  "attachments.preview.close": {
+    "message": "關閉"
+  },
+  "attachments.preview.open": {
+    "message": "以其他應用程式開啟"
+  },
+  "attachments.save": {
+    "message": "儲存…"
+  },
+  "attachments.save_all": {
+    "message": "全部儲存…"
+  },
+  "attachments.save_dialog_failed": {
+    "message": "無法開啟儲存對話方塊：{reason}"
+  },
+  "attachments.save_failed": {
+    "message": "無法儲存 {file}：{reason}"
+  },
+  "attachments.save_here": {
+    "message": "儲存於此"
+  },
+  "attachments.source_file": {
+    "message": "郵件原始檔"
+  },
+  "attachments.winmail_unreadable": {
+    "message": "無法讀取此 winmail.dat。"
+  },
+  "auto_reply.cancel": {
+    "message": "取消"
+  },
+  "auto_reply.contacts_only": {
+    "message": "只回覆我的連絡人"
+  },
+  "auto_reply.exchange.address": {
+    "message": "自動回覆要求帳戶的登入名稱為其電子郵件地址。"
+  },
+  "auto_reply.first_day": {
+    "message": "開始日期"
+  },
+  "auto_reply.first_day.none": {
+    "message": "從現在起"
+  },
+  "auto_reply.last_before_first": {
+    "message": "結束日期早於開始日期。"
+  },
+  "auto_reply.last_day": {
+    "message": "結束日期"
+  },
+  "auto_reply.last_day.none": {
+    "message": "直到關閉"
+  },
+  "auto_reply.main_closed": {
+    "message": "主視窗已關閉。"
+  },
+  "auto_reply.message": {
+    "message": "訊息"
+  },
+  "auto_reply.no_text": {
+    "message": "請撰寫要傳送的回覆。"
+  },
+  "auto_reply.on": {
+    "message": "傳送自動回覆"
+  },
+  "auto_reply.read_failed": {
+    "message": "無法讀取設定：{reason}"
+  },
+  "auto_reply.reading": {
+    "message": "正在讀取設定…"
+  },
+  "auto_reply.save": {
+    "message": "儲存"
+  },
+  "auto_reply.save_failed": {
+    "message": "未儲存：{reason}"
+  },
+  "auto_reply.saving": {
+    "message": "正在儲存…"
+  },
+  "auto_reply.subject": {
+    "message": "主旨"
+  },
+  "auto_reply.title": {
+    "message": "自動回覆"
+  },
+  "calendar.agenda.empty": {
+    "message": "沒有行程"
+  },
+  "calendar.agenda.today": {
+    "message": "今天，{day}"
+  },
+  "calendar.all_day": {
+    "message": "全天"
+  },
+  "calendar.birthday": {
+    "message": "{name}的生日"
+  },
+  "calendar.birthday.age": {
+    "message": "{name}的生日（{age}）"
+  },
+  "calendar.birthdays": {
+    "message": "生日"
+  },
+  "calendar.card.accepted": {
+    "message": "已接受"
+  },
+  "calendar.card.declined": {
+    "message": "已拒絕"
+  },
+  "calendar.card.delete": {
+    "message": "刪除"
+  },
+  "calendar.card.edit": {
+    "message": "編輯"
+  },
+  "calendar.card.join": {
+    "message": "加入"
+  },
+  "calendar.card.more_people": {
+    "message": "{count, plural, other {另有 # 人}}"
+  },
+  "calendar.card.no_reply": {
+    "message": "未回覆"
+  },
+  "calendar.card.organizer": {
+    "message": "召集人"
+  },
+  "calendar.card.tentative": {
+    "message": "暫定"
+  },
+  "calendar.changed_elsewhere": {
+    "message": "此項目在這段期間已在別處變更或刪除。行事曆現在顯示其目前狀態。"
+  },
+  "calendar.country.australia": {
+    "message": "澳洲"
+  },
+  "calendar.country.austria": {
+    "message": "奧地利"
+  },
+  "calendar.country.brazil": {
+    "message": "巴西"
+  },
+  "calendar.country.bulgaria": {
+    "message": "保加利亞"
+  },
+  "calendar.country.canada": {
+    "message": "加拿大"
+  },
+  "calendar.country.china": {
+    "message": "中國"
+  },
+  "calendar.country.croatia": {
+    "message": "克羅埃西亞"
+  },
+  "calendar.country.czechia": {
+    "message": "捷克"
+  },
+  "calendar.country.denmark": {
+    "message": "丹麥"
+  },
+  "calendar.country.finland": {
+    "message": "芬蘭"
+  },
+  "calendar.country.france": {
+    "message": "法國"
+  },
+  "calendar.country.germany": {
+    "message": "德國"
+  },
+  "calendar.country.greece": {
+    "message": "希臘"
+  },
+  "calendar.country.hungary": {
+    "message": "匈牙利"
+  },
+  "calendar.country.india": {
+    "message": "印度"
+  },
+  "calendar.country.ireland": {
+    "message": "愛爾蘭"
+  },
+  "calendar.country.italy": {
+    "message": "義大利"
+  },
+  "calendar.country.japan": {
+    "message": "日本"
+  },
+  "calendar.country.latvia": {
+    "message": "拉脫維亞"
+  },
+  "calendar.country.lithuania": {
+    "message": "立陶宛"
+  },
+  "calendar.country.mexico": {
+    "message": "墨西哥"
+  },
+  "calendar.country.netherlands": {
+    "message": "荷蘭"
+  },
+  "calendar.country.new_zealand": {
+    "message": "紐西蘭"
+  },
+  "calendar.country.norway": {
+    "message": "挪威"
+  },
+  "calendar.country.poland": {
+    "message": "波蘭"
+  },
+  "calendar.country.portugal": {
+    "message": "葡萄牙"
+  },
+  "calendar.country.romania": {
+    "message": "羅馬尼亞"
+  },
+  "calendar.country.russia": {
+    "message": "俄羅斯"
+  },
+  "calendar.country.slovakia": {
+    "message": "斯洛伐克"
+  },
+  "calendar.country.slovenia": {
+    "message": "斯洛維尼亞"
+  },
+  "calendar.country.spain": {
+    "message": "西班牙"
+  },
+  "calendar.country.sweden": {
+    "message": "瑞典"
+  },
+  "calendar.country.switzerland": {
+    "message": "瑞士"
+  },
+  "calendar.country.turkey": {
+    "message": "土耳其"
+  },
+  "calendar.country.ukraine": {
+    "message": "烏克蘭"
+  },
+  "calendar.country.united_kingdom": {
+    "message": "英國"
+  },
+  "calendar.country.united_states": {
+    "message": "美國"
+  },
+  "calendar.date.agenda": {
+    "message": "%-m月%-d日 %A"
+  },
+  "calendar.date.month": {
+    "message": "%B"
+  },
+  "calendar.date.short": {
+    "message": "%-m月%-d日 %a"
+  },
+  "calendar.date.short_time": {
+    "message": "%-m月%-d日 %a %H:%M"
+  },
+  "calendar.date.short_year": {
+    "message": "%Y年%-m月%-d日 %a"
+  },
+  "calendar.date.weekday": {
+    "message": "%a"
+  },
+  "calendar.delete.button": {
+    "message": "刪除"
+  },
+  "calendar.delete.text": {
+    "message": "此行事曆及其所有活動將從伺服器刪除。"
+  },
+  "calendar.delete.title": {
+    "message": "要刪除 {name} 嗎？"
+  },
+  "calendar.dialog.cancel": {
+    "message": "取消"
+  },
+  "calendar.dialog.checking": {
+    "message": "正在檢查連結…"
+  },
+  "calendar.dialog.colour": {
+    "message": "色彩"
+  },
+  "calendar.dialog.country": {
+    "message": "國家/地區"
+  },
+  "calendar.dialog.edit": {
+    "message": "編輯行事曆"
+  },
+  "calendar.dialog.holidays": {
+    "message": "新增假日"
+  },
+  "calendar.dialog.link": {
+    "message": "連結"
+  },
+  "calendar.dialog.link_placeholder": {
+    "message": "https://… 或 webcal://…"
+  },
+  "calendar.dialog.name": {
+    "message": "名稱"
+  },
+  "calendar.dialog.name_or_own": {
+    "message": "名稱（留空則使用行事曆本身的名稱）"
+  },
+  "calendar.dialog.new": {
+    "message": "新增行事曆"
+  },
+  "calendar.dialog.no_link": {
+    "message": "請貼上行事曆的連結。"
+  },
+  "calendar.dialog.no_name": {
+    "message": "請為它命名。"
+  },
+  "calendar.dialog.not_a_calendar": {
+    "message": "此連結未提供行事曆：{reason}"
+  },
+  "calendar.dialog.save": {
+    "message": "儲存"
+  },
+  "calendar.dialog.subscribe": {
+    "message": "訂閱行事曆"
+  },
+  "calendar.dialog.subscribe_button": {
+    "message": "訂閱"
+  },
+  "calendar.holidays.name": {
+    "message": "{country}假日"
+  },
+  "calendar.import.button": {
+    "message": "匯入"
+  },
+  "calendar.list.add": {
+    "message": "新增行事曆"
+  },
+  "calendar.list.delete": {
+    "message": "刪除…"
+  },
+  "calendar.list.edit": {
+    "message": "編輯…"
+  },
+  "calendar.list.empty": {
+    "message": "此帳戶沒有行事曆。"
+  },
+  "calendar.list.export": {
+    "message": "匯出…"
+  },
+  "calendar.list.heading": {
+    "message": "我的行事曆"
+  },
+  "calendar.list.holidays": {
+    "message": "新增假日…"
+  },
+  "calendar.list.import": {
+    "message": "匯入活動…"
+  },
+  "calendar.list.new": {
+    "message": "新增行事曆…"
+  },
+  "calendar.list.subscribe": {
+    "message": "訂閱行事曆…"
+  },
+  "calendar.list.unsubscribe": {
+    "message": "取消訂閱…"
+  },
+  "calendar.loading": {
+    "message": "正在載入…"
+  },
+  "calendar.mini.weekdays": {
+    "message": "一 二 三 四 五 六 日"
+  },
+  "calendar.month.more": {
+    "message": "還有 {count} 個"
+  },
+  "calendar.search.none": {
+    "message": "沒有相符的活動"
+  },
+  "calendar.span.agenda": {
+    "message": "議程"
+  },
+  "calendar.span.day": {
+    "message": "日"
+  },
+  "calendar.span.month": {
+    "message": "月"
+  },
+  "calendar.span.week": {
+    "message": "週"
+  },
+  "calendar.span.work_week": {
+    "message": "工作週"
+  },
+  "calendar.span.year": {
+    "message": "年份"
+  },
+  "calendar.subscribe.sample_account": {
+    "message": "範例帳戶不會保存訂閱。請先新增您自己的帳戶。"
+  },
+  "calendar.subscribed": {
+    "message": "已訂閱的行事曆"
+  },
+  "calendar.unsubscribe.button": {
+    "message": "取消訂閱"
+  },
+  "calendar.unsubscribe.text": {
+    "message": "其活動將從此帳戶的行事曆移除。來源不會有任何變更。"
+  },
+  "calendar.unsubscribe.title": {
+    "message": "要取消訂閱 {name} 嗎？"
+  },
+  "calendar.week_number": {
+    "message": "{week}週"
+  },
+  "calendar.when.all_day": {
+    "message": "{day} · 全天"
+  },
+  "calendar.when.all_days": {
+    "message": "{first} – {last} · 全天"
+  },
+  "calendar.when.range": {
+    "message": "{from} – {to}"
+  },
+  "calendar.when.times": {
+    "message": "{day} · {from} – {to}"
+  },
+  "command.ahead": {
+    "message": "前進"
+  },
+  "command.back": {
+    "message": "返回"
+  },
+  "command.close_tab": {
+    "message": "關閉索引標籤"
+  },
+  "command.collapse_ribbon": {
+    "message": "摺疊功能區"
+  },
+  "command.delete_folder": {
+    "message": "刪除資料夾…"
+  },
+  "command.empty_folder": {
+    "message": "清空資料夾…"
+  },
+  "command.find": {
+    "message": "搜尋"
+  },
+  "command.import_mail": {
+    "message": "匯入郵件…"
+  },
+  "command.mark_all_read": {
+    "message": "全部標示為已讀"
+  },
+  "command.new_contact": {
+    "message": "新增連絡人"
+  },
+  "command.new_event": {
+    "message": "新增活動"
+  },
+  "command.new_folder": {
+    "message": "新增資料夾…"
+  },
+  "command.new_mail": {
+    "message": "新增郵件"
+  },
+  "command.new_note": {
+    "message": "新增記事"
+  },
+  "command.new_task": {
+    "message": "新增工作"
+  },
+  "command.next_mail": {
+    "message": "下一封郵件"
+  },
+  "command.next_tab": {
+    "message": "下一個索引標籤"
+  },
+  "command.previous_mail": {
+    "message": "上一封郵件"
+  },
+  "command.previous_tab": {
+    "message": "上一個索引標籤"
+  },
+  "command.quit": {
+    "message": "結束"
+  },
+  "command.rename_folder": {
+    "message": "重新命名資料夾…"
+  },
+  "command.select_all": {
+    "message": "選取所有郵件"
+  },
+  "command.send_receive": {
+    "message": "檢查新郵件"
+  },
+  "command.settings": {
+    "message": "設定…"
+  },
+  "command.side_pane": {
+    "message": "側邊窗格"
+  },
+  "command.summarize": {
+    "message": "摘要"
+  },
+  "command.translate": {
+    "message": "翻譯"
+  },
+  "command.zoom_reset": {
+    "message": "實際大小"
+  },
+  "composer.account_gone": {
+    "message": "{address} 已從帳戶中移除，因此無法傳送。"
+  },
+  "composer.ai": {
+    "message": "AI"
+  },
+  "composer.ai.ask": {
+    "message": "詢問"
+  },
+  "composer.ai.asking": {
+    "message": "正在詢問…"
+  },
+  "composer.ai.discard": {
+    "message": "捨棄"
+  },
+  "composer.ai.keep": {
+    "message": "插入"
+  },
+  "composer.ai.placeholder": {
+    "message": "想寫什麼？若已選取文字：說明如何修改"
+  },
+  "composer.ai.tooltip": {
+    "message": "依要點撰寫，或改寫選取的文字"
+  },
+  "composer.attach": {
+    "message": "附加檔案"
+  },
+  "composer.attach.chooser_failed": {
+    "message": "無法開啟檔案選擇器：{reason}"
+  },
+  "composer.attach.failed": {
+    "message": "無法附加「{name}」：{reason}"
+  },
+  "composer.attach.folder": {
+    "message": "「{name}」是資料夾；只能附加檔案。"
+  },
+  "composer.attach.prompt": {
+    "message": "附加"
+  },
+  "composer.attachment.remove": {
+    "message": "移除"
+  },
+  "composer.bad_address": {
+    "message": "{field}：「{wrong}」不是電子郵件地址。"
+  },
+  "composer.cannot_save": {
+    "message": "無法儲存草稿，因為其帳戶或主視窗已不存在。請複製文字，或捨棄。"
+  },
+  "composer.check.no_subject": {
+    "message": "沒有主旨。"
+  },
+  "composer.check.promised_file": {
+    "message": "內文提到「{word}」，但沒有附加任何檔案。"
+  },
+  "composer.check.send_anyway": {
+    "message": "仍要傳送嗎？"
+  },
+  "composer.check.send_untitled": {
+    "message": "要傳送沒有主旨的郵件嗎？"
+  },
+  "composer.discard": {
+    "message": "捨棄"
+  },
+  "composer.discard.text": {
+    "message": "郵件不會傳送，其草稿將被刪除。"
+  },
+  "composer.discard.title": {
+    "message": "要捨棄此郵件嗎？"
+  },
+  "composer.draft_failed": {
+    "message": "草稿未儲存：{reason}"
+  },
+  "composer.field.bcc": {
+    "message": "密件副本"
+  },
+  "composer.field.cc": {
+    "message": "副本"
+  },
+  "composer.field.from": {
+    "message": "寄件者"
+  },
+  "composer.field.subject": {
+    "message": "主旨"
+  },
+  "composer.field.to": {
+    "message": "收件者"
+  },
+  "composer.format.bold": {
+    "message": "粗體"
+  },
+  "composer.format.bullets": {
+    "message": "項目符號清單"
+  },
+  "composer.format.clear": {
+    "message": "清除格式設定"
+  },
+  "composer.format.color": {
+    "message": "文字色彩"
+  },
+  "composer.format.color.none": {
+    "message": "無"
+  },
+  "composer.format.highlight": {
+    "message": "醒目提示"
+  },
+  "composer.format.italic": {
+    "message": "斜體"
+  },
+  "composer.format.link": {
+    "message": "連結"
+  },
+  "composer.format.link.address": {
+    "message": "連結到"
+  },
+  "composer.format.link.apply": {
+    "message": "套用"
+  },
+  "composer.format.link.remove": {
+    "message": "移除連結"
+  },
+  "composer.format.numbers": {
+    "message": "編號清單"
+  },
+  "composer.format.picture": {
+    "message": "插入圖片"
+  },
+  "composer.format.font": {
+    "message": "字型"
+  },
+  "composer.format.font.reader": {
+    "message": "預設字型"
+  },
+  "composer.format.size": {
+    "message": "字型大小"
+  },
+  "composer.format.size.reader": {
+    "message": "預設"
+  },
+  "composer.format.pasted": {
+    "message": "貼上的圖片"
+  },
+  "composer.format.picture.not_image": {
+    "message": "{name} 不是圖片；請改以附件方式附加。"
+  },
+  "composer.format.strike": {
+    "message": "刪除線"
+  },
+  "composer.format.underline": {
+    "message": "底線"
+  },
+  "composer.later": {
+    "message": "稍後傳送"
+  },
+  "composer.later.pick": {
+    "message": "選擇日期和時間…"
+  },
+  "composer.later.title": {
+    "message": "傳送時間"
+  },
+  "composer.main_closed": {
+    "message": "主視窗已關閉，因此無法傳送郵件。"
+  },
+  "composer.message_not_sent": {
+    "message": "有一封郵件未傳送：{reason}"
+  },
+  "composer.new": {
+    "message": "新郵件"
+  },
+  "composer.no_recipient": {
+    "message": "請至少新增一位收件者。"
+  },
+  "composer.no_sender": {
+    "message": "沒有可傳送郵件的帳戶。請在「帳戶」中為某個帳戶開啟「郵件」。"
+  },
+  "composer.not_sent": {
+    "message": "未傳送：{reason}"
+  },
+  "composer.open_failed": {
+    "message": "無法開啟新郵件視窗：{reason}"
+  },
+  "composer.receipt": {
+    "message": "讀取回條"
+  },
+  "composer.receipt.tooltip": {
+    "message": "要求在對方讀取時通知您；許多寄件者的應用程式會忽略此要求"
+  },
+  "composer.send": {
+    "message": "傳送"
+  },
+  "composer.sending": {
+    "message": "正在傳送…"
+  },
+  "composer.suggestion.group": {
+    "message": "群組 · {count, plural, other {# 人}}"
+  },
+  "composer.templates": {
+    "message": "範本"
+  },
+  "composer.templates.save": {
+    "message": "另存為範本"
+  },
+  "composer.templates.saved": {
+    "message": "已儲存為範本「{name}」。"
+  },
+  "contacts.all": {
+    "message": "連絡人"
+  },
+  "contacts.bad_address": {
+    "message": "「{address}」不是有效的地址。"
+  },
+  "contacts.book.default": {
+    "message": "我的連絡人"
+  },
+  "contacts.cancel": {
+    "message": "取消"
+  },
+  "contacts.card.birthday": {
+    "message": "生日"
+  },
+  "contacts.card.email": {
+    "message": "電子郵件"
+  },
+  "contacts.card.people": {
+    "message": "成員"
+  },
+  "contacts.card.phone": {
+    "message": "電話"
+  },
+  "contacts.delete": {
+    "message": "刪除"
+  },
+  "contacts.delete.button": {
+    "message": "刪除"
+  },
+  "contacts.delete.text": {
+    "message": "此連絡人將從帳戶的通訊錄刪除。"
+  },
+  "contacts.delete.title": {
+    "message": "要刪除 {name} 嗎？"
+  },
+  "contacts.directory": {
+    "message": "目錄"
+  },
+  "contacts.edit": {
+    "message": "編輯"
+  },
+  "contacts.edit.title": {
+    "message": "編輯連絡人"
+  },
+  "contacts.exchange.too_many": {
+    "message": "Exchange 為每位連絡人保存三個地址和三個電話號碼。"
+  },
+  "contacts.export.file": {
+    "message": "連絡人"
+  },
+  "contacts.field.email": {
+    "message": "電子郵件"
+  },
+  "contacts.field.name": {
+    "message": "名稱"
+  },
+  "contacts.field.one_per_line": {
+    "message": "每行一個"
+  },
+  "contacts.field.organization": {
+    "message": "組織"
+  },
+  "contacts.field.phone": {
+    "message": "電話"
+  },
+  "contacts.field.photo": {
+    "message": "圖片"
+  },
+  "contacts.group.edit.title": {
+    "message": "編輯群組"
+  },
+  "contacts.group.empty": {
+    "message": "請在群組中至少新增一人。"
+  },
+  "contacts.group.members": {
+    "message": "成員"
+  },
+  "contacts.group.members_hint": {
+    "message": "每行一個：姓名 <地址>"
+  },
+  "contacts.group.new.title": {
+    "message": "新增群組"
+  },
+  "contacts.group.no_card": {
+    "message": "Apple 只會將有連絡人名片的人保留在群組中；請先為下列地址新增名片：{addresses}"
+  },
+  "contacts.group.people": {
+    "message": "{count, plural, other {# 人}}"
+  },
+  "contacts.group.unsupported": {
+    "message": "此帳戶無法建立或變更群組。"
+  },
+  "contacts.import.button": {
+    "message": "匯入"
+  },
+  "contacts.loading": {
+    "message": "正在載入…"
+  },
+  "contacts.missing_name": {
+    "message": "請填寫姓名或地址。"
+  },
+  "contacts.new.title": {
+    "message": "新增連絡人"
+  },
+  "contacts.none": {
+    "message": "沒有連絡人"
+  },
+  "contacts.none_match": {
+    "message": "沒有相符的連絡人"
+  },
+  "contacts.photo.choose": {
+    "message": "選擇圖片…"
+  },
+  "contacts.photo.not_picture": {
+    "message": "此檔案不是此應用程式可讀取的圖片。"
+  },
+  "contacts.photo.remove": {
+    "message": "移除"
+  },
+  "contacts.save": {
+    "message": "儲存"
+  },
+  "contacts.select": {
+    "message": "選取一位連絡人"
+  },
+  "contacts.window_closed": {
+    "message": "主視窗已關閉。"
+  },
+  "contacts.write_to_all": {
+    "message": "寫信給所有人"
+  },
+  "dates.full": {
+    "message": "%Y年%-m月%-d日%A"
+  },
+  "dates.month_year": {
+    "message": "%Y年%-m月"
+  },
+  "dates.range": {
+    "message": "{first} – {last}"
+  },
+  "dates.range.date": {
+    "message": "%Y年%-m月%-d日"
+  },
+  "dates.range.day_year": {
+    "message": "%Y年%-d日"
+  },
+  "dates.range.month_day": {
+    "message": "%-m月%-d日"
+  },
+  "dates.range.month_day_year": {
+    "message": "%Y年%-m月%-d日"
+  },
+  "dates.weekday_time": {
+    "message": "%a %H:%M"
+  },
+  "event.add_meeting_link": {
+    "message": "新增會議連結"
+  },
+  "event.availability.asking": {
+    "message": "正在查詢…"
+  },
+  "event.availability.day_after": {
+    "message": "後一天"
+  },
+  "event.availability.day_before": {
+    "message": "前一天"
+  },
+  "event.availability.free_at": {
+    "message": "所有人都有空的時間"
+  },
+  "event.availability.no_free_time": {
+    "message": "7:00 至 21:00 之間沒有所有人都有空的時間。"
+  },
+  "event.availability.unknown": {
+    "message": "不明"
+  },
+  "event.calendars_loading": {
+    "message": "行事曆仍在載入。"
+  },
+  "event.cancel": {
+    "message": "取消"
+  },
+  "event.check_availability": {
+    "message": "查看忙閒狀態"
+  },
+  "event.delete.button": {
+    "message": "刪除"
+  },
+  "event.delete.text": {
+    "message": "它將從伺服器上的行事曆刪除。"
+  },
+  "event.delete.title": {
+    "message": "要刪除 {title} 嗎？"
+  },
+  "event.delete.title_untitled": {
+    "message": "要刪除此活動嗎？"
+  },
+  "event.dialog.edit": {
+    "message": "編輯活動"
+  },
+  "event.dialog.edit_all": {
+    "message": "編輯所有活動"
+  },
+  "event.dialog.edit_one": {
+    "message": "編輯此活動"
+  },
+  "event.dialog.new": {
+    "message": "新增活動"
+  },
+  "event.end_before_start": {
+    "message": "結束時間早於開始時間。"
+  },
+  "event.field.all_day": {
+    "message": "全天"
+  },
+  "event.field.calendar": {
+    "message": "行事曆"
+  },
+  "event.field.end": {
+    "message": "結束"
+  },
+  "event.field.every": {
+    "message": "每隔"
+  },
+  "event.field.invite": {
+    "message": "邀請"
+  },
+  "event.field.notes": {
+    "message": "附註"
+  },
+  "event.field.place": {
+    "message": "地點"
+  },
+  "event.field.private": {
+    "message": "私人"
+  },
+  "event.field.reminder": {
+    "message": "提醒"
+  },
+  "event.field.repeat": {
+    "message": "重複"
+  },
+  "event.field.show_as": {
+    "message": "顯示為"
+  },
+  "event.field.start": {
+    "message": "開始"
+  },
+  "event.field.title": {
+    "message": "標題"
+  },
+  "event.field.until": {
+    "message": "直到"
+  },
+  "event.field.zone": {
+    "message": "時區"
+  },
+  "event.invite.bad_addresses": {
+    "message": "要邀請的地址中有部分不正確。"
+  },
+  "event.invite.none_yet": {
+    "message": "請先填寫要邀請的人。"
+  },
+  "event.invite.placeholder": {
+    "message": "要邀請的地址（如有）"
+  },
+  "event.main_window_closed": {
+    "message": "主視窗已關閉。"
+  },
+  "event.no_days": {
+    "message": "請選擇日期。"
+  },
+  "event.no_title": {
+    "message": "（無標題）"
+  },
+  "event.no_writable_calendar": {
+    "message": "此帳戶沒有可新增活動的行事曆。"
+  },
+  "event.reminder.at_start": {
+    "message": "開始時"
+  },
+  "event.reminder.days": {
+    "message": "{count, plural, other {# 天前}}"
+  },
+  "event.reminder.hours": {
+    "message": "{count, plural, other {# 小時前}}"
+  },
+  "event.reminder.minutes": {
+    "message": "{count, plural, other {# 分鐘前}}"
+  },
+  "event.reminder.none": {
+    "message": "無"
+  },
+  "event.reminder.weeks": {
+    "message": "{count, plural, other {# 週前}}"
+  },
+  "event.repeat.as_it_is": {
+    "message": "保持原狀"
+  },
+  "event.repeat.bad_every": {
+    "message": "重複間隔請輸入 1 到 99。"
+  },
+  "event.repeat.daily": {
+    "message": "每天"
+  },
+  "event.repeat.every_n": {
+    "message": "每 {count} {unit}"
+  },
+  "event.repeat.monthly": {
+    "message": "每月"
+  },
+  "event.repeat.never": {
+    "message": "永不"
+  },
+  "event.repeat.no_end": {
+    "message": "無結束日期"
+  },
+  "event.repeat.repeats": {
+    "message": "重複"
+  },
+  "event.repeat.unit.days": {
+    "message": "天"
+  },
+  "event.repeat.unit.months": {
+    "message": "個月"
+  },
+  "event.repeat.unit.weeks": {
+    "message": "週"
+  },
+  "event.repeat.unit.years": {
+    "message": "年"
+  },
+  "event.repeat.until": {
+    "message": "直到 {day}"
+  },
+  "event.repeat.until_before_start": {
+    "message": "重複在活動開始之前就已結束。"
+  },
+  "event.repeat.weekdays": {
+    "message": "每個工作日"
+  },
+  "event.repeat.weekly": {
+    "message": "每週"
+  },
+  "event.repeat.yearly": {
+    "message": "每年"
+  },
+  "event.save": {
+    "message": "儲存"
+  },
+  "event.series.all": {
+    "message": "所有活動"
+  },
+  "event.series.cancel": {
+    "message": "取消"
+  },
+  "event.series.delete.text": {
+    "message": "只刪除此活動，還是刪除整個系列的所有活動？"
+  },
+  "event.series.delete.title": {
+    "message": "刪除週期性活動"
+  },
+  "event.series.edit.text": {
+    "message": "只變更此活動，還是變更整個系列的所有活動？"
+  },
+  "event.series.edit.title": {
+    "message": "編輯週期性活動"
+  },
+  "event.series.move.text": {
+    "message": "只移動此活動，還是移動整個系列的所有活動？"
+  },
+  "event.series.move.title": {
+    "message": "移動週期性活動"
+  },
+  "event.series.this": {
+    "message": "此活動"
+  },
+  "event.show_as.away": {
+    "message": "不在辦公室"
+  },
+  "event.show_as.busy": {
+    "message": "忙碌"
+  },
+  "event.show_as.free": {
+    "message": "有空"
+  },
+  "event.show_as.tentative": {
+    "message": "暫定"
+  },
+  "folder.cancel": {
+    "message": "取消"
+  },
+  "folder.connecting": {
+    "message": "正在連線…"
+  },
+  "folder.delete.button": {
+    "message": "刪除"
+  },
+  "folder.delete.label.text": {
+    "message": "其中的郵件會保留在「所有郵件」中。"
+  },
+  "folder.delete.label.title": {
+    "message": "要刪除 {label} 標籤嗎？"
+  },
+  "folder.delete.text": {
+    "message": "此資料夾、其中的資料夾及所有郵件將從伺服器刪除。"
+  },
+  "folder.delete.title": {
+    "message": "要永久刪除 {folder} 嗎？"
+  },
+  "folder.delete.to_trash.text": {
+    "message": "此資料夾及其中的郵件將移至 {trash}，可從該處復原。"
+  },
+  "folder.delete.to_trash.title": {
+    "message": "要將 {folder} 移至 {trash} 嗎？"
+  },
+  "folder.empty.button": {
+    "message": "清空"
+  },
+  "folder.empty.text": {
+    "message": "其中的所有郵件將被永久刪除。"
+  },
+  "folder.empty.title": {
+    "message": "要清空 {folder} 嗎？"
+  },
+  "folder.failed.create": {
+    "message": "未能建立資料夾：{reason}"
+  },
+  "folder.failed.delete": {
+    "message": "未能刪除資料夾：{reason}"
+  },
+  "folder.failed.empty": {
+    "message": "未能清空資料夾：{reason}"
+  },
+  "folder.failed.move": {
+    "message": "未能移動資料夾：{reason}"
+  },
+  "folder.failed.rename": {
+    "message": "未能重新命名資料夾：{reason}"
+  },
+  "folder.heading": {
+    "message": "資料夾"
+  },
+  "folder.import.button": {
+    "message": "匯入"
+  },
+  "folder.import.done": {
+    "message": "{count, plural, other {已匯入 # 封郵件。}}"
+  },
+  "folder.import.failed": {
+    "message": "未能匯入郵件：{reason}"
+  },
+  "folder.loading": {
+    "message": "正在載入…"
+  },
+  "folder.menu.delete": {
+    "message": "刪除資料夾"
+  },
+  "folder.menu.empty": {
+    "message": "清空資料夾"
+  },
+  "folder.menu.import": {
+    "message": "匯入郵件…"
+  },
+  "folder.menu.new": {
+    "message": "新增資料夾…"
+  },
+  "folder.menu.rename": {
+    "message": "重新命名…"
+  },
+  "folder.name.missing": {
+    "message": "請為它命名。"
+  },
+  "folder.name.placeholder": {
+    "message": "名稱"
+  },
+  "folder.new.tip": {
+    "message": "新增資料夾"
+  },
+  "folder.new.title": {
+    "message": "新增資料夾"
+  },
+  "folder.rename.title": {
+    "message": "重新命名資料夾"
+  },
+  "folder.retry": {
+    "message": "重試"
+  },
+  "folder.role.all": {
+    "message": "所有郵件"
+  },
+  "folder.role.archive": {
+    "message": "封存"
+  },
+  "folder.role.drafts": {
+    "message": "草稿"
+  },
+  "folder.role.flagged": {
+    "message": "已加旗標"
+  },
+  "folder.role.important": {
+    "message": "重要"
+  },
+  "folder.role.inbox": {
+    "message": "收件匣"
+  },
+  "folder.role.junk": {
+    "message": "垃圾郵件"
+  },
+  "folder.role.sent": {
+    "message": "寄件備份"
+  },
+  "folder.role.trash": {
+    "message": "刪除的郵件"
+  },
+  "folder.save": {
+    "message": "儲存"
+  },
+  "folder.sign_in.browser": {
+    "message": "Sirona Mail 會在瀏覽器中開啟 {provider}。請在該處登入並允許存取郵件、行事曆和連絡人。"
+  },
+  "folder.sign_in.button": {
+    "message": "登入"
+  },
+  "folder.sign_in.open_again": {
+    "message": "重新開啟 {provider}"
+  },
+  "folder.sign_in.password": {
+    "message": "請輸入帳戶密碼。有些供應商（例如 iCloud）需要在帳戶安全性設定中產生的 App 專用密碼。"
+  },
+  "folder.sign_in.title": {
+    "message": "登入 {address}"
+  },
+  "folder.sign_in.waiting": {
+    "message": "請在瀏覽器的 {provider} 頁面上完成登入。"
+  },
+  "folder.sign_in.with": {
+    "message": "使用 {provider} 登入"
+  },
+  "invitation.accept": {
+    "message": "接受"
+  },
+  "invitation.answer_failed": {
+    "message": "未能回覆邀請：{reason}"
+  },
+  "invitation.answering": {
+    "message": "正在回覆…"
+  },
+  "invitation.cancelled": {
+    "message": "此活動已取消。"
+  },
+  "invitation.decline": {
+    "message": "拒絕"
+  },
+  "invitation.mail.cancel.subject": {
+    "message": "已取消：{title}"
+  },
+  "invitation.mail.cancel.text": {
+    "message": "{who} 取消了 {title}（{when}）。"
+  },
+  "invitation.mail.subject": {
+    "message": "邀請：{title}"
+  },
+  "invitation.mail.text": {
+    "message": "{who} 邀請您參加：{title}，{when}。"
+  },
+  "invitation.mail.update.subject": {
+    "message": "已更新：{title}"
+  },
+  "invitation.mail.update.text": {
+    "message": "{who} 變更了 {title}。現在的時間是 {when}。"
+  },
+  "invitation.organizer": {
+    "message": "召集人：{who}"
+  },
+  "invitation.remove": {
+    "message": "從行事曆移除"
+  },
+  "invitation.removed": {
+    "message": "已從您的行事曆移除。"
+  },
+  "invitation.reply.subject": {
+    "message": "{answer, select, accepted {已接受} tentative {暫定} other {已拒絕}}：{title}"
+  },
+  "invitation.reply.text": {
+    "message": "{answer, select, accepted {{who} 已接受邀請。} tentative {{who} 已暫定接受邀請。} other {{who} 已拒絕邀請。}}"
+  },
+  "invitation.sent": {
+    "message": "邀請正在傳送。"
+  },
+  "invitation.tentative": {
+    "message": "暫定"
+  },
+  "invitation.they_answered": {
+    "message": "{answer, select, accepted {{who} 已接受。} tentative {{who} 已暫定接受。} declined {{who} 已拒絕。} other {{who} 已回覆。}}"
+  },
+  "invitation.you_answered": {
+    "message": "{answer, select, accepted {您已接受。} tentative {您已暫定接受。} declined {您已拒絕。} other {您已回覆。}}"
+  },
+  "keys.accounts": {
+    "message": "切換到該位置的帳戶"
+  },
+  "keys.archive": {
+    "message": "封存所選郵件"
+  },
+  "keys.close_tab": {
+    "message": "關閉郵件索引標籤"
+  },
+  "keys.delete": {
+    "message": "刪除所選郵件"
+  },
+  "keys.forward": {
+    "message": "轉寄"
+  },
+  "keys.move": {
+    "message": "在郵件清單中移動"
+  },
+  "keys.new_mail": {
+    "message": "新增郵件"
+  },
+  "keys.reply": {
+    "message": "回覆"
+  },
+  "keys.reply_all": {
+    "message": "全部回覆"
+  },
+  "keys.search": {
+    "message": "搜尋"
+  },
+  "keys.select_all": {
+    "message": "選取清單中的所有郵件"
+  },
+  "keys.select_more": {
+    "message": "選取更多郵件"
+  },
+  "keys.send": {
+    "message": "傳送（在撰寫視窗中）"
+  },
+  "keys.settings": {
+    "message": "設定"
+  },
+  "keys.spans": {
+    "message": "日、工作週、週、月、年、議程"
+  },
+  "keys.step": {
+    "message": "行事曆上一頁和下一頁"
+  },
+  "keys.switcher": {
+    "message": "列出帳戶；用方向鍵和 Enter 選取，Esc 關閉"
+  },
+  "keys.tabs": {
+    "message": "下一個郵件索引標籤（Shift：上一個）"
+  },
+  "keys.title": {
+    "message": "鍵盤快速鍵"
+  },
+  "keys.today": {
+    "message": "行事曆移至今天"
+  },
+  "keys.views": {
+    "message": "郵件、行事曆、連絡人"
+  },
+  "mail.categories.bad_name": {
+    "message": "「{name}」無法在此保留為類別。"
+  },
+  "mail.categories.unsupported": {
+    "message": "此帳戶不保存類別。"
+  },
+  "mail.code.copied": {
+    "message": "已複製 {code}。"
+  },
+  "mail.code.copy": {
+    "message": "複製驗證碼"
+  },
+  "mail.delete_for_good.button": {
+    "message": "刪除"
+  },
+  "mail.delete_for_good.text": {
+    "message": "它們將無法復原。"
+  },
+  "mail.delete_for_good.title": {
+    "message": "{count, plural, =1 {要永久刪除此郵件嗎？} other {要永久刪除 # 封郵件嗎？}}"
+  },
+  "mail.done.archived": {
+    "message": "已封存。"
+  },
+  "mail.done.deleted": {
+    "message": "已刪除。"
+  },
+  "mail.done.labelled": {
+    "message": "已加上標籤 {label}。"
+  },
+  "mail.done.moved": {
+    "message": "已移至 {folder}。"
+  },
+  "mail.done.to_junk": {
+    "message": "已移至垃圾郵件。"
+  },
+  "mail.done.to_trash": {
+    "message": "已移至刪除的郵件。"
+  },
+  "mail.done.unlabelled": {
+    "message": "已移除 {label} 標籤。"
+  },
+  "mail.filter": {
+    "message": "篩選"
+  },
+  "mail.filter.all": {
+    "message": "全部"
+  },
+  "mail.filter.attachments": {
+    "message": "有附件"
+  },
+  "mail.filter.flagged": {
+    "message": "已加旗標"
+  },
+  "mail.filter.to_me": {
+    "message": "寄給我的"
+  },
+  "mail.filter.unread": {
+    "message": "未讀取"
+  },
+  "mail.folder.unknown": {
+    "message": "該資料夾"
+  },
+  "mail.group.last_week": {
+    "message": "上週"
+  },
+  "mail.group.today": {
+    "message": "今天"
+  },
+  "mail.group.yesterday": {
+    "message": "昨天"
+  },
+  "mail.labels_gmail_only": {
+    "message": "只有 Gmail 有標籤"
+  },
+  "mail.list.conversations": {
+    "message": "以交談顯示"
+  },
+  "mail.list.empty": {
+    "message": "{folder} 中沒有項目"
+  },
+  "mail.list.empty.attachments": {
+    "message": "{folder} 中沒有含附件的郵件"
+  },
+  "mail.list.empty.flagged": {
+    "message": "{folder} 中沒有加旗標的郵件"
+  },
+  "mail.list.empty.to_me": {
+    "message": "{folder} 中沒有寄給您的郵件"
+  },
+  "mail.list.empty.unread": {
+    "message": "{folder} 中沒有未讀取的郵件"
+  },
+  "mail.list.loading": {
+    "message": "正在載入…"
+  },
+  "mail.list.no_results": {
+    "message": "沒有結果"
+  },
+  "mail.list.no_results_in": {
+    "message": "{folder} 中沒有結果"
+  },
+  "mail.list.searching": {
+    "message": "正在搜尋…"
+  },
+  "mail.menu.archive": {
+    "message": "封存"
+  },
+  "mail.menu.block_sender": {
+    "message": "封鎖寄件者"
+  },
+  "mail.menu.categories": {
+    "message": "類別"
+  },
+  "mail.menu.create_rule": {
+    "message": "建立規則…"
+  },
+  "mail.menu.delete": {
+    "message": "刪除"
+  },
+  "mail.menu.flag": {
+    "message": "加上旗標"
+  },
+  "mail.menu.open_tab": {
+    "message": "在新索引標籤中開啟"
+  },
+  "mail.menu.open_window": {
+    "message": "在新視窗中開啟"
+  },
+  "mail.menu.print": {
+    "message": "列印…"
+  },
+  "mail.menu.save_eml": {
+    "message": "另存為 .eml…"
+  },
+  "mail.menu.unflag": {
+    "message": "清除旗標"
+  },
+  "mail.menu.view_source": {
+    "message": "檢視原始檔"
+  },
+  "mail.missing.all_mail": {
+    "message": "此帳戶沒有「所有郵件」資料夾。"
+  },
+  "mail.missing.archive": {
+    "message": "此帳戶沒有封存資料夾。"
+  },
+  "mail.missing.inbox": {
+    "message": "此帳戶沒有收件匣。"
+  },
+  "mail.missing.junk": {
+    "message": "此帳戶沒有垃圾郵件資料夾。"
+  },
+  "mail.missing.trash": {
+    "message": "此帳戶沒有刪除的郵件資料夾。"
+  },
+  "mail.move_failed": {
+    "message": "未移動：{reason}"
+  },
+  "mail.new.count": {
+    "message": "{count, plural, other {# 封新郵件}}"
+  },
+  "mail.no_subject": {
+    "message": "（無主旨）"
+  },
+  "mail.search.in_all_accounts": {
+    "message": "所有帳戶中的「{query}」"
+  },
+  "mail.search.in_all_folders": {
+    "message": "所有資料夾中的「{query}」"
+  },
+  "mail.search.in_folder": {
+    "message": "{folder} 中的「{query}」"
+  },
+  "mail.search.scope.account": {
+    "message": "所有資料夾"
+  },
+  "mail.search.scope.all": {
+    "message": "所有帳戶"
+  },
+  "mail.search.scope.folder": {
+    "message": "此資料夾"
+  },
+  "mail.sort": {
+    "message": "排序"
+  },
+  "mail.sort.a_first": {
+    "message": "A 在最上方"
+  },
+  "mail.sort.date": {
+    "message": "日期"
+  },
+  "mail.sort.from": {
+    "message": "寄件者"
+  },
+  "mail.sort.newest_first": {
+    "message": "最新的在最上方"
+  },
+  "mail.sort.oldest_first": {
+    "message": "最舊的在最上方"
+  },
+  "mail.sort.subject": {
+    "message": "主旨"
+  },
+  "mail.sort.z_first": {
+    "message": "Z 在最上方"
+  },
+  "mail.tab.drop_here": {
+    "message": "拖放到這裡以在新索引標籤中開啟"
+  },
+  "mail.tab.messages": {
+    "message": "{count, plural, other {# 封郵件}}"
+  },
+  "mail.tab.no_message": {
+    "message": "沒有郵件"
+  },
+  "mail.undo": {
+    "message": "復原"
+  },
+  "menu.edit": {
+    "message": "編輯"
+  },
+  "menu.file": {
+    "message": "檔案"
+  },
+  "menu.folder": {
+    "message": "資料夾"
+  },
+  "menu.go": {
+    "message": "移至"
+  },
+  "menu.help": {
+    "message": "說明"
+  },
+  "menu.hide_app": {
+    "message": "隱藏 Sirona Mail"
+  },
+  "menu.hide_others": {
+    "message": "隱藏其他"
+  },
+  "menu.message": {
+    "message": "郵件"
+  },
+  "menu.minimize": {
+    "message": "縮到最小"
+  },
+  "menu.services": {
+    "message": "服務"
+  },
+  "menu.show_all": {
+    "message": "顯示全部"
+  },
+  "menu.tools": {
+    "message": "工具"
+  },
+  "menu.view": {
+    "message": "檢視"
+  },
+  "menu.zoom": {
+    "message": "縮放"
+  },
+  "notes.change_failed": {
+    "message": "無法儲存記事：{reason}"
+  },
+  "notes.delete": {
+    "message": "刪除記事"
+  },
+  "notes.empty": {
+    "message": "尚無記事。"
+  },
+  "notes.loading": {
+    "message": "正在載入記事…"
+  },
+  "notes.no_results": {
+    "message": "沒有相符的記事。"
+  },
+  "notes.none_open": {
+    "message": "選擇一則記事，或撰寫新的記事。"
+  },
+  "notify.calendar.not_changed": {
+    "message": "未變更行事曆：{reason}"
+  },
+  "notify.calendar_file.failed": {
+    "message": "未能處理行事曆檔案：{reason}"
+  },
+  "notify.contact.not_changed": {
+    "message": "未變更連絡人：{reason}"
+  },
+  "notify.contacts_file.failed": {
+    "message": "未能處理連絡人檔案：{reason}"
+  },
+  "notify.labels.not_changed": {
+    "message": "未變更標籤：{reason}"
+  },
+  "notify.reminder.no_title": {
+    "message": "（無標題）"
+  },
+  "notify.reminder.snooze": {
+    "message": "延後 {minutes} 分鐘"
+  },
+  "notify.rule.not_saved": {
+    "message": "規則未儲存：{reason}"
+  },
+  "outbox.account_gone": {
+    "message": "{account} 已不存在，無法傳送；郵件已重新開啟。"
+  },
+  "outbox.failed": {
+    "message": "「{subject}」未傳送：{reason}。郵件已重新開啟。"
+  },
+  "outbox.later": {
+    "message": "將於 {when} 傳送（須讓此應用程式保持執行）。開啟其草稿即可停止傳送。"
+  },
+  "outbox.save_failed": {
+    "message": "寄件匣未儲存：{reason}"
+  },
+  "outbox.sending": {
+    "message": "正在傳送…"
+  },
+  "outbox.undo": {
+    "message": "復原"
+  },
+  "outbox.unscheduled": {
+    "message": "不會再稍後傳送。"
+  },
+  "print.cc": {
+    "message": "副本"
+  },
+  "print.date": {
+    "message": "%Y年%-m月%-d日%A %H:%M"
+  },
+  "print.date_label": {
+    "message": "日期"
+  },
+  "print.from": {
+    "message": "寄件者"
+  },
+  "print.open_first": {
+    "message": "請先開啟郵件，再列印。"
+  },
+  "print.to": {
+    "message": "收件者"
+  },
+  "print.write_failed": {
+    "message": "無法寫入要列印的頁面：{reason}"
+  },
+  "profile.backup.done": {
+    "message": "設定檔已備份至 {path}"
+  },
+  "profile.backup.failed": {
+    "message": "備份失敗：{reason}"
+  },
+  "profile.backup.here": {
+    "message": "備份至此"
+  },
+  "profile.backup.picker_failed": {
+    "message": "無法開啟資料夾選擇器：{reason}"
+  },
+  "profile.cancel": {
+    "message": "取消"
+  },
+  "profile.change.button": {
+    "message": "變更密碼"
+  },
+  "profile.change.done": {
+    "message": "主密碼已變更。"
+  },
+  "profile.change.title": {
+    "message": "變更主密碼"
+  },
+  "profile.field.current": {
+    "message": "目前密碼"
+  },
+  "profile.field.master": {
+    "message": "主密碼"
+  },
+  "profile.field.new": {
+    "message": "新密碼"
+  },
+  "profile.field.repeat": {
+    "message": "再次輸入"
+  },
+  "profile.forget.button": {
+    "message": "忘記登入資訊"
+  },
+  "profile.forget.text": {
+    "message": "您的帳戶、郵件和設定會保留；您需重新登入各個帳戶。"
+  },
+  "profile.forget.title": {
+    "message": "要忘記已儲存的登入資訊嗎？"
+  },
+  "profile.forgot": {
+    "message": "忘記密碼了"
+  },
+  "profile.problem.differ": {
+    "message": "兩次輸入的密碼不一致。"
+  },
+  "profile.problem.not_saved": {
+    "message": "無法儲存設定檔。"
+  },
+  "profile.problem.too_short": {
+    "message": "至少 8 個字元。"
+  },
+  "profile.problem.wrong": {
+    "message": "這不是主密碼。"
+  },
+  "profile.remove.about": {
+    "message": "之後已儲存的登入資訊只能在這台電腦上使用。"
+  },
+  "profile.remove.button": {
+    "message": "移除密碼"
+  },
+  "profile.remove.done": {
+    "message": "主密碼已移除。"
+  },
+  "profile.remove.title": {
+    "message": "移除主密碼"
+  },
+  "profile.set.about": {
+    "message": "它會鎖定已儲存的登入資訊。在新系統上還原此設定檔後，只要輸入一次即可接續使用。若忘記將無法復原。"
+  },
+  "profile.set.button": {
+    "message": "設定密碼"
+  },
+  "profile.set.done": {
+    "message": "主密碼已設定。"
+  },
+  "profile.set.title": {
+    "message": "設定主密碼"
+  },
+  "profile.unlock.about": {
+    "message": "請輸入此設定檔的主密碼，以使用其中儲存的登入資訊。"
+  },
+  "profile.unlock.button": {
+    "message": "解鎖"
+  },
+  "profile.unlock.done": {
+    "message": "已解鎖儲存的登入資訊。"
+  },
+  "profile.unlock.title": {
+    "message": "解鎖設定檔"
+  },
+  "profile.working": {
+    "message": "處理中…"
+  },
+  "rail.accounts": {
+    "message": "帳戶"
+  },
+  "rail.add_account": {
+    "message": "新增帳戶"
+  },
+  "rail.menu.about": {
+    "message": "關於 Sirona Mail"
+  },
+  "rail.menu.accounts": {
+    "message": "帳戶…"
+  },
+  "rail.menu.add_account": {
+    "message": "新增帳戶…"
+  },
+  "rail.menu.rules": {
+    "message": "規則…"
+  },
+  "rail.menu.settings": {
+    "message": "設定…"
+  },
+  "rail.menu.shortcuts": {
+    "message": "鍵盤快速鍵"
+  },
+  "rail.narrow": {
+    "message": "僅圖示"
+  },
+  "rail.settings": {
+    "message": "設定"
+  },
+  "rail.switcher_keys": {
+    "message": "{key}1…9 切換 · {key}0 開啟清單"
+  },
+  "rail.wide": {
+    "message": "在圖示旁顯示名稱"
+  },
+  "reading.add_contact": {
+    "message": "新增至連絡人"
+  },
+  "reading.conversation": {
+    "message": "此交談中的其他郵件"
+  },
+  "reading.copy": {
+    "message": "複製"
+  },
+  "reading.date": {
+    "message": "%Y-%m-%d %a %H:%M"
+  },
+  "reading.edit_draft": {
+    "message": "編輯草稿"
+  },
+  "reading.forward": {
+    "message": "轉寄"
+  },
+  "reading.link.open": {
+    "message": "仍要開啟"
+  },
+  "reading.link.text": {
+    "message": "連結文字寫的是 {named}，實際上卻連到 {url}。隱藏連結去向的郵件通常是詐騙。"
+  },
+  "reading.link.title": {
+    "message": "此連結會開啟 {url}"
+  },
+  "reading.loading": {
+    "message": "正在載入…"
+  },
+  "reading.none": {
+    "message": "選取要閱讀的項目"
+  },
+  "reading.pictures.always": {
+    "message": "一律顯示此寄件者的圖片"
+  },
+  "reading.pictures.hidden": {
+    "message": "為保護您的隱私，已隱藏來自網際網路的圖片。"
+  },
+  "reading.pictures.show": {
+    "message": "顯示圖片"
+  },
+  "reading.reply": {
+    "message": "回覆"
+  },
+  "reading.reply_all": {
+    "message": "全部回覆"
+  },
+  "reading.selected": {
+    "message": "{count, plural, other {已選取 # 封郵件}}"
+  },
+  "reading.to": {
+    "message": "收件者：{address}"
+  },
+  "receipts.asked": {
+    "message": "寄件者要求在您讀取此郵件時收到通知。"
+  },
+  "receipts.ignore": {
+    "message": "忽略"
+  },
+  "receipts.send": {
+    "message": "傳送回條"
+  },
+  "respond.quote.date": {
+    "message": "%Y-%m-%d %a %H:%M"
+  },
+  "respond.quote.header": {
+    "message": "{from} 於 {date} 寫道："
+  },
+  "ribbon.accounts": {
+    "message": "帳戶"
+  },
+  "ribbon.actions": {
+    "message": "動作"
+  },
+  "ribbon.ai": {
+    "message": "AI"
+  },
+  "ribbon.arrange": {
+    "message": "排列"
+  },
+  "ribbon.clean_up": {
+    "message": "清理"
+  },
+  "ribbon.delete": {
+    "message": "刪除"
+  },
+  "ribbon.go_to": {
+    "message": "移至"
+  },
+  "ribbon.home": {
+    "message": "常用"
+  },
+  "ribbon.import": {
+    "message": "匯入"
+  },
+  "ribbon.mail": {
+    "message": "郵件"
+  },
+  "ribbon.move": {
+    "message": "移動"
+  },
+  "ribbon.new": {
+    "message": "新增"
+  },
+  "ribbon.options": {
+    "message": "選項"
+  },
+  "ribbon.reading": {
+    "message": "閱讀"
+  },
+  "ribbon.respond": {
+    "message": "回應"
+  },
+  "ribbon.send_receive": {
+    "message": "傳送/接收"
+  },
+  "ribbon.share": {
+    "message": "分享"
+  },
+  "ribbon.show": {
+    "message": "顯示"
+  },
+  "ribbon.tags": {
+    "message": "標籤"
+  },
+  "ribbon.zoom": {
+    "message": "縮放"
+  },
+  "rules.account_read_failed": {
+    "message": "無法讀取此帳戶的規則：{reason}"
+  },
+  "rules.attachment": {
+    "message": "含有附件"
+  },
+  "rules.bad_forward": {
+    "message": "「轉寄給」需要電子郵件地址。"
+  },
+  "rules.cancel": {
+    "message": "取消"
+  },
+  "rules.close": {
+    "message": "關閉"
+  },
+  "rules.delete": {
+    "message": "刪除"
+  },
+  "rules.delete.title": {
+    "message": "要刪除此規則嗎？"
+  },
+  "rules.dont_move": {
+    "message": "不移動"
+  },
+  "rules.edit": {
+    "message": "編輯規則"
+  },
+  "rules.empty": {
+    "message": "尚無規則。"
+  },
+  "rules.field.forward": {
+    "message": "轉寄給"
+  },
+  "rules.field.from": {
+    "message": "寄件者包含"
+  },
+  "rules.field.move_to": {
+    "message": "移至"
+  },
+  "rules.field.name": {
+    "message": "名稱"
+  },
+  "rules.field.subject": {
+    "message": "主旨包含"
+  },
+  "rules.field.to": {
+    "message": "收件者包含"
+  },
+  "rules.flag": {
+    "message": "加上旗標"
+  },
+  "rules.forward.local": {
+    "message": "轉寄需要保存在伺服器上的規則；此帳戶的規則在應用程式中執行。"
+  },
+  "rules.heading.then": {
+    "message": "執行下列動作"
+  },
+  "rules.heading.when": {
+    "message": "當新郵件送達時"
+  },
+  "rules.local": {
+    "message": "此伺服器不保存規則，因此 Sirona Mail 會在開啟時對收件匣的新郵件執行這些規則。"
+  },
+  "rules.locked": {
+    "message": "動作超出此處顯示的內容；請在網頁版變更。"
+  },
+  "rules.main_closed": {
+    "message": "主視窗已關閉。"
+  },
+  "rules.mark_read": {
+    "message": "標示為已讀"
+  },
+  "rules.need_then": {
+    "message": "請指定動作：移動、標示為已讀或刪除。"
+  },
+  "rules.need_when": {
+    "message": "請指定哪些郵件：填寫寄件者、收件者或主旨。"
+  },
+  "rules.new": {
+    "message": "新增規則"
+  },
+  "rules.off": {
+    "message": "已關閉"
+  },
+  "rules.raise": {
+    "message": "上移：將比上方的規則先檢查"
+  },
+  "rules.read_failed": {
+    "message": "無法讀取規則：{reason}"
+  },
+  "rules.reading": {
+    "message": "正在讀取規則…"
+  },
+  "rules.run": {
+    "message": "立即對收件匣執行"
+  },
+  "rules.sample": {
+    "message": "範例帳戶不保存規則。請先新增您自己的帳戶。"
+  },
+  "rules.save": {
+    "message": "儲存"
+  },
+  "rules.still_reading": {
+    "message": "仍在讀取此帳戶的規則；請稍後再試。"
+  },
+  "rules.summary.attachment": {
+    "message": "含有附件"
+  },
+  "rules.summary.delete": {
+    "message": "刪除"
+  },
+  "rules.summary.every": {
+    "message": "每一封郵件"
+  },
+  "rules.summary.flag": {
+    "message": "加上旗標"
+  },
+  "rules.summary.forward": {
+    "message": "轉寄給 {to}"
+  },
+  "rules.summary.from": {
+    "message": "寄件者包含「{text}」"
+  },
+  "rules.summary.mark_read": {
+    "message": "標示為已讀"
+  },
+  "rules.summary.move_to": {
+    "message": "移至 {folder}"
+  },
+  "rules.summary.subject": {
+    "message": "主旨包含「{text}」"
+  },
+  "rules.summary.to": {
+    "message": "收件者包含「{text}」"
+  },
+  "rules.title": {
+    "message": "{account} 的規則"
+  },
+  "settings.ai.hint": {
+    "message": "開啟前為停用狀態。請選擇您的 AI 服務，並貼上該服務帳戶的 API 金鑰；接著會列出其模型。文字只會傳送給該服務。若使用本機的 Ollama 或 LM Studio，任何內容都不會離開電腦。"
+  },
+  "settings.ai.key": {
+    "message": "API 金鑰"
+  },
+  "settings.ai.key_saved": {
+    "message": "已儲存；輸入即可取代，清除即移除"
+  },
+  "settings.ai.model": {
+    "message": "模型"
+  },
+  "settings.ai.never": {
+    "message": "絕不傳送：加密郵件、登入驗證碼、密碼重設郵件以及垃圾郵件中的郵件。每封郵件最多傳送 12,000 個字元。"
+  },
+  "settings.ai.not_allowed": {
+    "message": "僅本機上的伺服器可使用 http://；請使用 https://。"
+  },
+  "settings.ai.on": {
+    "message": "使用 AI"
+  },
+  "settings.ai.review": {
+    "message": "傳送前顯示撰寫視窗的 AI 寫作所送出的內容"
+  },
+  "settings.ai.review_group": {
+    "message": "傳送前"
+  },
+  "settings.ai.sent": {
+    "message": "過去 30 天傳送的內容"
+  },
+  "settings.ai.sent_hint": {
+    "message": "每個要求都依傳送時的原樣保存在這台電腦上。"
+  },
+  "settings.ai.server": {
+    "message": "位址"
+  },
+  "settings.ai.server_group": {
+    "message": "模型伺服器"
+  },
+  "settings.apply": {
+    "message": "套用"
+  },
+  "settings.autostart": {
+    "message": "隨系統啟動"
+  },
+  "settings.autostart.failed": {
+    "message": "無法設定隨系統啟動：{reason}"
+  },
+  "settings.badge": {
+    "message": "應用程式圖示"
+  },
+  "settings.badge.show": {
+    "message": "在工作列圖示上顯示未讀數"
+  },
+  "settings.blocked": {
+    "message": "已封鎖的寄件者"
+  },
+  "settings.blocked.list": {
+    "message": "已封鎖"
+  },
+  "settings.cancel": {
+    "message": "取消"
+  },
+  "settings.command_bar.ribbon": {
+    "message": "功能區"
+  },
+  "settings.command_bar.simplified": {
+    "message": "簡化功能區"
+  },
+  "settings.command_bar.toolbar": {
+    "message": "工具列"
+  },
+  "settings.commands": {
+    "message": "命令"
+  },
+  "settings.density": {
+    "message": "密度"
+  },
+  "settings.density.compact": {
+    "message": "精簡"
+  },
+  "settings.density.normal": {
+    "message": "標準"
+  },
+  "settings.density.roomy": {
+    "message": "寬鬆"
+  },
+  "settings.directory": {
+    "message": "公司目錄（LDAP）"
+  },
+  "settings.directory.address": {
+    "message": "伺服器"
+  },
+  "settings.directory.base": {
+    "message": "搜尋基底"
+  },
+  "settings.directory.hint": {
+    "message": "撰寫地址時會建議在其中找到的人員。"
+  },
+  "settings.directory.password": {
+    "message": "密碼"
+  },
+  "settings.directory.user": {
+    "message": "使用者"
+  },
+  "settings.empty": {
+    "message": "垃圾郵件和刪除的郵件"
+  },
+  "settings.empty.after": {
+    "message": "刪除「刪除的郵件」和「垃圾郵件」中超過下列天數的郵件"
+  },
+  "settings.empty.days": {
+    "message": "天"
+  },
+  "settings.empty.hint": {
+    "message": "從此應用程式首次在該處看到郵件起算（應用程式執行期間）。"
+  },
+  "settings.first_day": {
+    "message": "每週的第一天"
+  },
+  "settings.first_day.monday": {
+    "message": "星期一"
+  },
+  "settings.first_day.saturday": {
+    "message": "星期六"
+  },
+  "settings.first_day.sunday": {
+    "message": "星期日"
+  },
+  "settings.forget": {
+    "message": "忘記"
+  },
+  "settings.language": {
+    "message": "語言"
+  },
+  "settings.language.system": {
+    "message": "跟隨系統"
+  },
+  "settings.mark_read": {
+    "message": "標示為已讀"
+  },
+  "settings.mark_read.after": {
+    "message": "於下列時間後標示為已讀"
+  },
+  "settings.mark_read.seconds": {
+    "message": "秒"
+  },
+  "settings.master": {
+    "message": "主密碼"
+  },
+  "settings.master.change": {
+    "message": "變更…"
+  },
+  "settings.master.forget_here": {
+    "message": "在這台電腦上忘記"
+  },
+  "settings.master.forgotten": {
+    "message": "下次啟動時會要求輸入主密碼。"
+  },
+  "settings.master.locked": {
+    "message": "已儲存的登入資訊已鎖定。請輸入主密碼以在這台電腦上使用。"
+  },
+  "settings.master.none": {
+    "message": "若未設定主密碼，已儲存的登入資訊只能在這台電腦上使用。重新安裝系統後，需重新登入各個帳戶。"
+  },
+  "settings.master.remove": {
+    "message": "移除…"
+  },
+  "settings.master.set": {
+    "message": "已儲存的登入資訊以您的主密碼鎖定。還原此設定檔後，輸入一次即可繼續。"
+  },
+  "settings.master.set_button": {
+    "message": "設定主密碼…"
+  },
+  "settings.master.unlock": {
+    "message": "解鎖…"
+  },
+  "settings.menu_bar": {
+    "message": "顯示功能表列"
+  },
+  "settings.ok": {
+    "message": "確定"
+  },
+  "settings.page.ai": {
+    "message": "AI 助理"
+  },
+  "settings.page.appearance": {
+    "message": "外觀"
+  },
+  "settings.page.calendar": {
+    "message": "行事曆"
+  },
+  "settings.page.mail": {
+    "message": "郵件"
+  },
+  "settings.page.profile": {
+    "message": "設定檔"
+  },
+  "settings.pictures": {
+    "message": "圖片"
+  },
+  "settings.pictures.always": {
+    "message": "一律顯示圖片"
+  },
+  "settings.pictures.hint": {
+    "message": "來自網際網路的圖片可能讓寄件者得知您開啟了郵件。"
+  },
+  "settings.pictures.trusted": {
+    "message": "一律顯示下列寄件者的圖片"
+  },
+  "settings.profile.back_up": {
+    "message": "備份設定檔…"
+  },
+  "settings.profile.folder": {
+    "message": "設定檔資料夾"
+  },
+  "settings.profile.move_hint": {
+    "message": "若要移到新電腦，請將備份還原到該電腦的設定檔資料夾。"
+  },
+  "settings.templates": {
+    "message": "範本"
+  },
+  "settings.templates.remove": {
+    "message": "移除"
+  },
+  "settings.text_size": {
+    "message": "文字大小"
+  },
+  "settings.text_size.larger": {
+    "message": "較大"
+  },
+  "settings.text_size.largest": {
+    "message": "最大"
+  },
+  "settings.text_size.normal": {
+    "message": "標準"
+  },
+  "settings.text_size.smaller": {
+    "message": "較小"
+  },
+  "settings.theme": {
+    "message": "佈景主題"
+  },
+  "settings.theme.dark": {
+    "message": "深色"
+  },
+  "settings.theme.light": {
+    "message": "淺色"
+  },
+  "settings.theme.system": {
+    "message": "系統"
+  },
+  "settings.title": {
+    "message": "設定"
+  },
+  "settings.tray.show": {
+    "message": "在系統匣顯示圖示"
+  },
+  "settings.undo_send": {
+    "message": "復原傳送"
+  },
+  "settings.undo_send.off": {
+    "message": "關閉"
+  },
+  "settings.undo_send.seconds": {
+    "message": "{seconds} 秒"
+  },
+  "settings.updates": {
+    "message": "更新"
+  },
+  "settings.updates.check": {
+    "message": "有新版本時通知我"
+  },
+  "settings.work_hours": {
+    "message": "工作時間"
+  },
+  "settings.zone": {
+    "message": "第二時區"
+  },
+  "settings.zone.find": {
+    "message": "尋找城市"
+  },
+  "settings.zone.none": {
+    "message": "無"
+  },
+  "share.choose": {
+    "message": "選擇要傳遞的帳戶。"
+  },
+  "share.code_apart": {
+    "message": "代碼請與文字分開傳遞，例如口頭告知；單憑文字無法開啟任何內容。"
+  },
+  "share.copy": {
+    "message": "複製文字"
+  },
+  "share.how": {
+    "message": "在另一台裝置上：帳戶 › 從其他裝置新增，然後輸入此代碼。"
+  },
+  "share.make": {
+    "message": "產生代碼"
+  },
+  "share.making": {
+    "message": "正在產生…"
+  },
+  "share.no_oauth": {
+    "message": "Google 和 Microsoft 的登入資訊不會傳遞：另一台裝置需自行登入。"
+  },
+  "share.no_qr": {
+    "message": "內容太長，無法產生 QR 碼；請傳遞文字或檔案。"
+  },
+  "share.not_saved": {
+    "message": "未儲存：{reason}"
+  },
+  "share.passwords": {
+    "message": "包含密碼"
+  },
+  "share.receive.about": {
+    "message": "貼上另一台裝置分享的文字，或開啟其檔案。"
+  },
+  "share.receive.add": {
+    "message": "新增帳戶"
+  },
+  "share.receive.added": {
+    "message": "{count, plural, =0 {這些帳戶此處都已存在。} other {已新增 # 個帳戶。}}"
+  },
+  "share.receive.code": {
+    "message": "代碼"
+  },
+  "share.receive.not_added": {
+    "message": "未新增 {address}：{reason}"
+  },
+  "share.receive.open": {
+    "message": "開啟檔案…"
+  },
+  "share.receive.opening": {
+    "message": "正在開啟…"
+  },
+  "share.receive.title": {
+    "message": "從其他裝置新增"
+  },
+  "share.receive.unreadable": {
+    "message": "無法讀取該檔案：{reason}"
+  },
+  "share.save": {
+    "message": "儲存至檔案…"
+  },
+  "share.saved": {
+    "message": "已儲存為 {path}。"
+  },
+  "share.title": {
+    "message": "分享帳戶"
+  },
+  "shared.add": {
+    "message": "新增"
+  },
+  "shared.address": {
+    "message": "地址"
+  },
+  "shared.asking": {
+    "message": "正在詢問伺服器…"
+  },
+  "shared.bad_address": {
+    "message": "請輸入一個電子郵件地址。"
+  },
+  "shared.exists": {
+    "message": "此地址已在此開啟。"
+  },
+  "shared.intro.address": {
+    "message": "請輸入 {owner} 可開啟的信箱地址，例如團隊的共用信箱。它會以 {owner} 身分登入。"
+  },
+  "shared.intro.listed": {
+    "message": "其他人在其伺服器上與此帳戶共用的信箱。請選擇一個："
+  },
+  "shared.list_failed": {
+    "message": "無法列出共用信箱：{reason}"
+  },
+  "shared.name": {
+    "message": "名稱"
+  },
+  "shared.none": {
+    "message": "伺服器未列出任何與此帳戶共用的信箱。"
+  },
+  "shared.note": {
+    "message": "您從中傳送的郵件會以此地址寄出；伺服器必須允許此帳戶以該地址傳送。"
+  },
+  "shared.pick_one": {
+    "message": "請從清單中選擇一個信箱。"
+  },
+  "shared.title": {
+    "message": "新增共用信箱"
+  },
+  "shared.unoffered": {
+    "message": "此帳戶無法開啟共用信箱：Gmail 和 POP3 不支援。"
+  },
+  "snooze.button": {
+    "message": "延後"
+  },
+  "snooze.done": {
+    "message": "已延後至 {when}。"
+  },
+  "snooze.folder_failed": {
+    "message": "無法建立資料夾 {folder}。"
+  },
+  "snooze.later_today": {
+    "message": "今天稍晚"
+  },
+  "snooze.next_week": {
+    "message": "下週"
+  },
+  "snooze.pick": {
+    "message": "選擇日期和時間…"
+  },
+  "snooze.pick.action": {
+    "message": "延後"
+  },
+  "snooze.pick.title": {
+    "message": "延後至"
+  },
+  "snooze.save_failed": {
+    "message": "延後設定未儲存：{reason}"
+  },
+  "snooze.this_weekend": {
+    "message": "本週末"
+  },
+  "snooze.tomorrow": {
+    "message": "明天"
+  },
+  "snooze.when": {
+    "message": "%-m月%-d日 %a %H:%M"
+  },
+  "tasks.cancel": {
+    "message": "取消"
+  },
+  "tasks.change_failed": {
+    "message": "未變更工作：{reason}"
+  },
+  "tasks.completed": {
+    "message": "已完成（{count}）"
+  },
+  "tasks.delete": {
+    "message": "刪除"
+  },
+  "tasks.dialog.edit": {
+    "message": "編輯工作"
+  },
+  "tasks.due": {
+    "message": "到期日 {due}"
+  },
+  "tasks.edit": {
+    "message": "編輯"
+  },
+  "tasks.empty": {
+    "message": "此清單沒有工作。"
+  },
+  "tasks.field.due": {
+    "message": "到期日"
+  },
+  "tasks.field.notes": {
+    "message": "附註"
+  },
+  "tasks.field.title": {
+    "message": "標題"
+  },
+  "tasks.loading": {
+    "message": "正在載入…"
+  },
+  "tasks.no_due": {
+    "message": "無到期日"
+  },
+  "tasks.no_lists": {
+    "message": "此帳戶沒有工作清單。"
+  },
+  "tasks.no_results": {
+    "message": "沒有相符的工作。"
+  },
+  "tasks.save": {
+    "message": "儲存"
+  },
+  "tasks.title": {
+    "message": "工作"
+  },
+  "templates.no_subject": {
+    "message": "（無主旨）"
+  },
+  "time.at": {
+    "message": "時間"
+  },
+  "time.cancel": {
+    "message": "取消"
+  },
+  "time.in_past": {
+    "message": "請選擇尚未到來的時間。"
+  },
+  "toolbar.archive": {
+    "message": "封存"
+  },
+  "toolbar.back": {
+    "message": "返回"
+  },
+  "toolbar.delete": {
+    "message": "刪除"
+  },
+  "toolbar.export_contacts": {
+    "message": "匯出…"
+  },
+  "toolbar.export_contacts.tip": {
+    "message": "將所有人儲存至 .vcf 檔案"
+  },
+  "toolbar.flag": {
+    "message": "旗標"
+  },
+  "toolbar.forward": {
+    "message": "前進"
+  },
+  "toolbar.forward_mail": {
+    "message": "轉寄"
+  },
+  "toolbar.icon_size": {
+    "message": "圖示大小"
+  },
+  "toolbar.icon_size.default": {
+    "message": "預設"
+  },
+  "toolbar.icon_size.huge": {
+    "message": "特大（48×48）"
+  },
+  "toolbar.icon_size.large": {
+    "message": "大（32×32）"
+  },
+  "toolbar.icon_size.medium": {
+    "message": "中（22×22）"
+  },
+  "toolbar.icon_size.small": {
+    "message": "小（16×16）"
+  },
+  "toolbar.import_contacts": {
+    "message": "匯入…"
+  },
+  "toolbar.import_contacts.tip": {
+    "message": "新增 .vcf 檔案中的人員"
+  },
+  "toolbar.label": {
+    "message": "標籤"
+  },
+  "toolbar.label.remove": {
+    "message": "移除「{name}」"
+  },
+  "toolbar.light_mail": {
+    "message": "淺色郵件"
+  },
+  "toolbar.light_mail.off": {
+    "message": "以深色模式顯示郵件"
+  },
+  "toolbar.light_mail.on": {
+    "message": "以淺色模式顯示郵件"
+  },
+  "toolbar.move": {
+    "message": "移動"
+  },
+  "toolbar.new_contact": {
+    "message": "新增連絡人"
+  },
+  "toolbar.new_event": {
+    "message": "新增活動"
+  },
+  "toolbar.new_group": {
+    "message": "新增群組"
+  },
+  "toolbar.new_mail": {
+    "message": "新增郵件"
+  },
+  "toolbar.new_note": {
+    "message": "新增記事"
+  },
+  "toolbar.new_task": {
+    "message": "新增工作"
+  },
+  "toolbar.not_junk": {
+    "message": "不是垃圾郵件"
+  },
+  "toolbar.read_unread": {
+    "message": "已讀/未讀"
+  },
+  "toolbar.reply": {
+    "message": "回覆"
+  },
+  "toolbar.reply_all": {
+    "message": "全部回覆"
+  },
+  "toolbar.report_junk": {
+    "message": "回報"
+  },
+  "toolbar.side_pane": {
+    "message": "顯示或隱藏側邊窗格"
+  },
+  "toolbar.style.icons": {
+    "message": "僅圖示"
+  },
+  "toolbar.style.icons_text": {
+    "message": "圖示和文字"
+  },
+  "toolbar.style.text": {
+    "message": "僅文字"
+  },
+  "toolbar.style.text_under": {
+    "message": "文字在圖示下方"
+  },
+  "toolbar.tasks": {
+    "message": "工作"
+  },
+  "toolbar.text_position": {
+    "message": "文字位置"
+  },
+  "toolbar.today": {
+    "message": "今天"
+  },
+  "tray.new_mail": {
+    "message": "新增郵件"
+  },
+  "tray.no_unread": {
+    "message": "沒有未讀郵件"
+  },
+  "tray.open": {
+    "message": "開啟 Sirona Mail"
+  },
+  "tray.quit": {
+    "message": "結束"
+  },
+  "tray.unread": {
+    "message": "{count} 封未讀"
+  },
+  "unsubscribe.button": {
+    "message": "取消訂閱"
+  },
+  "unsubscribe.done": {
+    "message": "已取消訂閱。郵寄清單可能需要幾天才會生效。"
+  },
+  "unsubscribe.failed": {
+    "message": "未能取消訂閱：{reason}"
+  },
+  "unsubscribe.list": {
+    "message": "此郵件來自郵寄清單。"
+  },
+  "unsubscribe.text": {
+    "message": "會立即通知該清單；不會開啟任何頁面。"
+  },
+  "unsubscribe.title": {
+    "message": "要取消訂閱 {sender} 嗎？"
+  },
+  "viewer.status.attachments": {
+    "message": "{count, plural, other {# 個附件}}"
+  },
+  "viewer.status.fitted": {
+    "message": "已縮小以符合視窗（{percent}%）"
+  },
+  "viewer.status.html": {
+    "message": "HTML"
+  },
+  "viewer.status.pictures_blocked": {
+    "message": "已封鎖遠端圖片"
+  },
+  "viewer.status.pictures_shown": {
+    "message": "已顯示遠端圖片"
+  },
+  "viewer.status.plain": {
+    "message": "純文字"
+  },
+  "viewer.zoom.in": {
+    "message": "放大"
+  },
+  "viewer.zoom.out": {
+    "message": "縮小"
+  },
+  "viewer.zoom.reset": {
+    "message": "回到 100%"
+  },
+  "common.close": {
+    "message": "關閉"
+  },
+  "common.more": {
+    "message": "更多動作"
+  },
+  "calendar.month.previous": {
+    "message": "上個月"
+  },
+  "calendar.month.next": {
+    "message": "下個月"
+  },
+  "settings.ai.key_paste": {
+    "message": "貼上服務網站上的金鑰"
+  },
+  "settings.ai.model_choose": {
+    "message": "選擇模型"
+  },
+  "settings.ai.model_find": {
+    "message": "尋找模型"
+  },
+  "settings.ai.model_hint": {
+    "message": "模型名稱"
+  },
+  "settings.ai.other": {
+    "message": "其他伺服器…"
+  },
+  "settings.ai.service": {
+    "message": "服務"
+  },
+  "settings.ai.models_failed": {
+    "message": "此服務未提供模型清單：{reason}"
+  },
+  "ai.translate.asking": {
+    "message": "正在翻譯為{to}…"
+  },
+  "ai.translate.done": {
+    "message": "已翻譯：{from} → {to}"
+  },
+  "ai.translate.into": {
+    "message": "翻譯為{to}"
+  },
+  "ai.translate.language": {
+    "message": "翻譯為"
+  },
+  "ai.translate.original": {
+    "message": "顯示原文"
+  },
+  "ai.translate.check": {
+    "message": "由 {model} 翻譯，可能有誤；重要內容請查核。"
+  },
+  "ai.translate.nothing": {
+    "message": "此郵件沒有可翻譯的文字。"
+  },
+  "mail.group.this_week": {
+    "message": "本週"
+  },
+  "mail.group.this_month": {
+    "message": "本月"
+  },
+  "mail.group.last_month": {
+    "message": "上個月"
+  },
+  "settings.ai.sent_open": {
+    "message": "{count, plural, =0 {尚未傳送任何內容} other {顯示 # 個要求…}}"
+  },
+  "attachments.download": {
+    "message": "下載"
+  },
+  "attachments.print": {
+    "message": "列印"
+  },
+  "ribbon.reading_pane.right": {
+    "message": "顯示在右側"
+  },
+  "ribbon.reading_pane.bottom": {
+    "message": "顯示在底部"
+  },
+  "ribbon.reading_pane.off": {
+    "message": "填滿畫面"
+  },
+  "ribbon.reading_pane.popout": {
+    "message": "僅彈出視窗"
+  },
+  "ribbon.density.roomy": {
+    "message": "寬鬆"
+  },
+  "ribbon.density.cozy": {
+    "message": "舒適"
+  },
+  "ribbon.density.compact": {
+    "message": "精簡"
+  },
+  "ribbon.view_settings": {
+    "message": "檢視設定"
+  },
+  "ribbon.conversations": {
+    "message": "交談"
+  },
+  "ribbon.message_preview": {
+    "message": "郵件預覽"
+  },
+  "ribbon.ribbon": {
+    "message": "功能區"
+  },
+  "ribbon.folder_pane": {
+    "message": "資料夾窗格"
+  },
+  "ribbon.reading_pane": {
+    "message": "讀取窗格"
+  },
+  "ribbon.density": {
+    "message": "密度"
+  },
+  "ribbon.settings": {
+    "message": "設定"
+  },
+  "ribbon.messages": {
+    "message": "郵件"
+  },
+  "ribbon.layout": {
+    "message": "版面配置"
+  },
+  "mail.column.from": {
+    "message": "寄件者"
+  },
+  "mail.column.subject": {
+    "message": "主旨"
+  },
+  "mail.column.received": {
+    "message": "收件日期"
+  },
+  "reading.close": {
+    "message": "關閉"
+  },
+  "reading.previous": {
+    "message": "上一封郵件"
+  },
+  "reading.next": {
+    "message": "下一封郵件"
+  },
+  "toolbar.block": {
+    "message": "封鎖"
+  },
+  "toolbar.meeting": {
+    "message": "會議"
+  },
+  "toolbar.meeting.tip": {
+    "message": "以會議回覆：邀請此郵件中的所有人"
+  },
+  "toolbar.categorize": {
+    "message": "分類"
+  },
+  "toolbar.print": {
+    "message": "列印"
+  },
+  "ribbon.print": {
+    "message": "列印"
+  },
+  "calendar.span.days": {
+    "message": "{count} 天"
+  },
+  "calendar.span.day_count": {
+    "message": "{count, plural, other {# 天}}"
+  },
+  "ribbon.time_scale": {
+    "message": "時間刻度"
+  },
+  "ribbon.time_scale.minutes": {
+    "message": "{minutes} 分鐘"
+  },
+  "ribbon.calendar_settings": {
+    "message": "行事曆設定"
+  },
+  "settings.time_scale": {
+    "message": "時間刻度"
+  },
+  "settings.week_numbers": {
+    "message": "顯示週數"
+  },
+  "contacts.favourites": {
+    "message": "我的最愛"
+  },
+  "toolbar.email_contact": {
+    "message": "傳送電子郵件"
+  },
+  "toolbar.share_vcard": {
+    "message": "以 vCard 分享"
+  },
+  "toolbar.favourite": {
+    "message": "我的最愛"
+  },
+  "ribbon.name_order": {
+    "message": "姓名顯示"
+  },
+  "ribbon.name_order.first": {
+    "message": "名字在前"
+  },
+  "ribbon.name_order.last": {
+    "message": "姓氏在前"
+  }
+}

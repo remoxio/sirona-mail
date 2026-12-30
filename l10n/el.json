@@ -1,0 +1,3644 @@
+{
+  "about.close": {
+    "message": "Κλείσιμο"
+  },
+  "about.libraries": {
+    "message": "Βιβλιοθήκες"
+  },
+  "about.licence.lead": {
+    "message": "Ελεύθερο λογισμικό με άδεια "
+  },
+  "about.made_with": {
+    "message": "Δημιουργήθηκε με"
+  },
+  "about.part.async_imap": {
+    "message": "Επικοινωνεί με διακομιστές IMAP."
+  },
+  "about.part.blitz": {
+    "message": "Εμφανίζει αλληλογραφία HTML."
+  },
+  "about.part.calcard": {
+    "message": "Διαβάζει και γράφει ημερολόγια και κάρτες επαφών."
+  },
+  "about.part.chrono": {
+    "message": "Ημερομηνίες και ζώνες ώρας."
+  },
+  "about.part.gpui": {
+    "message": "Σχεδιάζει τα παράθυρα."
+  },
+  "about.part.gpui_kit": {
+    "message": "Κουμπιά, λίστες, μενού και παράθυρα διαλόγου."
+  },
+  "about.part.hickory": {
+    "message": "Βρίσκει τους διακομιστές αλληλογραφίας μιας διεύθυνσης."
+  },
+  "about.part.keyring": {
+    "message": "Φυλάσσει τους κωδικούς πρόσβασης στην κλειδοθήκη του συστήματος."
+  },
+  "about.part.lettre": {
+    "message": "Στέλνει αλληλογραφία μέσω SMTP."
+  },
+  "about.part.lucide": {
+    "message": "Τα εικονίδια."
+  },
+  "about.part.mail_parser": {
+    "message": "Διαβάζει και γράφει μηνύματα."
+  },
+  "about.part.reqwest": {
+    "message": "Επικοινωνεί με το Microsoft Graph, το Gmail και τα ημερολόγια web."
+  },
+  "about.part.roxmltree": {
+    "message": "Διαβάζει τις απαντήσεις CalDAV και CardDAV."
+  },
+  "about.part.rusqlite": {
+    "message": "Διατηρεί την αλληλογραφία για ανάγνωση εκτός σύνδεσης."
+  },
+  "about.part.rustcrypto": {
+    "message": "Κλειδώνει το προφίλ με κύριο κωδικό πρόσβασης."
+  },
+  "about.part.rustls": {
+    "message": "Κρυπτογραφεί κάθε σύνδεση."
+  },
+  "about.part.serde": {
+    "message": "Διαβάζει και γράφει τις ρυθμίσεις."
+  },
+  "about.part.simple_icons": {
+    "message": "Το λογότυπο της Apple στη λίστα λογαριασμών."
+  },
+  "about.part.spellbook": {
+    "message": "Ελέγχει την ορθογραφία με λεξικά Hunspell."
+  },
+  "about.part.tokio": {
+    "message": "Εκτελεί τις εργασίες δικτύου."
+  },
+  "about.part.vello": {
+    "message": "Αποδίδει την αλληλογραφία HTML και διατάσσει το κείμενό της."
+  },
+  "about.part.zbus": {
+    "message": "Επικοινωνεί με την επιφάνεια εργασίας Linux."
+  },
+  "about.shipped": {
+    "message": "Περιλαμβάνονται στην εφαρμογή"
+  },
+  "about.tagline": {
+    "message": "Αλληλογραφία, ημερολόγιο και επαφές για τους λογαριασμούς σας, στην επιφάνεια εργασίας σας."
+  },
+  "about.title": {
+    "message": "Πληροφορίες για το {name}"
+  },
+  "about.trademarks": {
+    "message": "Οι ονομασίες Google και Gmail είναι εμπορικά σήματα της Google LLC. Οι ονομασίες Microsoft και Outlook είναι εμπορικά σήματα του ομίλου εταιρειών Microsoft. Οι ονομασίες Apple και iCloud είναι εμπορικά σήματα της Apple Inc., κατατεθέντα στις Η.Π.Α. και σε άλλες χώρες. Οι ονομασίες Yahoo, AOL και Fastmail είναι εμπορικά σήματα των κατόχων τους. Τα ονόματα και τα λογότυπά τους δείχνουν μόνο σε ποια υπηρεσία βρίσκεται ένας λογαριασμός· το Sirona Mail δεν συνδέεται με αυτές ούτε εγκρίνεται από αυτές."
+  },
+  "about.trademarks.title": {
+    "message": "Εμπορικά σήματα"
+  },
+  "about.version": {
+    "message": "Έκδοση {version}"
+  },
+  "account.add.title": {
+    "message": "Προσθήκη νέου λογαριασμού"
+  },
+  "account.button.back": {
+    "message": "Πίσω"
+  },
+  "account.button.cancel": {
+    "message": "Ακύρωση"
+  },
+  "account.button.finish": {
+    "message": "Τέλος"
+  },
+  "account.button.next": {
+    "message": "Επόμενο"
+  },
+  "account.button.save": {
+    "message": "Αποθήκευση"
+  },
+  "account.check.checking": {
+    "message": "Έλεγχος των διακομιστών…"
+  },
+  "account.check.failed": {
+    "message": "{reason} Διορθώστε το ή πατήστε ξανά Αποθήκευση για να το διατηρήσετε ως έχει."
+  },
+  "account.edit.title": {
+    "message": "Επεξεργασία λογαριασμού"
+  },
+  "account.field.address": {
+    "message": "Διεύθυνση ηλεκτρονικού ταχυδρομείου"
+  },
+  "account.field.aliases": {
+    "message": "Άλλες διευθύνσεις"
+  },
+  "account.field.aliases.placeholder": {
+    "message": "Επιπλέον διευθύνσεις αποστολής, αν υπάρχουν"
+  },
+  "account.field.apple": {
+    "message": "Λογαριασμός Apple"
+  },
+  "account.field.apple.placeholder": {
+    "message": "Η διεύθυνση email με την οποία συνδέεστε στην Apple"
+  },
+  "account.field.caldav.placeholder": {
+    "message": "Ο διακομιστής CalDAV: https://…"
+  },
+  "account.field.carddav.placeholder": {
+    "message": "Ο διακομιστής CardDAV: https://…"
+  },
+  "account.field.client_id": {
+    "message": "ID πελάτη"
+  },
+  "account.field.client_secret": {
+    "message": "Μυστικός κωδικός πελάτη"
+  },
+  "account.field.colour": {
+    "message": "Χρώμα"
+  },
+  "account.field.ews": {
+    "message": "Διακομιστής Exchange"
+  },
+  "account.field.icon": {
+    "message": "Εικονίδιο"
+  },
+  "account.field.imap": {
+    "message": "Διακομιστής IMAP"
+  },
+  "account.field.incoming": {
+    "message": "Αλληλογραφία μέσω"
+  },
+  "account.field.jmap": {
+    "message": "Διακομιστής JMAP"
+  },
+  "account.field.name": {
+    "message": "Όνομα λογαριασμού"
+  },
+  "account.field.name.placeholder": {
+    "message": "Ο τομέας της διεύθυνσης"
+  },
+  "account.field.password": {
+    "message": "Κωδικός"
+  },
+  "account.field.password.new": {
+    "message": "Νέος κωδικός"
+  },
+  "account.field.password.unchanged": {
+    "message": "Χωρίς αλλαγή"
+  },
+  "account.field.pop3": {
+    "message": "Διακομιστής POP3"
+  },
+  "account.field.sender": {
+    "message": "Το όνομά σας"
+  },
+  "account.field.sender.placeholder": {
+    "message": "Το όνομά σας"
+  },
+  "account.field.signature": {
+    "message": "Υπογραφή"
+  },
+  "account.field.smtp": {
+    "message": "Διακομιστής SMTP"
+  },
+  "account.field.username": {
+    "message": "Όνομα χρήστη"
+  },
+  "account.field.username.placeholder": {
+    "message": "Η διεύθυνση email"
+  },
+  "account.finish.note": {
+    "message": "Με το Τέλος ανοίγει ο λογαριασμός. Πρώτα έρχονται οι φάκελοι και η νεότερη αλληλογραφία και έπειτα τα ημερολόγια και οι επαφές."
+  },
+  "account.finish.note.google": {
+    "message": "Με το Τέλος ανοίγει το πρόγραμμα περιήγησης για σύνδεση στην Google και έπειτα ο λογαριασμός. Πρώτα έρχονται οι φάκελοι και η νεότερη αλληλογραφία και μετά τα ημερολόγια και οι επαφές."
+  },
+  "account.finish.note.microsoft": {
+    "message": "Με το Τέλος ανοίγει το πρόγραμμα περιήγησης για σύνδεση στη Microsoft και έπειτα ο λογαριασμός. Πρώτα έρχονται οι φάκελοι και η νεότερη αλληλογραφία και μετά τα ημερολόγια και οι επαφές."
+  },
+  "account.hint.apple": {
+    "message": "Για ημερολόγια και επαφές, όταν διαφέρει από τη διεύθυνση iCloud Mail."
+  },
+  "account.hint.ews": {
+    "message": "Η διεύθυνσή του, π.χ. mail.example.com· προστίθεται το /EWS/Exchange.asmx. Οι Exchange και grommunio παρέχουν επίσης το ημερολόγιο και τις επαφές."
+  },
+  "account.hint.ews_username": {
+    "message": "Συνήθως DOMAIN\\όνομα ή ολόκληρη η διεύθυνση· αν μείνει κενό, χρησιμοποιείται η διεύθυνση."
+  },
+  "account.hint.google": {
+    "message": "Της δικής σας εφαρμογής Google, όπως περιγράφεται στο README › Google sign-in. Η σύνδεση γίνεται στο πρόγραμμα περιήγησης."
+  },
+  "account.hint.jmap": {
+    "message": "Η διεύθυνσή του, π.χ. api.fastmail.com· η περίοδος λειτουργίας αναζητείται εκεί."
+  },
+  "account.hint.microsoft": {
+    "message": "Της δικής σας εφαρμογής Microsoft Entra. Η σύνδεση γίνεται στο πρόγραμμα περιήγησης."
+  },
+  "account.hint.pop3": {
+    "message": "Μόνο τα Εισερχόμενα, που παραμένουν στον διακομιστή· οι σημάνσεις ανάγνωσης μένουν σε αυτόν τον υπολογιστή."
+  },
+  "account.hint.token": {
+    "message": "Αφήστε το κενό όταν ο κωδικός πρόσβασης είναι διακριτικό API."
+  },
+  "account.icon.address_first": {
+    "message": "Πληκτρολογήστε πρώτα τη διεύθυνση· το εικονίδιο προέρχεται από τον ιστότοπο του τομέα της."
+  },
+  "account.icon.looking": {
+    "message": "Αναζήτηση εικονιδίου του {domain}…"
+  },
+  "account.icon.none": {
+    "message": "Το {domain} δεν έχει εικονίδιο που να μπορεί να χρησιμοποιήσει αυτή η εφαρμογή."
+  },
+  "account.icon.not_picture": {
+    "message": "Αυτό το αρχείο δεν είναι εικόνα που μπορεί να διαβάσει η εφαρμογή."
+  },
+  "account.icon.photo": {
+    "message": "Εικόνα λογαριασμού"
+  },
+  "account.icon.photo.looking": {
+    "message": "Λήψη της εικόνας του λογαριασμού…"
+  },
+  "account.icon.photo.none": {
+    "message": "Δεν επιστράφηκε εικόνα. Ένας λογαριασμός Google που συνδέθηκε πριν από αυτή την έκδοση πρέπει να συνδεθεί ξανά για να το επιτρέψει."
+  },
+  "account.icon.photo.tooltip": {
+    "message": "Η φωτογραφία του λογαριασμού με τον οποίο συνδέεστε"
+  },
+  "account.icon.picture": {
+    "message": "Εικόνα…"
+  },
+  "account.icon.site": {
+    "message": "Εικονίδιο ιστότοπου"
+  },
+  "account.icon.site.tooltip": {
+    "message": "Το εικονίδιο του ιστότοπου στον τομέα της διεύθυνσης"
+  },
+  "account.icon.use": {
+    "message": "Χρήση"
+  },
+  "account.lookup.exchange": {
+    "message": "Το {domain} χρησιμοποιεί Exchange ({source}): η διεύθυνσή του και το όνομα σύνδεσής σας συμπληρώθηκαν."
+  },
+  "account.lookup.found": {
+    "message": "Βρέθηκαν από: {source}. Ελέγξτε τα και πατήστε Επόμενο."
+  },
+  "account.lookup.google": {
+    "message": "Η αλληλογραφία του {domain} βρίσκεται στην Google ({source}), επομένως η σύνδεση γίνεται με Google."
+  },
+  "account.lookup.looking": {
+    "message": "Αναζήτηση των διακομιστών του {domain}…"
+  },
+  "account.lookup.microsoft": {
+    "message": "Η αλληλογραφία του {domain} βρίσκεται στη Microsoft ({source}), επομένως η σύνδεση γίνεται με Microsoft."
+  },
+  "account.lookup.none": {
+    "message": "Δεν βρέθηκαν ρυθμίσεις για το {domain}. Πληκτρολογήστε τους διακομιστές του."
+  },
+  "account.manager.about": {
+    "message": "Ενεργοποιήστε ή απενεργοποιήστε τις λειτουργικές μονάδες κάθε λογαριασμού. Η γραμμή καρτελών εμφανίζει τους λογαριασμούς με αυτή τη σειρά."
+  },
+  "account.manager.add": {
+    "message": "Προσθήκη λογαριασμού…"
+  },
+  "account.manager.add_shared": {
+    "message": "Προσθήκη κοινόχρηστου γραμματοκιβωτίου…"
+  },
+  "account.manager.auto_reply": {
+    "message": "Αυτόματες απαντήσεις…"
+  },
+  "account.manager.close": {
+    "message": "Κλείσιμο"
+  },
+  "account.manager.column.account": {
+    "message": "Λογαριασμός"
+  },
+  "account.manager.column.status": {
+    "message": "Κατάσταση"
+  },
+  "account.manager.edit": {
+    "message": "Επεξεργασία…"
+  },
+  "account.manager.move_down": {
+    "message": "Μετακίνηση κάτω"
+  },
+  "account.manager.move_up": {
+    "message": "Μετακίνηση πάνω"
+  },
+  "account.manager.receive": {
+    "message": "Από άλλη συσκευή…"
+  },
+  "account.manager.remove": {
+    "message": "Κατάργηση…"
+  },
+  "account.manager.rules": {
+    "message": "Κανόνες…"
+  },
+  "account.manager.samples": {
+    "message": "Εμφανίζονται δοκιμαστικοί λογαριασμοί μέχρι να προσθέσετε τους δικούς σας."
+  },
+  "account.manager.share": {
+    "message": "Κοινή χρήση…"
+  },
+  "account.manager.title": {
+    "message": "Λογαριασμοί"
+  },
+  "account.password.aol": {
+    "message": "Κωδικός εφαρμογής: στο AOL, Account security › Generate app password."
+  },
+  "account.password.fastmail": {
+    "message": "Κωδικός εφαρμογής: στο Fastmail, Settings › Privacy & Security › App passwords."
+  },
+  "account.password.icloud": {
+    "message": "Κωδικός για συγκεκριμένη εφαρμογή: account.apple.com › Sign-In and Security."
+  },
+  "account.password.yahoo": {
+    "message": "Κωδικός εφαρμογής: στο Yahoo, Account security › Generate app password."
+  },
+  "account.problem.address": {
+    "message": "Πληκτρολογήστε τη διεύθυνση email του λογαριασμού."
+  },
+  "account.problem.aliases": {
+    "message": "Άλλες διευθύνσεις: {reason}"
+  },
+  "account.problem.caldav": {
+    "message": "Πληκτρολογήστε τη διεύθυνση του διακομιστή ημερολογίου ή αφήστε το Ημερολόγιο ανενεργό."
+  },
+  "account.problem.carddav": {
+    "message": "Πληκτρολογήστε τη διεύθυνση του διακομιστή επαφών ή αφήστε τις Επαφές ανενεργές."
+  },
+  "account.problem.ews_server": {
+    "message": "Πληκτρολογήστε τη διεύθυνση του διακομιστή Exchange."
+  },
+  "account.problem.google_app": {
+    "message": "Η σύνδεση με Google απαιτεί το ID πελάτη και τον μυστικό κωδικό της εφαρμογής σας (README › Google sign-in)."
+  },
+  "account.problem.imap_server": {
+    "message": "Πληκτρολογήστε τον διακομιστή IMAP."
+  },
+  "account.problem.jmap_server": {
+    "message": "Πληκτρολογήστε τη διεύθυνση περιόδου λειτουργίας JMAP."
+  },
+  "account.problem.locked": {
+    "message": "Τα αποθηκευμένα στοιχεία σύνδεσης είναι κλειδωμένα. Ξεκλειδώστε τα πρώτα στις Ρυθμίσεις › Προφίλ."
+  },
+  "account.problem.microsoft_app": {
+    "message": "Η σύνδεση με Microsoft απαιτεί το ID πελάτη της εφαρμογής σας."
+  },
+  "account.problem.no_service": {
+    "message": "Ενεργοποιήστε τουλάχιστον μία από αυτές."
+  },
+  "account.problem.password": {
+    "message": "Πληκτρολογήστε τον κωδικό πρόσβασης."
+  },
+  "account.problem.password_not_saved": {
+    "message": "Δεν ήταν δυνατή η αποθήκευση του κωδικού πρόσβασης στο προφίλ."
+  },
+  "account.problem.pop3_server": {
+    "message": "Πληκτρολογήστε τον διακομιστή POP3."
+  },
+  "account.problem.port": {
+    "message": "Το {text} δεν είναι αριθμός θύρας."
+  },
+  "account.problem.sending_remove": {
+    "message": "Αποστέλλεται ένα μήνυμα. Καταργήστε τον λογαριασμό αφού σταλεί."
+  },
+  "account.problem.sending_save": {
+    "message": "Αποστέλλεται ένα μήνυμα. Αποθηκεύστε ξανά αφού σταλεί."
+  },
+  "account.problem.window_closed": {
+    "message": "Το κύριο παράθυρο είναι κλειστό."
+  },
+  "account.provider.fastmail.about": {
+    "message": "Αλληλογραφία, ημερολόγια και επαφές Fastmail"
+  },
+  "account.provider.google.about": {
+    "message": "Gmail ή Google Workspace"
+  },
+  "account.provider.icloud.about": {
+    "message": "iCloud Mail, Ημερολόγιο και Επαφές"
+  },
+  "account.provider.microsoft.about": {
+    "message": "Outlook.com, Microsoft 365 (εργασίας ή σχολικός)"
+  },
+  "account.provider.other": {
+    "message": "Άλλος λογαριασμός email"
+  },
+  "account.provider.other.about": {
+    "message": "Οποιοσδήποτε πάροχος· οι διακομιστές του αναζητούνται"
+  },
+  "account.provider.yahoo.about": {
+    "message": "Yahoo Mail και Ημερολόγιο"
+  },
+  "account.remove.confirm": {
+    "message": "Αφαίρεση"
+  },
+  "account.remove.text": {
+    "message": "Το {address} αφαιρείται από το Sirona Mail μαζί με τα αποθηκευμένα στοιχεία σύνδεσης και την αλληλογραφία, τα ημερολόγια και τις επαφές που διατηρούνται σε αυτόν τον υπολογιστή. Στον διακομιστή παραμένουν."
+  },
+  "account.remove.title": {
+    "message": "Κατάργηση του {name};"
+  },
+  "account.service.calendar.about": {
+    "message": "Τα συμβάντα των ημερολογίων του, στη λειτουργική μονάδα Ημερολόγιο."
+  },
+  "account.service.contacts.about": {
+    "message": "Τα βιβλία διευθύνσεών του, στη λειτουργική μονάδα Επαφές."
+  },
+  "account.service.mail.about": {
+    "message": "Οι φάκελοι και τα μηνύματά του, στη λειτουργική μονάδα Αλληλογραφία."
+  },
+  "account.service.no_server": {
+    "message": "Δεν έχει οριστεί διακομιστής. Προσθέστε έναν με την Επεξεργασία…."
+  },
+  "account.service.not_offered": {
+    "message": "Αυτός ο πάροχος δεν το διαθέτει σε άλλες εφαρμογές."
+  },
+  "account.service.notes.about": {
+    "message": "Οι σημειώσεις του, στη λειτουργική μονάδα Σημειώσεις (Exchange και grommunio)."
+  },
+  "account.service.tasks.about": {
+    "message": "Οι λίστες εργασιών του, στη λειτουργική μονάδα Εργασίες."
+  },
+  "account.service.unoffered": {
+    "message": "Ο διακομιστής δεν το παρέχει σε αυτόν τον λογαριασμό, γι' αυτό απενεργοποιήθηκε. Επεξεργαστείτε και αποθηκεύστε τον λογαριασμό για να ζητηθεί ξανά."
+  },
+  "account.status.connected": {
+    "message": "Συνδέθηκε"
+  },
+  "account.status.connecting": {
+    "message": "Σύνδεση…"
+  },
+  "account.status.failed": {
+    "message": "Απέτυχε"
+  },
+  "account.status.not_opened": {
+    "message": "Δεν έχει ανοίξει ακόμη"
+  },
+  "account.status.off": {
+    "message": "Ανενεργό"
+  },
+  "account.status.sign_in": {
+    "message": "Απαιτείται σύνδεση"
+  },
+  "account.status.signing_in": {
+    "message": "Σύνδεση…"
+  },
+  "account.step.connect.about": {
+    "message": "Συνδεθείτε και δηλώστε πού βρίσκεται η αλληλογραφία."
+  },
+  "account.step.connect.title": {
+    "message": "Σύνδεση"
+  },
+  "account.step.finish.about": {
+    "message": "Δώστε όνομα στον λογαριασμό και επιλέξτε πώς θα εμφανίζεται."
+  },
+  "account.step.finish.title": {
+    "message": "Τέλος"
+  },
+  "account.step.provider.about": {
+    "message": "Επιλέξτε τον πάροχο email σας για να συνεχίσετε."
+  },
+  "account.step.provider.title": {
+    "message": "Πάροχος"
+  },
+  "account.step.services.about": {
+    "message": "Επιλέξτε τι θα φέρνει ο λογαριασμός."
+  },
+  "account.step.services.title": {
+    "message": "Υπηρεσίες"
+  },
+  "ai.asking": {
+    "message": "Υποβολή ερωτήματος στο {model}…"
+  },
+  "ai.copy": {
+    "message": "Αντιγραφή"
+  },
+  "ai.failed": {
+    "message": "Ο διακομιστής του μοντέλου απάντησε: {reason}"
+  },
+  "ai.held.encrypted": {
+    "message": "Η κρυπτογραφημένη αλληλογραφία δεν αποστέλλεται ποτέ στο μοντέλο."
+  },
+  "ai.held.junk": {
+    "message": "Η αλληλογραφία στα Ανεπιθύμητα δεν αποστέλλεται ποτέ στο μοντέλο."
+  },
+  "ai.held.secret": {
+    "message": "Οι κωδικοί σύνδεσης και οι επαναφορές κωδικού πρόσβασης δεν αποστέλλονται ποτέ στο μοντέλο."
+  },
+  "ai.not_allowed": {
+    "message": "Το απλό http:// επιτρέπεται μόνο για διακομιστή σε αυτόν τον υπολογιστή."
+  },
+  "ai.review.more": {
+    "message": "{count, plural, one {# ακόμη χαρακτήρας, καταγράφεται στις Ρυθμίσεις › AI μετά την αποστολή} other {# ακόμη χαρακτήρες, καταγράφονται στις Ρυθμίσεις › AI μετά την αποστολή}}"
+  },
+  "ai.review.send": {
+    "message": "Αποστολή"
+  },
+  "ai.review.server": {
+    "message": "Διακομιστής: {server}"
+  },
+  "ai.review.stop": {
+    "message": "Να μην γίνει ξανά ερώτηση"
+  },
+  "ai.review.title": {
+    "message": "Να σταλεί αυτό στο {model};"
+  },
+  "ai.summary": {
+    "message": "Σύνοψη"
+  },
+  "app.no_tabs": {
+    "message": "Κανένας λογαριασμός δεν έχει ενεργή λειτουργική μονάδα. Ενεργοποιήστε τις στους Λογαριασμούς, από το μενού του γραναζιού."
+  },
+  "app.password.placeholder": {
+    "message": "Κωδικός"
+  },
+  "app.quit": {
+    "message": "Έξοδος"
+  },
+  "app.samples.banner": {
+    "message": "Δοκιμαστικοί λογαριασμοί. Προσθέστε τον δικό σας από τη λίστα λογαριασμών στο πάνω μέρος της πλευρικής γραμμής."
+  },
+  "app.samples.failed": {
+    "message": "Δοκιμαστικοί λογαριασμοί: {reason}"
+  },
+  "app.search.calendar": {
+    "message": "Αναζήτηση στο ημερολόγιο"
+  },
+  "app.search.contacts": {
+    "message": "Αναζήτηση επαφών"
+  },
+  "app.search.mail": {
+    "message": "Αναζήτηση αλληλογραφίας"
+  },
+  "app.search.notes": {
+    "message": "Αναζήτηση σημειώσεων"
+  },
+  "app.search.tasks": {
+    "message": "Αναζήτηση εργασιών"
+  },
+  "app.signins_reset": {
+    "message": "Δεν ήταν δυνατό το άνοιγμα των αποθηκευμένων στοιχείων σύνδεσης σε αυτόν τον υπολογιστή. Συνδεθείτε ξανά στους λογαριασμούς σας. Ορίστε κύριο κωδικό πρόσβασης στις Ρυθμίσεις › Προφίλ για να μην ξανασυμβεί."
+  },
+  "app.task.add.placeholder": {
+    "message": "Προσθήκη εργασίας"
+  },
+  "app.unoffered.notes": {
+    "message": "Το {account} δεν έχει σημειώσεις στις οποίες να έχει πρόσβαση το Sirona Mail, γι' αυτό η λειτουργική μονάδα Σημειώσεις απενεργοποιήθηκε."
+  },
+  "app.unoffered.tasks": {
+    "message": "Το {account} δεν έχει εργασίες στις οποίες να έχει πρόσβαση το Sirona Mail, γι' αυτό η λειτουργική μονάδα Εργασίες απενεργοποιήθηκε."
+  },
+  "app.update.available": {
+    "message": "Κυκλοφόρησε το {name} {version}."
+  },
+  "app.update.bad_checksum": {
+    "message": "Το ληφθέν αρχείο δεν συμφωνεί με το άθροισμα ελέγχου, γι' αυτό δεν εγκαταστάθηκε."
+  },
+  "app.update.failed": {
+    "message": "Η ενημέρωση δεν εγκαταστάθηκε: {reason}"
+  },
+  "app.update.install": {
+    "message": "Εγκατάσταση"
+  },
+  "app.update.installed": {
+    "message": "Η νέα έκδοση του {name} εγκαταστάθηκε. Κάντε επανεκκίνηση για να τη χρησιμοποιήσετε."
+  },
+  "app.update.installing": {
+    "message": "Λήψη της έκδοσης {version}…"
+  },
+  "app.update.no_checksum": {
+    "message": "Η έκδοση δεν αναφέρει άθροισμα ελέγχου για το πρόγραμμα αυτού του υπολογιστή, γι' αυτό δεν εγκαταστάθηκε."
+  },
+  "app.update.no_file": {
+    "message": "Αυτή η έκδοση δεν έχει πρόγραμμα για αυτόν τον υπολογιστή· κατεβάστε το από τη σελίδα της."
+  },
+  "app.update.not_writable": {
+    "message": "Δεν είναι δυνατή η εγγραφή στο {folder}· αν την εφαρμογή την εγκατέστησε το σύστημα, ενημερώστε τη με τη διαχείριση πακέτων του συστήματος."
+  },
+  "app.update.restart": {
+    "message": "Επανεκκίνηση"
+  },
+  "app.update.whats_new": {
+    "message": "Δείτε τι νέο υπάρχει"
+  },
+  "app.view.calendar": {
+    "message": "Ημερολόγιο"
+  },
+  "app.view.contacts": {
+    "message": "Επαφές"
+  },
+  "app.view.mail": {
+    "message": "Αλληλογραφία"
+  },
+  "app.view.notes": {
+    "message": "Σημειώσεις"
+  },
+  "app.view.tasks": {
+    "message": "Εργασίες"
+  },
+  "attachments.message_file": {
+    "message": "μήνυμα"
+  },
+  "attachments.open_as": {
+    "message": "Άνοιγμα σε…"
+  },
+  "attachments.open_external": {
+    "message": "Άνοιγμα στην προεπιλεγμένη εφαρμογή"
+  },
+  "attachments.open_preview": {
+    "message": "Προεπισκόπηση"
+  },
+  "attachments.open_tab": {
+    "message": "Άνοιγμα σε νέα καρτέλα"
+  },
+  "attachments.preview.close": {
+    "message": "Κλείσιμο"
+  },
+  "attachments.preview.open": {
+    "message": "Άνοιγμα σε άλλη εφαρμογή"
+  },
+  "attachments.save": {
+    "message": "Αποθήκευση…"
+  },
+  "attachments.save_all": {
+    "message": "Αποθήκευση όλων…"
+  },
+  "attachments.save_dialog_failed": {
+    "message": "Δεν ήταν δυνατό το άνοιγμα του παραθύρου αποθήκευσης: {reason}"
+  },
+  "attachments.save_failed": {
+    "message": "Δεν ήταν δυνατή η αποθήκευση του {file}: {reason}"
+  },
+  "attachments.save_here": {
+    "message": "Αποθήκευση εδώ"
+  },
+  "attachments.source_file": {
+    "message": "προέλευση μηνύματος"
+  },
+  "attachments.winmail_unreadable": {
+    "message": "Δεν ήταν δυνατή η ανάγνωση αυτού του winmail.dat."
+  },
+  "auto_reply.cancel": {
+    "message": "Ακύρωση"
+  },
+  "auto_reply.contacts_only": {
+    "message": "Απάντηση μόνο σε άτομα από τις επαφές μου"
+  },
+  "auto_reply.exchange.address": {
+    "message": "Οι αυτόματες απαντήσεις απαιτούν το όνομα σύνδεσης του λογαριασμού να είναι η διεύθυνση email του."
+  },
+  "auto_reply.first_day": {
+    "message": "Πρώτη ημέρα"
+  },
+  "auto_reply.first_day.none": {
+    "message": "Από τώρα"
+  },
+  "auto_reply.last_before_first": {
+    "message": "Η τελευταία ημέρα προηγείται της πρώτης."
+  },
+  "auto_reply.last_day": {
+    "message": "Τελευταία ημέρα"
+  },
+  "auto_reply.last_day.none": {
+    "message": "Μέχρι να απενεργοποιηθεί"
+  },
+  "auto_reply.main_closed": {
+    "message": "Το κύριο παράθυρο είναι κλειστό."
+  },
+  "auto_reply.message": {
+    "message": "Μήνυμα"
+  },
+  "auto_reply.no_text": {
+    "message": "Γράψτε την απάντηση που θα σταλεί."
+  },
+  "auto_reply.on": {
+    "message": "Αποστολή αυτόματων απαντήσεων"
+  },
+  "auto_reply.read_failed": {
+    "message": "Δεν ήταν δυνατή η ανάγνωση των ρυθμίσεων: {reason}"
+  },
+  "auto_reply.reading": {
+    "message": "Ανάγνωση των ρυθμίσεων…"
+  },
+  "auto_reply.save": {
+    "message": "Αποθήκευση"
+  },
+  "auto_reply.save_failed": {
+    "message": "Δεν αποθηκεύτηκε: {reason}"
+  },
+  "auto_reply.saving": {
+    "message": "Αποθήκευση…"
+  },
+  "auto_reply.subject": {
+    "message": "Θέμα"
+  },
+  "auto_reply.title": {
+    "message": "Αυτόματες απαντήσεις"
+  },
+  "calendar.agenda.empty": {
+    "message": "Δεν υπάρχει τίποτα προγραμματισμένο"
+  },
+  "calendar.agenda.today": {
+    "message": "Σήμερα, {day}"
+  },
+  "calendar.all_day": {
+    "message": "Ολοήμερο"
+  },
+  "calendar.birthday": {
+    "message": "Γενέθλια: {name}"
+  },
+  "calendar.birthday.age": {
+    "message": "Γενέθλια: {name} ({age})"
+  },
+  "calendar.birthdays": {
+    "message": "Γενέθλια"
+  },
+  "calendar.card.accepted": {
+    "message": "Αποδέχτηκε"
+  },
+  "calendar.card.declined": {
+    "message": "Απέρριψε"
+  },
+  "calendar.card.delete": {
+    "message": "Διαγραφή"
+  },
+  "calendar.card.edit": {
+    "message": "Επεξεργασία"
+  },
+  "calendar.card.join": {
+    "message": "Συμμετοχή"
+  },
+  "calendar.card.more_people": {
+    "message": "{count, plural, one {και # ακόμη} other {και # ακόμη}}"
+  },
+  "calendar.card.no_reply": {
+    "message": "Χωρίς απάντηση"
+  },
+  "calendar.card.organizer": {
+    "message": "Διοργανωτής"
+  },
+  "calendar.card.tentative": {
+    "message": "Με επιφύλαξη"
+  },
+  "calendar.changed_elsewhere": {
+    "message": "στο μεταξύ τροποποιήθηκε ή διαγράφηκε αλλού. Το ημερολόγιο το εμφανίζει πλέον όπως είναι."
+  },
+  "calendar.country.australia": {
+    "message": "Αυστραλία"
+  },
+  "calendar.country.austria": {
+    "message": "Αυστρία"
+  },
+  "calendar.country.brazil": {
+    "message": "Βραζιλία"
+  },
+  "calendar.country.bulgaria": {
+    "message": "Βουλγαρία"
+  },
+  "calendar.country.canada": {
+    "message": "Καναδάς"
+  },
+  "calendar.country.china": {
+    "message": "Κίνα"
+  },
+  "calendar.country.croatia": {
+    "message": "Κροατία"
+  },
+  "calendar.country.czechia": {
+    "message": "Τσεχία"
+  },
+  "calendar.country.denmark": {
+    "message": "Δανία"
+  },
+  "calendar.country.finland": {
+    "message": "Φινλανδία"
+  },
+  "calendar.country.france": {
+    "message": "Γαλλία"
+  },
+  "calendar.country.germany": {
+    "message": "Γερμανία"
+  },
+  "calendar.country.greece": {
+    "message": "Ελλάδα"
+  },
+  "calendar.country.hungary": {
+    "message": "Ουγγαρία"
+  },
+  "calendar.country.india": {
+    "message": "Ινδία"
+  },
+  "calendar.country.ireland": {
+    "message": "Ιρλανδία"
+  },
+  "calendar.country.italy": {
+    "message": "Ιταλία"
+  },
+  "calendar.country.japan": {
+    "message": "Ιαπωνία"
+  },
+  "calendar.country.latvia": {
+    "message": "Λετονία"
+  },
+  "calendar.country.lithuania": {
+    "message": "Λιθουανία"
+  },
+  "calendar.country.mexico": {
+    "message": "Μεξικό"
+  },
+  "calendar.country.netherlands": {
+    "message": "Ολλανδία"
+  },
+  "calendar.country.new_zealand": {
+    "message": "Νέα Ζηλανδία"
+  },
+  "calendar.country.norway": {
+    "message": "Νορβηγία"
+  },
+  "calendar.country.poland": {
+    "message": "Πολωνία"
+  },
+  "calendar.country.portugal": {
+    "message": "Πορτογαλία"
+  },
+  "calendar.country.romania": {
+    "message": "Ρουμανία"
+  },
+  "calendar.country.russia": {
+    "message": "Ρωσία"
+  },
+  "calendar.country.slovakia": {
+    "message": "Σλοβακία"
+  },
+  "calendar.country.slovenia": {
+    "message": "Σλοβενία"
+  },
+  "calendar.country.spain": {
+    "message": "Ισπανία"
+  },
+  "calendar.country.sweden": {
+    "message": "Σουηδία"
+  },
+  "calendar.country.switzerland": {
+    "message": "Ελβετία"
+  },
+  "calendar.country.turkey": {
+    "message": "Τουρκία"
+  },
+  "calendar.country.ukraine": {
+    "message": "Ουκρανία"
+  },
+  "calendar.country.united_kingdom": {
+    "message": "Ηνωμένο Βασίλειο"
+  },
+  "calendar.country.united_states": {
+    "message": "Ηνωμένες Πολιτείες"
+  },
+  "calendar.date.agenda": {
+    "message": "%A, %-d %B"
+  },
+  "calendar.date.month": {
+    "message": "%B"
+  },
+  "calendar.date.short": {
+    "message": "%a, %-d %b"
+  },
+  "calendar.date.short_time": {
+    "message": "%a, %-d %b, %H:%M"
+  },
+  "calendar.date.short_year": {
+    "message": "%a, %-d %b %Y"
+  },
+  "calendar.date.weekday": {
+    "message": "%a"
+  },
+  "calendar.delete.button": {
+    "message": "Διαγραφή"
+  },
+  "calendar.delete.text": {
+    "message": "Το ημερολόγιο και όλα τα συμβάντα του διαγράφονται από τον διακομιστή."
+  },
+  "calendar.delete.title": {
+    "message": "Διαγραφή του {name};"
+  },
+  "calendar.dialog.cancel": {
+    "message": "Ακύρωση"
+  },
+  "calendar.dialog.checking": {
+    "message": "Έλεγχος της σύνδεσης…"
+  },
+  "calendar.dialog.colour": {
+    "message": "Χρώμα"
+  },
+  "calendar.dialog.country": {
+    "message": "Χώρα"
+  },
+  "calendar.dialog.edit": {
+    "message": "Επεξεργασία ημερολογίου"
+  },
+  "calendar.dialog.holidays": {
+    "message": "Προσθήκη αργιών"
+  },
+  "calendar.dialog.link": {
+    "message": "Σύνδεσμος"
+  },
+  "calendar.dialog.link_placeholder": {
+    "message": "https://… ή webcal://…"
+  },
+  "calendar.dialog.name": {
+    "message": "Όνομα"
+  },
+  "calendar.dialog.name_or_own": {
+    "message": "Όνομα (αν μείνει κενό, του ημερολογίου)"
+  },
+  "calendar.dialog.new": {
+    "message": "Νέο ημερολόγιο"
+  },
+  "calendar.dialog.no_link": {
+    "message": "Επικολλήστε τη σύνδεση του ημερολογίου."
+  },
+  "calendar.dialog.no_name": {
+    "message": "Δώστε του ένα όνομα."
+  },
+  "calendar.dialog.not_a_calendar": {
+    "message": "Η σύνδεση δεν έδωσε ημερολόγιο: {reason}"
+  },
+  "calendar.dialog.save": {
+    "message": "Αποθήκευση"
+  },
+  "calendar.dialog.subscribe": {
+    "message": "Εγγραφή σε ημερολόγιο"
+  },
+  "calendar.dialog.subscribe_button": {
+    "message": "Εγγραφή"
+  },
+  "calendar.holidays.name": {
+    "message": "Αργίες: {country}"
+  },
+  "calendar.import.button": {
+    "message": "Εισαγωγή"
+  },
+  "calendar.list.add": {
+    "message": "Προσθήκη ημερολογίου"
+  },
+  "calendar.list.delete": {
+    "message": "Διαγραφή…"
+  },
+  "calendar.list.edit": {
+    "message": "Επεξεργασία…"
+  },
+  "calendar.list.empty": {
+    "message": "Δεν υπάρχουν ημερολόγια σε αυτόν τον λογαριασμό."
+  },
+  "calendar.list.export": {
+    "message": "Εξαγωγή…"
+  },
+  "calendar.list.heading": {
+    "message": "ΤΑ ΗΜΕΡΟΛΟΓΙΑ ΜΟΥ"
+  },
+  "calendar.list.holidays": {
+    "message": "Προσθήκη αργιών…"
+  },
+  "calendar.list.import": {
+    "message": "Εισαγωγή συμβάντων…"
+  },
+  "calendar.list.new": {
+    "message": "Νέο ημερολόγιο…"
+  },
+  "calendar.list.subscribe": {
+    "message": "Εγγραφή σε ημερολόγιο…"
+  },
+  "calendar.list.unsubscribe": {
+    "message": "Κατάργηση εγγραφής…"
+  },
+  "calendar.loading": {
+    "message": "Φόρτωση…"
+  },
+  "calendar.mini.weekdays": {
+    "message": "Δε Τρ Τε Πέ Πα Σά Κυ"
+  },
+  "calendar.month.more": {
+    "message": "{count} ακόμη"
+  },
+  "calendar.search.none": {
+    "message": "Δεν βρέθηκαν συμβάντα"
+  },
+  "calendar.span.agenda": {
+    "message": "Ατζέντα"
+  },
+  "calendar.span.day": {
+    "message": "Ημέρα"
+  },
+  "calendar.span.month": {
+    "message": "Μήνας"
+  },
+  "calendar.span.week": {
+    "message": "Εβδομάδα"
+  },
+  "calendar.span.work_week": {
+    "message": "Εργάσιμη εβδομάδα"
+  },
+  "calendar.span.year": {
+    "message": "Έτος"
+  },
+  "calendar.subscribe.sample_account": {
+    "message": "Οι δοκιμαστικοί λογαριασμοί δεν διατηρούν εγγραφές. Προσθέστε πρώτα τον δικό σας λογαριασμό."
+  },
+  "calendar.subscribed": {
+    "message": "Με εγγραφή"
+  },
+  "calendar.unsubscribe.button": {
+    "message": "Κατάργηση εγγραφής"
+  },
+  "calendar.unsubscribe.text": {
+    "message": "Τα συμβάντα του φεύγουν από το ημερολόγιο αυτού του λογαριασμού. Στην πηγή του δεν αλλάζει τίποτα."
+  },
+  "calendar.unsubscribe.title": {
+    "message": "Κατάργηση εγγραφής από το {name};"
+  },
+  "calendar.week_number": {
+    "message": "Ε{week}"
+  },
+  "calendar.when.all_day": {
+    "message": "{day} · Ολοήμερο"
+  },
+  "calendar.when.all_days": {
+    "message": "{first} – {last} · Ολοήμερο"
+  },
+  "calendar.when.range": {
+    "message": "{from} – {to}"
+  },
+  "calendar.when.times": {
+    "message": "{day} · {from} – {to}"
+  },
+  "command.ahead": {
+    "message": "Εμπρός"
+  },
+  "command.back": {
+    "message": "Πίσω"
+  },
+  "command.close_tab": {
+    "message": "Κλείσιμο καρτέλας"
+  },
+  "command.collapse_ribbon": {
+    "message": "Σύμπτυξη κορδέλας"
+  },
+  "command.delete_folder": {
+    "message": "Διαγραφή φακέλου…"
+  },
+  "command.empty_folder": {
+    "message": "Άδειασμα φακέλου…"
+  },
+  "command.find": {
+    "message": "Εύρεση"
+  },
+  "command.import_mail": {
+    "message": "Εισαγωγή αλληλογραφίας…"
+  },
+  "command.mark_all_read": {
+    "message": "Σήμανση όλων ως αναγνωσμένων"
+  },
+  "command.new_contact": {
+    "message": "Νέα επαφή"
+  },
+  "command.new_event": {
+    "message": "Νέο συμβάν"
+  },
+  "command.new_folder": {
+    "message": "Νέος φάκελος…"
+  },
+  "command.new_mail": {
+    "message": "Νέα αλληλογραφία"
+  },
+  "command.new_note": {
+    "message": "Νέα σημείωση"
+  },
+  "command.new_task": {
+    "message": "Νέα εργασία"
+  },
+  "command.next_mail": {
+    "message": "Επόμενο μήνυμα"
+  },
+  "command.next_tab": {
+    "message": "Επόμενη καρτέλα"
+  },
+  "command.previous_mail": {
+    "message": "Προηγούμενο μήνυμα"
+  },
+  "command.previous_tab": {
+    "message": "Προηγούμενη καρτέλα"
+  },
+  "command.quit": {
+    "message": "Έξοδος"
+  },
+  "command.rename_folder": {
+    "message": "Μετονομασία φακέλου…"
+  },
+  "command.select_all": {
+    "message": "Επιλογή όλων των μηνυμάτων"
+  },
+  "command.send_receive": {
+    "message": "Έλεγχος για νέα αλληλογραφία"
+  },
+  "command.settings": {
+    "message": "Ρυθμίσεις…"
+  },
+  "command.side_pane": {
+    "message": "Πλαϊνό παράθυρο"
+  },
+  "command.summarize": {
+    "message": "Σύνοψη"
+  },
+  "command.translate": {
+    "message": "Μετάφραση"
+  },
+  "command.zoom_reset": {
+    "message": "Πραγματικό μέγεθος"
+  },
+  "composer.account_gone": {
+    "message": "Το {address} καταργήθηκε από τους λογαριασμούς, επομένως δεν μπορεί να στείλει."
+  },
+  "composer.ai": {
+    "message": "AI"
+  },
+  "composer.ai.ask": {
+    "message": "Ερώτηση"
+  },
+  "composer.ai.asking": {
+    "message": "Υποβολή ερωτήματος…"
+  },
+  "composer.ai.discard": {
+    "message": "Απόρριψη"
+  },
+  "composer.ai.keep": {
+    "message": "Εισαγωγή"
+  },
+  "composer.ai.placeholder": {
+    "message": "Τι να λέει; Με επιλεγμένο κείμενο: πώς να αλλάξει"
+  },
+  "composer.ai.tooltip": {
+    "message": "Σύνταξη από σημειώσεις ή αναδιατύπωση του επιλεγμένου κειμένου"
+  },
+  "composer.attach": {
+    "message": "Επισύναψη αρχείου"
+  },
+  "composer.attach.chooser_failed": {
+    "message": "Δεν ήταν δυνατό το άνοιγμα του επιλογέα αρχείων: {reason}"
+  },
+  "composer.attach.failed": {
+    "message": "Δεν είναι δυνατή η επισύναψη του «{name}»: {reason}"
+  },
+  "composer.attach.folder": {
+    "message": "Το «{name}» είναι φάκελος· μπορούν να επισυναφθούν μόνο αρχεία."
+  },
+  "composer.attach.prompt": {
+    "message": "Επισύναψη"
+  },
+  "composer.attachment.remove": {
+    "message": "Αφαίρεση"
+  },
+  "composer.bad_address": {
+    "message": "{field}: το «{wrong}» δεν είναι διεύθυνση email."
+  },
+  "composer.cannot_save": {
+    "message": "Το πρόχειρο δεν μπορεί να αποθηκευτεί, γιατί ο λογαριασμός του ή το κύριο παράθυρο δεν υπάρχει πια. Αντιγράψτε το κείμενο ή πατήστε Απόρριψη."
+  },
+  "composer.check.no_subject": {
+    "message": "Δεν έχει θέμα."
+  },
+  "composer.check.promised_file": {
+    "message": "Αναφέρει «{word}», αλλά δεν υπάρχει συνημμένο."
+  },
+  "composer.check.send_anyway": {
+    "message": "Να σταλεί έτσι κι αλλιώς;"
+  },
+  "composer.check.send_untitled": {
+    "message": "Αποστολή χωρίς θέμα;"
+  },
+  "composer.discard": {
+    "message": "Απόρριψη"
+  },
+  "composer.discard.text": {
+    "message": "Δεν θα σταλεί και το πρόχειρό του θα διαγραφεί."
+  },
+  "composer.discard.title": {
+    "message": "Απόρριψη αυτού του μηνύματος;"
+  },
+  "composer.draft_failed": {
+    "message": "Το πρόχειρο δεν αποθηκεύτηκε: {reason}"
+  },
+  "composer.field.bcc": {
+    "message": "Κρυφή κοιν."
+  },
+  "composer.field.cc": {
+    "message": "Κοιν."
+  },
+  "composer.field.from": {
+    "message": "Από"
+  },
+  "composer.field.subject": {
+    "message": "Θέμα"
+  },
+  "composer.field.to": {
+    "message": "Προς"
+  },
+  "composer.format.bold": {
+    "message": "Έντονα"
+  },
+  "composer.format.bullets": {
+    "message": "Λίστα με κουκκίδες"
+  },
+  "composer.format.clear": {
+    "message": "Απαλοιφή μορφοποίησης"
+  },
+  "composer.format.color": {
+    "message": "Χρώμα κειμένου"
+  },
+  "composer.format.color.none": {
+    "message": "Κανένα"
+  },
+  "composer.format.highlight": {
+    "message": "Επισήμανση"
+  },
+  "composer.format.italic": {
+    "message": "Πλάγια"
+  },
+  "composer.format.link": {
+    "message": "Σύνδεσμος"
+  },
+  "composer.format.link.address": {
+    "message": "Σύνδεση προς"
+  },
+  "composer.format.link.apply": {
+    "message": "Εφαρμογή"
+  },
+  "composer.format.link.remove": {
+    "message": "Κατάργηση σύνδεσης"
+  },
+  "composer.format.numbers": {
+    "message": "Αριθμημένη λίστα"
+  },
+  "composer.format.picture": {
+    "message": "Εισαγωγή εικόνας"
+  },
+  "composer.format.font": {
+    "message": "Γραμματοσειρά"
+  },
+  "composer.format.font.reader": {
+    "message": "Προεπιλεγμένη γραμματοσειρά"
+  },
+  "composer.format.size": {
+    "message": "Μέγεθος γραμματοσειράς"
+  },
+  "composer.format.size.reader": {
+    "message": "Προεπιλογή"
+  },
+  "composer.format.pasted": {
+    "message": "Επικολλημένη εικόνα"
+  },
+  "composer.format.picture.not_image": {
+    "message": "Το {name} δεν είναι εικόνα· επισυνάψτε το."
+  },
+  "composer.format.strike": {
+    "message": "Διακριτή διαγραφή"
+  },
+  "composer.format.underline": {
+    "message": "Υπογράμμιση"
+  },
+  "composer.later": {
+    "message": "Αποστολή αργότερα"
+  },
+  "composer.later.pick": {
+    "message": "Επιλογή ημερομηνίας και ώρας…"
+  },
+  "composer.later.title": {
+    "message": "Αποστολή στις"
+  },
+  "composer.main_closed": {
+    "message": "Το κύριο παράθυρο είναι κλειστό, επομένως το μήνυμα δεν μπορεί να σταλεί."
+  },
+  "composer.message_not_sent": {
+    "message": "Ένα μήνυμα δεν στάλθηκε: {reason}"
+  },
+  "composer.new": {
+    "message": "Νέο μήνυμα"
+  },
+  "composer.no_recipient": {
+    "message": "Προσθέστε τουλάχιστον έναν παραλήπτη."
+  },
+  "composer.no_sender": {
+    "message": "Κανένας λογαριασμός εδώ δεν στέλνει αλληλογραφία. Ενεργοποιήστε την Αλληλογραφία για κάποιον στους Λογαριασμούς."
+  },
+  "composer.not_sent": {
+    "message": "Δεν στάλθηκε: {reason}"
+  },
+  "composer.open_failed": {
+    "message": "Δεν ήταν δυνατό το άνοιγμα του παραθύρου νέου μηνύματος: {reason}"
+  },
+  "composer.receipt": {
+    "message": "Αποδεικτικό ανάγνωσης"
+  },
+  "composer.receipt.tooltip": {
+    "message": "Ζητήστε να ενημερωθείτε όταν διαβαστεί· οι εφαρμογές πολλών παραληπτών το αγνοούν"
+  },
+  "composer.send": {
+    "message": "Αποστολή"
+  },
+  "composer.sending": {
+    "message": "Αποστολή…"
+  },
+  "composer.suggestion.group": {
+    "message": "ομάδα · {count, plural, one {# άτομο} other {# άτομα}}"
+  },
+  "composer.templates": {
+    "message": "Πρότυπα"
+  },
+  "composer.templates.save": {
+    "message": "Αποθήκευση ως πρότυπο"
+  },
+  "composer.templates.saved": {
+    "message": "Αποθηκεύτηκε ως πρότυπο «{name}»."
+  },
+  "contacts.all": {
+    "message": "Επαφές"
+  },
+  "contacts.bad_address": {
+    "message": "Το «{address}» δεν είναι διεύθυνση."
+  },
+  "contacts.book.default": {
+    "message": "Οι επαφές μου"
+  },
+  "contacts.cancel": {
+    "message": "Ακύρωση"
+  },
+  "contacts.card.birthday": {
+    "message": "Γενέθλια"
+  },
+  "contacts.card.email": {
+    "message": "EMAIL"
+  },
+  "contacts.card.people": {
+    "message": "ΑΤΟΜΑ"
+  },
+  "contacts.card.phone": {
+    "message": "ΤΗΛΕΦΩΝΟ"
+  },
+  "contacts.delete": {
+    "message": "Διαγραφή"
+  },
+  "contacts.delete.button": {
+    "message": "Διαγραφή"
+  },
+  "contacts.delete.text": {
+    "message": "Η επαφή διαγράφεται από το βιβλίο διευθύνσεων του λογαριασμού."
+  },
+  "contacts.delete.title": {
+    "message": "Διαγραφή του {name};"
+  },
+  "contacts.directory": {
+    "message": "Κατάλογος"
+  },
+  "contacts.edit": {
+    "message": "Επεξεργασία"
+  },
+  "contacts.edit.title": {
+    "message": "Επεξεργασία επαφής"
+  },
+  "contacts.exchange.too_many": {
+    "message": "Ο Exchange διατηρεί τρεις διευθύνσεις και τρεις αριθμούς τηλεφώνου για μια επαφή."
+  },
+  "contacts.export.file": {
+    "message": "επαφές"
+  },
+  "contacts.field.email": {
+    "message": "Email"
+  },
+  "contacts.field.name": {
+    "message": "Όνομα"
+  },
+  "contacts.field.one_per_line": {
+    "message": "ένα ανά γραμμή"
+  },
+  "contacts.field.organization": {
+    "message": "Οργανισμός"
+  },
+  "contacts.field.phone": {
+    "message": "Τηλέφωνο"
+  },
+  "contacts.field.photo": {
+    "message": "Εικόνα"
+  },
+  "contacts.group.edit.title": {
+    "message": "Επεξεργασία ομάδας"
+  },
+  "contacts.group.empty": {
+    "message": "Προσθέστε τουλάχιστον ένα άτομο στην ομάδα."
+  },
+  "contacts.group.members": {
+    "message": "Άτομα"
+  },
+  "contacts.group.members_hint": {
+    "message": "Ένα ανά γραμμή: Όνομα <διεύθυνση>"
+  },
+  "contacts.group.new.title": {
+    "message": "Νέα ομάδα"
+  },
+  "contacts.group.no_card": {
+    "message": "Η Apple διατηρεί σε ομάδα μόνο άτομα με κάρτα επαφής· προσθέστε πρώτα κάρτα για: {addresses}"
+  },
+  "contacts.group.people": {
+    "message": "{count, plural, one {# άτομο} other {# άτομα}}"
+  },
+  "contacts.group.unsupported": {
+    "message": "Δεν είναι δυνατή η δημιουργία ή η αλλαγή ομάδων σε αυτόν τον λογαριασμό."
+  },
+  "contacts.import.button": {
+    "message": "Εισαγωγή"
+  },
+  "contacts.loading": {
+    "message": "Φόρτωση…"
+  },
+  "contacts.missing_name": {
+    "message": "Γράψτε ένα όνομα ή μια διεύθυνση."
+  },
+  "contacts.new.title": {
+    "message": "Νέα επαφή"
+  },
+  "contacts.none": {
+    "message": "Δεν υπάρχουν επαφές"
+  },
+  "contacts.none_match": {
+    "message": "Δεν βρέθηκαν επαφές"
+  },
+  "contacts.photo.choose": {
+    "message": "Επιλογή εικόνας…"
+  },
+  "contacts.photo.not_picture": {
+    "message": "Αυτό το αρχείο δεν είναι εικόνα που μπορεί να διαβάσει η εφαρμογή."
+  },
+  "contacts.photo.remove": {
+    "message": "Αφαίρεση"
+  },
+  "contacts.save": {
+    "message": "Αποθήκευση"
+  },
+  "contacts.select": {
+    "message": "Επιλέξτε μια επαφή"
+  },
+  "contacts.window_closed": {
+    "message": "Το κύριο παράθυρο είναι κλειστό."
+  },
+  "contacts.write_to_all": {
+    "message": "Σε όλους"
+  },
+  "dates.full": {
+    "message": "%A, %-d %B %Y"
+  },
+  "dates.month_year": {
+    "message": "%B %Y"
+  },
+  "dates.range": {
+    "message": "{first} – {last}"
+  },
+  "dates.range.date": {
+    "message": "%-d %B %Y"
+  },
+  "dates.range.day_year": {
+    "message": "%-d %Y"
+  },
+  "dates.range.month_day": {
+    "message": "%-d %B"
+  },
+  "dates.range.month_day_year": {
+    "message": "%-d %B %Y"
+  },
+  "dates.weekday_time": {
+    "message": "%a %H:%M"
+  },
+  "event.add_meeting_link": {
+    "message": "Προσθήκη σύνδεσης σύσκεψης"
+  },
+  "event.availability.asking": {
+    "message": "Ερώτηση…"
+  },
+  "event.availability.day_after": {
+    "message": "Επόμενη ημέρα"
+  },
+  "event.availability.day_before": {
+    "message": "Προηγούμενη ημέρα"
+  },
+  "event.availability.free_at": {
+    "message": "Όλοι είναι διαθέσιμοι στις"
+  },
+  "event.availability.no_free_time": {
+    "message": "Δεν υπάρχει ώρα μεταξύ 7:00 και 21:00 που να είναι όλοι διαθέσιμοι."
+  },
+  "event.availability.unknown": {
+    "message": "άγνωστο"
+  },
+  "event.calendars_loading": {
+    "message": "Τα ημερολόγια φορτώνονται ακόμη."
+  },
+  "event.cancel": {
+    "message": "Ακύρωση"
+  },
+  "event.check_availability": {
+    "message": "Έλεγχος διαθεσιμότητας"
+  },
+  "event.delete.button": {
+    "message": "Διαγραφή"
+  },
+  "event.delete.text": {
+    "message": "Διαγράφεται από το ημερολόγιο στον διακομιστή."
+  },
+  "event.delete.title": {
+    "message": "Διαγραφή του «{title}»;"
+  },
+  "event.delete.title_untitled": {
+    "message": "Διαγραφή αυτού του συμβάντος;"
+  },
+  "event.dialog.edit": {
+    "message": "Επεξεργασία συμβάντος"
+  },
+  "event.dialog.edit_all": {
+    "message": "Επεξεργασία όλων των συμβάντων"
+  },
+  "event.dialog.edit_one": {
+    "message": "Επεξεργασία αυτού του συμβάντος"
+  },
+  "event.dialog.new": {
+    "message": "Νέο συμβάν"
+  },
+  "event.end_before_start": {
+    "message": "Η λήξη προηγείται της έναρξης."
+  },
+  "event.field.all_day": {
+    "message": "Ολοήμερο"
+  },
+  "event.field.calendar": {
+    "message": "Ημερολόγιο"
+  },
+  "event.field.end": {
+    "message": "Λήξη"
+  },
+  "event.field.every": {
+    "message": "Κάθε"
+  },
+  "event.field.invite": {
+    "message": "Πρόσκληση"
+  },
+  "event.field.notes": {
+    "message": "Σημειώσεις"
+  },
+  "event.field.place": {
+    "message": "Τοποθεσία"
+  },
+  "event.field.private": {
+    "message": "Ιδιωτικό"
+  },
+  "event.field.reminder": {
+    "message": "Υπενθύμιση"
+  },
+  "event.field.repeat": {
+    "message": "Επανάληψη"
+  },
+  "event.field.show_as": {
+    "message": "Εμφάνιση ως"
+  },
+  "event.field.start": {
+    "message": "Έναρξη"
+  },
+  "event.field.title": {
+    "message": "Τίτλος"
+  },
+  "event.field.until": {
+    "message": "Έως"
+  },
+  "event.field.zone": {
+    "message": "Ζώνη ώρας"
+  },
+  "event.invite.bad_addresses": {
+    "message": "Ορισμένες από τις διευθύνσεις προς πρόσκληση δεν είναι σωστές."
+  },
+  "event.invite.none_yet": {
+    "message": "Γράψτε πρώτα ποιους θα προσκαλέσετε."
+  },
+  "event.invite.placeholder": {
+    "message": "Διευθύνσεις προς πρόσκληση, αν υπάρχουν"
+  },
+  "event.main_window_closed": {
+    "message": "Το κύριο παράθυρο είναι κλειστό."
+  },
+  "event.no_days": {
+    "message": "Επιλέξτε τις ημέρες."
+  },
+  "event.no_title": {
+    "message": "(Χωρίς τίτλο)"
+  },
+  "event.no_writable_calendar": {
+    "message": "Αυτός ο λογαριασμός δεν έχει ημερολόγιο στο οποίο να μπορούν να προστεθούν συμβάντα."
+  },
+  "event.reminder.at_start": {
+    "message": "Κατά την έναρξη"
+  },
+  "event.reminder.days": {
+    "message": "{count, plural, one {# ημέρα πριν} other {# ημέρες πριν}}"
+  },
+  "event.reminder.hours": {
+    "message": "{count, plural, one {# ώρα πριν} other {# ώρες πριν}}"
+  },
+  "event.reminder.minutes": {
+    "message": "{count, plural, one {# λεπτό πριν} other {# λεπτά πριν}}"
+  },
+  "event.reminder.none": {
+    "message": "Κανένα"
+  },
+  "event.reminder.weeks": {
+    "message": "{count, plural, one {# εβδομάδα πριν} other {# εβδομάδες πριν}}"
+  },
+  "event.repeat.as_it_is": {
+    "message": "Όπως είναι"
+  },
+  "event.repeat.bad_every": {
+    "message": "Η επανάληψη πρέπει να είναι κάθε 1 έως 99."
+  },
+  "event.repeat.daily": {
+    "message": "Κάθε ημέρα"
+  },
+  "event.repeat.every_n": {
+    "message": "Κάθε {count} {unit}"
+  },
+  "event.repeat.monthly": {
+    "message": "Κάθε μήνα"
+  },
+  "event.repeat.never": {
+    "message": "Ποτέ"
+  },
+  "event.repeat.no_end": {
+    "message": "Χωρίς λήξη"
+  },
+  "event.repeat.repeats": {
+    "message": "Επαναλαμβάνεται"
+  },
+  "event.repeat.unit.days": {
+    "message": "ημέρες"
+  },
+  "event.repeat.unit.months": {
+    "message": "μήνες"
+  },
+  "event.repeat.unit.weeks": {
+    "message": "εβδομάδες"
+  },
+  "event.repeat.unit.years": {
+    "message": "έτη"
+  },
+  "event.repeat.until": {
+    "message": "έως {day}"
+  },
+  "event.repeat.until_before_start": {
+    "message": "Η επανάληψη λήγει πριν από την έναρξη του συμβάντος."
+  },
+  "event.repeat.weekdays": {
+    "message": "Κάθε εργάσιμη ημέρα"
+  },
+  "event.repeat.weekly": {
+    "message": "Κάθε εβδομάδα"
+  },
+  "event.repeat.yearly": {
+    "message": "Κάθε χρόνο"
+  },
+  "event.save": {
+    "message": "Αποθήκευση"
+  },
+  "event.series.all": {
+    "message": "Όλα τα συμβάντα"
+  },
+  "event.series.cancel": {
+    "message": "Ακύρωση"
+  },
+  "event.series.delete.text": {
+    "message": "Διαγραφή μόνο αυτού του συμβάντος ή όλων των συμβάντων της σειράς;"
+  },
+  "event.series.delete.title": {
+    "message": "Διαγραφή επαναλαμβανόμενου συμβάντος"
+  },
+  "event.series.edit.text": {
+    "message": "Αλλαγή μόνο αυτού του συμβάντος ή όλων των συμβάντων της σειράς;"
+  },
+  "event.series.edit.title": {
+    "message": "Επεξεργασία επαναλαμβανόμενου συμβάντος"
+  },
+  "event.series.move.text": {
+    "message": "Μετακίνηση μόνο αυτού του συμβάντος ή όλων των συμβάντων της σειράς;"
+  },
+  "event.series.move.title": {
+    "message": "Μετακίνηση επαναλαμβανόμενου συμβάντος"
+  },
+  "event.series.this": {
+    "message": "Αυτό το συμβάν"
+  },
+  "event.show_as.away": {
+    "message": "Εκτός γραφείου"
+  },
+  "event.show_as.busy": {
+    "message": "Απασχολημένος"
+  },
+  "event.show_as.free": {
+    "message": "Διαθέσιμος"
+  },
+  "event.show_as.tentative": {
+    "message": "Με επιφύλαξη"
+  },
+  "folder.cancel": {
+    "message": "Ακύρωση"
+  },
+  "folder.connecting": {
+    "message": "Σύνδεση…"
+  },
+  "folder.delete.button": {
+    "message": "Διαγραφή"
+  },
+  "folder.delete.label.text": {
+    "message": "Η αλληλογραφία της παραμένει στο Όλη η αλληλογραφία."
+  },
+  "folder.delete.label.title": {
+    "message": "Διαγραφή της ετικέτας {label};"
+  },
+  "folder.delete.text": {
+    "message": "Ο φάκελος, οι υποφάκελοί του και όλη η αλληλογραφία τους διαγράφονται από τον διακομιστή."
+  },
+  "folder.delete.title": {
+    "message": "Οριστική διαγραφή του {folder};"
+  },
+  "folder.delete.to_trash.text": {
+    "message": "Ο φάκελος και η αλληλογραφία του μεταφέρονται στο {trash}, απ' όπου μπορούν να επανέλθουν."
+  },
+  "folder.delete.to_trash.title": {
+    "message": "Μετακίνηση του {folder} στο {trash};"
+  },
+  "folder.empty.button": {
+    "message": "Άδειασμα"
+  },
+  "folder.empty.text": {
+    "message": "Όλη η αλληλογραφία του διαγράφεται οριστικά."
+  },
+  "folder.empty.title": {
+    "message": "Άδειασμα του {folder};"
+  },
+  "folder.failed.create": {
+    "message": "Ο φάκελος δεν δημιουργήθηκε: {reason}"
+  },
+  "folder.failed.delete": {
+    "message": "Ο φάκελος δεν διαγράφηκε: {reason}"
+  },
+  "folder.failed.empty": {
+    "message": "Ο φάκελος δεν άδειασε: {reason}"
+  },
+  "folder.failed.move": {
+    "message": "Ο φάκελος δεν μετακινήθηκε: {reason}"
+  },
+  "folder.failed.rename": {
+    "message": "Ο φάκελος δεν μετονομάστηκε: {reason}"
+  },
+  "folder.heading": {
+    "message": "ΦΑΚΕΛΟΙ"
+  },
+  "folder.import.button": {
+    "message": "Εισαγωγή"
+  },
+  "folder.import.done": {
+    "message": "{count, plural, one {Εισήχθη # μήνυμα.} other {Εισήχθησαν # μηνύματα.}}"
+  },
+  "folder.import.failed": {
+    "message": "Η αλληλογραφία δεν εισήχθη: {reason}"
+  },
+  "folder.loading": {
+    "message": "Φόρτωση…"
+  },
+  "folder.menu.delete": {
+    "message": "Διαγραφή φακέλου"
+  },
+  "folder.menu.empty": {
+    "message": "Άδειασμα φακέλου"
+  },
+  "folder.menu.import": {
+    "message": "Εισαγωγή αλληλογραφίας…"
+  },
+  "folder.menu.new": {
+    "message": "Νέος φάκελος…"
+  },
+  "folder.menu.rename": {
+    "message": "Μετονομασία…"
+  },
+  "folder.name.missing": {
+    "message": "Δώστε του ένα όνομα."
+  },
+  "folder.name.placeholder": {
+    "message": "Όνομα"
+  },
+  "folder.new.tip": {
+    "message": "Νέος φάκελος"
+  },
+  "folder.new.title": {
+    "message": "Νέος φάκελος"
+  },
+  "folder.rename.title": {
+    "message": "Μετονομασία φακέλου"
+  },
+  "folder.retry": {
+    "message": "Επανάληψη"
+  },
+  "folder.role.all": {
+    "message": "Όλη η αλληλογραφία"
+  },
+  "folder.role.archive": {
+    "message": "Αρχειοθέτηση"
+  },
+  "folder.role.drafts": {
+    "message": "Πρόχειρα"
+  },
+  "folder.role.flagged": {
+    "message": "Με σημαία"
+  },
+  "folder.role.important": {
+    "message": "Σημαντικά"
+  },
+  "folder.role.inbox": {
+    "message": "Εισερχόμενα"
+  },
+  "folder.role.junk": {
+    "message": "Ανεπιθύμητη αλληλογραφία"
+  },
+  "folder.role.sent": {
+    "message": "Απεσταλμένα"
+  },
+  "folder.role.trash": {
+    "message": "Διαγραμμένα"
+  },
+  "folder.save": {
+    "message": "Αποθήκευση"
+  },
+  "folder.sign_in.browser": {
+    "message": "Το Sirona Mail ανοίγει το {provider} στο πρόγραμμα περιήγησης. Συνδεθείτε εκεί και επιτρέψτε την πρόσβαση στην αλληλογραφία, το ημερολόγιο και τις επαφές."
+  },
+  "folder.sign_in.button": {
+    "message": "Σύνδεση"
+  },
+  "folder.sign_in.open_again": {
+    "message": "Άνοιγμα του {provider} ξανά"
+  },
+  "folder.sign_in.password": {
+    "message": "Πληκτρολογήστε τον κωδικό του λογαριασμού. Ορισμένοι πάροχοι, όπως το iCloud, απαιτούν κωδικό για συγκεκριμένη εφαρμογή από τις ρυθμίσεις ασφαλείας του λογαριασμού."
+  },
+  "folder.sign_in.title": {
+    "message": "Σύνδεση στο {address}"
+  },
+  "folder.sign_in.waiting": {
+    "message": "Ολοκληρώστε τη σύνδεση στη σελίδα {provider} στο πρόγραμμα περιήγησης."
+  },
+  "folder.sign_in.with": {
+    "message": "Σύνδεση με {provider}"
+  },
+  "invitation.accept": {
+    "message": "Αποδοχή"
+  },
+  "invitation.answer_failed": {
+    "message": "Η πρόσκληση δεν απαντήθηκε: {reason}"
+  },
+  "invitation.answering": {
+    "message": "Αποστολή απάντησης…"
+  },
+  "invitation.cancelled": {
+    "message": "Αυτό το συμβάν ακυρώθηκε."
+  },
+  "invitation.decline": {
+    "message": "Απόρριψη"
+  },
+  "invitation.mail.cancel.subject": {
+    "message": "Ακυρώθηκε: {title}"
+  },
+  "invitation.mail.cancel.text": {
+    "message": "Ο χρήστης {who} ακύρωσε το «{title}», {when}."
+  },
+  "invitation.mail.subject": {
+    "message": "Πρόσκληση: {title}"
+  },
+  "invitation.mail.text": {
+    "message": "Ο χρήστης {who} σας προσκαλεί: {title}, {when}."
+  },
+  "invitation.mail.update.subject": {
+    "message": "Ενημερώθηκε: {title}"
+  },
+  "invitation.mail.update.text": {
+    "message": "Ο χρήστης {who} άλλαξε το «{title}». Τώρα είναι {when}."
+  },
+  "invitation.organizer": {
+    "message": "Διοργανωτής: {who}"
+  },
+  "invitation.remove": {
+    "message": "Κατάργηση από το ημερολόγιο"
+  },
+  "invitation.removed": {
+    "message": "Καταργήθηκε από το ημερολόγιό σας."
+  },
+  "invitation.reply.subject": {
+    "message": "{answer, select, accepted {Αποδοχή} tentative {Με επιφύλαξη} other {Απόρριψη}}: {title}"
+  },
+  "invitation.reply.text": {
+    "message": "{answer, select, accepted {Ο χρήστης {who} αποδέχτηκε την πρόσκληση.} tentative {Ο χρήστης {who} αποδέχτηκε με επιφύλαξη την πρόσκληση.} other {Ο χρήστης {who} απέρριψε την πρόσκληση.}}"
+  },
+  "invitation.sent": {
+    "message": "Οι προσκλήσεις στάλθηκαν."
+  },
+  "invitation.tentative": {
+    "message": "Με επιφύλαξη"
+  },
+  "invitation.they_answered": {
+    "message": "{answer, select, accepted {Ο χρήστης {who} αποδέχτηκε.} tentative {Ο χρήστης {who} αποδέχτηκε με επιφύλαξη.} declined {Ο χρήστης {who} απέρριψε.} other {Ο χρήστης {who} απάντησε.}}"
+  },
+  "invitation.you_answered": {
+    "message": "{answer, select, accepted {Αποδεχτήκατε.} tentative {Αποδεχτήκατε με επιφύλαξη.} declined {Απορρίψατε.} other {Απαντήσατε.}}"
+  },
+  "keys.accounts": {
+    "message": "Μετάβαση στον λογαριασμό σε αυτή τη θέση"
+  },
+  "keys.archive": {
+    "message": "Αρχειοθέτηση επιλεγμένων μηνυμάτων"
+  },
+  "keys.close_tab": {
+    "message": "Κλείσιμο της καρτέλας μηνύματος"
+  },
+  "keys.delete": {
+    "message": "Διαγραφή επιλεγμένων μηνυμάτων"
+  },
+  "keys.forward": {
+    "message": "Προώθηση"
+  },
+  "keys.move": {
+    "message": "Μετακίνηση στη λίστα μηνυμάτων"
+  },
+  "keys.new_mail": {
+    "message": "Νέα αλληλογραφία"
+  },
+  "keys.reply": {
+    "message": "Απάντηση"
+  },
+  "keys.reply_all": {
+    "message": "Απάντηση σε όλους"
+  },
+  "keys.search": {
+    "message": "Εύρεση"
+  },
+  "keys.select_all": {
+    "message": "Επιλογή όλων των μηνυμάτων της λίστας"
+  },
+  "keys.select_more": {
+    "message": "Επιλογή περισσότερων μηνυμάτων"
+  },
+  "keys.send": {
+    "message": "Αποστολή, στο παράθυρο σύνταξης"
+  },
+  "keys.settings": {
+    "message": "Ρυθμίσεις"
+  },
+  "keys.spans": {
+    "message": "Ημέρα, εργάσιμη εβδομάδα, εβδομάδα, μήνας, έτος, ατζέντα"
+  },
+  "keys.step": {
+    "message": "Ημερολόγιο πίσω και μπροστά"
+  },
+  "keys.switcher": {
+    "message": "Λίστα λογαριασμών· επιλογή με βέλη και Enter, κλείσιμο με Esc"
+  },
+  "keys.tabs": {
+    "message": "Επόμενη καρτέλα μηνύματος (Shift: προηγούμενη)"
+  },
+  "keys.title": {
+    "message": "Συντομεύσεις πληκτρολογίου"
+  },
+  "keys.today": {
+    "message": "Ημερολόγιο στη σημερινή ημέρα"
+  },
+  "keys.views": {
+    "message": "Αλληλογραφία, ημερολόγιο, επαφές"
+  },
+  "mail.categories.bad_name": {
+    "message": "Το «{name}» δεν μπορεί να διατηρηθεί ως κατηγορία εδώ."
+  },
+  "mail.categories.unsupported": {
+    "message": "Αυτός ο λογαριασμός δεν διατηρεί κατηγορίες."
+  },
+  "mail.code.copied": {
+    "message": "Αντιγράφηκε: {code}."
+  },
+  "mail.code.copy": {
+    "message": "Αντιγραφή του κωδικού"
+  },
+  "mail.delete_for_good.button": {
+    "message": "Διαγραφή"
+  },
+  "mail.delete_for_good.text": {
+    "message": "Δεν είναι δυνατή η επαναφορά τους."
+  },
+  "mail.delete_for_good.title": {
+    "message": "{count, plural, =1 {Οριστική διαγραφή αυτού του μηνύματος;} other {Οριστική διαγραφή # μηνυμάτων;}}"
+  },
+  "mail.done.archived": {
+    "message": "Αρχειοθετήθηκε."
+  },
+  "mail.done.deleted": {
+    "message": "Διαγράφηκε."
+  },
+  "mail.done.labelled": {
+    "message": "Προστέθηκε η ετικέτα {label}."
+  },
+  "mail.done.moved": {
+    "message": "Μετακινήθηκε στο {folder}."
+  },
+  "mail.done.to_junk": {
+    "message": "Μετακινήθηκε στα Ανεπιθύμητα."
+  },
+  "mail.done.to_trash": {
+    "message": "Μετακινήθηκε στα Διαγραμμένα."
+  },
+  "mail.done.unlabelled": {
+    "message": "Η ετικέτα {label} καταργήθηκε."
+  },
+  "mail.filter": {
+    "message": "Φιλτράρισμα"
+  },
+  "mail.filter.all": {
+    "message": "Όλα"
+  },
+  "mail.filter.attachments": {
+    "message": "Με αρχεία"
+  },
+  "mail.filter.flagged": {
+    "message": "Με σημαία"
+  },
+  "mail.filter.to_me": {
+    "message": "Προς εμένα"
+  },
+  "mail.filter.unread": {
+    "message": "Μη αναγνωσμένα"
+  },
+  "mail.folder.unknown": {
+    "message": "τον φάκελο"
+  },
+  "mail.group.last_week": {
+    "message": "Προηγούμενη εβδομάδα"
+  },
+  "mail.group.today": {
+    "message": "Σήμερα"
+  },
+  "mail.group.yesterday": {
+    "message": "Χθες"
+  },
+  "mail.labels_gmail_only": {
+    "message": "μόνο το Gmail έχει ετικέτες"
+  },
+  "mail.list.conversations": {
+    "message": "Εμφάνιση ως συνομιλίες"
+  },
+  "mail.list.empty": {
+    "message": "Δεν υπάρχει τίποτα στο {folder}"
+  },
+  "mail.list.empty.attachments": {
+    "message": "Τίποτα με αρχεία στο {folder}"
+  },
+  "mail.list.empty.flagged": {
+    "message": "Τίποτα με σημαία στο {folder}"
+  },
+  "mail.list.empty.to_me": {
+    "message": "Τίποτα προς εσάς στο {folder}"
+  },
+  "mail.list.empty.unread": {
+    "message": "Τίποτα μη αναγνωσμένο στο {folder}"
+  },
+  "mail.list.loading": {
+    "message": "Φόρτωση…"
+  },
+  "mail.list.no_results": {
+    "message": "Κανένα αποτέλεσμα"
+  },
+  "mail.list.no_results_in": {
+    "message": "Δεν βρέθηκαν αποτελέσματα στο {folder}"
+  },
+  "mail.list.searching": {
+    "message": "Αναζήτηση…"
+  },
+  "mail.menu.archive": {
+    "message": "Αρχειοθέτηση"
+  },
+  "mail.menu.block_sender": {
+    "message": "Αποκλεισμός αποστολέα"
+  },
+  "mail.menu.categories": {
+    "message": "Κατηγορίες"
+  },
+  "mail.menu.create_rule": {
+    "message": "Δημιουργία κανόνα…"
+  },
+  "mail.menu.delete": {
+    "message": "Διαγραφή"
+  },
+  "mail.menu.flag": {
+    "message": "Σημαία"
+  },
+  "mail.menu.open_tab": {
+    "message": "Άνοιγμα σε νέα καρτέλα"
+  },
+  "mail.menu.open_window": {
+    "message": "Άνοιγμα σε νέο παράθυρο"
+  },
+  "mail.menu.print": {
+    "message": "Εκτύπωση…"
+  },
+  "mail.menu.save_eml": {
+    "message": "Αποθήκευση ως .eml…"
+  },
+  "mail.menu.unflag": {
+    "message": "Κατάργηση σημαίας"
+  },
+  "mail.menu.view_source": {
+    "message": "Προβολή προέλευσης"
+  },
+  "mail.missing.all_mail": {
+    "message": "Αυτός ο λογαριασμός δεν έχει φάκελο Όλη η αλληλογραφία."
+  },
+  "mail.missing.archive": {
+    "message": "Αυτός ο λογαριασμός δεν έχει φάκελο αρχειοθέτησης."
+  },
+  "mail.missing.inbox": {
+    "message": "Αυτός ο λογαριασμός δεν έχει φάκελο Εισερχόμενα."
+  },
+  "mail.missing.junk": {
+    "message": "Αυτός ο λογαριασμός δεν έχει φάκελο ανεπιθύμητης αλληλογραφίας."
+  },
+  "mail.missing.trash": {
+    "message": "Αυτός ο λογαριασμός δεν έχει φάκελο Διαγραμμένα."
+  },
+  "mail.move_failed": {
+    "message": "Δεν μετακινήθηκε: {reason}"
+  },
+  "mail.new.count": {
+    "message": "{count, plural, one {# νέο μήνυμα} other {# νέα μηνύματα}}"
+  },
+  "mail.no_subject": {
+    "message": "(Χωρίς θέμα)"
+  },
+  "mail.search.in_all_accounts": {
+    "message": "«{query}» σε όλους τους λογαριασμούς"
+  },
+  "mail.search.in_all_folders": {
+    "message": "«{query}» σε όλους τους φακέλους"
+  },
+  "mail.search.in_folder": {
+    "message": "«{query}» στο {folder}"
+  },
+  "mail.search.scope.account": {
+    "message": "Όλοι οι φάκελοι"
+  },
+  "mail.search.scope.all": {
+    "message": "Όλοι οι λογαριασμοί"
+  },
+  "mail.search.scope.folder": {
+    "message": "Αυτός ο φάκελος"
+  },
+  "mail.sort": {
+    "message": "Ταξινόμηση"
+  },
+  "mail.sort.a_first": {
+    "message": "Α πρώτα"
+  },
+  "mail.sort.date": {
+    "message": "Ημερομηνία"
+  },
+  "mail.sort.from": {
+    "message": "Από"
+  },
+  "mail.sort.newest_first": {
+    "message": "Νεότερα πρώτα"
+  },
+  "mail.sort.oldest_first": {
+    "message": "Παλαιότερα πρώτα"
+  },
+  "mail.sort.subject": {
+    "message": "Θέμα"
+  },
+  "mail.sort.z_first": {
+    "message": "Ω πρώτα"
+  },
+  "mail.tab.drop_here": {
+    "message": "Αποθέστε εδώ για άνοιγμα σε νέα καρτέλα"
+  },
+  "mail.tab.messages": {
+    "message": "{count, plural, one {# μήνυμα} other {# μηνύματα}}"
+  },
+  "mail.tab.no_message": {
+    "message": "Κανένα μήνυμα"
+  },
+  "mail.undo": {
+    "message": "Αναίρεση"
+  },
+  "menu.edit": {
+    "message": "Επεξεργασία"
+  },
+  "menu.file": {
+    "message": "Αρχείο"
+  },
+  "menu.folder": {
+    "message": "Φάκελος"
+  },
+  "menu.go": {
+    "message": "Μετάβαση"
+  },
+  "menu.help": {
+    "message": "Βοήθεια"
+  },
+  "menu.hide_app": {
+    "message": "Απόκρυψη του Sirona Mail"
+  },
+  "menu.hide_others": {
+    "message": "Απόκρυψη άλλων"
+  },
+  "menu.message": {
+    "message": "Μήνυμα"
+  },
+  "menu.minimize": {
+    "message": "Ελαχιστοποίηση"
+  },
+  "menu.services": {
+    "message": "Υπηρεσίες"
+  },
+  "menu.show_all": {
+    "message": "Εμφάνιση όλων"
+  },
+  "menu.tools": {
+    "message": "Εργαλεία"
+  },
+  "menu.view": {
+    "message": "Προβολή"
+  },
+  "menu.zoom": {
+    "message": "Ζουμ"
+  },
+  "notes.change_failed": {
+    "message": "Δεν ήταν δυνατή η αποθήκευση της σημείωσης: {reason}"
+  },
+  "notes.delete": {
+    "message": "Διαγραφή σημείωσης"
+  },
+  "notes.empty": {
+    "message": "Δεν υπάρχουν σημειώσεις ακόμη."
+  },
+  "notes.loading": {
+    "message": "Φόρτωση σημειώσεων…"
+  },
+  "notes.no_results": {
+    "message": "Καμία σημείωση δεν ταιριάζει."
+  },
+  "notes.none_open": {
+    "message": "Επιλέξτε μια σημείωση ή γράψτε μια νέα."
+  },
+  "notify.calendar.not_changed": {
+    "message": "Το ημερολόγιο δεν άλλαξε: {reason}"
+  },
+  "notify.calendar_file.failed": {
+    "message": "Δεν ήταν δυνατός ο χειρισμός του αρχείου ημερολογίου: {reason}"
+  },
+  "notify.contact.not_changed": {
+    "message": "Η επαφή δεν άλλαξε: {reason}"
+  },
+  "notify.contacts_file.failed": {
+    "message": "Δεν ήταν δυνατός ο χειρισμός του αρχείου επαφών: {reason}"
+  },
+  "notify.labels.not_changed": {
+    "message": "Οι ετικέτες δεν άλλαξαν: {reason}"
+  },
+  "notify.reminder.no_title": {
+    "message": "(Χωρίς τίτλο)"
+  },
+  "notify.reminder.snooze": {
+    "message": "Αναβολή {minutes} λ."
+  },
+  "notify.rule.not_saved": {
+    "message": "Ο κανόνας δεν αποθηκεύτηκε: {reason}"
+  },
+  "outbox.account_gone": {
+    "message": "Το {account} δεν βρίσκεται πια εδώ για να το στείλει· άνοιξε ξανά."
+  },
+  "outbox.failed": {
+    "message": "Το «{subject}» δεν στάλθηκε: {reason}. Άνοιξε ξανά."
+  },
+  "outbox.later": {
+    "message": "Θα σταλεί {when}, όσο εκτελείται η εφαρμογή. Ανοίξτε το πρόχειρό του για να το σταματήσετε."
+  },
+  "outbox.save_failed": {
+    "message": "Τα εξερχόμενα δεν αποθηκεύτηκαν: {reason}"
+  },
+  "outbox.sending": {
+    "message": "Αποστολή…"
+  },
+  "outbox.undo": {
+    "message": "Αναίρεση"
+  },
+  "outbox.unscheduled": {
+    "message": "Δεν θα σταλεί αργότερα."
+  },
+  "print.cc": {
+    "message": "Κοιν."
+  },
+  "print.date": {
+    "message": "%A, %-d %B %Y %H:%M"
+  },
+  "print.date_label": {
+    "message": "Ημερομηνία"
+  },
+  "print.from": {
+    "message": "Από"
+  },
+  "print.open_first": {
+    "message": "Ανοίξτε το μήνυμα και μετά εκτυπώστε το."
+  },
+  "print.to": {
+    "message": "Προς"
+  },
+  "print.write_failed": {
+    "message": "Δεν ήταν δυνατή η εγγραφή της σελίδας προς εκτύπωση: {reason}"
+  },
+  "profile.backup.done": {
+    "message": "Δημιουργήθηκε αντίγραφο ασφαλείας του προφίλ στο {path}"
+  },
+  "profile.backup.failed": {
+    "message": "Η δημιουργία αντιγράφου ασφαλείας απέτυχε: {reason}"
+  },
+  "profile.backup.here": {
+    "message": "Αντίγραφο εδώ"
+  },
+  "profile.backup.picker_failed": {
+    "message": "Δεν ήταν δυνατό το άνοιγμα του επιλογέα φακέλων: {reason}"
+  },
+  "profile.cancel": {
+    "message": "Ακύρωση"
+  },
+  "profile.change.button": {
+    "message": "Αλλαγή κωδικού"
+  },
+  "profile.change.done": {
+    "message": "Ο κύριος κωδικός πρόσβασης άλλαξε."
+  },
+  "profile.change.title": {
+    "message": "Αλλαγή κύριου κωδικού πρόσβασης"
+  },
+  "profile.field.current": {
+    "message": "Τρέχων κωδικός"
+  },
+  "profile.field.master": {
+    "message": "Κύριος κωδικός"
+  },
+  "profile.field.new": {
+    "message": "Νέος κωδικός"
+  },
+  "profile.field.repeat": {
+    "message": "Επανάληψη"
+  },
+  "profile.forget.button": {
+    "message": "Διαγραφή στοιχείων σύνδεσης"
+  },
+  "profile.forget.text": {
+    "message": "Οι λογαριασμοί, η αλληλογραφία και οι ρυθμίσεις σας παραμένουν· συνδέεστε ξανά σε κάθε λογαριασμό."
+  },
+  "profile.forget.title": {
+    "message": "Να διαγραφούν τα αποθηκευμένα στοιχεία σύνδεσης;"
+  },
+  "profile.forgot": {
+    "message": "Τον ξέχασα"
+  },
+  "profile.problem.differ": {
+    "message": "Οι δύο κωδικοί διαφέρουν."
+  },
+  "profile.problem.not_saved": {
+    "message": "Δεν ήταν δυνατή η αποθήκευση του προφίλ."
+  },
+  "profile.problem.too_short": {
+    "message": "Τουλάχιστον 8 χαρακτήρες."
+  },
+  "profile.problem.wrong": {
+    "message": "Αυτός δεν είναι ο κύριος κωδικός πρόσβασης."
+  },
+  "profile.remove.about": {
+    "message": "Τα αποθηκευμένα στοιχεία σύνδεσης θα λειτουργούν τότε μόνο σε αυτόν τον υπολογιστή."
+  },
+  "profile.remove.button": {
+    "message": "Κατάργηση κωδικού"
+  },
+  "profile.remove.done": {
+    "message": "Ο κύριος κωδικός πρόσβασης καταργήθηκε."
+  },
+  "profile.remove.title": {
+    "message": "Κατάργηση κύριου κωδικού πρόσβασης"
+  },
+  "profile.set.about": {
+    "message": "Κλειδώνει τα αποθηκευμένα στοιχεία σύνδεσης. Μετά την επαναφορά αυτού του προφίλ σε νέο σύστημα, τον πληκτρολογείτε μία φορά και συνεχίζετε από εκεί που μείνατε. Αν τον ξεχάσετε, δεν ανακτάται."
+  },
+  "profile.set.button": {
+    "message": "Ορισμός κωδικού"
+  },
+  "profile.set.done": {
+    "message": "Ο κύριος κωδικός πρόσβασης ορίστηκε."
+  },
+  "profile.set.title": {
+    "message": "Ορισμός κύριου κωδικού πρόσβασης"
+  },
+  "profile.unlock.about": {
+    "message": "Πληκτρολογήστε τον κύριο κωδικό αυτού του προφίλ για να χρησιμοποιήσετε τα αποθηκευμένα στοιχεία σύνδεσης."
+  },
+  "profile.unlock.button": {
+    "message": "Ξεκλείδωμα"
+  },
+  "profile.unlock.done": {
+    "message": "Τα αποθηκευμένα στοιχεία σύνδεσης ξεκλειδώθηκαν."
+  },
+  "profile.unlock.title": {
+    "message": "Ξεκλειδώστε το προφίλ σας"
+  },
+  "profile.working": {
+    "message": "Επεξεργασία…"
+  },
+  "rail.accounts": {
+    "message": "Λογαριασμοί"
+  },
+  "rail.add_account": {
+    "message": "Προσθήκη λογαριασμού"
+  },
+  "rail.menu.about": {
+    "message": "Πληροφορίες για το Sirona Mail"
+  },
+  "rail.menu.accounts": {
+    "message": "Λογαριασμοί…"
+  },
+  "rail.menu.add_account": {
+    "message": "Προσθήκη λογαριασμού…"
+  },
+  "rail.menu.rules": {
+    "message": "Κανόνες…"
+  },
+  "rail.menu.settings": {
+    "message": "Ρυθμίσεις…"
+  },
+  "rail.menu.shortcuts": {
+    "message": "Συντομεύσεις πληκτρολογίου"
+  },
+  "rail.narrow": {
+    "message": "Μόνο εικονίδια"
+  },
+  "rail.settings": {
+    "message": "Ρυθμίσεις"
+  },
+  "rail.switcher_keys": {
+    "message": "{key}1…9 εναλλαγή · {key}0 άνοιγμα"
+  },
+  "rail.wide": {
+    "message": "Εμφάνιση ονομάτων δίπλα στα εικονίδια"
+  },
+  "reading.add_contact": {
+    "message": "Προσθήκη στις επαφές"
+  },
+  "reading.conversation": {
+    "message": "Επίσης σε αυτή τη συνομιλία"
+  },
+  "reading.copy": {
+    "message": "Αντιγραφή"
+  },
+  "reading.date": {
+    "message": "%a %d/%m/%Y %H:%M"
+  },
+  "reading.edit_draft": {
+    "message": "Επεξεργασία πρόχειρου"
+  },
+  "reading.forward": {
+    "message": "Προώθηση"
+  },
+  "reading.link.open": {
+    "message": "Άνοιγμα παρ' όλα αυτά"
+  },
+  "reading.link.text": {
+    "message": "Το κείμενό της λέει {named}, αλλά οδηγεί στο {url}. Η αλληλογραφία που κρύβει πού οδηγεί μια σύνδεση συχνά είναι απάτη."
+  },
+  "reading.link.title": {
+    "message": "Αυτή η σύνδεση ανοίγει το {url}"
+  },
+  "reading.loading": {
+    "message": "Φόρτωση…"
+  },
+  "reading.none": {
+    "message": "Επιλέξτε ένα στοιχείο για ανάγνωση"
+  },
+  "reading.pictures.always": {
+    "message": "Πάντα από τον αποστολέα"
+  },
+  "reading.pictures.hidden": {
+    "message": "Οι εικόνες από το διαδίκτυο είναι κρυφές για την προστασία του απορρήτου σας."
+  },
+  "reading.pictures.show": {
+    "message": "Εμφάνιση εικόνων"
+  },
+  "reading.reply": {
+    "message": "Απάντηση"
+  },
+  "reading.reply_all": {
+    "message": "Απάντηση σε όλους"
+  },
+  "reading.selected": {
+    "message": "{count, plural, one {# επιλεγμένο μήνυμα} other {# επιλεγμένα μηνύματα}}"
+  },
+  "reading.to": {
+    "message": "Προς: {address}"
+  },
+  "receipts.asked": {
+    "message": "Ο αποστολέας ζήτησε να ενημερωθεί όταν διαβάσετε αυτό το μήνυμα."
+  },
+  "receipts.ignore": {
+    "message": "Παράβλεψη"
+  },
+  "receipts.send": {
+    "message": "Αποστολή αποδεικτικού"
+  },
+  "respond.quote.date": {
+    "message": "%a %d/%m/%Y %H:%M"
+  },
+  "respond.quote.header": {
+    "message": "Στις {date}, ο χρήστης {from} έγραψε:"
+  },
+  "ribbon.accounts": {
+    "message": "Λογαριασμοί"
+  },
+  "ribbon.actions": {
+    "message": "Ενέργειες"
+  },
+  "ribbon.ai": {
+    "message": "AI"
+  },
+  "ribbon.arrange": {
+    "message": "Τακτοποίηση"
+  },
+  "ribbon.clean_up": {
+    "message": "Εκκαθάριση"
+  },
+  "ribbon.delete": {
+    "message": "Διαγραφή"
+  },
+  "ribbon.go_to": {
+    "message": "Μετάβαση"
+  },
+  "ribbon.home": {
+    "message": "Κεντρική"
+  },
+  "ribbon.import": {
+    "message": "Εισαγωγή"
+  },
+  "ribbon.mail": {
+    "message": "Αλληλογραφία"
+  },
+  "ribbon.move": {
+    "message": "Μετακίνηση"
+  },
+  "ribbon.new": {
+    "message": "Νέο"
+  },
+  "ribbon.options": {
+    "message": "Επιλογές"
+  },
+  "ribbon.reading": {
+    "message": "Ανάγνωση"
+  },
+  "ribbon.respond": {
+    "message": "Απόκριση"
+  },
+  "ribbon.send_receive": {
+    "message": "Αποστολή / λήψη"
+  },
+  "ribbon.share": {
+    "message": "Κοινή χρήση"
+  },
+  "ribbon.show": {
+    "message": "Εμφάνιση"
+  },
+  "ribbon.tags": {
+    "message": "Ετικέτες"
+  },
+  "ribbon.zoom": {
+    "message": "Ζουμ"
+  },
+  "rules.account_read_failed": {
+    "message": "Δεν ήταν δυνατή η ανάγνωση των κανόνων του λογαριασμού: {reason}"
+  },
+  "rules.attachment": {
+    "message": "Έχει συνημμένο"
+  },
+  "rules.bad_forward": {
+    "message": "Η προώθηση χρειάζεται διεύθυνση email."
+  },
+  "rules.cancel": {
+    "message": "Ακύρωση"
+  },
+  "rules.close": {
+    "message": "Κλείσιμο"
+  },
+  "rules.delete": {
+    "message": "Διαγραφή"
+  },
+  "rules.delete.title": {
+    "message": "Διαγραφή αυτού του κανόνα;"
+  },
+  "rules.dont_move": {
+    "message": "Χωρίς μετακίνηση"
+  },
+  "rules.edit": {
+    "message": "Επεξεργασία κανόνα"
+  },
+  "rules.empty": {
+    "message": "Δεν υπάρχουν κανόνες ακόμη."
+  },
+  "rules.field.forward": {
+    "message": "Προώθηση σε"
+  },
+  "rules.field.from": {
+    "message": "Το «Από» περιέχει"
+  },
+  "rules.field.move_to": {
+    "message": "Μετακίνηση σε"
+  },
+  "rules.field.name": {
+    "message": "Όνομα"
+  },
+  "rules.field.subject": {
+    "message": "Το θέμα περιέχει"
+  },
+  "rules.field.to": {
+    "message": "Το «Προς» περιέχει"
+  },
+  "rules.flag": {
+    "message": "Προσθήκη σημαίας"
+  },
+  "rules.forward.local": {
+    "message": "Η προώθηση απαιτεί κανόνες που φυλάσσονται στον διακομιστή· οι κανόνες αυτού του λογαριασμού εκτελούνται στην εφαρμογή."
+  },
+  "rules.heading.then": {
+    "message": "ΚΑΝΕ ΑΥΤΟ"
+  },
+  "rules.heading.when": {
+    "message": "ΟΤΑΝ ΦΤΑΣΕΙ ΝΕΟ ΜΗΝΥΜΑ"
+  },
+  "rules.local": {
+    "message": "Αυτός ο διακομιστής δεν φυλάσσει κανόνες, γι' αυτό το Sirona Mail τους εκτελεί στη νέα αλληλογραφία των Εισερχομένων όσο είναι ανοιχτό."
+  },
+  "rules.locked": {
+    "message": "Κάνει περισσότερα από όσα φαίνονται εδώ· αλλάξτε τον στον ιστό."
+  },
+  "rules.main_closed": {
+    "message": "Το κύριο παράθυρο είναι κλειστό."
+  },
+  "rules.mark_read": {
+    "message": "Σήμανση ως αναγνωσμένου"
+  },
+  "rules.need_then": {
+    "message": "Δηλώστε τι να γίνει: μετακίνηση, σήμανση ως αναγνωσμένου ή διαγραφή."
+  },
+  "rules.need_when": {
+    "message": "Δηλώστε ποια αλληλογραφία: συμπληρώστε Από, Προς ή Θέμα."
+  },
+  "rules.new": {
+    "message": "Νέος κανόνας"
+  },
+  "rules.off": {
+    "message": "Ανενεργός"
+  },
+  "rules.raise": {
+    "message": "Μετακίνηση πάνω: ελέγχεται πριν από τον παραπάνω"
+  },
+  "rules.read_failed": {
+    "message": "Δεν ήταν δυνατή η ανάγνωση των κανόνων: {reason}"
+  },
+  "rules.reading": {
+    "message": "Ανάγνωση των κανόνων…"
+  },
+  "rules.run": {
+    "message": "Εκτέλεση στα Εισερχόμενα"
+  },
+  "rules.sample": {
+    "message": "Οι δοκιμαστικοί λογαριασμοί δεν διατηρούν κανόνες. Προσθέστε πρώτα τον δικό σας λογαριασμό."
+  },
+  "rules.save": {
+    "message": "Αποθήκευση"
+  },
+  "rules.still_reading": {
+    "message": "Οι κανόνες αυτού του λογαριασμού διαβάζονται ακόμη· δοκιμάστε ξανά σε λίγο."
+  },
+  "rules.summary.attachment": {
+    "message": "έχει συνημμένο"
+  },
+  "rules.summary.delete": {
+    "message": "διαγραφή"
+  },
+  "rules.summary.every": {
+    "message": "Κάθε μήνυμα"
+  },
+  "rules.summary.flag": {
+    "message": "προσθήκη σημαίας"
+  },
+  "rules.summary.forward": {
+    "message": "προώθηση σε {to}"
+  },
+  "rules.summary.from": {
+    "message": "Το «Από» περιέχει «{text}»"
+  },
+  "rules.summary.mark_read": {
+    "message": "σήμανση ως αναγνωσμένου"
+  },
+  "rules.summary.move_to": {
+    "message": "μετακίνηση στο {folder}"
+  },
+  "rules.summary.subject": {
+    "message": "Το θέμα περιέχει «{text}»"
+  },
+  "rules.summary.to": {
+    "message": "Το «Προς» περιέχει «{text}»"
+  },
+  "rules.title": {
+    "message": "Κανόνες για {account}"
+  },
+  "settings.ai.hint": {
+    "message": "Ανενεργό μέχρι να το ενεργοποιήσετε. Επιλέξτε την υπηρεσία AI σας και επικολλήστε το κλειδί API από τον εκεί λογαριασμό σας· τότε εμφανίζονται τα μοντέλα της. Το κείμενο πηγαίνει μόνο σε αυτή την υπηρεσία. Με Ollama ή LM Studio σε αυτόν τον υπολογιστή, τίποτα δεν φεύγει από αυτόν."
+  },
+  "settings.ai.key": {
+    "message": "Κλειδί API"
+  },
+  "settings.ai.key_saved": {
+    "message": "Αποθηκεύτηκε· πληκτρολογήστε για αντικατάσταση, αδειάστε για κατάργηση"
+  },
+  "settings.ai.model": {
+    "message": "Μοντέλο"
+  },
+  "settings.ai.never": {
+    "message": "Δεν αποστέλλονται ποτέ: κρυπτογραφημένη αλληλογραφία, κωδικοί σύνδεσης, επαναφορές κωδικού πρόσβασης και αλληλογραφία στα Ανεπιθύμητα. Από ένα μήνυμα φεύγουν το πολύ 12.000 χαρακτήρες."
+  },
+  "settings.ai.not_allowed": {
+    "message": "Το απλό http:// επιτρέπεται μόνο για διακομιστή σε αυτόν τον υπολογιστή· χρησιμοποιήστε https://."
+  },
+  "settings.ai.on": {
+    "message": "Χρήση AI"
+  },
+  "settings.ai.review": {
+    "message": "Εμφάνιση όσων στέλνει η σύνταξη με AI πριν σταλούν"
+  },
+  "settings.ai.review_group": {
+    "message": "Πριν από την αποστολή"
+  },
+  "settings.ai.sent": {
+    "message": "Στάλθηκαν τις τελευταίες 30 ημέρες"
+  },
+  "settings.ai.sent_hint": {
+    "message": "Κάθε αίτημα ακριβώς όπως στάλθηκε, αποθηκευμένο σε αυτόν τον υπολογιστή."
+  },
+  "settings.ai.server": {
+    "message": "Διεύθυνση"
+  },
+  "settings.ai.server_group": {
+    "message": "Διακομιστής μοντέλου"
+  },
+  "settings.apply": {
+    "message": "Εφαρμογή"
+  },
+  "settings.autostart": {
+    "message": "Εκκίνηση με το σύστημα"
+  },
+  "settings.autostart.failed": {
+    "message": "Δεν ήταν δυνατή η ρύθμιση εκκίνησης με το σύστημα: {reason}"
+  },
+  "settings.badge": {
+    "message": "Εικονίδιο εφαρμογής"
+  },
+  "settings.badge.show": {
+    "message": "Εμφάνιση του πλήθους μη αναγνωσμένων στο εικονίδιο της γραμμής εργασιών"
+  },
+  "settings.blocked": {
+    "message": "Αποκλεισμένοι αποστολείς"
+  },
+  "settings.blocked.list": {
+    "message": "Αποκλεισμένοι"
+  },
+  "settings.cancel": {
+    "message": "Ακύρωση"
+  },
+  "settings.command_bar.ribbon": {
+    "message": "Κορδέλα"
+  },
+  "settings.command_bar.simplified": {
+    "message": "Απλοποιημένη κορδέλα"
+  },
+  "settings.command_bar.toolbar": {
+    "message": "Γραμμή εργαλείων"
+  },
+  "settings.commands": {
+    "message": "Εντολές"
+  },
+  "settings.density": {
+    "message": "Πυκνότητα"
+  },
+  "settings.density.compact": {
+    "message": "Συμπαγής"
+  },
+  "settings.density.normal": {
+    "message": "Κανονική"
+  },
+  "settings.density.roomy": {
+    "message": "Ευρύχωρη"
+  },
+  "settings.directory": {
+    "message": "Κατάλογος εταιρείας (LDAP)"
+  },
+  "settings.directory.address": {
+    "message": "Διακομιστής"
+  },
+  "settings.directory.base": {
+    "message": "Βάση αναζήτησης"
+  },
+  "settings.directory.hint": {
+    "message": "Τα άτομα που βρίσκονται εκεί προτείνονται όταν γράφετε μια διεύθυνση."
+  },
+  "settings.directory.password": {
+    "message": "Κωδικός"
+  },
+  "settings.directory.user": {
+    "message": "Χρήστης"
+  },
+  "settings.empty": {
+    "message": "Διαγραμμένα και Ανεπιθύμητα"
+  },
+  "settings.empty.after": {
+    "message": "Διαγραφή αλληλογραφίας από τα Διαγραμμένα και τα Ανεπιθύμητα μετά από"
+  },
+  "settings.empty.days": {
+    "message": "ημέρες"
+  },
+  "settings.empty.hint": {
+    "message": "Μετριέται από τότε που την είδε πρώτη φορά εκεί η εφαρμογή, όσο εκτελείται."
+  },
+  "settings.first_day": {
+    "message": "Πρώτη ημέρα της εβδομάδας"
+  },
+  "settings.first_day.monday": {
+    "message": "Δευτέρα"
+  },
+  "settings.first_day.saturday": {
+    "message": "Σάββατο"
+  },
+  "settings.first_day.sunday": {
+    "message": "Κυριακή"
+  },
+  "settings.forget": {
+    "message": "Διαγραφή"
+  },
+  "settings.language": {
+    "message": "Γλώσσα"
+  },
+  "settings.language.system": {
+    "message": "Όπως το σύστημα"
+  },
+  "settings.mark_read": {
+    "message": "Σήμανση ως αναγνωσμένου"
+  },
+  "settings.mark_read.after": {
+    "message": "Σήμανση ως αναγνωσμένου μετά από"
+  },
+  "settings.mark_read.seconds": {
+    "message": "δευτερόλεπτα"
+  },
+  "settings.master": {
+    "message": "Κύριος κωδικός"
+  },
+  "settings.master.change": {
+    "message": "Αλλαγή…"
+  },
+  "settings.master.forget_here": {
+    "message": "Αφαίρεση κλειδιού από αυτόν τον υπολογιστή"
+  },
+  "settings.master.forgotten": {
+    "message": "Η επόμενη εκκίνηση θα ζητήσει τον κύριο κωδικό πρόσβασης."
+  },
+  "settings.master.locked": {
+    "message": "Τα αποθηκευμένα στοιχεία σύνδεσης είναι κλειδωμένα. Πληκτρολογήστε τον κύριο κωδικό για να τα χρησιμοποιήσετε σε αυτόν τον υπολογιστή."
+  },
+  "settings.master.none": {
+    "message": "Χωρίς κύριο κωδικό πρόσβασης, τα αποθηκευμένα στοιχεία σύνδεσης λειτουργούν μόνο σε αυτόν τον υπολογιστή. Μετά από νέα εγκατάσταση του συστήματος, συνδέεστε ξανά σε κάθε λογαριασμό."
+  },
+  "settings.master.remove": {
+    "message": "Κατάργηση…"
+  },
+  "settings.master.set": {
+    "message": "Τα αποθηκευμένα στοιχεία σύνδεσης κλειδώνονται με τον κύριο κωδικό σας. Μετά την επαναφορά αυτού του προφίλ, πληκτρολογήστε τον μία φορά για να συνεχίσετε."
+  },
+  "settings.master.set_button": {
+    "message": "Ορισμός κύριου κωδικού πρόσβασης…"
+  },
+  "settings.master.unlock": {
+    "message": "Ξεκλείδωμα…"
+  },
+  "settings.menu_bar": {
+    "message": "Εμφάνιση γραμμής μενού"
+  },
+  "settings.ok": {
+    "message": "OK"
+  },
+  "settings.page.ai": {
+    "message": "Βοηθός AI"
+  },
+  "settings.page.appearance": {
+    "message": "Θέμα"
+  },
+  "settings.page.calendar": {
+    "message": "Ημερολόγιο"
+  },
+  "settings.page.mail": {
+    "message": "Αλληλογραφία"
+  },
+  "settings.page.profile": {
+    "message": "Προφίλ"
+  },
+  "settings.pictures": {
+    "message": "Εικόνες"
+  },
+  "settings.pictures.always": {
+    "message": "Να εμφανίζονται πάντα οι εικόνες"
+  },
+  "settings.pictures.hint": {
+    "message": "Οι εικόνες από το διαδίκτυο μπορούν να δείξουν στον αποστολέα ότι ανοίξατε το μήνυμα."
+  },
+  "settings.pictures.trusted": {
+    "message": "Εμφανίζονται πάντα από"
+  },
+  "settings.profile.back_up": {
+    "message": "Αντίγραφο ασφαλείας προφίλ…"
+  },
+  "settings.profile.folder": {
+    "message": "Φάκελος προφίλ"
+  },
+  "settings.profile.move_hint": {
+    "message": "Για να μεταβείτε σε νέο υπολογιστή, επαναφέρετε εκεί ένα αντίγραφο ασφαλείας στον φάκελο του προφίλ."
+  },
+  "settings.templates": {
+    "message": "Πρότυπα"
+  },
+  "settings.templates.remove": {
+    "message": "Αφαίρεση"
+  },
+  "settings.text_size": {
+    "message": "Μέγεθος κειμένου"
+  },
+  "settings.text_size.larger": {
+    "message": "Μεγαλύτερο"
+  },
+  "settings.text_size.largest": {
+    "message": "Το μεγαλύτερο"
+  },
+  "settings.text_size.normal": {
+    "message": "Κανονική"
+  },
+  "settings.text_size.smaller": {
+    "message": "Μικρότερο"
+  },
+  "settings.theme": {
+    "message": "Θέμα εμφάνισης"
+  },
+  "settings.theme.dark": {
+    "message": "Σκούρο"
+  },
+  "settings.theme.light": {
+    "message": "Ανοιχτό"
+  },
+  "settings.theme.system": {
+    "message": "Σύστημα"
+  },
+  "settings.title": {
+    "message": "Ρυθμίσεις"
+  },
+  "settings.tray.show": {
+    "message": "Εμφάνιση εικονιδίου στην περιοχή ειδοποιήσεων"
+  },
+  "settings.undo_send": {
+    "message": "Αναίρεση αποστολής"
+  },
+  "settings.undo_send.off": {
+    "message": "Ανενεργή"
+  },
+  "settings.undo_send.seconds": {
+    "message": "{seconds} δ"
+  },
+  "settings.updates": {
+    "message": "Ενημερώσεις"
+  },
+  "settings.updates.check": {
+    "message": "Να ειδοποιούμαι όταν κυκλοφορεί νέα έκδοση"
+  },
+  "settings.work_hours": {
+    "message": "Ώρες εργασίας"
+  },
+  "settings.zone": {
+    "message": "Δεύτερη ζώνη ώρας"
+  },
+  "settings.zone.find": {
+    "message": "Εύρεση πόλης"
+  },
+  "settings.zone.none": {
+    "message": "Κανένα"
+  },
+  "share.choose": {
+    "message": "Επιλέξτε τους λογαριασμούς προς μεταφορά."
+  },
+  "share.code_apart": {
+    "message": "Δώστε τον κωδικό χωριστά από το κείμενο, π.χ. πείτε τον· το κείμενο μόνο του δεν ανοίγει τίποτα."
+  },
+  "share.copy": {
+    "message": "Αντιγραφή κειμένου"
+  },
+  "share.how": {
+    "message": "Στην άλλη συσκευή: Λογαριασμοί › Προσθήκη από άλλη συσκευή και μετά αυτός ο κωδικός."
+  },
+  "share.make": {
+    "message": "Δημιουργία κωδικού"
+  },
+  "share.making": {
+    "message": "Δημιουργία…"
+  },
+  "share.no_oauth": {
+    "message": "Οι συνδέσεις Google και Microsoft δεν μεταφέρονται: η άλλη συσκευή συνδέεται μόνη της."
+  },
+  "share.no_qr": {
+    "message": "Πολύ μεγάλο για κωδικό QR· μεταφέρετε το κείμενο ή το αρχείο."
+  },
+  "share.not_saved": {
+    "message": "Δεν αποθηκεύτηκε: {reason}"
+  },
+  "share.passwords": {
+    "message": "Με τους κωδικούς τους"
+  },
+  "share.receive.about": {
+    "message": "Επικολλήστε το κείμενο από την άλλη συσκευή ή ανοίξτε το αρχείο της."
+  },
+  "share.receive.add": {
+    "message": "Προσθήκη λογαριασμών"
+  },
+  "share.receive.added": {
+    "message": "{count, plural, =0 {Όλοι αυτοί οι λογαριασμοί υπάρχουν ήδη εδώ.} one {Προστέθηκε # λογαριασμός.} other {Προστέθηκαν # λογαριασμοί.}}"
+  },
+  "share.receive.code": {
+    "message": "Κωδικός"
+  },
+  "share.receive.not_added": {
+    "message": "Το {address} δεν προστέθηκε: {reason}"
+  },
+  "share.receive.open": {
+    "message": "Άνοιγμα αρχείου…"
+  },
+  "share.receive.opening": {
+    "message": "Άνοιγμα…"
+  },
+  "share.receive.title": {
+    "message": "Προσθήκη από άλλη συσκευή"
+  },
+  "share.receive.unreadable": {
+    "message": "Δεν ήταν δυνατή η ανάγνωση του αρχείου: {reason}"
+  },
+  "share.save": {
+    "message": "Αποθήκευση σε αρχείο…"
+  },
+  "share.saved": {
+    "message": "Αποθηκεύτηκε ως {path}."
+  },
+  "share.title": {
+    "message": "Κοινή χρήση λογαριασμών"
+  },
+  "shared.add": {
+    "message": "Προσθήκη"
+  },
+  "shared.address": {
+    "message": "Διεύθυνση"
+  },
+  "shared.asking": {
+    "message": "Ερώτηση στον διακομιστή…"
+  },
+  "shared.bad_address": {
+    "message": "Πληκτρολογήστε μία διεύθυνση email."
+  },
+  "shared.exists": {
+    "message": "Αυτή η διεύθυνση είναι ήδη ανοιχτή εδώ."
+  },
+  "shared.intro.address": {
+    "message": "Πληκτρολογήστε τη διεύθυνση ενός γραμματοκιβωτίου που μπορεί να ανοίξει ο λογαριασμός {owner}, όπως το κοινόχρηστο γραμματοκιβώτιο μιας ομάδας. Η σύνδεση γίνεται ως {owner}."
+  },
+  "shared.intro.listed": {
+    "message": "Γραμματοκιβώτια που άλλοι μοιράστηκαν με αυτόν τον λογαριασμό στον διακομιστή του. Επιλέξτε ένα:"
+  },
+  "shared.list_failed": {
+    "message": "Δεν ήταν δυνατή η εμφάνιση των κοινόχρηστων γραμματοκιβωτίων: {reason}"
+  },
+  "shared.name": {
+    "message": "Όνομα"
+  },
+  "shared.none": {
+    "message": "Ο διακομιστής δεν εμφανίζει γραμματοκιβώτια κοινόχρηστα με αυτόν τον λογαριασμό."
+  },
+  "shared.note": {
+    "message": "Η αλληλογραφία που στέλνετε από αυτό φεύγει με αυτή τη διεύθυνση· ο διακομιστής πρέπει να επιτρέπει στον λογαριασμό να στέλνει ως αυτή."
+  },
+  "shared.pick_one": {
+    "message": "Επιλέξτε ένα γραμματοκιβώτιο από τη λίστα."
+  },
+  "shared.title": {
+    "message": "Προσθήκη κοινόχρηστου γραμματοκιβωτίου"
+  },
+  "shared.unoffered": {
+    "message": "Αυτός ο λογαριασμός δεν μπορεί να ανοίξει κοινόχρηστα γραμματοκιβώτια: τα Gmail και POP3 δεν διαθέτουν."
+  },
+  "snooze.button": {
+    "message": "Αναβολή"
+  },
+  "snooze.done": {
+    "message": "Αναβλήθηκε έως {when}."
+  },
+  "snooze.folder_failed": {
+    "message": "Δεν ήταν δυνατή η δημιουργία του φακέλου {folder}."
+  },
+  "snooze.later_today": {
+    "message": "Αργότερα σήμερα"
+  },
+  "snooze.next_week": {
+    "message": "Την επόμενη εβδομάδα"
+  },
+  "snooze.pick": {
+    "message": "Επιλογή ημερομηνίας και ώρας…"
+  },
+  "snooze.pick.action": {
+    "message": "Αναβολή"
+  },
+  "snooze.pick.title": {
+    "message": "Αναβολή έως"
+  },
+  "snooze.save_failed": {
+    "message": "Οι αναβολές δεν αποθηκεύτηκαν: {reason}"
+  },
+  "snooze.this_weekend": {
+    "message": "Αυτό το Σαββατοκύριακο"
+  },
+  "snooze.tomorrow": {
+    "message": "Αύριο"
+  },
+  "snooze.when": {
+    "message": "%a %-d %b, %H:%M"
+  },
+  "tasks.cancel": {
+    "message": "Ακύρωση"
+  },
+  "tasks.change_failed": {
+    "message": "Η εργασία δεν άλλαξε: {reason}"
+  },
+  "tasks.completed": {
+    "message": "Ολοκληρωμένες ({count})"
+  },
+  "tasks.delete": {
+    "message": "Διαγραφή"
+  },
+  "tasks.dialog.edit": {
+    "message": "Επεξεργασία εργασίας"
+  },
+  "tasks.due": {
+    "message": "Λήγει {due}"
+  },
+  "tasks.edit": {
+    "message": "Επεξεργασία"
+  },
+  "tasks.empty": {
+    "message": "Δεν υπάρχουν εργασίες σε αυτή τη λίστα."
+  },
+  "tasks.field.due": {
+    "message": "Προθεσμία"
+  },
+  "tasks.field.notes": {
+    "message": "Σημειώσεις"
+  },
+  "tasks.field.title": {
+    "message": "Τίτλος"
+  },
+  "tasks.loading": {
+    "message": "Φόρτωση…"
+  },
+  "tasks.no_due": {
+    "message": "Χωρίς προθεσμία"
+  },
+  "tasks.no_lists": {
+    "message": "Αυτός ο λογαριασμός δεν έχει λίστες εργασιών."
+  },
+  "tasks.no_results": {
+    "message": "Καμία εργασία δεν ταιριάζει."
+  },
+  "tasks.save": {
+    "message": "Αποθήκευση"
+  },
+  "tasks.title": {
+    "message": "Εργασίες"
+  },
+  "templates.no_subject": {
+    "message": "(Χωρίς θέμα)"
+  },
+  "time.at": {
+    "message": "Στις"
+  },
+  "time.cancel": {
+    "message": "Ακύρωση"
+  },
+  "time.in_past": {
+    "message": "Επιλέξτε ώρα στο μέλλον."
+  },
+  "toolbar.archive": {
+    "message": "Αρχειοθέτηση"
+  },
+  "toolbar.back": {
+    "message": "Πίσω"
+  },
+  "toolbar.delete": {
+    "message": "Διαγραφή"
+  },
+  "toolbar.export_contacts": {
+    "message": "Εξαγωγή…"
+  },
+  "toolbar.export_contacts.tip": {
+    "message": "Αποθήκευση όλων σε αρχείο .vcf"
+  },
+  "toolbar.flag": {
+    "message": "Σημαία"
+  },
+  "toolbar.forward": {
+    "message": "Εμπρός"
+  },
+  "toolbar.forward_mail": {
+    "message": "Προώθηση"
+  },
+  "toolbar.icon_size": {
+    "message": "Μέγεθος εικονιδίων"
+  },
+  "toolbar.icon_size.default": {
+    "message": "Προεπιλογή"
+  },
+  "toolbar.icon_size.huge": {
+    "message": "Τεράστια (48×48)"
+  },
+  "toolbar.icon_size.large": {
+    "message": "Μεγάλα (32×32)"
+  },
+  "toolbar.icon_size.medium": {
+    "message": "Μεσαία (22×22)"
+  },
+  "toolbar.icon_size.small": {
+    "message": "Μικρά (16×16)"
+  },
+  "toolbar.import_contacts": {
+    "message": "Εισαγωγή…"
+  },
+  "toolbar.import_contacts.tip": {
+    "message": "Προσθήκη των ατόμων από αρχείο .vcf"
+  },
+  "toolbar.label": {
+    "message": "Ετικέτα"
+  },
+  "toolbar.label.remove": {
+    "message": "Κατάργηση «{name}»"
+  },
+  "toolbar.light_mail": {
+    "message": "Ανοιχτόχρωμο"
+  },
+  "toolbar.light_mail.off": {
+    "message": "Εμφάνιση μηνύματος σε σκούρα λειτουργία"
+  },
+  "toolbar.light_mail.on": {
+    "message": "Εμφάνιση μηνύματος σε ανοιχτόχρωμη λειτουργία"
+  },
+  "toolbar.move": {
+    "message": "Μετακίνηση"
+  },
+  "toolbar.new_contact": {
+    "message": "Νέα επαφή"
+  },
+  "toolbar.new_event": {
+    "message": "Νέο συμβάν"
+  },
+  "toolbar.new_group": {
+    "message": "Νέα ομάδα"
+  },
+  "toolbar.new_mail": {
+    "message": "Νέα αλληλογραφία"
+  },
+  "toolbar.new_note": {
+    "message": "Νέα σημείωση"
+  },
+  "toolbar.new_task": {
+    "message": "Νέα εργασία"
+  },
+  "toolbar.not_junk": {
+    "message": "Όχι ανεπιθύμητο"
+  },
+  "toolbar.read_unread": {
+    "message": "Αναγνωσμένο / μη"
+  },
+  "toolbar.reply": {
+    "message": "Απάντηση"
+  },
+  "toolbar.reply_all": {
+    "message": "Απάντηση σε όλους"
+  },
+  "toolbar.report_junk": {
+    "message": "Αναφορά"
+  },
+  "toolbar.side_pane": {
+    "message": "Εμφάνιση ή απόκρυψη πλαϊνού παραθύρου"
+  },
+  "toolbar.style.icons": {
+    "message": "Μόνο εικονίδια"
+  },
+  "toolbar.style.icons_text": {
+    "message": "Εικονίδια και κείμενο"
+  },
+  "toolbar.style.text": {
+    "message": "Μόνο κείμενο"
+  },
+  "toolbar.style.text_under": {
+    "message": "Κείμενο κάτω από τα εικονίδια"
+  },
+  "toolbar.tasks": {
+    "message": "Εργασίες"
+  },
+  "toolbar.text_position": {
+    "message": "Θέση κειμένου"
+  },
+  "toolbar.today": {
+    "message": "Σήμερα"
+  },
+  "tray.new_mail": {
+    "message": "Νέα αλληλογραφία"
+  },
+  "tray.no_unread": {
+    "message": "Δεν υπάρχει μη αναγνωσμένη αλληλογραφία"
+  },
+  "tray.open": {
+    "message": "Άνοιγμα του Sirona Mail"
+  },
+  "tray.quit": {
+    "message": "Έξοδος"
+  },
+  "tray.unread": {
+    "message": "{count} μη αναγνωσμένα"
+  },
+  "unsubscribe.button": {
+    "message": "Κατάργηση εγγραφής"
+  },
+  "unsubscribe.done": {
+    "message": "Η εγγραφή καταργήθηκε. Η λίστα μπορεί να χρειαστεί λίγες ημέρες."
+  },
+  "unsubscribe.failed": {
+    "message": "Η κατάργηση εγγραφής απέτυχε: {reason}"
+  },
+  "unsubscribe.list": {
+    "message": "Αυτό το μήνυμα προέρχεται από λίστα αλληλογραφίας."
+  },
+  "unsubscribe.text": {
+    "message": "Η λίστα ενημερώνεται αμέσως· δεν ανοίγει καμία σελίδα."
+  },
+  "unsubscribe.title": {
+    "message": "Κατάργηση εγγραφής από το {sender};"
+  },
+  "viewer.status.attachments": {
+    "message": "{count, plural, one {# συνημμένο} other {# συνημμένα}}"
+  },
+  "viewer.status.fitted": {
+    "message": "Σμίκρυνση για να χωρέσει ({percent}%)"
+  },
+  "viewer.status.html": {
+    "message": "HTML"
+  },
+  "viewer.status.pictures_blocked": {
+    "message": "Απομακρυσμένες εικόνες αποκλεισμένες"
+  },
+  "viewer.status.pictures_shown": {
+    "message": "Απομακρυσμένες εικόνες εμφανείς"
+  },
+  "viewer.status.plain": {
+    "message": "Απλό κείμενο"
+  },
+  "viewer.zoom.in": {
+    "message": "Μεγέθυνση"
+  },
+  "viewer.zoom.out": {
+    "message": "Σμίκρυνση"
+  },
+  "viewer.zoom.reset": {
+    "message": "Επαναφορά στο 100%"
+  },
+  "common.close": {
+    "message": "Κλείσιμο"
+  },
+  "common.more": {
+    "message": "Περισσότερες ενέργειες"
+  },
+  "calendar.month.previous": {
+    "message": "Προηγούμενος μήνας"
+  },
+  "calendar.month.next": {
+    "message": "Επόμενος μήνας"
+  },
+  "settings.ai.key_paste": {
+    "message": "Επικολλήστε το κλειδί από τον ιστότοπο της υπηρεσίας"
+  },
+  "settings.ai.model_choose": {
+    "message": "Επιλογή μοντέλου"
+  },
+  "settings.ai.model_find": {
+    "message": "Εύρεση μοντέλου"
+  },
+  "settings.ai.model_hint": {
+    "message": "Το όνομα του μοντέλου"
+  },
+  "settings.ai.other": {
+    "message": "Άλλος διακομιστής…"
+  },
+  "settings.ai.service": {
+    "message": "Υπηρεσία"
+  },
+  "settings.ai.models_failed": {
+    "message": "Η υπηρεσία δεν έδωσε λίστα μοντέλων: {reason}"
+  },
+  "ai.translate.asking": {
+    "message": "Μετάφραση σε {to}…"
+  },
+  "ai.translate.done": {
+    "message": "Μεταφράστηκε: {from} → {to}"
+  },
+  "ai.translate.into": {
+    "message": "Μετάφραση σε {to}"
+  },
+  "ai.translate.language": {
+    "message": "Μετάφραση σε"
+  },
+  "ai.translate.original": {
+    "message": "Εμφάνιση πρωτοτύπου"
+  },
+  "ai.translate.check": {
+    "message": "Μεταφράστηκε από το {model}, που μπορεί να κάνει λάθη· ελέγξτε ό,τι έχει σημασία."
+  },
+  "ai.translate.nothing": {
+    "message": "Αυτό το μήνυμα δεν έχει κείμενο προς μετάφραση."
+  },
+  "mail.group.this_week": {
+    "message": "Αυτή την εβδομάδα"
+  },
+  "mail.group.this_month": {
+    "message": "Αυτόν τον μήνα"
+  },
+  "mail.group.last_month": {
+    "message": "Προηγούμενος μήνας"
+  },
+  "settings.ai.sent_open": {
+    "message": "{count, plural, =0 {Δεν στάλθηκε τίποτα} one {Εμφάνιση # αιτήματος…} other {Εμφάνιση # αιτημάτων…}}"
+  },
+  "attachments.download": {
+    "message": "Λήψη"
+  },
+  "attachments.print": {
+    "message": "Εκτύπωση"
+  },
+  "ribbon.reading_pane.right": {
+    "message": "Εμφάνιση δεξιά"
+  },
+  "ribbon.reading_pane.bottom": {
+    "message": "Εμφάνιση κάτω"
+  },
+  "ribbon.reading_pane.off": {
+    "message": "Πλήρης οθόνη"
+  },
+  "ribbon.reading_pane.popout": {
+    "message": "Μόνο αναδυόμενο"
+  },
+  "ribbon.density.roomy": {
+    "message": "Ευρύχωρη"
+  },
+  "ribbon.density.cozy": {
+    "message": "Άνετη"
+  },
+  "ribbon.density.compact": {
+    "message": "Συμπαγής"
+  },
+  "ribbon.view_settings": {
+    "message": "Ρυθμίσεις προβολής"
+  },
+  "ribbon.conversations": {
+    "message": "Συνομιλίες"
+  },
+  "ribbon.message_preview": {
+    "message": "Προεπισκόπηση μηνύματος"
+  },
+  "ribbon.ribbon": {
+    "message": "Κορδέλα"
+  },
+  "ribbon.folder_pane": {
+    "message": "Παράθυρο φακέλων"
+  },
+  "ribbon.reading_pane": {
+    "message": "Παράθυρο ανάγνωσης"
+  },
+  "ribbon.density": {
+    "message": "Πυκνότητα"
+  },
+  "ribbon.settings": {
+    "message": "Ρυθμίσεις"
+  },
+  "ribbon.messages": {
+    "message": "Μηνύματα"
+  },
+  "ribbon.layout": {
+    "message": "Διάταξη"
+  },
+  "mail.column.from": {
+    "message": "Από"
+  },
+  "mail.column.subject": {
+    "message": "Θέμα"
+  },
+  "mail.column.received": {
+    "message": "Ελήφθη"
+  },
+  "reading.close": {
+    "message": "Κλείσιμο"
+  },
+  "reading.previous": {
+    "message": "Προηγούμενο μήνυμα"
+  },
+  "reading.next": {
+    "message": "Επόμενο μήνυμα"
+  },
+  "toolbar.block": {
+    "message": "Αποκλεισμός"
+  },
+  "toolbar.meeting": {
+    "message": "Σύσκεψη"
+  },
+  "toolbar.meeting.tip": {
+    "message": "Απάντηση με σύσκεψη: προσκαλούνται όλοι όσοι είναι σε αυτό το μήνυμα"
+  },
+  "toolbar.categorize": {
+    "message": "Κατηγοριοποίηση"
+  },
+  "toolbar.print": {
+    "message": "Εκτύπωση"
+  },
+  "ribbon.print": {
+    "message": "Εκτύπωση"
+  },
+  "calendar.span.days": {
+    "message": "{count} ημέρες"
+  },
+  "calendar.span.day_count": {
+    "message": "{count, plural, one {# ημέρα} other {# ημέρες}}"
+  },
+  "ribbon.time_scale": {
+    "message": "Κλίμακα χρόνου"
+  },
+  "ribbon.time_scale.minutes": {
+    "message": "{minutes} λεπτά"
+  },
+  "ribbon.calendar_settings": {
+    "message": "Ρυθμίσεις ημερολογίου"
+  },
+  "settings.time_scale": {
+    "message": "Κλίμακα χρόνου"
+  },
+  "settings.week_numbers": {
+    "message": "Εμφάνιση αριθμών εβδομάδων"
+  },
+  "contacts.favourites": {
+    "message": "Αγαπημένα"
+  },
+  "toolbar.email_contact": {
+    "message": "Email"
+  },
+  "toolbar.share_vcard": {
+    "message": "Κοινή χρήση ως vCard"
+  },
+  "toolbar.favourite": {
+    "message": "Αγαπημένη"
+  },
+  "ribbon.name_order": {
+    "message": "Εμφάνιση ονομάτων"
+  },
+  "ribbon.name_order.first": {
+    "message": "Πρώτα το όνομα"
+  },
+  "ribbon.name_order.last": {
+    "message": "Πρώτα το επώνυμο"
+  }
+}

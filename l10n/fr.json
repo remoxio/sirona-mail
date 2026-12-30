@@ -1,0 +1,3644 @@
+{
+  "about.close": {
+    "message": "Fermer"
+  },
+  "about.libraries": {
+    "message": "Bibliothèques"
+  },
+  "about.licence.lead": {
+    "message": "Logiciel libre sous la"
+  },
+  "about.made_with": {
+    "message": "Conçu avec"
+  },
+  "about.part.async_imap": {
+    "message": "Communique avec les serveurs IMAP."
+  },
+  "about.part.blitz": {
+    "message": "Affiche les messages HTML."
+  },
+  "about.part.calcard": {
+    "message": "Lit et écrit les calendriers et les fiches de contact."
+  },
+  "about.part.chrono": {
+    "message": "Dates et fuseaux horaires."
+  },
+  "about.part.gpui": {
+    "message": "Dessine les fenêtres."
+  },
+  "about.part.gpui_kit": {
+    "message": "Boutons, listes, menus et boîtes de dialogue."
+  },
+  "about.part.hickory": {
+    "message": "Trouve les serveurs de messagerie d’une adresse."
+  },
+  "about.part.keyring": {
+    "message": "Conserve les mots de passe dans le trousseau du système."
+  },
+  "about.part.lettre": {
+    "message": "Envoie les messages par SMTP."
+  },
+  "about.part.lucide": {
+    "message": "Les icônes."
+  },
+  "about.part.mail_parser": {
+    "message": "Lit et écrit les messages."
+  },
+  "about.part.reqwest": {
+    "message": "Communique avec Microsoft Graph, Gmail et les calendriers web."
+  },
+  "about.part.roxmltree": {
+    "message": "Lit les réponses CalDAV et CardDAV."
+  },
+  "about.part.rusqlite": {
+    "message": "Conserve le courrier pour la lecture hors connexion."
+  },
+  "about.part.rustcrypto": {
+    "message": "Verrouille le profil avec un mot de passe principal."
+  },
+  "about.part.rustls": {
+    "message": "Chiffre chaque connexion."
+  },
+  "about.part.serde": {
+    "message": "Lit et écrit les paramètres."
+  },
+  "about.part.simple_icons": {
+    "message": "Le logo Apple dans la liste des comptes."
+  },
+  "about.part.spellbook": {
+    "message": "Vérifie l’orthographe avec les dictionnaires Hunspell."
+  },
+  "about.part.tokio": {
+    "message": "Exécute les tâches réseau."
+  },
+  "about.part.vello": {
+    "message": "Dessine les messages HTML et met en page leur texte."
+  },
+  "about.part.zbus": {
+    "message": "Communique avec le bureau Linux."
+  },
+  "about.shipped": {
+    "message": "Inclus dans l’application"
+  },
+  "about.tagline": {
+    "message": "Courrier, calendrier et contacts de vos comptes, sur votre bureau."
+  },
+  "about.title": {
+    "message": "À propos de {name}"
+  },
+  "about.trademarks": {
+    "message": "Google et Gmail sont des marques de Google LLC. Microsoft et Outlook sont des marques du groupe de sociétés Microsoft. Apple et iCloud sont des marques d’Apple Inc., déposées aux États-Unis et dans d’autres pays. Yahoo, AOL et Fastmail sont des marques de leurs propriétaires respectifs. Leurs noms et logos indiquent seulement sur quel service se trouve un compte ; Sirona Mail n’est ni affilié à eux ni approuvé par eux."
+  },
+  "about.trademarks.title": {
+    "message": "Marques"
+  },
+  "about.version": {
+    "message": "Version {version}"
+  },
+  "account.add.title": {
+    "message": "Ajouter un compte"
+  },
+  "account.button.back": {
+    "message": "Précédent"
+  },
+  "account.button.cancel": {
+    "message": "Annuler"
+  },
+  "account.button.finish": {
+    "message": "Terminer"
+  },
+  "account.button.next": {
+    "message": "Suivant"
+  },
+  "account.button.save": {
+    "message": "Enregistrer"
+  },
+  "account.check.checking": {
+    "message": "Vérification des serveurs…"
+  },
+  "account.check.failed": {
+    "message": "{reason} Corrigez, ou enregistrez à nouveau pour le conserver tel quel."
+  },
+  "account.edit.title": {
+    "message": "Modifier le compte"
+  },
+  "account.field.address": {
+    "message": "Adresse e-mail"
+  },
+  "account.field.aliases": {
+    "message": "Autres adresses"
+  },
+  "account.field.aliases.placeholder": {
+    "message": "Autres adresses d’envoi, le cas échéant"
+  },
+  "account.field.apple": {
+    "message": "Compte Apple"
+  },
+  "account.field.apple.placeholder": {
+    "message": "L’adresse e-mail avec laquelle vous vous connectez à Apple"
+  },
+  "account.field.caldav.placeholder": {
+    "message": "Serveur CalDAV : https://…"
+  },
+  "account.field.carddav.placeholder": {
+    "message": "Serveur CardDAV : https://…"
+  },
+  "account.field.client_id": {
+    "message": "ID client"
+  },
+  "account.field.client_secret": {
+    "message": "Secret client"
+  },
+  "account.field.colour": {
+    "message": "Couleur"
+  },
+  "account.field.ews": {
+    "message": "Serveur Exchange"
+  },
+  "account.field.icon": {
+    "message": "Icône"
+  },
+  "account.field.imap": {
+    "message": "Serveur IMAP"
+  },
+  "account.field.incoming": {
+    "message": "Courrier via"
+  },
+  "account.field.jmap": {
+    "message": "Serveur JMAP"
+  },
+  "account.field.name": {
+    "message": "Nom du compte"
+  },
+  "account.field.name.placeholder": {
+    "message": "Le domaine de l’adresse"
+  },
+  "account.field.password": {
+    "message": "Mot de passe"
+  },
+  "account.field.password.new": {
+    "message": "Nouveau mot de passe"
+  },
+  "account.field.password.unchanged": {
+    "message": "Inchangée"
+  },
+  "account.field.pop3": {
+    "message": "Serveur POP3"
+  },
+  "account.field.sender": {
+    "message": "Votre nom"
+  },
+  "account.field.sender.placeholder": {
+    "message": "Votre nom"
+  },
+  "account.field.signature": {
+    "message": "Signature"
+  },
+  "account.field.smtp": {
+    "message": "Serveur SMTP"
+  },
+  "account.field.username": {
+    "message": "Nom d’utilisateur"
+  },
+  "account.field.username.placeholder": {
+    "message": "L’adresse e-mail"
+  },
+  "account.finish.note": {
+    "message": "« Terminer » ouvre le compte. Ses dossiers et messages les plus récents arrivent d’abord, puis ses calendriers et contacts."
+  },
+  "account.finish.note.google": {
+    "message": "« Terminer » ouvre le navigateur pour vous connecter à Google, puis le compte. Ses dossiers et messages les plus récents arrivent d’abord, puis ses calendriers et contacts."
+  },
+  "account.finish.note.microsoft": {
+    "message": "« Terminer » ouvre le navigateur pour vous connecter à Microsoft, puis le compte. Ses dossiers et messages les plus récents arrivent d’abord, puis ses calendriers et contacts."
+  },
+  "account.hint.apple": {
+    "message": "Pour les calendriers et les contacts, s’il diffère de l’adresse iCloud Mail."
+  },
+  "account.hint.ews": {
+    "message": "Son adresse, p. ex. mail.example.com ; /EWS/Exchange.asmx est ajouté. Exchange et grommunio fournissent aussi le calendrier et les contacts."
+  },
+  "account.hint.ews_username": {
+    "message": "Souvent DOMAIN\\name ou l’adresse complète ; vide signifie l’adresse."
+  },
+  "account.hint.google": {
+    "message": "Ceux de votre application Google, comme l’indique README › Connexion Google. La connexion se fait dans le navigateur."
+  },
+  "account.hint.jmap": {
+    "message": "Son adresse, p. ex. api.fastmail.com ; la session y est recherchée."
+  },
+  "account.hint.microsoft": {
+    "message": "Celui de votre application Microsoft Entra. La connexion se fait dans le navigateur."
+  },
+  "account.hint.pop3": {
+    "message": "Uniquement la boîte de réception, conservée sur le serveur ; l’état « lu » reste sur cet ordinateur."
+  },
+  "account.hint.token": {
+    "message": "Laissez vide quand le mot de passe est un jeton d’API."
+  },
+  "account.icon.address_first": {
+    "message": "Saisissez d’abord l’adresse ; le site web de son domaine fournit l’icône."
+  },
+  "account.icon.looking": {
+    "message": "Recherche de l’icône de {domain}…"
+  },
+  "account.icon.none": {
+    "message": "{domain} n’a pas d’icône utilisable par cette application."
+  },
+  "account.icon.not_picture": {
+    "message": "Ce fichier n’est pas une image lisible par cette application."
+  },
+  "account.icon.photo": {
+    "message": "Photo du compte"
+  },
+  "account.icon.photo.looking": {
+    "message": "Récupération de la photo du compte…"
+  },
+  "account.icon.photo.none": {
+    "message": "Aucune photo reçue. Un compte Google connecté avant cette version doit se reconnecter pour l’autoriser."
+  },
+  "account.icon.photo.tooltip": {
+    "message": "La photo du compte avec lequel vous vous connectez"
+  },
+  "account.icon.picture": {
+    "message": "Image…"
+  },
+  "account.icon.site": {
+    "message": "Icône du site"
+  },
+  "account.icon.site.tooltip": {
+    "message": "L’icône du site web du domaine de l’adresse"
+  },
+  "account.icon.use": {
+    "message": "Utiliser"
+  },
+  "account.lookup.exchange": {
+    "message": "{domain} utilise Exchange ({source}) : son adresse et votre nom de connexion sont renseignés."
+  },
+  "account.lookup.found": {
+    "message": "Trouvés dans {source}. Vérifiez-les, puis cliquez sur Suivant."
+  },
+  "account.lookup.google": {
+    "message": "La messagerie de {domain} est chez Google ({source}) : la connexion passe par Google."
+  },
+  "account.lookup.looking": {
+    "message": "Recherche des serveurs de {domain}…"
+  },
+  "account.lookup.microsoft": {
+    "message": "La messagerie de {domain} est chez Microsoft ({source}) : la connexion passe par Microsoft."
+  },
+  "account.lookup.none": {
+    "message": "Aucun paramètre trouvé pour {domain}. Saisissez ses serveurs."
+  },
+  "account.manager.about": {
+    "message": "Activez ou désactivez les modules de chaque compte. La barre d’onglets affiche les comptes dans cet ordre."
+  },
+  "account.manager.add": {
+    "message": "Ajouter un compte…"
+  },
+  "account.manager.add_shared": {
+    "message": "Ajouter une boîte aux lettres partagée…"
+  },
+  "account.manager.auto_reply": {
+    "message": "Réponses automatiques…"
+  },
+  "account.manager.close": {
+    "message": "Fermer"
+  },
+  "account.manager.column.account": {
+    "message": "Compte"
+  },
+  "account.manager.column.status": {
+    "message": "État"
+  },
+  "account.manager.edit": {
+    "message": "Modifier…"
+  },
+  "account.manager.move_down": {
+    "message": "Descendre"
+  },
+  "account.manager.move_up": {
+    "message": "Monter"
+  },
+  "account.manager.receive": {
+    "message": "Depuis un autre appareil…"
+  },
+  "account.manager.remove": {
+    "message": "Supprimer…"
+  },
+  "account.manager.rules": {
+    "message": "Règles…"
+  },
+  "account.manager.samples": {
+    "message": "Des comptes d’exemple sont affichés tant que vous n’ajoutez pas les vôtres."
+  },
+  "account.manager.share": {
+    "message": "Partager…"
+  },
+  "account.manager.title": {
+    "message": "Comptes"
+  },
+  "account.password.aol": {
+    "message": "Un mot de passe d’application : AOL, Account security › Generate app password."
+  },
+  "account.password.fastmail": {
+    "message": "Un mot de passe d’application : Fastmail, Settings › Privacy & Security › App passwords."
+  },
+  "account.password.icloud": {
+    "message": "Un mot de passe pour application : account.apple.com › Connexion et sécurité."
+  },
+  "account.password.yahoo": {
+    "message": "Un mot de passe d’application : Yahoo, Account security › Generate app password."
+  },
+  "account.problem.address": {
+    "message": "Saisissez l’adresse e-mail du compte."
+  },
+  "account.problem.aliases": {
+    "message": "Autres adresses : {reason}"
+  },
+  "account.problem.caldav": {
+    "message": "Saisissez l’adresse du serveur de calendrier, ou laissez Calendrier désactivé."
+  },
+  "account.problem.carddav": {
+    "message": "Saisissez l’adresse du serveur de contacts, ou laissez Contacts désactivé."
+  },
+  "account.problem.ews_server": {
+    "message": "Saisissez l’adresse du serveur Exchange."
+  },
+  "account.problem.google_app": {
+    "message": "La connexion Google nécessite l’ID client et le secret de votre application (README › Connexion Google)."
+  },
+  "account.problem.imap_server": {
+    "message": "Saisissez le serveur IMAP."
+  },
+  "account.problem.jmap_server": {
+    "message": "Saisissez l’adresse de session JMAP."
+  },
+  "account.problem.locked": {
+    "message": "Les identifiants enregistrés sont verrouillés. Déverrouillez-les d’abord dans Réglages › Profil."
+  },
+  "account.problem.microsoft_app": {
+    "message": "La connexion Microsoft nécessite l’ID client de votre application."
+  },
+  "account.problem.no_service": {
+    "message": "Activez au moins l’un d’entre eux."
+  },
+  "account.problem.password": {
+    "message": "Saisissez le mot de passe."
+  },
+  "account.problem.password_not_saved": {
+    "message": "Le mot de passe n’a pas pu être enregistré dans le profil."
+  },
+  "account.problem.pop3_server": {
+    "message": "Saisissez le serveur POP3."
+  },
+  "account.problem.port": {
+    "message": "{text} n’est pas un numéro de port."
+  },
+  "account.problem.sending_remove": {
+    "message": "Un message est en cours d’envoi. Supprimez le compte une fois qu’il est parti."
+  },
+  "account.problem.sending_save": {
+    "message": "Un message est en cours d’envoi. Enregistrez à nouveau une fois qu’il est parti."
+  },
+  "account.problem.window_closed": {
+    "message": "La fenêtre principale est fermée."
+  },
+  "account.provider.fastmail.about": {
+    "message": "Courrier, calendriers et contacts Fastmail"
+  },
+  "account.provider.google.about": {
+    "message": "Gmail ou Google Workspace"
+  },
+  "account.provider.icloud.about": {
+    "message": "iCloud Mail, Calendrier et Contacts"
+  },
+  "account.provider.microsoft.about": {
+    "message": "Outlook.com, Microsoft 365 (professionnel ou scolaire)"
+  },
+  "account.provider.other": {
+    "message": "Autre compte de messagerie"
+  },
+  "account.provider.other.about": {
+    "message": "Tout fournisseur ; ses serveurs sont recherchés"
+  },
+  "account.provider.yahoo.about": {
+    "message": "Yahoo Mail et Calendrier"
+  },
+  "account.remove.confirm": {
+    "message": "Supprimer"
+  },
+  "account.remove.text": {
+    "message": "{address} est retirée de Sirona Mail, avec ses identifiants enregistrés et le courrier, les calendriers et les contacts conservés sur cet ordinateur. Ils restent sur le serveur."
+  },
+  "account.remove.title": {
+    "message": "Supprimer {name} ?"
+  },
+  "account.service.calendar.about": {
+    "message": "Les événements de ses calendriers, dans le module Calendrier."
+  },
+  "account.service.contacts.about": {
+    "message": "Ses carnets d’adresses, dans le module Contacts."
+  },
+  "account.service.mail.about": {
+    "message": "Ses dossiers et messages, dans le module Courrier."
+  },
+  "account.service.no_server": {
+    "message": "Aucun serveur n’est défini. Ajoutez-en un avec Modifier…."
+  },
+  "account.service.not_offered": {
+    "message": "Ce fournisseur ne le propose pas aux autres applications."
+  },
+  "account.service.notes.about": {
+    "message": "Ses notes, dans le module Notes (Exchange et grommunio)."
+  },
+  "account.service.tasks.about": {
+    "message": "Ses listes de tâches, dans le module Tâches."
+  },
+  "account.service.unoffered": {
+    "message": "Le serveur ne le propose pas à ce compte, il a donc été désactivé. Modifiez et enregistrez le compte pour redemander."
+  },
+  "account.status.connected": {
+    "message": "Connecté"
+  },
+  "account.status.connecting": {
+    "message": "Connexion…"
+  },
+  "account.status.failed": {
+    "message": "Échec"
+  },
+  "account.status.not_opened": {
+    "message": "Pas encore ouvert"
+  },
+  "account.status.off": {
+    "message": "Désactivé"
+  },
+  "account.status.sign_in": {
+    "message": "Connexion requise"
+  },
+  "account.status.signing_in": {
+    "message": "Connexion en cours…"
+  },
+  "account.step.connect.about": {
+    "message": "Connectez-vous et indiquez où se trouve le courrier."
+  },
+  "account.step.connect.title": {
+    "message": "Se connecter"
+  },
+  "account.step.finish.about": {
+    "message": "Nommez le compte et choisissez son apparence."
+  },
+  "account.step.finish.title": {
+    "message": "Terminer"
+  },
+  "account.step.provider.about": {
+    "message": "Sélectionnez votre fournisseur de messagerie pour continuer."
+  },
+  "account.step.provider.title": {
+    "message": "Fournisseur"
+  },
+  "account.step.services.about": {
+    "message": "Choisissez ce que le compte apporte."
+  },
+  "account.step.services.title": {
+    "message": "Services"
+  },
+  "ai.asking": {
+    "message": "Interrogation de {model}…"
+  },
+  "ai.copy": {
+    "message": "Copier"
+  },
+  "ai.failed": {
+    "message": "Le serveur du modèle a répondu : {reason}"
+  },
+  "ai.held.encrypted": {
+    "message": "Les messages chiffrés ne sont jamais envoyés au modèle."
+  },
+  "ai.held.junk": {
+    "message": "Les messages du Courrier indésirable ne sont jamais envoyés au modèle."
+  },
+  "ai.held.secret": {
+    "message": "Les codes de connexion et les réinitialisations de mot de passe ne sont jamais envoyés au modèle."
+  },
+  "ai.not_allowed": {
+    "message": "http:// en clair n’est autorisé que pour un serveur sur cet ordinateur."
+  },
+  "ai.review.more": {
+    "message": "{count, plural, one {# caractère de plus, affiché dans Réglages › IA après l’envoi} other {# caractères de plus, affichés dans Réglages › IA après l’envoi}}"
+  },
+  "ai.review.send": {
+    "message": "Envoyer"
+  },
+  "ai.review.server": {
+    "message": "Serveur : {server}"
+  },
+  "ai.review.stop": {
+    "message": "Ne plus demander"
+  },
+  "ai.review.title": {
+    "message": "Envoyer ceci à {model} ?"
+  },
+  "ai.summary": {
+    "message": "Résumé"
+  },
+  "app.no_tabs": {
+    "message": "Aucun compte n’a de module activé. Activez-en dans Comptes, dans le menu de la roue dentée."
+  },
+  "app.password.placeholder": {
+    "message": "Mot de passe"
+  },
+  "app.quit": {
+    "message": "Quitter"
+  },
+  "app.samples.banner": {
+    "message": "Comptes d’exemple. Ajoutez les vôtres depuis la liste des comptes en haut de la barre latérale."
+  },
+  "app.samples.failed": {
+    "message": "Comptes d’exemple : {reason}"
+  },
+  "app.search.calendar": {
+    "message": "Rechercher dans le calendrier"
+  },
+  "app.search.contacts": {
+    "message": "Rechercher des contacts"
+  },
+  "app.search.mail": {
+    "message": "Rechercher des messages"
+  },
+  "app.search.notes": {
+    "message": "Rechercher des notes"
+  },
+  "app.search.tasks": {
+    "message": "Rechercher des tâches"
+  },
+  "app.signins_reset": {
+    "message": "Impossible d’ouvrir les identifiants enregistrés sur cet ordinateur. Reconnectez-vous à vos comptes. Définissez un mot de passe principal dans Réglages › Profil pour éviter cela à l’avenir."
+  },
+  "app.task.add.placeholder": {
+    "message": "Ajouter une tâche"
+  },
+  "app.unoffered.notes": {
+    "message": "{account} n’a aucune note accessible à Sirona Mail ; son module Notes est donc désactivé."
+  },
+  "app.unoffered.tasks": {
+    "message": "{account} n’a aucune tâche accessible à Sirona Mail ; son module Tâches est donc désactivé."
+  },
+  "app.update.available": {
+    "message": "{name} {version} est disponible."
+  },
+  "app.update.bad_checksum": {
+    "message": "Le téléchargement ne correspond pas à sa somme de contrôle ; il n’a pas été installé."
+  },
+  "app.update.failed": {
+    "message": "La mise à jour n’a pas été installée : {reason}"
+  },
+  "app.update.install": {
+    "message": "Installer"
+  },
+  "app.update.installed": {
+    "message": "La nouvelle version de {name} est en place. Redémarrez pour l’utiliser."
+  },
+  "app.update.installing": {
+    "message": "Téléchargement de la version {version}…"
+  },
+  "app.update.no_checksum": {
+    "message": "La version publiée n’indique pas de somme de contrôle pour le programme de cet ordinateur ; elle n’a pas été installée."
+  },
+  "app.update.no_file": {
+    "message": "Cette version n’a pas de programme pour cet ordinateur ; téléchargez-le depuis sa page."
+  },
+  "app.update.not_writable": {
+    "message": "Impossible d’écrire dans {folder} ; si le système a installé l’application, mettez-la à jour avec le gestionnaire de paquets du système."
+  },
+  "app.update.restart": {
+    "message": "Redémarrer"
+  },
+  "app.update.whats_new": {
+    "message": "Voir les nouveautés"
+  },
+  "app.view.calendar": {
+    "message": "Calendrier"
+  },
+  "app.view.contacts": {
+    "message": "Contacts"
+  },
+  "app.view.mail": {
+    "message": "Courrier"
+  },
+  "app.view.notes": {
+    "message": "Notes"
+  },
+  "app.view.tasks": {
+    "message": "Tâches"
+  },
+  "attachments.message_file": {
+    "message": "message"
+  },
+  "attachments.open_as": {
+    "message": "Ouvrir dans…"
+  },
+  "attachments.open_external": {
+    "message": "Ouvrir dans l’application par défaut"
+  },
+  "attachments.open_preview": {
+    "message": "Aperçu"
+  },
+  "attachments.open_tab": {
+    "message": "Ouvrir dans un nouvel onglet"
+  },
+  "attachments.preview.close": {
+    "message": "Fermer"
+  },
+  "attachments.preview.open": {
+    "message": "Ouvrir dans une autre application"
+  },
+  "attachments.save": {
+    "message": "Enregistrer…"
+  },
+  "attachments.save_all": {
+    "message": "Tout enregistrer…"
+  },
+  "attachments.save_dialog_failed": {
+    "message": "Impossible d’ouvrir la boîte d’enregistrement : {reason}"
+  },
+  "attachments.save_failed": {
+    "message": "Impossible d’enregistrer {file} : {reason}"
+  },
+  "attachments.save_here": {
+    "message": "Enregistrer ici"
+  },
+  "attachments.source_file": {
+    "message": "source du message"
+  },
+  "attachments.winmail_unreadable": {
+    "message": "Impossible de lire ce winmail.dat."
+  },
+  "auto_reply.cancel": {
+    "message": "Annuler"
+  },
+  "auto_reply.contacts_only": {
+    "message": "Répondre uniquement aux personnes de mes contacts"
+  },
+  "auto_reply.exchange.address": {
+    "message": "Les réponses automatiques nécessitent que l’identifiant de connexion du compte soit son adresse e-mail."
+  },
+  "auto_reply.first_day": {
+    "message": "Premier jour"
+  },
+  "auto_reply.first_day.none": {
+    "message": "Dès maintenant"
+  },
+  "auto_reply.last_before_first": {
+    "message": "Le dernier jour précède le premier."
+  },
+  "auto_reply.last_day": {
+    "message": "Dernier jour"
+  },
+  "auto_reply.last_day.none": {
+    "message": "Jusqu’à désactivation"
+  },
+  "auto_reply.main_closed": {
+    "message": "La fenêtre principale est fermée."
+  },
+  "auto_reply.message": {
+    "message": "Message"
+  },
+  "auto_reply.no_text": {
+    "message": "Rédigez la réponse à envoyer."
+  },
+  "auto_reply.on": {
+    "message": "Envoyer des réponses automatiques"
+  },
+  "auto_reply.read_failed": {
+    "message": "Impossible de lire les paramètres : {reason}"
+  },
+  "auto_reply.reading": {
+    "message": "Lecture des paramètres…"
+  },
+  "auto_reply.save": {
+    "message": "Enregistrer"
+  },
+  "auto_reply.save_failed": {
+    "message": "Non enregistré : {reason}"
+  },
+  "auto_reply.saving": {
+    "message": "Enregistrement…"
+  },
+  "auto_reply.subject": {
+    "message": "Objet"
+  },
+  "auto_reply.title": {
+    "message": "Réponses automatiques"
+  },
+  "calendar.agenda.empty": {
+    "message": "Rien de prévu"
+  },
+  "calendar.agenda.today": {
+    "message": "Aujourd’hui, {day}"
+  },
+  "calendar.all_day": {
+    "message": "Toute la journée"
+  },
+  "calendar.birthday": {
+    "message": "Anniversaire de {name}"
+  },
+  "calendar.birthday.age": {
+    "message": "Anniversaire de {name} ({age})"
+  },
+  "calendar.birthdays": {
+    "message": "Anniversaires"
+  },
+  "calendar.card.accepted": {
+    "message": "Accepté"
+  },
+  "calendar.card.declined": {
+    "message": "Refusé"
+  },
+  "calendar.card.delete": {
+    "message": "Supprimer"
+  },
+  "calendar.card.edit": {
+    "message": "Modifier"
+  },
+  "calendar.card.join": {
+    "message": "Rejoindre"
+  },
+  "calendar.card.more_people": {
+    "message": "{count, plural, one {et # autre} other {et # autres}}"
+  },
+  "calendar.card.no_reply": {
+    "message": "Sans réponse"
+  },
+  "calendar.card.organizer": {
+    "message": "Organisateur"
+  },
+  "calendar.card.tentative": {
+    "message": "Provisoire"
+  },
+  "calendar.changed_elsewhere": {
+    "message": "il a été modifié ou supprimé ailleurs entre-temps. Le calendrier l’affiche maintenant tel qu’il est."
+  },
+  "calendar.country.australia": {
+    "message": "Australie"
+  },
+  "calendar.country.austria": {
+    "message": "Autriche"
+  },
+  "calendar.country.brazil": {
+    "message": "Brésil"
+  },
+  "calendar.country.bulgaria": {
+    "message": "Bulgarie"
+  },
+  "calendar.country.canada": {
+    "message": "Canada"
+  },
+  "calendar.country.china": {
+    "message": "Chine"
+  },
+  "calendar.country.croatia": {
+    "message": "Croatie"
+  },
+  "calendar.country.czechia": {
+    "message": "Tchéquie"
+  },
+  "calendar.country.denmark": {
+    "message": "Danemark"
+  },
+  "calendar.country.finland": {
+    "message": "Finlande"
+  },
+  "calendar.country.france": {
+    "message": "France"
+  },
+  "calendar.country.germany": {
+    "message": "Allemagne"
+  },
+  "calendar.country.greece": {
+    "message": "Grèce"
+  },
+  "calendar.country.hungary": {
+    "message": "Hongrie"
+  },
+  "calendar.country.india": {
+    "message": "Inde"
+  },
+  "calendar.country.ireland": {
+    "message": "Irlande"
+  },
+  "calendar.country.italy": {
+    "message": "Italie"
+  },
+  "calendar.country.japan": {
+    "message": "Japon"
+  },
+  "calendar.country.latvia": {
+    "message": "Lettonie"
+  },
+  "calendar.country.lithuania": {
+    "message": "Lituanie"
+  },
+  "calendar.country.mexico": {
+    "message": "Mexique"
+  },
+  "calendar.country.netherlands": {
+    "message": "Pays-Bas"
+  },
+  "calendar.country.new_zealand": {
+    "message": "Nouvelle-Zélande"
+  },
+  "calendar.country.norway": {
+    "message": "Norvège"
+  },
+  "calendar.country.poland": {
+    "message": "Pologne"
+  },
+  "calendar.country.portugal": {
+    "message": "Portugal"
+  },
+  "calendar.country.romania": {
+    "message": "Roumanie"
+  },
+  "calendar.country.russia": {
+    "message": "Russie"
+  },
+  "calendar.country.slovakia": {
+    "message": "Slovaquie"
+  },
+  "calendar.country.slovenia": {
+    "message": "Slovénie"
+  },
+  "calendar.country.spain": {
+    "message": "Espagne"
+  },
+  "calendar.country.sweden": {
+    "message": "Suède"
+  },
+  "calendar.country.switzerland": {
+    "message": "Suisse"
+  },
+  "calendar.country.turkey": {
+    "message": "Turquie"
+  },
+  "calendar.country.ukraine": {
+    "message": "Ukraine"
+  },
+  "calendar.country.united_kingdom": {
+    "message": "Royaume-Uni"
+  },
+  "calendar.country.united_states": {
+    "message": "États-Unis"
+  },
+  "calendar.date.agenda": {
+    "message": "%A %-d %B"
+  },
+  "calendar.date.month": {
+    "message": "%B"
+  },
+  "calendar.date.short": {
+    "message": "%a %-d %b"
+  },
+  "calendar.date.short_time": {
+    "message": "%a %-d %b, %H:%M"
+  },
+  "calendar.date.short_year": {
+    "message": "%a %-d %b %Y"
+  },
+  "calendar.date.weekday": {
+    "message": "%a"
+  },
+  "calendar.delete.button": {
+    "message": "Supprimer"
+  },
+  "calendar.delete.text": {
+    "message": "Le calendrier et tous ses événements sont supprimés sur le serveur."
+  },
+  "calendar.delete.title": {
+    "message": "Supprimer {name} ?"
+  },
+  "calendar.dialog.cancel": {
+    "message": "Annuler"
+  },
+  "calendar.dialog.checking": {
+    "message": "Vérification du lien…"
+  },
+  "calendar.dialog.colour": {
+    "message": "Couleur"
+  },
+  "calendar.dialog.country": {
+    "message": "Pays"
+  },
+  "calendar.dialog.edit": {
+    "message": "Modifier le calendrier"
+  },
+  "calendar.dialog.holidays": {
+    "message": "Ajouter des jours fériés"
+  },
+  "calendar.dialog.link": {
+    "message": "Lien"
+  },
+  "calendar.dialog.link_placeholder": {
+    "message": "https://… ou webcal://…"
+  },
+  "calendar.dialog.name": {
+    "message": "Nom"
+  },
+  "calendar.dialog.name_or_own": {
+    "message": "Nom (celui du calendrier si vide)"
+  },
+  "calendar.dialog.new": {
+    "message": "Nouveau calendrier"
+  },
+  "calendar.dialog.no_link": {
+    "message": "Collez le lien du calendrier."
+  },
+  "calendar.dialog.no_name": {
+    "message": "Donnez-lui un nom."
+  },
+  "calendar.dialog.not_a_calendar": {
+    "message": "Le lien n’a pas fourni de calendrier : {reason}"
+  },
+  "calendar.dialog.save": {
+    "message": "Enregistrer"
+  },
+  "calendar.dialog.subscribe": {
+    "message": "S’abonner à un calendrier"
+  },
+  "calendar.dialog.subscribe_button": {
+    "message": "S’abonner"
+  },
+  "calendar.holidays.name": {
+    "message": "Jours fériés : {country}"
+  },
+  "calendar.import.button": {
+    "message": "Importer"
+  },
+  "calendar.list.add": {
+    "message": "Ajouter un calendrier"
+  },
+  "calendar.list.delete": {
+    "message": "Supprimer…"
+  },
+  "calendar.list.edit": {
+    "message": "Modifier…"
+  },
+  "calendar.list.empty": {
+    "message": "Aucun calendrier pour ce compte."
+  },
+  "calendar.list.export": {
+    "message": "Exporter…"
+  },
+  "calendar.list.heading": {
+    "message": "MES CALENDRIERS"
+  },
+  "calendar.list.holidays": {
+    "message": "Ajouter des jours fériés…"
+  },
+  "calendar.list.import": {
+    "message": "Importer des événements…"
+  },
+  "calendar.list.new": {
+    "message": "Nouveau calendrier…"
+  },
+  "calendar.list.subscribe": {
+    "message": "S’abonner à un calendrier…"
+  },
+  "calendar.list.unsubscribe": {
+    "message": "Se désabonner…"
+  },
+  "calendar.loading": {
+    "message": "Chargement…"
+  },
+  "calendar.mini.weekdays": {
+    "message": "Lu Ma Me Je Ve Sa Di"
+  },
+  "calendar.month.more": {
+    "message": "{count} de plus"
+  },
+  "calendar.search.none": {
+    "message": "Aucun événement correspondant"
+  },
+  "calendar.span.agenda": {
+    "message": "Planning"
+  },
+  "calendar.span.day": {
+    "message": "Jour"
+  },
+  "calendar.span.month": {
+    "message": "Mois"
+  },
+  "calendar.span.week": {
+    "message": "Semaine"
+  },
+  "calendar.span.work_week": {
+    "message": "Semaine de travail"
+  },
+  "calendar.span.year": {
+    "message": "Année"
+  },
+  "calendar.subscribe.sample_account": {
+    "message": "Les comptes d’exemple ne conservent pas d’abonnements. Ajoutez d’abord votre propre compte."
+  },
+  "calendar.subscribed": {
+    "message": "Abonnement"
+  },
+  "calendar.unsubscribe.button": {
+    "message": "Se désabonner"
+  },
+  "calendar.unsubscribe.text": {
+    "message": "Ses événements quittent le calendrier de ce compte. Rien ne change à la source."
+  },
+  "calendar.unsubscribe.title": {
+    "message": "Se désabonner de {name} ?"
+  },
+  "calendar.week_number": {
+    "message": "S{week}"
+  },
+  "calendar.when.all_day": {
+    "message": "{day} · Toute la journée"
+  },
+  "calendar.when.all_days": {
+    "message": "{first} – {last} · Toute la journée"
+  },
+  "calendar.when.range": {
+    "message": "{from} – {to}"
+  },
+  "calendar.when.times": {
+    "message": "{day} · {from} – {to}"
+  },
+  "command.ahead": {
+    "message": "Suivant"
+  },
+  "command.back": {
+    "message": "Précédent"
+  },
+  "command.close_tab": {
+    "message": "Fermer l’onglet"
+  },
+  "command.collapse_ribbon": {
+    "message": "Réduire le ruban"
+  },
+  "command.delete_folder": {
+    "message": "Supprimer le dossier…"
+  },
+  "command.empty_folder": {
+    "message": "Vider le dossier…"
+  },
+  "command.find": {
+    "message": "Rechercher"
+  },
+  "command.import_mail": {
+    "message": "Importer des messages…"
+  },
+  "command.mark_all_read": {
+    "message": "Tout marquer comme lu"
+  },
+  "command.new_contact": {
+    "message": "Nouveau contact"
+  },
+  "command.new_event": {
+    "message": "Nouvel événement"
+  },
+  "command.new_folder": {
+    "message": "Nouveau dossier…"
+  },
+  "command.new_mail": {
+    "message": "Nouveau message"
+  },
+  "command.new_note": {
+    "message": "Nouvelle note"
+  },
+  "command.new_task": {
+    "message": "Nouvelle tâche"
+  },
+  "command.next_mail": {
+    "message": "Message suivant"
+  },
+  "command.next_tab": {
+    "message": "Onglet suivant"
+  },
+  "command.previous_mail": {
+    "message": "Message précédent"
+  },
+  "command.previous_tab": {
+    "message": "Onglet précédent"
+  },
+  "command.quit": {
+    "message": "Quitter"
+  },
+  "command.rename_folder": {
+    "message": "Renommer le dossier…"
+  },
+  "command.select_all": {
+    "message": "Sélectionner tous les messages"
+  },
+  "command.send_receive": {
+    "message": "Envoyer/recevoir"
+  },
+  "command.settings": {
+    "message": "Réglages…"
+  },
+  "command.side_pane": {
+    "message": "Volet latéral"
+  },
+  "command.summarize": {
+    "message": "Résumer"
+  },
+  "command.translate": {
+    "message": "Traduire"
+  },
+  "command.zoom_reset": {
+    "message": "Taille réelle"
+  },
+  "composer.account_gone": {
+    "message": "{address} a été retirée des comptes et ne peut donc pas envoyer."
+  },
+  "composer.ai": {
+    "message": "IA"
+  },
+  "composer.ai.ask": {
+    "message": "Demander"
+  },
+  "composer.ai.asking": {
+    "message": "Interrogation…"
+  },
+  "composer.ai.discard": {
+    "message": "Abandonner"
+  },
+  "composer.ai.keep": {
+    "message": "Insérer"
+  },
+  "composer.ai.placeholder": {
+    "message": "Que doit-il dire ? Avec du texte sélectionné : comment le modifier"
+  },
+  "composer.ai.tooltip": {
+    "message": "Rédiger à partir de notes, ou réécrire le texte sélectionné"
+  },
+  "composer.attach": {
+    "message": "Joindre un fichier"
+  },
+  "composer.attach.chooser_failed": {
+    "message": "Impossible d’ouvrir le sélecteur de fichiers : {reason}"
+  },
+  "composer.attach.failed": {
+    "message": "Impossible de joindre « {name} » : {reason}"
+  },
+  "composer.attach.folder": {
+    "message": "« {name} » est un dossier ; seuls des fichiers peuvent être joints."
+  },
+  "composer.attach.prompt": {
+    "message": "Joindre"
+  },
+  "composer.attachment.remove": {
+    "message": "Supprimer"
+  },
+  "composer.bad_address": {
+    "message": "{field} : « {wrong} » n’est pas une adresse e-mail."
+  },
+  "composer.cannot_save": {
+    "message": "Impossible d’enregistrer le brouillon, car son compte ou la fenêtre principale n’existe plus. Copiez le texte, ou abandonnez."
+  },
+  "composer.check.no_subject": {
+    "message": "Il n’a pas d’objet."
+  },
+  "composer.check.promised_file": {
+    "message": "Il mentionne « {word} », mais rien n’est joint."
+  },
+  "composer.check.send_anyway": {
+    "message": "Envoyer quand même ?"
+  },
+  "composer.check.send_untitled": {
+    "message": "Envoyer sans objet ?"
+  },
+  "composer.discard": {
+    "message": "Abandonner"
+  },
+  "composer.discard.text": {
+    "message": "Il n’est pas envoyé et son brouillon est supprimé."
+  },
+  "composer.discard.title": {
+    "message": "Abandonner ce message ?"
+  },
+  "composer.draft_failed": {
+    "message": "Le brouillon n’a pas été enregistré : {reason}"
+  },
+  "composer.field.bcc": {
+    "message": "Cci"
+  },
+  "composer.field.cc": {
+    "message": "Cc"
+  },
+  "composer.field.from": {
+    "message": "De"
+  },
+  "composer.field.subject": {
+    "message": "Objet"
+  },
+  "composer.field.to": {
+    "message": "À"
+  },
+  "composer.format.bold": {
+    "message": "Gras"
+  },
+  "composer.format.bullets": {
+    "message": "Liste à puces"
+  },
+  "composer.format.clear": {
+    "message": "Effacer la mise en forme"
+  },
+  "composer.format.color": {
+    "message": "Couleur du texte"
+  },
+  "composer.format.color.none": {
+    "message": "Aucune"
+  },
+  "composer.format.highlight": {
+    "message": "Surlignage"
+  },
+  "composer.format.italic": {
+    "message": "Italique"
+  },
+  "composer.format.link": {
+    "message": "Lien"
+  },
+  "composer.format.link.address": {
+    "message": "Lien vers"
+  },
+  "composer.format.link.apply": {
+    "message": "Appliquer"
+  },
+  "composer.format.link.remove": {
+    "message": "Supprimer le lien"
+  },
+  "composer.format.numbers": {
+    "message": "Liste numérotée"
+  },
+  "composer.format.picture": {
+    "message": "Insérer une image"
+  },
+  "composer.format.font": {
+    "message": "Police"
+  },
+  "composer.format.font.reader": {
+    "message": "Police par défaut"
+  },
+  "composer.format.size": {
+    "message": "Taille de police"
+  },
+  "composer.format.size.reader": {
+    "message": "Par défaut"
+  },
+  "composer.format.pasted": {
+    "message": "Image collée"
+  },
+  "composer.format.picture.not_image": {
+    "message": "{name} n’est pas une image ; joignez-le plutôt."
+  },
+  "composer.format.strike": {
+    "message": "Barré"
+  },
+  "composer.format.underline": {
+    "message": "Souligné"
+  },
+  "composer.later": {
+    "message": "Envoyer plus tard"
+  },
+  "composer.later.pick": {
+    "message": "Choisir une date et une heure…"
+  },
+  "composer.later.title": {
+    "message": "Envoyer le"
+  },
+  "composer.main_closed": {
+    "message": "La fenêtre principale est fermée ; le message ne peut pas être envoyé."
+  },
+  "composer.message_not_sent": {
+    "message": "Un message n’a pas été envoyé : {reason}"
+  },
+  "composer.new": {
+    "message": "Nouveau message"
+  },
+  "composer.no_recipient": {
+    "message": "Ajoutez au moins un destinataire."
+  },
+  "composer.no_sender": {
+    "message": "Aucun compte n’envoie de courrier. Activez Courrier pour l’un d’eux dans Comptes."
+  },
+  "composer.not_sent": {
+    "message": "Non envoyé : {reason}"
+  },
+  "composer.open_failed": {
+    "message": "Impossible d’ouvrir la fenêtre du nouveau message : {reason}"
+  },
+  "composer.receipt": {
+    "message": "Accusé de lecture"
+  },
+  "composer.receipt.tooltip": {
+    "message": "Demander à être informé de la lecture ; de nombreuses applications l’ignorent"
+  },
+  "composer.send": {
+    "message": "Envoyer"
+  },
+  "composer.sending": {
+    "message": "Envoi…"
+  },
+  "composer.suggestion.group": {
+    "message": "groupe · {count, plural, one {# personne} other {# personnes}}"
+  },
+  "composer.templates": {
+    "message": "Modèles"
+  },
+  "composer.templates.save": {
+    "message": "Enregistrer comme modèle"
+  },
+  "composer.templates.saved": {
+    "message": "Enregistré comme modèle « {name} »."
+  },
+  "contacts.all": {
+    "message": "Contacts"
+  },
+  "contacts.bad_address": {
+    "message": "« {address} » n’est pas une adresse."
+  },
+  "contacts.book.default": {
+    "message": "Mes contacts"
+  },
+  "contacts.cancel": {
+    "message": "Annuler"
+  },
+  "contacts.card.birthday": {
+    "message": "Anniversaire"
+  },
+  "contacts.card.email": {
+    "message": "E-MAIL"
+  },
+  "contacts.card.people": {
+    "message": "PERSONNES"
+  },
+  "contacts.card.phone": {
+    "message": "TÉLÉPHONE"
+  },
+  "contacts.delete": {
+    "message": "Supprimer"
+  },
+  "contacts.delete.button": {
+    "message": "Supprimer"
+  },
+  "contacts.delete.text": {
+    "message": "Le contact est supprimé du carnet d’adresses du compte."
+  },
+  "contacts.delete.title": {
+    "message": "Supprimer {name} ?"
+  },
+  "contacts.directory": {
+    "message": "Annuaire"
+  },
+  "contacts.edit": {
+    "message": "Modifier"
+  },
+  "contacts.edit.title": {
+    "message": "Modifier le contact"
+  },
+  "contacts.exchange.too_many": {
+    "message": "Exchange conserve trois adresses et trois numéros de téléphone par contact."
+  },
+  "contacts.export.file": {
+    "message": "contacts"
+  },
+  "contacts.field.email": {
+    "message": "E-mail"
+  },
+  "contacts.field.name": {
+    "message": "Nom"
+  },
+  "contacts.field.one_per_line": {
+    "message": "un par ligne"
+  },
+  "contacts.field.organization": {
+    "message": "Organisation"
+  },
+  "contacts.field.phone": {
+    "message": "Téléphone"
+  },
+  "contacts.field.photo": {
+    "message": "Image"
+  },
+  "contacts.group.edit.title": {
+    "message": "Modifier le groupe"
+  },
+  "contacts.group.empty": {
+    "message": "Ajoutez au moins une personne au groupe."
+  },
+  "contacts.group.members": {
+    "message": "Personnes"
+  },
+  "contacts.group.members_hint": {
+    "message": "Un par ligne : Nom <adresse>"
+  },
+  "contacts.group.new.title": {
+    "message": "Nouveau groupe"
+  },
+  "contacts.group.no_card": {
+    "message": "Apple n’accepte dans un groupe que les personnes ayant une fiche de contact ; ajoutez-en d’abord une pour : {addresses}"
+  },
+  "contacts.group.people": {
+    "message": "{count, plural, one {# personne} other {# personnes}}"
+  },
+  "contacts.group.unsupported": {
+    "message": "Ce compte ne permet ni de créer ni de modifier des groupes."
+  },
+  "contacts.import.button": {
+    "message": "Importer"
+  },
+  "contacts.loading": {
+    "message": "Chargement…"
+  },
+  "contacts.missing_name": {
+    "message": "Saisissez un nom ou une adresse."
+  },
+  "contacts.new.title": {
+    "message": "Nouveau contact"
+  },
+  "contacts.none": {
+    "message": "Aucun contact"
+  },
+  "contacts.none_match": {
+    "message": "Aucun contact correspondant"
+  },
+  "contacts.photo.choose": {
+    "message": "Choisir une image…"
+  },
+  "contacts.photo.not_picture": {
+    "message": "Ce fichier n’est pas une image lisible par cette application."
+  },
+  "contacts.photo.remove": {
+    "message": "Supprimer"
+  },
+  "contacts.save": {
+    "message": "Enregistrer"
+  },
+  "contacts.select": {
+    "message": "Sélectionnez un contact"
+  },
+  "contacts.window_closed": {
+    "message": "La fenêtre principale est fermée."
+  },
+  "contacts.write_to_all": {
+    "message": "Écrire à tous"
+  },
+  "dates.full": {
+    "message": "%A %-d %B %Y"
+  },
+  "dates.month_year": {
+    "message": "%B %Y"
+  },
+  "dates.range": {
+    "message": "{first} – {last}"
+  },
+  "dates.range.date": {
+    "message": "%-d %B %Y"
+  },
+  "dates.range.day_year": {
+    "message": "%-d %B %Y"
+  },
+  "dates.range.month_day": {
+    "message": "%-d %B"
+  },
+  "dates.range.month_day_year": {
+    "message": "%-d %B %Y"
+  },
+  "dates.weekday_time": {
+    "message": "%a %H:%M"
+  },
+  "event.add_meeting_link": {
+    "message": "Ajouter un lien de réunion"
+  },
+  "event.availability.asking": {
+    "message": "Interrogation…"
+  },
+  "event.availability.day_after": {
+    "message": "Jour suivant"
+  },
+  "event.availability.day_before": {
+    "message": "Jour précédent"
+  },
+  "event.availability.free_at": {
+    "message": "Libre pour tous à"
+  },
+  "event.availability.no_free_time": {
+    "message": "Aucun créneau entre 7:00 et 21:00 n’est libre pour tous."
+  },
+  "event.availability.unknown": {
+    "message": "inconnu"
+  },
+  "event.calendars_loading": {
+    "message": "Les calendriers sont encore en cours de chargement."
+  },
+  "event.cancel": {
+    "message": "Annuler"
+  },
+  "event.check_availability": {
+    "message": "Vérifier la disponibilité"
+  },
+  "event.delete.button": {
+    "message": "Supprimer"
+  },
+  "event.delete.text": {
+    "message": "Il est supprimé du calendrier sur le serveur."
+  },
+  "event.delete.title": {
+    "message": "Supprimer {title} ?"
+  },
+  "event.delete.title_untitled": {
+    "message": "Supprimer cet événement ?"
+  },
+  "event.dialog.edit": {
+    "message": "Modifier l’événement"
+  },
+  "event.dialog.edit_all": {
+    "message": "Modifier tous les événements"
+  },
+  "event.dialog.edit_one": {
+    "message": "Modifier cet événement"
+  },
+  "event.dialog.new": {
+    "message": "Nouvel événement"
+  },
+  "event.end_before_start": {
+    "message": "La fin précède le début."
+  },
+  "event.field.all_day": {
+    "message": "Journée entière"
+  },
+  "event.field.calendar": {
+    "message": "Calendrier"
+  },
+  "event.field.end": {
+    "message": "Fin"
+  },
+  "event.field.every": {
+    "message": "Intervalle"
+  },
+  "event.field.invite": {
+    "message": "Inviter"
+  },
+  "event.field.notes": {
+    "message": "Notes"
+  },
+  "event.field.place": {
+    "message": "Lieu"
+  },
+  "event.field.private": {
+    "message": "Privé"
+  },
+  "event.field.reminder": {
+    "message": "Rappel"
+  },
+  "event.field.repeat": {
+    "message": "Répétition"
+  },
+  "event.field.show_as": {
+    "message": "Afficher comme"
+  },
+  "event.field.start": {
+    "message": "Début"
+  },
+  "event.field.title": {
+    "message": "Titre"
+  },
+  "event.field.until": {
+    "message": "Jusqu’au"
+  },
+  "event.field.zone": {
+    "message": "Fuseau horaire"
+  },
+  "event.invite.bad_addresses": {
+    "message": "Certaines des adresses à inviter sont incorrectes."
+  },
+  "event.invite.none_yet": {
+    "message": "Indiquez d’abord qui inviter."
+  },
+  "event.invite.placeholder": {
+    "message": "Adresses à inviter, le cas échéant"
+  },
+  "event.main_window_closed": {
+    "message": "La fenêtre principale est fermée."
+  },
+  "event.no_days": {
+    "message": "Choisissez les jours."
+  },
+  "event.no_title": {
+    "message": "(Sans titre)"
+  },
+  "event.no_writable_calendar": {
+    "message": "Ce compte n’a aucun calendrier où ajouter des événements."
+  },
+  "event.reminder.at_start": {
+    "message": "Au début"
+  },
+  "event.reminder.days": {
+    "message": "{count, plural, one {# jour avant} other {# jours avant}}"
+  },
+  "event.reminder.hours": {
+    "message": "{count, plural, one {# heure avant} other {# heures avant}}"
+  },
+  "event.reminder.minutes": {
+    "message": "{count, plural, one {# minute avant} other {# minutes avant}}"
+  },
+  "event.reminder.none": {
+    "message": "Aucune"
+  },
+  "event.reminder.weeks": {
+    "message": "{count, plural, one {# semaine avant} other {# semaines avant}}"
+  },
+  "event.repeat.as_it_is": {
+    "message": "Tel quel"
+  },
+  "event.repeat.bad_every": {
+    "message": "Répétez tous les 1 à 99."
+  },
+  "event.repeat.daily": {
+    "message": "Tous les jours"
+  },
+  "event.repeat.every_n": {
+    "message": "Intervalle : {count} {unit}"
+  },
+  "event.repeat.monthly": {
+    "message": "Tous les mois"
+  },
+  "event.repeat.never": {
+    "message": "Jamais"
+  },
+  "event.repeat.no_end": {
+    "message": "Sans fin"
+  },
+  "event.repeat.repeats": {
+    "message": "Se répète"
+  },
+  "event.repeat.unit.days": {
+    "message": "jours"
+  },
+  "event.repeat.unit.months": {
+    "message": "mois"
+  },
+  "event.repeat.unit.weeks": {
+    "message": "semaines"
+  },
+  "event.repeat.unit.years": {
+    "message": "ans"
+  },
+  "event.repeat.until": {
+    "message": "jusqu’au {day}"
+  },
+  "event.repeat.until_before_start": {
+    "message": "La répétition se termine avant le début de l’événement."
+  },
+  "event.repeat.weekdays": {
+    "message": "Tous les jours ouvrables"
+  },
+  "event.repeat.weekly": {
+    "message": "Toutes les semaines"
+  },
+  "event.repeat.yearly": {
+    "message": "Tous les ans"
+  },
+  "event.save": {
+    "message": "Enregistrer"
+  },
+  "event.series.all": {
+    "message": "Tous les événements"
+  },
+  "event.series.cancel": {
+    "message": "Annuler"
+  },
+  "event.series.delete.text": {
+    "message": "Supprimer seulement cet événement, ou tous les événements de la série ?"
+  },
+  "event.series.delete.title": {
+    "message": "Supprimer un événement périodique"
+  },
+  "event.series.edit.text": {
+    "message": "Modifier seulement cet événement, ou tous les événements de la série ?"
+  },
+  "event.series.edit.title": {
+    "message": "Modifier un événement périodique"
+  },
+  "event.series.move.text": {
+    "message": "Déplacer seulement cet événement, ou tous les événements de la série ?"
+  },
+  "event.series.move.title": {
+    "message": "Déplacer un événement périodique"
+  },
+  "event.series.this": {
+    "message": "Cet événement"
+  },
+  "event.show_as.away": {
+    "message": "Absent(e)"
+  },
+  "event.show_as.busy": {
+    "message": "Occupé(e)"
+  },
+  "event.show_as.free": {
+    "message": "Disponible"
+  },
+  "event.show_as.tentative": {
+    "message": "Provisoire"
+  },
+  "folder.cancel": {
+    "message": "Annuler"
+  },
+  "folder.connecting": {
+    "message": "Connexion…"
+  },
+  "folder.delete.button": {
+    "message": "Supprimer"
+  },
+  "folder.delete.label.text": {
+    "message": "Ses messages restent dans Tous les messages."
+  },
+  "folder.delete.label.title": {
+    "message": "Supprimer le libellé {label} ?"
+  },
+  "folder.delete.text": {
+    "message": "Le dossier, les dossiers qu’il contient et tous leurs messages sont supprimés sur le serveur."
+  },
+  "folder.delete.title": {
+    "message": "Supprimer définitivement {folder} ?"
+  },
+  "folder.delete.to_trash.text": {
+    "message": "Le dossier et son contenu vont dans {trash}, d’où ils peuvent être récupérés."
+  },
+  "folder.delete.to_trash.title": {
+    "message": "Déplacer {folder} vers {trash} ?"
+  },
+  "folder.empty.button": {
+    "message": "Vider"
+  },
+  "folder.empty.text": {
+    "message": "Tous les messages qu’il contient sont supprimés définitivement."
+  },
+  "folder.empty.title": {
+    "message": "Vider {folder} ?"
+  },
+  "folder.failed.create": {
+    "message": "Le dossier n’a pas été créé : {reason}"
+  },
+  "folder.failed.delete": {
+    "message": "Le dossier n’a pas été supprimé : {reason}"
+  },
+  "folder.failed.empty": {
+    "message": "Le dossier n’a pas été vidé : {reason}"
+  },
+  "folder.failed.move": {
+    "message": "Le dossier n’a pas été déplacé : {reason}"
+  },
+  "folder.failed.rename": {
+    "message": "Le dossier n’a pas été renommé : {reason}"
+  },
+  "folder.heading": {
+    "message": "DOSSIERS"
+  },
+  "folder.import.button": {
+    "message": "Importer"
+  },
+  "folder.import.done": {
+    "message": "{count, plural, one {# message importé.} other {# messages importés.}}"
+  },
+  "folder.import.failed": {
+    "message": "Le courrier n’a pas été importé : {reason}"
+  },
+  "folder.loading": {
+    "message": "Chargement…"
+  },
+  "folder.menu.delete": {
+    "message": "Supprimer le dossier"
+  },
+  "folder.menu.empty": {
+    "message": "Vider le dossier"
+  },
+  "folder.menu.import": {
+    "message": "Importer des messages…"
+  },
+  "folder.menu.new": {
+    "message": "Nouveau dossier…"
+  },
+  "folder.menu.rename": {
+    "message": "Renommer…"
+  },
+  "folder.name.missing": {
+    "message": "Donnez-lui un nom."
+  },
+  "folder.name.placeholder": {
+    "message": "Nom"
+  },
+  "folder.new.tip": {
+    "message": "Nouveau dossier"
+  },
+  "folder.new.title": {
+    "message": "Nouveau dossier"
+  },
+  "folder.rename.title": {
+    "message": "Renommer le dossier"
+  },
+  "folder.retry": {
+    "message": "Réessayer"
+  },
+  "folder.role.all": {
+    "message": "Tous les messages"
+  },
+  "folder.role.archive": {
+    "message": "Archives"
+  },
+  "folder.role.drafts": {
+    "message": "Brouillons"
+  },
+  "folder.role.flagged": {
+    "message": "Avec indicateur"
+  },
+  "folder.role.important": {
+    "message": "Important"
+  },
+  "folder.role.inbox": {
+    "message": "Boîte de réception"
+  },
+  "folder.role.junk": {
+    "message": "Courrier indésirable"
+  },
+  "folder.role.sent": {
+    "message": "Éléments envoyés"
+  },
+  "folder.role.trash": {
+    "message": "Éléments supprimés"
+  },
+  "folder.save": {
+    "message": "Enregistrer"
+  },
+  "folder.sign_in.browser": {
+    "message": "Sirona Mail ouvre {provider} dans votre navigateur. Connectez-vous et autorisez l’accès au courrier, au calendrier et aux contacts."
+  },
+  "folder.sign_in.button": {
+    "message": "Se connecter"
+  },
+  "folder.sign_in.open_again": {
+    "message": "Rouvrir {provider}"
+  },
+  "folder.sign_in.password": {
+    "message": "Saisissez le mot de passe du compte. Certains fournisseurs, comme iCloud, exigent un mot de passe d’application créé dans les paramètres de sécurité du compte."
+  },
+  "folder.sign_in.title": {
+    "message": "Se connecter à {address}"
+  },
+  "folder.sign_in.waiting": {
+    "message": "Terminez la connexion sur la page {provider} dans votre navigateur."
+  },
+  "folder.sign_in.with": {
+    "message": "Se connecter avec {provider}"
+  },
+  "invitation.accept": {
+    "message": "Accepter"
+  },
+  "invitation.answer_failed": {
+    "message": "La réponse à l’invitation n’a pas été envoyée : {reason}"
+  },
+  "invitation.answering": {
+    "message": "Réponse en cours…"
+  },
+  "invitation.cancelled": {
+    "message": "Cet événement a été annulé."
+  },
+  "invitation.decline": {
+    "message": "Refuser"
+  },
+  "invitation.mail.cancel.subject": {
+    "message": "Annulé : {title}"
+  },
+  "invitation.mail.cancel.text": {
+    "message": "{who} a annulé {title}, {when}."
+  },
+  "invitation.mail.subject": {
+    "message": "Invitation : {title}"
+  },
+  "invitation.mail.text": {
+    "message": "{who} vous invite : {title}, {when}."
+  },
+  "invitation.mail.update.subject": {
+    "message": "Mis à jour : {title}"
+  },
+  "invitation.mail.update.text": {
+    "message": "{who} a modifié {title}. L’événement est maintenant le {when}."
+  },
+  "invitation.organizer": {
+    "message": "Organisateur : {who}"
+  },
+  "invitation.remove": {
+    "message": "Retirer du calendrier"
+  },
+  "invitation.removed": {
+    "message": "Retiré de votre calendrier."
+  },
+  "invitation.reply.subject": {
+    "message": "{answer, select, accepted {Accepté} tentative {Provisoire} other {Refusé}} : {title}"
+  },
+  "invitation.reply.text": {
+    "message": "{answer, select, accepted {{who} a accepté l’invitation.} tentative {{who} a accepté provisoirement l’invitation.} other {{who} a refusé l’invitation.}}"
+  },
+  "invitation.sent": {
+    "message": "Les invitations sont en cours d’envoi."
+  },
+  "invitation.tentative": {
+    "message": "Provisoire"
+  },
+  "invitation.they_answered": {
+    "message": "{answer, select, accepted {{who} a accepté.} tentative {{who} a accepté provisoirement.} declined {{who} a refusé.} other {{who} a répondu.}}"
+  },
+  "invitation.you_answered": {
+    "message": "{answer, select, accepted {Vous avez accepté.} tentative {Vous avez accepté provisoirement.} declined {Vous avez refusé.} other {Vous avez répondu.}}"
+  },
+  "keys.accounts": {
+    "message": "Passer au compte à cette position"
+  },
+  "keys.archive": {
+    "message": "Archiver les messages sélectionnés"
+  },
+  "keys.close_tab": {
+    "message": "Fermer l’onglet du message"
+  },
+  "keys.delete": {
+    "message": "Supprimer les messages sélectionnés"
+  },
+  "keys.forward": {
+    "message": "Transférer"
+  },
+  "keys.move": {
+    "message": "Se déplacer dans la liste des messages"
+  },
+  "keys.new_mail": {
+    "message": "Nouveau message"
+  },
+  "keys.reply": {
+    "message": "Répondre"
+  },
+  "keys.reply_all": {
+    "message": "Répondre à tous"
+  },
+  "keys.search": {
+    "message": "Rechercher"
+  },
+  "keys.select_all": {
+    "message": "Sélectionner tous les messages de la liste"
+  },
+  "keys.select_more": {
+    "message": "Sélectionner davantage de messages"
+  },
+  "keys.send": {
+    "message": "Envoyer, dans la fenêtre de rédaction"
+  },
+  "keys.settings": {
+    "message": "Réglages"
+  },
+  "keys.spans": {
+    "message": "Jour, semaine de travail, semaine, mois, année, planning"
+  },
+  "keys.step": {
+    "message": "Calendrier : précédent et suivant"
+  },
+  "keys.switcher": {
+    "message": "Lister les comptes ; flèches et Enter pour choisir, Esc ferme"
+  },
+  "keys.tabs": {
+    "message": "Onglet de message suivant (Shift : précédent)"
+  },
+  "keys.title": {
+    "message": "Raccourcis clavier"
+  },
+  "keys.today": {
+    "message": "Calendrier à aujourd’hui"
+  },
+  "keys.views": {
+    "message": "Courrier, calendrier, contacts"
+  },
+  "mail.categories.bad_name": {
+    "message": "« {name} » ne peut pas être conservé comme catégorie ici."
+  },
+  "mail.categories.unsupported": {
+    "message": "Ce compte ne conserve pas de catégories."
+  },
+  "mail.code.copied": {
+    "message": "{code} copié."
+  },
+  "mail.code.copy": {
+    "message": "Copier le code"
+  },
+  "mail.delete_for_good.button": {
+    "message": "Supprimer"
+  },
+  "mail.delete_for_good.text": {
+    "message": "Ils ne pourront pas être récupérés."
+  },
+  "mail.delete_for_good.title": {
+    "message": "{count, plural, =1 {Supprimer définitivement ce message ?} other {Supprimer définitivement # messages ?}}"
+  },
+  "mail.done.archived": {
+    "message": "Archivé."
+  },
+  "mail.done.deleted": {
+    "message": "Supprimé."
+  },
+  "mail.done.labelled": {
+    "message": "Libellé {label} ajouté."
+  },
+  "mail.done.moved": {
+    "message": "Déplacé vers {folder}."
+  },
+  "mail.done.to_junk": {
+    "message": "Déplacé vers le Courrier indésirable."
+  },
+  "mail.done.to_trash": {
+    "message": "Déplacé vers les Éléments supprimés."
+  },
+  "mail.done.unlabelled": {
+    "message": "Libellé {label} retiré."
+  },
+  "mail.filter": {
+    "message": "Filtrer"
+  },
+  "mail.filter.all": {
+    "message": "Toutes"
+  },
+  "mail.filter.attachments": {
+    "message": "Avec pièces jointes"
+  },
+  "mail.filter.flagged": {
+    "message": "Avec indicateur"
+  },
+  "mail.filter.to_me": {
+    "message": "Pour moi"
+  },
+  "mail.filter.unread": {
+    "message": "Non lus"
+  },
+  "mail.folder.unknown": {
+    "message": "le dossier"
+  },
+  "mail.group.last_week": {
+    "message": "La semaine dernière"
+  },
+  "mail.group.today": {
+    "message": "Aujourd’hui"
+  },
+  "mail.group.yesterday": {
+    "message": "Hier"
+  },
+  "mail.labels_gmail_only": {
+    "message": "seul Gmail a des libellés"
+  },
+  "mail.list.conversations": {
+    "message": "Afficher par conversations"
+  },
+  "mail.list.empty": {
+    "message": "Rien dans {folder}"
+  },
+  "mail.list.empty.attachments": {
+    "message": "Aucun message avec pièce jointe dans {folder}"
+  },
+  "mail.list.empty.flagged": {
+    "message": "Aucun message avec indicateur dans {folder}"
+  },
+  "mail.list.empty.to_me": {
+    "message": "Aucun message pour vous dans {folder}"
+  },
+  "mail.list.empty.unread": {
+    "message": "Aucun message non lu dans {folder}"
+  },
+  "mail.list.loading": {
+    "message": "Chargement…"
+  },
+  "mail.list.no_results": {
+    "message": "Aucun résultat"
+  },
+  "mail.list.no_results_in": {
+    "message": "Aucun résultat dans {folder}"
+  },
+  "mail.list.searching": {
+    "message": "Recherche…"
+  },
+  "mail.menu.archive": {
+    "message": "Archiver"
+  },
+  "mail.menu.block_sender": {
+    "message": "Bloquer l’expéditeur"
+  },
+  "mail.menu.categories": {
+    "message": "Catégories"
+  },
+  "mail.menu.create_rule": {
+    "message": "Créer une règle…"
+  },
+  "mail.menu.delete": {
+    "message": "Supprimer"
+  },
+  "mail.menu.flag": {
+    "message": "Ajouter un indicateur"
+  },
+  "mail.menu.open_tab": {
+    "message": "Ouvrir dans un nouvel onglet"
+  },
+  "mail.menu.open_window": {
+    "message": "Ouvrir dans une nouvelle fenêtre"
+  },
+  "mail.menu.print": {
+    "message": "Imprimer…"
+  },
+  "mail.menu.save_eml": {
+    "message": "Enregistrer au format .eml…"
+  },
+  "mail.menu.unflag": {
+    "message": "Retirer l’indicateur"
+  },
+  "mail.menu.view_source": {
+    "message": "Afficher la source"
+  },
+  "mail.missing.all_mail": {
+    "message": "Ce compte n’a pas de dossier Tous les messages."
+  },
+  "mail.missing.archive": {
+    "message": "Ce compte n’a pas de dossier Archive."
+  },
+  "mail.missing.inbox": {
+    "message": "Ce compte n’a pas de boîte de réception."
+  },
+  "mail.missing.junk": {
+    "message": "Ce compte n’a pas de dossier Courrier indésirable."
+  },
+  "mail.missing.trash": {
+    "message": "Ce compte n’a pas de dossier Éléments supprimés."
+  },
+  "mail.move_failed": {
+    "message": "Non déplacé : {reason}"
+  },
+  "mail.new.count": {
+    "message": "{count, plural, one {# nouveau message} other {# nouveaux messages}}"
+  },
+  "mail.no_subject": {
+    "message": "(Sans objet)"
+  },
+  "mail.search.in_all_accounts": {
+    "message": "« {query} » dans tous les comptes"
+  },
+  "mail.search.in_all_folders": {
+    "message": "« {query} » dans tous les dossiers"
+  },
+  "mail.search.in_folder": {
+    "message": "« {query} » dans {folder}"
+  },
+  "mail.search.scope.account": {
+    "message": "Tous les dossiers"
+  },
+  "mail.search.scope.all": {
+    "message": "Tous les comptes"
+  },
+  "mail.search.scope.folder": {
+    "message": "Ce dossier"
+  },
+  "mail.sort": {
+    "message": "Tri"
+  },
+  "mail.sort.a_first": {
+    "message": "A en haut"
+  },
+  "mail.sort.date": {
+    "message": "Date"
+  },
+  "mail.sort.from": {
+    "message": "De"
+  },
+  "mail.sort.newest_first": {
+    "message": "Plus récents en haut"
+  },
+  "mail.sort.oldest_first": {
+    "message": "Plus anciens en haut"
+  },
+  "mail.sort.subject": {
+    "message": "Objet"
+  },
+  "mail.sort.z_first": {
+    "message": "Z en haut"
+  },
+  "mail.tab.drop_here": {
+    "message": "Déposer ici pour ouvrir dans un nouvel onglet"
+  },
+  "mail.tab.messages": {
+    "message": "{count, plural, one {# message} other {# messages}}"
+  },
+  "mail.tab.no_message": {
+    "message": "Aucun message"
+  },
+  "mail.undo": {
+    "message": "Annuler"
+  },
+  "menu.edit": {
+    "message": "Modifier"
+  },
+  "menu.file": {
+    "message": "Fichier"
+  },
+  "menu.folder": {
+    "message": "Dossier"
+  },
+  "menu.go": {
+    "message": "Aller"
+  },
+  "menu.help": {
+    "message": "Aide"
+  },
+  "menu.hide_app": {
+    "message": "Masquer Sirona Mail"
+  },
+  "menu.hide_others": {
+    "message": "Masquer les autres"
+  },
+  "menu.message": {
+    "message": "Message"
+  },
+  "menu.minimize": {
+    "message": "Placer dans le Dock"
+  },
+  "menu.services": {
+    "message": "Services"
+  },
+  "menu.show_all": {
+    "message": "Tout afficher"
+  },
+  "menu.tools": {
+    "message": "Outils"
+  },
+  "menu.view": {
+    "message": "Afficher"
+  },
+  "menu.zoom": {
+    "message": "Réduire/agrandir"
+  },
+  "notes.change_failed": {
+    "message": "La note n’a pas pu être enregistrée : {reason}"
+  },
+  "notes.delete": {
+    "message": "Supprimer la note"
+  },
+  "notes.empty": {
+    "message": "Aucune note pour le moment."
+  },
+  "notes.loading": {
+    "message": "Chargement des notes…"
+  },
+  "notes.no_results": {
+    "message": "Aucune note correspondante."
+  },
+  "notes.none_open": {
+    "message": "Choisissez une note ou rédigez-en une nouvelle."
+  },
+  "notify.calendar.not_changed": {
+    "message": "Le calendrier n’a pas été modifié : {reason}"
+  },
+  "notify.calendar_file.failed": {
+    "message": "Le fichier de calendrier n’a pas été traité : {reason}"
+  },
+  "notify.contact.not_changed": {
+    "message": "Le contact n’a pas été modifié : {reason}"
+  },
+  "notify.contacts_file.failed": {
+    "message": "Le fichier de contacts n’a pas été traité : {reason}"
+  },
+  "notify.labels.not_changed": {
+    "message": "Libellés non modifiés : {reason}"
+  },
+  "notify.reminder.no_title": {
+    "message": "(Sans titre)"
+  },
+  "notify.reminder.snooze": {
+    "message": "Répéter dans {minutes} min"
+  },
+  "notify.rule.not_saved": {
+    "message": "La règle n’a pas été enregistrée : {reason}"
+  },
+  "outbox.account_gone": {
+    "message": "{account} n’est plus là pour l’envoyer ; il est de nouveau ouvert."
+  },
+  "outbox.failed": {
+    "message": "« {subject} » n’a pas été envoyé : {reason}. Il est de nouveau ouvert."
+  },
+  "outbox.later": {
+    "message": "Il sera envoyé {when}, tant que cette application est ouverte. Ouvrez son brouillon pour l’arrêter."
+  },
+  "outbox.save_failed": {
+    "message": "La boîte d’envoi n’a pas été enregistrée : {reason}"
+  },
+  "outbox.sending": {
+    "message": "Envoi…"
+  },
+  "outbox.undo": {
+    "message": "Annuler"
+  },
+  "outbox.unscheduled": {
+    "message": "Il ne sera pas envoyé plus tard."
+  },
+  "print.cc": {
+    "message": "Cc"
+  },
+  "print.date": {
+    "message": "%A %-d %B %Y %H:%M"
+  },
+  "print.date_label": {
+    "message": "Date"
+  },
+  "print.from": {
+    "message": "De"
+  },
+  "print.open_first": {
+    "message": "Ouvrez le message, puis imprimez-le."
+  },
+  "print.to": {
+    "message": "À"
+  },
+  "print.write_failed": {
+    "message": "La page à imprimer n’a pas pu être écrite : {reason}"
+  },
+  "profile.backup.done": {
+    "message": "Profil sauvegardé dans {path}"
+  },
+  "profile.backup.failed": {
+    "message": "La sauvegarde a échoué : {reason}"
+  },
+  "profile.backup.here": {
+    "message": "Sauvegarder ici"
+  },
+  "profile.backup.picker_failed": {
+    "message": "Impossible d’ouvrir le sélecteur de dossiers : {reason}"
+  },
+  "profile.cancel": {
+    "message": "Annuler"
+  },
+  "profile.change.button": {
+    "message": "Changer le mot de passe"
+  },
+  "profile.change.done": {
+    "message": "Mot de passe principal modifié."
+  },
+  "profile.change.title": {
+    "message": "Changer le mot de passe principal"
+  },
+  "profile.field.current": {
+    "message": "Mot de passe actuel"
+  },
+  "profile.field.master": {
+    "message": "Mot de passe principal"
+  },
+  "profile.field.new": {
+    "message": "Nouveau mot de passe"
+  },
+  "profile.field.repeat": {
+    "message": "Répétez-le"
+  },
+  "profile.forget.button": {
+    "message": "Oublier les identifiants"
+  },
+  "profile.forget.text": {
+    "message": "Vos comptes, messages et paramètres sont conservés ; vous vous reconnectez à chaque compte."
+  },
+  "profile.forget.title": {
+    "message": "Oublier les identifiants enregistrés ?"
+  },
+  "profile.forgot": {
+    "message": "Je l’ai oublié"
+  },
+  "profile.problem.differ": {
+    "message": "Les deux mots de passe diffèrent."
+  },
+  "profile.problem.not_saved": {
+    "message": "Le profil n’a pas pu être enregistré."
+  },
+  "profile.problem.too_short": {
+    "message": "Au moins 8 caractères."
+  },
+  "profile.problem.wrong": {
+    "message": "Ce n’est pas le mot de passe principal."
+  },
+  "profile.remove.about": {
+    "message": "Les identifiants enregistrés ne fonctionneront alors que sur cet ordinateur."
+  },
+  "profile.remove.button": {
+    "message": "Supprimer le mot de passe"
+  },
+  "profile.remove.done": {
+    "message": "Mot de passe principal supprimé."
+  },
+  "profile.remove.title": {
+    "message": "Supprimer le mot de passe principal"
+  },
+  "profile.set.about": {
+    "message": "Il verrouille vos identifiants enregistrés. Après la restauration de ce profil sur un nouveau système, saisissez-le une fois et reprenez là où vous en étiez. Il est impossible de le récupérer si vous l’oubliez."
+  },
+  "profile.set.button": {
+    "message": "Définir le mot de passe"
+  },
+  "profile.set.done": {
+    "message": "Mot de passe principal défini."
+  },
+  "profile.set.title": {
+    "message": "Définir le mot de passe principal"
+  },
+  "profile.unlock.about": {
+    "message": "Saisissez le mot de passe principal de ce profil pour utiliser ses identifiants enregistrés."
+  },
+  "profile.unlock.button": {
+    "message": "Déverrouiller"
+  },
+  "profile.unlock.done": {
+    "message": "Identifiants enregistrés déverrouillés."
+  },
+  "profile.unlock.title": {
+    "message": "Déverrouiller votre profil"
+  },
+  "profile.working": {
+    "message": "En cours…"
+  },
+  "rail.accounts": {
+    "message": "Comptes"
+  },
+  "rail.add_account": {
+    "message": "Ajouter un compte"
+  },
+  "rail.menu.about": {
+    "message": "À propos de Sirona Mail"
+  },
+  "rail.menu.accounts": {
+    "message": "Comptes…"
+  },
+  "rail.menu.add_account": {
+    "message": "Ajouter un compte…"
+  },
+  "rail.menu.rules": {
+    "message": "Règles…"
+  },
+  "rail.menu.settings": {
+    "message": "Réglages…"
+  },
+  "rail.menu.shortcuts": {
+    "message": "Raccourcis clavier"
+  },
+  "rail.narrow": {
+    "message": "Icônes seules"
+  },
+  "rail.settings": {
+    "message": "Réglages"
+  },
+  "rail.switcher_keys": {
+    "message": "{key}1…9 pour changer · {key}0 pour ouvrir"
+  },
+  "rail.wide": {
+    "message": "Afficher les noms à côté des icônes"
+  },
+  "reading.add_contact": {
+    "message": "Ajouter aux contacts"
+  },
+  "reading.conversation": {
+    "message": "Aussi dans cette conversation"
+  },
+  "reading.copy": {
+    "message": "Copier"
+  },
+  "reading.date": {
+    "message": "%a %d/%m/%Y %H:%M"
+  },
+  "reading.edit_draft": {
+    "message": "Modifier le brouillon"
+  },
+  "reading.forward": {
+    "message": "Transférer"
+  },
+  "reading.link.open": {
+    "message": "Ouvrir quand même"
+  },
+  "reading.link.text": {
+    "message": "Son texte indique {named}, mais il mène à {url}. Un message qui cache la destination d’un lien est souvent une arnaque."
+  },
+  "reading.link.title": {
+    "message": "Ce lien ouvre {url}"
+  },
+  "reading.loading": {
+    "message": "Chargement…"
+  },
+  "reading.none": {
+    "message": "Sélectionnez un élément à lire"
+  },
+  "reading.pictures.always": {
+    "message": "Toujours pour cet expéditeur"
+  },
+  "reading.pictures.hidden": {
+    "message": "Les images provenant d’Internet sont masquées pour protéger votre confidentialité."
+  },
+  "reading.pictures.show": {
+    "message": "Afficher les images"
+  },
+  "reading.reply": {
+    "message": "Répondre"
+  },
+  "reading.reply_all": {
+    "message": "Répondre à tous"
+  },
+  "reading.selected": {
+    "message": "{count, plural, one {# message sélectionné} other {# messages sélectionnés}}"
+  },
+  "reading.to": {
+    "message": "À : {address}"
+  },
+  "receipts.asked": {
+    "message": "L’expéditeur a demandé à être informé de la lecture de ce message."
+  },
+  "receipts.ignore": {
+    "message": "Ignorer"
+  },
+  "receipts.send": {
+    "message": "Envoyer l’accusé"
+  },
+  "respond.quote.date": {
+    "message": "%a %d/%m/%Y %H:%M"
+  },
+  "respond.quote.header": {
+    "message": "Le {date}, {from} a écrit :"
+  },
+  "ribbon.accounts": {
+    "message": "Comptes"
+  },
+  "ribbon.actions": {
+    "message": "Actions"
+  },
+  "ribbon.ai": {
+    "message": "IA"
+  },
+  "ribbon.arrange": {
+    "message": "Organiser"
+  },
+  "ribbon.clean_up": {
+    "message": "Nettoyer"
+  },
+  "ribbon.delete": {
+    "message": "Supprimer"
+  },
+  "ribbon.go_to": {
+    "message": "Accéder à"
+  },
+  "ribbon.home": {
+    "message": "Accueil"
+  },
+  "ribbon.import": {
+    "message": "Importer"
+  },
+  "ribbon.mail": {
+    "message": "Courrier"
+  },
+  "ribbon.move": {
+    "message": "Déplacer"
+  },
+  "ribbon.new": {
+    "message": "Nouveau"
+  },
+  "ribbon.options": {
+    "message": "Options"
+  },
+  "ribbon.reading": {
+    "message": "Lecture"
+  },
+  "ribbon.respond": {
+    "message": "Répondre"
+  },
+  "ribbon.send_receive": {
+    "message": "Envoyer/recevoir"
+  },
+  "ribbon.share": {
+    "message": "Partager"
+  },
+  "ribbon.show": {
+    "message": "Afficher"
+  },
+  "ribbon.tags": {
+    "message": "Indicateurs"
+  },
+  "ribbon.zoom": {
+    "message": "Réduire/agrandir"
+  },
+  "rules.account_read_failed": {
+    "message": "Impossible de lire les règles du compte : {reason}"
+  },
+  "rules.attachment": {
+    "message": "Comporte une pièce jointe"
+  },
+  "rules.bad_forward": {
+    "message": "« Transférer à » nécessite une adresse e-mail."
+  },
+  "rules.cancel": {
+    "message": "Annuler"
+  },
+  "rules.close": {
+    "message": "Fermer"
+  },
+  "rules.delete": {
+    "message": "Supprimer"
+  },
+  "rules.delete.title": {
+    "message": "Supprimer cette règle ?"
+  },
+  "rules.dont_move": {
+    "message": "Ne pas déplacer"
+  },
+  "rules.edit": {
+    "message": "Modifier la règle"
+  },
+  "rules.empty": {
+    "message": "Aucune règle pour le moment."
+  },
+  "rules.field.forward": {
+    "message": "Transférer à"
+  },
+  "rules.field.from": {
+    "message": "L’expéditeur contient"
+  },
+  "rules.field.move_to": {
+    "message": "Déplacer vers"
+  },
+  "rules.field.name": {
+    "message": "Nom"
+  },
+  "rules.field.subject": {
+    "message": "L’objet contient"
+  },
+  "rules.field.to": {
+    "message": "Le destinataire contient"
+  },
+  "rules.flag": {
+    "message": "Ajouter un indicateur"
+  },
+  "rules.forward.local": {
+    "message": "Le transfert nécessite des règles conservées sur le serveur ; les règles de ce compte s’exécutent dans l’application."
+  },
+  "rules.heading.then": {
+    "message": "FAIRE CECI"
+  },
+  "rules.heading.when": {
+    "message": "À L’ARRIVÉE D’UN NOUVEAU MESSAGE"
+  },
+  "rules.local": {
+    "message": "Ce serveur ne conserve pas de règles ; Sirona Mail les exécute donc sur les nouveaux messages de la boîte de réception tant qu’il est ouvert."
+  },
+  "rules.locked": {
+    "message": "Fait plus que ce qui est affiché ici ; modifiez-la sur le web."
+  },
+  "rules.main_closed": {
+    "message": "La fenêtre principale est fermée."
+  },
+  "rules.mark_read": {
+    "message": "Marquer comme lu"
+  },
+  "rules.need_then": {
+    "message": "Indiquez l’action : déplacer, marquer comme lu ou supprimer."
+  },
+  "rules.need_when": {
+    "message": "Indiquez quels messages : renseignez De, À ou Objet."
+  },
+  "rules.new": {
+    "message": "Nouvelle règle"
+  },
+  "rules.off": {
+    "message": "Désactivée"
+  },
+  "rules.raise": {
+    "message": "Monter : elle est vérifiée avant celle du dessus"
+  },
+  "rules.read_failed": {
+    "message": "Impossible de lire les règles : {reason}"
+  },
+  "rules.reading": {
+    "message": "Lecture des règles…"
+  },
+  "rules.run": {
+    "message": "Exécuter sur la boîte de réception"
+  },
+  "rules.sample": {
+    "message": "Les comptes d’exemple ne conservent pas de règles. Ajoutez d’abord votre propre compte."
+  },
+  "rules.save": {
+    "message": "Enregistrer"
+  },
+  "rules.still_reading": {
+    "message": "Les règles de ce compte sont encore en cours de lecture ; réessayez dans un instant."
+  },
+  "rules.summary.attachment": {
+    "message": "comporte une pièce jointe"
+  },
+  "rules.summary.delete": {
+    "message": "supprimer"
+  },
+  "rules.summary.every": {
+    "message": "Tous les messages"
+  },
+  "rules.summary.flag": {
+    "message": "ajouter un indicateur"
+  },
+  "rules.summary.forward": {
+    "message": "transférer à {to}"
+  },
+  "rules.summary.from": {
+    "message": "L’expéditeur contient « {text} »"
+  },
+  "rules.summary.mark_read": {
+    "message": "marquer comme lu"
+  },
+  "rules.summary.move_to": {
+    "message": "déplacer vers {folder}"
+  },
+  "rules.summary.subject": {
+    "message": "L’objet contient « {text} »"
+  },
+  "rules.summary.to": {
+    "message": "Le destinataire contient « {text} »"
+  },
+  "rules.title": {
+    "message": "Règles de {account}"
+  },
+  "settings.ai.hint": {
+    "message": "Désactivé tant que vous ne l’activez pas. Choisissez votre service d’IA et collez la clé API de votre compte ; ses modèles sont alors répertoriés. Le texte n’est envoyé qu’à ce service. Avec Ollama ou LM Studio sur cet ordinateur, rien n’en sort."
+  },
+  "settings.ai.key": {
+    "message": "Clé API"
+  },
+  "settings.ai.key_saved": {
+    "message": "Enregistrée ; saisissez pour remplacer, effacez pour retirer"
+  },
+  "settings.ai.model": {
+    "message": "Modèle"
+  },
+  "settings.ai.never": {
+    "message": "Jamais envoyés : messages chiffrés, codes de connexion, réinitialisations de mot de passe et Courrier indésirable. 12 000 caractères d’un message au maximum sont envoyés."
+  },
+  "settings.ai.not_allowed": {
+    "message": "http:// en clair n’est autorisé que pour un serveur sur cet ordinateur ; utilisez https://."
+  },
+  "settings.ai.on": {
+    "message": "Utiliser l’IA"
+  },
+  "settings.ai.review": {
+    "message": "Afficher ce que la rédaction par IA envoie avant l’envoi"
+  },
+  "settings.ai.review_group": {
+    "message": "Avant l’envoi"
+  },
+  "settings.ai.sent": {
+    "message": "Envoyé ces 30 derniers jours"
+  },
+  "settings.ai.sent_hint": {
+    "message": "Chaque requête telle qu’elle est partie, conservée sur cet ordinateur."
+  },
+  "settings.ai.server": {
+    "message": "Adresse"
+  },
+  "settings.ai.server_group": {
+    "message": "Serveur de modèle"
+  },
+  "settings.apply": {
+    "message": "Appliquer"
+  },
+  "settings.autostart": {
+    "message": "Démarrer avec le système"
+  },
+  "settings.autostart.failed": {
+    "message": "Impossible de configurer le démarrage avec le système : {reason}"
+  },
+  "settings.badge": {
+    "message": "Icône de l’application"
+  },
+  "settings.badge.show": {
+    "message": "Afficher le nombre de non lus sur l’icône de la barre des tâches"
+  },
+  "settings.blocked": {
+    "message": "Expéditeurs bloqués"
+  },
+  "settings.blocked.list": {
+    "message": "Bloqués"
+  },
+  "settings.cancel": {
+    "message": "Annuler"
+  },
+  "settings.command_bar.ribbon": {
+    "message": "Ruban"
+  },
+  "settings.command_bar.simplified": {
+    "message": "Ruban simplifié"
+  },
+  "settings.command_bar.toolbar": {
+    "message": "Barre d’outils"
+  },
+  "settings.commands": {
+    "message": "Commandes"
+  },
+  "settings.density": {
+    "message": "Densité"
+  },
+  "settings.density.compact": {
+    "message": "Compacte"
+  },
+  "settings.density.normal": {
+    "message": "Normale"
+  },
+  "settings.density.roomy": {
+    "message": "Aérée"
+  },
+  "settings.directory": {
+    "message": "Annuaire d’entreprise (LDAP)"
+  },
+  "settings.directory.address": {
+    "message": "Serveur"
+  },
+  "settings.directory.base": {
+    "message": "Base de recherche"
+  },
+  "settings.directory.hint": {
+    "message": "Les personnes qui s’y trouvent sont suggérées lorsque vous saisissez une adresse."
+  },
+  "settings.directory.password": {
+    "message": "Mot de passe"
+  },
+  "settings.directory.user": {
+    "message": "Utilisateur"
+  },
+  "settings.empty": {
+    "message": "Éléments supprimés et Courrier indésirable"
+  },
+  "settings.empty.after": {
+    "message": "Supprimer des Éléments supprimés et du Courrier indésirable après"
+  },
+  "settings.empty.days": {
+    "message": "jours"
+  },
+  "settings.empty.hint": {
+    "message": "Compté à partir du moment où l’application l’y a vu pour la première fois, tant qu’elle est ouverte."
+  },
+  "settings.first_day": {
+    "message": "Premier jour de la semaine"
+  },
+  "settings.first_day.monday": {
+    "message": "Lundi"
+  },
+  "settings.first_day.saturday": {
+    "message": "Samedi"
+  },
+  "settings.first_day.sunday": {
+    "message": "Dimanche"
+  },
+  "settings.forget": {
+    "message": "Oublier"
+  },
+  "settings.language": {
+    "message": "Langue"
+  },
+  "settings.language.system": {
+    "message": "Comme le système"
+  },
+  "settings.mark_read": {
+    "message": "Marquage comme lu"
+  },
+  "settings.mark_read.after": {
+    "message": "Marquer comme lu après"
+  },
+  "settings.mark_read.seconds": {
+    "message": "secondes"
+  },
+  "settings.master": {
+    "message": "Mot de passe principal"
+  },
+  "settings.master.change": {
+    "message": "Modifier…"
+  },
+  "settings.master.forget_here": {
+    "message": "Oublier sur cet ordinateur"
+  },
+  "settings.master.forgotten": {
+    "message": "Le mot de passe principal sera demandé au prochain démarrage."
+  },
+  "settings.master.locked": {
+    "message": "Les identifiants enregistrés sont verrouillés. Saisissez le mot de passe principal pour les utiliser sur cet ordinateur."
+  },
+  "settings.master.none": {
+    "message": "Sans mot de passe principal, les identifiants enregistrés ne fonctionnent que sur cet ordinateur. Après une réinstallation du système, vous vous reconnectez à chaque compte."
+  },
+  "settings.master.remove": {
+    "message": "Supprimer…"
+  },
+  "settings.master.set": {
+    "message": "Les identifiants enregistrés sont verrouillés par votre mot de passe principal. Après la restauration de ce profil, saisissez-le une fois pour continuer."
+  },
+  "settings.master.set_button": {
+    "message": "Définir un mot de passe principal…"
+  },
+  "settings.master.unlock": {
+    "message": "Déverrouiller…"
+  },
+  "settings.menu_bar": {
+    "message": "Afficher la barre de menus"
+  },
+  "settings.ok": {
+    "message": "OK"
+  },
+  "settings.page.ai": {
+    "message": "Assistant IA"
+  },
+  "settings.page.appearance": {
+    "message": "Apparence"
+  },
+  "settings.page.calendar": {
+    "message": "Calendrier"
+  },
+  "settings.page.mail": {
+    "message": "Courrier"
+  },
+  "settings.page.profile": {
+    "message": "Profil"
+  },
+  "settings.pictures": {
+    "message": "Images"
+  },
+  "settings.pictures.always": {
+    "message": "Toujours afficher les images"
+  },
+  "settings.pictures.hint": {
+    "message": "Les images provenant d’Internet peuvent indiquer à l’expéditeur que vous avez ouvert le message."
+  },
+  "settings.pictures.trusted": {
+    "message": "Toujours affichées pour"
+  },
+  "settings.profile.back_up": {
+    "message": "Sauvegarder le profil…"
+  },
+  "settings.profile.folder": {
+    "message": "Dossier du profil"
+  },
+  "settings.profile.move_hint": {
+    "message": "Pour passer à un nouvel ordinateur, restaurez une sauvegarde dans son dossier de profil."
+  },
+  "settings.templates": {
+    "message": "Modèles"
+  },
+  "settings.templates.remove": {
+    "message": "Supprimer"
+  },
+  "settings.text_size": {
+    "message": "Taille du texte"
+  },
+  "settings.text_size.larger": {
+    "message": "Plus grand"
+  },
+  "settings.text_size.largest": {
+    "message": "Très grand"
+  },
+  "settings.text_size.normal": {
+    "message": "Normale"
+  },
+  "settings.text_size.smaller": {
+    "message": "Plus petit"
+  },
+  "settings.theme": {
+    "message": "Thème"
+  },
+  "settings.theme.dark": {
+    "message": "Sombre"
+  },
+  "settings.theme.light": {
+    "message": "Clair"
+  },
+  "settings.theme.system": {
+    "message": "Système"
+  },
+  "settings.title": {
+    "message": "Réglages"
+  },
+  "settings.tray.show": {
+    "message": "Afficher une icône dans la zone de notification"
+  },
+  "settings.undo_send": {
+    "message": "Annuler l’envoi"
+  },
+  "settings.undo_send.off": {
+    "message": "Désactivé"
+  },
+  "settings.undo_send.seconds": {
+    "message": "{seconds} s"
+  },
+  "settings.updates": {
+    "message": "Mises à jour"
+  },
+  "settings.updates.check": {
+    "message": "M’avertir quand une nouvelle version est disponible"
+  },
+  "settings.work_hours": {
+    "message": "Heures de travail"
+  },
+  "settings.zone": {
+    "message": "Deuxième fuseau horaire"
+  },
+  "settings.zone.find": {
+    "message": "Rechercher une ville"
+  },
+  "settings.zone.none": {
+    "message": "Aucune"
+  },
+  "share.choose": {
+    "message": "Choisissez les comptes à transmettre."
+  },
+  "share.code_apart": {
+    "message": "Communiquez le code séparément du texte, par exemple de vive voix ; le texte seul n’ouvre rien."
+  },
+  "share.copy": {
+    "message": "Copier le texte"
+  },
+  "share.how": {
+    "message": "Sur l’autre appareil : Comptes › Ajouter depuis un autre appareil, puis ce code."
+  },
+  "share.make": {
+    "message": "Créer le code"
+  },
+  "share.making": {
+    "message": "Création…"
+  },
+  "share.no_oauth": {
+    "message": "Les connexions Google et Microsoft ne sont pas transmises : l’autre appareil se connecte lui-même."
+  },
+  "share.no_qr": {
+    "message": "Trop long pour un code QR ; transmettez le texte ou le fichier."
+  },
+  "share.not_saved": {
+    "message": "Non enregistré : {reason}"
+  },
+  "share.passwords": {
+    "message": "Avec leurs mots de passe"
+  },
+  "share.receive.about": {
+    "message": "Collez le texte partagé depuis l’autre appareil, ou ouvrez son fichier."
+  },
+  "share.receive.add": {
+    "message": "Ajouter les comptes"
+  },
+  "share.receive.added": {
+    "message": "{count, plural, =0 {Tous ces comptes sont déjà là.} one {# compte a été ajouté.} other {# comptes ont été ajoutés.}}"
+  },
+  "share.receive.code": {
+    "message": "Code"
+  },
+  "share.receive.not_added": {
+    "message": "{address} n’a pas été ajouté : {reason}"
+  },
+  "share.receive.open": {
+    "message": "Ouvrir un fichier…"
+  },
+  "share.receive.opening": {
+    "message": "Ouverture…"
+  },
+  "share.receive.title": {
+    "message": "Ajouter depuis un autre appareil"
+  },
+  "share.receive.unreadable": {
+    "message": "Impossible de lire le fichier : {reason}"
+  },
+  "share.save": {
+    "message": "Enregistrer dans un fichier…"
+  },
+  "share.saved": {
+    "message": "Enregistré sous {path}."
+  },
+  "share.title": {
+    "message": "Partager des comptes"
+  },
+  "shared.add": {
+    "message": "Ajouter"
+  },
+  "shared.address": {
+    "message": "Adresse"
+  },
+  "shared.asking": {
+    "message": "Interrogation du serveur…"
+  },
+  "shared.bad_address": {
+    "message": "Saisissez une seule adresse e-mail."
+  },
+  "shared.exists": {
+    "message": "Cette adresse est déjà ouverte ici."
+  },
+  "shared.intro.address": {
+    "message": "Saisissez l’adresse d’une boîte aux lettres que {owner} peut ouvrir, comme la boîte partagée d’une équipe. La connexion se fait en tant que {owner}."
+  },
+  "shared.intro.listed": {
+    "message": "Boîtes aux lettres partagées avec ce compte sur son serveur. Choisissez-en une :"
+  },
+  "shared.list_failed": {
+    "message": "Impossible de lister les boîtes aux lettres partagées : {reason}"
+  },
+  "shared.name": {
+    "message": "Nom"
+  },
+  "shared.none": {
+    "message": "Le serveur ne répertorie aucune boîte aux lettres partagée avec ce compte."
+  },
+  "shared.note": {
+    "message": "Les messages envoyés depuis celle-ci partent avec cette adresse ; le serveur doit autoriser ce compte à envoyer en son nom."
+  },
+  "shared.pick_one": {
+    "message": "Choisissez une boîte aux lettres dans la liste."
+  },
+  "shared.title": {
+    "message": "Ajouter une boîte aux lettres partagée"
+  },
+  "shared.unoffered": {
+    "message": "Ce compte ne peut pas ouvrir de boîtes aux lettres partagées : Gmail et POP3 n’en ont pas."
+  },
+  "snooze.button": {
+    "message": "Reporter"
+  },
+  "snooze.done": {
+    "message": "Reporté jusqu’au {when}."
+  },
+  "snooze.folder_failed": {
+    "message": "Impossible de créer le dossier {folder}."
+  },
+  "snooze.later_today": {
+    "message": "Plus tard dans la journée"
+  },
+  "snooze.next_week": {
+    "message": "La semaine prochaine"
+  },
+  "snooze.pick": {
+    "message": "Choisir une date et une heure…"
+  },
+  "snooze.pick.action": {
+    "message": "Reporter"
+  },
+  "snooze.pick.title": {
+    "message": "Reporter jusqu’au"
+  },
+  "snooze.save_failed": {
+    "message": "Les reports n’ont pas été enregistrés : {reason}"
+  },
+  "snooze.this_weekend": {
+    "message": "Ce week-end"
+  },
+  "snooze.tomorrow": {
+    "message": "Demain"
+  },
+  "snooze.when": {
+    "message": "%a %-d %b, %H:%M"
+  },
+  "tasks.cancel": {
+    "message": "Annuler"
+  },
+  "tasks.change_failed": {
+    "message": "La tâche n’a pas été modifiée : {reason}"
+  },
+  "tasks.completed": {
+    "message": "Terminées ({count})"
+  },
+  "tasks.delete": {
+    "message": "Supprimer"
+  },
+  "tasks.dialog.edit": {
+    "message": "Modifier la tâche"
+  },
+  "tasks.due": {
+    "message": "Échéance : {due}"
+  },
+  "tasks.edit": {
+    "message": "Modifier"
+  },
+  "tasks.empty": {
+    "message": "Aucune tâche dans cette liste."
+  },
+  "tasks.field.due": {
+    "message": "Échéance"
+  },
+  "tasks.field.notes": {
+    "message": "Notes"
+  },
+  "tasks.field.title": {
+    "message": "Titre"
+  },
+  "tasks.loading": {
+    "message": "Chargement…"
+  },
+  "tasks.no_due": {
+    "message": "Pas d’échéance"
+  },
+  "tasks.no_lists": {
+    "message": "Ce compte n’a aucune liste de tâches."
+  },
+  "tasks.no_results": {
+    "message": "Aucune tâche correspondante."
+  },
+  "tasks.save": {
+    "message": "Enregistrer"
+  },
+  "tasks.title": {
+    "message": "Tâches"
+  },
+  "templates.no_subject": {
+    "message": "(Sans objet)"
+  },
+  "time.at": {
+    "message": "À"
+  },
+  "time.cancel": {
+    "message": "Annuler"
+  },
+  "time.in_past": {
+    "message": "Choisissez une heure à venir."
+  },
+  "toolbar.archive": {
+    "message": "Archiver"
+  },
+  "toolbar.back": {
+    "message": "Précédent"
+  },
+  "toolbar.delete": {
+    "message": "Supprimer"
+  },
+  "toolbar.export_contacts": {
+    "message": "Exporter…"
+  },
+  "toolbar.export_contacts.tip": {
+    "message": "Enregistrer tout le monde dans un fichier .vcf"
+  },
+  "toolbar.flag": {
+    "message": "Indicateur"
+  },
+  "toolbar.forward": {
+    "message": "Suivant"
+  },
+  "toolbar.forward_mail": {
+    "message": "Transférer"
+  },
+  "toolbar.icon_size": {
+    "message": "Taille des icônes"
+  },
+  "toolbar.icon_size.default": {
+    "message": "Par défaut"
+  },
+  "toolbar.icon_size.huge": {
+    "message": "Très grandes (48×48)"
+  },
+  "toolbar.icon_size.large": {
+    "message": "Grandes (32×32)"
+  },
+  "toolbar.icon_size.medium": {
+    "message": "Moyennes (22×22)"
+  },
+  "toolbar.icon_size.small": {
+    "message": "Petites (16×16)"
+  },
+  "toolbar.import_contacts": {
+    "message": "Importer…"
+  },
+  "toolbar.import_contacts.tip": {
+    "message": "Ajouter les personnes d’un fichier .vcf"
+  },
+  "toolbar.label": {
+    "message": "Libellé"
+  },
+  "toolbar.label.remove": {
+    "message": "Retirer « {name} »"
+  },
+  "toolbar.light_mail": {
+    "message": "Fond clair"
+  },
+  "toolbar.light_mail.off": {
+    "message": "Afficher le message en mode sombre"
+  },
+  "toolbar.light_mail.on": {
+    "message": "Afficher le message en mode clair"
+  },
+  "toolbar.move": {
+    "message": "Déplacer"
+  },
+  "toolbar.new_contact": {
+    "message": "Nouveau contact"
+  },
+  "toolbar.new_event": {
+    "message": "Nouvel événement"
+  },
+  "toolbar.new_group": {
+    "message": "Nouveau groupe"
+  },
+  "toolbar.new_mail": {
+    "message": "Nouveau message"
+  },
+  "toolbar.new_note": {
+    "message": "Nouvelle note"
+  },
+  "toolbar.new_task": {
+    "message": "Nouvelle tâche"
+  },
+  "toolbar.not_junk": {
+    "message": "Légitime"
+  },
+  "toolbar.read_unread": {
+    "message": "Lu / Non lu"
+  },
+  "toolbar.reply": {
+    "message": "Répondre"
+  },
+  "toolbar.reply_all": {
+    "message": "Répondre à tous"
+  },
+  "toolbar.report_junk": {
+    "message": "Signaler"
+  },
+  "toolbar.side_pane": {
+    "message": "Afficher ou masquer le volet latéral"
+  },
+  "toolbar.style.icons": {
+    "message": "Icônes seules"
+  },
+  "toolbar.style.icons_text": {
+    "message": "Icônes et texte"
+  },
+  "toolbar.style.text": {
+    "message": "Texte seul"
+  },
+  "toolbar.style.text_under": {
+    "message": "Texte sous les icônes"
+  },
+  "toolbar.tasks": {
+    "message": "Tâches"
+  },
+  "toolbar.text_position": {
+    "message": "Position du texte"
+  },
+  "toolbar.today": {
+    "message": "Aujourd’hui"
+  },
+  "tray.new_mail": {
+    "message": "Nouveau message"
+  },
+  "tray.no_unread": {
+    "message": "Aucun message non lu"
+  },
+  "tray.open": {
+    "message": "Ouvrir Sirona Mail"
+  },
+  "tray.quit": {
+    "message": "Quitter"
+  },
+  "tray.unread": {
+    "message": "{count} non lus"
+  },
+  "unsubscribe.button": {
+    "message": "Se désabonner"
+  },
+  "unsubscribe.done": {
+    "message": "Désabonnement effectué. Cela peut prendre quelques jours."
+  },
+  "unsubscribe.failed": {
+    "message": "Désabonnement impossible : {reason}"
+  },
+  "unsubscribe.list": {
+    "message": "Ce message provient d’une liste de diffusion."
+  },
+  "unsubscribe.text": {
+    "message": "La liste est informée immédiatement ; aucune page ne s’ouvre."
+  },
+  "unsubscribe.title": {
+    "message": "Se désabonner de {sender} ?"
+  },
+  "viewer.status.attachments": {
+    "message": "{count, plural, one {# pièce jointe} other {# pièces jointes}}"
+  },
+  "viewer.status.fitted": {
+    "message": "Réduit pour s’ajuster ({percent} %)"
+  },
+  "viewer.status.html": {
+    "message": "HTML"
+  },
+  "viewer.status.pictures_blocked": {
+    "message": "Images distantes bloquées"
+  },
+  "viewer.status.pictures_shown": {
+    "message": "Images distantes affichées"
+  },
+  "viewer.status.plain": {
+    "message": "Texte brut"
+  },
+  "viewer.zoom.in": {
+    "message": "Zoom avant"
+  },
+  "viewer.zoom.out": {
+    "message": "Zoom arrière"
+  },
+  "viewer.zoom.reset": {
+    "message": "Revenir à 100 %"
+  },
+  "common.close": {
+    "message": "Fermer"
+  },
+  "common.more": {
+    "message": "Autres actions"
+  },
+  "calendar.month.previous": {
+    "message": "Mois précédent"
+  },
+  "calendar.month.next": {
+    "message": "Mois suivant"
+  },
+  "settings.ai.key_paste": {
+    "message": "Collez la clé depuis le site web du service"
+  },
+  "settings.ai.model_choose": {
+    "message": "Choisissez un modèle"
+  },
+  "settings.ai.model_find": {
+    "message": "Rechercher un modèle"
+  },
+  "settings.ai.model_hint": {
+    "message": "Nom du modèle"
+  },
+  "settings.ai.other": {
+    "message": "Autre serveur…"
+  },
+  "settings.ai.service": {
+    "message": "Service"
+  },
+  "settings.ai.models_failed": {
+    "message": "Le service n’a fourni aucune liste de modèles : {reason}"
+  },
+  "ai.translate.asking": {
+    "message": "Traduction en {to}…"
+  },
+  "ai.translate.done": {
+    "message": "Traduit : {from} → {to}"
+  },
+  "ai.translate.into": {
+    "message": "Traduction en {to}"
+  },
+  "ai.translate.language": {
+    "message": "Traduire en"
+  },
+  "ai.translate.original": {
+    "message": "Afficher l’original"
+  },
+  "ai.translate.check": {
+    "message": "Traduit par {model}, qui peut se tromper ; vérifiez ce qui compte."
+  },
+  "ai.translate.nothing": {
+    "message": "Ce message n’a aucun texte à traduire."
+  },
+  "mail.group.this_week": {
+    "message": "Cette semaine"
+  },
+  "mail.group.this_month": {
+    "message": "Ce mois-ci"
+  },
+  "mail.group.last_month": {
+    "message": "Le mois dernier"
+  },
+  "settings.ai.sent_open": {
+    "message": "{count, plural, =0 {Rien d’envoyé} one {Afficher la # requête…} other {Afficher les # requêtes…}}"
+  },
+  "attachments.download": {
+    "message": "Télécharger"
+  },
+  "attachments.print": {
+    "message": "Imprimer"
+  },
+  "ribbon.reading_pane.right": {
+    "message": "Afficher à droite"
+  },
+  "ribbon.reading_pane.bottom": {
+    "message": "Afficher en bas"
+  },
+  "ribbon.reading_pane.off": {
+    "message": "Plein écran"
+  },
+  "ribbon.reading_pane.popout": {
+    "message": "Fenêtre séparée uniquement"
+  },
+  "ribbon.density.roomy": {
+    "message": "Aérée"
+  },
+  "ribbon.density.cozy": {
+    "message": "Confortable"
+  },
+  "ribbon.density.compact": {
+    "message": "Compacte"
+  },
+  "ribbon.view_settings": {
+    "message": "Paramètres d’affichage"
+  },
+  "ribbon.conversations": {
+    "message": "Conversations"
+  },
+  "ribbon.message_preview": {
+    "message": "Aperçu des messages"
+  },
+  "ribbon.ribbon": {
+    "message": "Ruban"
+  },
+  "ribbon.folder_pane": {
+    "message": "Volet des dossiers"
+  },
+  "ribbon.reading_pane": {
+    "message": "Volet de lecture"
+  },
+  "ribbon.density": {
+    "message": "Densité"
+  },
+  "ribbon.settings": {
+    "message": "Réglages"
+  },
+  "ribbon.messages": {
+    "message": "Messages"
+  },
+  "ribbon.layout": {
+    "message": "Disposition"
+  },
+  "mail.column.from": {
+    "message": "De"
+  },
+  "mail.column.subject": {
+    "message": "Objet"
+  },
+  "mail.column.received": {
+    "message": "Reçu"
+  },
+  "reading.close": {
+    "message": "Fermer"
+  },
+  "reading.previous": {
+    "message": "Message précédent"
+  },
+  "reading.next": {
+    "message": "Message suivant"
+  },
+  "toolbar.block": {
+    "message": "Bloquer"
+  },
+  "toolbar.meeting": {
+    "message": "Réunion"
+  },
+  "toolbar.meeting.tip": {
+    "message": "Répondre par une réunion : tous les participants à ce message sont invités"
+  },
+  "toolbar.categorize": {
+    "message": "Classer"
+  },
+  "toolbar.print": {
+    "message": "Imprimer"
+  },
+  "ribbon.print": {
+    "message": "Imprimer"
+  },
+  "calendar.span.days": {
+    "message": "{count} jours"
+  },
+  "calendar.span.day_count": {
+    "message": "{count, plural, one {# jour} other {# jours}}"
+  },
+  "ribbon.time_scale": {
+    "message": "Échelle de temps"
+  },
+  "ribbon.time_scale.minutes": {
+    "message": "{minutes} minutes"
+  },
+  "ribbon.calendar_settings": {
+    "message": "Paramètres du calendrier"
+  },
+  "settings.time_scale": {
+    "message": "Échelle de temps"
+  },
+  "settings.week_numbers": {
+    "message": "Afficher les numéros de semaine"
+  },
+  "contacts.favourites": {
+    "message": "Favoris"
+  },
+  "toolbar.email_contact": {
+    "message": "E-mail"
+  },
+  "toolbar.share_vcard": {
+    "message": "Partager en vCard"
+  },
+  "toolbar.favourite": {
+    "message": "Favori"
+  },
+  "ribbon.name_order": {
+    "message": "Afficher les noms"
+  },
+  "ribbon.name_order.first": {
+    "message": "Prénom d’abord"
+  },
+  "ribbon.name_order.last": {
+    "message": "Nom d’abord"
+  }
+}

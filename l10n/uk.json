@@ -1,0 +1,3644 @@
+{
+  "about.close": {
+    "message": "Закрити"
+  },
+  "about.libraries": {
+    "message": "Бібліотеки"
+  },
+  "about.licence.lead": {
+    "message": "Вільне програмне забезпечення за ліцензією"
+  },
+  "about.made_with": {
+    "message": "Створено за допомогою"
+  },
+  "about.part.async_imap": {
+    "message": "Обмінюється даними з IMAP-серверами."
+  },
+  "about.part.blitz": {
+    "message": "Показує HTML-листи."
+  },
+  "about.part.calcard": {
+    "message": "Читає та записує календарі й картки контактів."
+  },
+  "about.part.chrono": {
+    "message": "Дати та часові пояси."
+  },
+  "about.part.gpui": {
+    "message": "Малює вікна."
+  },
+  "about.part.gpui_kit": {
+    "message": "Кнопки, списки, меню та діалогові вікна."
+  },
+  "about.part.hickory": {
+    "message": "Знаходить поштові сервери адреси."
+  },
+  "about.part.keyring": {
+    "message": "Зберігає паролі в системному сховищі ключів."
+  },
+  "about.part.lettre": {
+    "message": "Надсилає пошту через SMTP."
+  },
+  "about.part.lucide": {
+    "message": "Значки."
+  },
+  "about.part.mail_parser": {
+    "message": "Читає та записує повідомлення."
+  },
+  "about.part.reqwest": {
+    "message": "Обмінюється даними з Microsoft Graph, Gmail і вебкалендарями."
+  },
+  "about.part.roxmltree": {
+    "message": "Читає відповіді CalDAV і CardDAV."
+  },
+  "about.part.rusqlite": {
+    "message": "Зберігає пошту для читання офлайн."
+  },
+  "about.part.rustcrypto": {
+    "message": "Блокує профіль головним паролем."
+  },
+  "about.part.rustls": {
+    "message": "Шифрує кожне зʼєднання."
+  },
+  "about.part.serde": {
+    "message": "Читає та записує параметри."
+  },
+  "about.part.simple_icons": {
+    "message": "Логотип Apple у списку облікових записів."
+  },
+  "about.part.spellbook": {
+    "message": "Перевіряє правопис за словниками Hunspell."
+  },
+  "about.part.tokio": {
+    "message": "Виконує мережеву роботу."
+  },
+  "about.part.vello": {
+    "message": "Відмальовує HTML-листи та компонує їхній текст."
+  },
+  "about.part.zbus": {
+    "message": "Взаємодіє зі стільницею Linux."
+  },
+  "about.shipped": {
+    "message": "Постачається разом із програмою"
+  },
+  "about.tagline": {
+    "message": "Пошта, календар і контакти ваших облікових записів на компʼютері."
+  },
+  "about.title": {
+    "message": "Про {name}"
+  },
+  "about.trademarks": {
+    "message": "Google і Gmail є товарними знаками Google LLC. Microsoft і Outlook є товарними знаками групи компаній Microsoft. Apple та iCloud є товарними знаками Apple Inc., зареєстрованими в США та інших країнах. Yahoo, AOL і Fastmail є товарними знаками відповідних власників. Їхні назви й логотипи лише показують, у якій службі створено обліковий запис; Sirona Mail не повʼязана з ними й не схвалена ними."
+  },
+  "about.trademarks.title": {
+    "message": "Товарні знаки"
+  },
+  "about.version": {
+    "message": "Версія {version}"
+  },
+  "account.add.title": {
+    "message": "Додавання облікового запису"
+  },
+  "account.button.back": {
+    "message": "Назад"
+  },
+  "account.button.cancel": {
+    "message": "Скасувати"
+  },
+  "account.button.finish": {
+    "message": "Готово"
+  },
+  "account.button.next": {
+    "message": "Далі"
+  },
+  "account.button.save": {
+    "message": "Зберегти"
+  },
+  "account.check.checking": {
+    "message": "Перевірка серверів…"
+  },
+  "account.check.failed": {
+    "message": "{reason} Виправте це або натисніть «Зберегти» ще раз, щоб залишити як є."
+  },
+  "account.edit.title": {
+    "message": "Редагування облікового запису"
+  },
+  "account.field.address": {
+    "message": "Електронна адреса"
+  },
+  "account.field.aliases": {
+    "message": "Інші адреси"
+  },
+  "account.field.aliases.placeholder": {
+    "message": "Інші адреси для надсилання, якщо є"
+  },
+  "account.field.apple": {
+    "message": "Обліковий запис Apple"
+  },
+  "account.field.apple.placeholder": {
+    "message": "Електронна адреса, з якою ви входите в Apple"
+  },
+  "account.field.caldav.placeholder": {
+    "message": "Сервер CalDAV: https://…"
+  },
+  "account.field.carddav.placeholder": {
+    "message": "Сервер CardDAV: https://…"
+  },
+  "account.field.client_id": {
+    "message": "ID клієнта"
+  },
+  "account.field.client_secret": {
+    "message": "Секрет клієнта"
+  },
+  "account.field.colour": {
+    "message": "Колір"
+  },
+  "account.field.ews": {
+    "message": "Сервер Exchange"
+  },
+  "account.field.icon": {
+    "message": "Значок"
+  },
+  "account.field.imap": {
+    "message": "IMAP-сервер"
+  },
+  "account.field.incoming": {
+    "message": "Пошта через"
+  },
+  "account.field.jmap": {
+    "message": "JMAP-сервер"
+  },
+  "account.field.name": {
+    "message": "Назва облікового запису"
+  },
+  "account.field.name.placeholder": {
+    "message": "Домен адреси"
+  },
+  "account.field.password": {
+    "message": "Пароль"
+  },
+  "account.field.password.new": {
+    "message": "Новий пароль"
+  },
+  "account.field.password.unchanged": {
+    "message": "Без змін"
+  },
+  "account.field.pop3": {
+    "message": "POP3-сервер"
+  },
+  "account.field.sender": {
+    "message": "Ваше імʼя"
+  },
+  "account.field.sender.placeholder": {
+    "message": "Ваше імʼя"
+  },
+  "account.field.signature": {
+    "message": "Підпис"
+  },
+  "account.field.smtp": {
+    "message": "SMTP-сервер"
+  },
+  "account.field.username": {
+    "message": "Імʼя користувача"
+  },
+  "account.field.username.placeholder": {
+    "message": "Електронна адреса"
+  },
+  "account.finish.note": {
+    "message": "«Готово» відкриває обліковий запис. Спочатку завантажаться папки й найновіші листи, потім календарі та контакти."
+  },
+  "account.finish.note.google": {
+    "message": "«Готово» відкриває браузер для входу в Google, а потім обліковий запис. Спочатку завантажаться папки й найновіші листи, потім календарі та контакти."
+  },
+  "account.finish.note.microsoft": {
+    "message": "«Готово» відкриває браузер для входу в Microsoft, а потім обліковий запис. Спочатку завантажаться папки й найновіші листи, потім календарі та контакти."
+  },
+  "account.hint.apple": {
+    "message": "Для календарів і контактів, якщо відрізняється від адреси iCloud Mail."
+  },
+  "account.hint.ews": {
+    "message": "Його адреса, наприклад mail.example.com; /EWS/Exchange.asmx додається автоматично. Exchange і grommunio обслуговують також календар і контакти."
+  },
+  "account.hint.ews_username": {
+    "message": "Часто DOMAIN\\name або повна адреса; порожнє поле означає адресу."
+  },
+  "account.hint.google": {
+    "message": "Від вашого застосунку Google, як описано в README › Google sign-in. Вхід виконується в браузері."
+  },
+  "account.hint.jmap": {
+    "message": "Його адреса, наприклад api.fastmail.com; сеанс визначається там."
+  },
+  "account.hint.microsoft": {
+    "message": "Від вашого застосунку Microsoft Entra. Вхід виконується в браузері."
+  },
+  "account.hint.pop3": {
+    "message": "Лише «Вхідні», листи залишаються на сервері; позначки прочитаного зберігаються на цьому компʼютері."
+  },
+  "account.hint.token": {
+    "message": "Залиште порожнім, якщо паролем є API-токен."
+  },
+  "account.icon.address_first": {
+    "message": "Спочатку введіть адресу; значок дає вебсайт її домену."
+  },
+  "account.icon.looking": {
+    "message": "Пошук значка {domain}…"
+  },
+  "account.icon.none": {
+    "message": "{domain} не має значка, який може використати програма."
+  },
+  "account.icon.not_picture": {
+    "message": "Цей файл не є зображенням, яке може прочитати програма."
+  },
+  "account.icon.photo": {
+    "message": "Фото облікового запису"
+  },
+  "account.icon.photo.looking": {
+    "message": "Отримання фото облікового запису…"
+  },
+  "account.icon.photo.none": {
+    "message": "Фото не отримано. В обліковий запис Google, доданий до цієї версії, потрібно увійти знову, щоб дозволити це."
+  },
+  "account.icon.photo.tooltip": {
+    "message": "Фото облікового запису, з яким ви входите"
+  },
+  "account.icon.picture": {
+    "message": "Зображення…"
+  },
+  "account.icon.site": {
+    "message": "Значок сайту"
+  },
+  "account.icon.site.tooltip": {
+    "message": "Значок вебсайту домену адреси"
+  },
+  "account.icon.use": {
+    "message": "Вибрати"
+  },
+  "account.lookup.exchange": {
+    "message": "{domain} використовує Exchange ({source}): адресу та ваше імʼя для входу заповнено."
+  },
+  "account.lookup.found": {
+    "message": "Знайдено в {source}. Перевірте дані й натисніть «Далі»."
+  },
+  "account.lookup.google": {
+    "message": "Пошта {domain} розміщена в Google ({source}), тому вхід виконується через Google."
+  },
+  "account.lookup.looking": {
+    "message": "Пошук серверів {domain}…"
+  },
+  "account.lookup.microsoft": {
+    "message": "Пошта {domain} розміщена в Microsoft ({source}), тому вхід виконується через Microsoft."
+  },
+  "account.lookup.none": {
+    "message": "Не знайдено параметрів для {domain}. Введіть його сервери."
+  },
+  "account.manager.about": {
+    "message": "Увімкніть або вимкніть модулі кожного облікового запису. Панель вкладок показує облікові записи в цьому порядку."
+  },
+  "account.manager.add": {
+    "message": "Додати обліковий запис…"
+  },
+  "account.manager.add_shared": {
+    "message": "Додати спільну поштову скриньку…"
+  },
+  "account.manager.auto_reply": {
+    "message": "Автоматичні відповіді…"
+  },
+  "account.manager.close": {
+    "message": "Закрити"
+  },
+  "account.manager.column.account": {
+    "message": "Обліковий запис"
+  },
+  "account.manager.column.status": {
+    "message": "Стан"
+  },
+  "account.manager.edit": {
+    "message": "Змінити…"
+  },
+  "account.manager.move_down": {
+    "message": "Перемістити вниз"
+  },
+  "account.manager.move_up": {
+    "message": "Перемістити вгору"
+  },
+  "account.manager.receive": {
+    "message": "З іншого пристрою…"
+  },
+  "account.manager.remove": {
+    "message": "Видалити…"
+  },
+  "account.manager.rules": {
+    "message": "Правила…"
+  },
+  "account.manager.samples": {
+    "message": "Приклади облікових записів показуються, доки ви не додасте власні."
+  },
+  "account.manager.share": {
+    "message": "Поділитися…"
+  },
+  "account.manager.title": {
+    "message": "Облікові записи"
+  },
+  "account.password.aol": {
+    "message": "Пароль програми: в AOL Account security › Generate app password."
+  },
+  "account.password.fastmail": {
+    "message": "Пароль програми: у Fastmail Settings › Privacy & Security › App passwords."
+  },
+  "account.password.icloud": {
+    "message": "Пароль для певної програми: account.apple.com › Sign-In and Security."
+  },
+  "account.password.yahoo": {
+    "message": "Пароль програми: у Yahoo Account security › Generate app password."
+  },
+  "account.problem.address": {
+    "message": "Введіть електронну адресу облікового запису."
+  },
+  "account.problem.aliases": {
+    "message": "Інші адреси: {reason}"
+  },
+  "account.problem.caldav": {
+    "message": "Введіть адресу сервера календарів або залиште «Календар» вимкненим."
+  },
+  "account.problem.carddav": {
+    "message": "Введіть адресу сервера контактів або залиште «Контакти» вимкненими."
+  },
+  "account.problem.ews_server": {
+    "message": "Введіть адресу сервера Exchange."
+  },
+  "account.problem.google_app": {
+    "message": "Для входу через Google потрібні ID і секрет клієнта вашого застосунку (README › Google sign-in)."
+  },
+  "account.problem.imap_server": {
+    "message": "Введіть IMAP-сервер."
+  },
+  "account.problem.jmap_server": {
+    "message": "Введіть адресу сеансу JMAP."
+  },
+  "account.problem.locked": {
+    "message": "Збережені дані для входу заблоковано. Спочатку розблокуйте їх у меню «Параметри › Профіль»."
+  },
+  "account.problem.microsoft_app": {
+    "message": "Для входу через Microsoft потрібен ID клієнта вашого застосунку."
+  },
+  "account.problem.no_service": {
+    "message": "Увімкніть принаймні один із них."
+  },
+  "account.problem.password": {
+    "message": "Введіть пароль."
+  },
+  "account.problem.password_not_saved": {
+    "message": "Не вдалося зберегти пароль у профілі."
+  },
+  "account.problem.pop3_server": {
+    "message": "Введіть POP3-сервер."
+  },
+  "account.problem.port": {
+    "message": "{text} не є номером порту."
+  },
+  "account.problem.sending_remove": {
+    "message": "Триває надсилання листа. Видаліть обліковий запис, коли його буде надіслано."
+  },
+  "account.problem.sending_save": {
+    "message": "Триває надсилання листа. Збережіть ще раз, коли його буде надіслано."
+  },
+  "account.problem.window_closed": {
+    "message": "Головне вікно закрито."
+  },
+  "account.provider.fastmail.about": {
+    "message": "Пошта, календарі та контакти Fastmail"
+  },
+  "account.provider.google.about": {
+    "message": "Gmail або Google Workspace"
+  },
+  "account.provider.icloud.about": {
+    "message": "Пошта, календар і контакти iCloud"
+  },
+  "account.provider.microsoft.about": {
+    "message": "Outlook.com, Microsoft 365 (робочий або навчальний)"
+  },
+  "account.provider.other": {
+    "message": "Інший поштовий обліковий запис"
+  },
+  "account.provider.other.about": {
+    "message": "Будь-який постачальник; його сервери визначаються автоматично"
+  },
+  "account.provider.yahoo.about": {
+    "message": "Пошта й календар Yahoo"
+  },
+  "account.remove.confirm": {
+    "message": "Вилучити"
+  },
+  "account.remove.text": {
+    "message": "{address} буде видалено з Sirona Mail разом зі збереженими даними для входу та поштою, календарями й контактами на цьому компʼютері. На сервері вони залишаться."
+  },
+  "account.remove.title": {
+    "message": "Видалити {name}?"
+  },
+  "account.service.calendar.about": {
+    "message": "Події його календарів у модулі «Календар»."
+  },
+  "account.service.contacts.about": {
+    "message": "Його адресні книги в модулі «Контакти»."
+  },
+  "account.service.mail.about": {
+    "message": "Його папки та повідомлення в модулі «Пошта»."
+  },
+  "account.service.no_server": {
+    "message": "Для нього не вказано сервер. Додайте його за допомогою команди «Змінити…»."
+  },
+  "account.service.not_offered": {
+    "message": "Цей постачальник не надає це іншим програмам."
+  },
+  "account.service.notes.about": {
+    "message": "Його нотатки в модулі «Нотатки» (Exchange і grommunio)."
+  },
+  "account.service.tasks.about": {
+    "message": "Його списки завдань у модулі «Завдання»."
+  },
+  "account.service.unoffered": {
+    "message": "Сервер не надає це обліковому запису, тому його вимкнено. Відредагуйте та збережіть обліковий запис, щоб запитати ще раз."
+  },
+  "account.status.connected": {
+    "message": "Підключено"
+  },
+  "account.status.connecting": {
+    "message": "Підключення…"
+  },
+  "account.status.failed": {
+    "message": "Помилка"
+  },
+  "account.status.not_opened": {
+    "message": "Ще не відкрито"
+  },
+  "account.status.off": {
+    "message": "Вимкнено"
+  },
+  "account.status.sign_in": {
+    "message": "Потрібен вхід"
+  },
+  "account.status.signing_in": {
+    "message": "Вхід…"
+  },
+  "account.step.connect.about": {
+    "message": "Увійдіть і вкажіть, де розміщена пошта."
+  },
+  "account.step.connect.title": {
+    "message": "Підключитися"
+  },
+  "account.step.finish.about": {
+    "message": "Назвіть обліковий запис і виберіть, як його показувати."
+  },
+  "account.step.finish.title": {
+    "message": "Завершення"
+  },
+  "account.step.provider.about": {
+    "message": "Щоб продовжити, виберіть свого постачальника пошти."
+  },
+  "account.step.provider.title": {
+    "message": "Постачальник"
+  },
+  "account.step.services.about": {
+    "message": "Виберіть, що додає обліковий запис."
+  },
+  "account.step.services.title": {
+    "message": "Послуги"
+  },
+  "ai.asking": {
+    "message": "Запит до {model}…"
+  },
+  "ai.copy": {
+    "message": "Копіювати"
+  },
+  "ai.failed": {
+    "message": "Сервер моделі відповів: {reason}"
+  },
+  "ai.held.encrypted": {
+    "message": "Зашифровані листи ніколи не надсилаються моделі."
+  },
+  "ai.held.junk": {
+    "message": "Листи з папки «Небажана пошта» ніколи не надсилаються моделі."
+  },
+  "ai.held.secret": {
+    "message": "Коди входу та листи про скидання пароля ніколи не надсилаються моделі."
+  },
+  "ai.not_allowed": {
+    "message": "Звичайний http:// дозволено лише для сервера на цьому компʼютері."
+  },
+  "ai.review.more": {
+    "message": "{count, plural, one {ще # символ, показаний у «Параметри › AI» після надсилання} few {ще # символи, показані в «Параметри › AI» після надсилання} many {ще # символів, показаних у «Параметри › AI» після надсилання} other {ще # символу, показаного в «Параметри › AI» після надсилання}}"
+  },
+  "ai.review.send": {
+    "message": "Надіслати"
+  },
+  "ai.review.server": {
+    "message": "Сервер: {server}"
+  },
+  "ai.review.stop": {
+    "message": "Більше не питати"
+  },
+  "ai.review.title": {
+    "message": "Надіслати це моделі {model}?"
+  },
+  "ai.summary": {
+    "message": "Підсумок"
+  },
+  "app.no_tabs": {
+    "message": "У жодному обліковому записі не ввімкнено модулів. Увімкніть їх у вікні «Облікові записи» з меню значка шестірні."
+  },
+  "app.password.placeholder": {
+    "message": "Пароль"
+  },
+  "app.quit": {
+    "message": "Вийти"
+  },
+  "app.samples.banner": {
+    "message": "Приклади облікових записів. Додайте власні зі списку облікових записів угорі бічної смуги."
+  },
+  "app.samples.failed": {
+    "message": "Приклади облікових записів: {reason}"
+  },
+  "app.search.calendar": {
+    "message": "Пошук у календарі"
+  },
+  "app.search.contacts": {
+    "message": "Пошук контактів"
+  },
+  "app.search.mail": {
+    "message": "Пошук пошти"
+  },
+  "app.search.notes": {
+    "message": "Пошук нотаток"
+  },
+  "app.search.tasks": {
+    "message": "Пошук завдань"
+  },
+  "app.signins_reset": {
+    "message": "Не вдалося відкрити збережені дані для входу на цьому компʼютері. Увійдіть у свої облікові записи знову. Щоб наступного разу уникнути цього, установіть головний пароль у меню «Параметри › Профіль»."
+  },
+  "app.task.add.placeholder": {
+    "message": "Додати завдання"
+  },
+  "app.unoffered.notes": {
+    "message": "{account} не має нотаток, доступних для Sirona Mail, тому модуль «Нотатки» вимкнено."
+  },
+  "app.unoffered.tasks": {
+    "message": "{account} не має завдань, доступних для Sirona Mail, тому модуль «Завдання» вимкнено."
+  },
+  "app.update.available": {
+    "message": "Вийшла нова версія {name} {version}."
+  },
+  "app.update.bad_checksum": {
+    "message": "Завантажений файл не відповідає контрольній сумі, тому його не інстальовано."
+  },
+  "app.update.failed": {
+    "message": "Оновлення не інстальовано: {reason}"
+  },
+  "app.update.install": {
+    "message": "Інсталювати"
+  },
+  "app.update.installed": {
+    "message": "Нову версію {name} установлено. Перезапустіть, щоб користуватися нею."
+  },
+  "app.update.installing": {
+    "message": "Завантаження версії {version}…"
+  },
+  "app.update.no_checksum": {
+    "message": "У випуску немає контрольної суми програми для цього компʼютера, тому її не інстальовано."
+  },
+  "app.update.no_file": {
+    "message": "У цьому випуску немає програми для цього компʼютера; завантажте її зі сторінки випуску."
+  },
+  "app.update.not_writable": {
+    "message": "Запис у {folder} неможливий; якщо програму інсталювала система, оновіть її через менеджер пакунків системи."
+  },
+  "app.update.restart": {
+    "message": "Перезапустити"
+  },
+  "app.update.whats_new": {
+    "message": "Що нового"
+  },
+  "app.view.calendar": {
+    "message": "Календар"
+  },
+  "app.view.contacts": {
+    "message": "Контакти"
+  },
+  "app.view.mail": {
+    "message": "Пошта"
+  },
+  "app.view.notes": {
+    "message": "Нотатки"
+  },
+  "app.view.tasks": {
+    "message": "Завдання"
+  },
+  "attachments.message_file": {
+    "message": "повідомлення"
+  },
+  "attachments.open_as": {
+    "message": "Відкрити в…"
+  },
+  "attachments.open_external": {
+    "message": "Відкрити в програмі за замовчуванням"
+  },
+  "attachments.open_preview": {
+    "message": "Перегляд"
+  },
+  "attachments.open_tab": {
+    "message": "Відкрити в новій вкладці"
+  },
+  "attachments.preview.close": {
+    "message": "Закрити"
+  },
+  "attachments.preview.open": {
+    "message": "Відкрити в іншій програмі"
+  },
+  "attachments.save": {
+    "message": "Зберегти…"
+  },
+  "attachments.save_all": {
+    "message": "Зберегти все…"
+  },
+  "attachments.save_dialog_failed": {
+    "message": "Не вдалося відкрити діалогове вікно збереження: {reason}"
+  },
+  "attachments.save_failed": {
+    "message": "Не вдалося зберегти {file}: {reason}"
+  },
+  "attachments.save_here": {
+    "message": "Зберегти тут"
+  },
+  "attachments.source_file": {
+    "message": "джерело повідомлення"
+  },
+  "attachments.winmail_unreadable": {
+    "message": "Не вдалося прочитати цей файл winmail.dat."
+  },
+  "auto_reply.cancel": {
+    "message": "Скасувати"
+  },
+  "auto_reply.contacts_only": {
+    "message": "Відповідати лише людям із моїх контактів"
+  },
+  "auto_reply.exchange.address": {
+    "message": "Для автоматичних відповідей іменем для входу має бути електронна адреса облікового запису."
+  },
+  "auto_reply.first_day": {
+    "message": "Перший день"
+  },
+  "auto_reply.first_day.none": {
+    "message": "Відсьогодні"
+  },
+  "auto_reply.last_before_first": {
+    "message": "Останній день передує першому."
+  },
+  "auto_reply.last_day": {
+    "message": "Останній день"
+  },
+  "auto_reply.last_day.none": {
+    "message": "Доки не вимкнути"
+  },
+  "auto_reply.main_closed": {
+    "message": "Головне вікно закрито."
+  },
+  "auto_reply.message": {
+    "message": "Повідомлення"
+  },
+  "auto_reply.no_text": {
+    "message": "Напишіть відповідь для надсилання."
+  },
+  "auto_reply.on": {
+    "message": "Надсилати автоматичні відповіді"
+  },
+  "auto_reply.read_failed": {
+    "message": "Не вдалося прочитати параметри: {reason}"
+  },
+  "auto_reply.reading": {
+    "message": "Читання параметрів…"
+  },
+  "auto_reply.save": {
+    "message": "Зберегти"
+  },
+  "auto_reply.save_failed": {
+    "message": "Не збережено: {reason}"
+  },
+  "auto_reply.saving": {
+    "message": "Збереження…"
+  },
+  "auto_reply.subject": {
+    "message": "Тема"
+  },
+  "auto_reply.title": {
+    "message": "Автоматичні відповіді"
+  },
+  "calendar.agenda.empty": {
+    "message": "Нічого не заплановано"
+  },
+  "calendar.agenda.today": {
+    "message": "Сьогодні, {day}"
+  },
+  "calendar.all_day": {
+    "message": "Увесь день"
+  },
+  "calendar.birthday": {
+    "message": "День народження: {name}"
+  },
+  "calendar.birthday.age": {
+    "message": "День народження: {name} ({age})"
+  },
+  "calendar.birthdays": {
+    "message": "Дні народження"
+  },
+  "calendar.card.accepted": {
+    "message": "Прийнято"
+  },
+  "calendar.card.declined": {
+    "message": "Відхилено"
+  },
+  "calendar.card.delete": {
+    "message": "Видалити"
+  },
+  "calendar.card.edit": {
+    "message": "Правка"
+  },
+  "calendar.card.join": {
+    "message": "Приєднатися"
+  },
+  "calendar.card.more_people": {
+    "message": "{count, plural, one {і ще #} few {і ще #} many {і ще #} other {і ще #}}"
+  },
+  "calendar.card.no_reply": {
+    "message": "Немає відповіді"
+  },
+  "calendar.card.organizer": {
+    "message": "Організатор"
+  },
+  "calendar.card.tentative": {
+    "message": "Під питанням"
+  },
+  "calendar.changed_elsewhere": {
+    "message": "тим часом це змінили або видалили в іншому місці. Тепер календар показує актуальний стан."
+  },
+  "calendar.country.australia": {
+    "message": "Австралія"
+  },
+  "calendar.country.austria": {
+    "message": "Австрія"
+  },
+  "calendar.country.brazil": {
+    "message": "Бразилія"
+  },
+  "calendar.country.bulgaria": {
+    "message": "Болгарія"
+  },
+  "calendar.country.canada": {
+    "message": "Канада"
+  },
+  "calendar.country.china": {
+    "message": "Китай"
+  },
+  "calendar.country.croatia": {
+    "message": "Хорватія"
+  },
+  "calendar.country.czechia": {
+    "message": "Чехія"
+  },
+  "calendar.country.denmark": {
+    "message": "Данія"
+  },
+  "calendar.country.finland": {
+    "message": "Фінляндія"
+  },
+  "calendar.country.france": {
+    "message": "Франція"
+  },
+  "calendar.country.germany": {
+    "message": "Німеччина"
+  },
+  "calendar.country.greece": {
+    "message": "Греція"
+  },
+  "calendar.country.hungary": {
+    "message": "Угорщина"
+  },
+  "calendar.country.india": {
+    "message": "Індія"
+  },
+  "calendar.country.ireland": {
+    "message": "Ірландія"
+  },
+  "calendar.country.italy": {
+    "message": "Італія"
+  },
+  "calendar.country.japan": {
+    "message": "Японія"
+  },
+  "calendar.country.latvia": {
+    "message": "Латвія"
+  },
+  "calendar.country.lithuania": {
+    "message": "Литва"
+  },
+  "calendar.country.mexico": {
+    "message": "Мексика"
+  },
+  "calendar.country.netherlands": {
+    "message": "Нідерланди"
+  },
+  "calendar.country.new_zealand": {
+    "message": "Нова Зеландія"
+  },
+  "calendar.country.norway": {
+    "message": "Норвегія"
+  },
+  "calendar.country.poland": {
+    "message": "Польща"
+  },
+  "calendar.country.portugal": {
+    "message": "Португалія"
+  },
+  "calendar.country.romania": {
+    "message": "Румунія"
+  },
+  "calendar.country.russia": {
+    "message": "Росія"
+  },
+  "calendar.country.slovakia": {
+    "message": "Словаччина"
+  },
+  "calendar.country.slovenia": {
+    "message": "Словенія"
+  },
+  "calendar.country.spain": {
+    "message": "Іспанія"
+  },
+  "calendar.country.sweden": {
+    "message": "Швеція"
+  },
+  "calendar.country.switzerland": {
+    "message": "Швейцарія"
+  },
+  "calendar.country.turkey": {
+    "message": "Туреччина"
+  },
+  "calendar.country.ukraine": {
+    "message": "Україна"
+  },
+  "calendar.country.united_kingdom": {
+    "message": "Велика Британія"
+  },
+  "calendar.country.united_states": {
+    "message": "Сполучені Штати"
+  },
+  "calendar.date.agenda": {
+    "message": "%A, %-d %B"
+  },
+  "calendar.date.month": {
+    "message": "%B"
+  },
+  "calendar.date.short": {
+    "message": "%a, %-d %b"
+  },
+  "calendar.date.short_time": {
+    "message": "%a, %-d %b, %H:%M"
+  },
+  "calendar.date.short_year": {
+    "message": "%a, %-d %b %Y"
+  },
+  "calendar.date.weekday": {
+    "message": "%a"
+  },
+  "calendar.delete.button": {
+    "message": "Видалити"
+  },
+  "calendar.delete.text": {
+    "message": "Календар і всі його події буде видалено на сервері."
+  },
+  "calendar.delete.title": {
+    "message": "Видалити {name}?"
+  },
+  "calendar.dialog.cancel": {
+    "message": "Скасувати"
+  },
+  "calendar.dialog.checking": {
+    "message": "Перевірка посилання…"
+  },
+  "calendar.dialog.colour": {
+    "message": "Колір"
+  },
+  "calendar.dialog.country": {
+    "message": "Країна"
+  },
+  "calendar.dialog.edit": {
+    "message": "Редагування календаря"
+  },
+  "calendar.dialog.holidays": {
+    "message": "Додавання свят"
+  },
+  "calendar.dialog.link": {
+    "message": "Посилання"
+  },
+  "calendar.dialog.link_placeholder": {
+    "message": "https://… або webcal://…"
+  },
+  "calendar.dialog.name": {
+    "message": "Ім’я"
+  },
+  "calendar.dialog.name_or_own": {
+    "message": "Назва (якщо порожньо — власна назва календаря)"
+  },
+  "calendar.dialog.new": {
+    "message": "Новий календар"
+  },
+  "calendar.dialog.no_link": {
+    "message": "Вставте посилання на календар."
+  },
+  "calendar.dialog.no_name": {
+    "message": "Укажіть назву."
+  },
+  "calendar.dialog.not_a_calendar": {
+    "message": "За посиланням не отримано календаря: {reason}"
+  },
+  "calendar.dialog.save": {
+    "message": "Зберегти"
+  },
+  "calendar.dialog.subscribe": {
+    "message": "Підписка на календар"
+  },
+  "calendar.dialog.subscribe_button": {
+    "message": "Підписатися"
+  },
+  "calendar.holidays.name": {
+    "message": "Свята: {country}"
+  },
+  "calendar.import.button": {
+    "message": "Імпортувати"
+  },
+  "calendar.list.add": {
+    "message": "Додати календар"
+  },
+  "calendar.list.delete": {
+    "message": "Видалити…"
+  },
+  "calendar.list.edit": {
+    "message": "Змінити…"
+  },
+  "calendar.list.empty": {
+    "message": "У цьому обліковому записі немає календарів."
+  },
+  "calendar.list.export": {
+    "message": "Експортувати…"
+  },
+  "calendar.list.heading": {
+    "message": "МОЇ КАЛЕНДАРІ"
+  },
+  "calendar.list.holidays": {
+    "message": "Додати свята…"
+  },
+  "calendar.list.import": {
+    "message": "Імпортувати події…"
+  },
+  "calendar.list.new": {
+    "message": "Новий календар…"
+  },
+  "calendar.list.subscribe": {
+    "message": "Підписатися на календар…"
+  },
+  "calendar.list.unsubscribe": {
+    "message": "Скасувати підписку…"
+  },
+  "calendar.loading": {
+    "message": "Завантаження…"
+  },
+  "calendar.mini.weekdays": {
+    "message": "пн вт ср чт пт сб нд"
+  },
+  "calendar.month.more": {
+    "message": "Ще {count}"
+  },
+  "calendar.search.none": {
+    "message": "Відповідних подій немає"
+  },
+  "calendar.span.agenda": {
+    "message": "Розклад"
+  },
+  "calendar.span.day": {
+    "message": "День"
+  },
+  "calendar.span.month": {
+    "message": "Місяць"
+  },
+  "calendar.span.week": {
+    "message": "Тиждень"
+  },
+  "calendar.span.work_week": {
+    "message": "Робочий тиждень"
+  },
+  "calendar.span.year": {
+    "message": "Рік"
+  },
+  "calendar.subscribe.sample_account": {
+    "message": "Приклади облікових записів не зберігають підписок. Спочатку додайте власний обліковий запис."
+  },
+  "calendar.subscribed": {
+    "message": "Підписка"
+  },
+  "calendar.unsubscribe.button": {
+    "message": "Скасувати підписку"
+  },
+  "calendar.unsubscribe.text": {
+    "message": "Його події зникнуть із календаря цього облікового запису. У джерелі нічого не зміниться."
+  },
+  "calendar.unsubscribe.title": {
+    "message": "Скасувати підписку на {name}?"
+  },
+  "calendar.week_number": {
+    "message": "Т{week}"
+  },
+  "calendar.when.all_day": {
+    "message": "{day} · Увесь день"
+  },
+  "calendar.when.all_days": {
+    "message": "{first} – {last} · Увесь день"
+  },
+  "calendar.when.range": {
+    "message": "{from} – {to}"
+  },
+  "calendar.when.times": {
+    "message": "{day} · {from} – {to}"
+  },
+  "command.ahead": {
+    "message": "Уперед"
+  },
+  "command.back": {
+    "message": "Назад"
+  },
+  "command.close_tab": {
+    "message": "Закрити вкладку"
+  },
+  "command.collapse_ribbon": {
+    "message": "Згорнути стрічку"
+  },
+  "command.delete_folder": {
+    "message": "Видалити папку…"
+  },
+  "command.empty_folder": {
+    "message": "Очистити папку…"
+  },
+  "command.find": {
+    "message": "Пошук"
+  },
+  "command.import_mail": {
+    "message": "Імпортувати пошту…"
+  },
+  "command.mark_all_read": {
+    "message": "Позначити все як прочитане"
+  },
+  "command.new_contact": {
+    "message": "Новий контакт"
+  },
+  "command.new_event": {
+    "message": "Нова подія"
+  },
+  "command.new_folder": {
+    "message": "Нова папка…"
+  },
+  "command.new_mail": {
+    "message": "Новий лист"
+  },
+  "command.new_note": {
+    "message": "Нова нотатка"
+  },
+  "command.new_task": {
+    "message": "Нове завдання"
+  },
+  "command.next_mail": {
+    "message": "Наступний лист"
+  },
+  "command.next_tab": {
+    "message": "Наступна вкладка"
+  },
+  "command.previous_mail": {
+    "message": "Попередній лист"
+  },
+  "command.previous_tab": {
+    "message": "Попередня вкладка"
+  },
+  "command.quit": {
+    "message": "Вийти"
+  },
+  "command.rename_folder": {
+    "message": "Перейменувати папку…"
+  },
+  "command.select_all": {
+    "message": "Вибрати всі листи"
+  },
+  "command.send_receive": {
+    "message": "Перевірити пошту"
+  },
+  "command.settings": {
+    "message": "Параметри…"
+  },
+  "command.side_pane": {
+    "message": "Бічна область"
+  },
+  "command.summarize": {
+    "message": "Підсумувати"
+  },
+  "command.translate": {
+    "message": "Перекласти"
+  },
+  "command.zoom_reset": {
+    "message": "Фактичний розмір"
+  },
+  "composer.account_gone": {
+    "message": "{address} видалено з облікових записів, тому надсилати з неї неможливо."
+  },
+  "composer.ai": {
+    "message": "AI"
+  },
+  "composer.ai.ask": {
+    "message": "Запитувати"
+  },
+  "composer.ai.asking": {
+    "message": "Запит…"
+  },
+  "composer.ai.discard": {
+    "message": "Відхилити"
+  },
+  "composer.ai.keep": {
+    "message": "Вставити"
+  },
+  "composer.ai.placeholder": {
+    "message": "Що написати? Якщо виділено текст: як його змінити"
+  },
+  "composer.ai.tooltip": {
+    "message": "Написати за нотатками або переписати виділений текст"
+  },
+  "composer.attach": {
+    "message": "Вкласти файл"
+  },
+  "composer.attach.chooser_failed": {
+    "message": "Не вдалося відкрити діалогове вікно вибору файлу: {reason}"
+  },
+  "composer.attach.failed": {
+    "message": "Не вдалося вкласти «{name}»: {reason}"
+  },
+  "composer.attach.folder": {
+    "message": "«{name}» — це папка; вкладати можна лише файли."
+  },
+  "composer.attach.prompt": {
+    "message": "Вкласти"
+  },
+  "composer.attachment.remove": {
+    "message": "Вилучити"
+  },
+  "composer.bad_address": {
+    "message": "{field}: «{wrong}» не є електронною адресою."
+  },
+  "composer.cannot_save": {
+    "message": "Чернетку неможливо зберегти, оскільки її обліковий запис або головне вікно вже недоступні. Скопіюйте текст або натисніть «Відхилити»."
+  },
+  "composer.check.no_subject": {
+    "message": "Лист не має теми."
+  },
+  "composer.check.promised_file": {
+    "message": "У тексті є «{word}», але нічого не вкладено."
+  },
+  "composer.check.send_anyway": {
+    "message": "Усе одно надіслати?"
+  },
+  "composer.check.send_untitled": {
+    "message": "Надіслати без теми?"
+  },
+  "composer.discard": {
+    "message": "Відхилити"
+  },
+  "composer.discard.text": {
+    "message": "Лист не буде надіслано, а його чернетку буде видалено."
+  },
+  "composer.discard.title": {
+    "message": "Відхилити цей лист?"
+  },
+  "composer.draft_failed": {
+    "message": "Чернетку не збережено: {reason}"
+  },
+  "composer.field.bcc": {
+    "message": "Прихована копія"
+  },
+  "composer.field.cc": {
+    "message": "Копія"
+  },
+  "composer.field.from": {
+    "message": "Від"
+  },
+  "composer.field.subject": {
+    "message": "Тема"
+  },
+  "composer.field.to": {
+    "message": "Кому"
+  },
+  "composer.format.bold": {
+    "message": "Жирний"
+  },
+  "composer.format.bullets": {
+    "message": "Маркований список"
+  },
+  "composer.format.clear": {
+    "message": "Очистити форматування"
+  },
+  "composer.format.color": {
+    "message": "Колір тексту"
+  },
+  "composer.format.color.none": {
+    "message": "Немає"
+  },
+  "composer.format.highlight": {
+    "message": "Колір виділення"
+  },
+  "composer.format.italic": {
+    "message": "Курсив"
+  },
+  "composer.format.link": {
+    "message": "Посилання"
+  },
+  "composer.format.link.address": {
+    "message": "Посилання на"
+  },
+  "composer.format.link.apply": {
+    "message": "Застосувати"
+  },
+  "composer.format.link.remove": {
+    "message": "Видалити посилання"
+  },
+  "composer.format.numbers": {
+    "message": "Нумерований список"
+  },
+  "composer.format.picture": {
+    "message": "Вставити зображення"
+  },
+  "composer.format.font": {
+    "message": "Шрифт"
+  },
+  "composer.format.font.reader": {
+    "message": "Шрифт за замовчуванням"
+  },
+  "composer.format.size": {
+    "message": "Розмір шрифту"
+  },
+  "composer.format.size.reader": {
+    "message": "Типові"
+  },
+  "composer.format.pasted": {
+    "message": "Вставлене зображення"
+  },
+  "composer.format.picture.not_image": {
+    "message": "{name} не є зображенням; вкладіть його як файл."
+  },
+  "composer.format.strike": {
+    "message": "Закреслення"
+  },
+  "composer.format.underline": {
+    "message": "Підкреслення"
+  },
+  "composer.later": {
+    "message": "Надіслати пізніше"
+  },
+  "composer.later.pick": {
+    "message": "Вибрати дату й час…"
+  },
+  "composer.later.title": {
+    "message": "Надіслати о"
+  },
+  "composer.main_closed": {
+    "message": "Головне вікно закрито, тому лист неможливо надіслати."
+  },
+  "composer.message_not_sent": {
+    "message": "Лист не надіслано: {reason}"
+  },
+  "composer.new": {
+    "message": "Новий лист"
+  },
+  "composer.no_recipient": {
+    "message": "Додайте принаймні одного одержувача."
+  },
+  "composer.no_sender": {
+    "message": "Жоден обліковий запис тут не надсилає пошту. Увімкніть «Пошта» для одного з них у вікні «Облікові записи»."
+  },
+  "composer.not_sent": {
+    "message": "Не надіслано: {reason}"
+  },
+  "composer.open_failed": {
+    "message": "Не вдалося відкрити вікно нового листа: {reason}"
+  },
+  "composer.receipt": {
+    "message": "Сповіщення про прочитання"
+  },
+  "composer.receipt.tooltip": {
+    "message": "Просити повідомити, коли лист прочитають; багато програм ігнорують цей запит"
+  },
+  "composer.send": {
+    "message": "Надіслати"
+  },
+  "composer.sending": {
+    "message": "Надсилання…"
+  },
+  "composer.suggestion.group": {
+    "message": "група · {count, plural, one {# особа} few {# особи} many {# осіб} other {# особи}}"
+  },
+  "composer.templates": {
+    "message": "Шаблони"
+  },
+  "composer.templates.save": {
+    "message": "Зберегти як шаблон"
+  },
+  "composer.templates.saved": {
+    "message": "Збережено як шаблон «{name}»."
+  },
+  "contacts.all": {
+    "message": "Контакти"
+  },
+  "contacts.bad_address": {
+    "message": "«{address}» не є адресою."
+  },
+  "contacts.book.default": {
+    "message": "Мої контакти"
+  },
+  "contacts.cancel": {
+    "message": "Скасувати"
+  },
+  "contacts.card.birthday": {
+    "message": "День народження"
+  },
+  "contacts.card.email": {
+    "message": "ЕЛЕКТРОННА ПОШТА"
+  },
+  "contacts.card.people": {
+    "message": "ЛЮДИ"
+  },
+  "contacts.card.phone": {
+    "message": "ТЕЛЕФОН"
+  },
+  "contacts.delete": {
+    "message": "Видалити"
+  },
+  "contacts.delete.button": {
+    "message": "Видалити"
+  },
+  "contacts.delete.text": {
+    "message": "Контакт буде видалено з адресної книги облікового запису."
+  },
+  "contacts.delete.title": {
+    "message": "Видалити {name}?"
+  },
+  "contacts.directory": {
+    "message": "Каталог"
+  },
+  "contacts.edit": {
+    "message": "Правка"
+  },
+  "contacts.edit.title": {
+    "message": "Редагування контакту"
+  },
+  "contacts.exchange.too_many": {
+    "message": "Exchange зберігає для контакту три адреси й три номери телефону."
+  },
+  "contacts.export.file": {
+    "message": "контакти"
+  },
+  "contacts.field.email": {
+    "message": "Електронна пошта"
+  },
+  "contacts.field.name": {
+    "message": "Ім’я"
+  },
+  "contacts.field.one_per_line": {
+    "message": "по одному в рядку"
+  },
+  "contacts.field.organization": {
+    "message": "Організація"
+  },
+  "contacts.field.phone": {
+    "message": "Телефон"
+  },
+  "contacts.field.photo": {
+    "message": "Фото"
+  },
+  "contacts.group.edit.title": {
+    "message": "Редагування групи"
+  },
+  "contacts.group.empty": {
+    "message": "Додайте в групу принаймні одну особу."
+  },
+  "contacts.group.members": {
+    "message": "Люди"
+  },
+  "contacts.group.members_hint": {
+    "message": "По одному в рядку: Імʼя <адреса>"
+  },
+  "contacts.group.new.title": {
+    "message": "Нова група"
+  },
+  "contacts.group.no_card": {
+    "message": "Apple зберігає в групі лише людей із карткою контакту; спочатку додайте її для: {addresses}"
+  },
+  "contacts.group.people": {
+    "message": "{count, plural, one {# особа} few {# особи} many {# осіб} other {# особи}}"
+  },
+  "contacts.group.unsupported": {
+    "message": "У цьому обліковому записі не можна створювати чи змінювати групи."
+  },
+  "contacts.import.button": {
+    "message": "Імпортувати"
+  },
+  "contacts.loading": {
+    "message": "Завантаження…"
+  },
+  "contacts.missing_name": {
+    "message": "Напишіть імʼя або адресу."
+  },
+  "contacts.new.title": {
+    "message": "Новий контакт"
+  },
+  "contacts.none": {
+    "message": "Немає контактів"
+  },
+  "contacts.none_match": {
+    "message": "Відповідних контактів немає"
+  },
+  "contacts.photo.choose": {
+    "message": "Вибрати фото…"
+  },
+  "contacts.photo.not_picture": {
+    "message": "Цей файл не є зображенням, яке може прочитати програма."
+  },
+  "contacts.photo.remove": {
+    "message": "Вилучити"
+  },
+  "contacts.save": {
+    "message": "Зберегти"
+  },
+  "contacts.select": {
+    "message": "Виберіть контакт"
+  },
+  "contacts.window_closed": {
+    "message": "Головне вікно закрито."
+  },
+  "contacts.write_to_all": {
+    "message": "Написати всім"
+  },
+  "dates.full": {
+    "message": "%A, %-d %B %Y р."
+  },
+  "dates.month_year": {
+    "message": "%B %Y"
+  },
+  "dates.range": {
+    "message": "{first} – {last}"
+  },
+  "dates.range.date": {
+    "message": "%-d %B %Y р."
+  },
+  "dates.range.day_year": {
+    "message": "%-d %Y р."
+  },
+  "dates.range.month_day": {
+    "message": "%-d %B"
+  },
+  "dates.range.month_day_year": {
+    "message": "%-d %B %Y р."
+  },
+  "dates.weekday_time": {
+    "message": "%a %H:%M"
+  },
+  "event.add_meeting_link": {
+    "message": "Додати посилання на нараду"
+  },
+  "event.availability.asking": {
+    "message": "Запит…"
+  },
+  "event.availability.day_after": {
+    "message": "Днем пізніше"
+  },
+  "event.availability.day_before": {
+    "message": "Днем раніше"
+  },
+  "event.availability.free_at": {
+    "message": "Усі вільні о"
+  },
+  "event.availability.no_free_time": {
+    "message": "Немає часу між 7:00 і 21:00, коли всі вільні."
+  },
+  "event.availability.unknown": {
+    "message": "невідомо"
+  },
+  "event.calendars_loading": {
+    "message": "Календарі ще завантажуються."
+  },
+  "event.cancel": {
+    "message": "Скасувати"
+  },
+  "event.check_availability": {
+    "message": "Перевірити зайнятість"
+  },
+  "event.delete.button": {
+    "message": "Видалити"
+  },
+  "event.delete.text": {
+    "message": "Подію буде видалено з календаря на сервері."
+  },
+  "event.delete.title": {
+    "message": "Видалити {title}?"
+  },
+  "event.delete.title_untitled": {
+    "message": "Видалити цю подію?"
+  },
+  "event.dialog.edit": {
+    "message": "Редагування події"
+  },
+  "event.dialog.edit_all": {
+    "message": "Редагування всіх подій"
+  },
+  "event.dialog.edit_one": {
+    "message": "Редагування цієї події"
+  },
+  "event.dialog.new": {
+    "message": "Нова подія"
+  },
+  "event.end_before_start": {
+    "message": "Кінець передує початку."
+  },
+  "event.field.all_day": {
+    "message": "Увесь день"
+  },
+  "event.field.calendar": {
+    "message": "Календар"
+  },
+  "event.field.end": {
+    "message": "Кінець"
+  },
+  "event.field.every": {
+    "message": "Кожні"
+  },
+  "event.field.invite": {
+    "message": "Запросити"
+  },
+  "event.field.notes": {
+    "message": "Нотатки"
+  },
+  "event.field.place": {
+    "message": "Місце"
+  },
+  "event.field.private": {
+    "message": "Приватна"
+  },
+  "event.field.reminder": {
+    "message": "Нагадування"
+  },
+  "event.field.repeat": {
+    "message": "Повторення"
+  },
+  "event.field.show_as": {
+    "message": "Показувати як"
+  },
+  "event.field.start": {
+    "message": "Початок"
+  },
+  "event.field.title": {
+    "message": "Назва"
+  },
+  "event.field.until": {
+    "message": "До"
+  },
+  "event.field.zone": {
+    "message": "Часовий пояс"
+  },
+  "event.invite.bad_addresses": {
+    "message": "Деякі адреси для запрошення неправильні."
+  },
+  "event.invite.none_yet": {
+    "message": "Спочатку вкажіть, кого запросити."
+  },
+  "event.invite.placeholder": {
+    "message": "Адреси для запрошення, якщо потрібно"
+  },
+  "event.main_window_closed": {
+    "message": "Головне вікно закрито."
+  },
+  "event.no_days": {
+    "message": "Виберіть дні."
+  },
+  "event.no_title": {
+    "message": "(Без назви)"
+  },
+  "event.no_writable_calendar": {
+    "message": "У цьому обліковому записі немає календаря, до якого можна додавати події."
+  },
+  "event.reminder.at_start": {
+    "message": "Під час початку"
+  },
+  "event.reminder.days": {
+    "message": "{count, plural, one {за # день} few {за # дні} many {за # днів} other {за # дня}}"
+  },
+  "event.reminder.hours": {
+    "message": "{count, plural, one {за # годину} few {за # години} many {за # годин} other {за # години}}"
+  },
+  "event.reminder.minutes": {
+    "message": "{count, plural, one {за # хвилину} few {за # хвилини} many {за # хвилин} other {за # хвилини}}"
+  },
+  "event.reminder.none": {
+    "message": "Немає"
+  },
+  "event.reminder.weeks": {
+    "message": "{count, plural, one {за # тиждень} few {за # тижні} many {за # тижнів} other {за # тижня}}"
+  },
+  "event.repeat.as_it_is": {
+    "message": "Як є"
+  },
+  "event.repeat.bad_every": {
+    "message": "Інтервал повторення має бути від 1 до 99."
+  },
+  "event.repeat.daily": {
+    "message": "Щодня"
+  },
+  "event.repeat.every_n": {
+    "message": "Кожні {count} {unit}"
+  },
+  "event.repeat.monthly": {
+    "message": "Щомісяця"
+  },
+  "event.repeat.never": {
+    "message": "Ніколи"
+  },
+  "event.repeat.no_end": {
+    "message": "Без кінця"
+  },
+  "event.repeat.repeats": {
+    "message": "Повторюється"
+  },
+  "event.repeat.unit.days": {
+    "message": "дн."
+  },
+  "event.repeat.unit.months": {
+    "message": "міс."
+  },
+  "event.repeat.unit.weeks": {
+    "message": "тиж."
+  },
+  "event.repeat.unit.years": {
+    "message": "р."
+  },
+  "event.repeat.until": {
+    "message": "до {day}"
+  },
+  "event.repeat.until_before_start": {
+    "message": "Повторення закінчується раніше, ніж починається подія."
+  },
+  "event.repeat.weekdays": {
+    "message": "Кожен робочий день"
+  },
+  "event.repeat.weekly": {
+    "message": "Щотижня"
+  },
+  "event.repeat.yearly": {
+    "message": "Щороку"
+  },
+  "event.save": {
+    "message": "Зберегти"
+  },
+  "event.series.all": {
+    "message": "Усі події"
+  },
+  "event.series.cancel": {
+    "message": "Скасувати"
+  },
+  "event.series.delete.text": {
+    "message": "Видалити лише цю подію чи всі події серії?"
+  },
+  "event.series.delete.title": {
+    "message": "Видалення повторюваної події"
+  },
+  "event.series.edit.text": {
+    "message": "Змінити лише цю подію чи всі події серії?"
+  },
+  "event.series.edit.title": {
+    "message": "Редагування повторюваної події"
+  },
+  "event.series.move.text": {
+    "message": "Перемістити лише цю подію чи всі події серії?"
+  },
+  "event.series.move.title": {
+    "message": "Переміщення повторюваної події"
+  },
+  "event.series.this": {
+    "message": "Ця подія"
+  },
+  "event.show_as.away": {
+    "message": "Немає на місці"
+  },
+  "event.show_as.busy": {
+    "message": "Зайнято"
+  },
+  "event.show_as.free": {
+    "message": "Вільно"
+  },
+  "event.show_as.tentative": {
+    "message": "Під питанням"
+  },
+  "folder.cancel": {
+    "message": "Скасувати"
+  },
+  "folder.connecting": {
+    "message": "Підключення…"
+  },
+  "folder.delete.button": {
+    "message": "Видалити"
+  },
+  "folder.delete.label.text": {
+    "message": "Листи залишаються в папці «All Mail»."
+  },
+  "folder.delete.label.title": {
+    "message": "Видалити мітку {label}?"
+  },
+  "folder.delete.text": {
+    "message": "Папку, вкладені в неї папки та всі їхні листи буде видалено на сервері."
+  },
+  "folder.delete.title": {
+    "message": "Остаточно видалити {folder}?"
+  },
+  "folder.delete.to_trash.text": {
+    "message": "Папку та листи в ній буде переміщено до {trash}, звідки їх можна повернути."
+  },
+  "folder.delete.to_trash.title": {
+    "message": "Перемістити {folder} до {trash}?"
+  },
+  "folder.empty.button": {
+    "message": "Очистити"
+  },
+  "folder.empty.text": {
+    "message": "Усі листи в ній буде видалено остаточно."
+  },
+  "folder.empty.title": {
+    "message": "Очистити {folder}?"
+  },
+  "folder.failed.create": {
+    "message": "Папку не створено: {reason}"
+  },
+  "folder.failed.delete": {
+    "message": "Папку не видалено: {reason}"
+  },
+  "folder.failed.empty": {
+    "message": "Папку не очищено: {reason}"
+  },
+  "folder.failed.move": {
+    "message": "Папку не переміщено: {reason}"
+  },
+  "folder.failed.rename": {
+    "message": "Папку не перейменовано: {reason}"
+  },
+  "folder.heading": {
+    "message": "ПАПКИ"
+  },
+  "folder.import.button": {
+    "message": "Імпортувати"
+  },
+  "folder.import.done": {
+    "message": "{count, plural, one {Імпортовано # лист.} few {Імпортовано # листи.} many {Імпортовано # листів.} other {Імпортовано # листа.}}"
+  },
+  "folder.import.failed": {
+    "message": "Пошту не імпортовано: {reason}"
+  },
+  "folder.loading": {
+    "message": "Завантаження…"
+  },
+  "folder.menu.delete": {
+    "message": "Видалити папку"
+  },
+  "folder.menu.empty": {
+    "message": "Очистити папку"
+  },
+  "folder.menu.import": {
+    "message": "Імпортувати пошту…"
+  },
+  "folder.menu.new": {
+    "message": "Нова папка…"
+  },
+  "folder.menu.rename": {
+    "message": "Перейменувати…"
+  },
+  "folder.name.missing": {
+    "message": "Укажіть назву."
+  },
+  "folder.name.placeholder": {
+    "message": "Ім’я"
+  },
+  "folder.new.tip": {
+    "message": "Нова тека"
+  },
+  "folder.new.title": {
+    "message": "Нова тека"
+  },
+  "folder.rename.title": {
+    "message": "Перейменування папки"
+  },
+  "folder.retry": {
+    "message": "Повторити"
+  },
+  "folder.role.all": {
+    "message": "Уся пошта"
+  },
+  "folder.role.archive": {
+    "message": "Архів"
+  },
+  "folder.role.drafts": {
+    "message": "Чернетки"
+  },
+  "folder.role.flagged": {
+    "message": "Позначені прапорцем"
+  },
+  "folder.role.important": {
+    "message": "Важливі"
+  },
+  "folder.role.inbox": {
+    "message": "Вхідні"
+  },
+  "folder.role.junk": {
+    "message": "Небажана пошта"
+  },
+  "folder.role.sent": {
+    "message": "Надіслані"
+  },
+  "folder.role.trash": {
+    "message": "Видалені"
+  },
+  "folder.save": {
+    "message": "Зберегти"
+  },
+  "folder.sign_in.browser": {
+    "message": "Sirona Mail відкриє {provider} у вашому браузері. Увійдіть там і дозвольте доступ до пошти, календаря та контактів."
+  },
+  "folder.sign_in.button": {
+    "message": "Увійти"
+  },
+  "folder.sign_in.open_again": {
+    "message": "Відкрити {provider} ще раз"
+  },
+  "folder.sign_in.password": {
+    "message": "Введіть пароль облікового запису. Деякі постачальники, як-от iCloud, вимагають окремий пароль програми з параметрів безпеки облікового запису."
+  },
+  "folder.sign_in.title": {
+    "message": "Вхід до {address}"
+  },
+  "folder.sign_in.waiting": {
+    "message": "Завершіть вхід на сторінці {provider} у браузері."
+  },
+  "folder.sign_in.with": {
+    "message": "Увійти через {provider}"
+  },
+  "invitation.accept": {
+    "message": "Прийняти"
+  },
+  "invitation.answer_failed": {
+    "message": "Не вдалося відповісти на запрошення: {reason}"
+  },
+  "invitation.answering": {
+    "message": "Надсилання відповіді…"
+  },
+  "invitation.cancelled": {
+    "message": "Цю подію скасовано."
+  },
+  "invitation.decline": {
+    "message": "Відхилити"
+  },
+  "invitation.mail.cancel.subject": {
+    "message": "Скасовано: {title}"
+  },
+  "invitation.mail.cancel.text": {
+    "message": "{who} скасовує подію {title}, {when}."
+  },
+  "invitation.mail.subject": {
+    "message": "Запрошення: {title}"
+  },
+  "invitation.mail.text": {
+    "message": "{who} запрошує вас: {title}, {when}."
+  },
+  "invitation.mail.update.subject": {
+    "message": "Оновлено: {title}"
+  },
+  "invitation.mail.update.text": {
+    "message": "{who} змінює подію {title}. Новий час: {when}."
+  },
+  "invitation.organizer": {
+    "message": "Організатор: {who}"
+  },
+  "invitation.remove": {
+    "message": "Видалити з календаря"
+  },
+  "invitation.removed": {
+    "message": "Видалено з вашого календаря."
+  },
+  "invitation.reply.subject": {
+    "message": "{answer, select, accepted {Прийнято} tentative {Під питанням} other {Відхилено}}: {title}"
+  },
+  "invitation.reply.text": {
+    "message": "{answer, select, accepted {{who} приймає запрошення.} tentative {{who} умовно приймає запрошення.} other {{who} відхиляє запрошення.}}"
+  },
+  "invitation.sent": {
+    "message": "Запрошення надсилаються."
+  },
+  "invitation.tentative": {
+    "message": "Під питанням"
+  },
+  "invitation.they_answered": {
+    "message": "{answer, select, accepted {{who}: прийнято.} tentative {{who}: умовно прийнято.} declined {{who}: відхилено.} other {{who}: є відповідь.}}"
+  },
+  "invitation.you_answered": {
+    "message": "{answer, select, accepted {Ви прийняли запрошення.} tentative {Ви умовно прийняли запрошення.} declined {Ви відхилили запрошення.} other {Ви відповіли.}}"
+  },
+  "keys.accounts": {
+    "message": "Перейти до облікового запису на цій позиції"
+  },
+  "keys.archive": {
+    "message": "Архівувати вибрані листи"
+  },
+  "keys.close_tab": {
+    "message": "Закрити вкладку листа"
+  },
+  "keys.delete": {
+    "message": "Видалити вибрані листи"
+  },
+  "keys.forward": {
+    "message": "Переслати"
+  },
+  "keys.move": {
+    "message": "Переміщення списком листів"
+  },
+  "keys.new_mail": {
+    "message": "Новий лист"
+  },
+  "keys.reply": {
+    "message": "Відповісти"
+  },
+  "keys.reply_all": {
+    "message": "Відповісти всім"
+  },
+  "keys.search": {
+    "message": "Пошук"
+  },
+  "keys.select_all": {
+    "message": "Вибрати всі листи в списку"
+  },
+  "keys.select_more": {
+    "message": "Вибрати більше листів"
+  },
+  "keys.send": {
+    "message": "Надіслати (у вікні нового листа)"
+  },
+  "keys.settings": {
+    "message": "Параметри"
+  },
+  "keys.spans": {
+    "message": "День, робочий тиждень, тиждень, місяць, рік, розклад"
+  },
+  "keys.step": {
+    "message": "Календар назад і вперед"
+  },
+  "keys.switcher": {
+    "message": "Список облікових записів; стрілки та Enter — вибір, Esc — закрити"
+  },
+  "keys.tabs": {
+    "message": "Наступна вкладка листа (Shift: попередня)"
+  },
+  "keys.title": {
+    "message": "Сполучення клавіш"
+  },
+  "keys.today": {
+    "message": "Перейти в календарі до сьогодні"
+  },
+  "keys.views": {
+    "message": "Пошта, календар, контакти"
+  },
+  "mail.categories.bad_name": {
+    "message": "«{name}» тут не можна зберегти як категорію."
+  },
+  "mail.categories.unsupported": {
+    "message": "Цей обліковий запис не підтримує категорії."
+  },
+  "mail.code.copied": {
+    "message": "Код {code} скопійовано."
+  },
+  "mail.code.copy": {
+    "message": "Копіювати код"
+  },
+  "mail.delete_for_good.button": {
+    "message": "Видалити"
+  },
+  "mail.delete_for_good.text": {
+    "message": "Їх неможливо буде відновити."
+  },
+  "mail.delete_for_good.title": {
+    "message": "{count, plural, =1 {Остаточно видалити цей лист?} one {Остаточно видалити # лист?} few {Остаточно видалити # листи?} many {Остаточно видалити # листів?} other {Остаточно видалити # листа?}}"
+  },
+  "mail.done.archived": {
+    "message": "Архівовано."
+  },
+  "mail.done.deleted": {
+    "message": "Видалено."
+  },
+  "mail.done.labelled": {
+    "message": "Додано мітку {label}."
+  },
+  "mail.done.moved": {
+    "message": "Переміщено до {folder}."
+  },
+  "mail.done.to_junk": {
+    "message": "Переміщено до папки «Небажана пошта»."
+  },
+  "mail.done.to_trash": {
+    "message": "Переміщено до кошика."
+  },
+  "mail.done.unlabelled": {
+    "message": "Мітку {label} видалено."
+  },
+  "mail.filter": {
+    "message": "Фільтрувати"
+  },
+  "mail.filter.all": {
+    "message": "Усі"
+  },
+  "mail.filter.attachments": {
+    "message": "З файлами"
+  },
+  "mail.filter.flagged": {
+    "message": "З прапорцем"
+  },
+  "mail.filter.to_me": {
+    "message": "Мені"
+  },
+  "mail.filter.unread": {
+    "message": "Непрочитані"
+  },
+  "mail.folder.unknown": {
+    "message": "папка"
+  },
+  "mail.group.last_week": {
+    "message": "Минулий тиждень"
+  },
+  "mail.group.today": {
+    "message": "Сьогодні"
+  },
+  "mail.group.yesterday": {
+    "message": "Учора"
+  },
+  "mail.labels_gmail_only": {
+    "message": "мітки є лише в Gmail"
+  },
+  "mail.list.conversations": {
+    "message": "Показувати як бесіди"
+  },
+  "mail.list.empty": {
+    "message": "У {folder} нічого немає"
+  },
+  "mail.list.empty.attachments": {
+    "message": "У {folder} немає листів із файлами"
+  },
+  "mail.list.empty.flagged": {
+    "message": "У {folder} немає листів із прапорцем"
+  },
+  "mail.list.empty.to_me": {
+    "message": "У {folder} немає листів, надісланих вам"
+  },
+  "mail.list.empty.unread": {
+    "message": "У {folder} немає непрочитаних"
+  },
+  "mail.list.loading": {
+    "message": "Завантаження…"
+  },
+  "mail.list.no_results": {
+    "message": "Немає результатів"
+  },
+  "mail.list.no_results_in": {
+    "message": "Немає результатів у {folder}"
+  },
+  "mail.list.searching": {
+    "message": "Пошук…"
+  },
+  "mail.menu.archive": {
+    "message": "Архівувати"
+  },
+  "mail.menu.block_sender": {
+    "message": "Заблокувати відправника"
+  },
+  "mail.menu.categories": {
+    "message": "Категорії"
+  },
+  "mail.menu.create_rule": {
+    "message": "Створити правило…"
+  },
+  "mail.menu.delete": {
+    "message": "Видалити"
+  },
+  "mail.menu.flag": {
+    "message": "Позначити прапорцем"
+  },
+  "mail.menu.open_tab": {
+    "message": "Відкрити в новій вкладці"
+  },
+  "mail.menu.open_window": {
+    "message": "Відкрити в новому вікні"
+  },
+  "mail.menu.print": {
+    "message": "Друк…"
+  },
+  "mail.menu.save_eml": {
+    "message": "Зберегти як .eml…"
+  },
+  "mail.menu.unflag": {
+    "message": "Зняти прапорець"
+  },
+  "mail.menu.view_source": {
+    "message": "Переглянути джерело"
+  },
+  "mail.missing.all_mail": {
+    "message": "У цьому обліковому записі немає папки «Уся пошта»."
+  },
+  "mail.missing.archive": {
+    "message": "У цьому обліковому записі немає папки «Архів»."
+  },
+  "mail.missing.inbox": {
+    "message": "У цьому обліковому записі немає папки «Вхідні»."
+  },
+  "mail.missing.junk": {
+    "message": "У цьому обліковому записі немає папки «Небажана пошта»."
+  },
+  "mail.missing.trash": {
+    "message": "У цьому обліковому записі немає кошика."
+  },
+  "mail.move_failed": {
+    "message": "Не переміщено: {reason}"
+  },
+  "mail.new.count": {
+    "message": "{count, plural, one {# новий лист} few {# нові листи} many {# нових листів} other {# нового листа}}"
+  },
+  "mail.no_subject": {
+    "message": "(Без теми)"
+  },
+  "mail.search.in_all_accounts": {
+    "message": "«{query}» в усіх облікових записах"
+  },
+  "mail.search.in_all_folders": {
+    "message": "«{query}» в усіх папках"
+  },
+  "mail.search.in_folder": {
+    "message": "«{query}» у {folder}"
+  },
+  "mail.search.scope.account": {
+    "message": "Усі папки"
+  },
+  "mail.search.scope.all": {
+    "message": "Усі облікові записи"
+  },
+  "mail.search.scope.folder": {
+    "message": "Ця папка"
+  },
+  "mail.sort": {
+    "message": "Сортування"
+  },
+  "mail.sort.a_first": {
+    "message": "A вгорі"
+  },
+  "mail.sort.date": {
+    "message": "Дата"
+  },
+  "mail.sort.from": {
+    "message": "Від"
+  },
+  "mail.sort.newest_first": {
+    "message": "Спочатку нові"
+  },
+  "mail.sort.oldest_first": {
+    "message": "Спочатку старі"
+  },
+  "mail.sort.subject": {
+    "message": "Тема"
+  },
+  "mail.sort.z_first": {
+    "message": "Z вгорі"
+  },
+  "mail.tab.drop_here": {
+    "message": "Перетягніть сюди, щоб відкрити в новій вкладці"
+  },
+  "mail.tab.messages": {
+    "message": "{count, plural, one {# лист} few {# листи} many {# листів} other {# листа}}"
+  },
+  "mail.tab.no_message": {
+    "message": "Немає листа"
+  },
+  "mail.undo": {
+    "message": "Скасувати"
+  },
+  "menu.edit": {
+    "message": "Правка"
+  },
+  "menu.file": {
+    "message": "Файл"
+  },
+  "menu.folder": {
+    "message": "Тека"
+  },
+  "menu.go": {
+    "message": "Перейти"
+  },
+  "menu.help": {
+    "message": "Довідка"
+  },
+  "menu.hide_app": {
+    "message": "Приховати Sirona Mail"
+  },
+  "menu.hide_others": {
+    "message": "Сховати інші"
+  },
+  "menu.message": {
+    "message": "Повідомлення"
+  },
+  "menu.minimize": {
+    "message": "Згорнути"
+  },
+  "menu.services": {
+    "message": "Послуги"
+  },
+  "menu.show_all": {
+    "message": "Показати всі"
+  },
+  "menu.tools": {
+    "message": "Інструменти"
+  },
+  "menu.view": {
+    "message": "Перегляд"
+  },
+  "menu.zoom": {
+    "message": "Масштабувати"
+  },
+  "notes.change_failed": {
+    "message": "Не вдалося зберегти нотатку: {reason}"
+  },
+  "notes.delete": {
+    "message": "Видалити нотатку"
+  },
+  "notes.empty": {
+    "message": "Нотаток ще немає."
+  },
+  "notes.loading": {
+    "message": "Завантаження нотаток…"
+  },
+  "notes.no_results": {
+    "message": "Відповідних нотаток немає."
+  },
+  "notes.none_open": {
+    "message": "Виберіть нотатку або напишіть нову."
+  },
+  "notify.calendar.not_changed": {
+    "message": "Календар не змінено: {reason}"
+  },
+  "notify.calendar_file.failed": {
+    "message": "Файл календаря не опрацьовано: {reason}"
+  },
+  "notify.contact.not_changed": {
+    "message": "Контакт не змінено: {reason}"
+  },
+  "notify.contacts_file.failed": {
+    "message": "Файл контактів не опрацьовано: {reason}"
+  },
+  "notify.labels.not_changed": {
+    "message": "Мітки не змінено: {reason}"
+  },
+  "notify.reminder.no_title": {
+    "message": "(Без назви)"
+  },
+  "notify.reminder.snooze": {
+    "message": "Відкласти на {minutes} хв"
+  },
+  "notify.rule.not_saved": {
+    "message": "Правило не збережено: {reason}"
+  },
+  "outbox.account_gone": {
+    "message": "Обліковий запис {account} більше недоступний для надсилання; лист знову відкрито."
+  },
+  "outbox.failed": {
+    "message": "«{subject}» не надіслано: {reason}. Лист знову відкрито."
+  },
+  "outbox.later": {
+    "message": "Лист буде надіслано {when}, поки програма працює. Щоб скасувати, відкрийте його чернетку."
+  },
+  "outbox.save_failed": {
+    "message": "Вихідні не збережено: {reason}"
+  },
+  "outbox.sending": {
+    "message": "Надсилання…"
+  },
+  "outbox.undo": {
+    "message": "Скасувати"
+  },
+  "outbox.unscheduled": {
+    "message": "Лист не буде надіслано пізніше."
+  },
+  "print.cc": {
+    "message": "Копія"
+  },
+  "print.date": {
+    "message": "%A, %-d %B %Y р. %H:%M"
+  },
+  "print.date_label": {
+    "message": "Дата"
+  },
+  "print.from": {
+    "message": "Від"
+  },
+  "print.open_first": {
+    "message": "Відкрийте лист, а потім надрукуйте його."
+  },
+  "print.to": {
+    "message": "Кому"
+  },
+  "print.write_failed": {
+    "message": "Не вдалося записати сторінку для друку: {reason}"
+  },
+  "profile.backup.done": {
+    "message": "Резервну копію профілю збережено в {path}"
+  },
+  "profile.backup.failed": {
+    "message": "Помилка резервного копіювання: {reason}"
+  },
+  "profile.backup.here": {
+    "message": "Зберегти копію тут"
+  },
+  "profile.backup.picker_failed": {
+    "message": "Не вдалося відкрити діалогове вікно вибору папки: {reason}"
+  },
+  "profile.cancel": {
+    "message": "Скасувати"
+  },
+  "profile.change.button": {
+    "message": "Змінити пароль"
+  },
+  "profile.change.done": {
+    "message": "Головний пароль змінено."
+  },
+  "profile.change.title": {
+    "message": "Змінити головний пароль"
+  },
+  "profile.field.current": {
+    "message": "Поточний пароль"
+  },
+  "profile.field.master": {
+    "message": "Головний пароль"
+  },
+  "profile.field.new": {
+    "message": "Новий пароль"
+  },
+  "profile.field.repeat": {
+    "message": "Повторіть пароль"
+  },
+  "profile.forget.button": {
+    "message": "Забути дані для входу"
+  },
+  "profile.forget.text": {
+    "message": "Облікові записи, пошта й параметри залишаться; у кожен обліковий запис потрібно буде ввійти знову."
+  },
+  "profile.forget.title": {
+    "message": "Забути збережені дані для входу?"
+  },
+  "profile.forgot": {
+    "message": "Я забув пароль"
+  },
+  "profile.problem.differ": {
+    "message": "Паролі не збігаються."
+  },
+  "profile.problem.not_saved": {
+    "message": "Не вдалося зберегти профіль."
+  },
+  "profile.problem.too_short": {
+    "message": "Щонайменше 8 символів."
+  },
+  "profile.problem.wrong": {
+    "message": "Це неправильний головний пароль."
+  },
+  "profile.remove.about": {
+    "message": "Тоді збережені дані для входу працюватимуть лише на цьому компʼютері."
+  },
+  "profile.remove.button": {
+    "message": "Видалити пароль"
+  },
+  "profile.remove.done": {
+    "message": "Головний пароль видалено."
+  },
+  "profile.remove.title": {
+    "message": "Видалити головний пароль"
+  },
+  "profile.set.about": {
+    "message": "Він блокує збережені дані для входу. Відновивши профіль на новій системі, введіть його один раз і продовжуйте з того місця, де зупинилися. Якщо ви його забудете, відновити пароль неможливо."
+  },
+  "profile.set.button": {
+    "message": "Установити пароль"
+  },
+  "profile.set.done": {
+    "message": "Головний пароль установлено."
+  },
+  "profile.set.title": {
+    "message": "Установити головний пароль"
+  },
+  "profile.unlock.about": {
+    "message": "Введіть головний пароль цього профілю, щоб використовувати збережені дані для входу."
+  },
+  "profile.unlock.button": {
+    "message": "Розблокувати"
+  },
+  "profile.unlock.done": {
+    "message": "Збережені дані для входу розблоковано."
+  },
+  "profile.unlock.title": {
+    "message": "Розблокуйте профіль"
+  },
+  "profile.working": {
+    "message": "Обробка…"
+  },
+  "rail.accounts": {
+    "message": "Облікові записи"
+  },
+  "rail.add_account": {
+    "message": "Додати обліковий запис"
+  },
+  "rail.menu.about": {
+    "message": "Про Sirona Mail"
+  },
+  "rail.menu.accounts": {
+    "message": "Облікові записи…"
+  },
+  "rail.menu.add_account": {
+    "message": "Додати обліковий запис…"
+  },
+  "rail.menu.rules": {
+    "message": "Правила…"
+  },
+  "rail.menu.settings": {
+    "message": "Параметри…"
+  },
+  "rail.menu.shortcuts": {
+    "message": "Сполучення клавіш"
+  },
+  "rail.narrow": {
+    "message": "Лише піктограми"
+  },
+  "rail.settings": {
+    "message": "Параметри"
+  },
+  "rail.switcher_keys": {
+    "message": "{key}1…9 — перемкнути · {key}0 — відкрити"
+  },
+  "rail.wide": {
+    "message": "Показувати назви біля значків"
+  },
+  "reading.add_contact": {
+    "message": "Додати в контакти"
+  },
+  "reading.conversation": {
+    "message": "Також у цій бесіді"
+  },
+  "reading.copy": {
+    "message": "Копіювати"
+  },
+  "reading.date": {
+    "message": "%a %d.%m.%Y %H:%M"
+  },
+  "reading.edit_draft": {
+    "message": "Редагувати чернетку"
+  },
+  "reading.forward": {
+    "message": "Переслати"
+  },
+  "reading.link.open": {
+    "message": "Усе одно відкрити"
+  },
+  "reading.link.text": {
+    "message": "У тексті вказано {named}, але посилання веде на {url}. Листи, що приховують, куди веде посилання, часто є шахрайськими."
+  },
+  "reading.link.title": {
+    "message": "Це посилання відкриває {url}"
+  },
+  "reading.loading": {
+    "message": "Завантаження…"
+  },
+  "reading.none": {
+    "message": "Виберіть елемент для читання"
+  },
+  "reading.pictures.always": {
+    "message": "Завжди від цього відправника"
+  },
+  "reading.pictures.hidden": {
+    "message": "Зображення з інтернету приховано, щоб захистити вашу конфіденційність."
+  },
+  "reading.pictures.show": {
+    "message": "Показати зображення"
+  },
+  "reading.reply": {
+    "message": "Відповісти"
+  },
+  "reading.reply_all": {
+    "message": "Відповісти всім"
+  },
+  "reading.selected": {
+    "message": "{count, plural, one {Вибрано # лист} few {Вибрано # листи} many {Вибрано # листів} other {Вибрано # листа}}"
+  },
+  "reading.to": {
+    "message": "Кому: {address}"
+  },
+  "receipts.asked": {
+    "message": "Відправник просить повідомити, коли ви прочитаєте цей лист."
+  },
+  "receipts.ignore": {
+    "message": "Ігнорувати"
+  },
+  "receipts.send": {
+    "message": "Надіслати сповіщення"
+  },
+  "respond.quote.date": {
+    "message": "%a %d.%m.%Y %H:%M"
+  },
+  "respond.quote.header": {
+    "message": "{date} {from} пише:"
+  },
+  "ribbon.accounts": {
+    "message": "Облікові записи"
+  },
+  "ribbon.actions": {
+    "message": "Дії"
+  },
+  "ribbon.ai": {
+    "message": "AI"
+  },
+  "ribbon.arrange": {
+    "message": "Упорядкування"
+  },
+  "ribbon.clean_up": {
+    "message": "Очищення"
+  },
+  "ribbon.delete": {
+    "message": "Видалити"
+  },
+  "ribbon.go_to": {
+    "message": "Перехід"
+  },
+  "ribbon.home": {
+    "message": "Основне"
+  },
+  "ribbon.import": {
+    "message": "Імпорт"
+  },
+  "ribbon.mail": {
+    "message": "Пошта"
+  },
+  "ribbon.move": {
+    "message": "Перемістити"
+  },
+  "ribbon.new": {
+    "message": "Новий"
+  },
+  "ribbon.options": {
+    "message": "Параметри"
+  },
+  "ribbon.reading": {
+    "message": "Читання"
+  },
+  "ribbon.respond": {
+    "message": "Відповідь"
+  },
+  "ribbon.send_receive": {
+    "message": "Надсилання й отримання"
+  },
+  "ribbon.share": {
+    "message": "Спільний доступ"
+  },
+  "ribbon.show": {
+    "message": "Показати"
+  },
+  "ribbon.tags": {
+    "message": "Теги"
+  },
+  "ribbon.zoom": {
+    "message": "Масштабувати"
+  },
+  "rules.account_read_failed": {
+    "message": "Не вдалося прочитати правила облікового запису: {reason}"
+  },
+  "rules.attachment": {
+    "message": "Має вкладення"
+  },
+  "rules.bad_forward": {
+    "message": "Для поля «Переслати» потрібна електронна адреса."
+  },
+  "rules.cancel": {
+    "message": "Скасувати"
+  },
+  "rules.close": {
+    "message": "Закрити"
+  },
+  "rules.delete": {
+    "message": "Видалити"
+  },
+  "rules.delete.title": {
+    "message": "Видалити це правило?"
+  },
+  "rules.dont_move": {
+    "message": "Не переміщати"
+  },
+  "rules.edit": {
+    "message": "Редагування правила"
+  },
+  "rules.empty": {
+    "message": "Правил ще немає."
+  },
+  "rules.field.forward": {
+    "message": "Переслати"
+  },
+  "rules.field.from": {
+    "message": "Поле «Від» містить"
+  },
+  "rules.field.move_to": {
+    "message": "Перемістити до"
+  },
+  "rules.field.name": {
+    "message": "Ім’я"
+  },
+  "rules.field.subject": {
+    "message": "Тема містить"
+  },
+  "rules.field.to": {
+    "message": "Поле «Кому» містить"
+  },
+  "rules.flag": {
+    "message": "Позначити прапорцем"
+  },
+  "rules.forward.local": {
+    "message": "Для пересилання потрібні правила на сервері; правила цього облікового запису виконуються в програмі."
+  },
+  "rules.heading.then": {
+    "message": "ВИКОНАТИ"
+  },
+  "rules.heading.when": {
+    "message": "КОЛИ НАДХОДИТЬ НОВИЙ ЛИСТ"
+  },
+  "rules.local": {
+    "message": "Цей сервер не зберігає правил, тому Sirona Mail виконує їх для нових листів у папці «Вхідні», поки програма відкрита."
+  },
+  "rules.locked": {
+    "message": "Робить більше, ніж тут показано; змініть його у вебверсії."
+  },
+  "rules.main_closed": {
+    "message": "Головне вікно закрито."
+  },
+  "rules.mark_read": {
+    "message": "Позначити як прочитане"
+  },
+  "rules.need_then": {
+    "message": "Укажіть дію: перемістити, позначити як прочитане або видалити."
+  },
+  "rules.need_when": {
+    "message": "Укажіть, які листи: заповніть «Від», «Кому» або «Тема»."
+  },
+  "rules.new": {
+    "message": "Нове правило"
+  },
+  "rules.off": {
+    "message": "Вимкнено"
+  },
+  "rules.raise": {
+    "message": "Угору: перевіряється раніше за правило вище"
+  },
+  "rules.read_failed": {
+    "message": "Не вдалося прочитати правила: {reason}"
+  },
+  "rules.reading": {
+    "message": "Читання правил…"
+  },
+  "rules.run": {
+    "message": "Виконати у «Вхідних»"
+  },
+  "rules.sample": {
+    "message": "Приклади облікових записів не зберігають правил. Спочатку додайте власний обліковий запис."
+  },
+  "rules.save": {
+    "message": "Зберегти"
+  },
+  "rules.still_reading": {
+    "message": "Правила цього облікового запису ще читаються; повторіть спробу трохи згодом."
+  },
+  "rules.summary.attachment": {
+    "message": "має вкладення"
+  },
+  "rules.summary.delete": {
+    "message": "видалити"
+  },
+  "rules.summary.every": {
+    "message": "Кожен лист"
+  },
+  "rules.summary.flag": {
+    "message": "позначити прапорцем"
+  },
+  "rules.summary.forward": {
+    "message": "переслати на {to}"
+  },
+  "rules.summary.from": {
+    "message": "«Від» містить «{text}»"
+  },
+  "rules.summary.mark_read": {
+    "message": "позначити як прочитане"
+  },
+  "rules.summary.move_to": {
+    "message": "перемістити до {folder}"
+  },
+  "rules.summary.subject": {
+    "message": "«Тема» містить «{text}»"
+  },
+  "rules.summary.to": {
+    "message": "«Кому» містить «{text}»"
+  },
+  "rules.title": {
+    "message": "Правила для {account}"
+  },
+  "settings.ai.hint": {
+    "message": "Вимкнено, доки ви не ввімкнете. Виберіть службу AI і вставте API-ключ зі свого облікового запису там; після цього з’явиться список її моделей. Текст надсилається лише цій службі. З Ollama або LM Studio на цьому компʼютері ніщо не залишає його."
+  },
+  "settings.ai.key": {
+    "message": "Ключ API"
+  },
+  "settings.ai.key_saved": {
+    "message": "Збережено; введіть, щоб замінити, очистіть, щоб видалити"
+  },
+  "settings.ai.model": {
+    "message": "Модель"
+  },
+  "settings.ai.never": {
+    "message": "Ніколи не надсилаються: зашифровані листи, коди входу, скидання паролів і листи з папки «Небажана пошта». Із листа передається щонайбільше 12 000 символів."
+  },
+  "settings.ai.not_allowed": {
+    "message": "Звичайний http:// дозволено лише для сервера на цьому компʼютері; використовуйте https://."
+  },
+  "settings.ai.on": {
+    "message": "Використовувати AI"
+  },
+  "settings.ai.review": {
+    "message": "Показувати, що надсилає AI-написання у вікні нового листа, перед надсиланням"
+  },
+  "settings.ai.review_group": {
+    "message": "Перед надсиланням"
+  },
+  "settings.ai.sent": {
+    "message": "Надіслане за останні 30 днів"
+  },
+  "settings.ai.sent_hint": {
+    "message": "Кожен запит саме в тому вигляді, як його надіслано, зберігається на цьому компʼютері."
+  },
+  "settings.ai.server": {
+    "message": "Адреса"
+  },
+  "settings.ai.server_group": {
+    "message": "Сервер моделі"
+  },
+  "settings.apply": {
+    "message": "Застосувати"
+  },
+  "settings.autostart": {
+    "message": "Запускати разом із системою"
+  },
+  "settings.autostart.failed": {
+    "message": "Не вдалося налаштувати запуск разом із системою: {reason}"
+  },
+  "settings.badge": {
+    "message": "Значок програми"
+  },
+  "settings.badge.show": {
+    "message": "Показувати кількість непрочитаних на значку в панелі завдань"
+  },
+  "settings.blocked": {
+    "message": "Заблоковані відправники"
+  },
+  "settings.blocked.list": {
+    "message": "Заблоковані"
+  },
+  "settings.cancel": {
+    "message": "Скасувати"
+  },
+  "settings.command_bar.ribbon": {
+    "message": "Стрічка"
+  },
+  "settings.command_bar.simplified": {
+    "message": "Спрощена стрічка"
+  },
+  "settings.command_bar.toolbar": {
+    "message": "Панель інструментів"
+  },
+  "settings.commands": {
+    "message": "Команди"
+  },
+  "settings.density": {
+    "message": "Щільність"
+  },
+  "settings.density.compact": {
+    "message": "Компактна"
+  },
+  "settings.density.normal": {
+    "message": "Звичайне"
+  },
+  "settings.density.roomy": {
+    "message": "Простора"
+  },
+  "settings.directory": {
+    "message": "Корпоративний каталог (LDAP)"
+  },
+  "settings.directory.address": {
+    "message": "Сервер"
+  },
+  "settings.directory.base": {
+    "message": "База пошуку"
+  },
+  "settings.directory.hint": {
+    "message": "Знайдені там люди пропонуються під час введення адреси."
+  },
+  "settings.directory.password": {
+    "message": "Пароль"
+  },
+  "settings.directory.user": {
+    "message": "Користувач"
+  },
+  "settings.empty": {
+    "message": "Кошик і небажана пошта"
+  },
+  "settings.empty.after": {
+    "message": "Видаляти листи з кошика та небажаної пошти через"
+  },
+  "settings.empty.days": {
+    "message": "дн."
+  },
+  "settings.empty.hint": {
+    "message": "Відлік — з моменту, коли програма вперше побачила лист там, поки вона працює."
+  },
+  "settings.first_day": {
+    "message": "Перший день тижня"
+  },
+  "settings.first_day.monday": {
+    "message": "Понеділок"
+  },
+  "settings.first_day.saturday": {
+    "message": "Субота"
+  },
+  "settings.first_day.sunday": {
+    "message": "Неділя"
+  },
+  "settings.forget": {
+    "message": "Забути"
+  },
+  "settings.language": {
+    "message": "Мова"
+  },
+  "settings.language.system": {
+    "message": "Як у системі"
+  },
+  "settings.mark_read": {
+    "message": "Позначення як прочитаного"
+  },
+  "settings.mark_read.after": {
+    "message": "Позначати як прочитане через"
+  },
+  "settings.mark_read.seconds": {
+    "message": "с"
+  },
+  "settings.master": {
+    "message": "Головний пароль"
+  },
+  "settings.master.change": {
+    "message": "Змінити…"
+  },
+  "settings.master.forget_here": {
+    "message": "Забути на цьому комп’ютері"
+  },
+  "settings.master.forgotten": {
+    "message": "Під час наступного запуску буде запитано головний пароль."
+  },
+  "settings.master.locked": {
+    "message": "Збережені дані для входу заблоковано. Введіть головний пароль, щоб користуватися ними на цьому компʼютері."
+  },
+  "settings.master.none": {
+    "message": "Без головного пароля збережені дані для входу працюють лише на цьому компʼютері. Після перевстановлення системи потрібно знову ввійти в кожен обліковий запис."
+  },
+  "settings.master.remove": {
+    "message": "Видалити…"
+  },
+  "settings.master.set": {
+    "message": "Збережені дані для входу заблоковано вашим головним паролем. Відновивши цей профіль, введіть його один раз, щоб продовжити."
+  },
+  "settings.master.set_button": {
+    "message": "Встановити головний пароль…"
+  },
+  "settings.master.unlock": {
+    "message": "Розблокувати…"
+  },
+  "settings.menu_bar": {
+    "message": "Показувати рядок меню"
+  },
+  "settings.ok": {
+    "message": "OK"
+  },
+  "settings.page.ai": {
+    "message": "AI-помічник"
+  },
+  "settings.page.appearance": {
+    "message": "Вигляд"
+  },
+  "settings.page.calendar": {
+    "message": "Календар"
+  },
+  "settings.page.mail": {
+    "message": "Пошта"
+  },
+  "settings.page.profile": {
+    "message": "Профіль"
+  },
+  "settings.pictures": {
+    "message": "Зображення"
+  },
+  "settings.pictures.always": {
+    "message": "Завжди показувати зображення"
+  },
+  "settings.pictures.hint": {
+    "message": "Зображення з інтернету можуть повідомити відправнику, що ви відкрили лист."
+  },
+  "settings.pictures.trusted": {
+    "message": "Завжди показуються від"
+  },
+  "settings.profile.back_up": {
+    "message": "Створити резервну копію профілю…"
+  },
+  "settings.profile.folder": {
+    "message": "Тека профілю"
+  },
+  "settings.profile.move_hint": {
+    "message": "Щоб перейти на новий компʼютер, відновіть там резервну копію в папку профілю."
+  },
+  "settings.templates": {
+    "message": "Шаблони"
+  },
+  "settings.templates.remove": {
+    "message": "Вилучити"
+  },
+  "settings.text_size": {
+    "message": "Розмір тексту"
+  },
+  "settings.text_size.larger": {
+    "message": "Більший"
+  },
+  "settings.text_size.largest": {
+    "message": "Найбільший"
+  },
+  "settings.text_size.normal": {
+    "message": "Звичайне"
+  },
+  "settings.text_size.smaller": {
+    "message": "Менший"
+  },
+  "settings.theme": {
+    "message": "Тема"
+  },
+  "settings.theme.dark": {
+    "message": "Темний"
+  },
+  "settings.theme.light": {
+    "message": "Світлий"
+  },
+  "settings.theme.system": {
+    "message": "Системна"
+  },
+  "settings.title": {
+    "message": "Параметри"
+  },
+  "settings.tray.show": {
+    "message": "Показувати значок в області сповіщень"
+  },
+  "settings.undo_send": {
+    "message": "Скасування надсилання"
+  },
+  "settings.undo_send.off": {
+    "message": "Вимкнено"
+  },
+  "settings.undo_send.seconds": {
+    "message": "{seconds} с"
+  },
+  "settings.updates": {
+    "message": "Оновлення"
+  },
+  "settings.updates.check": {
+    "message": "Повідомляти про вихід нової версії"
+  },
+  "settings.work_hours": {
+    "message": "Робочі години"
+  },
+  "settings.zone": {
+    "message": "Другий часовий пояс"
+  },
+  "settings.zone.find": {
+    "message": "Знайти місто"
+  },
+  "settings.zone.none": {
+    "message": "Немає"
+  },
+  "share.choose": {
+    "message": "Виберіть облікові записи для передачі."
+  },
+  "share.code_apart": {
+    "message": "Передайте код окремо від тексту, наприклад скажіть його; сам текст нічого не відкриє."
+  },
+  "share.copy": {
+    "message": "Копіювати текст"
+  },
+  "share.how": {
+    "message": "На іншому пристрої: «Облікові записи» › «Додати з іншого пристрою», потім введіть цей код."
+  },
+  "share.make": {
+    "message": "Створити код"
+  },
+  "share.making": {
+    "message": "Створення…"
+  },
+  "share.no_oauth": {
+    "message": "Дані входу Google і Microsoft не передаються: на іншому пристрої потрібно ввійти окремо."
+  },
+  "share.no_qr": {
+    "message": "Задовгий для QR-коду; передайте текст або файл."
+  },
+  "share.not_saved": {
+    "message": "Не збережено: {reason}"
+  },
+  "share.passwords": {
+    "message": "Разом із паролями"
+  },
+  "share.receive.about": {
+    "message": "Вставте текст, надісланий з іншого пристрою, або відкрийте його файл."
+  },
+  "share.receive.add": {
+    "message": "Додати облікові записи"
+  },
+  "share.receive.added": {
+    "message": "{count, plural, =0 {Усі ці облікові записи вже тут.} one {Додано # обліковий запис.} few {Додано # облікові записи.} many {Додано # облікових записів.} other {Додано # облікового запису.}}"
+  },
+  "share.receive.code": {
+    "message": "Код"
+  },
+  "share.receive.not_added": {
+    "message": "{address} не додано: {reason}"
+  },
+  "share.receive.open": {
+    "message": "Відкрити файл…"
+  },
+  "share.receive.opening": {
+    "message": "Відкриття…"
+  },
+  "share.receive.title": {
+    "message": "Додавання з іншого пристрою"
+  },
+  "share.receive.unreadable": {
+    "message": "Не вдалося прочитати файл: {reason}"
+  },
+  "share.save": {
+    "message": "Зберегти у файл…"
+  },
+  "share.saved": {
+    "message": "Збережено як {path}."
+  },
+  "share.title": {
+    "message": "Передача облікових записів"
+  },
+  "shared.add": {
+    "message": "Додати"
+  },
+  "shared.address": {
+    "message": "Адреса"
+  },
+  "shared.asking": {
+    "message": "Запит до сервера…"
+  },
+  "shared.bad_address": {
+    "message": "Введіть одну електронну адресу."
+  },
+  "shared.exists": {
+    "message": "Цю адресу тут уже відкрито."
+  },
+  "shared.intro.address": {
+    "message": "Введіть адресу скриньки, яку {owner} може відкривати, наприклад спільної скриньки команди. Вхід виконується як {owner}."
+  },
+  "shared.intro.listed": {
+    "message": "Скриньки, якими інші поділилися з цим обліковим записом на його сервері. Виберіть одну:"
+  },
+  "shared.list_failed": {
+    "message": "Не вдалося отримати список спільних скриньок: {reason}"
+  },
+  "shared.name": {
+    "message": "Ім’я"
+  },
+  "shared.none": {
+    "message": "Сервер не показує жодної скриньки, спільної з цим обліковим записом."
+  },
+  "shared.note": {
+    "message": "Листи з неї надсилаються з цієї адреси; сервер має дозволяти цьому обліковому запису надсилати від її імені."
+  },
+  "shared.pick_one": {
+    "message": "Виберіть скриньку зі списку."
+  },
+  "shared.title": {
+    "message": "Додавання спільної поштової скриньки"
+  },
+  "shared.unoffered": {
+    "message": "Цей обліковий запис не може відкривати спільні скриньки: у Gmail і POP3 їх немає."
+  },
+  "snooze.button": {
+    "message": "Відкласти"
+  },
+  "snooze.done": {
+    "message": "Відкладено до {when}."
+  },
+  "snooze.folder_failed": {
+    "message": "Не вдалося створити папку {folder}."
+  },
+  "snooze.later_today": {
+    "message": "Пізніше сьогодні"
+  },
+  "snooze.next_week": {
+    "message": "Наступного тижня"
+  },
+  "snooze.pick": {
+    "message": "Вибрати дату й час…"
+  },
+  "snooze.pick.action": {
+    "message": "Відкласти"
+  },
+  "snooze.pick.title": {
+    "message": "Відкласти до"
+  },
+  "snooze.save_failed": {
+    "message": "Відкладення не збережено: {reason}"
+  },
+  "snooze.this_weekend": {
+    "message": "Цими вихідними"
+  },
+  "snooze.tomorrow": {
+    "message": "Завтра"
+  },
+  "snooze.when": {
+    "message": "%a %-d %b, %H:%M"
+  },
+  "tasks.cancel": {
+    "message": "Скасувати"
+  },
+  "tasks.change_failed": {
+    "message": "Завдання не змінено: {reason}"
+  },
+  "tasks.completed": {
+    "message": "Виконані ({count})"
+  },
+  "tasks.delete": {
+    "message": "Видалити"
+  },
+  "tasks.dialog.edit": {
+    "message": "Редагування завдання"
+  },
+  "tasks.due": {
+    "message": "Термін: {due}"
+  },
+  "tasks.edit": {
+    "message": "Правка"
+  },
+  "tasks.empty": {
+    "message": "У цьому списку немає завдань."
+  },
+  "tasks.field.due": {
+    "message": "Термін"
+  },
+  "tasks.field.notes": {
+    "message": "Нотатки"
+  },
+  "tasks.field.title": {
+    "message": "Назва"
+  },
+  "tasks.loading": {
+    "message": "Завантаження…"
+  },
+  "tasks.no_due": {
+    "message": "Без терміну"
+  },
+  "tasks.no_lists": {
+    "message": "У цьому обліковому записі немає списків завдань."
+  },
+  "tasks.no_results": {
+    "message": "Відповідних завдань немає."
+  },
+  "tasks.save": {
+    "message": "Зберегти"
+  },
+  "tasks.title": {
+    "message": "Завдання"
+  },
+  "templates.no_subject": {
+    "message": "(Без теми)"
+  },
+  "time.at": {
+    "message": "О"
+  },
+  "time.cancel": {
+    "message": "Скасувати"
+  },
+  "time.in_past": {
+    "message": "Виберіть час у майбутньому."
+  },
+  "toolbar.archive": {
+    "message": "Архівувати"
+  },
+  "toolbar.back": {
+    "message": "Назад"
+  },
+  "toolbar.delete": {
+    "message": "Видалити"
+  },
+  "toolbar.export_contacts": {
+    "message": "Експортувати…"
+  },
+  "toolbar.export_contacts.tip": {
+    "message": "Зберегти всіх у файл .vcf"
+  },
+  "toolbar.flag": {
+    "message": "Прапорець"
+  },
+  "toolbar.forward": {
+    "message": "Уперед"
+  },
+  "toolbar.forward_mail": {
+    "message": "Переслати"
+  },
+  "toolbar.icon_size": {
+    "message": "Розмір значків"
+  },
+  "toolbar.icon_size.default": {
+    "message": "Типові"
+  },
+  "toolbar.icon_size.huge": {
+    "message": "Величезні (48×48)"
+  },
+  "toolbar.icon_size.large": {
+    "message": "Великі (32×32)"
+  },
+  "toolbar.icon_size.medium": {
+    "message": "Середні (22×22)"
+  },
+  "toolbar.icon_size.small": {
+    "message": "Малі (16×16)"
+  },
+  "toolbar.import_contacts": {
+    "message": "Імпортувати…"
+  },
+  "toolbar.import_contacts.tip": {
+    "message": "Додати людей із файлу .vcf"
+  },
+  "toolbar.label": {
+    "message": "Мітка"
+  },
+  "toolbar.label.remove": {
+    "message": "Видалити «{name}»"
+  },
+  "toolbar.light_mail": {
+    "message": "Світлий лист"
+  },
+  "toolbar.light_mail.off": {
+    "message": "Показувати листи в темному режимі"
+  },
+  "toolbar.light_mail.on": {
+    "message": "Показувати листи у світлому режимі"
+  },
+  "toolbar.move": {
+    "message": "Перемістити"
+  },
+  "toolbar.new_contact": {
+    "message": "Новий контакт"
+  },
+  "toolbar.new_event": {
+    "message": "Нова подія"
+  },
+  "toolbar.new_group": {
+    "message": "Нова група"
+  },
+  "toolbar.new_mail": {
+    "message": "Новий лист"
+  },
+  "toolbar.new_note": {
+    "message": "Нова нотатка"
+  },
+  "toolbar.new_task": {
+    "message": "Нове завдання"
+  },
+  "toolbar.not_junk": {
+    "message": "Не спам"
+  },
+  "toolbar.read_unread": {
+    "message": "Прочитано / непрочитано"
+  },
+  "toolbar.reply": {
+    "message": "Відповісти"
+  },
+  "toolbar.reply_all": {
+    "message": "Відповісти всім"
+  },
+  "toolbar.report_junk": {
+    "message": "Повідомити"
+  },
+  "toolbar.side_pane": {
+    "message": "Показати або приховати бічну область"
+  },
+  "toolbar.style.icons": {
+    "message": "Лише піктограми"
+  },
+  "toolbar.style.icons_text": {
+    "message": "Піктограми й текст"
+  },
+  "toolbar.style.text": {
+    "message": "Лише текст"
+  },
+  "toolbar.style.text_under": {
+    "message": "Текст під значками"
+  },
+  "toolbar.tasks": {
+    "message": "Завдання"
+  },
+  "toolbar.text_position": {
+    "message": "Розташування тексту"
+  },
+  "toolbar.today": {
+    "message": "Сьогодні"
+  },
+  "tray.new_mail": {
+    "message": "Новий лист"
+  },
+  "tray.no_unread": {
+    "message": "Немає непрочитаних листів"
+  },
+  "tray.open": {
+    "message": "Відкрити Sirona Mail"
+  },
+  "tray.quit": {
+    "message": "Вийти"
+  },
+  "tray.unread": {
+    "message": "Непрочитаних: {count}"
+  },
+  "unsubscribe.button": {
+    "message": "Відписатися"
+  },
+  "unsubscribe.done": {
+    "message": "Ви відписалися. Розсилці може знадобитися кілька днів."
+  },
+  "unsubscribe.failed": {
+    "message": "Не вдалося відписатися: {reason}"
+  },
+  "unsubscribe.list": {
+    "message": "Цей лист надійшов зі списку розсилки."
+  },
+  "unsubscribe.text": {
+    "message": "Розсилку буде повідомлено одразу; сторінка не відкриється."
+  },
+  "unsubscribe.title": {
+    "message": "Відписатися від {sender}?"
+  },
+  "viewer.status.attachments": {
+    "message": "{count, plural, one {# вкладення} few {# вкладення} many {# вкладень} other {# вкладення}}"
+  },
+  "viewer.status.fitted": {
+    "message": "Зменшено за розміром ({percent}%)"
+  },
+  "viewer.status.html": {
+    "message": "HTML"
+  },
+  "viewer.status.pictures_blocked": {
+    "message": "Віддалені зображення заблоковано"
+  },
+  "viewer.status.pictures_shown": {
+    "message": "Віддалені зображення показано"
+  },
+  "viewer.status.plain": {
+    "message": "Звичайний текст"
+  },
+  "viewer.zoom.in": {
+    "message": "Збільшити"
+  },
+  "viewer.zoom.out": {
+    "message": "Зменшити"
+  },
+  "viewer.zoom.reset": {
+    "message": "Повернути 100%"
+  },
+  "common.close": {
+    "message": "Закрити"
+  },
+  "common.more": {
+    "message": "Інші дії"
+  },
+  "calendar.month.previous": {
+    "message": "Попередній місяць"
+  },
+  "calendar.month.next": {
+    "message": "Наступний місяць"
+  },
+  "settings.ai.key_paste": {
+    "message": "Вставте ключ із вебсайту служби"
+  },
+  "settings.ai.model_choose": {
+    "message": "Виберіть модель"
+  },
+  "settings.ai.model_find": {
+    "message": "Знайти модель"
+  },
+  "settings.ai.model_hint": {
+    "message": "Назва моделі"
+  },
+  "settings.ai.other": {
+    "message": "Інший сервер…"
+  },
+  "settings.ai.service": {
+    "message": "Служба"
+  },
+  "settings.ai.models_failed": {
+    "message": "Служба не надала список моделей: {reason}"
+  },
+  "ai.translate.asking": {
+    "message": "Переклад ({to})…"
+  },
+  "ai.translate.done": {
+    "message": "Перекладено: {from} → {to}"
+  },
+  "ai.translate.into": {
+    "message": "Переклад: {to}"
+  },
+  "ai.translate.language": {
+    "message": "Перекласти на"
+  },
+  "ai.translate.original": {
+    "message": "Показати оригінал"
+  },
+  "ai.translate.check": {
+    "message": "Перекладено моделлю {model}, яка може помилятися; перевіряйте важливе."
+  },
+  "ai.translate.nothing": {
+    "message": "У цьому листі немає тексту для перекладу."
+  },
+  "mail.group.this_week": {
+    "message": "Цього тижня"
+  },
+  "mail.group.this_month": {
+    "message": "Цього місяця"
+  },
+  "mail.group.last_month": {
+    "message": "Минулого місяця"
+  },
+  "settings.ai.sent_open": {
+    "message": "{count, plural, =0 {Нічого не надіслано} one {Показати # запит…} few {Показати # запити…} many {Показати # запитів…} other {Показати # запиту…}}"
+  },
+  "attachments.download": {
+    "message": "Завантажити"
+  },
+  "attachments.print": {
+    "message": "Друк"
+  },
+  "ribbon.reading_pane.right": {
+    "message": "Показувати праворуч"
+  },
+  "ribbon.reading_pane.bottom": {
+    "message": "Показувати внизу"
+  },
+  "ribbon.reading_pane.off": {
+    "message": "На весь екран"
+  },
+  "ribbon.reading_pane.popout": {
+    "message": "Лише в окремому вікні"
+  },
+  "ribbon.density.roomy": {
+    "message": "Простора"
+  },
+  "ribbon.density.cozy": {
+    "message": "Звичайна"
+  },
+  "ribbon.density.compact": {
+    "message": "Компактна"
+  },
+  "ribbon.view_settings": {
+    "message": "Параметри подання"
+  },
+  "ribbon.conversations": {
+    "message": "Бесіди"
+  },
+  "ribbon.message_preview": {
+    "message": "Попередній перегляд листів"
+  },
+  "ribbon.ribbon": {
+    "message": "Стрічка"
+  },
+  "ribbon.folder_pane": {
+    "message": "Область папок"
+  },
+  "ribbon.reading_pane": {
+    "message": "Область читання"
+  },
+  "ribbon.density": {
+    "message": "Щільність"
+  },
+  "ribbon.settings": {
+    "message": "Параметри"
+  },
+  "ribbon.messages": {
+    "message": "Листи"
+  },
+  "ribbon.layout": {
+    "message": "Компонування"
+  },
+  "mail.column.from": {
+    "message": "Від"
+  },
+  "mail.column.subject": {
+    "message": "Тема"
+  },
+  "mail.column.received": {
+    "message": "Отримано"
+  },
+  "reading.close": {
+    "message": "Закрити"
+  },
+  "reading.previous": {
+    "message": "Попередній лист"
+  },
+  "reading.next": {
+    "message": "Наступний лист"
+  },
+  "toolbar.block": {
+    "message": "Блокувати"
+  },
+  "toolbar.meeting": {
+    "message": "Нарада"
+  },
+  "toolbar.meeting.tip": {
+    "message": "Відповісти нарадою: буде запрошено всіх із цього листа"
+  },
+  "toolbar.categorize": {
+    "message": "Категоризувати"
+  },
+  "toolbar.print": {
+    "message": "Друк"
+  },
+  "ribbon.print": {
+    "message": "Друк"
+  },
+  "calendar.span.days": {
+    "message": "{count} дн."
+  },
+  "calendar.span.day_count": {
+    "message": "{count, plural, one {# день} few {# дні} many {# днів} other {# дня}}"
+  },
+  "ribbon.time_scale": {
+    "message": "Шкала часу"
+  },
+  "ribbon.time_scale.minutes": {
+    "message": "{minutes} хв"
+  },
+  "ribbon.calendar_settings": {
+    "message": "Параметри календаря"
+  },
+  "settings.time_scale": {
+    "message": "Шкала часу"
+  },
+  "settings.week_numbers": {
+    "message": "Показувати номери тижнів"
+  },
+  "contacts.favourites": {
+    "message": "Обране"
+  },
+  "toolbar.email_contact": {
+    "message": "Електронний лист"
+  },
+  "toolbar.share_vcard": {
+    "message": "Поділитися як vCard"
+  },
+  "toolbar.favourite": {
+    "message": "Обраний"
+  },
+  "ribbon.name_order": {
+    "message": "Показувати імена"
+  },
+  "ribbon.name_order.first": {
+    "message": "Спочатку імʼя"
+  },
+  "ribbon.name_order.last": {
+    "message": "Спочатку прізвище"
+  }
+}

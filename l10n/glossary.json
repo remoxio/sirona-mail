@@ -1,0 +1,126 @@
+{
+  "doNotTranslate": [
+    "Sirona Mail",
+    "Spark Commander",
+    "Gmail",
+    "Google",
+    "Google Workspace",
+    "Outlook",
+    "Outlook.com",
+    "Microsoft",
+    "Microsoft 365",
+    "Exchange",
+    "grommunio",
+    "iCloud",
+    "Fastmail",
+    "Yahoo",
+    "AOL",
+    "Zoom",
+    "Microsoft Teams",
+    "Google Meet",
+    "Jitsi",
+    "Thunderbird",
+    "Hunspell",
+    "LibreOffice",
+    "GitHub",
+    "PDFium",
+    "libmpv",
+    "IMAP",
+    "SMTP",
+    "POP3",
+    "EWS",
+    "JMAP",
+    "CalDAV",
+    "CardDAV",
+    "LDAP",
+    "Sieve",
+    "ManageSieve",
+    "NTLM",
+    "Kerberos",
+    "OAuth",
+    "HTML",
+    "vCard",
+    "iCalendar",
+    ".ics",
+    ".vcf",
+    ".eml",
+    "mbox",
+    "QR",
+    "API",
+    "AI",
+    "ID",
+    "DOMAIN\\user",
+    "README"
+  ],
+  "terms": {
+    "mail": {
+      "description": "An email message. Use the word the language's Outlook and Thunderbird use."
+    },
+    "folder": {
+      "description": "A mail folder (Inbox, Sent, a user's own folders)."
+    },
+    "Inbox": {
+      "description": "The well-known folder for received mail, as Outlook names it in the language."
+    },
+    "account": {
+      "description": "A mail account added to the app (an address with its servers)."
+    },
+    "reading pane": {
+      "description": "The pane showing the open mail, as Outlook calls it."
+    },
+    "composer": {
+      "description": "The window or pane where a new mail is written."
+    },
+    "draft": {
+      "description": "An unsent mail kept in Drafts."
+    },
+    "attachment": {
+      "description": "A file sent with a mail."
+    },
+    "conversation": {
+      "description": "Mails grouped by subject and replies (a thread)."
+    },
+    "flag": {
+      "description": "The follow-up flag on a mail, as Outlook's."
+    },
+    "category": {
+      "description": "A coloured label on mail, events and contacts, as Outlook's categories."
+    },
+    "rule": {
+      "description": "A mail rule that moves, marks or forwards new mail (Outlook's 'rules')."
+    },
+    "automatic replies": {
+      "description": "Out-of-office replies, as Outlook names them in the language."
+    },
+    "shared mailbox": {
+      "description": "Another person's or a team's mailbox opened with one's own sign-in."
+    },
+    "event": {
+      "description": "A calendar entry."
+    },
+    "invitation": {
+      "description": "A meeting request sent to attendees."
+    },
+    "free/busy": {
+      "description": "Others' availability shown when planning a meeting."
+    },
+    "contact": {
+      "description": "A person in the address book."
+    },
+    "contact group": {
+      "description": "A named list of contacts written to at once (a distribution list)."
+    },
+    "task": {
+      "description": "A to-do item with an optional due date."
+    },
+    "ribbon": {
+      "description": "The tabbed toolbar on top, as Microsoft Office's ribbon; use Office's word."
+    },
+    "sign in": {
+      "description": "Entering the account's password or Microsoft/Google sign-in."
+    },
+    "snooze": {
+      "description": "Hide a mail until a chosen time, then bring it back to the Inbox."
+    }
+  }
+}

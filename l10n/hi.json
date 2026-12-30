@@ -1,0 +1,3644 @@
+{
+  "about.close": {
+    "message": "बंद करें"
+  },
+  "about.libraries": {
+    "message": "लाइब्रेरी"
+  },
+  "about.licence.lead": {
+    "message": "इस लाइसेंस के तहत मुफ़्त सॉफ़्टवेयर:"
+  },
+  "about.made_with": {
+    "message": "इनसे बना है"
+  },
+  "about.part.async_imap": {
+    "message": "IMAP सर्वर से संचार करता है।"
+  },
+  "about.part.blitz": {
+    "message": "HTML मेल दिखाता है।"
+  },
+  "about.part.calcard": {
+    "message": "कैलेंडर और संपर्क कार्ड पढ़ता और लिखता है।"
+  },
+  "about.part.chrono": {
+    "message": "दिनांक और समय क्षेत्र।"
+  },
+  "about.part.gpui": {
+    "message": "विंडो बनाता है।"
+  },
+  "about.part.gpui_kit": {
+    "message": "बटन, सूचियाँ, मेनू और डायलॉग।"
+  },
+  "about.part.hickory": {
+    "message": "किसी पते के मेल सर्वर ढूँढता है।"
+  },
+  "about.part.keyring": {
+    "message": "पासवर्ड सिस्टम की कीरिंग में रखता है।"
+  },
+  "about.part.lettre": {
+    "message": "SMTP से मेल भेजता है।"
+  },
+  "about.part.lucide": {
+    "message": "आइकन।"
+  },
+  "about.part.mail_parser": {
+    "message": "संदेश पढ़ता और लिखता है।"
+  },
+  "about.part.reqwest": {
+    "message": "Microsoft Graph, Gmail और वेब कैलेंडर से संचार करता है।"
+  },
+  "about.part.roxmltree": {
+    "message": "CalDAV और CardDAV के उत्तर पढ़ता है।"
+  },
+  "about.part.rusqlite": {
+    "message": "ऑफ़लाइन पढ़ने के लिए मेल रखता है।"
+  },
+  "about.part.rustcrypto": {
+    "message": "प्रोफ़ाइल को मास्टर पासवर्ड से लॉक करता है।"
+  },
+  "about.part.rustls": {
+    "message": "हर कनेक्शन को एन्क्रिप्ट करता है।"
+  },
+  "about.part.serde": {
+    "message": "सेटिंग्स पढ़ता और लिखता है।"
+  },
+  "about.part.simple_icons": {
+    "message": "खाता सूची में Apple लोगो।"
+  },
+  "about.part.spellbook": {
+    "message": "Hunspell शब्दकोशों से वर्तनी जाँचता है।"
+  },
+  "about.part.tokio": {
+    "message": "नेटवर्क का काम चलाता है।"
+  },
+  "about.part.vello": {
+    "message": "HTML मेल को पेंट करता है और उसका टेक्स्ट जमाता है।"
+  },
+  "about.part.zbus": {
+    "message": "Linux डेस्कटॉप से संचार करता है।"
+  },
+  "about.shipped": {
+    "message": "साथ में शामिल"
+  },
+  "about.tagline": {
+    "message": "आपके खातों के लिए मेल, कैलेंडर और संपर्क, आपके डेस्कटॉप पर।"
+  },
+  "about.title": {
+    "message": "{name} के बारे में"
+  },
+  "about.trademarks": {
+    "message": "Google और Gmail, Google LLC के ट्रेडमार्क हैं। Microsoft और Outlook, Microsoft कंपनी समूह के ट्रेडमार्क हैं। Apple और iCloud, Apple Inc. के ट्रेडमार्क हैं, जो अमेरिका और अन्य देशों में पंजीकृत हैं। Yahoo, AOL और Fastmail उनके स्वामियों के ट्रेडमार्क हैं। उनके नाम और लोगो केवल यह दर्शाते हैं कि कोई खाता किस सेवा पर है; Sirona Mail उनसे संबद्ध नहीं है और न ही उनके द्वारा समर्थित है।"
+  },
+  "about.trademarks.title": {
+    "message": "ट्रेडमार्क"
+  },
+  "about.version": {
+    "message": "वर्शन {version}"
+  },
+  "account.add.title": {
+    "message": "नया खाता जोड़ें"
+  },
+  "account.button.back": {
+    "message": "पीछे"
+  },
+  "account.button.cancel": {
+    "message": "रद्द करें"
+  },
+  "account.button.finish": {
+    "message": "समाप्त करें"
+  },
+  "account.button.next": {
+    "message": "अगला"
+  },
+  "account.button.save": {
+    "message": "सेव करें"
+  },
+  "account.check.checking": {
+    "message": "सर्वर जाँचे जा रहे हैं…"
+  },
+  "account.check.failed": {
+    "message": "{reason} इसे ठीक करें, या जैसा है वैसा रखने के लिए दोबारा सेव करें।"
+  },
+  "account.edit.title": {
+    "message": "खाता संपादित करें"
+  },
+  "account.field.address": {
+    "message": "ईमेल पता"
+  },
+  "account.field.aliases": {
+    "message": "अन्य पते"
+  },
+  "account.field.aliases.placeholder": {
+    "message": "भेजने के लिए अन्य पते, यदि कोई हों"
+  },
+  "account.field.apple": {
+    "message": "Apple खाता"
+  },
+  "account.field.apple.placeholder": {
+    "message": "वह ईमेल पता जिससे आप Apple में साइन इन करते हैं"
+  },
+  "account.field.caldav.placeholder": {
+    "message": "CalDAV सर्वर: https://…"
+  },
+  "account.field.carddav.placeholder": {
+    "message": "CardDAV सर्वर: https://…"
+  },
+  "account.field.client_id": {
+    "message": "क्लाइंट ID"
+  },
+  "account.field.client_secret": {
+    "message": "क्लाइंट सीक्रेट"
+  },
+  "account.field.colour": {
+    "message": "रंग"
+  },
+  "account.field.ews": {
+    "message": "Exchange सर्वर"
+  },
+  "account.field.icon": {
+    "message": "आइकन"
+  },
+  "account.field.imap": {
+    "message": "IMAP सर्वर"
+  },
+  "account.field.incoming": {
+    "message": "मेल का माध्यम"
+  },
+  "account.field.jmap": {
+    "message": "JMAP सर्वर"
+  },
+  "account.field.name": {
+    "message": "खाते का नाम"
+  },
+  "account.field.name.placeholder": {
+    "message": "पते का डोमेन"
+  },
+  "account.field.password": {
+    "message": "पासवर्ड"
+  },
+  "account.field.password.new": {
+    "message": "नया पासवर्ड"
+  },
+  "account.field.password.unchanged": {
+    "message": "बिना बदलाव"
+  },
+  "account.field.pop3": {
+    "message": "POP3 सर्वर"
+  },
+  "account.field.sender": {
+    "message": "आपका नाम"
+  },
+  "account.field.sender.placeholder": {
+    "message": "आपका नाम"
+  },
+  "account.field.signature": {
+    "message": "हस्ताक्षर"
+  },
+  "account.field.smtp": {
+    "message": "SMTP सर्वर"
+  },
+  "account.field.username": {
+    "message": "उपयोगकर्ता नाम"
+  },
+  "account.field.username.placeholder": {
+    "message": "ईमेल पता"
+  },
+  "account.finish.note": {
+    "message": "'समाप्त करें' से खाता खुलता है। पहले उसके फ़ोल्डर और सबसे नए मेल आते हैं, फिर कैलेंडर और संपर्क।"
+  },
+  "account.finish.note.google": {
+    "message": "'समाप्त करें' पर Google में साइन इन के लिए ब्राउज़र खुलता है, फिर खाता। पहले उसके फ़ोल्डर और सबसे नए मेल आते हैं, फिर कैलेंडर और संपर्क।"
+  },
+  "account.finish.note.microsoft": {
+    "message": "'समाप्त करें' पर Microsoft में साइन इन के लिए ब्राउज़र खुलता है, फिर खाता। पहले उसके फ़ोल्डर और सबसे नए मेल आते हैं, फिर कैलेंडर और संपर्क।"
+  },
+  "account.hint.apple": {
+    "message": "कैलेंडर और संपर्कों के लिए, जब यह iCloud Mail पते से अलग हो।"
+  },
+  "account.hint.ews": {
+    "message": "इसका पता, जैसे mail.example.com; /EWS/Exchange.asmx अपने-आप जुड़ता है। Exchange और grommunio कैलेंडर और संपर्क भी देते हैं।"
+  },
+  "account.hint.ews_username": {
+    "message": "अक्सर DOMAIN\\name या पूरा पता; खाली छोड़ने पर पता माना जाता है।"
+  },
+  "account.hint.google": {
+    "message": "आपके Google ऐप का, जैसा README › Google sign-in में बताया गया है। आप ब्राउज़र में साइन इन करते हैं।"
+  },
+  "account.hint.jmap": {
+    "message": "इसका पता, जैसे api.fastmail.com; सत्र वहीं खोजा जाता है।"
+  },
+  "account.hint.microsoft": {
+    "message": "आपके Microsoft Entra ऐप का। आप ब्राउज़र में साइन इन करते हैं।"
+  },
+  "account.hint.pop3": {
+    "message": "केवल इनबॉक्स, जो सर्वर पर बना रहता है; पढ़े होने के निशान इसी कंप्यूटर पर रहते हैं।"
+  },
+  "account.hint.token": {
+    "message": "पासवर्ड API टोकन हो तो खाली छोड़ें।"
+  },
+  "account.icon.address_first": {
+    "message": "पहले पता दर्ज करें; आइकन उसके डोमेन की वेबसाइट से मिलता है।"
+  },
+  "account.icon.looking": {
+    "message": "{domain} का आइकन खोजा जा रहा है…"
+  },
+  "account.icon.none": {
+    "message": "{domain} का ऐसा कोई आइकन नहीं जिसे यह ऐप उपयोग कर सके।"
+  },
+  "account.icon.not_picture": {
+    "message": "वह फ़ाइल ऐसा चित्र नहीं है जिसे यह ऐप पढ़ सके।"
+  },
+  "account.icon.photo": {
+    "message": "खाते का चित्र"
+  },
+  "account.icon.photo.looking": {
+    "message": "खाते का चित्र लाया जा रहा है…"
+  },
+  "account.icon.photo.none": {
+    "message": "कोई चित्र नहीं मिला। इस वर्शन से पहले साइन इन किए गए Google खाते को इसकी अनुमति देने के लिए दोबारा साइन इन करना होगा।"
+  },
+  "account.icon.photo.tooltip": {
+    "message": "उस खाते का फ़ोटो जिससे आप साइन इन करते हैं"
+  },
+  "account.icon.picture": {
+    "message": "चित्र…"
+  },
+  "account.icon.site": {
+    "message": "साइट आइकन"
+  },
+  "account.icon.site.tooltip": {
+    "message": "पते के डोमेन की वेबसाइट का आइकन"
+  },
+  "account.icon.use": {
+    "message": "उपयोग करें"
+  },
+  "account.lookup.exchange": {
+    "message": "{domain} पर Exchange चलता है ({source}): उसका पता और आपका साइन-इन नाम भर दिए गए हैं।"
+  },
+  "account.lookup.found": {
+    "message": "{source} में मिला। जाँच लें, फिर 'अगला'।"
+  },
+  "account.lookup.google": {
+    "message": "{domain} का मेल Google पर है ({source}), इसलिए Google से साइन इन होगा।"
+  },
+  "account.lookup.looking": {
+    "message": "{domain} के सर्वर खोजे जा रहे हैं…"
+  },
+  "account.lookup.microsoft": {
+    "message": "{domain} का मेल Microsoft पर है ({source}), इसलिए Microsoft से साइन इन होगा।"
+  },
+  "account.lookup.none": {
+    "message": "{domain} के लिए कोई सेटिंग नहीं मिली। उसके सर्वर दर्ज करें।"
+  },
+  "account.manager.about": {
+    "message": "हर खाते के मॉड्यूल चालू या बंद करें। टैब बार में खाते इसी क्रम में दिखते हैं।"
+  },
+  "account.manager.add": {
+    "message": "खाता जोड़ें…"
+  },
+  "account.manager.add_shared": {
+    "message": "साझा मेलबॉक्स जोड़ें…"
+  },
+  "account.manager.auto_reply": {
+    "message": "स्वचालित उत्तर…"
+  },
+  "account.manager.close": {
+    "message": "बंद करें"
+  },
+  "account.manager.column.account": {
+    "message": "खाता"
+  },
+  "account.manager.column.status": {
+    "message": "स्थिति"
+  },
+  "account.manager.edit": {
+    "message": "संपादित करें…"
+  },
+  "account.manager.move_down": {
+    "message": "नीचे ले जाएं"
+  },
+  "account.manager.move_up": {
+    "message": "ऊपर ले जाएं"
+  },
+  "account.manager.receive": {
+    "message": "दूसरे डिवाइस से…"
+  },
+  "account.manager.remove": {
+    "message": "निकालें…"
+  },
+  "account.manager.rules": {
+    "message": "नियम…"
+  },
+  "account.manager.samples": {
+    "message": "जब तक आप अपने खाते नहीं जोड़ते, नमूना खाते दिखाए जाते हैं।"
+  },
+  "account.manager.share": {
+    "message": "साझा करें…"
+  },
+  "account.manager.title": {
+    "message": "खाते"
+  },
+  "account.password.aol": {
+    "message": "ऐप पासवर्ड: AOL का Account security › Generate app password।"
+  },
+  "account.password.fastmail": {
+    "message": "ऐप पासवर्ड: Fastmail का Settings › Privacy & Security › App passwords।"
+  },
+  "account.password.icloud": {
+    "message": "ऐप-विशिष्ट पासवर्ड: account.apple.com › Sign-In and Security।"
+  },
+  "account.password.yahoo": {
+    "message": "ऐप पासवर्ड: Yahoo का Account security › Generate app password।"
+  },
+  "account.problem.address": {
+    "message": "खाते का ईमेल पता दर्ज करें।"
+  },
+  "account.problem.aliases": {
+    "message": "अन्य पते: {reason}"
+  },
+  "account.problem.caldav": {
+    "message": "कैलेंडर सर्वर का पता दर्ज करें, या कैलेंडर बंद रहने दें।"
+  },
+  "account.problem.carddav": {
+    "message": "संपर्क सर्वर का पता दर्ज करें, या संपर्क बंद रहने दें।"
+  },
+  "account.problem.ews_server": {
+    "message": "Exchange सर्वर का पता दर्ज करें।"
+  },
+  "account.problem.google_app": {
+    "message": "Google साइन-इन के लिए आपके ऐप की क्लाइंट ID और सीक्रेट चाहिए (README › Google sign-in)।"
+  },
+  "account.problem.imap_server": {
+    "message": "IMAP सर्वर दर्ज करें।"
+  },
+  "account.problem.jmap_server": {
+    "message": "JMAP सत्र पता दर्ज करें।"
+  },
+  "account.problem.locked": {
+    "message": "सेव किए गए साइन-इन लॉक हैं। पहले सेटिंग › प्रोफ़ाइल में उन्हें अनलॉक करें।"
+  },
+  "account.problem.microsoft_app": {
+    "message": "Microsoft साइन-इन के लिए आपके ऐप की क्लाइंट ID चाहिए।"
+  },
+  "account.problem.no_service": {
+    "message": "इनमें से कम से कम एक चालू करें।"
+  },
+  "account.problem.password": {
+    "message": "पासवर्ड दर्ज करें।"
+  },
+  "account.problem.password_not_saved": {
+    "message": "पासवर्ड प्रोफ़ाइल में सेव नहीं हो सका।"
+  },
+  "account.problem.pop3_server": {
+    "message": "POP3 सर्वर दर्ज करें।"
+  },
+  "account.problem.port": {
+    "message": "{text} कोई पोर्ट नंबर नहीं है।"
+  },
+  "account.problem.sending_remove": {
+    "message": "एक संदेश भेजा जा रहा है। उसके चले जाने पर खाता निकालें।"
+  },
+  "account.problem.sending_save": {
+    "message": "एक संदेश भेजा जा रहा है। उसके चले जाने पर दोबारा सेव करें।"
+  },
+  "account.problem.window_closed": {
+    "message": "मुख्य विंडो बंद है।"
+  },
+  "account.provider.fastmail.about": {
+    "message": "Fastmail मेल, कैलेंडर और संपर्क"
+  },
+  "account.provider.google.about": {
+    "message": "Gmail या Google Workspace"
+  },
+  "account.provider.icloud.about": {
+    "message": "iCloud Mail, कैलेंडर और संपर्क"
+  },
+  "account.provider.microsoft.about": {
+    "message": "Outlook.com, Microsoft 365 (कार्यस्थल या विद्यालय)"
+  },
+  "account.provider.other": {
+    "message": "अन्य ईमेल खाता"
+  },
+  "account.provider.other.about": {
+    "message": "कोई भी प्रदाता; उसके सर्वर खोजे जाते हैं"
+  },
+  "account.provider.yahoo.about": {
+    "message": "Yahoo Mail और कैलेंडर"
+  },
+  "account.remove.confirm": {
+    "message": "हटाएं"
+  },
+  "account.remove.text": {
+    "message": "{address} अपने सेव किए साइन-इन और इस कंप्यूटर पर रखे मेल, कैलेंडर और संपर्कों सहित Sirona Mail से हट जाएगा। ये सर्वर पर बने रहेंगे।"
+  },
+  "account.remove.title": {
+    "message": "{name} निकालें?"
+  },
+  "account.service.calendar.about": {
+    "message": "इसके कैलेंडर के ईवेंट, कैलेंडर मॉड्यूल में।"
+  },
+  "account.service.contacts.about": {
+    "message": "इसकी पता पुस्तिकाएं, संपर्क मॉड्यूल में।"
+  },
+  "account.service.mail.about": {
+    "message": "इसके फ़ोल्डर और संदेश, मेल मॉड्यूल में।"
+  },
+  "account.service.no_server": {
+    "message": "इसके लिए कोई सर्वर सेट नहीं है। 'संपादित करें…' से जोड़ें।"
+  },
+  "account.service.not_offered": {
+    "message": "यह प्रदाता इसे अन्य ऐप को उपलब्ध नहीं कराता।"
+  },
+  "account.service.notes.about": {
+    "message": "इसके नोट, नोट मॉड्यूल में (Exchange और grommunio)।"
+  },
+  "account.service.tasks.about": {
+    "message": "इसकी कार्य सूचियाँ, कार्य मॉड्यूल में।"
+  },
+  "account.service.unoffered": {
+    "message": "सर्वर खाते को यह उपलब्ध नहीं कराता, इसलिए इसे बंद कर दिया गया। दोबारा पूछने के लिए खाता संपादित करके सेव करें।"
+  },
+  "account.status.connected": {
+    "message": "कनेक्ट है"
+  },
+  "account.status.connecting": {
+    "message": "कनेक्ट हो रहा है…"
+  },
+  "account.status.failed": {
+    "message": "विफल"
+  },
+  "account.status.not_opened": {
+    "message": "अभी नहीं खोला गया"
+  },
+  "account.status.off": {
+    "message": "बंद"
+  },
+  "account.status.sign_in": {
+    "message": "साइन इन आवश्यक"
+  },
+  "account.status.signing_in": {
+    "message": "साइन इन हो रहा है…"
+  },
+  "account.step.connect.about": {
+    "message": "साइन इन करें और बताएं कि मेल कहाँ है।"
+  },
+  "account.step.connect.title": {
+    "message": "कनेक्ट करें"
+  },
+  "account.step.finish.about": {
+    "message": "खाते को नाम दें और चुनें कि वह कैसा दिखे।"
+  },
+  "account.step.finish.title": {
+    "message": "समाप्त"
+  },
+  "account.step.provider.about": {
+    "message": "जारी रखने के लिए अपना ईमेल प्रदाता चुनें।"
+  },
+  "account.step.provider.title": {
+    "message": "प्रदाता"
+  },
+  "account.step.services.about": {
+    "message": "चुनें कि खाते से क्या-क्या आए।"
+  },
+  "account.step.services.title": {
+    "message": "सेवाएं"
+  },
+  "ai.asking": {
+    "message": "{model} से पूछा जा रहा है…"
+  },
+  "ai.copy": {
+    "message": "कॉपी"
+  },
+  "ai.failed": {
+    "message": "मॉडल सर्वर ने उत्तर दिया: {reason}"
+  },
+  "ai.held.encrypted": {
+    "message": "एन्क्रिप्ट किया गया मेल मॉडल को कभी नहीं भेजा जाता।"
+  },
+  "ai.held.junk": {
+    "message": "जंक का मेल मॉडल को कभी नहीं भेजा जाता।"
+  },
+  "ai.held.secret": {
+    "message": "साइन-इन कोड और पासवर्ड रीसेट मॉडल को कभी नहीं भेजे जाते।"
+  },
+  "ai.not_allowed": {
+    "message": "सादा http:// केवल इसी कंप्यूटर पर चलने वाले सर्वर के लिए अनुमत है।"
+  },
+  "ai.review.more": {
+    "message": "{count, plural, one {# और वर्ण, भेजने के बाद सेटिंग › AI में सूचीबद्ध} other {# और वर्ण, भेजने के बाद सेटिंग › AI में सूचीबद्ध}}"
+  },
+  "ai.review.send": {
+    "message": "भेजें"
+  },
+  "ai.review.server": {
+    "message": "सर्वर: {server}"
+  },
+  "ai.review.stop": {
+    "message": "फिर से न पूछें"
+  },
+  "ai.review.title": {
+    "message": "इसे {model} को भेजें?"
+  },
+  "ai.summary": {
+    "message": "सारांश"
+  },
+  "app.no_tabs": {
+    "message": "किसी खाते का कोई मॉड्यूल चालू नहीं है। गियर मेनू के 'खाते' में उन्हें चालू करें।"
+  },
+  "app.password.placeholder": {
+    "message": "पासवर्ड"
+  },
+  "app.quit": {
+    "message": "बाहर निकलें"
+  },
+  "app.samples.banner": {
+    "message": "नमूना खाते। रेल के ऊपर खाता सूची से अपना खाता जोड़ें।"
+  },
+  "app.samples.failed": {
+    "message": "नमूना खाते: {reason}"
+  },
+  "app.search.calendar": {
+    "message": "कैलेंडर खोजें"
+  },
+  "app.search.contacts": {
+    "message": "संपर्क खोजें"
+  },
+  "app.search.mail": {
+    "message": "मेल खोजें"
+  },
+  "app.search.notes": {
+    "message": "नोट खोजें"
+  },
+  "app.search.tasks": {
+    "message": "कार्य खोजें"
+  },
+  "app.signins_reset": {
+    "message": "इस कंप्यूटर पर सेव किए साइन-इन नहीं खुल सके। अपने खातों में दोबारा साइन इन करें। अगली बार ऐसा न हो, इसके लिए सेटिंग › प्रोफ़ाइल में मास्टर पासवर्ड सेट करें।"
+  },
+  "app.task.add.placeholder": {
+    "message": "कार्य जोड़ें"
+  },
+  "app.unoffered.notes": {
+    "message": "{account} में ऐसे कोई नोट नहीं जिन तक Sirona Mail पहुँच सके, इसलिए इसका नोट मॉड्यूल बंद है।"
+  },
+  "app.unoffered.tasks": {
+    "message": "{account} में ऐसे कोई कार्य नहीं जिन तक Sirona Mail पहुँच सके, इसलिए इसका कार्य मॉड्यूल बंद है।"
+  },
+  "app.update.available": {
+    "message": "{name} {version} उपलब्ध है।"
+  },
+  "app.update.bad_checksum": {
+    "message": "डाउनलोड अपने चेकसम से मेल नहीं खाता, इसलिए इंस्टॉल नहीं किया गया।"
+  },
+  "app.update.failed": {
+    "message": "अपडेट इंस्टॉल नहीं हुआ: {reason}"
+  },
+  "app.update.install": {
+    "message": "इंस्टॉल करें"
+  },
+  "app.update.installed": {
+    "message": "नया {name} तैयार है। उपयोग के लिए रीस्टार्ट करें।"
+  },
+  "app.update.installing": {
+    "message": "वर्शन {version} डाउनलोड हो रहा है…"
+  },
+  "app.update.no_checksum": {
+    "message": "रिलीज़ में इस कंप्यूटर के प्रोग्राम का चेकसम नहीं दिया गया, इसलिए इंस्टॉल नहीं किया गया।"
+  },
+  "app.update.no_file": {
+    "message": "इस रिलीज़ में इस कंप्यूटर के लिए कोई प्रोग्राम नहीं है; इसके पेज से डाउनलोड करें।"
+  },
+  "app.update.not_writable": {
+    "message": "{folder} में लिखा नहीं जा सकता; यदि ऐप सिस्टम ने इंस्टॉल किया है, तो सिस्टम के पैकेज मैनेजर से अपडेट करें।"
+  },
+  "app.update.restart": {
+    "message": "रीस्टार्ट करें"
+  },
+  "app.update.whats_new": {
+    "message": "नया क्या है, देखें"
+  },
+  "app.view.calendar": {
+    "message": "कैलेंडर"
+  },
+  "app.view.contacts": {
+    "message": "संपर्क"
+  },
+  "app.view.mail": {
+    "message": "मेल"
+  },
+  "app.view.notes": {
+    "message": "नोट"
+  },
+  "app.view.tasks": {
+    "message": "कार्य"
+  },
+  "attachments.message_file": {
+    "message": "संदेश"
+  },
+  "attachments.open_as": {
+    "message": "इसमें खोलें…"
+  },
+  "attachments.open_external": {
+    "message": "डिफ़ॉल्ट ऐप में खोलें"
+  },
+  "attachments.open_preview": {
+    "message": "पूर्वावलोकन"
+  },
+  "attachments.open_tab": {
+    "message": "नए टैब में खोलें"
+  },
+  "attachments.preview.close": {
+    "message": "बंद करें"
+  },
+  "attachments.preview.open": {
+    "message": "दूसरे ऐप में खोलें"
+  },
+  "attachments.save": {
+    "message": "सेव करें…"
+  },
+  "attachments.save_all": {
+    "message": "सभी सेव करें…"
+  },
+  "attachments.save_dialog_failed": {
+    "message": "सेव डायलॉग नहीं खुल सका: {reason}"
+  },
+  "attachments.save_failed": {
+    "message": "{file} सेव नहीं हो सकी: {reason}"
+  },
+  "attachments.save_here": {
+    "message": "यहाँ सेव करें"
+  },
+  "attachments.source_file": {
+    "message": "संदेश का स्रोत"
+  },
+  "attachments.winmail_unreadable": {
+    "message": "यह winmail.dat पढ़ा नहीं जा सका।"
+  },
+  "auto_reply.cancel": {
+    "message": "रद्द करें"
+  },
+  "auto_reply.contacts_only": {
+    "message": "केवल मेरे संपर्कों के लोगों को उत्तर दें"
+  },
+  "auto_reply.exchange.address": {
+    "message": "स्वचालित उत्तरों के लिए खाते का साइन-इन उसका ईमेल पता होना चाहिए।"
+  },
+  "auto_reply.first_day": {
+    "message": "पहला दिन"
+  },
+  "auto_reply.first_day.none": {
+    "message": "अभी से"
+  },
+  "auto_reply.last_before_first": {
+    "message": "अंतिम दिन पहले दिन से पहले है।"
+  },
+  "auto_reply.last_day": {
+    "message": "अंतिम दिन"
+  },
+  "auto_reply.last_day.none": {
+    "message": "बंद करने तक"
+  },
+  "auto_reply.main_closed": {
+    "message": "मुख्य विंडो बंद है।"
+  },
+  "auto_reply.message": {
+    "message": "संदेश"
+  },
+  "auto_reply.no_text": {
+    "message": "भेजने के लिए उत्तर लिखें।"
+  },
+  "auto_reply.on": {
+    "message": "स्वचालित उत्तर भेजें"
+  },
+  "auto_reply.read_failed": {
+    "message": "सेटिंग्स पढ़ी नहीं जा सकीं: {reason}"
+  },
+  "auto_reply.reading": {
+    "message": "सेटिंग्स पढ़ी जा रही हैं…"
+  },
+  "auto_reply.save": {
+    "message": "सेव करें"
+  },
+  "auto_reply.save_failed": {
+    "message": "सेव नहीं हुआ: {reason}"
+  },
+  "auto_reply.saving": {
+    "message": "सेव हो रहा है…"
+  },
+  "auto_reply.subject": {
+    "message": "विषय"
+  },
+  "auto_reply.title": {
+    "message": "स्वचालित उत्तर"
+  },
+  "calendar.agenda.empty": {
+    "message": "कुछ निर्धारित नहीं"
+  },
+  "calendar.agenda.today": {
+    "message": "आज, {day}"
+  },
+  "calendar.all_day": {
+    "message": "पूरे दिन"
+  },
+  "calendar.birthday": {
+    "message": "{name} का जन्मदिन"
+  },
+  "calendar.birthday.age": {
+    "message": "{name} का जन्मदिन ({age})"
+  },
+  "calendar.birthdays": {
+    "message": "जन्मदिन"
+  },
+  "calendar.card.accepted": {
+    "message": "स्वीकार किया"
+  },
+  "calendar.card.declined": {
+    "message": "अस्वीकार किया"
+  },
+  "calendar.card.delete": {
+    "message": "डिलीट"
+  },
+  "calendar.card.edit": {
+    "message": "एडिट"
+  },
+  "calendar.card.join": {
+    "message": "शामिल हों"
+  },
+  "calendar.card.more_people": {
+    "message": "{count, plural, one {और # अन्य} other {और # अन्य}}"
+  },
+  "calendar.card.no_reply": {
+    "message": "कोई उत्तर नहीं"
+  },
+  "calendar.card.organizer": {
+    "message": "आयोजक"
+  },
+  "calendar.card.tentative": {
+    "message": "अनंतिम"
+  },
+  "calendar.changed_elsewhere": {
+    "message": "इस बीच इसे कहीं और बदला या हटाया गया। कैलेंडर अब इसे वर्तमान रूप में दिखाता है।"
+  },
+  "calendar.country.australia": {
+    "message": "ऑस्ट्रेलिया"
+  },
+  "calendar.country.austria": {
+    "message": "ऑस्ट्रिया"
+  },
+  "calendar.country.brazil": {
+    "message": "ब्राज़ील"
+  },
+  "calendar.country.bulgaria": {
+    "message": "बुल्गारिया"
+  },
+  "calendar.country.canada": {
+    "message": "कनाडा"
+  },
+  "calendar.country.china": {
+    "message": "चीन"
+  },
+  "calendar.country.croatia": {
+    "message": "क्रोएशिया"
+  },
+  "calendar.country.czechia": {
+    "message": "चेकिया"
+  },
+  "calendar.country.denmark": {
+    "message": "डेनमार्क"
+  },
+  "calendar.country.finland": {
+    "message": "फ़िनलैंड"
+  },
+  "calendar.country.france": {
+    "message": "फ़्रांस"
+  },
+  "calendar.country.germany": {
+    "message": "जर्मनी"
+  },
+  "calendar.country.greece": {
+    "message": "ग्रीस"
+  },
+  "calendar.country.hungary": {
+    "message": "हंगरी"
+  },
+  "calendar.country.india": {
+    "message": "भारत"
+  },
+  "calendar.country.ireland": {
+    "message": "आयरलैंड"
+  },
+  "calendar.country.italy": {
+    "message": "इटली"
+  },
+  "calendar.country.japan": {
+    "message": "जापान"
+  },
+  "calendar.country.latvia": {
+    "message": "लातविया"
+  },
+  "calendar.country.lithuania": {
+    "message": "लिथुआनिया"
+  },
+  "calendar.country.mexico": {
+    "message": "मेक्सिको"
+  },
+  "calendar.country.netherlands": {
+    "message": "नीदरलैंड"
+  },
+  "calendar.country.new_zealand": {
+    "message": "न्यूज़ीलैंड"
+  },
+  "calendar.country.norway": {
+    "message": "नॉर्वे"
+  },
+  "calendar.country.poland": {
+    "message": "पोलैंड"
+  },
+  "calendar.country.portugal": {
+    "message": "पुर्तगाल"
+  },
+  "calendar.country.romania": {
+    "message": "रोमानिया"
+  },
+  "calendar.country.russia": {
+    "message": "रूस"
+  },
+  "calendar.country.slovakia": {
+    "message": "स्लोवाकिया"
+  },
+  "calendar.country.slovenia": {
+    "message": "स्लोवेनिया"
+  },
+  "calendar.country.spain": {
+    "message": "स्पेन"
+  },
+  "calendar.country.sweden": {
+    "message": "स्वीडन"
+  },
+  "calendar.country.switzerland": {
+    "message": "स्विट्ज़रलैंड"
+  },
+  "calendar.country.turkey": {
+    "message": "तुर्की"
+  },
+  "calendar.country.ukraine": {
+    "message": "यूक्रेन"
+  },
+  "calendar.country.united_kingdom": {
+    "message": "यूनाइटेड किंगडम"
+  },
+  "calendar.country.united_states": {
+    "message": "संयुक्त राज्य अमेरिका"
+  },
+  "calendar.date.agenda": {
+    "message": "%A, %-d %B"
+  },
+  "calendar.date.month": {
+    "message": "%B"
+  },
+  "calendar.date.short": {
+    "message": "%a, %-d %b"
+  },
+  "calendar.date.short_time": {
+    "message": "%a, %-d %b, %H:%M"
+  },
+  "calendar.date.short_year": {
+    "message": "%a, %-d %b %Y"
+  },
+  "calendar.date.weekday": {
+    "message": "%a"
+  },
+  "calendar.delete.button": {
+    "message": "डिलीट"
+  },
+  "calendar.delete.text": {
+    "message": "कैलेंडर और उसके सभी ईवेंट सर्वर से हटा दिए जाएंगे।"
+  },
+  "calendar.delete.title": {
+    "message": "{name} हटाएं?"
+  },
+  "calendar.dialog.cancel": {
+    "message": "रद्द करें"
+  },
+  "calendar.dialog.checking": {
+    "message": "लिंक जाँचा जा रहा है…"
+  },
+  "calendar.dialog.colour": {
+    "message": "रंग"
+  },
+  "calendar.dialog.country": {
+    "message": "देश"
+  },
+  "calendar.dialog.edit": {
+    "message": "कैलेंडर संपादित करें"
+  },
+  "calendar.dialog.holidays": {
+    "message": "अवकाश जोड़ें"
+  },
+  "calendar.dialog.link": {
+    "message": "लिंक"
+  },
+  "calendar.dialog.link_placeholder": {
+    "message": "https://… या webcal://…"
+  },
+  "calendar.dialog.name": {
+    "message": "नाम"
+  },
+  "calendar.dialog.name_or_own": {
+    "message": "नाम (खाली हो तो कैलेंडर का अपना नाम)"
+  },
+  "calendar.dialog.new": {
+    "message": "नया कैलेंडर"
+  },
+  "calendar.dialog.no_link": {
+    "message": "कैलेंडर का लिंक पेस्ट करें।"
+  },
+  "calendar.dialog.no_name": {
+    "message": "इसे कोई नाम दें।"
+  },
+  "calendar.dialog.not_a_calendar": {
+    "message": "लिंक से कैलेंडर नहीं मिला: {reason}"
+  },
+  "calendar.dialog.save": {
+    "message": "सेव करें"
+  },
+  "calendar.dialog.subscribe": {
+    "message": "कैलेंडर की सदस्यता लें"
+  },
+  "calendar.dialog.subscribe_button": {
+    "message": "सदस्यता लें"
+  },
+  "calendar.holidays.name": {
+    "message": "{country} के अवकाश"
+  },
+  "calendar.import.button": {
+    "message": "आयात करें"
+  },
+  "calendar.list.add": {
+    "message": "कैलेंडर जोड़ें"
+  },
+  "calendar.list.delete": {
+    "message": "हटाएं…"
+  },
+  "calendar.list.edit": {
+    "message": "संपादित करें…"
+  },
+  "calendar.list.empty": {
+    "message": "इस खाते का कोई कैलेंडर नहीं।"
+  },
+  "calendar.list.export": {
+    "message": "निर्यात करें…"
+  },
+  "calendar.list.heading": {
+    "message": "मेरे कैलेंडर"
+  },
+  "calendar.list.holidays": {
+    "message": "अवकाश जोड़ें…"
+  },
+  "calendar.list.import": {
+    "message": "ईवेंट आयात करें…"
+  },
+  "calendar.list.new": {
+    "message": "नया कैलेंडर…"
+  },
+  "calendar.list.subscribe": {
+    "message": "कैलेंडर की सदस्यता लें…"
+  },
+  "calendar.list.unsubscribe": {
+    "message": "सदस्यता रद्द करें…"
+  },
+  "calendar.loading": {
+    "message": "लोड हो रहा है…"
+  },
+  "calendar.mini.weekdays": {
+    "message": "सो मं बु गु शु श र"
+  },
+  "calendar.month.more": {
+    "message": "{count} और"
+  },
+  "calendar.search.none": {
+    "message": "कोई ईवेंट मेल नहीं खाता"
+  },
+  "calendar.span.agenda": {
+    "message": "कार्यसूची"
+  },
+  "calendar.span.day": {
+    "message": "दिन"
+  },
+  "calendar.span.month": {
+    "message": "महीना"
+  },
+  "calendar.span.week": {
+    "message": "सप्ताह"
+  },
+  "calendar.span.work_week": {
+    "message": "कार्य सप्ताह"
+  },
+  "calendar.span.year": {
+    "message": "साल"
+  },
+  "calendar.subscribe.sample_account": {
+    "message": "नमूना खातों में सदस्यताएं नहीं रहतीं। पहले अपना खाता जोड़ें।"
+  },
+  "calendar.subscribed": {
+    "message": "सदस्यता वाला"
+  },
+  "calendar.unsubscribe.button": {
+    "message": "सदस्यता रद्द करें"
+  },
+  "calendar.unsubscribe.text": {
+    "message": "इसके ईवेंट इस खाते के कैलेंडर से हट जाएंगे। स्रोत पर कुछ नहीं बदलता।"
+  },
+  "calendar.unsubscribe.title": {
+    "message": "{name} की सदस्यता रद्द करें?"
+  },
+  "calendar.week_number": {
+    "message": "W{week}"
+  },
+  "calendar.when.all_day": {
+    "message": "{day} · पूरे दिन"
+  },
+  "calendar.when.all_days": {
+    "message": "{first} – {last} · पूरे दिन"
+  },
+  "calendar.when.range": {
+    "message": "{from} – {to}"
+  },
+  "calendar.when.times": {
+    "message": "{day} · {from} – {to}"
+  },
+  "command.ahead": {
+    "message": "आगे"
+  },
+  "command.back": {
+    "message": "पीछे"
+  },
+  "command.close_tab": {
+    "message": "टैब बंद करें"
+  },
+  "command.collapse_ribbon": {
+    "message": "रिबन संक्षिप्त करें"
+  },
+  "command.delete_folder": {
+    "message": "फ़ोल्डर हटाएं…"
+  },
+  "command.empty_folder": {
+    "message": "फ़ोल्डर खाली करें…"
+  },
+  "command.find": {
+    "message": "खोजें"
+  },
+  "command.import_mail": {
+    "message": "मेल आयात करें…"
+  },
+  "command.mark_all_read": {
+    "message": "सभी को पढ़ा हुआ चिह्नित करें"
+  },
+  "command.new_contact": {
+    "message": "नया संपर्क"
+  },
+  "command.new_event": {
+    "message": "नया ईवेंट"
+  },
+  "command.new_folder": {
+    "message": "नया फ़ोल्डर…"
+  },
+  "command.new_mail": {
+    "message": "नया मेल"
+  },
+  "command.new_note": {
+    "message": "नया नोट"
+  },
+  "command.new_task": {
+    "message": "नया कार्य"
+  },
+  "command.next_mail": {
+    "message": "अगला मेल"
+  },
+  "command.next_tab": {
+    "message": "अगला टैब"
+  },
+  "command.previous_mail": {
+    "message": "पिछला मेल"
+  },
+  "command.previous_tab": {
+    "message": "पिछला टैब"
+  },
+  "command.quit": {
+    "message": "बाहर निकलें"
+  },
+  "command.rename_folder": {
+    "message": "फ़ोल्डर का नाम बदलें…"
+  },
+  "command.select_all": {
+    "message": "सभी मेल चुनें"
+  },
+  "command.send_receive": {
+    "message": "नया मेल जाँचें"
+  },
+  "command.settings": {
+    "message": "सेटिंग…"
+  },
+  "command.side_pane": {
+    "message": "साइड पेन"
+  },
+  "command.summarize": {
+    "message": "सारांश बनाएं"
+  },
+  "command.translate": {
+    "message": "अनुवाद करें"
+  },
+  "command.zoom_reset": {
+    "message": "वास्तविक आकार"
+  },
+  "composer.account_gone": {
+    "message": "{address} को खातों से निकाल दिया गया, इसलिए इससे भेजा नहीं जा सकता।"
+  },
+  "composer.ai": {
+    "message": "AI"
+  },
+  "composer.ai.ask": {
+    "message": "पूछें"
+  },
+  "composer.ai.asking": {
+    "message": "पूछा जा रहा है…"
+  },
+  "composer.ai.discard": {
+    "message": "त्यागें"
+  },
+  "composer.ai.keep": {
+    "message": "सम्मिलित करें"
+  },
+  "composer.ai.placeholder": {
+    "message": "क्या लिखना है? टेक्स्ट चयनित हो तो: उसे कैसे बदलें"
+  },
+  "composer.ai.tooltip": {
+    "message": "नोट्स से लिखें, या चयनित टेक्स्ट को दोबारा लिखें"
+  },
+  "composer.attach": {
+    "message": "फ़ाइल संलग्न करें"
+  },
+  "composer.attach.chooser_failed": {
+    "message": "फ़ाइल चयनकर्ता नहीं खुल सका: {reason}"
+  },
+  "composer.attach.failed": {
+    "message": "“{name}” संलग्न नहीं की जा सकती: {reason}"
+  },
+  "composer.attach.folder": {
+    "message": "“{name}” एक फ़ोल्डर है; केवल फ़ाइलें संलग्न की जा सकती हैं।"
+  },
+  "composer.attach.prompt": {
+    "message": "संलग्न करें"
+  },
+  "composer.attachment.remove": {
+    "message": "हटाएं"
+  },
+  "composer.bad_address": {
+    "message": "{field}: “{wrong}” ईमेल पता नहीं है।"
+  },
+  "composer.cannot_save": {
+    "message": "ड्राफ़्ट सेव नहीं हो सकता, क्योंकि उसका खाता या मुख्य विंडो अब नहीं है। टेक्स्ट कॉपी करें, या त्यागें।"
+  },
+  "composer.check.no_subject": {
+    "message": "इसका कोई विषय नहीं है।"
+  },
+  "composer.check.promised_file": {
+    "message": "इसमें “{word}” लिखा है, पर कुछ संलग्न नहीं है।"
+  },
+  "composer.check.send_anyway": {
+    "message": "फिर भी भेजें?"
+  },
+  "composer.check.send_untitled": {
+    "message": "बिना विषय के भेजें?"
+  },
+  "composer.discard": {
+    "message": "त्यागें"
+  },
+  "composer.discard.text": {
+    "message": "यह भेजा नहीं जाएगा, और इसका ड्राफ़्ट हटा दिया जाएगा।"
+  },
+  "composer.discard.title": {
+    "message": "इस संदेश को त्यागें?"
+  },
+  "composer.draft_failed": {
+    "message": "ड्राफ़्ट सेव नहीं हुआ: {reason}"
+  },
+  "composer.field.bcc": {
+    "message": "Bcc"
+  },
+  "composer.field.cc": {
+    "message": "Cc"
+  },
+  "composer.field.from": {
+    "message": "प्रेषक"
+  },
+  "composer.field.subject": {
+    "message": "विषय"
+  },
+  "composer.field.to": {
+    "message": "प्रति"
+  },
+  "composer.format.bold": {
+    "message": "बोल्ड"
+  },
+  "composer.format.bullets": {
+    "message": "बुलेट वाली सूची"
+  },
+  "composer.format.clear": {
+    "message": "फ़ॉर्मेटिंग साफ़ करें"
+  },
+  "composer.format.color": {
+    "message": "टेक्स्ट का रंग"
+  },
+  "composer.format.color.none": {
+    "message": "कोई नहीं"
+  },
+  "composer.format.highlight": {
+    "message": "हाइलाइट"
+  },
+  "composer.format.italic": {
+    "message": "इटैलिक"
+  },
+  "composer.format.link": {
+    "message": "लिंक"
+  },
+  "composer.format.link.address": {
+    "message": "लिंक का पता"
+  },
+  "composer.format.link.apply": {
+    "message": "लागू करें"
+  },
+  "composer.format.link.remove": {
+    "message": "लिंक निकालें"
+  },
+  "composer.format.numbers": {
+    "message": "क्रमांकित सूची"
+  },
+  "composer.format.picture": {
+    "message": "चित्र सम्मिलित करें"
+  },
+  "composer.format.font": {
+    "message": "फ़ॉन्ट"
+  },
+  "composer.format.font.reader": {
+    "message": "डिफ़ॉल्ट फ़ॉन्ट"
+  },
+  "composer.format.size": {
+    "message": "फ़ॉन्ट आकार"
+  },
+  "composer.format.size.reader": {
+    "message": "डिफ़ॉल्ट"
+  },
+  "composer.format.pasted": {
+    "message": "पेस्ट की गई तस्वीर"
+  },
+  "composer.format.picture.not_image": {
+    "message": "{name} चित्र नहीं है; इसे संलग्न करें।"
+  },
+  "composer.format.strike": {
+    "message": "स्ट्राइकथ्रू"
+  },
+  "composer.format.underline": {
+    "message": "अंडरलाइन"
+  },
+  "composer.later": {
+    "message": "बाद में भेजें"
+  },
+  "composer.later.pick": {
+    "message": "दिनांक और समय चुनें…"
+  },
+  "composer.later.title": {
+    "message": "इस समय भेजें"
+  },
+  "composer.main_closed": {
+    "message": "मुख्य विंडो बंद है, इसलिए संदेश भेजा नहीं जा सकता।"
+  },
+  "composer.message_not_sent": {
+    "message": "एक संदेश नहीं भेजा गया: {reason}"
+  },
+  "composer.new": {
+    "message": "नया संदेश"
+  },
+  "composer.no_recipient": {
+    "message": "कम से कम एक प्राप्तकर्ता जोड़ें।"
+  },
+  "composer.no_sender": {
+    "message": "यहाँ कोई खाता मेल नहीं भेजता। 'खाते' में किसी एक के लिए मेल चालू करें।"
+  },
+  "composer.not_sent": {
+    "message": "नहीं भेजा गया: {reason}"
+  },
+  "composer.open_failed": {
+    "message": "नए संदेश की विंडो नहीं खुल सकी: {reason}"
+  },
+  "composer.receipt": {
+    "message": "पठन रसीद"
+  },
+  "composer.receipt.tooltip": {
+    "message": "पढ़े जाने पर सूचना माँगें; कई प्रेषकों के ऐप इसे अनदेखा करते हैं"
+  },
+  "composer.send": {
+    "message": "भेजें"
+  },
+  "composer.sending": {
+    "message": "भेजा जा रहा है…"
+  },
+  "composer.suggestion.group": {
+    "message": "समूह · {count, plural, one {# व्यक्ति} other {# लोग}}"
+  },
+  "composer.templates": {
+    "message": "टेम्पलेट"
+  },
+  "composer.templates.save": {
+    "message": "टेम्पलेट के रूप में सेव करें"
+  },
+  "composer.templates.saved": {
+    "message": "“{name}” टेम्पलेट के रूप में सेव किया गया।"
+  },
+  "contacts.all": {
+    "message": "संपर्क"
+  },
+  "contacts.bad_address": {
+    "message": "“{address}” कोई पता नहीं है।"
+  },
+  "contacts.book.default": {
+    "message": "मेरे संपर्क"
+  },
+  "contacts.cancel": {
+    "message": "रद्द करें"
+  },
+  "contacts.card.birthday": {
+    "message": "जन्मदिन"
+  },
+  "contacts.card.email": {
+    "message": "ईमेल"
+  },
+  "contacts.card.people": {
+    "message": "लोग"
+  },
+  "contacts.card.phone": {
+    "message": "फ़ोन"
+  },
+  "contacts.delete": {
+    "message": "डिलीट"
+  },
+  "contacts.delete.button": {
+    "message": "डिलीट"
+  },
+  "contacts.delete.text": {
+    "message": "संपर्क खाते की पता पुस्तिका से हटा दिया जाएगा।"
+  },
+  "contacts.delete.title": {
+    "message": "{name} हटाएं?"
+  },
+  "contacts.directory": {
+    "message": "निर्देशिका"
+  },
+  "contacts.edit": {
+    "message": "एडिट"
+  },
+  "contacts.edit.title": {
+    "message": "संपर्क संपादित करें"
+  },
+  "contacts.exchange.too_many": {
+    "message": "Exchange एक संपर्क के लिए तीन पते और तीन फ़ोन नंबर रखता है।"
+  },
+  "contacts.export.file": {
+    "message": "संपर्क"
+  },
+  "contacts.field.email": {
+    "message": "ईमेल"
+  },
+  "contacts.field.name": {
+    "message": "नाम"
+  },
+  "contacts.field.one_per_line": {
+    "message": "प्रति पंक्ति एक"
+  },
+  "contacts.field.organization": {
+    "message": "संगठन"
+  },
+  "contacts.field.phone": {
+    "message": "फ़ोन"
+  },
+  "contacts.field.photo": {
+    "message": "चित्र"
+  },
+  "contacts.group.edit.title": {
+    "message": "समूह संपादित करें"
+  },
+  "contacts.group.empty": {
+    "message": "समूह में कम से कम एक व्यक्ति जोड़ें।"
+  },
+  "contacts.group.members": {
+    "message": "लोग"
+  },
+  "contacts.group.members_hint": {
+    "message": "प्रति पंक्ति एक: नाम <पता>"
+  },
+  "contacts.group.new.title": {
+    "message": "नया समूह"
+  },
+  "contacts.group.no_card": {
+    "message": "Apple समूह में केवल संपर्क कार्ड वाले लोगों को रखता है; पहले इनके लिए कार्ड जोड़ें: {addresses}"
+  },
+  "contacts.group.people": {
+    "message": "{count, plural, one {# व्यक्ति} other {# लोग}}"
+  },
+  "contacts.group.unsupported": {
+    "message": "इस खाते पर समूह बनाए या बदले नहीं जा सकते।"
+  },
+  "contacts.import.button": {
+    "message": "आयात करें"
+  },
+  "contacts.loading": {
+    "message": "लोड हो रहा है…"
+  },
+  "contacts.missing_name": {
+    "message": "नाम या पता लिखें।"
+  },
+  "contacts.new.title": {
+    "message": "नया संपर्क"
+  },
+  "contacts.none": {
+    "message": "कोई संपर्क नहीं"
+  },
+  "contacts.none_match": {
+    "message": "कोई संपर्क मेल नहीं खाता"
+  },
+  "contacts.photo.choose": {
+    "message": "चित्र चुनें…"
+  },
+  "contacts.photo.not_picture": {
+    "message": "वह फ़ाइल ऐसा चित्र नहीं है जिसे यह ऐप पढ़ सके।"
+  },
+  "contacts.photo.remove": {
+    "message": "हटाएं"
+  },
+  "contacts.save": {
+    "message": "सेव करें"
+  },
+  "contacts.select": {
+    "message": "कोई संपर्क चुनें"
+  },
+  "contacts.window_closed": {
+    "message": "मुख्य विंडो बंद है।"
+  },
+  "contacts.write_to_all": {
+    "message": "सभी को लिखें"
+  },
+  "dates.full": {
+    "message": "%A, %-d %B %Y"
+  },
+  "dates.month_year": {
+    "message": "%B %Y"
+  },
+  "dates.range": {
+    "message": "{first} – {last}"
+  },
+  "dates.range.date": {
+    "message": "%-d %B %Y"
+  },
+  "dates.range.day_year": {
+    "message": "%-d %B %Y"
+  },
+  "dates.range.month_day": {
+    "message": "%-d %B"
+  },
+  "dates.range.month_day_year": {
+    "message": "%-d %B %Y"
+  },
+  "dates.weekday_time": {
+    "message": "%a %H:%M"
+  },
+  "event.add_meeting_link": {
+    "message": "मीटिंग लिंक जोड़ें"
+  },
+  "event.availability.asking": {
+    "message": "पूछा जा रहा है…"
+  },
+  "event.availability.day_after": {
+    "message": "अगला दिन"
+  },
+  "event.availability.day_before": {
+    "message": "पिछला दिन"
+  },
+  "event.availability.free_at": {
+    "message": "सभी इस समय खाली हैं"
+  },
+  "event.availability.no_free_time": {
+    "message": "7:00 और 21:00 के बीच ऐसा कोई समय नहीं जब सभी खाली हों।"
+  },
+  "event.availability.unknown": {
+    "message": "अज्ञात"
+  },
+  "event.calendars_loading": {
+    "message": "कैलेंडर अभी लोड हो रहे हैं।"
+  },
+  "event.cancel": {
+    "message": "रद्द करें"
+  },
+  "event.check_availability": {
+    "message": "उपलब्धता जाँचें"
+  },
+  "event.delete.button": {
+    "message": "डिलीट"
+  },
+  "event.delete.text": {
+    "message": "इसे सर्वर के कैलेंडर से हटा दिया जाएगा।"
+  },
+  "event.delete.title": {
+    "message": "{title} हटाएं?"
+  },
+  "event.delete.title_untitled": {
+    "message": "इस ईवेंट को हटाएं?"
+  },
+  "event.dialog.edit": {
+    "message": "ईवेंट संपादित करें"
+  },
+  "event.dialog.edit_all": {
+    "message": "सभी ईवेंट संपादित करें"
+  },
+  "event.dialog.edit_one": {
+    "message": "यह ईवेंट संपादित करें"
+  },
+  "event.dialog.new": {
+    "message": "नया ईवेंट"
+  },
+  "event.end_before_start": {
+    "message": "समाप्ति आरंभ से पहले है।"
+  },
+  "event.field.all_day": {
+    "message": "पूरे दिन"
+  },
+  "event.field.calendar": {
+    "message": "कैलेंडर"
+  },
+  "event.field.end": {
+    "message": "समाप्ति"
+  },
+  "event.field.every": {
+    "message": "हर"
+  },
+  "event.field.invite": {
+    "message": "आमंत्रित करें"
+  },
+  "event.field.notes": {
+    "message": "नोट"
+  },
+  "event.field.place": {
+    "message": "स्थान"
+  },
+  "event.field.private": {
+    "message": "निजी"
+  },
+  "event.field.reminder": {
+    "message": "अनुस्मारक"
+  },
+  "event.field.repeat": {
+    "message": "दोहराएं"
+  },
+  "event.field.show_as": {
+    "message": "इस रूप में दिखाएं"
+  },
+  "event.field.start": {
+    "message": "आरंभ"
+  },
+  "event.field.title": {
+    "message": "शीर्षक"
+  },
+  "event.field.until": {
+    "message": "कब तक"
+  },
+  "event.field.zone": {
+    "message": "समय क्षेत्र"
+  },
+  "event.invite.bad_addresses": {
+    "message": "आमंत्रित करने के कुछ पते सही नहीं हैं।"
+  },
+  "event.invite.none_yet": {
+    "message": "पहले लिखें कि किसे आमंत्रित करना है।"
+  },
+  "event.invite.placeholder": {
+    "message": "आमंत्रित करने के पते, यदि कोई हों"
+  },
+  "event.main_window_closed": {
+    "message": "मुख्य विंडो बंद है।"
+  },
+  "event.no_days": {
+    "message": "दिन चुनें।"
+  },
+  "event.no_title": {
+    "message": "(कोई शीर्षक नहीं)"
+  },
+  "event.no_writable_calendar": {
+    "message": "इस खाते में ऐसा कोई कैलेंडर नहीं जिसमें ईवेंट जोड़े जा सकें।"
+  },
+  "event.reminder.at_start": {
+    "message": "आरंभ के समय"
+  },
+  "event.reminder.days": {
+    "message": "{count, plural, one {# दिन पहले} other {# दिन पहले}}"
+  },
+  "event.reminder.hours": {
+    "message": "{count, plural, one {# घंटा पहले} other {# घंटे पहले}}"
+  },
+  "event.reminder.minutes": {
+    "message": "{count, plural, one {# मिनट पहले} other {# मिनट पहले}}"
+  },
+  "event.reminder.none": {
+    "message": "कोई नहीं"
+  },
+  "event.reminder.weeks": {
+    "message": "{count, plural, one {# सप्ताह पहले} other {# सप्ताह पहले}}"
+  },
+  "event.repeat.as_it_is": {
+    "message": "जैसा है"
+  },
+  "event.repeat.bad_every": {
+    "message": "1 से 99 के अंतराल पर दोहराएं।"
+  },
+  "event.repeat.daily": {
+    "message": "हर दिन"
+  },
+  "event.repeat.every_n": {
+    "message": "हर {count} {unit}"
+  },
+  "event.repeat.monthly": {
+    "message": "हर महीने"
+  },
+  "event.repeat.never": {
+    "message": "कभी नहीं"
+  },
+  "event.repeat.no_end": {
+    "message": "कोई समाप्ति नहीं"
+  },
+  "event.repeat.repeats": {
+    "message": "दोहराया जाता है"
+  },
+  "event.repeat.unit.days": {
+    "message": "दिन"
+  },
+  "event.repeat.unit.months": {
+    "message": "महीने"
+  },
+  "event.repeat.unit.weeks": {
+    "message": "सप्ताह"
+  },
+  "event.repeat.unit.years": {
+    "message": "वर्ष"
+  },
+  "event.repeat.until": {
+    "message": "{day} तक"
+  },
+  "event.repeat.until_before_start": {
+    "message": "दोहराव ईवेंट के आरंभ से पहले समाप्त होता है।"
+  },
+  "event.repeat.weekdays": {
+    "message": "हर कार्यदिवस"
+  },
+  "event.repeat.weekly": {
+    "message": "हर सप्ताह"
+  },
+  "event.repeat.yearly": {
+    "message": "हर वर्ष"
+  },
+  "event.save": {
+    "message": "सेव करें"
+  },
+  "event.series.all": {
+    "message": "सभी ईवेंट"
+  },
+  "event.series.cancel": {
+    "message": "रद्द करें"
+  },
+  "event.series.delete.text": {
+    "message": "केवल यह ईवेंट हटाएं, या शृंखला के सभी ईवेंट?"
+  },
+  "event.series.delete.title": {
+    "message": "दोहराए जाने वाले ईवेंट को हटाएं"
+  },
+  "event.series.edit.text": {
+    "message": "केवल यह ईवेंट बदलें, या शृंखला के सभी ईवेंट?"
+  },
+  "event.series.edit.title": {
+    "message": "दोहराए जाने वाले ईवेंट को संपादित करें"
+  },
+  "event.series.move.text": {
+    "message": "केवल यह ईवेंट खिसकाएं, या शृंखला के सभी ईवेंट?"
+  },
+  "event.series.move.title": {
+    "message": "दोहराए जाने वाले ईवेंट को खिसकाएं"
+  },
+  "event.series.this": {
+    "message": "यह ईवेंट"
+  },
+  "event.show_as.away": {
+    "message": "कार्यालय से बाहर"
+  },
+  "event.show_as.busy": {
+    "message": "व्यस्त"
+  },
+  "event.show_as.free": {
+    "message": "खाली"
+  },
+  "event.show_as.tentative": {
+    "message": "अनंतिम"
+  },
+  "folder.cancel": {
+    "message": "रद्द करें"
+  },
+  "folder.connecting": {
+    "message": "कनेक्ट हो रहा है…"
+  },
+  "folder.delete.button": {
+    "message": "डिलीट"
+  },
+  "folder.delete.label.text": {
+    "message": "इसका मेल All Mail में बना रहता है।"
+  },
+  "folder.delete.label.title": {
+    "message": "{label} लेबल हटाएं?"
+  },
+  "folder.delete.text": {
+    "message": "फ़ोल्डर, उसके भीतर के फ़ोल्डर और उनका सारा मेल सर्वर से हटा दिया जाएगा।"
+  },
+  "folder.delete.title": {
+    "message": "{folder} को स्थायी रूप से हटाएं?"
+  },
+  "folder.delete.to_trash.text": {
+    "message": "फ़ोल्डर और उसका मेल {trash} में चले जाएंगे, जहाँ से वे वापस लाए जा सकते हैं।"
+  },
+  "folder.delete.to_trash.title": {
+    "message": "{folder} को {trash} में ले जाएं?"
+  },
+  "folder.empty.button": {
+    "message": "खाली करें"
+  },
+  "folder.empty.text": {
+    "message": "इसका सारा मेल स्थायी रूप से हट जाएगा।"
+  },
+  "folder.empty.title": {
+    "message": "{folder} खाली करें?"
+  },
+  "folder.failed.create": {
+    "message": "फ़ोल्डर नहीं बना: {reason}"
+  },
+  "folder.failed.delete": {
+    "message": "फ़ोल्डर नहीं हटा: {reason}"
+  },
+  "folder.failed.empty": {
+    "message": "फ़ोल्डर खाली नहीं हुआ: {reason}"
+  },
+  "folder.failed.move": {
+    "message": "फ़ोल्डर नहीं खिसका: {reason}"
+  },
+  "folder.failed.rename": {
+    "message": "फ़ोल्डर का नाम नहीं बदला: {reason}"
+  },
+  "folder.heading": {
+    "message": "फ़ोल्डर"
+  },
+  "folder.import.button": {
+    "message": "आयात करें"
+  },
+  "folder.import.done": {
+    "message": "{count, plural, one {# संदेश आयात हुआ।} other {# संदेश आयात हुए।}}"
+  },
+  "folder.import.failed": {
+    "message": "मेल आयात नहीं हुआ: {reason}"
+  },
+  "folder.loading": {
+    "message": "लोड हो रहा है…"
+  },
+  "folder.menu.delete": {
+    "message": "फ़ोल्डर हटाएं"
+  },
+  "folder.menu.empty": {
+    "message": "फ़ोल्डर खाली करें"
+  },
+  "folder.menu.import": {
+    "message": "मेल आयात करें…"
+  },
+  "folder.menu.new": {
+    "message": "नया फ़ोल्डर…"
+  },
+  "folder.menu.rename": {
+    "message": "नाम बदलें…"
+  },
+  "folder.name.missing": {
+    "message": "इसे कोई नाम दें।"
+  },
+  "folder.name.placeholder": {
+    "message": "नाम"
+  },
+  "folder.new.tip": {
+    "message": "नया फ़ोल्डर"
+  },
+  "folder.new.title": {
+    "message": "नया फ़ोल्डर"
+  },
+  "folder.rename.title": {
+    "message": "फ़ोल्डर का नाम बदलें"
+  },
+  "folder.retry": {
+    "message": "फिर से कोशिश करें"
+  },
+  "folder.role.all": {
+    "message": "सभी मेल"
+  },
+  "folder.role.archive": {
+    "message": "संग्रह"
+  },
+  "folder.role.drafts": {
+    "message": "ड्राफ़्ट"
+  },
+  "folder.role.flagged": {
+    "message": "फ़्लैग किए गए"
+  },
+  "folder.role.important": {
+    "message": "महत्वपूर्ण"
+  },
+  "folder.role.inbox": {
+    "message": "इनबॉक्स"
+  },
+  "folder.role.junk": {
+    "message": "जंक ईमेल"
+  },
+  "folder.role.sent": {
+    "message": "भेजे गए आइटम"
+  },
+  "folder.role.trash": {
+    "message": "हटाए गए आइटम"
+  },
+  "folder.save": {
+    "message": "सेव करें"
+  },
+  "folder.sign_in.browser": {
+    "message": "Sirona Mail आपके ब्राउज़र में {provider} खोलता है। वहाँ साइन इन करें और मेल, कैलेंडर व संपर्कों की पहुँच की अनुमति दें।"
+  },
+  "folder.sign_in.button": {
+    "message": "साइन इन करें"
+  },
+  "folder.sign_in.open_again": {
+    "message": "{provider} दोबारा खोलें"
+  },
+  "folder.sign_in.password": {
+    "message": "खाते का पासवर्ड दर्ज करें। iCloud जैसे कुछ प्रदाताओं को खाते की सुरक्षा सेटिंग्स से ऐप-विशिष्ट पासवर्ड चाहिए।"
+  },
+  "folder.sign_in.title": {
+    "message": "{address} में साइन इन करें"
+  },
+  "folder.sign_in.waiting": {
+    "message": "अपने ब्राउज़र में {provider} पेज पर साइन इन पूरा करें।"
+  },
+  "folder.sign_in.with": {
+    "message": "{provider} से साइन इन करें"
+  },
+  "invitation.accept": {
+    "message": "स्वीकार करें"
+  },
+  "invitation.answer_failed": {
+    "message": "आमंत्रण का उत्तर नहीं दिया गया: {reason}"
+  },
+  "invitation.answering": {
+    "message": "उत्तर भेजा जा रहा है…"
+  },
+  "invitation.cancelled": {
+    "message": "यह ईवेंट रद्द कर दिया गया।"
+  },
+  "invitation.decline": {
+    "message": "अस्वीकार करें"
+  },
+  "invitation.mail.cancel.subject": {
+    "message": "रद्द: {title}"
+  },
+  "invitation.mail.cancel.text": {
+    "message": "{who} ने {title} रद्द किया, {when}।"
+  },
+  "invitation.mail.subject": {
+    "message": "आमंत्रण: {title}"
+  },
+  "invitation.mail.text": {
+    "message": "{who} आपको आमंत्रित करते हैं: {title}, {when}।"
+  },
+  "invitation.mail.update.subject": {
+    "message": "अपडेट: {title}"
+  },
+  "invitation.mail.update.text": {
+    "message": "{who} ने {title} बदला। अब यह {when} है।"
+  },
+  "invitation.organizer": {
+    "message": "आयोजक: {who}"
+  },
+  "invitation.remove": {
+    "message": "कैलेंडर से निकालें"
+  },
+  "invitation.removed": {
+    "message": "आपके कैलेंडर से निकाल दिया गया।"
+  },
+  "invitation.reply.subject": {
+    "message": "{answer, select, accepted {स्वीकृत} tentative {अनंतिम} other {अस्वीकृत}}: {title}"
+  },
+  "invitation.reply.text": {
+    "message": "{answer, select, accepted {{who} ने आमंत्रण स्वीकार किया है।} tentative {{who} ने आमंत्रण अनंतिम रूप से स्वीकार किया है।} other {{who} ने आमंत्रण अस्वीकार किया है।}}"
+  },
+  "invitation.sent": {
+    "message": "आमंत्रण भेजे जा रहे हैं।"
+  },
+  "invitation.tentative": {
+    "message": "अनंतिम"
+  },
+  "invitation.they_answered": {
+    "message": "{answer, select, accepted {{who} ने स्वीकार किया।} tentative {{who} ने अनंतिम रूप से स्वीकार किया।} declined {{who} ने अस्वीकार किया।} other {{who} ने उत्तर दिया।}}"
+  },
+  "invitation.you_answered": {
+    "message": "{answer, select, accepted {आपने स्वीकार किया।} tentative {आपने अनंतिम रूप से स्वीकार किया।} declined {आपने अस्वीकार किया।} other {आपने उत्तर दिया।}}"
+  },
+  "keys.accounts": {
+    "message": "उस स्थान वाले खाते पर जाएं"
+  },
+  "keys.archive": {
+    "message": "चुने हुए मेल को संग्रहित करें"
+  },
+  "keys.close_tab": {
+    "message": "मेल टैब बंद करें"
+  },
+  "keys.delete": {
+    "message": "चुने हुए मेल को हटाएं"
+  },
+  "keys.forward": {
+    "message": "अग्रेषित करें"
+  },
+  "keys.move": {
+    "message": "मेल सूची में आगे-पीछे जाएं"
+  },
+  "keys.new_mail": {
+    "message": "नया मेल"
+  },
+  "keys.reply": {
+    "message": "उत्तर दें"
+  },
+  "keys.reply_all": {
+    "message": "सभी को उत्तर दें"
+  },
+  "keys.search": {
+    "message": "खोजें"
+  },
+  "keys.select_all": {
+    "message": "सूची का सारा मेल चुनें"
+  },
+  "keys.select_more": {
+    "message": "और मेल चुनें"
+  },
+  "keys.send": {
+    "message": "भेजें (लेखन विंडो में)"
+  },
+  "keys.settings": {
+    "message": "सेटिंग"
+  },
+  "keys.spans": {
+    "message": "दिन, कार्य सप्ताह, सप्ताह, महीना, वर्ष, कार्यसूची"
+  },
+  "keys.step": {
+    "message": "कैलेंडर पीछे और आगे"
+  },
+  "keys.switcher": {
+    "message": "खातों की सूची; तीर कुंजियों और Enter से चुनें, Esc से बंद करें"
+  },
+  "keys.tabs": {
+    "message": "अगला मेल टैब (Shift: पिछला)"
+  },
+  "keys.title": {
+    "message": "कीबोर्ड शॉर्टकट"
+  },
+  "keys.today": {
+    "message": "कैलेंडर में आज पर जाएं"
+  },
+  "keys.views": {
+    "message": "मेल, कैलेंडर, संपर्क"
+  },
+  "mail.categories.bad_name": {
+    "message": "“{name}” को यहाँ श्रेणी के रूप में नहीं रखा जा सकता।"
+  },
+  "mail.categories.unsupported": {
+    "message": "इस खाते में श्रेणियाँ नहीं रहतीं।"
+  },
+  "mail.code.copied": {
+    "message": "{code} कॉपी किया गया।"
+  },
+  "mail.code.copy": {
+    "message": "कोड कॉपी करें"
+  },
+  "mail.delete_for_good.button": {
+    "message": "डिलीट"
+  },
+  "mail.delete_for_good.text": {
+    "message": "इन्हें वापस नहीं लाया जा सकता।"
+  },
+  "mail.delete_for_good.title": {
+    "message": "{count, plural, =1 {इस संदेश को स्थायी रूप से हटाएं?} other {# संदेशों को स्थायी रूप से हटाएं?}}"
+  },
+  "mail.done.archived": {
+    "message": "संग्रहित किया गया।"
+  },
+  "mail.done.deleted": {
+    "message": "हटा दिया गया।"
+  },
+  "mail.done.labelled": {
+    "message": "{label} लेबल लगाया गया।"
+  },
+  "mail.done.moved": {
+    "message": "{folder} में ले जाया गया।"
+  },
+  "mail.done.to_junk": {
+    "message": "जंक में ले जाया गया।"
+  },
+  "mail.done.to_trash": {
+    "message": "ट्रैश में ले जाया गया।"
+  },
+  "mail.done.unlabelled": {
+    "message": "{label} लेबल हटाया गया।"
+  },
+  "mail.filter": {
+    "message": "फ़िल्टर करें"
+  },
+  "mail.filter.all": {
+    "message": "सभी"
+  },
+  "mail.filter.attachments": {
+    "message": "फ़ाइलों वाले"
+  },
+  "mail.filter.flagged": {
+    "message": "फ़्लैग किए गए"
+  },
+  "mail.filter.to_me": {
+    "message": "मुझे भेजे गए"
+  },
+  "mail.filter.unread": {
+    "message": "अपठित"
+  },
+  "mail.folder.unknown": {
+    "message": "फ़ोल्डर"
+  },
+  "mail.group.last_week": {
+    "message": "पिछला सप्ताह"
+  },
+  "mail.group.today": {
+    "message": "आज"
+  },
+  "mail.group.yesterday": {
+    "message": "कल"
+  },
+  "mail.labels_gmail_only": {
+    "message": "लेबल केवल Gmail में होते हैं"
+  },
+  "mail.list.conversations": {
+    "message": "वार्तालाप के रूप में दिखाएं"
+  },
+  "mail.list.empty": {
+    "message": "{folder} में कुछ नहीं"
+  },
+  "mail.list.empty.attachments": {
+    "message": "{folder} में फ़ाइलों वाला कुछ नहीं"
+  },
+  "mail.list.empty.flagged": {
+    "message": "{folder} में कुछ फ़्लैग नहीं किया गया"
+  },
+  "mail.list.empty.to_me": {
+    "message": "{folder} में आपको भेजा गया कुछ नहीं"
+  },
+  "mail.list.empty.unread": {
+    "message": "{folder} में कोई अपठित मेल नहीं"
+  },
+  "mail.list.loading": {
+    "message": "लोड हो रहा है…"
+  },
+  "mail.list.no_results": {
+    "message": "कोई नतीजा नहीं"
+  },
+  "mail.list.no_results_in": {
+    "message": "{folder} में कोई परिणाम नहीं"
+  },
+  "mail.list.searching": {
+    "message": "खोज हो रही है…"
+  },
+  "mail.menu.archive": {
+    "message": "संग्रहित करें"
+  },
+  "mail.menu.block_sender": {
+    "message": "प्रेषक को अवरोधित करें"
+  },
+  "mail.menu.categories": {
+    "message": "श्रेणियाँ"
+  },
+  "mail.menu.create_rule": {
+    "message": "नियम बनाएं…"
+  },
+  "mail.menu.delete": {
+    "message": "डिलीट"
+  },
+  "mail.menu.flag": {
+    "message": "फ़्लैग करें"
+  },
+  "mail.menu.open_tab": {
+    "message": "नए टैब में खोलें"
+  },
+  "mail.menu.open_window": {
+    "message": "नई विंडो में खोलें"
+  },
+  "mail.menu.print": {
+    "message": "प्रिंट करें…"
+  },
+  "mail.menu.save_eml": {
+    "message": ".eml के रूप में सेव करें…"
+  },
+  "mail.menu.unflag": {
+    "message": "फ़्लैग हटाएं"
+  },
+  "mail.menu.view_source": {
+    "message": "स्रोत देखें"
+  },
+  "mail.missing.all_mail": {
+    "message": "इस खाते में All Mail फ़ोल्डर नहीं है।"
+  },
+  "mail.missing.archive": {
+    "message": "इस खाते में संग्रह फ़ोल्डर नहीं है।"
+  },
+  "mail.missing.inbox": {
+    "message": "इस खाते में इनबॉक्स नहीं है।"
+  },
+  "mail.missing.junk": {
+    "message": "इस खाते में जंक फ़ोल्डर नहीं है।"
+  },
+  "mail.missing.trash": {
+    "message": "इस खाते में ट्रैश फ़ोल्डर नहीं है।"
+  },
+  "mail.move_failed": {
+    "message": "नहीं ले जाया गया: {reason}"
+  },
+  "mail.new.count": {
+    "message": "{count, plural, one {# नया संदेश} other {# नए संदेश}}"
+  },
+  "mail.no_subject": {
+    "message": "(कोई विषय नहीं)"
+  },
+  "mail.search.in_all_accounts": {
+    "message": "सभी खातों में “{query}”"
+  },
+  "mail.search.in_all_folders": {
+    "message": "सभी फ़ोल्डरों में “{query}”"
+  },
+  "mail.search.in_folder": {
+    "message": "{folder} में “{query}”"
+  },
+  "mail.search.scope.account": {
+    "message": "सभी फ़ोल्डर"
+  },
+  "mail.search.scope.all": {
+    "message": "सभी खाते"
+  },
+  "mail.search.scope.folder": {
+    "message": "यह फ़ोल्डर"
+  },
+  "mail.sort": {
+    "message": "क्रम"
+  },
+  "mail.sort.a_first": {
+    "message": "A ऊपर"
+  },
+  "mail.sort.date": {
+    "message": "तारीख"
+  },
+  "mail.sort.from": {
+    "message": "प्रेषक"
+  },
+  "mail.sort.newest_first": {
+    "message": "नवीनतम ऊपर"
+  },
+  "mail.sort.oldest_first": {
+    "message": "सबसे पुराना ऊपर"
+  },
+  "mail.sort.subject": {
+    "message": "विषय"
+  },
+  "mail.sort.z_first": {
+    "message": "Z ऊपर"
+  },
+  "mail.tab.drop_here": {
+    "message": "नए टैब में खोलने के लिए यहाँ छोड़ें"
+  },
+  "mail.tab.messages": {
+    "message": "{count, plural, one {# संदेश} other {# संदेश}}"
+  },
+  "mail.tab.no_message": {
+    "message": "कोई संदेश नहीं"
+  },
+  "mail.undo": {
+    "message": "पूर्ववत करें"
+  },
+  "menu.edit": {
+    "message": "एडिट"
+  },
+  "menu.file": {
+    "message": "फ़ाइल"
+  },
+  "menu.folder": {
+    "message": "फ़ोल्डर"
+  },
+  "menu.go": {
+    "message": "जाएं"
+  },
+  "menu.help": {
+    "message": "सहायता"
+  },
+  "menu.hide_app": {
+    "message": "Sirona Mail छिपाएं"
+  },
+  "menu.hide_others": {
+    "message": "अन्य को छिपाएं"
+  },
+  "menu.message": {
+    "message": "संदेश"
+  },
+  "menu.minimize": {
+    "message": "मिनिमाइज़ करें"
+  },
+  "menu.services": {
+    "message": "सेवाएं"
+  },
+  "menu.show_all": {
+    "message": "सभी दिखाएं"
+  },
+  "menu.tools": {
+    "message": "टूल"
+  },
+  "menu.view": {
+    "message": "देखें"
+  },
+  "menu.zoom": {
+    "message": "ज़ूम करें"
+  },
+  "notes.change_failed": {
+    "message": "नोट सेव नहीं हो सका: {reason}"
+  },
+  "notes.delete": {
+    "message": "नोट हटाएं"
+  },
+  "notes.empty": {
+    "message": "अभी कोई नोट नहीं।"
+  },
+  "notes.loading": {
+    "message": "नोट लोड हो रहे हैं…"
+  },
+  "notes.no_results": {
+    "message": "कोई नोट मेल नहीं खाता।"
+  },
+  "notes.none_open": {
+    "message": "कोई नोट चुनें, या नया लिखें।"
+  },
+  "notify.calendar.not_changed": {
+    "message": "कैलेंडर नहीं बदला गया: {reason}"
+  },
+  "notify.calendar_file.failed": {
+    "message": "कैलेंडर फ़ाइल संसाधित नहीं हुई: {reason}"
+  },
+  "notify.contact.not_changed": {
+    "message": "संपर्क नहीं बदला गया: {reason}"
+  },
+  "notify.contacts_file.failed": {
+    "message": "संपर्क फ़ाइल संसाधित नहीं हुई: {reason}"
+  },
+  "notify.labels.not_changed": {
+    "message": "लेबल नहीं बदले: {reason}"
+  },
+  "notify.reminder.no_title": {
+    "message": "(कोई शीर्षक नहीं)"
+  },
+  "notify.reminder.snooze": {
+    "message": "{minutes} मिनट स्नूज़"
+  },
+  "notify.rule.not_saved": {
+    "message": "नियम सेव नहीं हुआ: {reason}"
+  },
+  "outbox.account_gone": {
+    "message": "इसे भेजने वाला {account} अब यहाँ नहीं है; यह फिर से खोल दिया गया है।"
+  },
+  "outbox.failed": {
+    "message": "“{subject}” नहीं भेजा गया: {reason}। यह फिर से खोल दिया गया है।"
+  },
+  "outbox.later": {
+    "message": "यह {when} भेजा जाएगा, बशर्ते यह ऐप चल रहा हो। रोकने के लिए इसका ड्राफ़्ट खोलें।"
+  },
+  "outbox.save_failed": {
+    "message": "आउटबॉक्स सेव नहीं हुआ: {reason}"
+  },
+  "outbox.sending": {
+    "message": "भेजा जा रहा है…"
+  },
+  "outbox.undo": {
+    "message": "पूर्ववत करें"
+  },
+  "outbox.unscheduled": {
+    "message": "इसे बाद में नहीं भेजा जाएगा।"
+  },
+  "print.cc": {
+    "message": "Cc"
+  },
+  "print.date": {
+    "message": "%A, %-d %B %Y %H:%M"
+  },
+  "print.date_label": {
+    "message": "तारीख"
+  },
+  "print.from": {
+    "message": "प्रेषक"
+  },
+  "print.open_first": {
+    "message": "पहले संदेश खोलें, फिर प्रिंट करें।"
+  },
+  "print.to": {
+    "message": "प्रति"
+  },
+  "print.write_failed": {
+    "message": "प्रिंट करने का पेज नहीं लिखा जा सका: {reason}"
+  },
+  "profile.backup.done": {
+    "message": "प्रोफ़ाइल का बैकअप {path} में लिया गया"
+  },
+  "profile.backup.failed": {
+    "message": "बैकअप विफल रहा: {reason}"
+  },
+  "profile.backup.here": {
+    "message": "यहाँ बैकअप लें"
+  },
+  "profile.backup.picker_failed": {
+    "message": "फ़ोल्डर चयनकर्ता नहीं खुल सका: {reason}"
+  },
+  "profile.cancel": {
+    "message": "रद्द करें"
+  },
+  "profile.change.button": {
+    "message": "पासवर्ड बदलें"
+  },
+  "profile.change.done": {
+    "message": "मास्टर पासवर्ड बदल दिया गया।"
+  },
+  "profile.change.title": {
+    "message": "मास्टर पासवर्ड बदलें"
+  },
+  "profile.field.current": {
+    "message": "मौजूदा पासवर्ड"
+  },
+  "profile.field.master": {
+    "message": "मास्टर पासवर्ड"
+  },
+  "profile.field.new": {
+    "message": "नया पासवर्ड"
+  },
+  "profile.field.repeat": {
+    "message": "दोबारा लिखें"
+  },
+  "profile.forget.button": {
+    "message": "साइन-इन भूलें"
+  },
+  "profile.forget.text": {
+    "message": "आपके खाते, मेल और सेटिंग्स बने रहेंगे; आप हर खाते में दोबारा साइन इन करेंगे।"
+  },
+  "profile.forget.title": {
+    "message": "सेव किए गए साइन-इन भूलें?"
+  },
+  "profile.forgot": {
+    "message": "मैं भूल गया"
+  },
+  "profile.problem.differ": {
+    "message": "दोनों पासवर्ड अलग हैं।"
+  },
+  "profile.problem.not_saved": {
+    "message": "प्रोफ़ाइल सेव नहीं हो सकी।"
+  },
+  "profile.problem.too_short": {
+    "message": "कम से कम 8 अक्षर।"
+  },
+  "profile.problem.wrong": {
+    "message": "यह मास्टर पासवर्ड नहीं है।"
+  },
+  "profile.remove.about": {
+    "message": "फिर सेव किए गए साइन-इन केवल इसी कंप्यूटर पर काम करेंगे।"
+  },
+  "profile.remove.button": {
+    "message": "पासवर्ड निकालें"
+  },
+  "profile.remove.done": {
+    "message": "मास्टर पासवर्ड निकाल दिया गया।"
+  },
+  "profile.remove.title": {
+    "message": "मास्टर पासवर्ड निकालें"
+  },
+  "profile.set.about": {
+    "message": "यह आपके सेव किए गए साइन-इन लॉक करता है। नए सिस्टम पर यह प्रोफ़ाइल बहाल करने के बाद इसे एक बार दर्ज करें और वहीं से काम जारी रखें। भूल जाने पर इसे वापस नहीं पाया जा सकता।"
+  },
+  "profile.set.button": {
+    "message": "पासवर्ड सेट करें"
+  },
+  "profile.set.done": {
+    "message": "मास्टर पासवर्ड सेट हो गया।"
+  },
+  "profile.set.title": {
+    "message": "मास्टर पासवर्ड सेट करें"
+  },
+  "profile.unlock.about": {
+    "message": "सेव किए गए साइन-इन उपयोग करने के लिए इस प्रोफ़ाइल का मास्टर पासवर्ड दर्ज करें।"
+  },
+  "profile.unlock.button": {
+    "message": "अनलॉक करें"
+  },
+  "profile.unlock.done": {
+    "message": "सेव किए गए साइन-इन अनलॉक हो गए।"
+  },
+  "profile.unlock.title": {
+    "message": "अपनी प्रोफ़ाइल अनलॉक करें"
+  },
+  "profile.working": {
+    "message": "काम हो रहा है…"
+  },
+  "rail.accounts": {
+    "message": "खाते"
+  },
+  "rail.add_account": {
+    "message": "खाता जोड़ें"
+  },
+  "rail.menu.about": {
+    "message": "Sirona Mail के बारे में"
+  },
+  "rail.menu.accounts": {
+    "message": "खाते…"
+  },
+  "rail.menu.add_account": {
+    "message": "खाता जोड़ें…"
+  },
+  "rail.menu.rules": {
+    "message": "नियम…"
+  },
+  "rail.menu.settings": {
+    "message": "सेटिंग…"
+  },
+  "rail.menu.shortcuts": {
+    "message": "कीबोर्ड शॉर्टकट"
+  },
+  "rail.narrow": {
+    "message": "केवल आइकन"
+  },
+  "rail.settings": {
+    "message": "सेटिंग"
+  },
+  "rail.switcher_keys": {
+    "message": "{key}1…9 से बदलें · {key}0 से खोलें"
+  },
+  "rail.wide": {
+    "message": "आइकन के साथ नाम दिखाएं"
+  },
+  "reading.add_contact": {
+    "message": "संपर्कों में जोड़ें"
+  },
+  "reading.conversation": {
+    "message": "इस वार्तालाप में और भी"
+  },
+  "reading.copy": {
+    "message": "कॉपी"
+  },
+  "reading.date": {
+    "message": "%a %d-%m-%Y %H:%M"
+  },
+  "reading.edit_draft": {
+    "message": "ड्राफ़्ट संपादित करें"
+  },
+  "reading.forward": {
+    "message": "अग्रेषित करें"
+  },
+  "reading.link.open": {
+    "message": "फिर भी खोलें"
+  },
+  "reading.link.text": {
+    "message": "इसके टेक्स्ट में {named} लिखा है, पर यह {url} पर जाता है। लिंक का गंतव्य छिपाने वाला मेल अक्सर धोखाधड़ी होता है।"
+  },
+  "reading.link.title": {
+    "message": "यह लिंक {url} खोलता है"
+  },
+  "reading.loading": {
+    "message": "लोड हो रहा है…"
+  },
+  "reading.none": {
+    "message": "पढ़ने के लिए कोई आइटम चुनें"
+  },
+  "reading.pictures.always": {
+    "message": "इस प्रेषक के हमेशा"
+  },
+  "reading.pictures.hidden": {
+    "message": "आपकी गोपनीयता के लिए इंटरनेट के चित्र छिपाए गए हैं।"
+  },
+  "reading.pictures.show": {
+    "message": "चित्र दिखाएं"
+  },
+  "reading.reply": {
+    "message": "उत्तर दें"
+  },
+  "reading.reply_all": {
+    "message": "सभी को उत्तर दें"
+  },
+  "reading.selected": {
+    "message": "{count, plural, one {# संदेश चयनित} other {# संदेश चयनित}}"
+  },
+  "reading.to": {
+    "message": "प्रति: {address}"
+  },
+  "receipts.asked": {
+    "message": "प्रेषक ने कहा है कि आपके पढ़ने पर उन्हें बताया जाए।"
+  },
+  "receipts.ignore": {
+    "message": "अनदेखा करें"
+  },
+  "receipts.send": {
+    "message": "रसीद भेजें"
+  },
+  "respond.quote.date": {
+    "message": "%a %d-%m-%Y %H:%M"
+  },
+  "respond.quote.header": {
+    "message": "{date} को {from} ने लिखा:"
+  },
+  "ribbon.accounts": {
+    "message": "खाते"
+  },
+  "ribbon.actions": {
+    "message": "कार्रवाइयां"
+  },
+  "ribbon.ai": {
+    "message": "AI"
+  },
+  "ribbon.arrange": {
+    "message": "व्यवस्थित करें"
+  },
+  "ribbon.clean_up": {
+    "message": "साफ़ करें"
+  },
+  "ribbon.delete": {
+    "message": "डिलीट"
+  },
+  "ribbon.go_to": {
+    "message": "यहाँ जाएं"
+  },
+  "ribbon.home": {
+    "message": "होम"
+  },
+  "ribbon.import": {
+    "message": "आयात"
+  },
+  "ribbon.mail": {
+    "message": "मेल"
+  },
+  "ribbon.move": {
+    "message": "मूव"
+  },
+  "ribbon.new": {
+    "message": "नया"
+  },
+  "ribbon.options": {
+    "message": "विकल्प"
+  },
+  "ribbon.reading": {
+    "message": "पठन"
+  },
+  "ribbon.respond": {
+    "message": "उत्तर"
+  },
+  "ribbon.send_receive": {
+    "message": "भेजें / प्राप्त करें"
+  },
+  "ribbon.share": {
+    "message": "साझा करें"
+  },
+  "ribbon.show": {
+    "message": "दिखाएं"
+  },
+  "ribbon.tags": {
+    "message": "टैग"
+  },
+  "ribbon.zoom": {
+    "message": "ज़ूम करें"
+  },
+  "rules.account_read_failed": {
+    "message": "खाते के नियम पढ़े नहीं जा सके: {reason}"
+  },
+  "rules.attachment": {
+    "message": "अनुलग्नक है"
+  },
+  "rules.bad_forward": {
+    "message": "'आगे भेजें' के लिए ईमेल पता चाहिए।"
+  },
+  "rules.cancel": {
+    "message": "रद्द करें"
+  },
+  "rules.close": {
+    "message": "बंद करें"
+  },
+  "rules.delete": {
+    "message": "डिलीट"
+  },
+  "rules.delete.title": {
+    "message": "इस नियम को हटाएं?"
+  },
+  "rules.dont_move": {
+    "message": "न ले जाएं"
+  },
+  "rules.edit": {
+    "message": "नियम संपादित करें"
+  },
+  "rules.empty": {
+    "message": "अभी कोई नियम नहीं।"
+  },
+  "rules.field.forward": {
+    "message": "आगे भेजें"
+  },
+  "rules.field.from": {
+    "message": "प्रेषक में शामिल है"
+  },
+  "rules.field.move_to": {
+    "message": "यहाँ ले जाएं"
+  },
+  "rules.field.name": {
+    "message": "नाम"
+  },
+  "rules.field.subject": {
+    "message": "विषय में शामिल है"
+  },
+  "rules.field.to": {
+    "message": "'प्रति' में शामिल है"
+  },
+  "rules.flag": {
+    "message": "इसे फ़्लैग करें"
+  },
+  "rules.forward.local": {
+    "message": "आगे भेजने के लिए सर्वर पर रखे नियम चाहिए; इस खाते के नियम ऐप में चलते हैं।"
+  },
+  "rules.heading.then": {
+    "message": "यह करें"
+  },
+  "rules.heading.when": {
+    "message": "जब नया संदेश आए"
+  },
+  "rules.local": {
+    "message": "यह सर्वर नियम नहीं रखता, इसलिए Sirona Mail खुला रहने पर इन्हें इनबॉक्स के नए मेल पर चलाता है।"
+  },
+  "rules.locked": {
+    "message": "यहाँ दिखाए से अधिक करता है; इसे वेब पर बदलें।"
+  },
+  "rules.main_closed": {
+    "message": "मुख्य विंडो बंद है।"
+  },
+  "rules.mark_read": {
+    "message": "पढ़ा हुआ चिह्नित करें"
+  },
+  "rules.need_then": {
+    "message": "बताएं कि क्या करना है: ले जाना, पढ़ा हुआ चिह्नित करना या हटाना।"
+  },
+  "rules.need_when": {
+    "message": "बताएं कि कौन-सा मेल: प्रेषक, प्रति या विषय भरें।"
+  },
+  "rules.new": {
+    "message": "नया नियम"
+  },
+  "rules.off": {
+    "message": "बंद"
+  },
+  "rules.raise": {
+    "message": "ऊपर ले जाएं: यह अपने से ऊपर वाले से पहले जाँचा जाएगा"
+  },
+  "rules.read_failed": {
+    "message": "नियम पढ़े नहीं जा सके: {reason}"
+  },
+  "rules.reading": {
+    "message": "नियम पढ़े जा रहे हैं…"
+  },
+  "rules.run": {
+    "message": "इनबॉक्स पर अभी चलाएं"
+  },
+  "rules.sample": {
+    "message": "नमूना खातों में नियम नहीं रहते। पहले अपना खाता जोड़ें।"
+  },
+  "rules.save": {
+    "message": "सेव करें"
+  },
+  "rules.still_reading": {
+    "message": "इस खाते के नियम अभी पढ़े जा रहे हैं; थोड़ी देर में फिर प्रयास करें।"
+  },
+  "rules.summary.attachment": {
+    "message": "अनुलग्नक है"
+  },
+  "rules.summary.delete": {
+    "message": "हटाएं"
+  },
+  "rules.summary.every": {
+    "message": "हर संदेश"
+  },
+  "rules.summary.flag": {
+    "message": "फ़्लैग करें"
+  },
+  "rules.summary.forward": {
+    "message": "{to} को आगे भेजें"
+  },
+  "rules.summary.from": {
+    "message": "प्रेषक में “{text}” है"
+  },
+  "rules.summary.mark_read": {
+    "message": "पढ़ा हुआ चिह्नित करें"
+  },
+  "rules.summary.move_to": {
+    "message": "{folder} में ले जाएं"
+  },
+  "rules.summary.subject": {
+    "message": "विषय में “{text}” है"
+  },
+  "rules.summary.to": {
+    "message": "'प्रति' में “{text}” है"
+  },
+  "rules.title": {
+    "message": "{account} के नियम"
+  },
+  "settings.ai.hint": {
+    "message": "चालू करने तक बंद। अपनी AI सेवा चुनें और वहाँ अपने खाते से API कुंजी पेस्ट करें; फिर उसके मॉडल सूचीबद्ध होते हैं। टेक्स्ट केवल उसी सेवा को जाता है। इस कंप्यूटर पर Ollama या LM Studio के साथ कुछ भी बाहर नहीं जाता।"
+  },
+  "settings.ai.key": {
+    "message": "API कुंजी"
+  },
+  "settings.ai.key_saved": {
+    "message": "सेव है; बदलने के लिए लिखें, निकालने के लिए साफ़ करें"
+  },
+  "settings.ai.model": {
+    "message": "मॉडल"
+  },
+  "settings.ai.never": {
+    "message": "कभी नहीं भेजे जाते: एन्क्रिप्ट किया गया मेल, साइन-इन कोड, पासवर्ड रीसेट और जंक का मेल। किसी मेल के अधिकतम 12,000 वर्ण जाते हैं।"
+  },
+  "settings.ai.not_allowed": {
+    "message": "सादा http:// केवल इसी कंप्यूटर के सर्वर के लिए अनुमत है; https:// उपयोग करें।"
+  },
+  "settings.ai.on": {
+    "message": "AI उपयोग करें"
+  },
+  "settings.ai.review": {
+    "message": "लेखन विंडो का AI लेखन जो भेजता है, उसे जाने से पहले दिखाएं"
+  },
+  "settings.ai.review_group": {
+    "message": "भेजने से पहले"
+  },
+  "settings.ai.sent": {
+    "message": "पिछले 30 दिनों में भेजा गया"
+  },
+  "settings.ai.sent_hint": {
+    "message": "हर अनुरोध ठीक वैसा ही जैसा गया, इसी कंप्यूटर पर रखा जाता है।"
+  },
+  "settings.ai.server": {
+    "message": "पता"
+  },
+  "settings.ai.server_group": {
+    "message": "मॉडल सर्वर"
+  },
+  "settings.apply": {
+    "message": "लागू करें"
+  },
+  "settings.autostart": {
+    "message": "सिस्टम के साथ शुरू करें"
+  },
+  "settings.autostart.failed": {
+    "message": "सिस्टम के साथ शुरू होना सेट नहीं हो सका: {reason}"
+  },
+  "settings.badge": {
+    "message": "ऐप आइकन"
+  },
+  "settings.badge.show": {
+    "message": "टास्कबार आइकन पर अपठित संख्या दिखाएं"
+  },
+  "settings.blocked": {
+    "message": "अवरोधित प्रेषक"
+  },
+  "settings.blocked.list": {
+    "message": "अवरोधित"
+  },
+  "settings.cancel": {
+    "message": "रद्द करें"
+  },
+  "settings.command_bar.ribbon": {
+    "message": "रिबन"
+  },
+  "settings.command_bar.simplified": {
+    "message": "सरलीकृत रिबन"
+  },
+  "settings.command_bar.toolbar": {
+    "message": "टूलबार"
+  },
+  "settings.commands": {
+    "message": "कमांड"
+  },
+  "settings.density": {
+    "message": "घनत्व"
+  },
+  "settings.density.compact": {
+    "message": "सघन"
+  },
+  "settings.density.normal": {
+    "message": "सामान्य"
+  },
+  "settings.density.roomy": {
+    "message": "खुला"
+  },
+  "settings.directory": {
+    "message": "कंपनी निर्देशिका (LDAP)"
+  },
+  "settings.directory.address": {
+    "message": "सर्वर"
+  },
+  "settings.directory.base": {
+    "message": "खोज आधार"
+  },
+  "settings.directory.hint": {
+    "message": "पता लिखते समय वहाँ मिले लोग सुझाए जाते हैं।"
+  },
+  "settings.directory.password": {
+    "message": "पासवर्ड"
+  },
+  "settings.directory.user": {
+    "message": "उपयोगकर्ता"
+  },
+  "settings.empty": {
+    "message": "ट्रैश और जंक"
+  },
+  "settings.empty.after": {
+    "message": "इतने समय बाद ट्रैश और जंक का मेल हटाएं"
+  },
+  "settings.empty.days": {
+    "message": "दिन"
+  },
+  "settings.empty.hint": {
+    "message": "उस समय से गिना जाता है जब इस ऐप ने उसे पहली बार वहाँ देखा, ऐप चलते रहने पर।"
+  },
+  "settings.first_day": {
+    "message": "सप्ताह का पहला दिन"
+  },
+  "settings.first_day.monday": {
+    "message": "सोमवार"
+  },
+  "settings.first_day.saturday": {
+    "message": "शनिवार"
+  },
+  "settings.first_day.sunday": {
+    "message": "रविवार"
+  },
+  "settings.forget": {
+    "message": "भूलें"
+  },
+  "settings.language": {
+    "message": "भाषा"
+  },
+  "settings.language.system": {
+    "message": "सिस्टम जैसा"
+  },
+  "settings.mark_read": {
+    "message": "पढ़ा हुआ चिह्नित करना"
+  },
+  "settings.mark_read.after": {
+    "message": "इतने समय बाद पढ़ा हुआ चिह्नित करें"
+  },
+  "settings.mark_read.seconds": {
+    "message": "सेकंड"
+  },
+  "settings.master": {
+    "message": "मास्टर पासवर्ड"
+  },
+  "settings.master.change": {
+    "message": "बदलें…"
+  },
+  "settings.master.forget_here": {
+    "message": "इस कंप्यूटर पर भुलाएं"
+  },
+  "settings.master.forgotten": {
+    "message": "अगली बार शुरू होने पर मास्टर पासवर्ड माँगा जाएगा।"
+  },
+  "settings.master.locked": {
+    "message": "सेव किए गए साइन-इन लॉक हैं। इस कंप्यूटर पर उन्हें उपयोग करने के लिए मास्टर पासवर्ड दर्ज करें।"
+  },
+  "settings.master.none": {
+    "message": "मास्टर पासवर्ड के बिना सेव किए गए साइन-इन केवल इसी कंप्यूटर पर काम करते हैं। सिस्टम दोबारा इंस्टॉल करने के बाद हर खाते में फिर साइन इन करना होता है।"
+  },
+  "settings.master.remove": {
+    "message": "निकालें…"
+  },
+  "settings.master.set": {
+    "message": "सेव किए गए साइन-इन आपके मास्टर पासवर्ड से लॉक हैं। यह प्रोफ़ाइल बहाल करने के बाद जारी रखने के लिए इसे एक बार दर्ज करें।"
+  },
+  "settings.master.set_button": {
+    "message": "मास्टर पासवर्ड सेट करें…"
+  },
+  "settings.master.unlock": {
+    "message": "अनलॉक करें…"
+  },
+  "settings.menu_bar": {
+    "message": "मेनू बार दिखाएं"
+  },
+  "settings.ok": {
+    "message": "ठीक है"
+  },
+  "settings.page.ai": {
+    "message": "AI सहायक"
+  },
+  "settings.page.appearance": {
+    "message": "दिखावट"
+  },
+  "settings.page.calendar": {
+    "message": "कैलेंडर"
+  },
+  "settings.page.mail": {
+    "message": "मेल"
+  },
+  "settings.page.profile": {
+    "message": "प्रोफ़ाइल"
+  },
+  "settings.pictures": {
+    "message": "तस्वीरें"
+  },
+  "settings.pictures.always": {
+    "message": "चित्र हमेशा दिखाएं"
+  },
+  "settings.pictures.hint": {
+    "message": "इंटरनेट के चित्र प्रेषक को बता सकते हैं कि आपने मेल खोला।"
+  },
+  "settings.pictures.trusted": {
+    "message": "इनके हमेशा दिखाए जाते हैं"
+  },
+  "settings.profile.back_up": {
+    "message": "प्रोफ़ाइल का बैकअप लें…"
+  },
+  "settings.profile.folder": {
+    "message": "प्रोफ़ाइल फ़ोल्डर"
+  },
+  "settings.profile.move_hint": {
+    "message": "नए कंप्यूटर पर जाने के लिए वहाँ के प्रोफ़ाइल फ़ोल्डर में बैकअप बहाल करें।"
+  },
+  "settings.templates": {
+    "message": "टेम्पलेट"
+  },
+  "settings.templates.remove": {
+    "message": "हटाएं"
+  },
+  "settings.text_size": {
+    "message": "टेक्स्ट का आकार"
+  },
+  "settings.text_size.larger": {
+    "message": "बड़ा"
+  },
+  "settings.text_size.largest": {
+    "message": "सबसे बड़ा"
+  },
+  "settings.text_size.normal": {
+    "message": "सामान्य"
+  },
+  "settings.text_size.smaller": {
+    "message": "छोटा"
+  },
+  "settings.theme": {
+    "message": "थीम"
+  },
+  "settings.theme.dark": {
+    "message": "डार्क"
+  },
+  "settings.theme.light": {
+    "message": "लाइट"
+  },
+  "settings.theme.system": {
+    "message": "सिस्टम"
+  },
+  "settings.title": {
+    "message": "सेटिंग"
+  },
+  "settings.tray.show": {
+    "message": "सिस्टम ट्रे में आइकन दिखाएं"
+  },
+  "settings.undo_send": {
+    "message": "भेजना पूर्ववत करें"
+  },
+  "settings.undo_send.off": {
+    "message": "बंद"
+  },
+  "settings.undo_send.seconds": {
+    "message": "{seconds} सेकंड"
+  },
+  "settings.updates": {
+    "message": "अपडेट"
+  },
+  "settings.updates.check": {
+    "message": "नया वर्शन आने पर मुझे बताएं"
+  },
+  "settings.work_hours": {
+    "message": "कार्य के घंटे"
+  },
+  "settings.zone": {
+    "message": "दूसरा समय क्षेत्र"
+  },
+  "settings.zone.find": {
+    "message": "शहर खोजें"
+  },
+  "settings.zone.none": {
+    "message": "कोई नहीं"
+  },
+  "share.choose": {
+    "message": "आगे देने के लिए खाते चुनें।"
+  },
+  "share.code_apart": {
+    "message": "कोड को टेक्स्ट से अलग दें, जैसे बोलकर बताएं; अकेले टेक्स्ट से कुछ नहीं खुलता।"
+  },
+  "share.copy": {
+    "message": "टेक्स्ट कॉपी करें"
+  },
+  "share.how": {
+    "message": "दूसरे डिवाइस पर: खाते › दूसरे डिवाइस से जोड़ें, फिर यह कोड।"
+  },
+  "share.make": {
+    "message": "कोड बनाएं"
+  },
+  "share.making": {
+    "message": "बन रहा है…"
+  },
+  "share.no_oauth": {
+    "message": "Google और Microsoft साइन-इन आगे नहीं दिए जाते: दूसरा डिवाइस स्वयं साइन इन करता है।"
+  },
+  "share.no_qr": {
+    "message": "QR कोड के लिए बहुत लंबा; टेक्स्ट या फ़ाइल दें।"
+  },
+  "share.not_saved": {
+    "message": "सेव नहीं हुआ: {reason}"
+  },
+  "share.passwords": {
+    "message": "उनके पासवर्ड सहित"
+  },
+  "share.receive.about": {
+    "message": "दूसरे डिवाइस से साझा किया गया टेक्स्ट पेस्ट करें, या उसकी फ़ाइल खोलें।"
+  },
+  "share.receive.add": {
+    "message": "खाते जोड़ें"
+  },
+  "share.receive.added": {
+    "message": "{count, plural, =0 {ये सभी खाते पहले से यहाँ हैं।} one {# खाता जोड़ा गया।} other {# खाते जोड़े गए।}}"
+  },
+  "share.receive.code": {
+    "message": "कोड"
+  },
+  "share.receive.not_added": {
+    "message": "{address} नहीं जोड़ा गया: {reason}"
+  },
+  "share.receive.open": {
+    "message": "फ़ाइल खोलें…"
+  },
+  "share.receive.opening": {
+    "message": "खोला जा रहा है…"
+  },
+  "share.receive.title": {
+    "message": "दूसरे डिवाइस से जोड़ें"
+  },
+  "share.receive.unreadable": {
+    "message": "फ़ाइल पढ़ी नहीं जा सकी: {reason}"
+  },
+  "share.save": {
+    "message": "फ़ाइल में सेव करें…"
+  },
+  "share.saved": {
+    "message": "{path} के रूप में सेव किया गया।"
+  },
+  "share.title": {
+    "message": "खाते साझा करें"
+  },
+  "shared.add": {
+    "message": "जोड़ें"
+  },
+  "shared.address": {
+    "message": "पता"
+  },
+  "shared.asking": {
+    "message": "सर्वर से पूछा जा रहा है…"
+  },
+  "shared.bad_address": {
+    "message": "एक ईमेल पता लिखें।"
+  },
+  "shared.exists": {
+    "message": "यह पता यहाँ पहले से खुला है।"
+  },
+  "shared.intro.address": {
+    "message": "उस मेलबॉक्स का पता लिखें जिसे {owner} खोल सकता है, जैसे टीम का साझा मेलबॉक्स। साइन इन {owner} के रूप में होता है।"
+  },
+  "shared.intro.listed": {
+    "message": "इसके सर्वर पर दूसरों द्वारा इस खाते के साथ साझा किए गए मेलबॉक्स। एक चुनें:"
+  },
+  "shared.list_failed": {
+    "message": "साझा मेलबॉक्स सूचीबद्ध नहीं हो सके: {reason}"
+  },
+  "shared.name": {
+    "message": "नाम"
+  },
+  "shared.none": {
+    "message": "सर्वर इस खाते के साथ साझा कोई मेलबॉक्स नहीं दिखाता।"
+  },
+  "shared.note": {
+    "message": "इससे भेजा गया मेल इसी पते से जाता है; सर्वर को इस खाते को इस रूप में भेजने देना होगा।"
+  },
+  "shared.pick_one": {
+    "message": "सूची से कोई मेलबॉक्स चुनें।"
+  },
+  "shared.title": {
+    "message": "साझा मेलबॉक्स जोड़ें"
+  },
+  "shared.unoffered": {
+    "message": "यह खाता साझा मेलबॉक्स नहीं खोल सकता: Gmail और POP3 में ये नहीं होते।"
+  },
+  "snooze.button": {
+    "message": "स्नूज़"
+  },
+  "snooze.done": {
+    "message": "{when} तक स्नूज़ किया गया।"
+  },
+  "snooze.folder_failed": {
+    "message": "{folder} फ़ोल्डर नहीं बन सका।"
+  },
+  "snooze.later_today": {
+    "message": "आज बाद में"
+  },
+  "snooze.next_week": {
+    "message": "अगला सप्ताह"
+  },
+  "snooze.pick": {
+    "message": "दिनांक और समय चुनें…"
+  },
+  "snooze.pick.action": {
+    "message": "स्नूज़ करें"
+  },
+  "snooze.pick.title": {
+    "message": "इस समय तक स्नूज़ करें"
+  },
+  "snooze.save_failed": {
+    "message": "स्नूज़ सेव नहीं हुए: {reason}"
+  },
+  "snooze.this_weekend": {
+    "message": "इस सप्ताहांत"
+  },
+  "snooze.tomorrow": {
+    "message": "कल"
+  },
+  "snooze.when": {
+    "message": "%a %-d %b, %H:%M"
+  },
+  "tasks.cancel": {
+    "message": "रद्द करें"
+  },
+  "tasks.change_failed": {
+    "message": "कार्य नहीं बदला गया: {reason}"
+  },
+  "tasks.completed": {
+    "message": "पूर्ण ({count})"
+  },
+  "tasks.delete": {
+    "message": "डिलीट"
+  },
+  "tasks.dialog.edit": {
+    "message": "कार्य संपादित करें"
+  },
+  "tasks.due": {
+    "message": "नियत {due}"
+  },
+  "tasks.edit": {
+    "message": "एडिट"
+  },
+  "tasks.empty": {
+    "message": "इस सूची में कोई कार्य नहीं।"
+  },
+  "tasks.field.due": {
+    "message": "नियत दिनांक"
+  },
+  "tasks.field.notes": {
+    "message": "नोट"
+  },
+  "tasks.field.title": {
+    "message": "शीर्षक"
+  },
+  "tasks.loading": {
+    "message": "लोड हो रहा है…"
+  },
+  "tasks.no_due": {
+    "message": "कोई नियत दिन नहीं"
+  },
+  "tasks.no_lists": {
+    "message": "इस खाते में कोई कार्य सूची नहीं।"
+  },
+  "tasks.no_results": {
+    "message": "कोई कार्य मेल नहीं खाता।"
+  },
+  "tasks.save": {
+    "message": "सेव करें"
+  },
+  "tasks.title": {
+    "message": "कार्य"
+  },
+  "templates.no_subject": {
+    "message": "(कोई विषय नहीं)"
+  },
+  "time.at": {
+    "message": "समय"
+  },
+  "time.cancel": {
+    "message": "रद्द करें"
+  },
+  "time.in_past": {
+    "message": "भविष्य का कोई समय चुनें।"
+  },
+  "toolbar.archive": {
+    "message": "संग्रहित करें"
+  },
+  "toolbar.back": {
+    "message": "पीछे"
+  },
+  "toolbar.delete": {
+    "message": "डिलीट"
+  },
+  "toolbar.export_contacts": {
+    "message": "निर्यात करें…"
+  },
+  "toolbar.export_contacts.tip": {
+    "message": "सभी को .vcf फ़ाइल में सेव करें"
+  },
+  "toolbar.flag": {
+    "message": "फ़्लैग"
+  },
+  "toolbar.forward": {
+    "message": "आगे"
+  },
+  "toolbar.forward_mail": {
+    "message": "अग्रेषित करें"
+  },
+  "toolbar.icon_size": {
+    "message": "आइकन का आकार"
+  },
+  "toolbar.icon_size.default": {
+    "message": "डिफ़ॉल्ट"
+  },
+  "toolbar.icon_size.huge": {
+    "message": "विशाल (48×48)"
+  },
+  "toolbar.icon_size.large": {
+    "message": "बड़ा (32×32)"
+  },
+  "toolbar.icon_size.medium": {
+    "message": "मध्यम (22×22)"
+  },
+  "toolbar.icon_size.small": {
+    "message": "छोटा (16×16)"
+  },
+  "toolbar.import_contacts": {
+    "message": "आयात करें…"
+  },
+  "toolbar.import_contacts.tip": {
+    "message": ".vcf फ़ाइल के लोगों को जोड़ें"
+  },
+  "toolbar.label": {
+    "message": "लेबल"
+  },
+  "toolbar.label.remove": {
+    "message": "“{name}” हटाएं"
+  },
+  "toolbar.light_mail": {
+    "message": "हल्का मेल"
+  },
+  "toolbar.light_mail.off": {
+    "message": "मेल डार्क मोड में दिखाएं"
+  },
+  "toolbar.light_mail.on": {
+    "message": "मेल लाइट मोड में दिखाएं"
+  },
+  "toolbar.move": {
+    "message": "मूव"
+  },
+  "toolbar.new_contact": {
+    "message": "नया संपर्क"
+  },
+  "toolbar.new_event": {
+    "message": "नया ईवेंट"
+  },
+  "toolbar.new_group": {
+    "message": "नया समूह"
+  },
+  "toolbar.new_mail": {
+    "message": "नया मेल"
+  },
+  "toolbar.new_note": {
+    "message": "नया नोट"
+  },
+  "toolbar.new_task": {
+    "message": "नया कार्य"
+  },
+  "toolbar.not_junk": {
+    "message": "जंक नहीं"
+  },
+  "toolbar.read_unread": {
+    "message": "पठित / अपठित"
+  },
+  "toolbar.reply": {
+    "message": "उत्तर दें"
+  },
+  "toolbar.reply_all": {
+    "message": "सभी को उत्तर दें"
+  },
+  "toolbar.report_junk": {
+    "message": "रिपोर्ट करें"
+  },
+  "toolbar.side_pane": {
+    "message": "साइड पेन दिखाएं या छिपाएं"
+  },
+  "toolbar.style.icons": {
+    "message": "केवल आइकन"
+  },
+  "toolbar.style.icons_text": {
+    "message": "आइकन और टेक्स्ट"
+  },
+  "toolbar.style.text": {
+    "message": "केवल टेक्स्ट"
+  },
+  "toolbar.style.text_under": {
+    "message": "आइकन के नीचे टेक्स्ट"
+  },
+  "toolbar.tasks": {
+    "message": "कार्य"
+  },
+  "toolbar.text_position": {
+    "message": "टेक्स्ट की स्थिति"
+  },
+  "toolbar.today": {
+    "message": "आज"
+  },
+  "tray.new_mail": {
+    "message": "नया मेल"
+  },
+  "tray.no_unread": {
+    "message": "कोई अपठित मेल नहीं"
+  },
+  "tray.open": {
+    "message": "Sirona Mail खोलें"
+  },
+  "tray.quit": {
+    "message": "बाहर निकलें"
+  },
+  "tray.unread": {
+    "message": "{count} अपठित"
+  },
+  "unsubscribe.button": {
+    "message": "सदस्यता रद्द करें"
+  },
+  "unsubscribe.done": {
+    "message": "सदस्यता रद्द की गई। सूची को कुछ दिन लग सकते हैं।"
+  },
+  "unsubscribe.failed": {
+    "message": "सदस्यता रद्द नहीं हुई: {reason}"
+  },
+  "unsubscribe.list": {
+    "message": "यह मेल किसी मेलिंग सूची से आया है।"
+  },
+  "unsubscribe.text": {
+    "message": "सूची को तुरंत बता दिया जाता है; कोई पेज नहीं खुलता।"
+  },
+  "unsubscribe.title": {
+    "message": "{sender} की सदस्यता रद्द करें?"
+  },
+  "viewer.status.attachments": {
+    "message": "{count, plural, one {# अनुलग्नक} other {# अनुलग्नक}}"
+  },
+  "viewer.status.fitted": {
+    "message": "फ़िट करने के लिए छोटा किया गया ({percent}%)"
+  },
+  "viewer.status.html": {
+    "message": "HTML"
+  },
+  "viewer.status.pictures_blocked": {
+    "message": "दूरस्थ चित्र अवरोधित"
+  },
+  "viewer.status.pictures_shown": {
+    "message": "दूरस्थ चित्र दिखाए गए"
+  },
+  "viewer.status.plain": {
+    "message": "सादा टेक्स्ट"
+  },
+  "viewer.zoom.in": {
+    "message": "ज़ूम इन"
+  },
+  "viewer.zoom.out": {
+    "message": "ज़ूम आउट"
+  },
+  "viewer.zoom.reset": {
+    "message": "100% पर वापस"
+  },
+  "common.close": {
+    "message": "बंद करें"
+  },
+  "common.more": {
+    "message": "और कार्रवाइयाँ"
+  },
+  "calendar.month.previous": {
+    "message": "पिछला महीना"
+  },
+  "calendar.month.next": {
+    "message": "अगला महीना"
+  },
+  "settings.ai.key_paste": {
+    "message": "सेवा की वेबसाइट से कुंजी पेस्ट करें"
+  },
+  "settings.ai.model_choose": {
+    "message": "कोई मॉडल चुनें"
+  },
+  "settings.ai.model_find": {
+    "message": "मॉडल खोजें"
+  },
+  "settings.ai.model_hint": {
+    "message": "मॉडल का नाम"
+  },
+  "settings.ai.other": {
+    "message": "अन्य सर्वर…"
+  },
+  "settings.ai.service": {
+    "message": "सेवा"
+  },
+  "settings.ai.models_failed": {
+    "message": "सेवा से मॉडल सूची नहीं मिली: {reason}"
+  },
+  "ai.translate.asking": {
+    "message": "{to} में अनुवाद हो रहा है…"
+  },
+  "ai.translate.done": {
+    "message": "अनूदित: {from} → {to}"
+  },
+  "ai.translate.into": {
+    "message": "{to} में अनुवाद"
+  },
+  "ai.translate.language": {
+    "message": "इसमें अनुवाद करें"
+  },
+  "ai.translate.original": {
+    "message": "मूल दिखाएं"
+  },
+  "ai.translate.check": {
+    "message": "{model} द्वारा अनूदित, जिससे गलतियाँ हो सकती हैं; महत्वपूर्ण बातें जाँच लें।"
+  },
+  "ai.translate.nothing": {
+    "message": "इस मेल में अनुवाद के लिए कोई टेक्स्ट नहीं।"
+  },
+  "mail.group.this_week": {
+    "message": "इस सप्ताह"
+  },
+  "mail.group.this_month": {
+    "message": "इस महीने"
+  },
+  "mail.group.last_month": {
+    "message": "पिछला महीना"
+  },
+  "settings.ai.sent_open": {
+    "message": "{count, plural, =0 {कुछ नहीं भेजा गया} one {# अनुरोध दिखाएं…} other {# अनुरोध दिखाएं…}}"
+  },
+  "attachments.download": {
+    "message": "डाउनलोड करें"
+  },
+  "attachments.print": {
+    "message": "प्रिंट करें"
+  },
+  "ribbon.reading_pane.right": {
+    "message": "दाईं ओर दिखाएं"
+  },
+  "ribbon.reading_pane.bottom": {
+    "message": "नीचे दिखाएं"
+  },
+  "ribbon.reading_pane.off": {
+    "message": "पूरी स्क्रीन"
+  },
+  "ribbon.reading_pane.popout": {
+    "message": "केवल पॉप-आउट"
+  },
+  "ribbon.density.roomy": {
+    "message": "खुला"
+  },
+  "ribbon.density.cozy": {
+    "message": "आरामदेह"
+  },
+  "ribbon.density.compact": {
+    "message": "सघन"
+  },
+  "ribbon.view_settings": {
+    "message": "दृश्य सेटिंग्स"
+  },
+  "ribbon.conversations": {
+    "message": "वार्तालाप"
+  },
+  "ribbon.message_preview": {
+    "message": "संदेश पूर्वावलोकन"
+  },
+  "ribbon.ribbon": {
+    "message": "रिबन"
+  },
+  "ribbon.folder_pane": {
+    "message": "फ़ोल्डर पेन"
+  },
+  "ribbon.reading_pane": {
+    "message": "पठन फलक"
+  },
+  "ribbon.density": {
+    "message": "घनत्व"
+  },
+  "ribbon.settings": {
+    "message": "सेटिंग"
+  },
+  "ribbon.messages": {
+    "message": "संदेश"
+  },
+  "ribbon.layout": {
+    "message": "लेआउट"
+  },
+  "mail.column.from": {
+    "message": "प्रेषक"
+  },
+  "mail.column.subject": {
+    "message": "विषय"
+  },
+  "mail.column.received": {
+    "message": "प्राप्त"
+  },
+  "reading.close": {
+    "message": "बंद करें"
+  },
+  "reading.previous": {
+    "message": "पिछला मेल"
+  },
+  "reading.next": {
+    "message": "अगला मेल"
+  },
+  "toolbar.block": {
+    "message": "अवरोधित करें"
+  },
+  "toolbar.meeting": {
+    "message": "मीटिंग"
+  },
+  "toolbar.meeting.tip": {
+    "message": "मीटिंग के साथ उत्तर दें: इस मेल के सभी लोग आमंत्रित होंगे"
+  },
+  "toolbar.categorize": {
+    "message": "श्रेणीबद्ध करें"
+  },
+  "toolbar.print": {
+    "message": "प्रिंट करें"
+  },
+  "ribbon.print": {
+    "message": "प्रिंट करें"
+  },
+  "calendar.span.days": {
+    "message": "{count} दिन"
+  },
+  "calendar.span.day_count": {
+    "message": "{count, plural, one {# दिन} other {# दिन}}"
+  },
+  "ribbon.time_scale": {
+    "message": "समय पैमाना"
+  },
+  "ribbon.time_scale.minutes": {
+    "message": "{minutes} मिनट"
+  },
+  "ribbon.calendar_settings": {
+    "message": "कैलेंडर सेटिंग्स"
+  },
+  "settings.time_scale": {
+    "message": "समय पैमाना"
+  },
+  "settings.week_numbers": {
+    "message": "सप्ताह संख्याएं दिखाएं"
+  },
+  "contacts.favourites": {
+    "message": "पसंदीदा"
+  },
+  "toolbar.email_contact": {
+    "message": "ईमेल"
+  },
+  "toolbar.share_vcard": {
+    "message": "vCard के रूप में साझा करें"
+  },
+  "toolbar.favourite": {
+    "message": "पसंदीदा"
+  },
+  "ribbon.name_order": {
+    "message": "नाम दिखाएं"
+  },
+  "ribbon.name_order.first": {
+    "message": "पहला नाम पहले"
+  },
+  "ribbon.name_order.last": {
+    "message": "उपनाम पहले"
+  }
+}

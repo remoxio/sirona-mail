@@ -1,0 +1,3644 @@
+{
+  "about.close": {
+    "message": "Kapat"
+  },
+  "about.libraries": {
+    "message": "Kitaplıklar"
+  },
+  "about.licence.lead": {
+    "message": "Şu lisansla sunulan özgür yazılım:"
+  },
+  "about.made_with": {
+    "message": "Yapımında kullanılanlar"
+  },
+  "about.part.async_imap": {
+    "message": "IMAP sunucularıyla iletişim kurar."
+  },
+  "about.part.blitz": {
+    "message": "HTML postaları gösterir."
+  },
+  "about.part.calcard": {
+    "message": "Takvimleri ve kişi kartlarını okur ve yazar."
+  },
+  "about.part.chrono": {
+    "message": "Tarihler ve saat dilimleri."
+  },
+  "about.part.gpui": {
+    "message": "Pencereleri çizer."
+  },
+  "about.part.gpui_kit": {
+    "message": "Düğmeler, listeler, menüler ve iletişim kutuları."
+  },
+  "about.part.hickory": {
+    "message": "Bir adresin posta sunucularını bulur."
+  },
+  "about.part.keyring": {
+    "message": "Parolaları sistemin anahtarlığında saklar."
+  },
+  "about.part.lettre": {
+    "message": "SMTP üzerinden posta gönderir."
+  },
+  "about.part.lucide": {
+    "message": "Simgeler."
+  },
+  "about.part.mail_parser": {
+    "message": "İletileri okur ve yazar."
+  },
+  "about.part.reqwest": {
+    "message": "Microsoft Graph, Gmail ve web takvimleriyle iletişim kurar."
+  },
+  "about.part.roxmltree": {
+    "message": "CalDAV ve CardDAV yanıtlarını okur."
+  },
+  "about.part.rusqlite": {
+    "message": "Postaları çevrimdışı okumak için saklar."
+  },
+  "about.part.rustcrypto": {
+    "message": "Profili ana parolayla kilitler."
+  },
+  "about.part.rustls": {
+    "message": "Her bağlantıyı şifreler."
+  },
+  "about.part.serde": {
+    "message": "Ayarları okur ve yazar."
+  },
+  "about.part.simple_icons": {
+    "message": "Hesap listesindeki Apple logosu."
+  },
+  "about.part.spellbook": {
+    "message": "Hunspell sözlükleriyle yazımı denetler."
+  },
+  "about.part.tokio": {
+    "message": "Ağ işlerini yürütür."
+  },
+  "about.part.vello": {
+    "message": "HTML postaları çizer ve metinlerini yerleştirir."
+  },
+  "about.part.zbus": {
+    "message": "Linux masaüstüyle iletişim kurar."
+  },
+  "about.shipped": {
+    "message": "Birlikte gelenler"
+  },
+  "about.tagline": {
+    "message": "Hesaplarınız için posta, takvim ve kişiler, masaüstünüzde."
+  },
+  "about.title": {
+    "message": "{name} hakkında"
+  },
+  "about.trademarks": {
+    "message": "Google ve Gmail, Google LLC şirketinin ticari markalarıdır. Microsoft ve Outlook, Microsoft şirketler grubunun ticari markalarıdır. Apple ve iCloud, Apple Inc. şirketinin ABD'de ve diğer ülkelerde tescilli ticari markalarıdır. Yahoo, AOL ve Fastmail sahiplerinin ticari markalarıdır. Adları ve logoları yalnızca hesabın hangi hizmette olduğunu gösterir; Sirona Mail bunlarla bağlantılı değildir ve bunlarca onaylanmamıştır."
+  },
+  "about.trademarks.title": {
+    "message": "Ticari markalar"
+  },
+  "about.version": {
+    "message": "Sürüm {version}"
+  },
+  "account.add.title": {
+    "message": "Yeni hesap ekle"
+  },
+  "account.button.back": {
+    "message": "Geri"
+  },
+  "account.button.cancel": {
+    "message": "İptal"
+  },
+  "account.button.finish": {
+    "message": "Son"
+  },
+  "account.button.next": {
+    "message": "İleri"
+  },
+  "account.button.save": {
+    "message": "Kaydet"
+  },
+  "account.check.checking": {
+    "message": "Sunucular denetleniyor…"
+  },
+  "account.check.failed": {
+    "message": "{reason} Düzeltin veya olduğu gibi kalması için yeniden Kaydet'e basın."
+  },
+  "account.edit.title": {
+    "message": "Hesabı düzenle"
+  },
+  "account.field.address": {
+    "message": "E-posta adresi"
+  },
+  "account.field.aliases": {
+    "message": "Diğer adresler"
+  },
+  "account.field.aliases.placeholder": {
+    "message": "Varsa, gönderim için başka adresler"
+  },
+  "account.field.apple": {
+    "message": "Apple Hesabı"
+  },
+  "account.field.apple.placeholder": {
+    "message": "Apple'da oturum açtığınız e-posta adresi"
+  },
+  "account.field.caldav.placeholder": {
+    "message": "CalDAV sunucusu: https://…"
+  },
+  "account.field.carddav.placeholder": {
+    "message": "CardDAV sunucusu: https://…"
+  },
+  "account.field.client_id": {
+    "message": "İstemci ID"
+  },
+  "account.field.client_secret": {
+    "message": "İstemci gizli anahtarı"
+  },
+  "account.field.colour": {
+    "message": "Renk"
+  },
+  "account.field.ews": {
+    "message": "Exchange sunucusu"
+  },
+  "account.field.icon": {
+    "message": "Simge"
+  },
+  "account.field.imap": {
+    "message": "IMAP sunucusu"
+  },
+  "account.field.incoming": {
+    "message": "Posta protokolü"
+  },
+  "account.field.jmap": {
+    "message": "JMAP sunucusu"
+  },
+  "account.field.name": {
+    "message": "Hesap adı"
+  },
+  "account.field.name.placeholder": {
+    "message": "Adresin etki alanı"
+  },
+  "account.field.password": {
+    "message": "Parola"
+  },
+  "account.field.password.new": {
+    "message": "Yeni parola"
+  },
+  "account.field.password.unchanged": {
+    "message": "Olduğu gibi"
+  },
+  "account.field.pop3": {
+    "message": "POP3 sunucusu"
+  },
+  "account.field.sender": {
+    "message": "Adınız"
+  },
+  "account.field.sender.placeholder": {
+    "message": "Adınız"
+  },
+  "account.field.signature": {
+    "message": "İmza"
+  },
+  "account.field.smtp": {
+    "message": "SMTP sunucusu"
+  },
+  "account.field.username": {
+    "message": "Kullanıcı adı"
+  },
+  "account.field.username.placeholder": {
+    "message": "E-posta adresi"
+  },
+  "account.finish.note": {
+    "message": "Son düğmesi hesabı açar. Önce klasörleri ve en yeni postaları, ardından takvimleri ve kişileri gelir."
+  },
+  "account.finish.note.google": {
+    "message": "Son düğmesi, Google oturumu açmak için tarayıcıyı, ardından hesabı açar. Önce klasörleri ve en yeni postaları, sonra takvimleri ve kişileri gelir."
+  },
+  "account.finish.note.microsoft": {
+    "message": "Son düğmesi, Microsoft oturumu açmak için tarayıcıyı, ardından hesabı açar. Önce klasörleri ve en yeni postaları, sonra takvimleri ve kişileri gelir."
+  },
+  "account.hint.apple": {
+    "message": "Takvimler ve kişiler için, iCloud Mail adresinden farklıysa."
+  },
+  "account.hint.ews": {
+    "message": "Sunucunun adresi, örn. mail.example.com; /EWS/Exchange.asmx eklenir. Exchange ve grommunio takvim ve kişileri de sunar."
+  },
+  "account.hint.ews_username": {
+    "message": "Genellikle DOMAIN\name veya tam adres; boşsa adres kullanılır."
+  },
+  "account.hint.google": {
+    "message": "README › Google sign-in bölümünde anlatıldığı gibi Google uygulamanızın bilgileri. Oturumu tarayıcıda açarsınız."
+  },
+  "account.hint.jmap": {
+    "message": "Sunucunun adresi, örn. api.fastmail.com; oturum orada aranır."
+  },
+  "account.hint.microsoft": {
+    "message": "Microsoft Entra uygulamanızın bilgisi. Oturumu tarayıcıda açarsınız."
+  },
+  "account.hint.pop3": {
+    "message": "Yalnızca Gelen Kutusu; postalar sunucuda kalır, okundu işaretleri bu bilgisayarda kalır."
+  },
+  "account.hint.token": {
+    "message": "Parola bir API belirteciyse boş bırakın."
+  },
+  "account.icon.address_first": {
+    "message": "Önce adresi girin; simge, etki alanının web sitesinden alınır."
+  },
+  "account.icon.looking": {
+    "message": "{domain} için simge aranıyor…"
+  },
+  "account.icon.none": {
+    "message": "{domain} için bu uygulamanın kullanabileceği bir simge yok."
+  },
+  "account.icon.not_picture": {
+    "message": "Bu dosya, uygulamanın okuyabileceği bir resim değil."
+  },
+  "account.icon.photo": {
+    "message": "Hesap resmi"
+  },
+  "account.icon.photo.looking": {
+    "message": "Hesap resmi alınıyor…"
+  },
+  "account.icon.photo.none": {
+    "message": "Resim gelmedi. Bu sürümden önce oturum açılmış bir Google hesabının izin vermek için yeniden oturum açması gerekir."
+  },
+  "account.icon.photo.tooltip": {
+    "message": "Oturum açtığınız hesabın fotoğrafı"
+  },
+  "account.icon.picture": {
+    "message": "Resim…"
+  },
+  "account.icon.site": {
+    "message": "Site simgesi"
+  },
+  "account.icon.site.tooltip": {
+    "message": "Adresin etki alanındaki web sitesinin simgesi"
+  },
+  "account.icon.use": {
+    "message": "Kullan"
+  },
+  "account.lookup.exchange": {
+    "message": "{domain} Exchange kullanıyor ({source}): adresi ve oturum açma adınız dolduruldu."
+  },
+  "account.lookup.found": {
+    "message": "Kaynak: {source}. Kontrol edin, sonra İleri'ye basın."
+  },
+  "account.lookup.google": {
+    "message": "{domain} postası Google'da ({source}); bu yüzden Google ile oturum açılır."
+  },
+  "account.lookup.looking": {
+    "message": "{domain} sunucuları aranıyor…"
+  },
+  "account.lookup.microsoft": {
+    "message": "{domain} postası Microsoft'ta ({source}); bu yüzden Microsoft ile oturum açılır."
+  },
+  "account.lookup.none": {
+    "message": "{domain} için ayar bulunamadı. Sunucularını girin."
+  },
+  "account.manager.about": {
+    "message": "Her hesabın modüllerini açın veya kapatın. Sekme çubuğu hesapları bu sırada gösterir."
+  },
+  "account.manager.add": {
+    "message": "Hesap ekle…"
+  },
+  "account.manager.add_shared": {
+    "message": "Paylaşılan posta kutusu ekle…"
+  },
+  "account.manager.auto_reply": {
+    "message": "Otomatik yanıtlar…"
+  },
+  "account.manager.close": {
+    "message": "Kapat"
+  },
+  "account.manager.column.account": {
+    "message": "Hesap"
+  },
+  "account.manager.column.status": {
+    "message": "Durum"
+  },
+  "account.manager.edit": {
+    "message": "Düzenle…"
+  },
+  "account.manager.move_down": {
+    "message": "Aşağı taşı"
+  },
+  "account.manager.move_up": {
+    "message": "Yukarı taşı"
+  },
+  "account.manager.receive": {
+    "message": "Başka cihazdan…"
+  },
+  "account.manager.remove": {
+    "message": "Kaldır…"
+  },
+  "account.manager.rules": {
+    "message": "Kurallar…"
+  },
+  "account.manager.samples": {
+    "message": "Kendi hesabınızı ekleyene kadar örnek hesaplar gösterilir."
+  },
+  "account.manager.share": {
+    "message": "Paylaş…"
+  },
+  "account.manager.title": {
+    "message": "Hesaplar"
+  },
+  "account.password.aol": {
+    "message": "Uygulama parolası: AOL'de Account security › Generate app password."
+  },
+  "account.password.fastmail": {
+    "message": "Uygulama parolası: Fastmail'de Settings › Privacy & Security › App passwords."
+  },
+  "account.password.icloud": {
+    "message": "Uygulamaya özel parola: account.apple.com › Sign-In and Security."
+  },
+  "account.password.yahoo": {
+    "message": "Uygulama parolası: Yahoo'da Account security › Generate app password."
+  },
+  "account.problem.address": {
+    "message": "Hesabın e-posta adresini girin."
+  },
+  "account.problem.aliases": {
+    "message": "Diğer adresler: {reason}"
+  },
+  "account.problem.caldav": {
+    "message": "Takvim sunucusunun adresini girin veya Takvim'i kapalı bırakın."
+  },
+  "account.problem.carddav": {
+    "message": "Kişi sunucusunun adresini girin veya Kişiler'i kapalı bırakın."
+  },
+  "account.problem.ews_server": {
+    "message": "Exchange sunucusunun adresini girin."
+  },
+  "account.problem.google_app": {
+    "message": "Google oturumu için uygulamanızın istemci ID'si ve gizli anahtarı gerekir (README › Google sign-in)."
+  },
+  "account.problem.imap_server": {
+    "message": "IMAP sunucusunu girin."
+  },
+  "account.problem.jmap_server": {
+    "message": "JMAP oturum adresini girin."
+  },
+  "account.problem.locked": {
+    "message": "Kayıtlı oturum bilgileri kilitli. Önce Ayarlar › Profil'den kilidi açın."
+  },
+  "account.problem.microsoft_app": {
+    "message": "Microsoft oturumu için uygulamanızın istemci ID'si gerekir."
+  },
+  "account.problem.no_service": {
+    "message": "En az birini açın."
+  },
+  "account.problem.password": {
+    "message": "Parolayı girin."
+  },
+  "account.problem.password_not_saved": {
+    "message": "Parola profile kaydedilemedi."
+  },
+  "account.problem.pop3_server": {
+    "message": "POP3 sunucusunu girin."
+  },
+  "account.problem.port": {
+    "message": "{text} bir bağlantı noktası numarası değil."
+  },
+  "account.problem.sending_remove": {
+    "message": "Bir ileti gönderiliyor. Gönderildikten sonra hesabı kaldırın."
+  },
+  "account.problem.sending_save": {
+    "message": "Bir ileti gönderiliyor. Gönderildikten sonra yeniden kaydedin."
+  },
+  "account.problem.window_closed": {
+    "message": "Ana pencere kapalı."
+  },
+  "account.provider.fastmail.about": {
+    "message": "Fastmail posta, takvim ve kişiler"
+  },
+  "account.provider.google.about": {
+    "message": "Gmail veya Google Workspace"
+  },
+  "account.provider.icloud.about": {
+    "message": "iCloud Mail, Takvim ve Kişiler"
+  },
+  "account.provider.microsoft.about": {
+    "message": "Outlook.com, Microsoft 365 (iş veya okul)"
+  },
+  "account.provider.other": {
+    "message": "Diğer e-posta hesabı"
+  },
+  "account.provider.other.about": {
+    "message": "Herhangi bir sağlayıcı; sunucuları aranır"
+  },
+  "account.provider.yahoo.about": {
+    "message": "Yahoo Mail ve Takvim"
+  },
+  "account.remove.confirm": {
+    "message": "Kaldır"
+  },
+  "account.remove.text": {
+    "message": "{address}, kayıtlı oturum bilgisi ve bu bilgisayarda tutulan posta, takvim ve kişilerle birlikte Sirona Mail'den kaldırılır. Sunucuda kalırlar."
+  },
+  "account.remove.title": {
+    "message": "{name} kaldırılsın mı?"
+  },
+  "account.service.calendar.about": {
+    "message": "Takvimlerindeki etkinlikler, Takvim modülünde."
+  },
+  "account.service.contacts.about": {
+    "message": "Adres defterleri, Kişiler modülünde."
+  },
+  "account.service.mail.about": {
+    "message": "Klasörleri ve iletileri, Posta modülünde."
+  },
+  "account.service.no_server": {
+    "message": "Bunun için sunucu ayarlanmamış. Düzenle… ile ekleyin."
+  },
+  "account.service.not_offered": {
+    "message": "Bu sağlayıcı bunu diğer uygulamalara sunmuyor."
+  },
+  "account.service.notes.about": {
+    "message": "Notları, Notlar modülünde (Exchange ve grommunio)."
+  },
+  "account.service.tasks.about": {
+    "message": "Görev listeleri, Görevler modülünde."
+  },
+  "account.service.unoffered": {
+    "message": "Sunucu bunu bu hesaba sunmadığından kapatıldı. Yeniden sormak için hesabı düzenleyip kaydedin."
+  },
+  "account.status.connected": {
+    "message": "Bağlı"
+  },
+  "account.status.connecting": {
+    "message": "Bağlanıyor…"
+  },
+  "account.status.failed": {
+    "message": "Başarısız"
+  },
+  "account.status.not_opened": {
+    "message": "Henüz açılmadı"
+  },
+  "account.status.off": {
+    "message": "Kapalı"
+  },
+  "account.status.sign_in": {
+    "message": "Oturum açılmalı"
+  },
+  "account.status.signing_in": {
+    "message": "Oturum açılıyor…"
+  },
+  "account.step.connect.about": {
+    "message": "Oturum açın ve postanın nerede olduğunu belirtin."
+  },
+  "account.step.connect.title": {
+    "message": "Bağlan"
+  },
+  "account.step.finish.about": {
+    "message": "Hesabı adlandırın ve nasıl görüneceğini seçin."
+  },
+  "account.step.finish.title": {
+    "message": "Bitiş"
+  },
+  "account.step.provider.about": {
+    "message": "Devam etmek için e-posta sağlayıcınızı seçin."
+  },
+  "account.step.provider.title": {
+    "message": "Sağlayıcı"
+  },
+  "account.step.services.about": {
+    "message": "Hesabın neleri getireceğini seçin."
+  },
+  "account.step.services.title": {
+    "message": "Servisler"
+  },
+  "ai.asking": {
+    "message": "{model} modeline soruluyor…"
+  },
+  "ai.copy": {
+    "message": "Kopyala"
+  },
+  "ai.failed": {
+    "message": "Model sunucusu yanıtladı: {reason}"
+  },
+  "ai.held.encrypted": {
+    "message": "Şifreli postalar modele asla gönderilmez."
+  },
+  "ai.held.junk": {
+    "message": "Gereksiz klasöründeki postalar modele asla gönderilmez."
+  },
+  "ai.held.secret": {
+    "message": "Oturum açma kodları ve parola sıfırlamaları modele asla gönderilmez."
+  },
+  "ai.not_allowed": {
+    "message": "Düz http:// yalnızca bu bilgisayardaki bir sunucu için kullanılabilir."
+  },
+  "ai.review.more": {
+    "message": "{count, plural, one {# karakter daha; gönderdikten sonra Ayarlar › Yapay Zeka'da listelenir} other {# karakter daha; gönderdikten sonra Ayarlar › Yapay Zeka'da listelenir}}"
+  },
+  "ai.review.send": {
+    "message": "Gönder"
+  },
+  "ai.review.server": {
+    "message": "Sunucu: {server}"
+  },
+  "ai.review.stop": {
+    "message": "Bir daha sorma"
+  },
+  "ai.review.title": {
+    "message": "Bu, {model} modeline gönderilsin mi?"
+  },
+  "ai.summary": {
+    "message": "Özet"
+  },
+  "app.no_tabs": {
+    "message": "Hiçbir hesapta açık modül yok. Dişli menüsündeki Hesaplar'dan açın."
+  },
+  "app.password.placeholder": {
+    "message": "Parola"
+  },
+  "app.quit": {
+    "message": "Çıkış"
+  },
+  "app.samples.banner": {
+    "message": "Örnek hesaplar. Kendi hesabınızı şeridin üstündeki hesap listesinden ekleyin."
+  },
+  "app.samples.failed": {
+    "message": "Örnek hesaplar: {reason}"
+  },
+  "app.search.calendar": {
+    "message": "Takvimde ara"
+  },
+  "app.search.contacts": {
+    "message": "Kişilerde ara"
+  },
+  "app.search.mail": {
+    "message": "Postada ara"
+  },
+  "app.search.notes": {
+    "message": "Notlarda ara"
+  },
+  "app.search.tasks": {
+    "message": "Görevlerde ara"
+  },
+  "app.signins_reset": {
+    "message": "Kayıtlı oturum bilgileri bu bilgisayarda açılamadı. Hesaplarınızda yeniden oturum açın. Bunun tekrarlanmaması için Ayarlar › Profil'de ana parola belirleyin."
+  },
+  "app.task.add.placeholder": {
+    "message": "Görev ekle"
+  },
+  "app.unoffered.notes": {
+    "message": "{account} hesabında Sirona Mail'in erişebileceği not yok, bu nedenle Notlar modülü kapatıldı."
+  },
+  "app.unoffered.tasks": {
+    "message": "{account} hesabında Sirona Mail'in erişebileceği görev yok, bu nedenle Görevler modülü kapatıldı."
+  },
+  "app.update.available": {
+    "message": "{name} {version} yayınlandı."
+  },
+  "app.update.bad_checksum": {
+    "message": "İndirilen dosya sağlama toplamıyla eşleşmediği için yüklenmedi."
+  },
+  "app.update.failed": {
+    "message": "Güncelleştirme yüklenmedi: {reason}"
+  },
+  "app.update.install": {
+    "message": "Yükle"
+  },
+  "app.update.installed": {
+    "message": "Yeni {name} yerine yüklendi. Kullanmak için yeniden başlatın."
+  },
+  "app.update.installing": {
+    "message": "{version} sürümü indiriliyor…"
+  },
+  "app.update.no_checksum": {
+    "message": "Sürümde bu bilgisayarın programı için sağlama toplamı yok, bu yüzden yüklenmedi."
+  },
+  "app.update.no_file": {
+    "message": "Bu sürümde bu bilgisayar için program yok; sayfasından indirin."
+  },
+  "app.update.not_writable": {
+    "message": "{folder} klasörüne yazılamıyor; uygulamayı sistem yüklediyse sistemin paket yöneticisiyle güncelleştirin."
+  },
+  "app.update.restart": {
+    "message": "Yeniden başlat"
+  },
+  "app.update.whats_new": {
+    "message": "Yenilikleri gör"
+  },
+  "app.view.calendar": {
+    "message": "Takvim"
+  },
+  "app.view.contacts": {
+    "message": "Kişiler"
+  },
+  "app.view.mail": {
+    "message": "Posta"
+  },
+  "app.view.notes": {
+    "message": "Notlar"
+  },
+  "app.view.tasks": {
+    "message": "Görevler"
+  },
+  "attachments.message_file": {
+    "message": "ileti"
+  },
+  "attachments.open_as": {
+    "message": "Birlikte aç…"
+  },
+  "attachments.open_external": {
+    "message": "Varsayılan uygulamada aç"
+  },
+  "attachments.open_preview": {
+    "message": "Önizleme"
+  },
+  "attachments.open_tab": {
+    "message": "Yeni sekmede aç"
+  },
+  "attachments.preview.close": {
+    "message": "Kapat"
+  },
+  "attachments.preview.open": {
+    "message": "Başka uygulamada aç"
+  },
+  "attachments.save": {
+    "message": "Kaydet…"
+  },
+  "attachments.save_all": {
+    "message": "Tümünü kaydet…"
+  },
+  "attachments.save_dialog_failed": {
+    "message": "Kaydetme iletişim kutusu açılamadı: {reason}"
+  },
+  "attachments.save_failed": {
+    "message": "{file} kaydedilemedi: {reason}"
+  },
+  "attachments.save_here": {
+    "message": "Buraya kaydet"
+  },
+  "attachments.source_file": {
+    "message": "ileti kaynağı"
+  },
+  "attachments.winmail_unreadable": {
+    "message": "Bu winmail.dat okunamadı."
+  },
+  "auto_reply.cancel": {
+    "message": "İptal"
+  },
+  "auto_reply.contacts_only": {
+    "message": "Yalnızca kişilerimdekilere yanıt ver"
+  },
+  "auto_reply.exchange.address": {
+    "message": "Otomatik yanıtlar için hesabın oturum açma adının e-posta adresi olması gerekir."
+  },
+  "auto_reply.first_day": {
+    "message": "İlk gün"
+  },
+  "auto_reply.first_day.none": {
+    "message": "Şimdiden"
+  },
+  "auto_reply.last_before_first": {
+    "message": "Son gün ilk günden önce."
+  },
+  "auto_reply.last_day": {
+    "message": "Son gün"
+  },
+  "auto_reply.last_day.none": {
+    "message": "Kapatılana kadar"
+  },
+  "auto_reply.main_closed": {
+    "message": "Ana pencere kapalı."
+  },
+  "auto_reply.message": {
+    "message": "İleti"
+  },
+  "auto_reply.no_text": {
+    "message": "Gönderilecek yanıtı yazın."
+  },
+  "auto_reply.on": {
+    "message": "Otomatik yanıt gönder"
+  },
+  "auto_reply.read_failed": {
+    "message": "Ayarlar okunamadı: {reason}"
+  },
+  "auto_reply.reading": {
+    "message": "Ayarlar okunuyor…"
+  },
+  "auto_reply.save": {
+    "message": "Kaydet"
+  },
+  "auto_reply.save_failed": {
+    "message": "Kaydedilmedi: {reason}"
+  },
+  "auto_reply.saving": {
+    "message": "Kaydediliyor…"
+  },
+  "auto_reply.subject": {
+    "message": "Konu"
+  },
+  "auto_reply.title": {
+    "message": "Otomatik yanıtlar"
+  },
+  "calendar.agenda.empty": {
+    "message": "Planlanmış bir şey yok"
+  },
+  "calendar.agenda.today": {
+    "message": "Bugün, {day}"
+  },
+  "calendar.all_day": {
+    "message": "Tüm gün"
+  },
+  "calendar.birthday": {
+    "message": "{name} doğum günü"
+  },
+  "calendar.birthday.age": {
+    "message": "{name} doğum günü ({age})"
+  },
+  "calendar.birthdays": {
+    "message": "Doğum günleri"
+  },
+  "calendar.card.accepted": {
+    "message": "Kabul etti"
+  },
+  "calendar.card.declined": {
+    "message": "Reddetti"
+  },
+  "calendar.card.delete": {
+    "message": "Sil"
+  },
+  "calendar.card.edit": {
+    "message": "Düzenle"
+  },
+  "calendar.card.join": {
+    "message": "Katıl"
+  },
+  "calendar.card.more_people": {
+    "message": "{count, plural, one {ve # kişi daha} other {ve # kişi daha}}"
+  },
+  "calendar.card.no_reply": {
+    "message": "Yanıt yok"
+  },
+  "calendar.card.organizer": {
+    "message": "Düzenleyen"
+  },
+  "calendar.card.tentative": {
+    "message": "Belki"
+  },
+  "calendar.changed_elsewhere": {
+    "message": "bu arada başka bir yerde değiştirildi veya silindi. Takvim artık güncel durumu gösteriyor."
+  },
+  "calendar.country.australia": {
+    "message": "Avustralya"
+  },
+  "calendar.country.austria": {
+    "message": "Avusturya"
+  },
+  "calendar.country.brazil": {
+    "message": "Brezilya"
+  },
+  "calendar.country.bulgaria": {
+    "message": "Bulgaristan"
+  },
+  "calendar.country.canada": {
+    "message": "Kanada"
+  },
+  "calendar.country.china": {
+    "message": "Çin"
+  },
+  "calendar.country.croatia": {
+    "message": "Hırvatistan"
+  },
+  "calendar.country.czechia": {
+    "message": "Çekya"
+  },
+  "calendar.country.denmark": {
+    "message": "Danimarka"
+  },
+  "calendar.country.finland": {
+    "message": "Finlandiya"
+  },
+  "calendar.country.france": {
+    "message": "Fransa"
+  },
+  "calendar.country.germany": {
+    "message": "Almanya"
+  },
+  "calendar.country.greece": {
+    "message": "Yunanistan"
+  },
+  "calendar.country.hungary": {
+    "message": "Macaristan"
+  },
+  "calendar.country.india": {
+    "message": "Hindistan"
+  },
+  "calendar.country.ireland": {
+    "message": "İrlanda"
+  },
+  "calendar.country.italy": {
+    "message": "İtalya"
+  },
+  "calendar.country.japan": {
+    "message": "Japonya"
+  },
+  "calendar.country.latvia": {
+    "message": "Letonya"
+  },
+  "calendar.country.lithuania": {
+    "message": "Litvanya"
+  },
+  "calendar.country.mexico": {
+    "message": "Meksika"
+  },
+  "calendar.country.netherlands": {
+    "message": "Hollanda"
+  },
+  "calendar.country.new_zealand": {
+    "message": "Yeni Zelanda"
+  },
+  "calendar.country.norway": {
+    "message": "Norveç"
+  },
+  "calendar.country.poland": {
+    "message": "Polonya"
+  },
+  "calendar.country.portugal": {
+    "message": "Portekiz"
+  },
+  "calendar.country.romania": {
+    "message": "Romanya"
+  },
+  "calendar.country.russia": {
+    "message": "Rusya"
+  },
+  "calendar.country.slovakia": {
+    "message": "Slovakya"
+  },
+  "calendar.country.slovenia": {
+    "message": "Slovenya"
+  },
+  "calendar.country.spain": {
+    "message": "İspanya"
+  },
+  "calendar.country.sweden": {
+    "message": "İsveç"
+  },
+  "calendar.country.switzerland": {
+    "message": "İsviçre"
+  },
+  "calendar.country.turkey": {
+    "message": "Türkiye"
+  },
+  "calendar.country.ukraine": {
+    "message": "Ukrayna"
+  },
+  "calendar.country.united_kingdom": {
+    "message": "Birleşik Krallık"
+  },
+  "calendar.country.united_states": {
+    "message": "Amerika Birleşik Devletleri"
+  },
+  "calendar.date.agenda": {
+    "message": "%-d %B %A"
+  },
+  "calendar.date.month": {
+    "message": "%B"
+  },
+  "calendar.date.short": {
+    "message": "%-d %b %a"
+  },
+  "calendar.date.short_time": {
+    "message": "%-d %b %a %H:%M"
+  },
+  "calendar.date.short_year": {
+    "message": "%-d %b %Y %a"
+  },
+  "calendar.date.weekday": {
+    "message": "%a"
+  },
+  "calendar.delete.button": {
+    "message": "Sil"
+  },
+  "calendar.delete.text": {
+    "message": "Takvim ve tüm etkinlikleri sunucudan silinir."
+  },
+  "calendar.delete.title": {
+    "message": "{name} silinsin mi?"
+  },
+  "calendar.dialog.cancel": {
+    "message": "İptal"
+  },
+  "calendar.dialog.checking": {
+    "message": "Bağlantı denetleniyor…"
+  },
+  "calendar.dialog.colour": {
+    "message": "Renk"
+  },
+  "calendar.dialog.country": {
+    "message": "Ülke"
+  },
+  "calendar.dialog.edit": {
+    "message": "Takvimi düzenle"
+  },
+  "calendar.dialog.holidays": {
+    "message": "Tatil ekle"
+  },
+  "calendar.dialog.link": {
+    "message": "Bağlantı"
+  },
+  "calendar.dialog.link_placeholder": {
+    "message": "https://… veya webcal://…"
+  },
+  "calendar.dialog.name": {
+    "message": "Ad"
+  },
+  "calendar.dialog.name_or_own": {
+    "message": "Ad (boşsa takvimin kendi adı)"
+  },
+  "calendar.dialog.new": {
+    "message": "Yeni takvim"
+  },
+  "calendar.dialog.no_link": {
+    "message": "Takvimin bağlantısını yapıştırın."
+  },
+  "calendar.dialog.no_name": {
+    "message": "Bir ad verin."
+  },
+  "calendar.dialog.not_a_calendar": {
+    "message": "Bağlantıdan takvim alınamadı: {reason}"
+  },
+  "calendar.dialog.save": {
+    "message": "Kaydet"
+  },
+  "calendar.dialog.subscribe": {
+    "message": "Takvime abone ol"
+  },
+  "calendar.dialog.subscribe_button": {
+    "message": "Abone ol"
+  },
+  "calendar.holidays.name": {
+    "message": "{country} tatilleri"
+  },
+  "calendar.import.button": {
+    "message": "İçeri aktar"
+  },
+  "calendar.list.add": {
+    "message": "Takvim ekle"
+  },
+  "calendar.list.delete": {
+    "message": "Sil…"
+  },
+  "calendar.list.edit": {
+    "message": "Düzenle…"
+  },
+  "calendar.list.empty": {
+    "message": "Bu hesap için takvim yok."
+  },
+  "calendar.list.export": {
+    "message": "Dışarı aktar…"
+  },
+  "calendar.list.heading": {
+    "message": "TAKVİMLERİM"
+  },
+  "calendar.list.holidays": {
+    "message": "Tatil ekle…"
+  },
+  "calendar.list.import": {
+    "message": "Etkinlikleri içeri aktar…"
+  },
+  "calendar.list.new": {
+    "message": "Yeni takvim…"
+  },
+  "calendar.list.subscribe": {
+    "message": "Takvime abone ol…"
+  },
+  "calendar.list.unsubscribe": {
+    "message": "Abonelikten çık…"
+  },
+  "calendar.loading": {
+    "message": "Yükleniyor…"
+  },
+  "calendar.mini.weekdays": {
+    "message": "Pt Sa Ça Pe Cu Ct Pz"
+  },
+  "calendar.month.more": {
+    "message": "{count} tane daha"
+  },
+  "calendar.search.none": {
+    "message": "Eşleşen etkinlik yok"
+  },
+  "calendar.span.agenda": {
+    "message": "Ajanda"
+  },
+  "calendar.span.day": {
+    "message": "Gün"
+  },
+  "calendar.span.month": {
+    "message": "Ay"
+  },
+  "calendar.span.week": {
+    "message": "Hafta"
+  },
+  "calendar.span.work_week": {
+    "message": "Çalışma haftası"
+  },
+  "calendar.span.year": {
+    "message": "Yıl"
+  },
+  "calendar.subscribe.sample_account": {
+    "message": "Örnek hesaplarda abonelik tutulmaz. Önce kendi hesabınızı ekleyin."
+  },
+  "calendar.subscribed": {
+    "message": "Abone olunan"
+  },
+  "calendar.unsubscribe.button": {
+    "message": "Abonelikten çık"
+  },
+  "calendar.unsubscribe.text": {
+    "message": "Etkinlikleri bu hesabın takviminden kalkar. Kaynağında hiçbir şey değişmez."
+  },
+  "calendar.unsubscribe.title": {
+    "message": "{name} aboneliğinden çıkılsın mı?"
+  },
+  "calendar.week_number": {
+    "message": "H{week}"
+  },
+  "calendar.when.all_day": {
+    "message": "{day} · Tüm gün"
+  },
+  "calendar.when.all_days": {
+    "message": "{first} – {last} · Tüm gün"
+  },
+  "calendar.when.range": {
+    "message": "{from} – {to}"
+  },
+  "calendar.when.times": {
+    "message": "{day} · {from} – {to}"
+  },
+  "command.ahead": {
+    "message": "İleri"
+  },
+  "command.back": {
+    "message": "Geri"
+  },
+  "command.close_tab": {
+    "message": "Sekmeyi kapat"
+  },
+  "command.collapse_ribbon": {
+    "message": "Şeridi daralt"
+  },
+  "command.delete_folder": {
+    "message": "Klasörü sil…"
+  },
+  "command.empty_folder": {
+    "message": "Klasörü boşalt…"
+  },
+  "command.find": {
+    "message": "Ara"
+  },
+  "command.import_mail": {
+    "message": "Posta içeri aktar…"
+  },
+  "command.mark_all_read": {
+    "message": "Tümünü okundu olarak işaretle"
+  },
+  "command.new_contact": {
+    "message": "Yeni kişi"
+  },
+  "command.new_event": {
+    "message": "Yeni etkinlik"
+  },
+  "command.new_folder": {
+    "message": "Yeni klasör…"
+  },
+  "command.new_mail": {
+    "message": "Yeni e-posta"
+  },
+  "command.new_note": {
+    "message": "Yeni not"
+  },
+  "command.new_task": {
+    "message": "Yeni görev"
+  },
+  "command.next_mail": {
+    "message": "Sonraki posta"
+  },
+  "command.next_tab": {
+    "message": "Sonraki sekme"
+  },
+  "command.previous_mail": {
+    "message": "Önceki posta"
+  },
+  "command.previous_tab": {
+    "message": "Önceki sekme"
+  },
+  "command.quit": {
+    "message": "Çıkış"
+  },
+  "command.rename_folder": {
+    "message": "Klasörü yeniden adlandır…"
+  },
+  "command.select_all": {
+    "message": "Tüm postaları seç"
+  },
+  "command.send_receive": {
+    "message": "Yeni postaları denetle"
+  },
+  "command.settings": {
+    "message": "Ayarlar…"
+  },
+  "command.side_pane": {
+    "message": "Yan bölme"
+  },
+  "command.summarize": {
+    "message": "Özetle"
+  },
+  "command.translate": {
+    "message": "Çevir"
+  },
+  "command.zoom_reset": {
+    "message": "Gerçek boyut"
+  },
+  "composer.account_gone": {
+    "message": "{address} hesaplardan kaldırıldığı için gönderim yapamıyor."
+  },
+  "composer.ai": {
+    "message": "Yapay Zeka"
+  },
+  "composer.ai.ask": {
+    "message": "Sor"
+  },
+  "composer.ai.asking": {
+    "message": "Soruluyor…"
+  },
+  "composer.ai.discard": {
+    "message": "At"
+  },
+  "composer.ai.keep": {
+    "message": "Ekle"
+  },
+  "composer.ai.placeholder": {
+    "message": "Ne yazsın? Metin seçiliyse: nasıl değiştirilsin"
+  },
+  "composer.ai.tooltip": {
+    "message": "Notlardan yazın veya seçili metni yeniden yazın"
+  },
+  "composer.attach": {
+    "message": "Dosya ekle"
+  },
+  "composer.attach.chooser_failed": {
+    "message": "Dosya seçici açılamadı: {reason}"
+  },
+  "composer.attach.failed": {
+    "message": "“{name}” eklenemiyor: {reason}"
+  },
+  "composer.attach.folder": {
+    "message": "“{name}” bir klasör; yalnızca dosyalar eklenebilir."
+  },
+  "composer.attach.prompt": {
+    "message": "Ekle"
+  },
+  "composer.attachment.remove": {
+    "message": "Kaldır"
+  },
+  "composer.bad_address": {
+    "message": "{field}: “{wrong}” bir e-posta adresi değil."
+  },
+  "composer.cannot_save": {
+    "message": "Hesabı veya ana pencere artık olmadığından taslak kaydedilemiyor. Metni kopyalayın veya atın."
+  },
+  "composer.check.no_subject": {
+    "message": "Konusu yok."
+  },
+  "composer.check.promised_file": {
+    "message": "“{word}” yazıyor, ama ek yok."
+  },
+  "composer.check.send_anyway": {
+    "message": "Yine de gönderilsin mi?"
+  },
+  "composer.check.send_untitled": {
+    "message": "Konusuz gönderilsin mi?"
+  },
+  "composer.discard": {
+    "message": "At"
+  },
+  "composer.discard.text": {
+    "message": "Gönderilmez ve taslağı silinir."
+  },
+  "composer.discard.title": {
+    "message": "Bu ileti atılsın mı?"
+  },
+  "composer.draft_failed": {
+    "message": "Taslak kaydedilmedi: {reason}"
+  },
+  "composer.field.bcc": {
+    "message": "Gizli"
+  },
+  "composer.field.cc": {
+    "message": "Bilgi"
+  },
+  "composer.field.from": {
+    "message": "Kimden"
+  },
+  "composer.field.subject": {
+    "message": "Konu"
+  },
+  "composer.field.to": {
+    "message": "Kime"
+  },
+  "composer.format.bold": {
+    "message": "Kalın"
+  },
+  "composer.format.bullets": {
+    "message": "Madde işaretli liste"
+  },
+  "composer.format.clear": {
+    "message": "Biçimlendirmeyi temizle"
+  },
+  "composer.format.color": {
+    "message": "Metin rengi"
+  },
+  "composer.format.color.none": {
+    "message": "Yok"
+  },
+  "composer.format.highlight": {
+    "message": "Vurgu"
+  },
+  "composer.format.italic": {
+    "message": "İtalik"
+  },
+  "composer.format.link": {
+    "message": "Bağlantı"
+  },
+  "composer.format.link.address": {
+    "message": "Bağlantı adresi"
+  },
+  "composer.format.link.apply": {
+    "message": "Uygula"
+  },
+  "composer.format.link.remove": {
+    "message": "Bağlantıyı kaldır"
+  },
+  "composer.format.numbers": {
+    "message": "Numaralı liste"
+  },
+  "composer.format.picture": {
+    "message": "Resim ekle"
+  },
+  "composer.format.font": {
+    "message": "Yazı tipi"
+  },
+  "composer.format.font.reader": {
+    "message": "Varsayılan yazı tipi"
+  },
+  "composer.format.size": {
+    "message": "Yazı tipi boyutu"
+  },
+  "composer.format.size.reader": {
+    "message": "Varsayılan"
+  },
+  "composer.format.pasted": {
+    "message": "Yapıştırılan resim"
+  },
+  "composer.format.picture.not_image": {
+    "message": "{name} bir resim değil; bunun yerine ek olarak ekleyin."
+  },
+  "composer.format.strike": {
+    "message": "Üstü çizili"
+  },
+  "composer.format.underline": {
+    "message": "Altı çizili"
+  },
+  "composer.later": {
+    "message": "Sonra gönder"
+  },
+  "composer.later.pick": {
+    "message": "Tarih ve saat seç…"
+  },
+  "composer.later.title": {
+    "message": "Gönderim zamanı"
+  },
+  "composer.main_closed": {
+    "message": "Ana pencere kapalı olduğundan ileti gönderilemiyor."
+  },
+  "composer.message_not_sent": {
+    "message": "Bir ileti gönderilmedi: {reason}"
+  },
+  "composer.new": {
+    "message": "Yeni ileti"
+  },
+  "composer.no_recipient": {
+    "message": "En az bir alıcı ekleyin."
+  },
+  "composer.no_sender": {
+    "message": "Buradaki hiçbir hesap posta göndermiyor. Hesaplar'da birinde Posta'yı açın."
+  },
+  "composer.not_sent": {
+    "message": "Gönderilmedi: {reason}"
+  },
+  "composer.open_failed": {
+    "message": "Yeni ileti penceresi açılamadı: {reason}"
+  },
+  "composer.receipt": {
+    "message": "Okundu bilgisi"
+  },
+  "composer.receipt.tooltip": {
+    "message": "Okunduğunda bilgi verilmesini iste; birçok uygulama bunu yok sayar"
+  },
+  "composer.send": {
+    "message": "Gönder"
+  },
+  "composer.sending": {
+    "message": "Gönderiliyor…"
+  },
+  "composer.suggestion.group": {
+    "message": "grup · {count, plural, one {# kişi} other {# kişi}}"
+  },
+  "composer.templates": {
+    "message": "Şablonlar"
+  },
+  "composer.templates.save": {
+    "message": "Şablon olarak kaydet"
+  },
+  "composer.templates.saved": {
+    "message": "“{name}” şablonu olarak kaydedildi."
+  },
+  "contacts.all": {
+    "message": "Kişiler"
+  },
+  "contacts.bad_address": {
+    "message": "“{address}” bir adres değil."
+  },
+  "contacts.book.default": {
+    "message": "Kişilerim"
+  },
+  "contacts.cancel": {
+    "message": "İptal"
+  },
+  "contacts.card.birthday": {
+    "message": "Doğum günü"
+  },
+  "contacts.card.email": {
+    "message": "E-POSTA"
+  },
+  "contacts.card.people": {
+    "message": "KİŞİLER"
+  },
+  "contacts.card.phone": {
+    "message": "TELEFON"
+  },
+  "contacts.delete": {
+    "message": "Sil"
+  },
+  "contacts.delete.button": {
+    "message": "Sil"
+  },
+  "contacts.delete.text": {
+    "message": "Kişi, hesabın adres defterinden silinir."
+  },
+  "contacts.delete.title": {
+    "message": "{name} silinsin mi?"
+  },
+  "contacts.directory": {
+    "message": "Dizin"
+  },
+  "contacts.edit": {
+    "message": "Düzenle"
+  },
+  "contacts.edit.title": {
+    "message": "Kişiyi düzenle"
+  },
+  "contacts.exchange.too_many": {
+    "message": "Exchange bir kişi için üç adres ve üç telefon numarası tutar."
+  },
+  "contacts.export.file": {
+    "message": "kişiler"
+  },
+  "contacts.field.email": {
+    "message": "E-posta"
+  },
+  "contacts.field.name": {
+    "message": "Ad"
+  },
+  "contacts.field.one_per_line": {
+    "message": "her satıra bir tane"
+  },
+  "contacts.field.organization": {
+    "message": "Kuruluş"
+  },
+  "contacts.field.phone": {
+    "message": "Telefon"
+  },
+  "contacts.field.photo": {
+    "message": "Resim"
+  },
+  "contacts.group.edit.title": {
+    "message": "Grubu düzenle"
+  },
+  "contacts.group.empty": {
+    "message": "Gruba en az bir kişi ekleyin."
+  },
+  "contacts.group.members": {
+    "message": "Kişiler"
+  },
+  "contacts.group.members_hint": {
+    "message": "Her satıra bir tane: Ad <adres>"
+  },
+  "contacts.group.new.title": {
+    "message": "Yeni grup"
+  },
+  "contacts.group.no_card": {
+    "message": "Apple bir grupta yalnızca kişi kartı olanları tutar; önce şunlar için kart ekleyin: {addresses}"
+  },
+  "contacts.group.people": {
+    "message": "{count, plural, one {# kişi} other {# kişi}}"
+  },
+  "contacts.group.unsupported": {
+    "message": "Bu hesapta grup oluşturulamaz veya değiştirilemez."
+  },
+  "contacts.import.button": {
+    "message": "İçeri aktar"
+  },
+  "contacts.loading": {
+    "message": "Yükleniyor…"
+  },
+  "contacts.missing_name": {
+    "message": "Bir ad veya adres yazın."
+  },
+  "contacts.new.title": {
+    "message": "Yeni kişi"
+  },
+  "contacts.none": {
+    "message": "Kişi yok"
+  },
+  "contacts.none_match": {
+    "message": "Eşleşen kişi yok"
+  },
+  "contacts.photo.choose": {
+    "message": "Resim seç…"
+  },
+  "contacts.photo.not_picture": {
+    "message": "Bu dosya, uygulamanın okuyabileceği bir resim değil."
+  },
+  "contacts.photo.remove": {
+    "message": "Kaldır"
+  },
+  "contacts.save": {
+    "message": "Kaydet"
+  },
+  "contacts.select": {
+    "message": "Bir kişi seçin"
+  },
+  "contacts.window_closed": {
+    "message": "Ana pencere kapalı."
+  },
+  "contacts.write_to_all": {
+    "message": "Tümüne yaz"
+  },
+  "dates.full": {
+    "message": "%-d %B %Y %A"
+  },
+  "dates.month_year": {
+    "message": "%B %Y"
+  },
+  "dates.range": {
+    "message": "{first} – {last}"
+  },
+  "dates.range.date": {
+    "message": "%-d %B %Y"
+  },
+  "dates.range.day_year": {
+    "message": "%-d %Y"
+  },
+  "dates.range.month_day": {
+    "message": "%-d %B"
+  },
+  "dates.range.month_day_year": {
+    "message": "%-d %B %Y"
+  },
+  "dates.weekday_time": {
+    "message": "%a %H:%M"
+  },
+  "event.add_meeting_link": {
+    "message": "Toplantı bağlantısı ekle"
+  },
+  "event.availability.asking": {
+    "message": "Soruluyor…"
+  },
+  "event.availability.day_after": {
+    "message": "Sonraki gün"
+  },
+  "event.availability.day_before": {
+    "message": "Önceki gün"
+  },
+  "event.availability.free_at": {
+    "message": "Herkes şu saatlerde serbest:"
+  },
+  "event.availability.no_free_time": {
+    "message": "7:00 ile 21:00 arasında herkesin serbest olduğu bir zaman yok."
+  },
+  "event.availability.unknown": {
+    "message": "bilinmiyor"
+  },
+  "event.calendars_loading": {
+    "message": "Takvimler hâlâ yükleniyor."
+  },
+  "event.cancel": {
+    "message": "İptal"
+  },
+  "event.check_availability": {
+    "message": "Uygunluğu denetle"
+  },
+  "event.delete.button": {
+    "message": "Sil"
+  },
+  "event.delete.text": {
+    "message": "Sunucudaki takvimden silinir."
+  },
+  "event.delete.title": {
+    "message": "{title} silinsin mi?"
+  },
+  "event.delete.title_untitled": {
+    "message": "Bu etkinlik silinsin mi?"
+  },
+  "event.dialog.edit": {
+    "message": "Etkinliği düzenle"
+  },
+  "event.dialog.edit_all": {
+    "message": "Tüm etkinlikleri düzenle"
+  },
+  "event.dialog.edit_one": {
+    "message": "Bu etkinliği düzenle"
+  },
+  "event.dialog.new": {
+    "message": "Yeni etkinlik"
+  },
+  "event.end_before_start": {
+    "message": "Bitiş başlangıçtan önce."
+  },
+  "event.field.all_day": {
+    "message": "Tüm gün"
+  },
+  "event.field.calendar": {
+    "message": "Takvim"
+  },
+  "event.field.end": {
+    "message": "Bitiş"
+  },
+  "event.field.every": {
+    "message": "Her"
+  },
+  "event.field.invite": {
+    "message": "Davet et"
+  },
+  "event.field.notes": {
+    "message": "Notlar"
+  },
+  "event.field.place": {
+    "message": "Konum"
+  },
+  "event.field.private": {
+    "message": "Özel"
+  },
+  "event.field.reminder": {
+    "message": "Anımsatıcı"
+  },
+  "event.field.repeat": {
+    "message": "Yinele"
+  },
+  "event.field.show_as": {
+    "message": "Farklı göster"
+  },
+  "event.field.start": {
+    "message": "Başlangıç"
+  },
+  "event.field.title": {
+    "message": "Başlık"
+  },
+  "event.field.until": {
+    "message": "Şuna kadar"
+  },
+  "event.field.zone": {
+    "message": "Saat dilimi"
+  },
+  "event.invite.bad_addresses": {
+    "message": "Davet edilecek adreslerden bazıları hatalı."
+  },
+  "event.invite.none_yet": {
+    "message": "Önce kimi davet edeceğinizi yazın."
+  },
+  "event.invite.placeholder": {
+    "message": "Varsa davet edilecek adresler"
+  },
+  "event.main_window_closed": {
+    "message": "Ana pencere kapalı."
+  },
+  "event.no_days": {
+    "message": "Günleri seçin."
+  },
+  "event.no_title": {
+    "message": "(Başlık yok)"
+  },
+  "event.no_writable_calendar": {
+    "message": "Bu hesapta etkinlik eklenebilecek takvim yok."
+  },
+  "event.reminder.at_start": {
+    "message": "Başlangıçta"
+  },
+  "event.reminder.days": {
+    "message": "{count, plural, one {# gün önce} other {# gün önce}}"
+  },
+  "event.reminder.hours": {
+    "message": "{count, plural, one {# saat önce} other {# saat önce}}"
+  },
+  "event.reminder.minutes": {
+    "message": "{count, plural, one {# dakika önce} other {# dakika önce}}"
+  },
+  "event.reminder.none": {
+    "message": "Yok"
+  },
+  "event.reminder.weeks": {
+    "message": "{count, plural, one {# hafta önce} other {# hafta önce}}"
+  },
+  "event.repeat.as_it_is": {
+    "message": "Olduğu gibi"
+  },
+  "event.repeat.bad_every": {
+    "message": "Yineleme aralığı 1 ile 99 arasında olmalı."
+  },
+  "event.repeat.daily": {
+    "message": "Her gün"
+  },
+  "event.repeat.every_n": {
+    "message": "Her {count} {unit}"
+  },
+  "event.repeat.monthly": {
+    "message": "Her ay"
+  },
+  "event.repeat.never": {
+    "message": "Hiçbir zaman"
+  },
+  "event.repeat.no_end": {
+    "message": "Bitiş yok"
+  },
+  "event.repeat.repeats": {
+    "message": "Yinelenir"
+  },
+  "event.repeat.unit.days": {
+    "message": "günde bir"
+  },
+  "event.repeat.unit.months": {
+    "message": "ayda bir"
+  },
+  "event.repeat.unit.weeks": {
+    "message": "haftada bir"
+  },
+  "event.repeat.unit.years": {
+    "message": "yılda bir"
+  },
+  "event.repeat.until": {
+    "message": "bitiş: {day}"
+  },
+  "event.repeat.until_before_start": {
+    "message": "Yineleme, etkinlik başlamadan bitiyor."
+  },
+  "event.repeat.weekdays": {
+    "message": "Her iş günü"
+  },
+  "event.repeat.weekly": {
+    "message": "Her hafta"
+  },
+  "event.repeat.yearly": {
+    "message": "Her yıl"
+  },
+  "event.save": {
+    "message": "Kaydet"
+  },
+  "event.series.all": {
+    "message": "Tüm etkinlikler"
+  },
+  "event.series.cancel": {
+    "message": "İptal"
+  },
+  "event.series.delete.text": {
+    "message": "Yalnızca bu etkinlik mi, yoksa serideki tüm etkinlikler mi silinsin?"
+  },
+  "event.series.delete.title": {
+    "message": "Yinelenen etkinliği sil"
+  },
+  "event.series.edit.text": {
+    "message": "Yalnızca bu etkinlik mi, yoksa serideki tüm etkinlikler mi değiştirilsin?"
+  },
+  "event.series.edit.title": {
+    "message": "Yinelenen etkinliği düzenle"
+  },
+  "event.series.move.text": {
+    "message": "Yalnızca bu etkinlik mi, yoksa serideki tüm etkinlikler mi taşınsın?"
+  },
+  "event.series.move.title": {
+    "message": "Yinelenen etkinliği taşı"
+  },
+  "event.series.this": {
+    "message": "Bu etkinlik"
+  },
+  "event.show_as.away": {
+    "message": "Dışarıda"
+  },
+  "event.show_as.busy": {
+    "message": "Meşgul"
+  },
+  "event.show_as.free": {
+    "message": "Serbest"
+  },
+  "event.show_as.tentative": {
+    "message": "Belirsiz"
+  },
+  "folder.cancel": {
+    "message": "İptal"
+  },
+  "folder.connecting": {
+    "message": "Bağlanıyor…"
+  },
+  "folder.delete.button": {
+    "message": "Sil"
+  },
+  "folder.delete.label.text": {
+    "message": "Postaları Tüm Postalar'da kalır."
+  },
+  "folder.delete.label.title": {
+    "message": "{label} etiketi silinsin mi?"
+  },
+  "folder.delete.text": {
+    "message": "Klasör, içindeki klasörler ve tüm postaları sunucudan silinir."
+  },
+  "folder.delete.title": {
+    "message": "{folder} kalıcı olarak silinsin mi?"
+  },
+  "folder.delete.to_trash.text": {
+    "message": "Klasör ve içindeki postalar {trash} klasörüne gider; oradan geri alınabilir."
+  },
+  "folder.delete.to_trash.title": {
+    "message": "{folder}, {trash} klasörüne taşınsın mı?"
+  },
+  "folder.empty.button": {
+    "message": "Boşalt"
+  },
+  "folder.empty.text": {
+    "message": "İçindeki tüm postalar kalıcı olarak silinir."
+  },
+  "folder.empty.title": {
+    "message": "{folder} boşaltılsın mı?"
+  },
+  "folder.failed.create": {
+    "message": "Klasör oluşturulmadı: {reason}"
+  },
+  "folder.failed.delete": {
+    "message": "Klasör silinmedi: {reason}"
+  },
+  "folder.failed.empty": {
+    "message": "Klasör boşaltılmadı: {reason}"
+  },
+  "folder.failed.move": {
+    "message": "Klasör taşınmadı: {reason}"
+  },
+  "folder.failed.rename": {
+    "message": "Klasör yeniden adlandırılmadı: {reason}"
+  },
+  "folder.heading": {
+    "message": "KLASÖRLER"
+  },
+  "folder.import.button": {
+    "message": "İçeri aktar"
+  },
+  "folder.import.done": {
+    "message": "{count, plural, one {# ileti içeri aktarıldı.} other {# ileti içeri aktarıldı.}}"
+  },
+  "folder.import.failed": {
+    "message": "Postalar içeri aktarılmadı: {reason}"
+  },
+  "folder.loading": {
+    "message": "Yükleniyor…"
+  },
+  "folder.menu.delete": {
+    "message": "Klasörü sil"
+  },
+  "folder.menu.empty": {
+    "message": "Klasörü boşalt"
+  },
+  "folder.menu.import": {
+    "message": "Posta içeri aktar…"
+  },
+  "folder.menu.new": {
+    "message": "Yeni klasör…"
+  },
+  "folder.menu.rename": {
+    "message": "Yeniden adlandır…"
+  },
+  "folder.name.missing": {
+    "message": "Bir ad verin."
+  },
+  "folder.name.placeholder": {
+    "message": "Ad"
+  },
+  "folder.new.tip": {
+    "message": "Yeni klasör"
+  },
+  "folder.new.title": {
+    "message": "Yeni klasör"
+  },
+  "folder.rename.title": {
+    "message": "Klasörü yeniden adlandır"
+  },
+  "folder.retry": {
+    "message": "Yeniden dene"
+  },
+  "folder.role.all": {
+    "message": "Tüm Postalar"
+  },
+  "folder.role.archive": {
+    "message": "Arşiv"
+  },
+  "folder.role.drafts": {
+    "message": "Taslaklar"
+  },
+  "folder.role.flagged": {
+    "message": "Bayraklı"
+  },
+  "folder.role.important": {
+    "message": "Önemli"
+  },
+  "folder.role.inbox": {
+    "message": "Gelen Kutusu"
+  },
+  "folder.role.junk": {
+    "message": "Gereksiz E-posta"
+  },
+  "folder.role.sent": {
+    "message": "Gönderilmiş Öğeler"
+  },
+  "folder.role.trash": {
+    "message": "Silinmiş Öğeler"
+  },
+  "folder.save": {
+    "message": "Kaydet"
+  },
+  "folder.sign_in.browser": {
+    "message": "Sirona Mail, {provider} sayfasını tarayıcınızda açar. Orada oturum açın ve posta, takvim ve kişilere erişime izin verin."
+  },
+  "folder.sign_in.button": {
+    "message": "Oturum aç"
+  },
+  "folder.sign_in.open_again": {
+    "message": "{provider} sayfasını yeniden aç"
+  },
+  "folder.sign_in.password": {
+    "message": "Hesabın parolasını girin. iCloud gibi bazı sağlayıcılar, hesabın güvenlik ayarlarından uygulamaya özel parola gerektirir."
+  },
+  "folder.sign_in.title": {
+    "message": "{address} için oturum açın"
+  },
+  "folder.sign_in.waiting": {
+    "message": "Tarayıcınızdaki {provider} sayfasında oturum açmayı tamamlayın."
+  },
+  "folder.sign_in.with": {
+    "message": "{provider} ile oturum aç"
+  },
+  "invitation.accept": {
+    "message": "Kabul et"
+  },
+  "invitation.answer_failed": {
+    "message": "Davet yanıtlanmadı: {reason}"
+  },
+  "invitation.answering": {
+    "message": "Yanıtlanıyor…"
+  },
+  "invitation.cancelled": {
+    "message": "Bu etkinlik iptal edildi."
+  },
+  "invitation.decline": {
+    "message": "Reddet"
+  },
+  "invitation.mail.cancel.subject": {
+    "message": "İptal edildi: {title}"
+  },
+  "invitation.mail.cancel.text": {
+    "message": "{who}, {title} etkinliğini iptal etti: {when}."
+  },
+  "invitation.mail.subject": {
+    "message": "Davet: {title}"
+  },
+  "invitation.mail.text": {
+    "message": "{who} sizi davet ediyor: {title}, {when}."
+  },
+  "invitation.mail.update.subject": {
+    "message": "Güncellendi: {title}"
+  },
+  "invitation.mail.update.text": {
+    "message": "{who}, {title} etkinliğini değiştirdi. Yeni zamanı: {when}."
+  },
+  "invitation.organizer": {
+    "message": "Düzenleyen: {who}"
+  },
+  "invitation.remove": {
+    "message": "Takvimden kaldır"
+  },
+  "invitation.removed": {
+    "message": "Takviminizden kaldırıldı."
+  },
+  "invitation.reply.subject": {
+    "message": "{answer, select, accepted {Kabul edildi} tentative {Belki} other {Reddedildi}}: {title}"
+  },
+  "invitation.reply.text": {
+    "message": "{answer, select, accepted {{who} daveti kabul etti.} tentative {{who} daveti belki olarak yanıtladı.} other {{who} daveti reddetti.}}"
+  },
+  "invitation.sent": {
+    "message": "Davetler yola çıktı."
+  },
+  "invitation.tentative": {
+    "message": "Belki"
+  },
+  "invitation.they_answered": {
+    "message": "{answer, select, accepted {{who} kabul etti.} tentative {{who} belki dedi.} declined {{who} reddetti.} other {{who} yanıtladı.}}"
+  },
+  "invitation.you_answered": {
+    "message": "{answer, select, accepted {Kabul ettiniz.} tentative {Belki dediniz.} declined {Reddettiniz.} other {Yanıtladınız.}}"
+  },
+  "keys.accounts": {
+    "message": "O sıradaki hesaba geç"
+  },
+  "keys.archive": {
+    "message": "Seçili postayı arşivle"
+  },
+  "keys.close_tab": {
+    "message": "Posta sekmesini kapat"
+  },
+  "keys.delete": {
+    "message": "Seçili postayı sil"
+  },
+  "keys.forward": {
+    "message": "İlet"
+  },
+  "keys.move": {
+    "message": "Posta listesinde gez"
+  },
+  "keys.new_mail": {
+    "message": "Yeni e-posta"
+  },
+  "keys.reply": {
+    "message": "Yanıtla"
+  },
+  "keys.reply_all": {
+    "message": "Tümünü yanıtla"
+  },
+  "keys.search": {
+    "message": "Ara"
+  },
+  "keys.select_all": {
+    "message": "Listedeki tüm postaları seç"
+  },
+  "keys.select_more": {
+    "message": "Daha fazla posta seç"
+  },
+  "keys.send": {
+    "message": "Gönder (yazma penceresinde)"
+  },
+  "keys.settings": {
+    "message": "Ayarlar"
+  },
+  "keys.spans": {
+    "message": "Gün, çalışma haftası, hafta, ay, yıl, ajanda"
+  },
+  "keys.step": {
+    "message": "Takvimde geri ve ileri"
+  },
+  "keys.switcher": {
+    "message": "Hesapları listele; oklar ve Enter seçer, Esc kapatır"
+  },
+  "keys.tabs": {
+    "message": "Sonraki posta sekmesi (Shift: önceki)"
+  },
+  "keys.title": {
+    "message": "Klavye kısayolları"
+  },
+  "keys.today": {
+    "message": "Takvimde bugüne git"
+  },
+  "keys.views": {
+    "message": "Posta, takvim, kişiler"
+  },
+  "mail.categories.bad_name": {
+    "message": "“{name}” burada kategori olarak tutulamaz."
+  },
+  "mail.categories.unsupported": {
+    "message": "Bu hesap kategori tutmaz."
+  },
+  "mail.code.copied": {
+    "message": "{code} kopyalandı."
+  },
+  "mail.code.copy": {
+    "message": "Kodu kopyala"
+  },
+  "mail.delete_for_good.button": {
+    "message": "Sil"
+  },
+  "mail.delete_for_good.text": {
+    "message": "Geri getirilemezler."
+  },
+  "mail.delete_for_good.title": {
+    "message": "{count, plural, =1 {Bu ileti kalıcı olarak silinsin mi?} other {# ileti kalıcı olarak silinsin mi?}}"
+  },
+  "mail.done.archived": {
+    "message": "Arşivlendi."
+  },
+  "mail.done.deleted": {
+    "message": "Silindi."
+  },
+  "mail.done.labelled": {
+    "message": "{label} etiketi eklendi."
+  },
+  "mail.done.moved": {
+    "message": "{folder} klasörüne taşındı."
+  },
+  "mail.done.to_junk": {
+    "message": "Gereksiz klasörüne taşındı."
+  },
+  "mail.done.to_trash": {
+    "message": "Çöp kutusuna taşındı."
+  },
+  "mail.done.unlabelled": {
+    "message": "{label} etiketi kaldırıldı."
+  },
+  "mail.filter": {
+    "message": "Filtrele"
+  },
+  "mail.filter.all": {
+    "message": "Tümü"
+  },
+  "mail.filter.attachments": {
+    "message": "Dosyalı"
+  },
+  "mail.filter.flagged": {
+    "message": "Bayraklı"
+  },
+  "mail.filter.to_me": {
+    "message": "Bana"
+  },
+  "mail.filter.unread": {
+    "message": "Okunmamış"
+  },
+  "mail.folder.unknown": {
+    "message": "klasör"
+  },
+  "mail.group.last_week": {
+    "message": "Geçen hafta"
+  },
+  "mail.group.today": {
+    "message": "Bugün"
+  },
+  "mail.group.yesterday": {
+    "message": "Dün"
+  },
+  "mail.labels_gmail_only": {
+    "message": "etiketler yalnızca Gmail'de var"
+  },
+  "mail.list.conversations": {
+    "message": "Konuşma olarak göster"
+  },
+  "mail.list.empty": {
+    "message": "{folder} klasörü boş"
+  },
+  "mail.list.empty.attachments": {
+    "message": "{folder} klasöründe dosyalı posta yok"
+  },
+  "mail.list.empty.flagged": {
+    "message": "{folder} klasöründe bayraklı posta yok"
+  },
+  "mail.list.empty.to_me": {
+    "message": "{folder} klasöründe size gelen yok"
+  },
+  "mail.list.empty.unread": {
+    "message": "{folder} klasöründe okunmamış yok"
+  },
+  "mail.list.loading": {
+    "message": "Yükleniyor…"
+  },
+  "mail.list.no_results": {
+    "message": "Sonuç yok"
+  },
+  "mail.list.no_results_in": {
+    "message": "{folder} klasöründe sonuç yok"
+  },
+  "mail.list.searching": {
+    "message": "Aranıyor…"
+  },
+  "mail.menu.archive": {
+    "message": "Arşivle"
+  },
+  "mail.menu.block_sender": {
+    "message": "Göndereni engelle"
+  },
+  "mail.menu.categories": {
+    "message": "Kategoriler"
+  },
+  "mail.menu.create_rule": {
+    "message": "Kural oluştur…"
+  },
+  "mail.menu.delete": {
+    "message": "Sil"
+  },
+  "mail.menu.flag": {
+    "message": "Bayrak ekle"
+  },
+  "mail.menu.open_tab": {
+    "message": "Yeni sekmede aç"
+  },
+  "mail.menu.open_window": {
+    "message": "Yeni pencerede aç"
+  },
+  "mail.menu.print": {
+    "message": "Yazdır…"
+  },
+  "mail.menu.save_eml": {
+    "message": ".eml olarak kaydet…"
+  },
+  "mail.menu.unflag": {
+    "message": "Bayrağı kaldır"
+  },
+  "mail.menu.view_source": {
+    "message": "Kaynağı görüntüle"
+  },
+  "mail.missing.all_mail": {
+    "message": "Bu hesapta Tüm Postalar klasörü yok."
+  },
+  "mail.missing.archive": {
+    "message": "Bu hesapta Arşiv klasörü yok."
+  },
+  "mail.missing.inbox": {
+    "message": "Bu hesapta Gelen Kutusu yok."
+  },
+  "mail.missing.junk": {
+    "message": "Bu hesapta Gereksiz klasörü yok."
+  },
+  "mail.missing.trash": {
+    "message": "Bu hesapta Çöp Kutusu klasörü yok."
+  },
+  "mail.move_failed": {
+    "message": "Taşınmadı: {reason}"
+  },
+  "mail.new.count": {
+    "message": "{count, plural, one {# yeni ileti} other {# yeni ileti}}"
+  },
+  "mail.no_subject": {
+    "message": "(Konu yok)"
+  },
+  "mail.search.in_all_accounts": {
+    "message": "Tüm hesaplarda “{query}”"
+  },
+  "mail.search.in_all_folders": {
+    "message": "Tüm klasörlerde “{query}”"
+  },
+  "mail.search.in_folder": {
+    "message": "{folder} klasöründe “{query}”"
+  },
+  "mail.search.scope.account": {
+    "message": "Tüm klasörler"
+  },
+  "mail.search.scope.all": {
+    "message": "Tüm hesaplar"
+  },
+  "mail.search.scope.folder": {
+    "message": "Bu klasör"
+  },
+  "mail.sort": {
+    "message": "Sırala"
+  },
+  "mail.sort.a_first": {
+    "message": "A üstte"
+  },
+  "mail.sort.date": {
+    "message": "Tarih"
+  },
+  "mail.sort.from": {
+    "message": "Gönderen"
+  },
+  "mail.sort.newest_first": {
+    "message": "En yeni üstte"
+  },
+  "mail.sort.oldest_first": {
+    "message": "En eski üstte"
+  },
+  "mail.sort.subject": {
+    "message": "Konu"
+  },
+  "mail.sort.z_first": {
+    "message": "Z üstte"
+  },
+  "mail.tab.drop_here": {
+    "message": "Yeni sekmede açmak için buraya bırakın"
+  },
+  "mail.tab.messages": {
+    "message": "{count, plural, one {# ileti} other {# ileti}}"
+  },
+  "mail.tab.no_message": {
+    "message": "İleti yok"
+  },
+  "mail.undo": {
+    "message": "Geri al"
+  },
+  "menu.edit": {
+    "message": "Düzenle"
+  },
+  "menu.file": {
+    "message": "Dosya"
+  },
+  "menu.folder": {
+    "message": "Klasör"
+  },
+  "menu.go": {
+    "message": "Git"
+  },
+  "menu.help": {
+    "message": "Yardım"
+  },
+  "menu.hide_app": {
+    "message": "Sirona Mail'i gizle"
+  },
+  "menu.hide_others": {
+    "message": "Diğerlerini gizle"
+  },
+  "menu.message": {
+    "message": "İleti"
+  },
+  "menu.minimize": {
+    "message": "Küçült"
+  },
+  "menu.services": {
+    "message": "Servisler"
+  },
+  "menu.show_all": {
+    "message": "Tümünü göster"
+  },
+  "menu.tools": {
+    "message": "Araçlar"
+  },
+  "menu.view": {
+    "message": "Görüntüle"
+  },
+  "menu.zoom": {
+    "message": "Büyüt"
+  },
+  "notes.change_failed": {
+    "message": "Not kaydedilemedi: {reason}"
+  },
+  "notes.delete": {
+    "message": "Notu sil"
+  },
+  "notes.empty": {
+    "message": "Henüz not yok."
+  },
+  "notes.loading": {
+    "message": "Notlar yükleniyor…"
+  },
+  "notes.no_results": {
+    "message": "Eşleşen not yok."
+  },
+  "notes.none_open": {
+    "message": "Bir not seçin veya yeni bir tane yazın."
+  },
+  "notify.calendar.not_changed": {
+    "message": "Takvim değiştirilmedi: {reason}"
+  },
+  "notify.calendar_file.failed": {
+    "message": "Takvim dosyası işlenemedi: {reason}"
+  },
+  "notify.contact.not_changed": {
+    "message": "Kişi değiştirilmedi: {reason}"
+  },
+  "notify.contacts_file.failed": {
+    "message": "Kişi dosyası işlenemedi: {reason}"
+  },
+  "notify.labels.not_changed": {
+    "message": "Etiketler değiştirilmedi: {reason}"
+  },
+  "notify.reminder.no_title": {
+    "message": "(Başlık yok)"
+  },
+  "notify.reminder.snooze": {
+    "message": "{minutes} dk ertele"
+  },
+  "notify.rule.not_saved": {
+    "message": "Kural kaydedilmedi: {reason}"
+  },
+  "outbox.account_gone": {
+    "message": "Gönderecek {account} hesabı artık yok; ileti yeniden açıldı."
+  },
+  "outbox.failed": {
+    "message": "“{subject}” gönderilmedi: {reason}. İleti yeniden açıldı."
+  },
+  "outbox.later": {
+    "message": "Uygulama çalışıyorsa {when} zamanında gönderilecek. Durdurmak için taslağını açın."
+  },
+  "outbox.save_failed": {
+    "message": "Giden kutusu kaydedilmedi: {reason}"
+  },
+  "outbox.sending": {
+    "message": "Gönderiliyor…"
+  },
+  "outbox.undo": {
+    "message": "Geri al"
+  },
+  "outbox.unscheduled": {
+    "message": "Daha sonra gönderilmeyecek."
+  },
+  "print.cc": {
+    "message": "Bilgi"
+  },
+  "print.date": {
+    "message": "%-d %B %Y %A %H:%M"
+  },
+  "print.date_label": {
+    "message": "Tarih"
+  },
+  "print.from": {
+    "message": "Kimden"
+  },
+  "print.open_first": {
+    "message": "İletiyi açın, sonra yazdırın."
+  },
+  "print.to": {
+    "message": "Kime"
+  },
+  "print.write_failed": {
+    "message": "Yazdırılacak sayfa yazılamadı: {reason}"
+  },
+  "profile.backup.done": {
+    "message": "Profil şuraya yedeklendi: {path}"
+  },
+  "profile.backup.failed": {
+    "message": "Yedekleme başarısız oldu: {reason}"
+  },
+  "profile.backup.here": {
+    "message": "Buraya yedekle"
+  },
+  "profile.backup.picker_failed": {
+    "message": "Klasör seçici açılamadı: {reason}"
+  },
+  "profile.cancel": {
+    "message": "İptal"
+  },
+  "profile.change.button": {
+    "message": "Parolayı değiştir"
+  },
+  "profile.change.done": {
+    "message": "Ana parola değiştirildi."
+  },
+  "profile.change.title": {
+    "message": "Ana parolayı değiştir"
+  },
+  "profile.field.current": {
+    "message": "Geçerli parola"
+  },
+  "profile.field.master": {
+    "message": "Ana parola"
+  },
+  "profile.field.new": {
+    "message": "Yeni parola"
+  },
+  "profile.field.repeat": {
+    "message": "Yeniden girin"
+  },
+  "profile.forget.button": {
+    "message": "Oturum bilgilerini unut"
+  },
+  "profile.forget.text": {
+    "message": "Hesaplarınız, postalarınız ve ayarlarınız kalır; her hesapta yeniden oturum açarsınız."
+  },
+  "profile.forget.title": {
+    "message": "Kayıtlı oturum bilgileri unutulsun mu?"
+  },
+  "profile.forgot": {
+    "message": "Unuttum"
+  },
+  "profile.problem.differ": {
+    "message": "İki parola farklı."
+  },
+  "profile.problem.not_saved": {
+    "message": "Profil kaydedilemedi."
+  },
+  "profile.problem.too_short": {
+    "message": "En az 8 karakter."
+  },
+  "profile.problem.wrong": {
+    "message": "Bu, ana parola değil."
+  },
+  "profile.remove.about": {
+    "message": "Bu durumda kayıtlı oturum bilgileri yalnızca bu bilgisayarda çalışır."
+  },
+  "profile.remove.button": {
+    "message": "Parolayı kaldır"
+  },
+  "profile.remove.done": {
+    "message": "Ana parola kaldırıldı."
+  },
+  "profile.remove.title": {
+    "message": "Ana parolayı kaldır"
+  },
+  "profile.set.about": {
+    "message": "Kayıtlı oturum bilgilerinizi kilitler. Bu profili yeni bir sistemde geri yükledikten sonra bir kez girer ve kaldığınız yerden devam edersiniz. Unutursanız kurtarılamaz."
+  },
+  "profile.set.button": {
+    "message": "Parola belirle"
+  },
+  "profile.set.done": {
+    "message": "Ana parola belirlendi."
+  },
+  "profile.set.title": {
+    "message": "Ana parola belirle"
+  },
+  "profile.unlock.about": {
+    "message": "Kayıtlı oturum bilgilerini kullanmak için bu profilin ana parolasını girin."
+  },
+  "profile.unlock.button": {
+    "message": "Kilidi aç"
+  },
+  "profile.unlock.done": {
+    "message": "Kayıtlı oturum bilgilerinin kilidi açıldı."
+  },
+  "profile.unlock.title": {
+    "message": "Profilinizin kilidini açın"
+  },
+  "profile.working": {
+    "message": "Çalışıyor…"
+  },
+  "rail.accounts": {
+    "message": "Hesaplar"
+  },
+  "rail.add_account": {
+    "message": "Hesap ekle"
+  },
+  "rail.menu.about": {
+    "message": "Sirona Mail hakkında"
+  },
+  "rail.menu.accounts": {
+    "message": "Hesaplar…"
+  },
+  "rail.menu.add_account": {
+    "message": "Hesap ekle…"
+  },
+  "rail.menu.rules": {
+    "message": "Kurallar…"
+  },
+  "rail.menu.settings": {
+    "message": "Ayarlar…"
+  },
+  "rail.menu.shortcuts": {
+    "message": "Klavye kısayolları"
+  },
+  "rail.narrow": {
+    "message": "Yalnızca simgeler"
+  },
+  "rail.settings": {
+    "message": "Ayarlar"
+  },
+  "rail.switcher_keys": {
+    "message": "{key}1…9 geçiş yapar · {key}0 açar"
+  },
+  "rail.wide": {
+    "message": "Simgelerin yanında adları göster"
+  },
+  "reading.add_contact": {
+    "message": "Kişilere ekle"
+  },
+  "reading.conversation": {
+    "message": "Bu konuşmada ayrıca"
+  },
+  "reading.copy": {
+    "message": "Kopyala"
+  },
+  "reading.date": {
+    "message": "%d.%m.%Y %a %H:%M"
+  },
+  "reading.edit_draft": {
+    "message": "Taslağı düzenle"
+  },
+  "reading.forward": {
+    "message": "İlet"
+  },
+  "reading.link.open": {
+    "message": "Yine de aç"
+  },
+  "reading.link.text": {
+    "message": "Metninde {named} yazıyor, ama {url} adresine gidiyor. Bağlantının nereye gittiğini gizleyen postalar çoğu zaman dolandırıcılıktır."
+  },
+  "reading.link.title": {
+    "message": "Bu bağlantı şunu açıyor: {url}"
+  },
+  "reading.loading": {
+    "message": "Yükleniyor…"
+  },
+  "reading.none": {
+    "message": "Okumak için bir öğe seçin"
+  },
+  "reading.pictures.always": {
+    "message": "Bu gönderenden her zaman"
+  },
+  "reading.pictures.hidden": {
+    "message": "Gizliliğinizi korumak için internetten gelen resimler gizlendi."
+  },
+  "reading.pictures.show": {
+    "message": "Resimleri göster"
+  },
+  "reading.reply": {
+    "message": "Yanıtla"
+  },
+  "reading.reply_all": {
+    "message": "Tümünü yanıtla"
+  },
+  "reading.selected": {
+    "message": "{count, plural, one {# ileti seçildi} other {# ileti seçildi}}"
+  },
+  "reading.to": {
+    "message": "Kime: {address}"
+  },
+  "receipts.asked": {
+    "message": "Gönderen, bunu okuduğunuzda bilgilendirilmek istedi."
+  },
+  "receipts.ignore": {
+    "message": "Yoksay"
+  },
+  "receipts.send": {
+    "message": "Okundu bilgisi gönder"
+  },
+  "respond.quote.date": {
+    "message": "%d.%m.%Y %a %H:%M"
+  },
+  "respond.quote.header": {
+    "message": "{date} tarihinde {from} şunu yazdı:"
+  },
+  "ribbon.accounts": {
+    "message": "Hesaplar"
+  },
+  "ribbon.actions": {
+    "message": "Eylemler"
+  },
+  "ribbon.ai": {
+    "message": "Yapay Zeka"
+  },
+  "ribbon.arrange": {
+    "message": "Düzenleme"
+  },
+  "ribbon.clean_up": {
+    "message": "Temizleme"
+  },
+  "ribbon.delete": {
+    "message": "Sil"
+  },
+  "ribbon.go_to": {
+    "message": "Git"
+  },
+  "ribbon.home": {
+    "message": "Giriş"
+  },
+  "ribbon.import": {
+    "message": "İçeri aktarma"
+  },
+  "ribbon.mail": {
+    "message": "Posta"
+  },
+  "ribbon.move": {
+    "message": "Taşı"
+  },
+  "ribbon.new": {
+    "message": "Yeni"
+  },
+  "ribbon.options": {
+    "message": "Seçenekler"
+  },
+  "ribbon.reading": {
+    "message": "Okuma"
+  },
+  "ribbon.respond": {
+    "message": "Yanıtlama"
+  },
+  "ribbon.send_receive": {
+    "message": "Gönder / Al"
+  },
+  "ribbon.share": {
+    "message": "Paylaşım"
+  },
+  "ribbon.show": {
+    "message": "Göster"
+  },
+  "ribbon.tags": {
+    "message": "Etiketler"
+  },
+  "ribbon.zoom": {
+    "message": "Büyüt"
+  },
+  "rules.account_read_failed": {
+    "message": "Hesabın kuralları okunamadı: {reason}"
+  },
+  "rules.attachment": {
+    "message": "Eki var"
+  },
+  "rules.bad_forward": {
+    "message": "İletmek için bir e-posta adresi gerekir."
+  },
+  "rules.cancel": {
+    "message": "İptal"
+  },
+  "rules.close": {
+    "message": "Kapat"
+  },
+  "rules.delete": {
+    "message": "Sil"
+  },
+  "rules.delete.title": {
+    "message": "Bu kural silinsin mi?"
+  },
+  "rules.dont_move": {
+    "message": "Taşıma"
+  },
+  "rules.edit": {
+    "message": "Kuralı düzenle"
+  },
+  "rules.empty": {
+    "message": "Henüz kural yok."
+  },
+  "rules.field.forward": {
+    "message": "Şuraya ilet"
+  },
+  "rules.field.from": {
+    "message": "Kimden şunu içeriyor"
+  },
+  "rules.field.move_to": {
+    "message": "Şuraya taşı"
+  },
+  "rules.field.name": {
+    "message": "Ad"
+  },
+  "rules.field.subject": {
+    "message": "Konu şunu içeriyor"
+  },
+  "rules.field.to": {
+    "message": "Kime şunu içeriyor"
+  },
+  "rules.flag": {
+    "message": "Bayrak ekle"
+  },
+  "rules.forward.local": {
+    "message": "İletme için kuralların sunucuda tutulması gerekir; bu hesabın kuralları uygulamada çalışır."
+  },
+  "rules.heading.then": {
+    "message": "BUNU YAP"
+  },
+  "rules.heading.when": {
+    "message": "YENİ İLETİ GELDİĞİNDE"
+  },
+  "rules.local": {
+    "message": "Bu sunucu kural tutmadığından Sirona Mail bunları açık olduğu sürece yeni Gelen Kutusu postalarında çalıştırır."
+  },
+  "rules.locked": {
+    "message": "Burada gösterilenden fazlasını yapar; web'den değiştirin."
+  },
+  "rules.main_closed": {
+    "message": "Ana pencere kapalı."
+  },
+  "rules.mark_read": {
+    "message": "Okundu olarak işaretle"
+  },
+  "rules.need_then": {
+    "message": "Ne yapılacağını belirtin: taşıma, okundu olarak işaretleme veya silme."
+  },
+  "rules.need_when": {
+    "message": "Hangi postalar olduğunu belirtin: Kimden, Kime veya Konu'yu doldurun."
+  },
+  "rules.new": {
+    "message": "Yeni kural"
+  },
+  "rules.off": {
+    "message": "Kapalı"
+  },
+  "rules.raise": {
+    "message": "Yukarı taşı: üstündekinden önce denetlenir"
+  },
+  "rules.read_failed": {
+    "message": "Kurallar okunamadı: {reason}"
+  },
+  "rules.reading": {
+    "message": "Kurallar okunuyor…"
+  },
+  "rules.run": {
+    "message": "Gelen Kutusu'nda şimdi çalıştır"
+  },
+  "rules.sample": {
+    "message": "Örnek hesaplarda kural tutulmaz. Önce kendi hesabınızı ekleyin."
+  },
+  "rules.save": {
+    "message": "Kaydet"
+  },
+  "rules.still_reading": {
+    "message": "Bu hesabın kuralları hâlâ okunuyor; birazdan yeniden deneyin."
+  },
+  "rules.summary.attachment": {
+    "message": "eki var"
+  },
+  "rules.summary.delete": {
+    "message": "sil"
+  },
+  "rules.summary.every": {
+    "message": "Her ileti"
+  },
+  "rules.summary.flag": {
+    "message": "bayrak ekle"
+  },
+  "rules.summary.forward": {
+    "message": "{to} adresine ilet"
+  },
+  "rules.summary.from": {
+    "message": "Kimden “{text}” içeriyor"
+  },
+  "rules.summary.mark_read": {
+    "message": "okundu olarak işaretle"
+  },
+  "rules.summary.move_to": {
+    "message": "{folder} klasörüne taşı"
+  },
+  "rules.summary.subject": {
+    "message": "Konu “{text}” içeriyor"
+  },
+  "rules.summary.to": {
+    "message": "Kime “{text}” içeriyor"
+  },
+  "rules.title": {
+    "message": "{account} için kurallar"
+  },
+  "settings.ai.hint": {
+    "message": "Siz açana kadar kapalıdır. Yapay zeka hizmetinizi seçip oradaki hesabınızdan API anahtarını yapıştırın; ardından modelleri listelenir. Metin yalnızca bu hizmete gider. Bu bilgisayarda Ollama veya LM Studio ile hiçbir şey dışarı çıkmaz."
+  },
+  "settings.ai.key": {
+    "message": "API anahtarı"
+  },
+  "settings.ai.key_saved": {
+    "message": "Kaydedildi; değiştirmek için yazın, kaldırmak için temizleyin"
+  },
+  "settings.ai.model": {
+    "message": "Model"
+  },
+  "settings.ai.never": {
+    "message": "Asla gönderilmez: şifreli postalar, oturum açma kodları, parola sıfırlamaları ve Gereksiz klasöründeki postalar. Bir postanın en fazla 12.000 karakteri gider."
+  },
+  "settings.ai.not_allowed": {
+    "message": "Düz http:// yalnızca bu bilgisayardaki bir sunucu için kullanılabilir; https:// kullanın."
+  },
+  "settings.ai.on": {
+    "message": "Yapay zekayı kullan"
+  },
+  "settings.ai.review": {
+    "message": "Yazma penceresindeki yapay zekanın gönderdiklerini göndermeden önce göster"
+  },
+  "settings.ai.review_group": {
+    "message": "Göndermeden önce"
+  },
+  "settings.ai.sent": {
+    "message": "Son 30 günde gönderilenler"
+  },
+  "settings.ai.sent_hint": {
+    "message": "Her istek gittiği haliyle bu bilgisayarda saklanır."
+  },
+  "settings.ai.server": {
+    "message": "Adres"
+  },
+  "settings.ai.server_group": {
+    "message": "Model sunucusu"
+  },
+  "settings.apply": {
+    "message": "Uygula"
+  },
+  "settings.autostart": {
+    "message": "Sistemle birlikte başlat"
+  },
+  "settings.autostart.failed": {
+    "message": "Sistemle başlatma ayarlanamadı: {reason}"
+  },
+  "settings.badge": {
+    "message": "Uygulama simgesi"
+  },
+  "settings.badge.show": {
+    "message": "Görev çubuğu simgesinde okunmamış sayısını göster"
+  },
+  "settings.blocked": {
+    "message": "Engellenen gönderenler"
+  },
+  "settings.blocked.list": {
+    "message": "Engellenen"
+  },
+  "settings.cancel": {
+    "message": "İptal"
+  },
+  "settings.command_bar.ribbon": {
+    "message": "Şerit"
+  },
+  "settings.command_bar.simplified": {
+    "message": "Basitleştirilmiş şerit"
+  },
+  "settings.command_bar.toolbar": {
+    "message": "Araç çubuğu"
+  },
+  "settings.commands": {
+    "message": "Komutlar"
+  },
+  "settings.density": {
+    "message": "Yoğunluk"
+  },
+  "settings.density.compact": {
+    "message": "Sıkışık"
+  },
+  "settings.density.normal": {
+    "message": "Normal"
+  },
+  "settings.density.roomy": {
+    "message": "Ferah"
+  },
+  "settings.directory": {
+    "message": "Şirket dizini (LDAP)"
+  },
+  "settings.directory.address": {
+    "message": "Sunucu"
+  },
+  "settings.directory.base": {
+    "message": "Arama tabanı"
+  },
+  "settings.directory.hint": {
+    "message": "Adres yazarken oradaki kişiler önerilir."
+  },
+  "settings.directory.password": {
+    "message": "Parola"
+  },
+  "settings.directory.user": {
+    "message": "Kullanıcı"
+  },
+  "settings.empty": {
+    "message": "Çöp Kutusu ve Gereksiz"
+  },
+  "settings.empty.after": {
+    "message": "Çöp Kutusu ve Gereksiz'deki postaları şu süreden sonra sil:"
+  },
+  "settings.empty.days": {
+    "message": "gün"
+  },
+  "settings.empty.hint": {
+    "message": "Uygulama çalışırken, postayı orada ilk gördüğü andan itibaren sayılır."
+  },
+  "settings.first_day": {
+    "message": "Haftanın ilk günü"
+  },
+  "settings.first_day.monday": {
+    "message": "Pazartesi"
+  },
+  "settings.first_day.saturday": {
+    "message": "Cumartesi"
+  },
+  "settings.first_day.sunday": {
+    "message": "Pazar"
+  },
+  "settings.forget": {
+    "message": "Unut"
+  },
+  "settings.language": {
+    "message": "Dil"
+  },
+  "settings.language.system": {
+    "message": "Sistemle aynı"
+  },
+  "settings.mark_read": {
+    "message": "Okundu olarak işaretleme"
+  },
+  "settings.mark_read.after": {
+    "message": "Şu süreden sonra okundu işaretle:"
+  },
+  "settings.mark_read.seconds": {
+    "message": "saniye"
+  },
+  "settings.master": {
+    "message": "Ana parola"
+  },
+  "settings.master.change": {
+    "message": "Değiştir…"
+  },
+  "settings.master.forget_here": {
+    "message": "Bu bilgisayarda unut"
+  },
+  "settings.master.forgotten": {
+    "message": "Sonraki başlatmada ana parola istenecek."
+  },
+  "settings.master.locked": {
+    "message": "Kayıtlı oturum bilgileri kilitli. Bu bilgisayarda kullanmak için ana parolayı girin."
+  },
+  "settings.master.none": {
+    "message": "Ana parola olmadan kayıtlı oturum bilgileri yalnızca bu bilgisayarda çalışır. Sistem yeniden kurulduktan sonra her hesapta yeniden oturum açarsınız."
+  },
+  "settings.master.remove": {
+    "message": "Kaldır…"
+  },
+  "settings.master.set": {
+    "message": "Kayıtlı oturum bilgileri ana parolanızla kilitli. Bu profili geri yükledikten sonra devam etmek için bir kez girin."
+  },
+  "settings.master.set_button": {
+    "message": "Ana parola belirle…"
+  },
+  "settings.master.unlock": {
+    "message": "Kilidi aç…"
+  },
+  "settings.menu_bar": {
+    "message": "Menü çubuğunu göster"
+  },
+  "settings.ok": {
+    "message": "Tamam"
+  },
+  "settings.page.ai": {
+    "message": "Yapay Zeka Yardımcısı"
+  },
+  "settings.page.appearance": {
+    "message": "Görünüm"
+  },
+  "settings.page.calendar": {
+    "message": "Takvim"
+  },
+  "settings.page.mail": {
+    "message": "Posta"
+  },
+  "settings.page.profile": {
+    "message": "Profil"
+  },
+  "settings.pictures": {
+    "message": "Resimler"
+  },
+  "settings.pictures.always": {
+    "message": "Resimleri her zaman göster"
+  },
+  "settings.pictures.hint": {
+    "message": "İnternetten gelen resimler, iletiyi açtığınızı gönderene bildirebilir."
+  },
+  "settings.pictures.trusted": {
+    "message": "Her zaman gösterilenler"
+  },
+  "settings.profile.back_up": {
+    "message": "Profili yedekle…"
+  },
+  "settings.profile.folder": {
+    "message": "Profil klasörü"
+  },
+  "settings.profile.move_hint": {
+    "message": "Yeni bir bilgisayara taşınmak için oradaki profil klasörüne bir yedek geri yükleyin."
+  },
+  "settings.templates": {
+    "message": "Şablonlar"
+  },
+  "settings.templates.remove": {
+    "message": "Kaldır"
+  },
+  "settings.text_size": {
+    "message": "Metin boyutu"
+  },
+  "settings.text_size.larger": {
+    "message": "Daha büyük"
+  },
+  "settings.text_size.largest": {
+    "message": "En büyük"
+  },
+  "settings.text_size.normal": {
+    "message": "Normal"
+  },
+  "settings.text_size.smaller": {
+    "message": "Daha küçük"
+  },
+  "settings.theme": {
+    "message": "Tema"
+  },
+  "settings.theme.dark": {
+    "message": "Koyu"
+  },
+  "settings.theme.light": {
+    "message": "Açık"
+  },
+  "settings.theme.system": {
+    "message": "Sistem"
+  },
+  "settings.title": {
+    "message": "Ayarlar"
+  },
+  "settings.tray.show": {
+    "message": "Sistem tepsisinde simge göster"
+  },
+  "settings.undo_send": {
+    "message": "Göndermeyi geri al"
+  },
+  "settings.undo_send.off": {
+    "message": "Kapalı"
+  },
+  "settings.undo_send.seconds": {
+    "message": "{seconds} sn"
+  },
+  "settings.updates": {
+    "message": "Güncelleştirmeler"
+  },
+  "settings.updates.check": {
+    "message": "Yeni sürüm çıktığında bildir"
+  },
+  "settings.work_hours": {
+    "message": "Çalışma saatleri"
+  },
+  "settings.zone": {
+    "message": "İkinci saat dilimi"
+  },
+  "settings.zone.find": {
+    "message": "Şehir ara"
+  },
+  "settings.zone.none": {
+    "message": "Yok"
+  },
+  "share.choose": {
+    "message": "Aktarılacak hesapları seçin."
+  },
+  "share.code_apart": {
+    "message": "Kodu metinden ayrı verin, örneğin söyleyin; metin tek başına hiçbir şey açmaz."
+  },
+  "share.copy": {
+    "message": "Metni kopyala"
+  },
+  "share.how": {
+    "message": "Diğer cihazda: Hesaplar › Başka cihazdan ekle, ardından bu kod."
+  },
+  "share.make": {
+    "message": "Kodu oluştur"
+  },
+  "share.making": {
+    "message": "Oluşturuluyor…"
+  },
+  "share.no_oauth": {
+    "message": "Google ve Microsoft oturumları aktarılmaz: diğer cihaz kendisi oturum açar."
+  },
+  "share.no_qr": {
+    "message": "QR kodu için fazla uzun; metni veya dosyayı iletin."
+  },
+  "share.not_saved": {
+    "message": "Kaydedilmedi: {reason}"
+  },
+  "share.passwords": {
+    "message": "Parolalarıyla birlikte"
+  },
+  "share.receive.about": {
+    "message": "Diğer cihazdan paylaşılan metni yapıştırın veya dosyasını açın."
+  },
+  "share.receive.add": {
+    "message": "Hesapları ekle"
+  },
+  "share.receive.added": {
+    "message": "{count, plural, =0 {Bu hesapların tümü zaten burada.} one {# hesap eklendi.} other {# hesap eklendi.}}"
+  },
+  "share.receive.code": {
+    "message": "Kod"
+  },
+  "share.receive.not_added": {
+    "message": "{address} eklenmedi: {reason}"
+  },
+  "share.receive.open": {
+    "message": "Dosya aç…"
+  },
+  "share.receive.opening": {
+    "message": "Açılıyor…"
+  },
+  "share.receive.title": {
+    "message": "Başka cihazdan ekle"
+  },
+  "share.receive.unreadable": {
+    "message": "Dosya okunamadı: {reason}"
+  },
+  "share.save": {
+    "message": "Dosyaya kaydet…"
+  },
+  "share.saved": {
+    "message": "{path} olarak kaydedildi."
+  },
+  "share.title": {
+    "message": "Hesapları paylaş"
+  },
+  "shared.add": {
+    "message": "Ekle"
+  },
+  "shared.address": {
+    "message": "Adres"
+  },
+  "shared.asking": {
+    "message": "Sunucuya soruluyor…"
+  },
+  "shared.bad_address": {
+    "message": "Tek bir e-posta adresi yazın."
+  },
+  "shared.exists": {
+    "message": "Bu adres burada zaten açık."
+  },
+  "shared.intro.address": {
+    "message": "{owner} hesabının açabileceği bir posta kutusunun adresini yazın, örneğin ekibin paylaşılan posta kutusu. {owner} olarak oturum açılır."
+  },
+  "shared.intro.listed": {
+    "message": "Başkalarının sunucuda bu hesapla paylaştığı posta kutuları. Birini seçin:"
+  },
+  "shared.list_failed": {
+    "message": "Paylaşılan posta kutuları listelenemedi: {reason}"
+  },
+  "shared.name": {
+    "message": "Ad"
+  },
+  "shared.none": {
+    "message": "Sunucu bu hesapla paylaşılan posta kutusu listelemiyor."
+  },
+  "shared.note": {
+    "message": "Buradan gönderdiğiniz posta bu adresten gider; sunucunun bu hesabın onun adına göndermesine izin vermesi gerekir."
+  },
+  "shared.pick_one": {
+    "message": "Listeden bir posta kutusu seçin."
+  },
+  "shared.title": {
+    "message": "Paylaşılan posta kutusu ekle"
+  },
+  "shared.unoffered": {
+    "message": "Bu hesap paylaşılan posta kutusu açamaz: Gmail ve POP3'te yoktur."
+  },
+  "snooze.button": {
+    "message": "Ertele"
+  },
+  "snooze.done": {
+    "message": "{when} zamanına ertelendi."
+  },
+  "snooze.folder_failed": {
+    "message": "{folder} klasörü oluşturulamadı."
+  },
+  "snooze.later_today": {
+    "message": "Bugün daha sonra"
+  },
+  "snooze.next_week": {
+    "message": "Gelecek hafta"
+  },
+  "snooze.pick": {
+    "message": "Tarih ve saat seç…"
+  },
+  "snooze.pick.action": {
+    "message": "Ertele"
+  },
+  "snooze.pick.title": {
+    "message": "Şuna kadar ertele"
+  },
+  "snooze.save_failed": {
+    "message": "Ertelemeler kaydedilmedi: {reason}"
+  },
+  "snooze.this_weekend": {
+    "message": "Bu hafta sonu"
+  },
+  "snooze.tomorrow": {
+    "message": "Yarın"
+  },
+  "snooze.when": {
+    "message": "%-d %b %a, %H:%M"
+  },
+  "tasks.cancel": {
+    "message": "İptal"
+  },
+  "tasks.change_failed": {
+    "message": "Görev değiştirilmedi: {reason}"
+  },
+  "tasks.completed": {
+    "message": "Tamamlanan ({count})"
+  },
+  "tasks.delete": {
+    "message": "Sil"
+  },
+  "tasks.dialog.edit": {
+    "message": "Görevi düzenle"
+  },
+  "tasks.due": {
+    "message": "Son tarih: {due}"
+  },
+  "tasks.edit": {
+    "message": "Düzenle"
+  },
+  "tasks.empty": {
+    "message": "Bu listede görev yok."
+  },
+  "tasks.field.due": {
+    "message": "Son tarih"
+  },
+  "tasks.field.notes": {
+    "message": "Notlar"
+  },
+  "tasks.field.title": {
+    "message": "Başlık"
+  },
+  "tasks.loading": {
+    "message": "Yükleniyor…"
+  },
+  "tasks.no_due": {
+    "message": "Son tarih yok"
+  },
+  "tasks.no_lists": {
+    "message": "Bu hesapta görev listesi yok."
+  },
+  "tasks.no_results": {
+    "message": "Eşleşen görev yok."
+  },
+  "tasks.save": {
+    "message": "Kaydet"
+  },
+  "tasks.title": {
+    "message": "Görevler"
+  },
+  "templates.no_subject": {
+    "message": "(Konu yok)"
+  },
+  "time.at": {
+    "message": "Saat"
+  },
+  "time.cancel": {
+    "message": "İptal"
+  },
+  "time.in_past": {
+    "message": "İleri bir zaman seçin."
+  },
+  "toolbar.archive": {
+    "message": "Arşivle"
+  },
+  "toolbar.back": {
+    "message": "Geri"
+  },
+  "toolbar.delete": {
+    "message": "Sil"
+  },
+  "toolbar.export_contacts": {
+    "message": "Dışarı aktar…"
+  },
+  "toolbar.export_contacts.tip": {
+    "message": "Herkesi bir .vcf dosyasına kaydet"
+  },
+  "toolbar.flag": {
+    "message": "Bayrak ekle"
+  },
+  "toolbar.forward": {
+    "message": "İleri"
+  },
+  "toolbar.forward_mail": {
+    "message": "İlet"
+  },
+  "toolbar.icon_size": {
+    "message": "Simge boyutu"
+  },
+  "toolbar.icon_size.default": {
+    "message": "Varsayılan"
+  },
+  "toolbar.icon_size.huge": {
+    "message": "Çok büyük (48×48)"
+  },
+  "toolbar.icon_size.large": {
+    "message": "Büyük (32×32)"
+  },
+  "toolbar.icon_size.medium": {
+    "message": "Orta (22×22)"
+  },
+  "toolbar.icon_size.small": {
+    "message": "Küçük (16×16)"
+  },
+  "toolbar.import_contacts": {
+    "message": "İçeri aktar…"
+  },
+  "toolbar.import_contacts.tip": {
+    "message": "Bir .vcf dosyasındaki kişileri ekle"
+  },
+  "toolbar.label": {
+    "message": "Etiket"
+  },
+  "toolbar.label.remove": {
+    "message": "“{name}” etiketini kaldır"
+  },
+  "toolbar.light_mail": {
+    "message": "Açık posta"
+  },
+  "toolbar.light_mail.off": {
+    "message": "Postayı koyu modda göster"
+  },
+  "toolbar.light_mail.on": {
+    "message": "Postayı açık modda göster"
+  },
+  "toolbar.move": {
+    "message": "Taşı"
+  },
+  "toolbar.new_contact": {
+    "message": "Yeni kişi"
+  },
+  "toolbar.new_event": {
+    "message": "Yeni etkinlik"
+  },
+  "toolbar.new_group": {
+    "message": "Yeni grup"
+  },
+  "toolbar.new_mail": {
+    "message": "Yeni e-posta"
+  },
+  "toolbar.new_note": {
+    "message": "Yeni not"
+  },
+  "toolbar.new_task": {
+    "message": "Yeni görev"
+  },
+  "toolbar.not_junk": {
+    "message": "Gereksiz değil"
+  },
+  "toolbar.read_unread": {
+    "message": "Okundu / Okunmadı"
+  },
+  "toolbar.reply": {
+    "message": "Yanıtla"
+  },
+  "toolbar.reply_all": {
+    "message": "Tümünü yanıtla"
+  },
+  "toolbar.report_junk": {
+    "message": "Bildir"
+  },
+  "toolbar.side_pane": {
+    "message": "Yan bölmeyi göster veya gizle"
+  },
+  "toolbar.style.icons": {
+    "message": "Yalnızca simgeler"
+  },
+  "toolbar.style.icons_text": {
+    "message": "Simgeler ve metin"
+  },
+  "toolbar.style.text": {
+    "message": "Yalnızca metin"
+  },
+  "toolbar.style.text_under": {
+    "message": "Metin simgelerin altında"
+  },
+  "toolbar.tasks": {
+    "message": "Görevler"
+  },
+  "toolbar.text_position": {
+    "message": "Metin konumu"
+  },
+  "toolbar.today": {
+    "message": "Bugün"
+  },
+  "tray.new_mail": {
+    "message": "Yeni e-posta"
+  },
+  "tray.no_unread": {
+    "message": "Okunmamış posta yok"
+  },
+  "tray.open": {
+    "message": "Sirona Mail'i aç"
+  },
+  "tray.quit": {
+    "message": "Çıkış"
+  },
+  "tray.unread": {
+    "message": "{count} okunmamış"
+  },
+  "unsubscribe.button": {
+    "message": "Abonelikten çık"
+  },
+  "unsubscribe.done": {
+    "message": "Abonelikten çıkıldı. Listenin işlemesi birkaç gün sürebilir."
+  },
+  "unsubscribe.failed": {
+    "message": "Abonelikten çıkılamadı: {reason}"
+  },
+  "unsubscribe.list": {
+    "message": "Bu posta bir posta listesinden geliyor."
+  },
+  "unsubscribe.text": {
+    "message": "Listeye hemen bildirilir; sayfa açılmaz."
+  },
+  "unsubscribe.title": {
+    "message": "{sender} aboneliğinden çıkılsın mı?"
+  },
+  "viewer.status.attachments": {
+    "message": "{count, plural, one {# ek} other {# ek}}"
+  },
+  "viewer.status.fitted": {
+    "message": "Sığdırmak için küçültüldü (%{percent})"
+  },
+  "viewer.status.html": {
+    "message": "HTML"
+  },
+  "viewer.status.pictures_blocked": {
+    "message": "Uzak resimler engellendi"
+  },
+  "viewer.status.pictures_shown": {
+    "message": "Uzak resimler gösteriliyor"
+  },
+  "viewer.status.plain": {
+    "message": "Düz metin"
+  },
+  "viewer.zoom.in": {
+    "message": "Yakınlaştır"
+  },
+  "viewer.zoom.out": {
+    "message": "Uzaklaştır"
+  },
+  "viewer.zoom.reset": {
+    "message": "%100'e dön"
+  },
+  "common.close": {
+    "message": "Kapat"
+  },
+  "common.more": {
+    "message": "Diğer eylemler"
+  },
+  "calendar.month.previous": {
+    "message": "Önceki ay"
+  },
+  "calendar.month.next": {
+    "message": "Sonraki ay"
+  },
+  "settings.ai.key_paste": {
+    "message": "Anahtarı hizmetin web sitesinden yapıştırın"
+  },
+  "settings.ai.model_choose": {
+    "message": "Model seçin"
+  },
+  "settings.ai.model_find": {
+    "message": "Model ara"
+  },
+  "settings.ai.model_hint": {
+    "message": "Modelin adı"
+  },
+  "settings.ai.other": {
+    "message": "Diğer sunucu…"
+  },
+  "settings.ai.service": {
+    "message": "Hizmet"
+  },
+  "settings.ai.models_failed": {
+    "message": "Hizmet model listesi vermedi: {reason}"
+  },
+  "ai.translate.asking": {
+    "message": "{to} diline çevriliyor…"
+  },
+  "ai.translate.done": {
+    "message": "Çevrildi: {from} → {to}"
+  },
+  "ai.translate.into": {
+    "message": "{to} diline çeviri"
+  },
+  "ai.translate.language": {
+    "message": "Çeviri dili"
+  },
+  "ai.translate.original": {
+    "message": "Özgün metni göster"
+  },
+  "ai.translate.check": {
+    "message": "{model} ile çevrildi; hata yapabilir, önemli noktaları kontrol edin."
+  },
+  "ai.translate.nothing": {
+    "message": "Bu postada çevrilecek metin yok."
+  },
+  "mail.group.this_week": {
+    "message": "Bu hafta"
+  },
+  "mail.group.this_month": {
+    "message": "Bu ay"
+  },
+  "mail.group.last_month": {
+    "message": "Geçen ay"
+  },
+  "settings.ai.sent_open": {
+    "message": "{count, plural, =0 {Hiçbir şey gönderilmedi} one {# isteği göster…} other {# isteği göster…}}"
+  },
+  "attachments.download": {
+    "message": "İndir"
+  },
+  "attachments.print": {
+    "message": "Yazdır"
+  },
+  "ribbon.reading_pane.right": {
+    "message": "Sağda göster"
+  },
+  "ribbon.reading_pane.bottom": {
+    "message": "Altta göster"
+  },
+  "ribbon.reading_pane.off": {
+    "message": "Ekranı doldur"
+  },
+  "ribbon.reading_pane.popout": {
+    "message": "Yalnızca ayrı pencere"
+  },
+  "ribbon.density.roomy": {
+    "message": "Ferah"
+  },
+  "ribbon.density.cozy": {
+    "message": "Rahat"
+  },
+  "ribbon.density.compact": {
+    "message": "Sıkışık"
+  },
+  "ribbon.view_settings": {
+    "message": "Görünüm ayarları"
+  },
+  "ribbon.conversations": {
+    "message": "Konuşmalar"
+  },
+  "ribbon.message_preview": {
+    "message": "İleti önizlemesi"
+  },
+  "ribbon.ribbon": {
+    "message": "Şerit"
+  },
+  "ribbon.folder_pane": {
+    "message": "Klasör bölmesi"
+  },
+  "ribbon.reading_pane": {
+    "message": "Okuma bölmesi"
+  },
+  "ribbon.density": {
+    "message": "Yoğunluk"
+  },
+  "ribbon.settings": {
+    "message": "Ayarlar"
+  },
+  "ribbon.messages": {
+    "message": "İletiler"
+  },
+  "ribbon.layout": {
+    "message": "Yerleşim"
+  },
+  "mail.column.from": {
+    "message": "Kimden"
+  },
+  "mail.column.subject": {
+    "message": "Konu"
+  },
+  "mail.column.received": {
+    "message": "Alındı"
+  },
+  "reading.close": {
+    "message": "Kapat"
+  },
+  "reading.previous": {
+    "message": "Önceki posta"
+  },
+  "reading.next": {
+    "message": "Sonraki posta"
+  },
+  "toolbar.block": {
+    "message": "Engelle"
+  },
+  "toolbar.meeting": {
+    "message": "Toplantı"
+  },
+  "toolbar.meeting.tip": {
+    "message": "Toplantıyla yanıtla: bu iletideki herkes davet edilir"
+  },
+  "toolbar.categorize": {
+    "message": "Kategorilere ayır"
+  },
+  "toolbar.print": {
+    "message": "Yazdır"
+  },
+  "ribbon.print": {
+    "message": "Yazdır"
+  },
+  "calendar.span.days": {
+    "message": "{count} gün"
+  },
+  "calendar.span.day_count": {
+    "message": "{count, plural, one {# gün} other {# gün}}"
+  },
+  "ribbon.time_scale": {
+    "message": "Zaman ölçeği"
+  },
+  "ribbon.time_scale.minutes": {
+    "message": "{minutes} dakika"
+  },
+  "ribbon.calendar_settings": {
+    "message": "Takvim ayarları"
+  },
+  "settings.time_scale": {
+    "message": "Zaman ölçeği"
+  },
+  "settings.week_numbers": {
+    "message": "Hafta numaralarını göster"
+  },
+  "contacts.favourites": {
+    "message": "Sık Kullanılanlar"
+  },
+  "toolbar.email_contact": {
+    "message": "E-posta gönder"
+  },
+  "toolbar.share_vcard": {
+    "message": "vCard olarak paylaş"
+  },
+  "toolbar.favourite": {
+    "message": "Sık kullanılan"
+  },
+  "ribbon.name_order": {
+    "message": "Adları göster"
+  },
+  "ribbon.name_order.first": {
+    "message": "Önce ad"
+  },
+  "ribbon.name_order.last": {
+    "message": "Önce soyadı"
+  }
+}

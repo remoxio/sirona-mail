@@ -1,0 +1,3644 @@
+{
+  "about.close": {
+    "message": "关闭"
+  },
+  "about.libraries": {
+    "message": "函数库"
+  },
+  "about.licence.lead": {
+    "message": "本软件为自由软件，许可证："
+  },
+  "about.made_with": {
+    "message": "构建所用项目"
+  },
+  "about.part.async_imap": {
+    "message": "与 IMAP 服务器通信。"
+  },
+  "about.part.blitz": {
+    "message": "显示 HTML 邮件。"
+  },
+  "about.part.calcard": {
+    "message": "读写日历和联系人名片。"
+  },
+  "about.part.chrono": {
+    "message": "日期与时区。"
+  },
+  "about.part.gpui": {
+    "message": "绘制窗口。"
+  },
+  "about.part.gpui_kit": {
+    "message": "按钮、列表、菜单和对话框。"
+  },
+  "about.part.hickory": {
+    "message": "查找电子邮件地址对应的邮件服务器。"
+  },
+  "about.part.keyring": {
+    "message": "将密码保存在系统钥匙串中。"
+  },
+  "about.part.lettre": {
+    "message": "通过 SMTP 发送邮件。"
+  },
+  "about.part.lucide": {
+    "message": "图标。"
+  },
+  "about.part.mail_parser": {
+    "message": "读写邮件。"
+  },
+  "about.part.reqwest": {
+    "message": "与 Microsoft Graph、Gmail 和网络日历通信。"
+  },
+  "about.part.roxmltree": {
+    "message": "读取 CalDAV 和 CardDAV 响应。"
+  },
+  "about.part.rusqlite": {
+    "message": "保存邮件以便脱机阅读。"
+  },
+  "about.part.rustcrypto": {
+    "message": "用主密码锁定配置文件。"
+  },
+  "about.part.rustls": {
+    "message": "加密每个连接。"
+  },
+  "about.part.serde": {
+    "message": "读写设置。"
+  },
+  "about.part.simple_icons": {
+    "message": "帐户列表上的 Apple 徽标。"
+  },
+  "about.part.spellbook": {
+    "message": "使用 Hunspell 词典检查拼写。"
+  },
+  "about.part.tokio": {
+    "message": "执行网络任务。"
+  },
+  "about.part.vello": {
+    "message": "绘制 HTML 邮件并排版其文本。"
+  },
+  "about.part.zbus": {
+    "message": "与 Linux 桌面通信。"
+  },
+  "about.shipped": {
+    "message": "随附组件"
+  },
+  "about.tagline": {
+    "message": "在桌面上管理您帐户的邮件、日历和联系人。"
+  },
+  "about.title": {
+    "message": "关于 {name}"
+  },
+  "about.trademarks": {
+    "message": "Google 和 Gmail 是 Google LLC 的商标。Microsoft 和 Outlook 是 Microsoft 集团公司的商标。Apple 和 iCloud 是 Apple Inc. 在美国及其他国家/地区注册的商标。Yahoo、AOL 和 Fastmail 是其各自所有者的商标。这些名称和徽标仅用于表明帐户所属的服务；Sirona Mail 与上述公司没有关联，也未获得其认可。"
+  },
+  "about.trademarks.title": {
+    "message": "商标"
+  },
+  "about.version": {
+    "message": "版本 {version}"
+  },
+  "account.add.title": {
+    "message": "添加新帐户"
+  },
+  "account.button.back": {
+    "message": "后退"
+  },
+  "account.button.cancel": {
+    "message": "取消"
+  },
+  "account.button.finish": {
+    "message": "完成"
+  },
+  "account.button.next": {
+    "message": "下一步"
+  },
+  "account.button.save": {
+    "message": "保存"
+  },
+  "account.check.checking": {
+    "message": "正在检查服务器…"
+  },
+  "account.check.failed": {
+    "message": "{reason} 请修正，或再次点击“保存”以原样保留。"
+  },
+  "account.edit.title": {
+    "message": "编辑帐户"
+  },
+  "account.field.address": {
+    "message": "电子邮件地址"
+  },
+  "account.field.aliases": {
+    "message": "其他地址"
+  },
+  "account.field.aliases.placeholder": {
+    "message": "其他发件地址（如有）"
+  },
+  "account.field.apple": {
+    "message": "Apple 帐户"
+  },
+  "account.field.apple.placeholder": {
+    "message": "用于登录 Apple 的电子邮件地址"
+  },
+  "account.field.caldav.placeholder": {
+    "message": "CalDAV 服务器：https://…"
+  },
+  "account.field.carddav.placeholder": {
+    "message": "CardDAV 服务器：https://…"
+  },
+  "account.field.client_id": {
+    "message": "客户端 ID"
+  },
+  "account.field.client_secret": {
+    "message": "客户端密钥"
+  },
+  "account.field.colour": {
+    "message": "颜色"
+  },
+  "account.field.ews": {
+    "message": "Exchange 服务器"
+  },
+  "account.field.icon": {
+    "message": "图标"
+  },
+  "account.field.imap": {
+    "message": "IMAP 服务器"
+  },
+  "account.field.incoming": {
+    "message": "收件协议"
+  },
+  "account.field.jmap": {
+    "message": "JMAP 服务器"
+  },
+  "account.field.name": {
+    "message": "帐户名称"
+  },
+  "account.field.name.placeholder": {
+    "message": "地址的域名"
+  },
+  "account.field.password": {
+    "message": "密码"
+  },
+  "account.field.password.new": {
+    "message": "新密码"
+  },
+  "account.field.password.unchanged": {
+    "message": "不变"
+  },
+  "account.field.pop3": {
+    "message": "POP3 服务器"
+  },
+  "account.field.sender": {
+    "message": "您的姓名"
+  },
+  "account.field.sender.placeholder": {
+    "message": "您的姓名"
+  },
+  "account.field.signature": {
+    "message": "签名"
+  },
+  "account.field.smtp": {
+    "message": "SMTP 服务器"
+  },
+  "account.field.username": {
+    "message": "用户名"
+  },
+  "account.field.username.placeholder": {
+    "message": "电子邮件地址"
+  },
+  "account.finish.note": {
+    "message": "点击“完成”后将打开帐户。先加载文件夹和最新邮件，然后是日历和联系人。"
+  },
+  "account.finish.note.google": {
+    "message": "点击“完成”后将打开浏览器登录 Google，然后打开帐户。先加载文件夹和最新邮件，然后是日历和联系人。"
+  },
+  "account.finish.note.microsoft": {
+    "message": "点击“完成”后将打开浏览器登录 Microsoft，然后打开帐户。先加载文件夹和最新邮件，然后是日历和联系人。"
+  },
+  "account.hint.apple": {
+    "message": "用于日历和联系人（当它与 iCloud 邮件地址不同时）。"
+  },
+  "account.hint.ews": {
+    "message": "服务器地址，例如 mail.example.com；系统会自动添加 /EWS/Exchange.asmx。Exchange 和 grommunio 也提供日历和联系人。"
+  },
+  "account.hint.ews_username": {
+    "message": "通常为 DOMAIN\\\name 或完整地址；留空表示使用邮件地址。"
+  },
+  "account.hint.google": {
+    "message": "您的 Google 应用的凭据，参见 README › Google 登录。您将在浏览器中登录。"
+  },
+  "account.hint.jmap": {
+    "message": "服务器地址，例如 api.fastmail.com；会话在该处查找。"
+  },
+  "account.hint.microsoft": {
+    "message": "您的 Microsoft Entra 应用的 ID。您将在浏览器中登录。"
+  },
+  "account.hint.pop3": {
+    "message": "仅收件箱，邮件保留在服务器上；已读标记仅保存在此计算机上。"
+  },
+  "account.hint.token": {
+    "message": "如果密码是 API 令牌，请留空。"
+  },
+  "account.icon.address_first": {
+    "message": "请先输入地址；图标取自其域名的网站。"
+  },
+  "account.icon.looking": {
+    "message": "正在查找 {domain} 的图标…"
+  },
+  "account.icon.none": {
+    "message": "{domain} 没有本应用可用的图标。"
+  },
+  "account.icon.not_picture": {
+    "message": "此文件不是本应用可读取的图片。"
+  },
+  "account.icon.photo": {
+    "message": "帐户头像"
+  },
+  "account.icon.photo.looking": {
+    "message": "正在获取帐户头像…"
+  },
+  "account.icon.photo.none": {
+    "message": "未返回任何图片。在此版本之前登录的 Google 帐户必须重新登录以授予权限。"
+  },
+  "account.icon.photo.tooltip": {
+    "message": "您登录所用帐户的照片"
+  },
+  "account.icon.picture": {
+    "message": "图片…"
+  },
+  "account.icon.site": {
+    "message": "网站图标"
+  },
+  "account.icon.site.tooltip": {
+    "message": "地址域名对应网站的图标"
+  },
+  "account.icon.use": {
+    "message": "使用"
+  },
+  "account.lookup.exchange": {
+    "message": "{domain} 运行 Exchange（{source}）：其地址和您的登录名已填好。"
+  },
+  "account.lookup.found": {
+    "message": "在 {source} 中找到。请核对后点击“下一步”。"
+  },
+  "account.lookup.google": {
+    "message": "{domain} 的邮件托管于 Google（{source}），因此使用 Google 登录。"
+  },
+  "account.lookup.looking": {
+    "message": "正在查找 {domain} 的服务器…"
+  },
+  "account.lookup.microsoft": {
+    "message": "{domain} 的邮件托管于 Microsoft（{source}），因此使用 Microsoft 登录。"
+  },
+  "account.lookup.none": {
+    "message": "未找到 {domain} 的设置。请输入其服务器。"
+  },
+  "account.manager.about": {
+    "message": "开启或关闭各帐户的模块。标签栏按此顺序显示帐户。"
+  },
+  "account.manager.add": {
+    "message": "添加帐户…"
+  },
+  "account.manager.add_shared": {
+    "message": "添加共享邮箱…"
+  },
+  "account.manager.auto_reply": {
+    "message": "自动回复…"
+  },
+  "account.manager.close": {
+    "message": "关闭"
+  },
+  "account.manager.column.account": {
+    "message": "帐户"
+  },
+  "account.manager.column.status": {
+    "message": "状态"
+  },
+  "account.manager.edit": {
+    "message": "编辑…"
+  },
+  "account.manager.move_down": {
+    "message": "下移"
+  },
+  "account.manager.move_up": {
+    "message": "上移"
+  },
+  "account.manager.receive": {
+    "message": "从其他设备接收…"
+  },
+  "account.manager.remove": {
+    "message": "移除…"
+  },
+  "account.manager.rules": {
+    "message": "规则…"
+  },
+  "account.manager.samples": {
+    "message": "在您添加自己的帐户之前，显示示例帐户。"
+  },
+  "account.manager.share": {
+    "message": "共享…"
+  },
+  "account.manager.title": {
+    "message": "帐户"
+  },
+  "account.password.aol": {
+    "message": "应用专用密码：AOL 的 Account security › Generate app password。"
+  },
+  "account.password.fastmail": {
+    "message": "应用专用密码：Fastmail 的 Settings › Privacy & Security › App passwords。"
+  },
+  "account.password.icloud": {
+    "message": "App 专用密码：account.apple.com ›“登录和安全”。"
+  },
+  "account.password.yahoo": {
+    "message": "应用专用密码：Yahoo 的 Account security › Generate app password。"
+  },
+  "account.problem.address": {
+    "message": "请输入帐户的电子邮件地址。"
+  },
+  "account.problem.aliases": {
+    "message": "其他地址：{reason}"
+  },
+  "account.problem.caldav": {
+    "message": "请输入日历服务器地址，或保持日历关闭。"
+  },
+  "account.problem.carddav": {
+    "message": "请输入联系人服务器地址，或保持联系人关闭。"
+  },
+  "account.problem.ews_server": {
+    "message": "请输入 Exchange 服务器地址。"
+  },
+  "account.problem.google_app": {
+    "message": "Google 登录需要您应用的客户端 ID 和密钥（README › Google 登录）。"
+  },
+  "account.problem.imap_server": {
+    "message": "请输入 IMAP 服务器。"
+  },
+  "account.problem.jmap_server": {
+    "message": "请输入 JMAP 会话地址。"
+  },
+  "account.problem.locked": {
+    "message": "已保存的登录信息已锁定。请先在“设置 › 配置文件”中解锁。"
+  },
+  "account.problem.microsoft_app": {
+    "message": "Microsoft 登录需要您应用的客户端 ID。"
+  },
+  "account.problem.no_service": {
+    "message": "请至少开启其中一项。"
+  },
+  "account.problem.password": {
+    "message": "请输入密码。"
+  },
+  "account.problem.password_not_saved": {
+    "message": "无法将密码保存到配置文件中。"
+  },
+  "account.problem.pop3_server": {
+    "message": "请输入 POP3 服务器。"
+  },
+  "account.problem.port": {
+    "message": "{text} 不是端口号。"
+  },
+  "account.problem.sending_remove": {
+    "message": "正在发送邮件。请在发送完成后移除帐户。"
+  },
+  "account.problem.sending_save": {
+    "message": "正在发送邮件。请在发送完成后再次保存。"
+  },
+  "account.problem.window_closed": {
+    "message": "主窗口已关闭。"
+  },
+  "account.provider.fastmail.about": {
+    "message": "Fastmail 邮件、日历和联系人"
+  },
+  "account.provider.google.about": {
+    "message": "Gmail 或 Google Workspace"
+  },
+  "account.provider.icloud.about": {
+    "message": "iCloud 邮件、日历和通讯录"
+  },
+  "account.provider.microsoft.about": {
+    "message": "Outlook.com、Microsoft 365（工作或学校）"
+  },
+  "account.provider.other": {
+    "message": "其他电子邮件帐户"
+  },
+  "account.provider.other.about": {
+    "message": "任何提供商；自动查找服务器"
+  },
+  "account.provider.yahoo.about": {
+    "message": "Yahoo 邮件和日历"
+  },
+  "account.remove.confirm": {
+    "message": "移除"
+  },
+  "account.remove.text": {
+    "message": "{address} 将从 Sirona Mail 中移除，连同已保存的登录信息以及保存在此计算机上的邮件、日历和联系人。服务器上的数据仍会保留。"
+  },
+  "account.remove.title": {
+    "message": "要移除 {name} 吗？"
+  },
+  "account.service.calendar.about": {
+    "message": "在“日历”模块中显示其日历中的事件。"
+  },
+  "account.service.contacts.about": {
+    "message": "在“联系人”模块中显示其通讯簿。"
+  },
+  "account.service.mail.about": {
+    "message": "在“邮件”模块中显示其文件夹和邮件。"
+  },
+  "account.service.no_server": {
+    "message": "未为其设置服务器。请通过“编辑…”添加。"
+  },
+  "account.service.not_offered": {
+    "message": "此提供商未向其他应用提供。"
+  },
+  "account.service.notes.about": {
+    "message": "在“便笺”模块中显示其便笺（Exchange 和 grommunio）。"
+  },
+  "account.service.tasks.about": {
+    "message": "在“任务”模块中显示其任务列表。"
+  },
+  "account.service.unoffered": {
+    "message": "服务器未向此帐户提供该功能，因此已关闭。编辑并保存帐户可重新查询。"
+  },
+  "account.status.connected": {
+    "message": "已连接"
+  },
+  "account.status.connecting": {
+    "message": "正在连接…"
+  },
+  "account.status.failed": {
+    "message": "失败"
+  },
+  "account.status.not_opened": {
+    "message": "尚未打开"
+  },
+  "account.status.off": {
+    "message": "关闭"
+  },
+  "account.status.sign_in": {
+    "message": "需要登录"
+  },
+  "account.status.signing_in": {
+    "message": "正在登录…"
+  },
+  "account.step.connect.about": {
+    "message": "登录并指定邮件所在位置。"
+  },
+  "account.step.connect.title": {
+    "message": "连接"
+  },
+  "account.step.finish.about": {
+    "message": "为帐户命名并选择显示方式。"
+  },
+  "account.step.finish.title": {
+    "message": "完成"
+  },
+  "account.step.provider.about": {
+    "message": "选择您的电子邮件提供商以继续。"
+  },
+  "account.step.provider.title": {
+    "message": "提供商"
+  },
+  "account.step.services.about": {
+    "message": "选择帐户要同步的内容。"
+  },
+  "account.step.services.title": {
+    "message": "服务"
+  },
+  "ai.asking": {
+    "message": "正在询问 {model}…"
+  },
+  "ai.copy": {
+    "message": "复制"
+  },
+  "ai.failed": {
+    "message": "模型服务器回复：{reason}"
+  },
+  "ai.held.encrypted": {
+    "message": "加密邮件绝不会发送给模型。"
+  },
+  "ai.held.junk": {
+    "message": "垃圾邮件中的邮件绝不会发送给模型。"
+  },
+  "ai.held.secret": {
+    "message": "登录验证码和密码重置邮件绝不会发送给模型。"
+  },
+  "ai.not_allowed": {
+    "message": "仅本机上的服务器允许使用明文 http://。"
+  },
+  "ai.review.more": {
+    "message": "{count, plural, other {另有 # 个字符，发送后列在“设置 › AI”中}}"
+  },
+  "ai.review.send": {
+    "message": "发送"
+  },
+  "ai.review.server": {
+    "message": "服务器：{server}"
+  },
+  "ai.review.stop": {
+    "message": "不再询问"
+  },
+  "ai.review.title": {
+    "message": "要将此内容发送给 {model} 吗？"
+  },
+  "ai.summary": {
+    "message": "摘要"
+  },
+  "app.no_tabs": {
+    "message": "没有帐户开启任何模块。请在齿轮菜单的“帐户”中开启。"
+  },
+  "app.password.placeholder": {
+    "message": "密码"
+  },
+  "app.quit": {
+    "message": "退出"
+  },
+  "app.samples.banner": {
+    "message": "示例帐户。请从导航栏顶部的帐户列表中添加您自己的帐户。"
+  },
+  "app.samples.failed": {
+    "message": "示例帐户：{reason}"
+  },
+  "app.search.calendar": {
+    "message": "搜索日历"
+  },
+  "app.search.contacts": {
+    "message": "搜索联系人"
+  },
+  "app.search.mail": {
+    "message": "搜索邮件"
+  },
+  "app.search.notes": {
+    "message": "搜索便笺"
+  },
+  "app.search.tasks": {
+    "message": "搜索任务"
+  },
+  "app.signins_reset": {
+    "message": "此计算机上已保存的登录信息无法打开。请重新登录您的帐户。为避免下次出现此问题，请在“设置 › 配置文件”中设置主密码。"
+  },
+  "app.task.add.placeholder": {
+    "message": "添加任务"
+  },
+  "app.unoffered.notes": {
+    "message": "{account} 没有 Sirona Mail 可访问的便笺，因此其“便笺”模块已关闭。"
+  },
+  "app.unoffered.tasks": {
+    "message": "{account} 没有 Sirona Mail 可访问的任务，因此其“任务”模块已关闭。"
+  },
+  "app.update.available": {
+    "message": "{name} {version} 已发布。"
+  },
+  "app.update.bad_checksum": {
+    "message": "下载内容与其校验和不符，因此未安装。"
+  },
+  "app.update.failed": {
+    "message": "更新未安装：{reason}"
+  },
+  "app.update.install": {
+    "message": "安装"
+  },
+  "app.update.installed": {
+    "message": "新版 {name} 已就绪。重新启动即可使用。"
+  },
+  "app.update.installing": {
+    "message": "正在下载版本 {version}…"
+  },
+  "app.update.no_checksum": {
+    "message": "此版本发布页未列出本机程序的校验和，因此未安装。"
+  },
+  "app.update.no_file": {
+    "message": "此版本没有适用于本机的程序；请从发布页面下载。"
+  },
+  "app.update.not_writable": {
+    "message": "无法写入 {folder}；如果应用由系统安装，请用系统的包管理器更新。"
+  },
+  "app.update.restart": {
+    "message": "重新启动"
+  },
+  "app.update.whats_new": {
+    "message": "查看新增内容"
+  },
+  "app.view.calendar": {
+    "message": "日历"
+  },
+  "app.view.contacts": {
+    "message": "联系人"
+  },
+  "app.view.mail": {
+    "message": "邮件"
+  },
+  "app.view.notes": {
+    "message": "便笺"
+  },
+  "app.view.tasks": {
+    "message": "任务"
+  },
+  "attachments.message_file": {
+    "message": "邮件"
+  },
+  "attachments.open_as": {
+    "message": "打开方式…"
+  },
+  "attachments.open_external": {
+    "message": "用默认应用打开"
+  },
+  "attachments.open_preview": {
+    "message": "预览"
+  },
+  "attachments.open_tab": {
+    "message": "在新标签页中打开"
+  },
+  "attachments.preview.close": {
+    "message": "关闭"
+  },
+  "attachments.preview.open": {
+    "message": "用其他应用打开"
+  },
+  "attachments.save": {
+    "message": "保存…"
+  },
+  "attachments.save_all": {
+    "message": "全部保存…"
+  },
+  "attachments.save_dialog_failed": {
+    "message": "无法打开保存对话框：{reason}"
+  },
+  "attachments.save_failed": {
+    "message": "无法保存 {file}：{reason}"
+  },
+  "attachments.save_here": {
+    "message": "保存到此处"
+  },
+  "attachments.source_file": {
+    "message": "邮件源代码"
+  },
+  "attachments.winmail_unreadable": {
+    "message": "无法读取此 winmail.dat。"
+  },
+  "auto_reply.cancel": {
+    "message": "取消"
+  },
+  "auto_reply.contacts_only": {
+    "message": "仅回复我的联系人"
+  },
+  "auto_reply.exchange.address": {
+    "message": "自动回复要求帐户的登录名为其电子邮件地址。"
+  },
+  "auto_reply.first_day": {
+    "message": "开始日期"
+  },
+  "auto_reply.first_day.none": {
+    "message": "从现在起"
+  },
+  "auto_reply.last_before_first": {
+    "message": "结束日期早于开始日期。"
+  },
+  "auto_reply.last_day": {
+    "message": "结束日期"
+  },
+  "auto_reply.last_day.none": {
+    "message": "直到关闭"
+  },
+  "auto_reply.main_closed": {
+    "message": "主窗口已关闭。"
+  },
+  "auto_reply.message": {
+    "message": "邮件内容"
+  },
+  "auto_reply.no_text": {
+    "message": "请撰写要发送的回复。"
+  },
+  "auto_reply.on": {
+    "message": "发送自动回复"
+  },
+  "auto_reply.read_failed": {
+    "message": "无法读取设置：{reason}"
+  },
+  "auto_reply.reading": {
+    "message": "正在读取设置…"
+  },
+  "auto_reply.save": {
+    "message": "保存"
+  },
+  "auto_reply.save_failed": {
+    "message": "未保存：{reason}"
+  },
+  "auto_reply.saving": {
+    "message": "正在保存…"
+  },
+  "auto_reply.subject": {
+    "message": "主题"
+  },
+  "auto_reply.title": {
+    "message": "自动回复"
+  },
+  "calendar.agenda.empty": {
+    "message": "没有安排"
+  },
+  "calendar.agenda.today": {
+    "message": "今天，{day}"
+  },
+  "calendar.all_day": {
+    "message": "全天"
+  },
+  "calendar.birthday": {
+    "message": "{name}的生日"
+  },
+  "calendar.birthday.age": {
+    "message": "{name}的生日（{age}）"
+  },
+  "calendar.birthdays": {
+    "message": "生日"
+  },
+  "calendar.card.accepted": {
+    "message": "已接受"
+  },
+  "calendar.card.declined": {
+    "message": "已拒绝"
+  },
+  "calendar.card.delete": {
+    "message": "删除"
+  },
+  "calendar.card.edit": {
+    "message": "编辑"
+  },
+  "calendar.card.join": {
+    "message": "加入"
+  },
+  "calendar.card.more_people": {
+    "message": "{count, plural, other {另有 # 人}}"
+  },
+  "calendar.card.no_reply": {
+    "message": "未回复"
+  },
+  "calendar.card.organizer": {
+    "message": "组织者"
+  },
+  "calendar.card.tentative": {
+    "message": "暂定"
+  },
+  "calendar.changed_elsewhere": {
+    "message": "它在此期间已在别处被更改或删除。日历现在显示其当前状态。"
+  },
+  "calendar.country.australia": {
+    "message": "澳大利亚"
+  },
+  "calendar.country.austria": {
+    "message": "奥地利"
+  },
+  "calendar.country.brazil": {
+    "message": "巴西"
+  },
+  "calendar.country.bulgaria": {
+    "message": "保加利亚"
+  },
+  "calendar.country.canada": {
+    "message": "加拿大"
+  },
+  "calendar.country.china": {
+    "message": "中国"
+  },
+  "calendar.country.croatia": {
+    "message": "克罗地亚"
+  },
+  "calendar.country.czechia": {
+    "message": "捷克"
+  },
+  "calendar.country.denmark": {
+    "message": "丹麦"
+  },
+  "calendar.country.finland": {
+    "message": "芬兰"
+  },
+  "calendar.country.france": {
+    "message": "法国"
+  },
+  "calendar.country.germany": {
+    "message": "德国"
+  },
+  "calendar.country.greece": {
+    "message": "希腊"
+  },
+  "calendar.country.hungary": {
+    "message": "匈牙利"
+  },
+  "calendar.country.india": {
+    "message": "印度"
+  },
+  "calendar.country.ireland": {
+    "message": "爱尔兰"
+  },
+  "calendar.country.italy": {
+    "message": "意大利"
+  },
+  "calendar.country.japan": {
+    "message": "日本"
+  },
+  "calendar.country.latvia": {
+    "message": "拉脱维亚"
+  },
+  "calendar.country.lithuania": {
+    "message": "立陶宛"
+  },
+  "calendar.country.mexico": {
+    "message": "墨西哥"
+  },
+  "calendar.country.netherlands": {
+    "message": "荷兰"
+  },
+  "calendar.country.new_zealand": {
+    "message": "新西兰"
+  },
+  "calendar.country.norway": {
+    "message": "挪威"
+  },
+  "calendar.country.poland": {
+    "message": "波兰"
+  },
+  "calendar.country.portugal": {
+    "message": "葡萄牙"
+  },
+  "calendar.country.romania": {
+    "message": "罗马尼亚"
+  },
+  "calendar.country.russia": {
+    "message": "俄罗斯"
+  },
+  "calendar.country.slovakia": {
+    "message": "斯洛伐克"
+  },
+  "calendar.country.slovenia": {
+    "message": "斯洛文尼亚"
+  },
+  "calendar.country.spain": {
+    "message": "西班牙"
+  },
+  "calendar.country.sweden": {
+    "message": "瑞典"
+  },
+  "calendar.country.switzerland": {
+    "message": "瑞士"
+  },
+  "calendar.country.turkey": {
+    "message": "土耳其"
+  },
+  "calendar.country.ukraine": {
+    "message": "乌克兰"
+  },
+  "calendar.country.united_kingdom": {
+    "message": "英国"
+  },
+  "calendar.country.united_states": {
+    "message": "美国"
+  },
+  "calendar.date.agenda": {
+    "message": "%-m月%-d日 %A"
+  },
+  "calendar.date.month": {
+    "message": "%B"
+  },
+  "calendar.date.short": {
+    "message": "%-m月%-d日 %a"
+  },
+  "calendar.date.short_time": {
+    "message": "%-m月%-d日 %a %H:%M"
+  },
+  "calendar.date.short_year": {
+    "message": "%Y年%-m月%-d日 %a"
+  },
+  "calendar.date.weekday": {
+    "message": "%a"
+  },
+  "calendar.delete.button": {
+    "message": "删除"
+  },
+  "calendar.delete.text": {
+    "message": "该日历及其所有事件将从服务器上删除。"
+  },
+  "calendar.delete.title": {
+    "message": "要删除 {name} 吗？"
+  },
+  "calendar.dialog.cancel": {
+    "message": "取消"
+  },
+  "calendar.dialog.checking": {
+    "message": "正在检查链接…"
+  },
+  "calendar.dialog.colour": {
+    "message": "颜色"
+  },
+  "calendar.dialog.country": {
+    "message": "国家/地区"
+  },
+  "calendar.dialog.edit": {
+    "message": "编辑日历"
+  },
+  "calendar.dialog.holidays": {
+    "message": "添加节假日"
+  },
+  "calendar.dialog.link": {
+    "message": "链接"
+  },
+  "calendar.dialog.link_placeholder": {
+    "message": "https://… 或 webcal://…"
+  },
+  "calendar.dialog.name": {
+    "message": "名称"
+  },
+  "calendar.dialog.name_or_own": {
+    "message": "名称（留空则用日历自身名称）"
+  },
+  "calendar.dialog.new": {
+    "message": "新建日历"
+  },
+  "calendar.dialog.no_link": {
+    "message": "请粘贴日历链接。"
+  },
+  "calendar.dialog.no_name": {
+    "message": "请为它命名。"
+  },
+  "calendar.dialog.not_a_calendar": {
+    "message": "该链接未返回日历：{reason}"
+  },
+  "calendar.dialog.save": {
+    "message": "保存"
+  },
+  "calendar.dialog.subscribe": {
+    "message": "订阅日历"
+  },
+  "calendar.dialog.subscribe_button": {
+    "message": "订阅"
+  },
+  "calendar.holidays.name": {
+    "message": "{country}节假日"
+  },
+  "calendar.import.button": {
+    "message": "导入"
+  },
+  "calendar.list.add": {
+    "message": "添加日历"
+  },
+  "calendar.list.delete": {
+    "message": "删除…"
+  },
+  "calendar.list.edit": {
+    "message": "编辑…"
+  },
+  "calendar.list.empty": {
+    "message": "此帐户没有日历。"
+  },
+  "calendar.list.export": {
+    "message": "导出…"
+  },
+  "calendar.list.heading": {
+    "message": "我的日历"
+  },
+  "calendar.list.holidays": {
+    "message": "添加节假日…"
+  },
+  "calendar.list.import": {
+    "message": "导入事件…"
+  },
+  "calendar.list.new": {
+    "message": "新建日历…"
+  },
+  "calendar.list.subscribe": {
+    "message": "订阅日历…"
+  },
+  "calendar.list.unsubscribe": {
+    "message": "取消订阅…"
+  },
+  "calendar.loading": {
+    "message": "正在加载…"
+  },
+  "calendar.mini.weekdays": {
+    "message": "一 二 三 四 五 六 日"
+  },
+  "calendar.month.more": {
+    "message": "还有 {count} 个"
+  },
+  "calendar.search.none": {
+    "message": "没有匹配的事件"
+  },
+  "calendar.span.agenda": {
+    "message": "日程"
+  },
+  "calendar.span.day": {
+    "message": "日"
+  },
+  "calendar.span.month": {
+    "message": "月"
+  },
+  "calendar.span.week": {
+    "message": "周"
+  },
+  "calendar.span.work_week": {
+    "message": "工作周"
+  },
+  "calendar.span.year": {
+    "message": "年份"
+  },
+  "calendar.subscribe.sample_account": {
+    "message": "示例帐户不保存订阅。请先添加您自己的帐户。"
+  },
+  "calendar.subscribed": {
+    "message": "已订阅的日历"
+  },
+  "calendar.unsubscribe.button": {
+    "message": "取消订阅"
+  },
+  "calendar.unsubscribe.text": {
+    "message": "其事件将从此帐户的日历中移除。来源处不会有任何更改。"
+  },
+  "calendar.unsubscribe.title": {
+    "message": "要取消订阅 {name} 吗？"
+  },
+  "calendar.week_number": {
+    "message": "{week}周"
+  },
+  "calendar.when.all_day": {
+    "message": "{day} · 全天"
+  },
+  "calendar.when.all_days": {
+    "message": "{first} – {last} · 全天"
+  },
+  "calendar.when.range": {
+    "message": "{from} – {to}"
+  },
+  "calendar.when.times": {
+    "message": "{day} · {from} – {to}"
+  },
+  "command.ahead": {
+    "message": "前进"
+  },
+  "command.back": {
+    "message": "后退"
+  },
+  "command.close_tab": {
+    "message": "关闭标签页"
+  },
+  "command.collapse_ribbon": {
+    "message": "折叠功能区"
+  },
+  "command.delete_folder": {
+    "message": "删除文件夹…"
+  },
+  "command.empty_folder": {
+    "message": "清空文件夹…"
+  },
+  "command.find": {
+    "message": "查找"
+  },
+  "command.import_mail": {
+    "message": "导入邮件…"
+  },
+  "command.mark_all_read": {
+    "message": "全部标记为已读"
+  },
+  "command.new_contact": {
+    "message": "新建联系人"
+  },
+  "command.new_event": {
+    "message": "新建事件"
+  },
+  "command.new_folder": {
+    "message": "新建文件夹…"
+  },
+  "command.new_mail": {
+    "message": "新建邮件"
+  },
+  "command.new_note": {
+    "message": "新建便笺"
+  },
+  "command.new_task": {
+    "message": "新建任务"
+  },
+  "command.next_mail": {
+    "message": "下一封邮件"
+  },
+  "command.next_tab": {
+    "message": "下一个标签页"
+  },
+  "command.previous_mail": {
+    "message": "上一封邮件"
+  },
+  "command.previous_tab": {
+    "message": "上一个标签页"
+  },
+  "command.quit": {
+    "message": "退出"
+  },
+  "command.rename_folder": {
+    "message": "重命名文件夹…"
+  },
+  "command.select_all": {
+    "message": "选择所有邮件"
+  },
+  "command.send_receive": {
+    "message": "检查新邮件"
+  },
+  "command.settings": {
+    "message": "设置…"
+  },
+  "command.side_pane": {
+    "message": "侧边窗格"
+  },
+  "command.summarize": {
+    "message": "总结"
+  },
+  "command.translate": {
+    "message": "翻译"
+  },
+  "command.zoom_reset": {
+    "message": "实际大小"
+  },
+  "composer.account_gone": {
+    "message": "{address} 已从帐户中移除，因此无法发送。"
+  },
+  "composer.ai": {
+    "message": "AI"
+  },
+  "composer.ai.ask": {
+    "message": "询问"
+  },
+  "composer.ai.asking": {
+    "message": "正在询问…"
+  },
+  "composer.ai.discard": {
+    "message": "放弃"
+  },
+  "composer.ai.keep": {
+    "message": "插入"
+  },
+  "composer.ai.placeholder": {
+    "message": "想写什么？若已选中文本：说明如何修改"
+  },
+  "composer.ai.tooltip": {
+    "message": "根据要点撰写，或改写所选文本"
+  },
+  "composer.attach": {
+    "message": "附加文件"
+  },
+  "composer.attach.chooser_failed": {
+    "message": "无法打开文件选择器：{reason}"
+  },
+  "composer.attach.failed": {
+    "message": "无法附加“{name}”：{reason}"
+  },
+  "composer.attach.folder": {
+    "message": "“{name}”是文件夹；只能附加文件。"
+  },
+  "composer.attach.prompt": {
+    "message": "附加"
+  },
+  "composer.attachment.remove": {
+    "message": "移除"
+  },
+  "composer.bad_address": {
+    "message": "{field}：“{wrong}”不是电子邮件地址。"
+  },
+  "composer.cannot_save": {
+    "message": "无法保存草稿，因为其帐户或主窗口已不存在。请复制文本，或放弃。"
+  },
+  "composer.check.no_subject": {
+    "message": "没有主题。"
+  },
+  "composer.check.promised_file": {
+    "message": "正文提到“{word}”，但没有附件。"
+  },
+  "composer.check.send_anyway": {
+    "message": "仍要发送吗？"
+  },
+  "composer.check.send_untitled": {
+    "message": "不带主题发送吗？"
+  },
+  "composer.discard": {
+    "message": "放弃"
+  },
+  "composer.discard.text": {
+    "message": "邮件不会发送，其草稿将被删除。"
+  },
+  "composer.discard.title": {
+    "message": "要放弃此邮件吗？"
+  },
+  "composer.draft_failed": {
+    "message": "草稿未保存：{reason}"
+  },
+  "composer.field.bcc": {
+    "message": "密件抄送"
+  },
+  "composer.field.cc": {
+    "message": "抄送"
+  },
+  "composer.field.from": {
+    "message": "发件人"
+  },
+  "composer.field.subject": {
+    "message": "主题"
+  },
+  "composer.field.to": {
+    "message": "收件人"
+  },
+  "composer.format.bold": {
+    "message": "加粗"
+  },
+  "composer.format.bullets": {
+    "message": "项目符号列表"
+  },
+  "composer.format.clear": {
+    "message": "清除格式"
+  },
+  "composer.format.color": {
+    "message": "字体颜色"
+  },
+  "composer.format.color.none": {
+    "message": "无"
+  },
+  "composer.format.highlight": {
+    "message": "突出显示"
+  },
+  "composer.format.italic": {
+    "message": "倾斜"
+  },
+  "composer.format.link": {
+    "message": "链接"
+  },
+  "composer.format.link.address": {
+    "message": "链接到"
+  },
+  "composer.format.link.apply": {
+    "message": "应用"
+  },
+  "composer.format.link.remove": {
+    "message": "删除链接"
+  },
+  "composer.format.numbers": {
+    "message": "编号列表"
+  },
+  "composer.format.picture": {
+    "message": "插入图片"
+  },
+  "composer.format.font": {
+    "message": "字体"
+  },
+  "composer.format.font.reader": {
+    "message": "默认字体"
+  },
+  "composer.format.size": {
+    "message": "字号"
+  },
+  "composer.format.size.reader": {
+    "message": "默认"
+  },
+  "composer.format.pasted": {
+    "message": "粘贴的图片"
+  },
+  "composer.format.picture.not_image": {
+    "message": "{name} 不是图片；请改为作为附件添加。"
+  },
+  "composer.format.strike": {
+    "message": "删除线"
+  },
+  "composer.format.underline": {
+    "message": "下划线"
+  },
+  "composer.later": {
+    "message": "稍后发送"
+  },
+  "composer.later.pick": {
+    "message": "选择日期和时间…"
+  },
+  "composer.later.title": {
+    "message": "发送时间"
+  },
+  "composer.main_closed": {
+    "message": "主窗口已关闭，因此无法发送邮件。"
+  },
+  "composer.message_not_sent": {
+    "message": "有一封邮件未发送：{reason}"
+  },
+  "composer.new": {
+    "message": "新邮件"
+  },
+  "composer.no_recipient": {
+    "message": "请至少添加一个收件人。"
+  },
+  "composer.no_sender": {
+    "message": "这里没有可发送邮件的帐户。请在“帐户”中为某个帐户开启“邮件”。"
+  },
+  "composer.not_sent": {
+    "message": "未发送：{reason}"
+  },
+  "composer.open_failed": {
+    "message": "无法打开新邮件窗口：{reason}"
+  },
+  "composer.receipt": {
+    "message": "已读回执"
+  },
+  "composer.receipt.tooltip": {
+    "message": "请求在对方阅读时通知您；许多发件人的应用会忽略此请求"
+  },
+  "composer.send": {
+    "message": "发送"
+  },
+  "composer.sending": {
+    "message": "正在发送…"
+  },
+  "composer.suggestion.group": {
+    "message": "组 · {count, plural, other {# 人}}"
+  },
+  "composer.templates": {
+    "message": "模板"
+  },
+  "composer.templates.save": {
+    "message": "另存为模板"
+  },
+  "composer.templates.saved": {
+    "message": "已保存为模板“{name}”。"
+  },
+  "contacts.all": {
+    "message": "联系人"
+  },
+  "contacts.bad_address": {
+    "message": "“{address}”不是有效地址。"
+  },
+  "contacts.book.default": {
+    "message": "我的联系人"
+  },
+  "contacts.cancel": {
+    "message": "取消"
+  },
+  "contacts.card.birthday": {
+    "message": "生日"
+  },
+  "contacts.card.email": {
+    "message": "电子邮件"
+  },
+  "contacts.card.people": {
+    "message": "成员"
+  },
+  "contacts.card.phone": {
+    "message": "电话"
+  },
+  "contacts.delete": {
+    "message": "删除"
+  },
+  "contacts.delete.button": {
+    "message": "删除"
+  },
+  "contacts.delete.text": {
+    "message": "该联系人将从帐户的通讯簿中删除。"
+  },
+  "contacts.delete.title": {
+    "message": "要删除 {name} 吗？"
+  },
+  "contacts.directory": {
+    "message": "目录"
+  },
+  "contacts.edit": {
+    "message": "编辑"
+  },
+  "contacts.edit.title": {
+    "message": "编辑联系人"
+  },
+  "contacts.exchange.too_many": {
+    "message": "Exchange 为每个联系人保存三个地址和三个电话号码。"
+  },
+  "contacts.export.file": {
+    "message": "联系人"
+  },
+  "contacts.field.email": {
+    "message": "电子邮件"
+  },
+  "contacts.field.name": {
+    "message": "名称"
+  },
+  "contacts.field.one_per_line": {
+    "message": "每行一个"
+  },
+  "contacts.field.organization": {
+    "message": "单位"
+  },
+  "contacts.field.phone": {
+    "message": "电话"
+  },
+  "contacts.field.photo": {
+    "message": "图片"
+  },
+  "contacts.group.edit.title": {
+    "message": "编辑组"
+  },
+  "contacts.group.empty": {
+    "message": "请向组中至少添加一人。"
+  },
+  "contacts.group.members": {
+    "message": "成员"
+  },
+  "contacts.group.members_hint": {
+    "message": "每行一个：姓名 <地址>"
+  },
+  "contacts.group.new.title": {
+    "message": "新建组"
+  },
+  "contacts.group.no_card": {
+    "message": "Apple 仅将有联系人名片的人保存在组中；请先为以下地址添加名片：{addresses}"
+  },
+  "contacts.group.people": {
+    "message": "{count, plural, other {# 人}}"
+  },
+  "contacts.group.unsupported": {
+    "message": "此帐户无法创建或更改组。"
+  },
+  "contacts.import.button": {
+    "message": "导入"
+  },
+  "contacts.loading": {
+    "message": "正在加载…"
+  },
+  "contacts.missing_name": {
+    "message": "请填写姓名或地址。"
+  },
+  "contacts.new.title": {
+    "message": "新建联系人"
+  },
+  "contacts.none": {
+    "message": "没有联系人"
+  },
+  "contacts.none_match": {
+    "message": "没有匹配的联系人"
+  },
+  "contacts.photo.choose": {
+    "message": "选择图片…"
+  },
+  "contacts.photo.not_picture": {
+    "message": "此文件不是本应用可读取的图片。"
+  },
+  "contacts.photo.remove": {
+    "message": "移除"
+  },
+  "contacts.save": {
+    "message": "保存"
+  },
+  "contacts.select": {
+    "message": "选择一个联系人"
+  },
+  "contacts.window_closed": {
+    "message": "主窗口已关闭。"
+  },
+  "contacts.write_to_all": {
+    "message": "给所有人写信"
+  },
+  "dates.full": {
+    "message": "%Y年%-m月%-d日%A"
+  },
+  "dates.month_year": {
+    "message": "%Y年%-m月"
+  },
+  "dates.range": {
+    "message": "{first} – {last}"
+  },
+  "dates.range.date": {
+    "message": "%Y年%-m月%-d日"
+  },
+  "dates.range.day_year": {
+    "message": "%Y年%-d日"
+  },
+  "dates.range.month_day": {
+    "message": "%-m月%-d日"
+  },
+  "dates.range.month_day_year": {
+    "message": "%Y年%-m月%-d日"
+  },
+  "dates.weekday_time": {
+    "message": "%a %H:%M"
+  },
+  "event.add_meeting_link": {
+    "message": "添加会议链接"
+  },
+  "event.availability.asking": {
+    "message": "正在查询…"
+  },
+  "event.availability.day_after": {
+    "message": "后一天"
+  },
+  "event.availability.day_before": {
+    "message": "前一天"
+  },
+  "event.availability.free_at": {
+    "message": "所有人都空闲的时间"
+  },
+  "event.availability.no_free_time": {
+    "message": "7:00 至 21:00 之间没有所有人都空闲的时间。"
+  },
+  "event.availability.unknown": {
+    "message": "未知"
+  },
+  "event.calendars_loading": {
+    "message": "日历仍在加载。"
+  },
+  "event.cancel": {
+    "message": "取消"
+  },
+  "event.check_availability": {
+    "message": "检查忙闲"
+  },
+  "event.delete.button": {
+    "message": "删除"
+  },
+  "event.delete.text": {
+    "message": "它将从服务器上的日历中删除。"
+  },
+  "event.delete.title": {
+    "message": "要删除 {title} 吗？"
+  },
+  "event.delete.title_untitled": {
+    "message": "要删除此事件吗？"
+  },
+  "event.dialog.edit": {
+    "message": "编辑事件"
+  },
+  "event.dialog.edit_all": {
+    "message": "编辑所有事件"
+  },
+  "event.dialog.edit_one": {
+    "message": "编辑此事件"
+  },
+  "event.dialog.new": {
+    "message": "新建事件"
+  },
+  "event.end_before_start": {
+    "message": "结束时间早于开始时间。"
+  },
+  "event.field.all_day": {
+    "message": "全天"
+  },
+  "event.field.calendar": {
+    "message": "日历"
+  },
+  "event.field.end": {
+    "message": "结束"
+  },
+  "event.field.every": {
+    "message": "每隔"
+  },
+  "event.field.invite": {
+    "message": "邀请"
+  },
+  "event.field.notes": {
+    "message": "备注"
+  },
+  "event.field.place": {
+    "message": "地点"
+  },
+  "event.field.private": {
+    "message": "私密"
+  },
+  "event.field.reminder": {
+    "message": "提醒"
+  },
+  "event.field.repeat": {
+    "message": "重复"
+  },
+  "event.field.show_as": {
+    "message": "显示为"
+  },
+  "event.field.start": {
+    "message": "开始"
+  },
+  "event.field.title": {
+    "message": "标题"
+  },
+  "event.field.until": {
+    "message": "直到"
+  },
+  "event.field.zone": {
+    "message": "时区"
+  },
+  "event.invite.bad_addresses": {
+    "message": "要邀请的地址中有一些不正确。"
+  },
+  "event.invite.none_yet": {
+    "message": "请先填写要邀请的人。"
+  },
+  "event.invite.placeholder": {
+    "message": "要邀请的地址（如有）"
+  },
+  "event.main_window_closed": {
+    "message": "主窗口已关闭。"
+  },
+  "event.no_days": {
+    "message": "请选择日期。"
+  },
+  "event.no_title": {
+    "message": "（无标题）"
+  },
+  "event.no_writable_calendar": {
+    "message": "此帐户没有可添加事件的日历。"
+  },
+  "event.reminder.at_start": {
+    "message": "开始时"
+  },
+  "event.reminder.days": {
+    "message": "{count, plural, other {提前 # 天}}"
+  },
+  "event.reminder.hours": {
+    "message": "{count, plural, other {提前 # 小时}}"
+  },
+  "event.reminder.minutes": {
+    "message": "{count, plural, other {提前 # 分钟}}"
+  },
+  "event.reminder.none": {
+    "message": "无"
+  },
+  "event.reminder.weeks": {
+    "message": "{count, plural, other {提前 # 周}}"
+  },
+  "event.repeat.as_it_is": {
+    "message": "保持原样"
+  },
+  "event.repeat.bad_every": {
+    "message": "重复间隔应为 1 到 99。"
+  },
+  "event.repeat.daily": {
+    "message": "每天"
+  },
+  "event.repeat.every_n": {
+    "message": "每 {count} {unit}"
+  },
+  "event.repeat.monthly": {
+    "message": "每月"
+  },
+  "event.repeat.never": {
+    "message": "从不"
+  },
+  "event.repeat.no_end": {
+    "message": "无结束日期"
+  },
+  "event.repeat.repeats": {
+    "message": "重复"
+  },
+  "event.repeat.unit.days": {
+    "message": "天"
+  },
+  "event.repeat.unit.months": {
+    "message": "个月"
+  },
+  "event.repeat.unit.weeks": {
+    "message": "周"
+  },
+  "event.repeat.unit.years": {
+    "message": "年"
+  },
+  "event.repeat.until": {
+    "message": "直到 {day}"
+  },
+  "event.repeat.until_before_start": {
+    "message": "重复在事件开始之前就已结束。"
+  },
+  "event.repeat.weekdays": {
+    "message": "每个工作日"
+  },
+  "event.repeat.weekly": {
+    "message": "每周"
+  },
+  "event.repeat.yearly": {
+    "message": "每年"
+  },
+  "event.save": {
+    "message": "保存"
+  },
+  "event.series.all": {
+    "message": "所有事件"
+  },
+  "event.series.cancel": {
+    "message": "取消"
+  },
+  "event.series.delete.text": {
+    "message": "仅删除此事件，还是删除整个系列的所有事件？"
+  },
+  "event.series.delete.title": {
+    "message": "删除重复事件"
+  },
+  "event.series.edit.text": {
+    "message": "仅更改此事件，还是更改整个系列的所有事件？"
+  },
+  "event.series.edit.title": {
+    "message": "编辑重复事件"
+  },
+  "event.series.move.text": {
+    "message": "仅移动此事件，还是移动整个系列的所有事件？"
+  },
+  "event.series.move.title": {
+    "message": "移动重复事件"
+  },
+  "event.series.this": {
+    "message": "此事件"
+  },
+  "event.show_as.away": {
+    "message": "外出"
+  },
+  "event.show_as.busy": {
+    "message": "忙"
+  },
+  "event.show_as.free": {
+    "message": "空闲"
+  },
+  "event.show_as.tentative": {
+    "message": "暂定"
+  },
+  "folder.cancel": {
+    "message": "取消"
+  },
+  "folder.connecting": {
+    "message": "正在连接…"
+  },
+  "folder.delete.button": {
+    "message": "删除"
+  },
+  "folder.delete.label.text": {
+    "message": "其中的邮件保留在“所有邮件”中。"
+  },
+  "folder.delete.label.title": {
+    "message": "要删除 {label} 标签吗？"
+  },
+  "folder.delete.text": {
+    "message": "该文件夹、其中的文件夹及其所有邮件将从服务器上删除。"
+  },
+  "folder.delete.title": {
+    "message": "要永久删除 {folder} 吗？"
+  },
+  "folder.delete.to_trash.text": {
+    "message": "该文件夹及其中的邮件将移到 {trash}，可从那里恢复。"
+  },
+  "folder.delete.to_trash.title": {
+    "message": "要将 {folder} 移到 {trash} 吗？"
+  },
+  "folder.empty.button": {
+    "message": "清空"
+  },
+  "folder.empty.text": {
+    "message": "其中所有邮件将被永久删除。"
+  },
+  "folder.empty.title": {
+    "message": "要清空 {folder} 吗？"
+  },
+  "folder.failed.create": {
+    "message": "未能创建文件夹：{reason}"
+  },
+  "folder.failed.delete": {
+    "message": "未能删除文件夹：{reason}"
+  },
+  "folder.failed.empty": {
+    "message": "未能清空文件夹：{reason}"
+  },
+  "folder.failed.move": {
+    "message": "未能移动文件夹：{reason}"
+  },
+  "folder.failed.rename": {
+    "message": "未能重命名文件夹：{reason}"
+  },
+  "folder.heading": {
+    "message": "文件夹"
+  },
+  "folder.import.button": {
+    "message": "导入"
+  },
+  "folder.import.done": {
+    "message": "{count, plural, other {已导入 # 封邮件。}}"
+  },
+  "folder.import.failed": {
+    "message": "未能导入邮件：{reason}"
+  },
+  "folder.loading": {
+    "message": "正在加载…"
+  },
+  "folder.menu.delete": {
+    "message": "删除文件夹"
+  },
+  "folder.menu.empty": {
+    "message": "清空文件夹"
+  },
+  "folder.menu.import": {
+    "message": "导入邮件…"
+  },
+  "folder.menu.new": {
+    "message": "新建文件夹…"
+  },
+  "folder.menu.rename": {
+    "message": "重命名…"
+  },
+  "folder.name.missing": {
+    "message": "请为它命名。"
+  },
+  "folder.name.placeholder": {
+    "message": "名称"
+  },
+  "folder.new.tip": {
+    "message": "新建文件夹"
+  },
+  "folder.new.title": {
+    "message": "新建文件夹"
+  },
+  "folder.rename.title": {
+    "message": "重命名文件夹"
+  },
+  "folder.retry": {
+    "message": "重试"
+  },
+  "folder.role.all": {
+    "message": "所有邮件"
+  },
+  "folder.role.archive": {
+    "message": "存档"
+  },
+  "folder.role.drafts": {
+    "message": "草稿"
+  },
+  "folder.role.flagged": {
+    "message": "已加标志"
+  },
+  "folder.role.important": {
+    "message": "重要"
+  },
+  "folder.role.inbox": {
+    "message": "收件箱"
+  },
+  "folder.role.junk": {
+    "message": "垃圾邮件"
+  },
+  "folder.role.sent": {
+    "message": "已发送邮件"
+  },
+  "folder.role.trash": {
+    "message": "已删除邮件"
+  },
+  "folder.save": {
+    "message": "保存"
+  },
+  "folder.sign_in.browser": {
+    "message": "Sirona Mail 将在浏览器中打开 {provider}。请在那里登录并允许访问邮件、日历和联系人。"
+  },
+  "folder.sign_in.button": {
+    "message": "登录"
+  },
+  "folder.sign_in.open_again": {
+    "message": "重新打开 {provider}"
+  },
+  "folder.sign_in.password": {
+    "message": "请输入帐户密码。某些提供商（如 iCloud）需要在帐户安全设置中生成的 App 专用密码。"
+  },
+  "folder.sign_in.title": {
+    "message": "登录 {address}"
+  },
+  "folder.sign_in.waiting": {
+    "message": "请在浏览器的 {provider} 页面上完成登录。"
+  },
+  "folder.sign_in.with": {
+    "message": "使用 {provider} 登录"
+  },
+  "invitation.accept": {
+    "message": "接受"
+  },
+  "invitation.answer_failed": {
+    "message": "未能答复邀请：{reason}"
+  },
+  "invitation.answering": {
+    "message": "正在答复…"
+  },
+  "invitation.cancelled": {
+    "message": "此事件已取消。"
+  },
+  "invitation.decline": {
+    "message": "拒绝"
+  },
+  "invitation.mail.cancel.subject": {
+    "message": "已取消：{title}"
+  },
+  "invitation.mail.cancel.text": {
+    "message": "{who} 取消了 {title}（{when}）。"
+  },
+  "invitation.mail.subject": {
+    "message": "邀请：{title}"
+  },
+  "invitation.mail.text": {
+    "message": "{who} 邀请您参加：{title}，{when}。"
+  },
+  "invitation.mail.update.subject": {
+    "message": "已更新：{title}"
+  },
+  "invitation.mail.update.text": {
+    "message": "{who} 更改了 {title}。现在的时间是 {when}。"
+  },
+  "invitation.organizer": {
+    "message": "组织者：{who}"
+  },
+  "invitation.remove": {
+    "message": "从日历中移除"
+  },
+  "invitation.removed": {
+    "message": "已从您的日历中移除。"
+  },
+  "invitation.reply.subject": {
+    "message": "{answer, select, accepted {已接受} tentative {暂定} other {已拒绝}}：{title}"
+  },
+  "invitation.reply.text": {
+    "message": "{answer, select, accepted {{who} 已接受邀请。} tentative {{who} 已暂定接受邀请。} other {{who} 已拒绝邀请。}}"
+  },
+  "invitation.sent": {
+    "message": "邀请正在发送。"
+  },
+  "invitation.tentative": {
+    "message": "暂定"
+  },
+  "invitation.they_answered": {
+    "message": "{answer, select, accepted {{who} 已接受。} tentative {{who} 已暂定接受。} declined {{who} 已拒绝。} other {{who} 已答复。}}"
+  },
+  "invitation.you_answered": {
+    "message": "{answer, select, accepted {您已接受。} tentative {您已暂定接受。} declined {您已拒绝。} other {您已答复。}}"
+  },
+  "keys.accounts": {
+    "message": "切换到该位置的帐户"
+  },
+  "keys.archive": {
+    "message": "归档所选邮件"
+  },
+  "keys.close_tab": {
+    "message": "关闭邮件标签页"
+  },
+  "keys.delete": {
+    "message": "删除所选邮件"
+  },
+  "keys.forward": {
+    "message": "转发"
+  },
+  "keys.move": {
+    "message": "在邮件列表中移动"
+  },
+  "keys.new_mail": {
+    "message": "新建邮件"
+  },
+  "keys.reply": {
+    "message": "答复"
+  },
+  "keys.reply_all": {
+    "message": "全部答复"
+  },
+  "keys.search": {
+    "message": "查找"
+  },
+  "keys.select_all": {
+    "message": "选择列表中的所有邮件"
+  },
+  "keys.select_more": {
+    "message": "选择更多邮件"
+  },
+  "keys.send": {
+    "message": "发送（在撰写窗口中）"
+  },
+  "keys.settings": {
+    "message": "设置"
+  },
+  "keys.spans": {
+    "message": "日、工作周、周、月、年、日程"
+  },
+  "keys.step": {
+    "message": "日历后退和前进"
+  },
+  "keys.switcher": {
+    "message": "列出帐户；用方向键和 Enter 选择，Esc 关闭"
+  },
+  "keys.tabs": {
+    "message": "下一个邮件标签页（Shift：上一个）"
+  },
+  "keys.title": {
+    "message": "键盘快捷方式"
+  },
+  "keys.today": {
+    "message": "日历转到今天"
+  },
+  "keys.views": {
+    "message": "邮件、日历、联系人"
+  },
+  "mail.categories.bad_name": {
+    "message": "“{name}”无法在此处保存为类别。"
+  },
+  "mail.categories.unsupported": {
+    "message": "此帐户不保存类别。"
+  },
+  "mail.code.copied": {
+    "message": "已复制 {code}。"
+  },
+  "mail.code.copy": {
+    "message": "复制验证码"
+  },
+  "mail.delete_for_good.button": {
+    "message": "删除"
+  },
+  "mail.delete_for_good.text": {
+    "message": "它们将无法恢复。"
+  },
+  "mail.delete_for_good.title": {
+    "message": "{count, plural, =1 {要永久删除此邮件吗？} other {要永久删除 # 封邮件吗？}}"
+  },
+  "mail.done.archived": {
+    "message": "已归档。"
+  },
+  "mail.done.deleted": {
+    "message": "已删除。"
+  },
+  "mail.done.labelled": {
+    "message": "已添加标签 {label}。"
+  },
+  "mail.done.moved": {
+    "message": "已移到 {folder}。"
+  },
+  "mail.done.to_junk": {
+    "message": "已移到垃圾邮件。"
+  },
+  "mail.done.to_trash": {
+    "message": "已移到已删除邮件。"
+  },
+  "mail.done.unlabelled": {
+    "message": "已移除 {label} 标签。"
+  },
+  "mail.filter": {
+    "message": "筛选"
+  },
+  "mail.filter.all": {
+    "message": "全部"
+  },
+  "mail.filter.attachments": {
+    "message": "有附件"
+  },
+  "mail.filter.flagged": {
+    "message": "已加标志"
+  },
+  "mail.filter.to_me": {
+    "message": "发给我的"
+  },
+  "mail.filter.unread": {
+    "message": "未读"
+  },
+  "mail.folder.unknown": {
+    "message": "该文件夹"
+  },
+  "mail.group.last_week": {
+    "message": "上周"
+  },
+  "mail.group.today": {
+    "message": "今天"
+  },
+  "mail.group.yesterday": {
+    "message": "昨天"
+  },
+  "mail.labels_gmail_only": {
+    "message": "只有 Gmail 有标签"
+  },
+  "mail.list.conversations": {
+    "message": "按会话显示"
+  },
+  "mail.list.empty": {
+    "message": "{folder} 中没有内容"
+  },
+  "mail.list.empty.attachments": {
+    "message": "{folder} 中没有带附件的邮件"
+  },
+  "mail.list.empty.flagged": {
+    "message": "{folder} 中没有加标志的邮件"
+  },
+  "mail.list.empty.to_me": {
+    "message": "{folder} 中没有发给您的邮件"
+  },
+  "mail.list.empty.unread": {
+    "message": "{folder} 中没有未读邮件"
+  },
+  "mail.list.loading": {
+    "message": "正在加载…"
+  },
+  "mail.list.no_results": {
+    "message": "无结果"
+  },
+  "mail.list.no_results_in": {
+    "message": "在 {folder} 中无结果"
+  },
+  "mail.list.searching": {
+    "message": "正在搜索…"
+  },
+  "mail.menu.archive": {
+    "message": "存档"
+  },
+  "mail.menu.block_sender": {
+    "message": "阻止发件人"
+  },
+  "mail.menu.categories": {
+    "message": "类别"
+  },
+  "mail.menu.create_rule": {
+    "message": "创建规则…"
+  },
+  "mail.menu.delete": {
+    "message": "删除"
+  },
+  "mail.menu.flag": {
+    "message": "添加标志"
+  },
+  "mail.menu.open_tab": {
+    "message": "在新标签页中打开"
+  },
+  "mail.menu.open_window": {
+    "message": "在新窗口中打开"
+  },
+  "mail.menu.print": {
+    "message": "打印…"
+  },
+  "mail.menu.save_eml": {
+    "message": "另存为 .eml…"
+  },
+  "mail.menu.unflag": {
+    "message": "清除标志"
+  },
+  "mail.menu.view_source": {
+    "message": "查看源代码"
+  },
+  "mail.missing.all_mail": {
+    "message": "此帐户没有“所有邮件”文件夹。"
+  },
+  "mail.missing.archive": {
+    "message": "此帐户没有存档文件夹。"
+  },
+  "mail.missing.inbox": {
+    "message": "此帐户没有收件箱。"
+  },
+  "mail.missing.junk": {
+    "message": "此帐户没有垃圾邮件文件夹。"
+  },
+  "mail.missing.trash": {
+    "message": "此帐户没有已删除邮件文件夹。"
+  },
+  "mail.move_failed": {
+    "message": "未移动：{reason}"
+  },
+  "mail.new.count": {
+    "message": "{count, plural, other {# 封新邮件}}"
+  },
+  "mail.no_subject": {
+    "message": "（无主题）"
+  },
+  "mail.search.in_all_accounts": {
+    "message": "所有帐户中的“{query}”"
+  },
+  "mail.search.in_all_folders": {
+    "message": "所有文件夹中的“{query}”"
+  },
+  "mail.search.in_folder": {
+    "message": "{folder} 中的“{query}”"
+  },
+  "mail.search.scope.account": {
+    "message": "所有文件夹"
+  },
+  "mail.search.scope.all": {
+    "message": "所有帐户"
+  },
+  "mail.search.scope.folder": {
+    "message": "此文件夹"
+  },
+  "mail.sort": {
+    "message": "排序"
+  },
+  "mail.sort.a_first": {
+    "message": "A 在最上"
+  },
+  "mail.sort.date": {
+    "message": "日期"
+  },
+  "mail.sort.from": {
+    "message": "发件人"
+  },
+  "mail.sort.newest_first": {
+    "message": "最新在最上"
+  },
+  "mail.sort.oldest_first": {
+    "message": "最早在最上"
+  },
+  "mail.sort.subject": {
+    "message": "主题"
+  },
+  "mail.sort.z_first": {
+    "message": "Z 在最上"
+  },
+  "mail.tab.drop_here": {
+    "message": "拖放到此处以在新标签页中打开"
+  },
+  "mail.tab.messages": {
+    "message": "{count, plural, other {# 封邮件}}"
+  },
+  "mail.tab.no_message": {
+    "message": "无邮件"
+  },
+  "mail.undo": {
+    "message": "撤销"
+  },
+  "menu.edit": {
+    "message": "编辑"
+  },
+  "menu.file": {
+    "message": "文件"
+  },
+  "menu.folder": {
+    "message": "文件夹"
+  },
+  "menu.go": {
+    "message": "转到"
+  },
+  "menu.help": {
+    "message": "帮助"
+  },
+  "menu.hide_app": {
+    "message": "隐藏 Sirona Mail"
+  },
+  "menu.hide_others": {
+    "message": "隐藏其他"
+  },
+  "menu.message": {
+    "message": "邮件"
+  },
+  "menu.minimize": {
+    "message": "最小化"
+  },
+  "menu.services": {
+    "message": "服务"
+  },
+  "menu.show_all": {
+    "message": "全部显示"
+  },
+  "menu.tools": {
+    "message": "工具"
+  },
+  "menu.view": {
+    "message": "查看"
+  },
+  "menu.zoom": {
+    "message": "缩放"
+  },
+  "notes.change_failed": {
+    "message": "无法保存便笺：{reason}"
+  },
+  "notes.delete": {
+    "message": "删除便笺"
+  },
+  "notes.empty": {
+    "message": "还没有便笺。"
+  },
+  "notes.loading": {
+    "message": "正在加载便笺…"
+  },
+  "notes.no_results": {
+    "message": "没有匹配的便笺。"
+  },
+  "notes.none_open": {
+    "message": "选择一条便笺，或新建一条。"
+  },
+  "notify.calendar.not_changed": {
+    "message": "日历未更改：{reason}"
+  },
+  "notify.calendar_file.failed": {
+    "message": "未能处理日历文件：{reason}"
+  },
+  "notify.contact.not_changed": {
+    "message": "联系人未更改：{reason}"
+  },
+  "notify.contacts_file.failed": {
+    "message": "未能处理联系人文件：{reason}"
+  },
+  "notify.labels.not_changed": {
+    "message": "标签未更改：{reason}"
+  },
+  "notify.reminder.no_title": {
+    "message": "（无标题）"
+  },
+  "notify.reminder.snooze": {
+    "message": "推迟 {minutes} 分钟"
+  },
+  "notify.rule.not_saved": {
+    "message": "规则未保存：{reason}"
+  },
+  "outbox.account_gone": {
+    "message": "{account} 已不在此处，无法发送；邮件已重新打开。"
+  },
+  "outbox.failed": {
+    "message": "“{subject}”未发送：{reason}。邮件已重新打开。"
+  },
+  "outbox.later": {
+    "message": "将在 {when} 发送（需本应用保持运行）。打开其草稿可停止发送。"
+  },
+  "outbox.save_failed": {
+    "message": "发件箱未保存：{reason}"
+  },
+  "outbox.sending": {
+    "message": "正在发送…"
+  },
+  "outbox.undo": {
+    "message": "撤销"
+  },
+  "outbox.unscheduled": {
+    "message": "不会再稍后发送。"
+  },
+  "print.cc": {
+    "message": "抄送"
+  },
+  "print.date": {
+    "message": "%Y年%-m月%-d日%A %H:%M"
+  },
+  "print.date_label": {
+    "message": "日期"
+  },
+  "print.from": {
+    "message": "发件人"
+  },
+  "print.open_first": {
+    "message": "请先打开邮件，再打印。"
+  },
+  "print.to": {
+    "message": "收件人"
+  },
+  "print.write_failed": {
+    "message": "无法写入要打印的页面：{reason}"
+  },
+  "profile.backup.done": {
+    "message": "配置文件已备份到 {path}"
+  },
+  "profile.backup.failed": {
+    "message": "备份失败：{reason}"
+  },
+  "profile.backup.here": {
+    "message": "备份到此处"
+  },
+  "profile.backup.picker_failed": {
+    "message": "无法打开文件夹选择器：{reason}"
+  },
+  "profile.cancel": {
+    "message": "取消"
+  },
+  "profile.change.button": {
+    "message": "更改密码"
+  },
+  "profile.change.done": {
+    "message": "主密码已更改。"
+  },
+  "profile.change.title": {
+    "message": "更改主密码"
+  },
+  "profile.field.current": {
+    "message": "当前密码"
+  },
+  "profile.field.master": {
+    "message": "主密码"
+  },
+  "profile.field.new": {
+    "message": "新密码"
+  },
+  "profile.field.repeat": {
+    "message": "再次输入"
+  },
+  "profile.forget.button": {
+    "message": "忘记登录信息"
+  },
+  "profile.forget.text": {
+    "message": "您的帐户、邮件和设置会保留；您需要重新登录各个帐户。"
+  },
+  "profile.forget.title": {
+    "message": "要忘记已保存的登录信息吗？"
+  },
+  "profile.forgot": {
+    "message": "忘记密码了"
+  },
+  "profile.problem.differ": {
+    "message": "两次输入的密码不一致。"
+  },
+  "profile.problem.not_saved": {
+    "message": "无法保存配置文件。"
+  },
+  "profile.problem.too_short": {
+    "message": "至少 8 个字符。"
+  },
+  "profile.problem.wrong": {
+    "message": "这不是主密码。"
+  },
+  "profile.remove.about": {
+    "message": "之后已保存的登录信息仅能在此计算机上使用。"
+  },
+  "profile.remove.button": {
+    "message": "移除密码"
+  },
+  "profile.remove.done": {
+    "message": "主密码已移除。"
+  },
+  "profile.remove.title": {
+    "message": "移除主密码"
+  },
+  "profile.set.about": {
+    "message": "它会锁定已保存的登录信息。在新系统上恢复此配置文件后，输入一次即可继续使用。如果忘记，将无法找回。"
+  },
+  "profile.set.button": {
+    "message": "设置密码"
+  },
+  "profile.set.done": {
+    "message": "主密码已设置。"
+  },
+  "profile.set.title": {
+    "message": "设置主密码"
+  },
+  "profile.unlock.about": {
+    "message": "请输入此配置文件的主密码，以使用其中保存的登录信息。"
+  },
+  "profile.unlock.button": {
+    "message": "解锁"
+  },
+  "profile.unlock.done": {
+    "message": "已解锁保存的登录信息。"
+  },
+  "profile.unlock.title": {
+    "message": "解锁配置文件"
+  },
+  "profile.working": {
+    "message": "正在处理…"
+  },
+  "rail.accounts": {
+    "message": "帐户"
+  },
+  "rail.add_account": {
+    "message": "添加帐户"
+  },
+  "rail.menu.about": {
+    "message": "关于 Sirona Mail"
+  },
+  "rail.menu.accounts": {
+    "message": "帐户…"
+  },
+  "rail.menu.add_account": {
+    "message": "添加帐户…"
+  },
+  "rail.menu.rules": {
+    "message": "规则…"
+  },
+  "rail.menu.settings": {
+    "message": "设置…"
+  },
+  "rail.menu.shortcuts": {
+    "message": "键盘快捷方式"
+  },
+  "rail.narrow": {
+    "message": "仅图标"
+  },
+  "rail.settings": {
+    "message": "设置"
+  },
+  "rail.switcher_keys": {
+    "message": "{key}1…9 切换 · {key}0 打开列表"
+  },
+  "rail.wide": {
+    "message": "在图标旁显示名称"
+  },
+  "reading.add_contact": {
+    "message": "添加到联系人"
+  },
+  "reading.conversation": {
+    "message": "此会话中的其他邮件"
+  },
+  "reading.copy": {
+    "message": "复制"
+  },
+  "reading.date": {
+    "message": "%Y-%m-%d %a %H:%M"
+  },
+  "reading.edit_draft": {
+    "message": "编辑草稿"
+  },
+  "reading.forward": {
+    "message": "转发"
+  },
+  "reading.link.open": {
+    "message": "仍要打开"
+  },
+  "reading.link.text": {
+    "message": "链接文字显示的是 {named}，实际却指向 {url}。隐藏链接去向的邮件通常是诈骗。"
+  },
+  "reading.link.title": {
+    "message": "此链接将打开 {url}"
+  },
+  "reading.loading": {
+    "message": "正在加载…"
+  },
+  "reading.none": {
+    "message": "选择要阅读的项目"
+  },
+  "reading.pictures.always": {
+    "message": "始终显示此发件人的图片"
+  },
+  "reading.pictures.hidden": {
+    "message": "为保护您的隐私，已隐藏来自互联网的图片。"
+  },
+  "reading.pictures.show": {
+    "message": "显示图片"
+  },
+  "reading.reply": {
+    "message": "答复"
+  },
+  "reading.reply_all": {
+    "message": "全部答复"
+  },
+  "reading.selected": {
+    "message": "{count, plural, other {已选择 # 封邮件}}"
+  },
+  "reading.to": {
+    "message": "收件人：{address}"
+  },
+  "receipts.asked": {
+    "message": "发件人希望在您阅读此邮件时收到通知。"
+  },
+  "receipts.ignore": {
+    "message": "忽略"
+  },
+  "receipts.send": {
+    "message": "发送回执"
+  },
+  "respond.quote.date": {
+    "message": "%Y-%m-%d %a %H:%M"
+  },
+  "respond.quote.header": {
+    "message": "{from} 于 {date} 写道："
+  },
+  "ribbon.accounts": {
+    "message": "帐户"
+  },
+  "ribbon.actions": {
+    "message": "操作"
+  },
+  "ribbon.ai": {
+    "message": "AI"
+  },
+  "ribbon.arrange": {
+    "message": "排列"
+  },
+  "ribbon.clean_up": {
+    "message": "清理"
+  },
+  "ribbon.delete": {
+    "message": "删除"
+  },
+  "ribbon.go_to": {
+    "message": "转到"
+  },
+  "ribbon.home": {
+    "message": "开始"
+  },
+  "ribbon.import": {
+    "message": "导入"
+  },
+  "ribbon.mail": {
+    "message": "邮件"
+  },
+  "ribbon.move": {
+    "message": "移动"
+  },
+  "ribbon.new": {
+    "message": "新建"
+  },
+  "ribbon.options": {
+    "message": "选项"
+  },
+  "ribbon.reading": {
+    "message": "阅读"
+  },
+  "ribbon.respond": {
+    "message": "响应"
+  },
+  "ribbon.send_receive": {
+    "message": "发送/接收"
+  },
+  "ribbon.share": {
+    "message": "共享"
+  },
+  "ribbon.show": {
+    "message": "显示"
+  },
+  "ribbon.tags": {
+    "message": "标记"
+  },
+  "ribbon.zoom": {
+    "message": "缩放"
+  },
+  "rules.account_read_failed": {
+    "message": "无法读取该帐户的规则：{reason}"
+  },
+  "rules.attachment": {
+    "message": "带有附件"
+  },
+  "rules.bad_forward": {
+    "message": "“转发给”需要一个电子邮件地址。"
+  },
+  "rules.cancel": {
+    "message": "取消"
+  },
+  "rules.close": {
+    "message": "关闭"
+  },
+  "rules.delete": {
+    "message": "删除"
+  },
+  "rules.delete.title": {
+    "message": "要删除此规则吗？"
+  },
+  "rules.dont_move": {
+    "message": "不移动"
+  },
+  "rules.edit": {
+    "message": "编辑规则"
+  },
+  "rules.empty": {
+    "message": "还没有规则。"
+  },
+  "rules.field.forward": {
+    "message": "转发给"
+  },
+  "rules.field.from": {
+    "message": "发件人包含"
+  },
+  "rules.field.move_to": {
+    "message": "移到"
+  },
+  "rules.field.name": {
+    "message": "名称"
+  },
+  "rules.field.subject": {
+    "message": "主题包含"
+  },
+  "rules.field.to": {
+    "message": "收件人包含"
+  },
+  "rules.flag": {
+    "message": "添加标志"
+  },
+  "rules.forward.local": {
+    "message": "转发需要保存在服务器上的规则；此帐户的规则在本应用中运行。"
+  },
+  "rules.heading.then": {
+    "message": "执行以下操作"
+  },
+  "rules.heading.when": {
+    "message": "当新邮件到达时"
+  },
+  "rules.local": {
+    "message": "此服务器不保存规则，因此 Sirona Mail 会在打开时对收件箱的新邮件运行这些规则。"
+  },
+  "rules.locked": {
+    "message": "功能超出此处显示的内容；请在网页版中更改。"
+  },
+  "rules.main_closed": {
+    "message": "主窗口已关闭。"
+  },
+  "rules.mark_read": {
+    "message": "标记为已读"
+  },
+  "rules.need_then": {
+    "message": "请指定操作：移动、标记为已读或删除。"
+  },
+  "rules.need_when": {
+    "message": "请指定哪些邮件：填写发件人、收件人或主题。"
+  },
+  "rules.new": {
+    "message": "新建规则"
+  },
+  "rules.off": {
+    "message": "已关闭"
+  },
+  "rules.raise": {
+    "message": "上移：它将先于上面的规则检查"
+  },
+  "rules.read_failed": {
+    "message": "无法读取规则：{reason}"
+  },
+  "rules.reading": {
+    "message": "正在读取规则…"
+  },
+  "rules.run": {
+    "message": "立即对收件箱运行"
+  },
+  "rules.sample": {
+    "message": "示例帐户不保存规则。请先添加您自己的帐户。"
+  },
+  "rules.save": {
+    "message": "保存"
+  },
+  "rules.still_reading": {
+    "message": "仍在读取此帐户的规则；请稍后重试。"
+  },
+  "rules.summary.attachment": {
+    "message": "带有附件"
+  },
+  "rules.summary.delete": {
+    "message": "删除"
+  },
+  "rules.summary.every": {
+    "message": "每一封邮件"
+  },
+  "rules.summary.flag": {
+    "message": "添加标志"
+  },
+  "rules.summary.forward": {
+    "message": "转发给 {to}"
+  },
+  "rules.summary.from": {
+    "message": "发件人包含“{text}”"
+  },
+  "rules.summary.mark_read": {
+    "message": "标记为已读"
+  },
+  "rules.summary.move_to": {
+    "message": "移到 {folder}"
+  },
+  "rules.summary.subject": {
+    "message": "主题包含“{text}”"
+  },
+  "rules.summary.to": {
+    "message": "收件人包含“{text}”"
+  },
+  "rules.title": {
+    "message": "{account} 的规则"
+  },
+  "settings.ai.hint": {
+    "message": "默认关闭，开启后才启用。请选择您的 AI 服务，并粘贴您在该服务帐户中的 API 密钥；随后会列出其模型。文本仅发送给该服务。使用本机上的 Ollama 或 LM Studio 时，任何内容都不会离开本机。"
+  },
+  "settings.ai.key": {
+    "message": "API 密钥"
+  },
+  "settings.ai.key_saved": {
+    "message": "已保存；输入可替换，清空则移除"
+  },
+  "settings.ai.model": {
+    "message": "模型"
+  },
+  "settings.ai.never": {
+    "message": "绝不发送：加密邮件、登录验证码、密码重置和垃圾邮件中的邮件。每封邮件最多发送 12,000 个字符。"
+  },
+  "settings.ai.not_allowed": {
+    "message": "仅本机上的服务器允许使用明文 http://；请使用 https://。"
+  },
+  "settings.ai.on": {
+    "message": "使用 AI"
+  },
+  "settings.ai.review": {
+    "message": "在发送前显示撰写窗口的 AI 写作将发送的内容"
+  },
+  "settings.ai.review_group": {
+    "message": "发送前"
+  },
+  "settings.ai.sent": {
+    "message": "最近 30 天内发送的内容"
+  },
+  "settings.ai.sent_hint": {
+    "message": "每个请求都按发送时的原样保存在此计算机上。"
+  },
+  "settings.ai.server": {
+    "message": "地址"
+  },
+  "settings.ai.server_group": {
+    "message": "模型服务器"
+  },
+  "settings.apply": {
+    "message": "应用"
+  },
+  "settings.autostart": {
+    "message": "随系统启动"
+  },
+  "settings.autostart.failed": {
+    "message": "无法设置随系统启动：{reason}"
+  },
+  "settings.badge": {
+    "message": "应用图标"
+  },
+  "settings.badge.show": {
+    "message": "在任务栏图标上显示未读数"
+  },
+  "settings.blocked": {
+    "message": "被阻止的发件人"
+  },
+  "settings.blocked.list": {
+    "message": "已阻止"
+  },
+  "settings.cancel": {
+    "message": "取消"
+  },
+  "settings.command_bar.ribbon": {
+    "message": "功能区"
+  },
+  "settings.command_bar.simplified": {
+    "message": "简化功能区"
+  },
+  "settings.command_bar.toolbar": {
+    "message": "工具栏"
+  },
+  "settings.commands": {
+    "message": "命令"
+  },
+  "settings.density": {
+    "message": "密度"
+  },
+  "settings.density.compact": {
+    "message": "紧凑"
+  },
+  "settings.density.normal": {
+    "message": "标准"
+  },
+  "settings.density.roomy": {
+    "message": "宽松"
+  },
+  "settings.directory": {
+    "message": "公司目录（LDAP）"
+  },
+  "settings.directory.address": {
+    "message": "服务器"
+  },
+  "settings.directory.base": {
+    "message": "搜索基准"
+  },
+  "settings.directory.hint": {
+    "message": "撰写地址时会建议在其中找到的人员。"
+  },
+  "settings.directory.password": {
+    "message": "密码"
+  },
+  "settings.directory.user": {
+    "message": "用户"
+  },
+  "settings.empty": {
+    "message": "垃圾邮件和已删除邮件"
+  },
+  "settings.empty.after": {
+    "message": "删除已删除邮件和垃圾邮件中超过以下天数的邮件"
+  },
+  "settings.empty.days": {
+    "message": "天"
+  },
+  "settings.empty.hint": {
+    "message": "从本应用首次在那里看到它时起计算（应用运行期间）。"
+  },
+  "settings.first_day": {
+    "message": "一周的第一天"
+  },
+  "settings.first_day.monday": {
+    "message": "星期一"
+  },
+  "settings.first_day.saturday": {
+    "message": "星期六"
+  },
+  "settings.first_day.sunday": {
+    "message": "星期日"
+  },
+  "settings.forget": {
+    "message": "忘记"
+  },
+  "settings.language": {
+    "message": "语言"
+  },
+  "settings.language.system": {
+    "message": "跟随系统"
+  },
+  "settings.mark_read": {
+    "message": "标记为已读"
+  },
+  "settings.mark_read.after": {
+    "message": "在以下时间后标记为已读"
+  },
+  "settings.mark_read.seconds": {
+    "message": "秒"
+  },
+  "settings.master": {
+    "message": "主密码"
+  },
+  "settings.master.change": {
+    "message": "更改…"
+  },
+  "settings.master.forget_here": {
+    "message": "在本机上忘记"
+  },
+  "settings.master.forgotten": {
+    "message": "下次启动时会要求输入主密码。"
+  },
+  "settings.master.locked": {
+    "message": "已保存的登录信息已锁定。请输入主密码以在此计算机上使用。"
+  },
+  "settings.master.none": {
+    "message": "如果没有主密码，已保存的登录信息仅能在此计算机上使用。重装系统后，需要重新登录各个帐户。"
+  },
+  "settings.master.remove": {
+    "message": "移除…"
+  },
+  "settings.master.set": {
+    "message": "已保存的登录信息由您的主密码锁定。恢复此配置文件后，输入一次即可继续。"
+  },
+  "settings.master.set_button": {
+    "message": "设置主密码…"
+  },
+  "settings.master.unlock": {
+    "message": "解锁…"
+  },
+  "settings.menu_bar": {
+    "message": "显示菜单栏"
+  },
+  "settings.ok": {
+    "message": "确定"
+  },
+  "settings.page.ai": {
+    "message": "AI 助手"
+  },
+  "settings.page.appearance": {
+    "message": "外观"
+  },
+  "settings.page.calendar": {
+    "message": "日历"
+  },
+  "settings.page.mail": {
+    "message": "邮件"
+  },
+  "settings.page.profile": {
+    "message": "配置文件"
+  },
+  "settings.pictures": {
+    "message": "图片"
+  },
+  "settings.pictures.always": {
+    "message": "始终显示图片"
+  },
+  "settings.pictures.hint": {
+    "message": "来自互联网的图片可能让发件人知道您打开了邮件。"
+  },
+  "settings.pictures.trusted": {
+    "message": "始终显示以下发件人的图片"
+  },
+  "settings.profile.back_up": {
+    "message": "备份配置文件…"
+  },
+  "settings.profile.folder": {
+    "message": "配置文件夹"
+  },
+  "settings.profile.move_hint": {
+    "message": "要迁移到新计算机，请将备份恢复到那台计算机的配置文件夹中。"
+  },
+  "settings.templates": {
+    "message": "模板"
+  },
+  "settings.templates.remove": {
+    "message": "移除"
+  },
+  "settings.text_size": {
+    "message": "文本大小"
+  },
+  "settings.text_size.larger": {
+    "message": "较大"
+  },
+  "settings.text_size.largest": {
+    "message": "最大"
+  },
+  "settings.text_size.normal": {
+    "message": "标准"
+  },
+  "settings.text_size.smaller": {
+    "message": "较小"
+  },
+  "settings.theme": {
+    "message": "主题"
+  },
+  "settings.theme.dark": {
+    "message": "深色"
+  },
+  "settings.theme.light": {
+    "message": "浅色"
+  },
+  "settings.theme.system": {
+    "message": "系统"
+  },
+  "settings.title": {
+    "message": "设置"
+  },
+  "settings.tray.show": {
+    "message": "在系统托盘中显示图标"
+  },
+  "settings.undo_send": {
+    "message": "撤销发送"
+  },
+  "settings.undo_send.off": {
+    "message": "关闭"
+  },
+  "settings.undo_send.seconds": {
+    "message": "{seconds} 秒"
+  },
+  "settings.updates": {
+    "message": "更新"
+  },
+  "settings.updates.check": {
+    "message": "有新版本时通知我"
+  },
+  "settings.work_hours": {
+    "message": "工作时间"
+  },
+  "settings.zone": {
+    "message": "第二时区"
+  },
+  "settings.zone.find": {
+    "message": "查找城市"
+  },
+  "settings.zone.none": {
+    "message": "无"
+  },
+  "share.choose": {
+    "message": "选择要传递的帐户。"
+  },
+  "share.code_apart": {
+    "message": "代码请与文本分开传递，例如口头告知；单凭文本打不开任何内容。"
+  },
+  "share.copy": {
+    "message": "复制文本"
+  },
+  "share.how": {
+    "message": "在另一台设备上：帐户 › 从其他设备添加，然后输入此代码。"
+  },
+  "share.make": {
+    "message": "生成代码"
+  },
+  "share.making": {
+    "message": "正在生成…"
+  },
+  "share.no_oauth": {
+    "message": "Google 和 Microsoft 登录信息不会传递：另一台设备需自行登录。"
+  },
+  "share.no_qr": {
+    "message": "内容太长，无法生成 QR 码；请传递文本或文件。"
+  },
+  "share.not_saved": {
+    "message": "未保存：{reason}"
+  },
+  "share.passwords": {
+    "message": "包含密码"
+  },
+  "share.receive.about": {
+    "message": "粘贴从另一台设备共享的文本，或打开其文件。"
+  },
+  "share.receive.add": {
+    "message": "添加帐户"
+  },
+  "share.receive.added": {
+    "message": "{count, plural, =0 {这些帐户此处均已存在。} other {已添加 # 个帐户。}}"
+  },
+  "share.receive.code": {
+    "message": "代码"
+  },
+  "share.receive.not_added": {
+    "message": "未添加 {address}：{reason}"
+  },
+  "share.receive.open": {
+    "message": "打开文件…"
+  },
+  "share.receive.opening": {
+    "message": "正在打开…"
+  },
+  "share.receive.title": {
+    "message": "从其他设备添加"
+  },
+  "share.receive.unreadable": {
+    "message": "无法读取该文件：{reason}"
+  },
+  "share.save": {
+    "message": "保存到文件…"
+  },
+  "share.saved": {
+    "message": "已保存为 {path}。"
+  },
+  "share.title": {
+    "message": "共享帐户"
+  },
+  "shared.add": {
+    "message": "添加"
+  },
+  "shared.address": {
+    "message": "地址"
+  },
+  "shared.asking": {
+    "message": "正在询问服务器…"
+  },
+  "shared.bad_address": {
+    "message": "请输入一个电子邮件地址。"
+  },
+  "shared.exists": {
+    "message": "此地址已在此处打开。"
+  },
+  "shared.intro.address": {
+    "message": "请输入 {owner} 可打开的邮箱地址，例如团队的共享邮箱。它以 {owner} 身份登录。"
+  },
+  "shared.intro.listed": {
+    "message": "其他人在其服务器上与此帐户共享的邮箱。请选择一个："
+  },
+  "shared.list_failed": {
+    "message": "无法列出共享邮箱：{reason}"
+  },
+  "shared.name": {
+    "message": "名称"
+  },
+  "shared.none": {
+    "message": "服务器未列出与此帐户共享的邮箱。"
+  },
+  "shared.note": {
+    "message": "您从中发送的邮件将以此地址发出；服务器必须允许此帐户以该地址发送。"
+  },
+  "shared.pick_one": {
+    "message": "请从列表中选择一个邮箱。"
+  },
+  "shared.title": {
+    "message": "添加共享邮箱"
+  },
+  "shared.unoffered": {
+    "message": "此帐户无法打开共享邮箱：Gmail 和 POP3 不支持。"
+  },
+  "snooze.button": {
+    "message": "推迟"
+  },
+  "snooze.done": {
+    "message": "已推迟到 {when}。"
+  },
+  "snooze.folder_failed": {
+    "message": "无法创建文件夹 {folder}。"
+  },
+  "snooze.later_today": {
+    "message": "今天稍后"
+  },
+  "snooze.next_week": {
+    "message": "下周"
+  },
+  "snooze.pick": {
+    "message": "选择日期和时间…"
+  },
+  "snooze.pick.action": {
+    "message": "推迟"
+  },
+  "snooze.pick.title": {
+    "message": "推迟到"
+  },
+  "snooze.save_failed": {
+    "message": "推迟设置未保存：{reason}"
+  },
+  "snooze.this_weekend": {
+    "message": "本周末"
+  },
+  "snooze.tomorrow": {
+    "message": "明天"
+  },
+  "snooze.when": {
+    "message": "%-m月%-d日 %a %H:%M"
+  },
+  "tasks.cancel": {
+    "message": "取消"
+  },
+  "tasks.change_failed": {
+    "message": "任务未更改：{reason}"
+  },
+  "tasks.completed": {
+    "message": "已完成（{count}）"
+  },
+  "tasks.delete": {
+    "message": "删除"
+  },
+  "tasks.dialog.edit": {
+    "message": "编辑任务"
+  },
+  "tasks.due": {
+    "message": "截止日期 {due}"
+  },
+  "tasks.edit": {
+    "message": "编辑"
+  },
+  "tasks.empty": {
+    "message": "此列表中没有任务。"
+  },
+  "tasks.field.due": {
+    "message": "截止日期"
+  },
+  "tasks.field.notes": {
+    "message": "备注"
+  },
+  "tasks.field.title": {
+    "message": "标题"
+  },
+  "tasks.loading": {
+    "message": "正在加载…"
+  },
+  "tasks.no_due": {
+    "message": "无截止日期"
+  },
+  "tasks.no_lists": {
+    "message": "此帐户没有任务列表。"
+  },
+  "tasks.no_results": {
+    "message": "没有匹配的任务。"
+  },
+  "tasks.save": {
+    "message": "保存"
+  },
+  "tasks.title": {
+    "message": "任务"
+  },
+  "templates.no_subject": {
+    "message": "（无主题）"
+  },
+  "time.at": {
+    "message": "时间"
+  },
+  "time.cancel": {
+    "message": "取消"
+  },
+  "time.in_past": {
+    "message": "请选择一个将来的时间。"
+  },
+  "toolbar.archive": {
+    "message": "存档"
+  },
+  "toolbar.back": {
+    "message": "后退"
+  },
+  "toolbar.delete": {
+    "message": "删除"
+  },
+  "toolbar.export_contacts": {
+    "message": "导出…"
+  },
+  "toolbar.export_contacts.tip": {
+    "message": "将所有人保存到 .vcf 文件"
+  },
+  "toolbar.flag": {
+    "message": "标志"
+  },
+  "toolbar.forward": {
+    "message": "前进"
+  },
+  "toolbar.forward_mail": {
+    "message": "转发"
+  },
+  "toolbar.icon_size": {
+    "message": "图标大小"
+  },
+  "toolbar.icon_size.default": {
+    "message": "默认"
+  },
+  "toolbar.icon_size.huge": {
+    "message": "特大（48×48）"
+  },
+  "toolbar.icon_size.large": {
+    "message": "大（32×32）"
+  },
+  "toolbar.icon_size.medium": {
+    "message": "中（22×22）"
+  },
+  "toolbar.icon_size.small": {
+    "message": "小（16×16）"
+  },
+  "toolbar.import_contacts": {
+    "message": "导入…"
+  },
+  "toolbar.import_contacts.tip": {
+    "message": "添加 .vcf 文件中的人员"
+  },
+  "toolbar.label": {
+    "message": "标签"
+  },
+  "toolbar.label.remove": {
+    "message": "移除“{name}”"
+  },
+  "toolbar.light_mail": {
+    "message": "浅色邮件"
+  },
+  "toolbar.light_mail.off": {
+    "message": "以深色模式显示邮件"
+  },
+  "toolbar.light_mail.on": {
+    "message": "以浅色模式显示邮件"
+  },
+  "toolbar.move": {
+    "message": "移动"
+  },
+  "toolbar.new_contact": {
+    "message": "新建联系人"
+  },
+  "toolbar.new_event": {
+    "message": "新建事件"
+  },
+  "toolbar.new_group": {
+    "message": "新建组"
+  },
+  "toolbar.new_mail": {
+    "message": "新建邮件"
+  },
+  "toolbar.new_note": {
+    "message": "新建便笺"
+  },
+  "toolbar.new_task": {
+    "message": "新建任务"
+  },
+  "toolbar.not_junk": {
+    "message": "非垃圾邮件"
+  },
+  "toolbar.read_unread": {
+    "message": "已读/未读"
+  },
+  "toolbar.reply": {
+    "message": "答复"
+  },
+  "toolbar.reply_all": {
+    "message": "全部答复"
+  },
+  "toolbar.report_junk": {
+    "message": "举报"
+  },
+  "toolbar.side_pane": {
+    "message": "显示或隐藏侧边窗格"
+  },
+  "toolbar.style.icons": {
+    "message": "仅图标"
+  },
+  "toolbar.style.icons_text": {
+    "message": "图标和文字"
+  },
+  "toolbar.style.text": {
+    "message": "仅文字"
+  },
+  "toolbar.style.text_under": {
+    "message": "图标下方显示文字"
+  },
+  "toolbar.tasks": {
+    "message": "任务"
+  },
+  "toolbar.text_position": {
+    "message": "文字位置"
+  },
+  "toolbar.today": {
+    "message": "今天"
+  },
+  "tray.new_mail": {
+    "message": "新建邮件"
+  },
+  "tray.no_unread": {
+    "message": "没有未读邮件"
+  },
+  "tray.open": {
+    "message": "打开 Sirona Mail"
+  },
+  "tray.quit": {
+    "message": "退出"
+  },
+  "tray.unread": {
+    "message": "{count} 封未读"
+  },
+  "unsubscribe.button": {
+    "message": "退订"
+  },
+  "unsubscribe.done": {
+    "message": "已退订。邮件列表可能需要几天才生效。"
+  },
+  "unsubscribe.failed": {
+    "message": "未能退订：{reason}"
+  },
+  "unsubscribe.list": {
+    "message": "此邮件来自邮件列表。"
+  },
+  "unsubscribe.text": {
+    "message": "系统会立即通知该列表；不会打开任何页面。"
+  },
+  "unsubscribe.title": {
+    "message": "要退订 {sender} 吗？"
+  },
+  "viewer.status.attachments": {
+    "message": "{count, plural, other {# 个附件}}"
+  },
+  "viewer.status.fitted": {
+    "message": "已缩小以适应窗口（{percent}%）"
+  },
+  "viewer.status.html": {
+    "message": "HTML"
+  },
+  "viewer.status.pictures_blocked": {
+    "message": "已阻止远程图片"
+  },
+  "viewer.status.pictures_shown": {
+    "message": "已显示远程图片"
+  },
+  "viewer.status.plain": {
+    "message": "纯文本"
+  },
+  "viewer.zoom.in": {
+    "message": "放大"
+  },
+  "viewer.zoom.out": {
+    "message": "缩小"
+  },
+  "viewer.zoom.reset": {
+    "message": "恢复到 100%"
+  },
+  "common.close": {
+    "message": "关闭"
+  },
+  "common.more": {
+    "message": "更多操作"
+  },
+  "calendar.month.previous": {
+    "message": "上个月"
+  },
+  "calendar.month.next": {
+    "message": "下个月"
+  },
+  "settings.ai.key_paste": {
+    "message": "粘贴该服务网站上的密钥"
+  },
+  "settings.ai.model_choose": {
+    "message": "选择模型"
+  },
+  "settings.ai.model_find": {
+    "message": "查找模型"
+  },
+  "settings.ai.model_hint": {
+    "message": "模型名称"
+  },
+  "settings.ai.other": {
+    "message": "其他服务器…"
+  },
+  "settings.ai.service": {
+    "message": "服务"
+  },
+  "settings.ai.models_failed": {
+    "message": "该服务未提供模型列表：{reason}"
+  },
+  "ai.translate.asking": {
+    "message": "正在翻译为{to}…"
+  },
+  "ai.translate.done": {
+    "message": "已翻译：{from} → {to}"
+  },
+  "ai.translate.into": {
+    "message": "翻译为{to}"
+  },
+  "ai.translate.language": {
+    "message": "翻译为"
+  },
+  "ai.translate.original": {
+    "message": "显示原文"
+  },
+  "ai.translate.check": {
+    "message": "由 {model} 翻译，可能有误；重要内容请核对。"
+  },
+  "ai.translate.nothing": {
+    "message": "此邮件没有可翻译的文本。"
+  },
+  "mail.group.this_week": {
+    "message": "本周"
+  },
+  "mail.group.this_month": {
+    "message": "本月"
+  },
+  "mail.group.last_month": {
+    "message": "上个月"
+  },
+  "settings.ai.sent_open": {
+    "message": "{count, plural, =0 {尚未发送任何内容} other {显示 # 个请求…}}"
+  },
+  "attachments.download": {
+    "message": "下载"
+  },
+  "attachments.print": {
+    "message": "打印"
+  },
+  "ribbon.reading_pane.right": {
+    "message": "显示在右侧"
+  },
+  "ribbon.reading_pane.bottom": {
+    "message": "显示在底部"
+  },
+  "ribbon.reading_pane.off": {
+    "message": "铺满屏幕"
+  },
+  "ribbon.reading_pane.popout": {
+    "message": "仅弹出窗口"
+  },
+  "ribbon.density.roomy": {
+    "message": "宽松"
+  },
+  "ribbon.density.cozy": {
+    "message": "适中"
+  },
+  "ribbon.density.compact": {
+    "message": "紧凑"
+  },
+  "ribbon.view_settings": {
+    "message": "视图设置"
+  },
+  "ribbon.conversations": {
+    "message": "会话"
+  },
+  "ribbon.message_preview": {
+    "message": "邮件预览"
+  },
+  "ribbon.ribbon": {
+    "message": "功能区"
+  },
+  "ribbon.folder_pane": {
+    "message": "文件夹窗格"
+  },
+  "ribbon.reading_pane": {
+    "message": "阅读窗格"
+  },
+  "ribbon.density": {
+    "message": "密度"
+  },
+  "ribbon.settings": {
+    "message": "设置"
+  },
+  "ribbon.messages": {
+    "message": "邮件"
+  },
+  "ribbon.layout": {
+    "message": "布局"
+  },
+  "mail.column.from": {
+    "message": "发件人"
+  },
+  "mail.column.subject": {
+    "message": "主题"
+  },
+  "mail.column.received": {
+    "message": "接收时间"
+  },
+  "reading.close": {
+    "message": "关闭"
+  },
+  "reading.previous": {
+    "message": "上一封邮件"
+  },
+  "reading.next": {
+    "message": "下一封邮件"
+  },
+  "toolbar.block": {
+    "message": "阻止"
+  },
+  "toolbar.meeting": {
+    "message": "会议"
+  },
+  "toolbar.meeting.tip": {
+    "message": "以会议答复：邀请此邮件中的所有人"
+  },
+  "toolbar.categorize": {
+    "message": "分类"
+  },
+  "toolbar.print": {
+    "message": "打印"
+  },
+  "ribbon.print": {
+    "message": "打印"
+  },
+  "calendar.span.days": {
+    "message": "{count} 天"
+  },
+  "calendar.span.day_count": {
+    "message": "{count, plural, other {# 天}}"
+  },
+  "ribbon.time_scale": {
+    "message": "时间刻度"
+  },
+  "ribbon.time_scale.minutes": {
+    "message": "{minutes} 分钟"
+  },
+  "ribbon.calendar_settings": {
+    "message": "日历设置"
+  },
+  "settings.time_scale": {
+    "message": "时间刻度"
+  },
+  "settings.week_numbers": {
+    "message": "显示周数"
+  },
+  "contacts.favourites": {
+    "message": "收藏"
+  },
+  "toolbar.email_contact": {
+    "message": "发送电子邮件"
+  },
+  "toolbar.share_vcard": {
+    "message": "以 vCard 共享"
+  },
+  "toolbar.favourite": {
+    "message": "收藏"
+  },
+  "ribbon.name_order": {
+    "message": "姓名显示"
+  },
+  "ribbon.name_order.first": {
+    "message": "名在前"
+  },
+  "ribbon.name_order.last": {
+    "message": "姓在前"
+  }
+}

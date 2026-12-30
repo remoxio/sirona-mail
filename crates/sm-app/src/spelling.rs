@@ -1,4 +1,4 @@
-// Spell checking with the system's Hunspell dictionaries: the user's language, then English.
+// Spell checking with the system's Hunspell dictionaries: the app's language, the system's, then English.
 use std::cell::RefCell;
 use std::collections::HashSet;
 use std::ops::Range;
@@ -32,32 +32,55 @@ const MOST_GUESSES: usize = 6;
 
 #[derive(Clone)]
 pub struct Speller {
-    // Filled once loaded off the UI thread; checks nothing until then.
-    dictionaries: Arc<OnceLock<Vec<Dictionary>>>,
+    // Filled once loaded off the UI thread, each with its language; checks nothing until then.
+    dictionaries: Arc<OnceLock<Vec<(String, Dictionary)>>>,
     learned: Rc<RefCell<HashSet<String>>>,
     file: PathBuf,
 }
 
 impl Global for Speller {}
 
-// "hu_HU.UTF-8" → hu_HU, then English.
-fn languages() -> Vec<String> {
+// The app's language ("pt-BR" → pt_BR, "de" any de_*), the system's ("hu_HU.UTF-8" → hu_HU), then English.
+fn languages(app: &str) -> Vec<String> {
+    let app = (!app.starts_with("en") && !app.starts_with("zh")).then(|| app.replace('-', "_"));
     let set =
         ["LC_ALL", "LC_MESSAGES", "LANG"].iter().find_map(|name| std::env::var(name).ok().filter(|v| !v.is_empty()));
     // macOS and Windows give no LANG; their locale reads "hu-HU".
     let set = set.or_else(|| sm_core::l10n::system_locale().map(|tag| tag.replace('-', "_")));
     let own = set.and_then(|value| value.split(['.', '@']).next().map(str::to_string)).filter(|own| own.contains('_'));
-    let mut wanted: Vec<String> = own.into_iter().collect();
+    let mut wanted: Vec<String> = app.into_iter().collect();
+    // The system's region of the same language is the better pick: de_AT before any de_*.
+    if let Some(own) = own {
+        match wanted.first().is_some_and(|app| own.starts_with(&format!("{app}_"))) {
+            true => wanted[0] = own,
+            false if !wanted.contains(&own) => wanted.push(own),
+            false => {}
+        }
+    }
     if !wanted.iter().any(|language| language.starts_with("en_")) {
         wanted.push("en_US".into());
     }
     wanted
 }
 
+// A bare language ("de") takes the first of its regions found.
 fn load(folders: &[PathBuf], language: &str) -> Option<Dictionary> {
     folders.iter().find_map(|folder| {
-        let aff = std::fs::read_to_string(folder.join(format!("{language}.aff"))).ok()?;
-        let dic = std::fs::read_to_string(folder.join(format!("{language}.dic"))).ok()?;
+        let name = match language.contains('_') {
+            true => language.to_string(),
+            false => {
+                let mut regions: Vec<String> = std::fs::read_dir(folder)
+                    .ok()?
+                    .flatten()
+                    .filter_map(|entry| entry.file_name().into_string().ok()?.strip_suffix(".aff").map(str::to_string))
+                    .filter(|name| name.strip_prefix(language).is_some_and(|rest| rest.starts_with('_')))
+                    .collect();
+                regions.sort();
+                regions.into_iter().next()?
+            }
+        };
+        let aff = std::fs::read_to_string(folder.join(format!("{name}.aff"))).ok()?;
+        let dic = std::fs::read_to_string(folder.join(format!("{name}.dic"))).ok()?;
         Dictionary::new(&aff, &dic)
             .map_err(|error| eprintln!("the {language} dictionary could not be read: {error}"))
             .ok()
@@ -72,7 +95,13 @@ impl Speller {
         let own = file.with_file_name("dictionaries");
         std::thread::spawn(move || {
             let folders = folders(own);
-            let _ = filling.set(languages().iter().filter_map(|language| load(&folders, language)).collect());
+            let wanted = languages(sm_core::l10n::language());
+            let _ = filling.set(
+                wanted
+                    .into_iter()
+                    .filter_map(|language| Some((language.clone(), load(&folders, &language)?)))
+                    .collect(),
+            );
         });
         let learned = std::fs::read_to_string(&file).unwrap_or_default().lines().map(str::to_string).collect();
         Self { dictionaries, learned: Rc::new(RefCell::new(learned)), file }
@@ -80,9 +109,12 @@ impl Speller {
 
     fn known(&self, word: &str) -> bool {
         let Some(dictionaries) = self.dictionaries.get() else { return true };
-        dictionaries.is_empty()
+        // Thai, Chinese, Hindi… only by their own dictionary, never flagged by English's.
+        let latin = word.chars().all(|c| (c as u32) < 0x530);
+        let fit = |language: &str| latin || !language.starts_with("en_");
+        dictionaries.iter().all(|(language, _)| !fit(language))
             || self.learned.borrow().contains(word)
-            || dictionaries.iter().any(|dictionary| dictionary.check(word))
+            || dictionaries.iter().any(|(language, dictionary)| fit(language) && dictionary.check(word))
     }
 }
 
@@ -132,7 +164,7 @@ impl SpellChecker for Speller {
 
     fn guesses(&self, word: &str, _: &App) -> Vec<SharedString> {
         let mut guesses = Vec::new();
-        for dictionary in self.dictionaries.get().into_iter().flatten() {
+        for (_, dictionary) in self.dictionaries.get().into_iter().flatten() {
             let mut found = Vec::new();
             dictionary.suggest(word, &mut found);
             guesses.extend(found.into_iter().filter(|guess| !guesses.contains(guess)).collect::<Vec<_>>());
@@ -154,7 +186,26 @@ impl SpellChecker for Speller {
 
 #[cfg(test)]
 mod tests {
-    use super::{folders, load, words};
+    use super::{folders, languages, load, words};
+
+    #[test]
+    fn english_leaves_other_scripts_alone() {
+        let english = spellbook::Dictionary::new("SET UTF-8\n", "1\nhello\n").unwrap();
+        let speller = super::Speller {
+            dictionaries: std::sync::Arc::new(std::sync::OnceLock::from(vec![("en_US".to_string(), english)])),
+            learned: Default::default(),
+            file: Default::default(),
+        };
+        assert!(speller.known("hello") && speller.known("สวัสดี") && !speller.known("helo"));
+    }
+
+    #[test]
+    fn picks_the_apps_language_then_english() {
+        let wanted = languages("pt-BR");
+        assert_eq!(wanted.first().map(String::as_str), Some("pt_BR"));
+        assert!(wanted.iter().any(|language| language.starts_with("en_")));
+        assert!(!languages("zh-Hans").iter().any(|language| language.starts_with("zh")));
+    }
 
     #[test]
     fn finds_a_dictionary_in_the_profile() {
@@ -163,8 +214,9 @@ mod tests {
         std::fs::write(own.join("xx_XX.aff"), "SET UTF-8\n").unwrap();
         std::fs::write(own.join("xx_XX.dic"), "1\nszia\n").unwrap();
         let found = load(&folders(own.clone()), "xx_XX").map(|dictionary| dictionary.check("szia"));
+        let by_language = load(&folders(own.clone()), "xx").map(|dictionary| dictionary.check("szia"));
         std::fs::remove_dir_all(own).unwrap();
-        assert_eq!(found, Some(true));
+        assert_eq!((found, by_language), (Some(true), Some(true)));
     }
 
     #[test]

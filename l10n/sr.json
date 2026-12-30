@@ -1,0 +1,3644 @@
+{
+  "about.close": {
+    "message": "Затвори"
+  },
+  "about.libraries": {
+    "message": "Библиотеке"
+  },
+  "about.licence.lead": {
+    "message": "Слободан софтвер под лиценцом"
+  },
+  "about.made_with": {
+    "message": "Направљено помоћу"
+  },
+  "about.part.async_imap": {
+    "message": "Комуницира са IMAP серверима."
+  },
+  "about.part.blitz": {
+    "message": "Приказује HTML поруке."
+  },
+  "about.part.calcard": {
+    "message": "Чита и уписује календаре и картице контаката."
+  },
+  "about.part.chrono": {
+    "message": "Датуми и временске зоне."
+  },
+  "about.part.gpui": {
+    "message": "Исцртава прозоре."
+  },
+  "about.part.gpui_kit": {
+    "message": "Дугмад, листе, менији и дијалози."
+  },
+  "about.part.hickory": {
+    "message": "Проналази сервере поште за адресу."
+  },
+  "about.part.keyring": {
+    "message": "Чува лозинке у системском привеску кључева."
+  },
+  "about.part.lettre": {
+    "message": "Шаље пошту преко SMTP-а."
+  },
+  "about.part.lucide": {
+    "message": "Иконе."
+  },
+  "about.part.mail_parser": {
+    "message": "Чита и уписује поруке."
+  },
+  "about.part.reqwest": {
+    "message": "Комуницира са услугама Microsoft Graph, Gmail и веб-календарима."
+  },
+  "about.part.roxmltree": {
+    "message": "Чита CalDAV и CardDAV одговоре."
+  },
+  "about.part.rusqlite": {
+    "message": "Чува пошту за читање ван мреже."
+  },
+  "about.part.rustcrypto": {
+    "message": "Закључава профил главном лозинком."
+  },
+  "about.part.rustls": {
+    "message": "Шифрује сваку везу."
+  },
+  "about.part.serde": {
+    "message": "Чита и уписује поставке."
+  },
+  "about.part.simple_icons": {
+    "message": "Apple логотип на листи налога."
+  },
+  "about.part.spellbook": {
+    "message": "Проверава правопис помоћу Hunspell речника."
+  },
+  "about.part.tokio": {
+    "message": "Обавља мрежни посао."
+  },
+  "about.part.vello": {
+    "message": "Исцртава HTML пошту и распоређује њен текст."
+  },
+  "about.part.zbus": {
+    "message": "Комуницира са Linux радном површином."
+  },
+  "about.shipped": {
+    "message": "Испоручено уз апликацију"
+  },
+  "about.tagline": {
+    "message": "Пошта, календар и контакти за ваше налоге, на радној површини."
+  },
+  "about.title": {
+    "message": "О апликацији {name}"
+  },
+  "about.trademarks": {
+    "message": "Google и Gmail су жигови компаније Google LLC. Microsoft и Outlook су жигови групе компанија Microsoft. Apple и iCloud су жигови компаније Apple Inc., регистровани у САД и другим земљама. Yahoo, AOL и Fastmail су жигови својих власника. Њихови називи и логотипи само показују на којој услузи је налог; Sirona Mail није повезан са њима нити га они подржавају."
+  },
+  "about.trademarks.title": {
+    "message": "Жигови"
+  },
+  "about.version": {
+    "message": "Верзија {version}"
+  },
+  "account.add.title": {
+    "message": "Додавање новог налога"
+  },
+  "account.button.back": {
+    "message": "Назад"
+  },
+  "account.button.cancel": {
+    "message": "Откажи"
+  },
+  "account.button.finish": {
+    "message": "Заврши"
+  },
+  "account.button.next": {
+    "message": "Даље"
+  },
+  "account.button.save": {
+    "message": "Сачувај"
+  },
+  "account.check.checking": {
+    "message": "Провера сервера…"
+  },
+  "account.check.failed": {
+    "message": "{reason} Исправите или поново изаберите Сачувај да би остало овако."
+  },
+  "account.edit.title": {
+    "message": "Уређивање налога"
+  },
+  "account.field.address": {
+    "message": "Е-адреса"
+  },
+  "account.field.aliases": {
+    "message": "Друге адресе"
+  },
+  "account.field.aliases.placeholder": {
+    "message": "Додатне адресе за слање, ако их има"
+  },
+  "account.field.apple": {
+    "message": "Apple налог"
+  },
+  "account.field.apple.placeholder": {
+    "message": "Е-адреса којом се пријављујете у Apple"
+  },
+  "account.field.caldav.placeholder": {
+    "message": "CalDAV сервер: https://…"
+  },
+  "account.field.carddav.placeholder": {
+    "message": "CardDAV сервер: https://…"
+  },
+  "account.field.client_id": {
+    "message": "ID клијента"
+  },
+  "account.field.client_secret": {
+    "message": "Тајна клијента"
+  },
+  "account.field.colour": {
+    "message": "Боја"
+  },
+  "account.field.ews": {
+    "message": "Exchange сервер"
+  },
+  "account.field.icon": {
+    "message": "Икона"
+  },
+  "account.field.imap": {
+    "message": "IMAP сервер"
+  },
+  "account.field.incoming": {
+    "message": "Пошта преко"
+  },
+  "account.field.jmap": {
+    "message": "JMAP сервер"
+  },
+  "account.field.name": {
+    "message": "Назив налога"
+  },
+  "account.field.name.placeholder": {
+    "message": "Домен адресе"
+  },
+  "account.field.password": {
+    "message": "Лозинка"
+  },
+  "account.field.password.new": {
+    "message": "Нова лозинка"
+  },
+  "account.field.password.unchanged": {
+    "message": "Без промене"
+  },
+  "account.field.pop3": {
+    "message": "POP3 сервер"
+  },
+  "account.field.sender": {
+    "message": "Ваше име"
+  },
+  "account.field.sender.placeholder": {
+    "message": "Ваше име"
+  },
+  "account.field.signature": {
+    "message": "Потпис"
+  },
+  "account.field.smtp": {
+    "message": "SMTP сервер"
+  },
+  "account.field.username": {
+    "message": "Корисничко име"
+  },
+  "account.field.username.placeholder": {
+    "message": "Е-адреса"
+  },
+  "account.finish.note": {
+    "message": "Дугме Заврши отвара налог. Прво стижу његове фасцикле и најновија пошта, а затим календари и контакти."
+  },
+  "account.finish.note.google": {
+    "message": "Дугме Заврши отвара прегледач за пријаву у Google, а затим налог. Прво стижу његове фасцикле и најновија пошта, а затим календари и контакти."
+  },
+  "account.finish.note.microsoft": {
+    "message": "Дугме Заврши отвара прегледач за пријаву у Microsoft, а затим налог. Прво стижу његове фасцикле и најновија пошта, а затим календари и контакти."
+  },
+  "account.hint.apple": {
+    "message": "За календаре и контакте, ако се разликује од адресе iCloud поште."
+  },
+  "account.hint.ews": {
+    "message": "Његова адреса, нпр. mail.example.com; /EWS/Exchange.asmx се додаје сам. Exchange и grommunio пружају и календар и контакте."
+  },
+  "account.hint.ews_username": {
+    "message": "Често DOMAIN\\name или пуна адреса; празно значи адреса."
+  },
+  "account.hint.google": {
+    "message": "Подаци ваше Google апликације, како описује README › Google sign-in. Пријављујете се у прегледачу."
+  },
+  "account.hint.jmap": {
+    "message": "Његова адреса, нпр. api.fastmail.com; сесија се тражи тамо."
+  },
+  "account.hint.microsoft": {
+    "message": "Подаци ваше Microsoft Entra апликације. Пријављујете се у прегледачу."
+  },
+  "account.hint.pop3": {
+    "message": "Само Пријемна пошта, остаје на серверу; ознаке прочитаног остају на овом рачунару."
+  },
+  "account.hint.token": {
+    "message": "Оставите празно када је лозинка API токен."
+  },
+  "account.icon.address_first": {
+    "message": "Прво унесите адресу; икону даје веб-локација њеног домена."
+  },
+  "account.icon.looking": {
+    "message": "Тражење иконе за {domain}…"
+  },
+  "account.icon.none": {
+    "message": "{domain} нема икону коју ова апликација може да користи."
+  },
+  "account.icon.not_picture": {
+    "message": "Та датотека није слика коју ова апликација може да прочита."
+  },
+  "account.icon.photo": {
+    "message": "Слика налога"
+  },
+  "account.icon.photo.looking": {
+    "message": "Преузимање слике налога…"
+  },
+  "account.icon.photo.none": {
+    "message": "Слика није стигла. Google налог пријављен пре ове верзије мора поново да се пријави да би то дозволио."
+  },
+  "account.icon.photo.tooltip": {
+    "message": "Фотографија налога којим се пријављујете"
+  },
+  "account.icon.picture": {
+    "message": "Слика…"
+  },
+  "account.icon.site": {
+    "message": "Икона локације"
+  },
+  "account.icon.site.tooltip": {
+    "message": "Икона веб-локације на домену адресе"
+  },
+  "account.icon.use": {
+    "message": "Користи"
+  },
+  "account.lookup.exchange": {
+    "message": "{domain} користи Exchange ({source}): адреса и ваше корисничко име су попуњени."
+  },
+  "account.lookup.found": {
+    "message": "Пронађено у извору {source}. Проверите, затим Даље."
+  },
+  "account.lookup.google": {
+    "message": "Пошта домена {domain} је на услузи Google ({source}), па се пријављује преко услуге Google."
+  },
+  "account.lookup.looking": {
+    "message": "Тражење сервера за {domain}…"
+  },
+  "account.lookup.microsoft": {
+    "message": "Пошта домена {domain} је на услузи Microsoft ({source}), па се пријављује преко услуге Microsoft."
+  },
+  "account.lookup.none": {
+    "message": "Нису пронађене поставке за {domain}. Унесите сервере."
+  },
+  "account.manager.about": {
+    "message": "Укључите или искључите модуле сваког налога. Трака картица приказује налоге овим редоследом."
+  },
+  "account.manager.add": {
+    "message": "Додај налог…"
+  },
+  "account.manager.add_shared": {
+    "message": "Додај дељено поштанско сандуче…"
+  },
+  "account.manager.auto_reply": {
+    "message": "Аутоматски одговори…"
+  },
+  "account.manager.close": {
+    "message": "Затвори"
+  },
+  "account.manager.column.account": {
+    "message": "Налог"
+  },
+  "account.manager.column.status": {
+    "message": "Статус"
+  },
+  "account.manager.edit": {
+    "message": "Уреди…"
+  },
+  "account.manager.move_down": {
+    "message": "Помери надоле"
+  },
+  "account.manager.move_up": {
+    "message": "Помери нагоре"
+  },
+  "account.manager.receive": {
+    "message": "Са другог уређаја…"
+  },
+  "account.manager.remove": {
+    "message": "Уклони…"
+  },
+  "account.manager.rules": {
+    "message": "Правила…"
+  },
+  "account.manager.samples": {
+    "message": "Примери налога се приказују док не додате своје."
+  },
+  "account.manager.share": {
+    "message": "Подели…"
+  },
+  "account.manager.title": {
+    "message": "Налози"
+  },
+  "account.password.aol": {
+    "message": "Лозинка за апликацију: AOL Account security › Generate app password."
+  },
+  "account.password.fastmail": {
+    "message": "Лозинка за апликацију: Fastmail Settings › Privacy & Security › App passwords."
+  },
+  "account.password.icloud": {
+    "message": "Лозинка за одређену апликацију: account.apple.com › Sign-In and Security."
+  },
+  "account.password.yahoo": {
+    "message": "Лозинка за апликацију: Yahoo Account security › Generate app password."
+  },
+  "account.problem.address": {
+    "message": "Унесите е-адресу налога."
+  },
+  "account.problem.aliases": {
+    "message": "Друге адресе: {reason}"
+  },
+  "account.problem.caldav": {
+    "message": "Унесите адресу сервера календара или оставите Календар искључен."
+  },
+  "account.problem.carddav": {
+    "message": "Унесите адресу сервера контаката или оставите Контакте искључене."
+  },
+  "account.problem.ews_server": {
+    "message": "Унесите адресу Exchange сервера."
+  },
+  "account.problem.google_app": {
+    "message": "За пријаву у Google потребни су ID клијента и тајна ваше апликације (README › Google sign-in)."
+  },
+  "account.problem.imap_server": {
+    "message": "Унесите IMAP сервер."
+  },
+  "account.problem.jmap_server": {
+    "message": "Унесите адресу JMAP сесије."
+  },
+  "account.problem.locked": {
+    "message": "Сачуване пријаве су закључане. Прво их откључајте у Поставке › Профил."
+  },
+  "account.problem.microsoft_app": {
+    "message": "За пријаву у Microsoft потребан је ID клијента ваше апликације."
+  },
+  "account.problem.no_service": {
+    "message": "Укључите бар једну од њих."
+  },
+  "account.problem.password": {
+    "message": "Унесите лозинку."
+  },
+  "account.problem.password_not_saved": {
+    "message": "Лозинка није могла да се сачува у профилу."
+  },
+  "account.problem.pop3_server": {
+    "message": "Унесите POP3 сервер."
+  },
+  "account.problem.port": {
+    "message": "{text} није број порта."
+  },
+  "account.problem.sending_remove": {
+    "message": "Порука се шаље. Уклоните налог када буде послата."
+  },
+  "account.problem.sending_save": {
+    "message": "Порука се шаље. Поново сачувајте када буде послата."
+  },
+  "account.problem.window_closed": {
+    "message": "Главни прозор је затворен."
+  },
+  "account.provider.fastmail.about": {
+    "message": "Fastmail пошта, календари и контакти"
+  },
+  "account.provider.google.about": {
+    "message": "Gmail или Google Workspace"
+  },
+  "account.provider.icloud.about": {
+    "message": "iCloud пошта, календар и контакти"
+  },
+  "account.provider.microsoft.about": {
+    "message": "Outlook.com, Microsoft 365 (посао или школа)"
+  },
+  "account.provider.other": {
+    "message": "Други налог е-поште"
+  },
+  "account.provider.other.about": {
+    "message": "Било који добављач; његови сервери се траже аутоматски"
+  },
+  "account.provider.yahoo.about": {
+    "message": "Yahoo пошта и календар"
+  },
+  "account.remove.confirm": {
+    "message": "Уклони"
+  },
+  "account.remove.text": {
+    "message": "{address} се уклања из апликације Sirona Mail заједно са сачуваном пријавом и поштом, календарима и контактима који се чувају на овом рачунару. Они остају на серверу."
+  },
+  "account.remove.title": {
+    "message": "Уклонити {name}?"
+  },
+  "account.service.calendar.about": {
+    "message": "Догађаји из његових календара, у модулу Календар."
+  },
+  "account.service.contacts.about": {
+    "message": "Његови адресари, у модулу Контакти."
+  },
+  "account.service.mail.about": {
+    "message": "Његове фасцикле и поруке, у модулу Пошта."
+  },
+  "account.service.no_server": {
+    "message": "За то није подешен сервер. Додајте га преко Уреди…."
+  },
+  "account.service.not_offered": {
+    "message": "Овај добављач то не нуди другим апликацијама."
+  },
+  "account.service.notes.about": {
+    "message": "Његове белешке, у модулу Белешке (Exchange и grommunio)."
+  },
+  "account.service.tasks.about": {
+    "message": "Његове листе задатака, у модулу Задаци."
+  },
+  "account.service.unoffered": {
+    "message": "Сервер то не нуди налогу, па је искључено. Уредите и сачувајте налог да бисте поново проверили."
+  },
+  "account.status.connected": {
+    "message": "Повезано"
+  },
+  "account.status.connecting": {
+    "message": "Повезивање…"
+  },
+  "account.status.failed": {
+    "message": "Неуспешно"
+  },
+  "account.status.not_opened": {
+    "message": "Још није отворен"
+  },
+  "account.status.off": {
+    "message": "Искључено"
+  },
+  "account.status.sign_in": {
+    "message": "Потребна пријава"
+  },
+  "account.status.signing_in": {
+    "message": "Пријављивање…"
+  },
+  "account.step.connect.about": {
+    "message": "Пријавите се и наведите где је пошта."
+  },
+  "account.step.connect.title": {
+    "message": "Повежи се"
+  },
+  "account.step.finish.about": {
+    "message": "Именујте налог и изаберите како се приказује."
+  },
+  "account.step.finish.title": {
+    "message": "Завршетак"
+  },
+  "account.step.provider.about": {
+    "message": "Изаберите добављача е-поште да бисте наставили."
+  },
+  "account.step.provider.title": {
+    "message": "Добављач"
+  },
+  "account.step.services.about": {
+    "message": "Изаберите шта налог доноси."
+  },
+  "account.step.services.title": {
+    "message": "Услуге"
+  },
+  "ai.asking": {
+    "message": "Питам {model}…"
+  },
+  "ai.copy": {
+    "message": "Копирај"
+  },
+  "ai.failed": {
+    "message": "Сервер модела је одговорио: {reason}"
+  },
+  "ai.held.encrypted": {
+    "message": "Шифрована пошта се никада не шаље моделу."
+  },
+  "ai.held.junk": {
+    "message": "Пошта из фасцикле Нежељена пошта се никада не шаље моделу."
+  },
+  "ai.held.secret": {
+    "message": "Кодови за пријаву и ресетовања лозинке се никада не шаљу моделу."
+  },
+  "ai.not_allowed": {
+    "message": "Обичан http:// је дозвољен само за сервер на овом рачунару."
+  },
+  "ai.review.more": {
+    "message": "{count, plural, one {Још # знак, наведен у Поставке › AI после слања} few {Још # знака, наведена у Поставке › AI после слања} other {Још # знакова, наведених у Поставке › AI после слања}}"
+  },
+  "ai.review.send": {
+    "message": "Пошаљи"
+  },
+  "ai.review.server": {
+    "message": "Сервер: {server}"
+  },
+  "ai.review.stop": {
+    "message": "Не питај поново"
+  },
+  "ai.review.title": {
+    "message": "Послати ово моделу {model}?"
+  },
+  "ai.summary": {
+    "message": "Резиме"
+  },
+  "app.no_tabs": {
+    "message": "Ниједан налог нема укључен модул. Укључите их у Налозима, у менију зупчаника."
+  },
+  "app.password.placeholder": {
+    "message": "Лозинка"
+  },
+  "app.quit": {
+    "message": "Изађи"
+  },
+  "app.samples.banner": {
+    "message": "Примери налога. Додајте своје са листе налога на врху траке."
+  },
+  "app.samples.failed": {
+    "message": "Примери налога: {reason}"
+  },
+  "app.search.calendar": {
+    "message": "Претражи календар"
+  },
+  "app.search.contacts": {
+    "message": "Претражи контакте"
+  },
+  "app.search.mail": {
+    "message": "Претражи пошту"
+  },
+  "app.search.notes": {
+    "message": "Претражи белешке"
+  },
+  "app.search.tasks": {
+    "message": "Претражи задатке"
+  },
+  "app.signins_reset": {
+    "message": "Сачуване пријаве нису могле да се отворе на овом рачунару. Поново се пријавите на своје налоге. Подесите главну лозинку у Поставке › Профил да бисте то убудуће избегли."
+  },
+  "app.task.add.placeholder": {
+    "message": "Додај задатак"
+  },
+  "app.unoffered.notes": {
+    "message": "{account} нема белешке до којих Sirona Mail може да дође, па је модул Белешке искључен."
+  },
+  "app.unoffered.tasks": {
+    "message": "{account} нема задатке до којих Sirona Mail може да дође, па је модул Задаци искључен."
+  },
+  "app.update.available": {
+    "message": "Доступна је верзија {name} {version}."
+  },
+  "app.update.bad_checksum": {
+    "message": "Преузета датотека се не подудара са контролним збиром, па није инсталирана."
+  },
+  "app.update.failed": {
+    "message": "Ажурирање није инсталирано: {reason}"
+  },
+  "app.update.install": {
+    "message": "Инсталирај"
+  },
+  "app.update.installed": {
+    "message": "Нова апликација {name} је спремна. Поново покрените да бисте је користили."
+  },
+  "app.update.installing": {
+    "message": "Преузимање верзије {version}…"
+  },
+  "app.update.no_checksum": {
+    "message": "Издање не наводи контролни збир за програм овог рачунара, па није инсталирано."
+  },
+  "app.update.no_file": {
+    "message": "Ово издање нема програм за овај рачунар; преузмите га са његове странице."
+  },
+  "app.update.not_writable": {
+    "message": "У {folder} не може да се уписује; ако је систем инсталирао апликацију, ажурирајте је системским управљачем пакета."
+  },
+  "app.update.restart": {
+    "message": "Поново покрени"
+  },
+  "app.update.whats_new": {
+    "message": "Погледај новости"
+  },
+  "app.view.calendar": {
+    "message": "Календар"
+  },
+  "app.view.contacts": {
+    "message": "Контакти"
+  },
+  "app.view.mail": {
+    "message": "Пошта"
+  },
+  "app.view.notes": {
+    "message": "Белешке"
+  },
+  "app.view.tasks": {
+    "message": "Задаци"
+  },
+  "attachments.message_file": {
+    "message": "порука"
+  },
+  "attachments.open_as": {
+    "message": "Отвори у…"
+  },
+  "attachments.open_external": {
+    "message": "Отвори у подразумеваној апликацији"
+  },
+  "attachments.open_preview": {
+    "message": "Преглед"
+  },
+  "attachments.open_tab": {
+    "message": "Отвори на новој картици"
+  },
+  "attachments.preview.close": {
+    "message": "Затвори"
+  },
+  "attachments.preview.open": {
+    "message": "Отвори у другој апликацији"
+  },
+  "attachments.save": {
+    "message": "Сачувај…"
+  },
+  "attachments.save_all": {
+    "message": "Сачувај све…"
+  },
+  "attachments.save_dialog_failed": {
+    "message": "Дијалог за чување није могао да се отвори: {reason}"
+  },
+  "attachments.save_failed": {
+    "message": "Датотека {file} није могла да се сачува: {reason}"
+  },
+  "attachments.save_here": {
+    "message": "Сачувај овде"
+  },
+  "attachments.source_file": {
+    "message": "извор поруке"
+  },
+  "attachments.winmail_unreadable": {
+    "message": "Овај winmail.dat није могао да се прочита."
+  },
+  "auto_reply.cancel": {
+    "message": "Откажи"
+  },
+  "auto_reply.contacts_only": {
+    "message": "Одговарај само особама из мојих контаката"
+  },
+  "auto_reply.exchange.address": {
+    "message": "За аутоматске одговоре пријава налога мора бити његова е-адреса."
+  },
+  "auto_reply.first_day": {
+    "message": "Први дан"
+  },
+  "auto_reply.first_day.none": {
+    "message": "Од сада"
+  },
+  "auto_reply.last_before_first": {
+    "message": "Последњи дан је пре првог."
+  },
+  "auto_reply.last_day": {
+    "message": "Последњи дан"
+  },
+  "auto_reply.last_day.none": {
+    "message": "До искључивања"
+  },
+  "auto_reply.main_closed": {
+    "message": "Главни прозор је затворен."
+  },
+  "auto_reply.message": {
+    "message": "Порука"
+  },
+  "auto_reply.no_text": {
+    "message": "Напишите одговор који ће се слати."
+  },
+  "auto_reply.on": {
+    "message": "Шаљи аутоматске одговоре"
+  },
+  "auto_reply.read_failed": {
+    "message": "Поставке нису могле да се прочитају: {reason}"
+  },
+  "auto_reply.reading": {
+    "message": "Читање поставки…"
+  },
+  "auto_reply.save": {
+    "message": "Сачувај"
+  },
+  "auto_reply.save_failed": {
+    "message": "Није сачувано: {reason}"
+  },
+  "auto_reply.saving": {
+    "message": "Чување…"
+  },
+  "auto_reply.subject": {
+    "message": "Тема"
+  },
+  "auto_reply.title": {
+    "message": "Аутоматски одговори"
+  },
+  "calendar.agenda.empty": {
+    "message": "Ништа није планирано"
+  },
+  "calendar.agenda.today": {
+    "message": "Данас, {day}"
+  },
+  "calendar.all_day": {
+    "message": "Цео дан"
+  },
+  "calendar.birthday": {
+    "message": "Рођендан: {name}"
+  },
+  "calendar.birthday.age": {
+    "message": "Рођендан: {name} ({age})"
+  },
+  "calendar.birthdays": {
+    "message": "Рођендани"
+  },
+  "calendar.card.accepted": {
+    "message": "Прихваћено"
+  },
+  "calendar.card.declined": {
+    "message": "Одбијено"
+  },
+  "calendar.card.delete": {
+    "message": "Избриши"
+  },
+  "calendar.card.edit": {
+    "message": "Уреди"
+  },
+  "calendar.card.join": {
+    "message": "Придружи се"
+  },
+  "calendar.card.more_people": {
+    "message": "{count, plural, one {и још #} few {и још #} other {и још #}}"
+  },
+  "calendar.card.no_reply": {
+    "message": "Без одговора"
+  },
+  "calendar.card.organizer": {
+    "message": "Организатор"
+  },
+  "calendar.card.tentative": {
+    "message": "Условно"
+  },
+  "calendar.changed_elsewhere": {
+    "message": "у међувремену је промењен или избрисан на другом месту. Календар га сада приказује онаквим какав је."
+  },
+  "calendar.country.australia": {
+    "message": "Аустралија"
+  },
+  "calendar.country.austria": {
+    "message": "Аустрија"
+  },
+  "calendar.country.brazil": {
+    "message": "Бразил"
+  },
+  "calendar.country.bulgaria": {
+    "message": "Бугарска"
+  },
+  "calendar.country.canada": {
+    "message": "Канада"
+  },
+  "calendar.country.china": {
+    "message": "Кина"
+  },
+  "calendar.country.croatia": {
+    "message": "Хрватска"
+  },
+  "calendar.country.czechia": {
+    "message": "Чешка"
+  },
+  "calendar.country.denmark": {
+    "message": "Данска"
+  },
+  "calendar.country.finland": {
+    "message": "Финска"
+  },
+  "calendar.country.france": {
+    "message": "Француска"
+  },
+  "calendar.country.germany": {
+    "message": "Немачка"
+  },
+  "calendar.country.greece": {
+    "message": "Грчка"
+  },
+  "calendar.country.hungary": {
+    "message": "Мађарска"
+  },
+  "calendar.country.india": {
+    "message": "Индија"
+  },
+  "calendar.country.ireland": {
+    "message": "Ирска"
+  },
+  "calendar.country.italy": {
+    "message": "Италија"
+  },
+  "calendar.country.japan": {
+    "message": "Јапан"
+  },
+  "calendar.country.latvia": {
+    "message": "Летонија"
+  },
+  "calendar.country.lithuania": {
+    "message": "Литванија"
+  },
+  "calendar.country.mexico": {
+    "message": "Мексико"
+  },
+  "calendar.country.netherlands": {
+    "message": "Холандија"
+  },
+  "calendar.country.new_zealand": {
+    "message": "Нови Зеланд"
+  },
+  "calendar.country.norway": {
+    "message": "Норвешка"
+  },
+  "calendar.country.poland": {
+    "message": "Пољска"
+  },
+  "calendar.country.portugal": {
+    "message": "Португалија"
+  },
+  "calendar.country.romania": {
+    "message": "Румунија"
+  },
+  "calendar.country.russia": {
+    "message": "Русија"
+  },
+  "calendar.country.slovakia": {
+    "message": "Словачка"
+  },
+  "calendar.country.slovenia": {
+    "message": "Словенија"
+  },
+  "calendar.country.spain": {
+    "message": "Шпанија"
+  },
+  "calendar.country.sweden": {
+    "message": "Шведска"
+  },
+  "calendar.country.switzerland": {
+    "message": "Швајцарска"
+  },
+  "calendar.country.turkey": {
+    "message": "Турска"
+  },
+  "calendar.country.ukraine": {
+    "message": "Украјина"
+  },
+  "calendar.country.united_kingdom": {
+    "message": "Уједињено Краљевство"
+  },
+  "calendar.country.united_states": {
+    "message": "Сједињене Америчке Државе"
+  },
+  "calendar.date.agenda": {
+    "message": "%A, %-d. %B"
+  },
+  "calendar.date.month": {
+    "message": "%B"
+  },
+  "calendar.date.short": {
+    "message": "%a, %-d. %b"
+  },
+  "calendar.date.short_time": {
+    "message": "%a, %-d. %b, %H:%M"
+  },
+  "calendar.date.short_year": {
+    "message": "%a, %-d. %b %Y."
+  },
+  "calendar.date.weekday": {
+    "message": "%a"
+  },
+  "calendar.delete.button": {
+    "message": "Избриши"
+  },
+  "calendar.delete.text": {
+    "message": "Календар и сви његови догађаји се бришу са сервера."
+  },
+  "calendar.delete.title": {
+    "message": "Избрисати {name}?"
+  },
+  "calendar.dialog.cancel": {
+    "message": "Откажи"
+  },
+  "calendar.dialog.checking": {
+    "message": "Провера везе…"
+  },
+  "calendar.dialog.colour": {
+    "message": "Боја"
+  },
+  "calendar.dialog.country": {
+    "message": "Земља"
+  },
+  "calendar.dialog.edit": {
+    "message": "Уређивање календара"
+  },
+  "calendar.dialog.holidays": {
+    "message": "Додавање празника"
+  },
+  "calendar.dialog.link": {
+    "message": "Адреса"
+  },
+  "calendar.dialog.link_placeholder": {
+    "message": "https://… или webcal://…"
+  },
+  "calendar.dialog.name": {
+    "message": "Назив"
+  },
+  "calendar.dialog.name_or_own": {
+    "message": "Назив (ако је празно, назив самог календара)"
+  },
+  "calendar.dialog.new": {
+    "message": "Нови календар"
+  },
+  "calendar.dialog.no_link": {
+    "message": "Налепите везу календара."
+  },
+  "calendar.dialog.no_name": {
+    "message": "Дајте му назив."
+  },
+  "calendar.dialog.not_a_calendar": {
+    "message": "Веза није дала календар: {reason}"
+  },
+  "calendar.dialog.save": {
+    "message": "Сачувај"
+  },
+  "calendar.dialog.subscribe": {
+    "message": "Претплата на календар"
+  },
+  "calendar.dialog.subscribe_button": {
+    "message": "Претплати се"
+  },
+  "calendar.holidays.name": {
+    "message": "Празници: {country}"
+  },
+  "calendar.import.button": {
+    "message": "Увези"
+  },
+  "calendar.list.add": {
+    "message": "Додај календар"
+  },
+  "calendar.list.delete": {
+    "message": "Избриши…"
+  },
+  "calendar.list.edit": {
+    "message": "Уреди…"
+  },
+  "calendar.list.empty": {
+    "message": "Нема календара за овај налог."
+  },
+  "calendar.list.export": {
+    "message": "Извези…"
+  },
+  "calendar.list.heading": {
+    "message": "МОЈИ КАЛЕНДАРИ"
+  },
+  "calendar.list.holidays": {
+    "message": "Додај празнике…"
+  },
+  "calendar.list.import": {
+    "message": "Увези догађаје…"
+  },
+  "calendar.list.new": {
+    "message": "Нови календар…"
+  },
+  "calendar.list.subscribe": {
+    "message": "Претплати се на календар…"
+  },
+  "calendar.list.unsubscribe": {
+    "message": "Откажи претплату…"
+  },
+  "calendar.loading": {
+    "message": "Учитавање…"
+  },
+  "calendar.mini.weekdays": {
+    "message": "По Ут Ср Че Пе Су Не"
+  },
+  "calendar.month.more": {
+    "message": "Још {count}"
+  },
+  "calendar.search.none": {
+    "message": "Нема одговарајућих догађаја"
+  },
+  "calendar.span.agenda": {
+    "message": "Агенда"
+  },
+  "calendar.span.day": {
+    "message": "Дан"
+  },
+  "calendar.span.month": {
+    "message": "Месец"
+  },
+  "calendar.span.week": {
+    "message": "Недеља"
+  },
+  "calendar.span.work_week": {
+    "message": "Радна недеља"
+  },
+  "calendar.span.year": {
+    "message": "Година"
+  },
+  "calendar.subscribe.sample_account": {
+    "message": "Примери налога не чувају претплате. Прво додајте сопствени налог."
+  },
+  "calendar.subscribed": {
+    "message": "Претплаћени календар"
+  },
+  "calendar.unsubscribe.button": {
+    "message": "Откажи претплату"
+  },
+  "calendar.unsubscribe.text": {
+    "message": "Његови догађаји се уклањају из календара овог налога. На извору се ништа не мења."
+  },
+  "calendar.unsubscribe.title": {
+    "message": "Отказати претплату на {name}?"
+  },
+  "calendar.week_number": {
+    "message": "Н{week}"
+  },
+  "calendar.when.all_day": {
+    "message": "{day} · Цео дан"
+  },
+  "calendar.when.all_days": {
+    "message": "{first} – {last} · Цео дан"
+  },
+  "calendar.when.range": {
+    "message": "{from} – {to}"
+  },
+  "calendar.when.times": {
+    "message": "{day} · {from} – {to}"
+  },
+  "command.ahead": {
+    "message": "Напред"
+  },
+  "command.back": {
+    "message": "Назад"
+  },
+  "command.close_tab": {
+    "message": "Затвори картицу"
+  },
+  "command.collapse_ribbon": {
+    "message": "Скупи траку"
+  },
+  "command.delete_folder": {
+    "message": "Избриши фасциклу…"
+  },
+  "command.empty_folder": {
+    "message": "Испразни фасциклу…"
+  },
+  "command.find": {
+    "message": "Тражи"
+  },
+  "command.import_mail": {
+    "message": "Увези пошту…"
+  },
+  "command.mark_all_read": {
+    "message": "Означи све као прочитано"
+  },
+  "command.new_contact": {
+    "message": "Нови контакт"
+  },
+  "command.new_event": {
+    "message": "Нови догађај"
+  },
+  "command.new_folder": {
+    "message": "Нова фасцикла…"
+  },
+  "command.new_mail": {
+    "message": "Нова порука"
+  },
+  "command.new_note": {
+    "message": "Нова белешка"
+  },
+  "command.new_task": {
+    "message": "Нови задатак"
+  },
+  "command.next_mail": {
+    "message": "Следећа порука"
+  },
+  "command.next_tab": {
+    "message": "Следећа картица"
+  },
+  "command.previous_mail": {
+    "message": "Претходна порука"
+  },
+  "command.previous_tab": {
+    "message": "Претходна картица"
+  },
+  "command.quit": {
+    "message": "Изађи"
+  },
+  "command.rename_folder": {
+    "message": "Преименуј фасциклу…"
+  },
+  "command.select_all": {
+    "message": "Изабери сву пошту"
+  },
+  "command.send_receive": {
+    "message": "Провери нову пошту"
+  },
+  "command.settings": {
+    "message": "Поставке…"
+  },
+  "command.side_pane": {
+    "message": "Бочно окно"
+  },
+  "command.summarize": {
+    "message": "Резимирај"
+  },
+  "command.translate": {
+    "message": "Преведи"
+  },
+  "command.zoom_reset": {
+    "message": "Стварна величина"
+  },
+  "composer.account_gone": {
+    "message": "{address} је уклоњена из налога, па не може да шаље."
+  },
+  "composer.ai": {
+    "message": "AI"
+  },
+  "composer.ai.ask": {
+    "message": "Питај"
+  },
+  "composer.ai.asking": {
+    "message": "Питам…"
+  },
+  "composer.ai.discard": {
+    "message": "Одбаци"
+  },
+  "composer.ai.keep": {
+    "message": "Уметни"
+  },
+  "composer.ai.placeholder": {
+    "message": "Шта треба да пише? Уз изабрани текст: како га променити"
+  },
+  "composer.ai.tooltip": {
+    "message": "Напишите на основу бележака или прерадите изабрани текст"
+  },
+  "composer.attach": {
+    "message": "Приложи датотеку"
+  },
+  "composer.attach.chooser_failed": {
+    "message": "Бирач датотека није могао да се отвори: {reason}"
+  },
+  "composer.attach.failed": {
+    "message": "„{name}” не може да се приложи: {reason}"
+  },
+  "composer.attach.folder": {
+    "message": "„{name}” је фасцикла; могу да се приложе само датотеке."
+  },
+  "composer.attach.prompt": {
+    "message": "Приложи"
+  },
+  "composer.attachment.remove": {
+    "message": "Уклони"
+  },
+  "composer.bad_address": {
+    "message": "{field}: „{wrong}” није е-адреса."
+  },
+  "composer.cannot_save": {
+    "message": "Радна верзија не може да се сачува јер више нема њеног налога или главног прозора. Копирајте текст или изаберите Одбаци."
+  },
+  "composer.check.no_subject": {
+    "message": "Порука нема тему."
+  },
+  "composer.check.promised_file": {
+    "message": "Пише „{word}”, али ништа није приложено."
+  },
+  "composer.check.send_anyway": {
+    "message": "Ипак послати?"
+  },
+  "composer.check.send_untitled": {
+    "message": "Послати без теме?"
+  },
+  "composer.discard": {
+    "message": "Одбаци"
+  },
+  "composer.discard.text": {
+    "message": "Неће бити послата, а њена радна верзија ће бити избрисана."
+  },
+  "composer.discard.title": {
+    "message": "Одбацити ову поруку?"
+  },
+  "composer.draft_failed": {
+    "message": "Радна верзија није сачувана: {reason}"
+  },
+  "composer.field.bcc": {
+    "message": "Скривена копија"
+  },
+  "composer.field.cc": {
+    "message": "Копија"
+  },
+  "composer.field.from": {
+    "message": "Од"
+  },
+  "composer.field.subject": {
+    "message": "Тема"
+  },
+  "composer.field.to": {
+    "message": "За"
+  },
+  "composer.format.bold": {
+    "message": "Подебљано"
+  },
+  "composer.format.bullets": {
+    "message": "Листа са знаковима за набрајање"
+  },
+  "composer.format.clear": {
+    "message": "Обриши обликовање"
+  },
+  "composer.format.color": {
+    "message": "Боја текста"
+  },
+  "composer.format.color.none": {
+    "message": "Нема"
+  },
+  "composer.format.highlight": {
+    "message": "Истицање"
+  },
+  "composer.format.italic": {
+    "message": "Курзив"
+  },
+  "composer.format.link": {
+    "message": "Адреса"
+  },
+  "composer.format.link.address": {
+    "message": "Веза ка"
+  },
+  "composer.format.link.apply": {
+    "message": "Примени"
+  },
+  "composer.format.link.remove": {
+    "message": "Уклони везу"
+  },
+  "composer.format.numbers": {
+    "message": "Нумерисана листа"
+  },
+  "composer.format.picture": {
+    "message": "Уметни слику"
+  },
+  "composer.format.font": {
+    "message": "Фонт"
+  },
+  "composer.format.font.reader": {
+    "message": "Подразумевани фонт"
+  },
+  "composer.format.size": {
+    "message": "Величина фонта"
+  },
+  "composer.format.size.reader": {
+    "message": "Подразумевано"
+  },
+  "composer.format.pasted": {
+    "message": "Налепљена слика"
+  },
+  "composer.format.picture.not_image": {
+    "message": "{name} није слика; уместо тога је приложите."
+  },
+  "composer.format.strike": {
+    "message": "Прецртано"
+  },
+  "composer.format.underline": {
+    "message": "Подвучено"
+  },
+  "composer.later": {
+    "message": "Пошаљи касније"
+  },
+  "composer.later.pick": {
+    "message": "Изабери датум и време…"
+  },
+  "composer.later.title": {
+    "message": "Време слања"
+  },
+  "composer.main_closed": {
+    "message": "Главни прозор је затворен, па порука не може да се пошаље."
+  },
+  "composer.message_not_sent": {
+    "message": "Порука није послата: {reason}"
+  },
+  "composer.new": {
+    "message": "Нова порука"
+  },
+  "composer.no_recipient": {
+    "message": "Додајте бар једног примаоца."
+  },
+  "composer.no_sender": {
+    "message": "Ниједан налог овде не шаље пошту. Укључите Пошту за неки од њих у Налозима."
+  },
+  "composer.not_sent": {
+    "message": "Није послато: {reason}"
+  },
+  "composer.open_failed": {
+    "message": "Прозор нове поруке није могао да се отвори: {reason}"
+  },
+  "composer.receipt": {
+    "message": "Потврда о читању"
+  },
+  "composer.receipt.tooltip": {
+    "message": "Затражи обавештење када се прочита; многе апликације то занемарују"
+  },
+  "composer.send": {
+    "message": "Пошаљи"
+  },
+  "composer.sending": {
+    "message": "Слање…"
+  },
+  "composer.suggestion.group": {
+    "message": "група · {count, plural, one {# особа} few {# особе} other {# особа}}"
+  },
+  "composer.templates": {
+    "message": "Предлошци"
+  },
+  "composer.templates.save": {
+    "message": "Сачувај као предложак"
+  },
+  "composer.templates.saved": {
+    "message": "Сачувано као предложак „{name}”."
+  },
+  "contacts.all": {
+    "message": "Контакти"
+  },
+  "contacts.bad_address": {
+    "message": "„{address}” није адреса."
+  },
+  "contacts.book.default": {
+    "message": "Моји контакти"
+  },
+  "contacts.cancel": {
+    "message": "Откажи"
+  },
+  "contacts.card.birthday": {
+    "message": "Рођендан"
+  },
+  "contacts.card.email": {
+    "message": "Е-ПОШТА"
+  },
+  "contacts.card.people": {
+    "message": "ОСОБЕ"
+  },
+  "contacts.card.phone": {
+    "message": "ТЕЛЕФОН"
+  },
+  "contacts.delete": {
+    "message": "Избриши"
+  },
+  "contacts.delete.button": {
+    "message": "Избриши"
+  },
+  "contacts.delete.text": {
+    "message": "Контакт се брише из адресара налога."
+  },
+  "contacts.delete.title": {
+    "message": "Избрисати {name}?"
+  },
+  "contacts.directory": {
+    "message": "Именик"
+  },
+  "contacts.edit": {
+    "message": "Уреди"
+  },
+  "contacts.edit.title": {
+    "message": "Уређивање контакта"
+  },
+  "contacts.exchange.too_many": {
+    "message": "Exchange за контакт чува три адресе и три броја телефона."
+  },
+  "contacts.export.file": {
+    "message": "контакти"
+  },
+  "contacts.field.email": {
+    "message": "Е-адреса"
+  },
+  "contacts.field.name": {
+    "message": "Назив"
+  },
+  "contacts.field.one_per_line": {
+    "message": "једна по реду"
+  },
+  "contacts.field.organization": {
+    "message": "Организација"
+  },
+  "contacts.field.phone": {
+    "message": "Телефон"
+  },
+  "contacts.field.photo": {
+    "message": "Слика"
+  },
+  "contacts.group.edit.title": {
+    "message": "Уређивање групе"
+  },
+  "contacts.group.empty": {
+    "message": "Додајте бар једну особу у групу."
+  },
+  "contacts.group.members": {
+    "message": "Особе"
+  },
+  "contacts.group.members_hint": {
+    "message": "По једна у реду: Име <адреса>"
+  },
+  "contacts.group.new.title": {
+    "message": "Нова група"
+  },
+  "contacts.group.no_card": {
+    "message": "Apple у групи задржава само особе са картицом контакта; прво је додајте за: {addresses}"
+  },
+  "contacts.group.people": {
+    "message": "{count, plural, one {# особа} few {# особе} other {# особа}}"
+  },
+  "contacts.group.unsupported": {
+    "message": "На овом налогу групе не могу да се праве ни мењају."
+  },
+  "contacts.import.button": {
+    "message": "Увези"
+  },
+  "contacts.loading": {
+    "message": "Учитавање…"
+  },
+  "contacts.missing_name": {
+    "message": "Упишите име или адресу."
+  },
+  "contacts.new.title": {
+    "message": "Нови контакт"
+  },
+  "contacts.none": {
+    "message": "Нема контаката"
+  },
+  "contacts.none_match": {
+    "message": "Нема одговарајућих контаката"
+  },
+  "contacts.photo.choose": {
+    "message": "Изабери слику…"
+  },
+  "contacts.photo.not_picture": {
+    "message": "Та датотека није слика коју ова апликација може да прочита."
+  },
+  "contacts.photo.remove": {
+    "message": "Уклони"
+  },
+  "contacts.save": {
+    "message": "Сачувај"
+  },
+  "contacts.select": {
+    "message": "Изаберите контакт"
+  },
+  "contacts.window_closed": {
+    "message": "Главни прозор је затворен."
+  },
+  "contacts.write_to_all": {
+    "message": "Пиши свима"
+  },
+  "dates.full": {
+    "message": "%A, %-d. %B %Y."
+  },
+  "dates.month_year": {
+    "message": "%B %Y."
+  },
+  "dates.range": {
+    "message": "{first} – {last}"
+  },
+  "dates.range.date": {
+    "message": "%-d. %B %Y."
+  },
+  "dates.range.day_year": {
+    "message": "%-d. %B %Y."
+  },
+  "dates.range.month_day": {
+    "message": "%-d. %B"
+  },
+  "dates.range.month_day_year": {
+    "message": "%-d. %B %Y."
+  },
+  "dates.weekday_time": {
+    "message": "%a %H:%M"
+  },
+  "event.add_meeting_link": {
+    "message": "Додај везу за састанак"
+  },
+  "event.availability.asking": {
+    "message": "Питам…"
+  },
+  "event.availability.day_after": {
+    "message": "Дан после"
+  },
+  "event.availability.day_before": {
+    "message": "Дан пре"
+  },
+  "event.availability.free_at": {
+    "message": "Сви су слободни у"
+  },
+  "event.availability.no_free_time": {
+    "message": "Између 7:00 и 21:00 нема термина у ком су сви слободни."
+  },
+  "event.availability.unknown": {
+    "message": "непознато"
+  },
+  "event.calendars_loading": {
+    "message": "Календари се још учитавају."
+  },
+  "event.cancel": {
+    "message": "Откажи"
+  },
+  "event.check_availability": {
+    "message": "Провери доступност"
+  },
+  "event.delete.button": {
+    "message": "Избриши"
+  },
+  "event.delete.text": {
+    "message": "Брише се из календара на серверу."
+  },
+  "event.delete.title": {
+    "message": "Избрисати {title}?"
+  },
+  "event.delete.title_untitled": {
+    "message": "Избрисати овај догађај?"
+  },
+  "event.dialog.edit": {
+    "message": "Уређивање догађаја"
+  },
+  "event.dialog.edit_all": {
+    "message": "Уређивање свих догађаја"
+  },
+  "event.dialog.edit_one": {
+    "message": "Уређивање овог догађаја"
+  },
+  "event.dialog.new": {
+    "message": "Нови догађај"
+  },
+  "event.end_before_start": {
+    "message": "Завршетак је пре почетка."
+  },
+  "event.field.all_day": {
+    "message": "Цео дан"
+  },
+  "event.field.calendar": {
+    "message": "Календар"
+  },
+  "event.field.end": {
+    "message": "Крај"
+  },
+  "event.field.every": {
+    "message": "Сваких"
+  },
+  "event.field.invite": {
+    "message": "Позови"
+  },
+  "event.field.notes": {
+    "message": "Белешке"
+  },
+  "event.field.place": {
+    "message": "Место"
+  },
+  "event.field.private": {
+    "message": "Приватно"
+  },
+  "event.field.reminder": {
+    "message": "Подсетник"
+  },
+  "event.field.repeat": {
+    "message": "Понављање"
+  },
+  "event.field.show_as": {
+    "message": "Прикажи као"
+  },
+  "event.field.start": {
+    "message": "Почетак"
+  },
+  "event.field.title": {
+    "message": "Наслов"
+  },
+  "event.field.until": {
+    "message": "До"
+  },
+  "event.field.zone": {
+    "message": "Временска зона"
+  },
+  "event.invite.bad_addresses": {
+    "message": "Неке адресе за позивање нису исправне."
+  },
+  "event.invite.none_yet": {
+    "message": "Прво упишите кога позивате."
+  },
+  "event.invite.placeholder": {
+    "message": "Адресе за позивање, ако их има"
+  },
+  "event.main_window_closed": {
+    "message": "Главни прозор је затворен."
+  },
+  "event.no_days": {
+    "message": "Изаберите дане."
+  },
+  "event.no_title": {
+    "message": "(Без наслова)"
+  },
+  "event.no_writable_calendar": {
+    "message": "Овај налог нема календар у који могу да се додају догађаји."
+  },
+  "event.reminder.at_start": {
+    "message": "На почетку"
+  },
+  "event.reminder.days": {
+    "message": "{count, plural, one {# дан пре} few {# дана пре} other {# дана пре}}"
+  },
+  "event.reminder.hours": {
+    "message": "{count, plural, one {# сат пре} few {# сата пре} other {# сати пре}}"
+  },
+  "event.reminder.minutes": {
+    "message": "{count, plural, one {# минут пре} few {# минута пре} other {# минута пре}}"
+  },
+  "event.reminder.none": {
+    "message": "Нема"
+  },
+  "event.reminder.weeks": {
+    "message": "{count, plural, one {# недељу пре} few {# недеље пре} other {# недеља пре}}"
+  },
+  "event.repeat.as_it_is": {
+    "message": "Како јесте"
+  },
+  "event.repeat.bad_every": {
+    "message": "Понављање може бити на сваких 1 до 99."
+  },
+  "event.repeat.daily": {
+    "message": "Сваки дан"
+  },
+  "event.repeat.every_n": {
+    "message": "Сваких {count} {unit}"
+  },
+  "event.repeat.monthly": {
+    "message": "Сваки месец"
+  },
+  "event.repeat.never": {
+    "message": "Никада"
+  },
+  "event.repeat.no_end": {
+    "message": "Без краја"
+  },
+  "event.repeat.repeats": {
+    "message": "Понавља се"
+  },
+  "event.repeat.unit.days": {
+    "message": "дана"
+  },
+  "event.repeat.unit.months": {
+    "message": "месеци"
+  },
+  "event.repeat.unit.weeks": {
+    "message": "недеља"
+  },
+  "event.repeat.unit.years": {
+    "message": "година"
+  },
+  "event.repeat.until": {
+    "message": "до {day}"
+  },
+  "event.repeat.until_before_start": {
+    "message": "Понављање се завршава пре почетка догађаја."
+  },
+  "event.repeat.weekdays": {
+    "message": "Сваки радни дан"
+  },
+  "event.repeat.weekly": {
+    "message": "Сваке недеље"
+  },
+  "event.repeat.yearly": {
+    "message": "Сваке године"
+  },
+  "event.save": {
+    "message": "Сачувај"
+  },
+  "event.series.all": {
+    "message": "Сви догађаји"
+  },
+  "event.series.cancel": {
+    "message": "Откажи"
+  },
+  "event.series.delete.text": {
+    "message": "Избрисати само овај догађај или све догађаје у низу?"
+  },
+  "event.series.delete.title": {
+    "message": "Брисање догађаја који се понавља"
+  },
+  "event.series.edit.text": {
+    "message": "Променити само овај догађај или све догађаје у низу?"
+  },
+  "event.series.edit.title": {
+    "message": "Уређивање догађаја који се понавља"
+  },
+  "event.series.move.text": {
+    "message": "Преместити само овај догађај или све догађаје у низу?"
+  },
+  "event.series.move.title": {
+    "message": "Премештање догађаја који се понавља"
+  },
+  "event.series.this": {
+    "message": "Овај догађај"
+  },
+  "event.show_as.away": {
+    "message": "Ван канцеларије"
+  },
+  "event.show_as.busy": {
+    "message": "Заузет"
+  },
+  "event.show_as.free": {
+    "message": "Слободан"
+  },
+  "event.show_as.tentative": {
+    "message": "Условно"
+  },
+  "folder.cancel": {
+    "message": "Откажи"
+  },
+  "folder.connecting": {
+    "message": "Повезивање…"
+  },
+  "folder.delete.button": {
+    "message": "Избриши"
+  },
+  "folder.delete.label.text": {
+    "message": "Његова пошта остаје у фасцикли Сва пошта."
+  },
+  "folder.delete.label.title": {
+    "message": "Избрисати ознаку {label}?"
+  },
+  "folder.delete.text": {
+    "message": "Фасцикла, фасцикле у њој и сва њихова пошта се бришу са сервера."
+  },
+  "folder.delete.title": {
+    "message": "Трајно избрисати фасциклу {folder}?"
+  },
+  "folder.delete.to_trash.text": {
+    "message": "Фасцикла и пошта у њој се премештају у {trash}, одакле могу да се врате."
+  },
+  "folder.delete.to_trash.title": {
+    "message": "Преместити {folder} у {trash}?"
+  },
+  "folder.empty.button": {
+    "message": "Испразни"
+  },
+  "folder.empty.text": {
+    "message": "Сва пошта у њој се трајно брише."
+  },
+  "folder.empty.title": {
+    "message": "Испразнити фасциклу {folder}?"
+  },
+  "folder.failed.create": {
+    "message": "Фасцикла није направљена: {reason}"
+  },
+  "folder.failed.delete": {
+    "message": "Фасцикла није избрисана: {reason}"
+  },
+  "folder.failed.empty": {
+    "message": "Фасцикла није испражњена: {reason}"
+  },
+  "folder.failed.move": {
+    "message": "Фасцикла није премештена: {reason}"
+  },
+  "folder.failed.rename": {
+    "message": "Фасцикла није преименована: {reason}"
+  },
+  "folder.heading": {
+    "message": "ФАСЦИКЛЕ"
+  },
+  "folder.import.button": {
+    "message": "Увези"
+  },
+  "folder.import.done": {
+    "message": "{count, plural, one {# порука је увезена.} few {# поруке су увезене.} other {# порука је увезено.}}"
+  },
+  "folder.import.failed": {
+    "message": "Пошта није увезена: {reason}"
+  },
+  "folder.loading": {
+    "message": "Учитавање…"
+  },
+  "folder.menu.delete": {
+    "message": "Избриши фасциклу"
+  },
+  "folder.menu.empty": {
+    "message": "Испразни фасциклу"
+  },
+  "folder.menu.import": {
+    "message": "Увези пошту…"
+  },
+  "folder.menu.new": {
+    "message": "Нова фасцикла…"
+  },
+  "folder.menu.rename": {
+    "message": "Преименуј…"
+  },
+  "folder.name.missing": {
+    "message": "Дајте јој назив."
+  },
+  "folder.name.placeholder": {
+    "message": "Назив"
+  },
+  "folder.new.tip": {
+    "message": "Нова фасцикла"
+  },
+  "folder.new.title": {
+    "message": "Нова фасцикла"
+  },
+  "folder.rename.title": {
+    "message": "Преименовање фасцикле"
+  },
+  "folder.retry": {
+    "message": "Покушај поново"
+  },
+  "folder.role.all": {
+    "message": "Сва пошта"
+  },
+  "folder.role.archive": {
+    "message": "Архива"
+  },
+  "folder.role.drafts": {
+    "message": "Радне верзије"
+  },
+  "folder.role.flagged": {
+    "message": "Са заставицом"
+  },
+  "folder.role.important": {
+    "message": "Важно"
+  },
+  "folder.role.inbox": {
+    "message": "Пријемна пошта"
+  },
+  "folder.role.junk": {
+    "message": "Нежељена пошта"
+  },
+  "folder.role.sent": {
+    "message": "Послате ставке"
+  },
+  "folder.role.trash": {
+    "message": "Избрисане ставке"
+  },
+  "folder.save": {
+    "message": "Сачувај"
+  },
+  "folder.sign_in.browser": {
+    "message": "Sirona Mail отвара {provider} у прегледачу. Пријавите се тамо и дозволите приступ пошти, календару и контактима."
+  },
+  "folder.sign_in.button": {
+    "message": "Пријави се"
+  },
+  "folder.sign_in.open_again": {
+    "message": "Поново отвори {provider}"
+  },
+  "folder.sign_in.password": {
+    "message": "Унесите лозинку налога. Неки добављачи, као iCloud, захтевају лозинку за одређену апликацију из безбедносних поставки налога."
+  },
+  "folder.sign_in.title": {
+    "message": "Пријава на {address}"
+  },
+  "folder.sign_in.waiting": {
+    "message": "Довршите пријаву на страници {provider} у прегледачу."
+  },
+  "folder.sign_in.with": {
+    "message": "Пријави се преко {provider}"
+  },
+  "invitation.accept": {
+    "message": "Прихвати"
+  },
+  "invitation.answer_failed": {
+    "message": "На позивницу није одговорено: {reason}"
+  },
+  "invitation.answering": {
+    "message": "Слање одговора…"
+  },
+  "invitation.cancelled": {
+    "message": "Овај догађај је отказан."
+  },
+  "invitation.decline": {
+    "message": "Одбиј"
+  },
+  "invitation.mail.cancel.subject": {
+    "message": "Отказано: {title}"
+  },
+  "invitation.mail.cancel.text": {
+    "message": "{who} отказује {title}, {when}."
+  },
+  "invitation.mail.subject": {
+    "message": "Позивница: {title}"
+  },
+  "invitation.mail.text": {
+    "message": "{who} вас позива: {title}, {when}."
+  },
+  "invitation.mail.update.subject": {
+    "message": "Ажурирано: {title}"
+  },
+  "invitation.mail.update.text": {
+    "message": "{who} мења {title}. Сада је термин {when}."
+  },
+  "invitation.organizer": {
+    "message": "Организатор: {who}"
+  },
+  "invitation.remove": {
+    "message": "Уклони из календара"
+  },
+  "invitation.removed": {
+    "message": "Уклоњено из вашег календара."
+  },
+  "invitation.reply.subject": {
+    "message": "{answer, select, accepted {Прихваћено} tentative {Условно} other {Одбијено}}: {title}"
+  },
+  "invitation.reply.text": {
+    "message": "{answer, select, accepted {{who} прихвата позивницу.} tentative {{who} условно прихвата позивницу.} other {{who} одбија позивницу.}}"
+  },
+  "invitation.sent": {
+    "message": "Позивнице су на путу."
+  },
+  "invitation.tentative": {
+    "message": "Условно"
+  },
+  "invitation.they_answered": {
+    "message": "{answer, select, accepted {{who} прихвата.} tentative {{who} условно прихвата.} declined {{who} одбија.} other {{who} је одговорио.}}"
+  },
+  "invitation.you_answered": {
+    "message": "{answer, select, accepted {Прихватили сте.} tentative {Условно сте прихватили.} declined {Одбили сте.} other {Одговорили сте.}}"
+  },
+  "keys.accounts": {
+    "message": "Пређи на налог на том месту"
+  },
+  "keys.archive": {
+    "message": "Архивирај изабрану пошту"
+  },
+  "keys.close_tab": {
+    "message": "Затвори картицу поруке"
+  },
+  "keys.delete": {
+    "message": "Избриши изабрану пошту"
+  },
+  "keys.forward": {
+    "message": "Проследи"
+  },
+  "keys.move": {
+    "message": "Кретање по листи поште"
+  },
+  "keys.new_mail": {
+    "message": "Нова порука"
+  },
+  "keys.reply": {
+    "message": "Одговори"
+  },
+  "keys.reply_all": {
+    "message": "Одговори свима"
+  },
+  "keys.search": {
+    "message": "Тражи"
+  },
+  "keys.select_all": {
+    "message": "Изабери сву пошту на листи"
+  },
+  "keys.select_more": {
+    "message": "Изабери више порука"
+  },
+  "keys.send": {
+    "message": "Пошаљи, при писању поруке"
+  },
+  "keys.settings": {
+    "message": "Подешавања"
+  },
+  "keys.spans": {
+    "message": "Дан, радна недеља, недеља, месец, година, агенда"
+  },
+  "keys.step": {
+    "message": "Календар уназад и унапред"
+  },
+  "keys.switcher": {
+    "message": "Листа налога; стрелице и Enter бирају, Esc затвара"
+  },
+  "keys.tabs": {
+    "message": "Следећа картица поруке (Shift: претходна)"
+  },
+  "keys.title": {
+    "message": "Тастерске пречице"
+  },
+  "keys.today": {
+    "message": "Календар на данашњи дан"
+  },
+  "keys.views": {
+    "message": "Пошта, календар, контакти"
+  },
+  "mail.categories.bad_name": {
+    "message": "„{name}” овде не може да се задржи као категорија."
+  },
+  "mail.categories.unsupported": {
+    "message": "Овај налог не чува категорије."
+  },
+  "mail.code.copied": {
+    "message": "Копирано: {code}."
+  },
+  "mail.code.copy": {
+    "message": "Копирај код"
+  },
+  "mail.delete_for_good.button": {
+    "message": "Избриши"
+  },
+  "mail.delete_for_good.text": {
+    "message": "Неће моћи да се врате."
+  },
+  "mail.delete_for_good.title": {
+    "message": "{count, plural, =1 {Трајно избрисати ову поруку?} one {Трајно избрисати # поруку?} few {Трајно избрисати # поруке?} other {Трајно избрисати # порука?}}"
+  },
+  "mail.done.archived": {
+    "message": "Архивирано."
+  },
+  "mail.done.deleted": {
+    "message": "Избрисано."
+  },
+  "mail.done.labelled": {
+    "message": "Додата ознака {label}."
+  },
+  "mail.done.moved": {
+    "message": "Премештено у {folder}."
+  },
+  "mail.done.to_junk": {
+    "message": "Премештено у Нежељену пошту."
+  },
+  "mail.done.to_trash": {
+    "message": "Премештено у Избрисане ставке."
+  },
+  "mail.done.unlabelled": {
+    "message": "Ознака {label} је уклоњена."
+  },
+  "mail.filter": {
+    "message": "Филтрирај"
+  },
+  "mail.filter.all": {
+    "message": "Све"
+  },
+  "mail.filter.attachments": {
+    "message": "Са датотекама"
+  },
+  "mail.filter.flagged": {
+    "message": "Са заставицом"
+  },
+  "mail.filter.to_me": {
+    "message": "Мени"
+  },
+  "mail.filter.unread": {
+    "message": "Непрочитано"
+  },
+  "mail.folder.unknown": {
+    "message": "фасцикла"
+  },
+  "mail.group.last_week": {
+    "message": "Прошле недеље"
+  },
+  "mail.group.today": {
+    "message": "Данас"
+  },
+  "mail.group.yesterday": {
+    "message": "Јуче"
+  },
+  "mail.labels_gmail_only": {
+    "message": "само Gmail има ознаке"
+  },
+  "mail.list.conversations": {
+    "message": "Прикажи као конверзације"
+  },
+  "mail.list.empty": {
+    "message": "Нема ничега у фасцикли {folder}"
+  },
+  "mail.list.empty.attachments": {
+    "message": "Нема ничега са датотекама у фасцикли {folder}"
+  },
+  "mail.list.empty.flagged": {
+    "message": "Нема ничега са заставицом у фасцикли {folder}"
+  },
+  "mail.list.empty.to_me": {
+    "message": "Нема ничега за вас у фасцикли {folder}"
+  },
+  "mail.list.empty.unread": {
+    "message": "Нема непрочитаног у фасцикли {folder}"
+  },
+  "mail.list.loading": {
+    "message": "Учитавање…"
+  },
+  "mail.list.no_results": {
+    "message": "Нема резултата"
+  },
+  "mail.list.no_results_in": {
+    "message": "Нема резултата у фасцикли {folder}"
+  },
+  "mail.list.searching": {
+    "message": "Претраживање…"
+  },
+  "mail.menu.archive": {
+    "message": "Архивирај"
+  },
+  "mail.menu.block_sender": {
+    "message": "Блокирај пошиљаоца"
+  },
+  "mail.menu.categories": {
+    "message": "Категорије"
+  },
+  "mail.menu.create_rule": {
+    "message": "Направи правило…"
+  },
+  "mail.menu.delete": {
+    "message": "Избриши"
+  },
+  "mail.menu.flag": {
+    "message": "Означи заставицом"
+  },
+  "mail.menu.open_tab": {
+    "message": "Отвори на новој картици"
+  },
+  "mail.menu.open_window": {
+    "message": "Отвори у новом прозору"
+  },
+  "mail.menu.print": {
+    "message": "Штампај…"
+  },
+  "mail.menu.save_eml": {
+    "message": "Сачувај као .eml…"
+  },
+  "mail.menu.unflag": {
+    "message": "Уклони заставицу"
+  },
+  "mail.menu.view_source": {
+    "message": "Прикажи извор"
+  },
+  "mail.missing.all_mail": {
+    "message": "Овај налог нема фасциклу Сва пошта."
+  },
+  "mail.missing.archive": {
+    "message": "Овај налог нема фасциклу Архива."
+  },
+  "mail.missing.inbox": {
+    "message": "Овај налог нема Пријемну пошту."
+  },
+  "mail.missing.junk": {
+    "message": "Овај налог нема фасциклу Нежељена пошта."
+  },
+  "mail.missing.trash": {
+    "message": "Овај налог нема фасциклу Избрисане ставке."
+  },
+  "mail.move_failed": {
+    "message": "Није премештено: {reason}"
+  },
+  "mail.new.count": {
+    "message": "{count, plural, one {# нова порука} few {# нове поруке} other {# нових порука}}"
+  },
+  "mail.no_subject": {
+    "message": "(Без теме)"
+  },
+  "mail.search.in_all_accounts": {
+    "message": "„{query}” на свим налозима"
+  },
+  "mail.search.in_all_folders": {
+    "message": "„{query}” у свим фасциклама"
+  },
+  "mail.search.in_folder": {
+    "message": "„{query}” у фасцикли {folder}"
+  },
+  "mail.search.scope.account": {
+    "message": "Све фасцикле"
+  },
+  "mail.search.scope.all": {
+    "message": "Сви налози"
+  },
+  "mail.search.scope.folder": {
+    "message": "Ова фасцикла"
+  },
+  "mail.sort": {
+    "message": "Сортирање"
+  },
+  "mail.sort.a_first": {
+    "message": "А на врху"
+  },
+  "mail.sort.date": {
+    "message": "Датум"
+  },
+  "mail.sort.from": {
+    "message": "Од"
+  },
+  "mail.sort.newest_first": {
+    "message": "Најновије на врху"
+  },
+  "mail.sort.oldest_first": {
+    "message": "Најстарије на врху"
+  },
+  "mail.sort.subject": {
+    "message": "Тема"
+  },
+  "mail.sort.z_first": {
+    "message": "З на врху"
+  },
+  "mail.tab.drop_here": {
+    "message": "Отпустите овде да отворите на новој картици"
+  },
+  "mail.tab.messages": {
+    "message": "{count, plural, one {# порука} few {# поруке} other {# порука}}"
+  },
+  "mail.tab.no_message": {
+    "message": "Нема поруке"
+  },
+  "mail.undo": {
+    "message": "Опозови"
+  },
+  "menu.edit": {
+    "message": "Уреди"
+  },
+  "menu.file": {
+    "message": "Датотека"
+  },
+  "menu.folder": {
+    "message": "Фасцикла"
+  },
+  "menu.go": {
+    "message": "Иди"
+  },
+  "menu.help": {
+    "message": "Помоћ"
+  },
+  "menu.hide_app": {
+    "message": "Сакриј Sirona Mail"
+  },
+  "menu.hide_others": {
+    "message": "Сакриј остале"
+  },
+  "menu.message": {
+    "message": "Порука"
+  },
+  "menu.minimize": {
+    "message": "Минимизуј"
+  },
+  "menu.services": {
+    "message": "Услуге"
+  },
+  "menu.show_all": {
+    "message": "Прикажи све"
+  },
+  "menu.tools": {
+    "message": "Алати"
+  },
+  "menu.view": {
+    "message": "Преглед"
+  },
+  "menu.zoom": {
+    "message": "Зумирај"
+  },
+  "notes.change_failed": {
+    "message": "Белешка није могла да се сачува: {reason}"
+  },
+  "notes.delete": {
+    "message": "Избриши белешку"
+  },
+  "notes.empty": {
+    "message": "Још нема бележака."
+  },
+  "notes.loading": {
+    "message": "Учитавање бележака…"
+  },
+  "notes.no_results": {
+    "message": "Нема одговарајућих бележака."
+  },
+  "notes.none_open": {
+    "message": "Изаберите белешку или напишите нову."
+  },
+  "notify.calendar.not_changed": {
+    "message": "Календар није промењен: {reason}"
+  },
+  "notify.calendar_file.failed": {
+    "message": "Датотека календара није обрађена: {reason}"
+  },
+  "notify.contact.not_changed": {
+    "message": "Контакт није промењен: {reason}"
+  },
+  "notify.contacts_file.failed": {
+    "message": "Датотека контаката није обрађена: {reason}"
+  },
+  "notify.labels.not_changed": {
+    "message": "Ознаке нису промењене: {reason}"
+  },
+  "notify.reminder.no_title": {
+    "message": "(Без наслова)"
+  },
+  "notify.reminder.snooze": {
+    "message": "Одложи {minutes} мин"
+  },
+  "notify.rule.not_saved": {
+    "message": "Правило није сачувано: {reason}"
+  },
+  "outbox.account_gone": {
+    "message": "{account} више није овде да је пошаље; поново је отворена."
+  },
+  "outbox.failed": {
+    "message": "„{subject}” није послато: {reason}. Поново је отворено."
+  },
+  "outbox.later": {
+    "message": "Биће послата {when}, док ова апликација ради. Отворите њену радну верзију да то зауставите."
+  },
+  "outbox.save_failed": {
+    "message": "Пошта за слање није сачувана: {reason}"
+  },
+  "outbox.sending": {
+    "message": "Слање…"
+  },
+  "outbox.undo": {
+    "message": "Опозови"
+  },
+  "outbox.unscheduled": {
+    "message": "Неће бити послата касније."
+  },
+  "print.cc": {
+    "message": "Копија"
+  },
+  "print.date": {
+    "message": "%A, %-d. %B %Y. %H:%M"
+  },
+  "print.date_label": {
+    "message": "Датум"
+  },
+  "print.from": {
+    "message": "Од"
+  },
+  "print.open_first": {
+    "message": "Отворите поруку, а затим је одштампајте."
+  },
+  "print.to": {
+    "message": "За"
+  },
+  "print.write_failed": {
+    "message": "Страница за штампу није могла да се упише: {reason}"
+  },
+  "profile.backup.done": {
+    "message": "Резервна копија профила је направљена у {path}"
+  },
+  "profile.backup.failed": {
+    "message": "Прављење резервне копије није успело: {reason}"
+  },
+  "profile.backup.here": {
+    "message": "Направи копију овде"
+  },
+  "profile.backup.picker_failed": {
+    "message": "Бирач фасцикли није могао да се отвори: {reason}"
+  },
+  "profile.cancel": {
+    "message": "Откажи"
+  },
+  "profile.change.button": {
+    "message": "Промени лозинку"
+  },
+  "profile.change.done": {
+    "message": "Главна лозинка је промењена."
+  },
+  "profile.change.title": {
+    "message": "Промена главне лозинке"
+  },
+  "profile.field.current": {
+    "message": "Тренутна лозинка"
+  },
+  "profile.field.master": {
+    "message": "Главна лозинка"
+  },
+  "profile.field.new": {
+    "message": "Нова лозинка"
+  },
+  "profile.field.repeat": {
+    "message": "Поновите је"
+  },
+  "profile.forget.button": {
+    "message": "Заборави пријаве"
+  },
+  "profile.forget.text": {
+    "message": "Ваши налози, пошта и поставке остају; на сваки налог се поново пријављујете."
+  },
+  "profile.forget.title": {
+    "message": "Заборавити сачуване пријаве?"
+  },
+  "profile.forgot": {
+    "message": "Не сећам је се"
+  },
+  "profile.problem.differ": {
+    "message": "Лозинке се не подударају."
+  },
+  "profile.problem.not_saved": {
+    "message": "Профил није могао да се сачува."
+  },
+  "profile.problem.too_short": {
+    "message": "Најмање 8 знакова."
+  },
+  "profile.problem.wrong": {
+    "message": "То није главна лозинка."
+  },
+  "profile.remove.about": {
+    "message": "Сачуване пријаве тада раде само на овом рачунару."
+  },
+  "profile.remove.button": {
+    "message": "Уклони лозинку"
+  },
+  "profile.remove.done": {
+    "message": "Главна лозинка је уклоњена."
+  },
+  "profile.remove.title": {
+    "message": "Уклањање главне лозинке"
+  },
+  "profile.set.about": {
+    "message": "Закључава ваше сачуване пријаве. После враћања профила на новом систему унесете је једном и наставите где сте стали. Ако је заборавите, не може се повратити."
+  },
+  "profile.set.button": {
+    "message": "Подеси лозинку"
+  },
+  "profile.set.done": {
+    "message": "Главна лозинка је подешена."
+  },
+  "profile.set.title": {
+    "message": "Подешавање главне лозинке"
+  },
+  "profile.unlock.about": {
+    "message": "Унесите главну лозинку овог профила да бисте користили његове сачуване пријаве."
+  },
+  "profile.unlock.button": {
+    "message": "Откључај"
+  },
+  "profile.unlock.done": {
+    "message": "Сачуване пријаве су откључане."
+  },
+  "profile.unlock.title": {
+    "message": "Откључајте свој профил"
+  },
+  "profile.working": {
+    "message": "Обрада…"
+  },
+  "rail.accounts": {
+    "message": "Налози"
+  },
+  "rail.add_account": {
+    "message": "Додај налог"
+  },
+  "rail.menu.about": {
+    "message": "О апликацији Sirona Mail"
+  },
+  "rail.menu.accounts": {
+    "message": "Налози…"
+  },
+  "rail.menu.add_account": {
+    "message": "Додај налог…"
+  },
+  "rail.menu.rules": {
+    "message": "Правила…"
+  },
+  "rail.menu.settings": {
+    "message": "Поставке…"
+  },
+  "rail.menu.shortcuts": {
+    "message": "Тастерске пречице"
+  },
+  "rail.narrow": {
+    "message": "Само иконе"
+  },
+  "rail.settings": {
+    "message": "Подешавања"
+  },
+  "rail.switcher_keys": {
+    "message": "{key}1…9 пребацује · {key}0 отвара"
+  },
+  "rail.wide": {
+    "message": "Прикажи називе поред икона"
+  },
+  "reading.add_contact": {
+    "message": "Додај у контакте"
+  },
+  "reading.conversation": {
+    "message": "Такође у овој конверзацији"
+  },
+  "reading.copy": {
+    "message": "Копирај"
+  },
+  "reading.date": {
+    "message": "%a %-d. %-m. %Y. %H:%M"
+  },
+  "reading.edit_draft": {
+    "message": "Уреди радну верзију"
+  },
+  "reading.forward": {
+    "message": "Проследи"
+  },
+  "reading.link.open": {
+    "message": "Ипак отвори"
+  },
+  "reading.link.text": {
+    "message": "Текст гласи {named}, али веза води на {url}. Пошта која крије куда веза води често је превара."
+  },
+  "reading.link.title": {
+    "message": "Ова веза отвара {url}"
+  },
+  "reading.loading": {
+    "message": "Учитавање…"
+  },
+  "reading.none": {
+    "message": "Изаберите ставку за читање"
+  },
+  "reading.pictures.always": {
+    "message": "Увек од пошиљаоца"
+  },
+  "reading.pictures.hidden": {
+    "message": "Слике са интернета су сакривене ради заштите ваше приватности."
+  },
+  "reading.pictures.show": {
+    "message": "Прикажи слике"
+  },
+  "reading.reply": {
+    "message": "Одговори"
+  },
+  "reading.reply_all": {
+    "message": "Одговори свима"
+  },
+  "reading.selected": {
+    "message": "{count, plural, one {Изабрана # порука} few {Изабране # поруке} other {Изабрано # порука}}"
+  },
+  "reading.to": {
+    "message": "За: {address}"
+  },
+  "receipts.asked": {
+    "message": "Пошиљалац тражи обавештење када ово прочитате."
+  },
+  "receipts.ignore": {
+    "message": "Занемари"
+  },
+  "receipts.send": {
+    "message": "Пошаљи потврду"
+  },
+  "respond.quote.date": {
+    "message": "%a %-d. %-m. %Y. %H:%M"
+  },
+  "respond.quote.header": {
+    "message": "{date}, {from} пише:"
+  },
+  "ribbon.accounts": {
+    "message": "Налози"
+  },
+  "ribbon.actions": {
+    "message": "Радње"
+  },
+  "ribbon.ai": {
+    "message": "AI"
+  },
+  "ribbon.arrange": {
+    "message": "Распоред"
+  },
+  "ribbon.clean_up": {
+    "message": "Чишћење"
+  },
+  "ribbon.delete": {
+    "message": "Избриши"
+  },
+  "ribbon.go_to": {
+    "message": "Иди на"
+  },
+  "ribbon.home": {
+    "message": "Почетак"
+  },
+  "ribbon.import": {
+    "message": "Увоз"
+  },
+  "ribbon.mail": {
+    "message": "Пошта"
+  },
+  "ribbon.move": {
+    "message": "Премести"
+  },
+  "ribbon.new": {
+    "message": "Ново"
+  },
+  "ribbon.options": {
+    "message": "Опције"
+  },
+  "ribbon.reading": {
+    "message": "Читање"
+  },
+  "ribbon.respond": {
+    "message": "Одговор"
+  },
+  "ribbon.send_receive": {
+    "message": "Слање / примање"
+  },
+  "ribbon.share": {
+    "message": "Дељење"
+  },
+  "ribbon.show": {
+    "message": "Прикажи"
+  },
+  "ribbon.tags": {
+    "message": "Ознаке"
+  },
+  "ribbon.zoom": {
+    "message": "Зумирај"
+  },
+  "rules.account_read_failed": {
+    "message": "Правила налога нису могла да се прочитају: {reason}"
+  },
+  "rules.attachment": {
+    "message": "Има прилог"
+  },
+  "rules.bad_forward": {
+    "message": "За прослеђивање је потребна е-адреса."
+  },
+  "rules.cancel": {
+    "message": "Откажи"
+  },
+  "rules.close": {
+    "message": "Затвори"
+  },
+  "rules.delete": {
+    "message": "Избриши"
+  },
+  "rules.delete.title": {
+    "message": "Избрисати ово правило?"
+  },
+  "rules.dont_move": {
+    "message": "Не премештај"
+  },
+  "rules.edit": {
+    "message": "Уређивање правила"
+  },
+  "rules.empty": {
+    "message": "Још нема правила."
+  },
+  "rules.field.forward": {
+    "message": "Проследи на"
+  },
+  "rules.field.from": {
+    "message": "Од садржи"
+  },
+  "rules.field.move_to": {
+    "message": "Премести у"
+  },
+  "rules.field.name": {
+    "message": "Назив"
+  },
+  "rules.field.subject": {
+    "message": "Тема садржи"
+  },
+  "rules.field.to": {
+    "message": "За садржи"
+  },
+  "rules.flag": {
+    "message": "Означи заставицом"
+  },
+  "rules.forward.local": {
+    "message": "За прослеђивање су потребна правила на серверу; правила овог налога се извршавају у апликацији."
+  },
+  "rules.heading.then": {
+    "message": "УРАДИ ОВО"
+  },
+  "rules.heading.when": {
+    "message": "КАДА СТИГНЕ НОВА ПОРУКА"
+  },
+  "rules.local": {
+    "message": "Овај сервер не чува правила, па их Sirona Mail извршава над новом поштом у Пријемној пошти док је отворен."
+  },
+  "rules.locked": {
+    "message": "Ради више од приказаног; промените га на вебу."
+  },
+  "rules.main_closed": {
+    "message": "Главни прозор је затворен."
+  },
+  "rules.mark_read": {
+    "message": "Означи као прочитано"
+  },
+  "rules.need_then": {
+    "message": "Наведите шта да се уради: преместити, означити као прочитано или избрисати."
+  },
+  "rules.need_when": {
+    "message": "Наведите коју пошту: попуните Од, За или Тему."
+  },
+  "rules.new": {
+    "message": "Ново правило"
+  },
+  "rules.off": {
+    "message": "Искључено"
+  },
+  "rules.raise": {
+    "message": "Помери нагоре: проверава се пре оног изнад"
+  },
+  "rules.read_failed": {
+    "message": "Правила нису могла да се прочитају: {reason}"
+  },
+  "rules.reading": {
+    "message": "Читање правила…"
+  },
+  "rules.run": {
+    "message": "Покрени над Пријемном поштом"
+  },
+  "rules.sample": {
+    "message": "Примери налога не чувају правила. Прво додајте сопствени налог."
+  },
+  "rules.save": {
+    "message": "Сачувај"
+  },
+  "rules.still_reading": {
+    "message": "Правила овог налога се још читају; покушајте поново за који тренутак."
+  },
+  "rules.summary.attachment": {
+    "message": "има прилог"
+  },
+  "rules.summary.delete": {
+    "message": "избриши"
+  },
+  "rules.summary.every": {
+    "message": "Свака порука"
+  },
+  "rules.summary.flag": {
+    "message": "означи заставицом"
+  },
+  "rules.summary.forward": {
+    "message": "проследи на {to}"
+  },
+  "rules.summary.from": {
+    "message": "Од садржи „{text}”"
+  },
+  "rules.summary.mark_read": {
+    "message": "означи као прочитано"
+  },
+  "rules.summary.move_to": {
+    "message": "премести у {folder}"
+  },
+  "rules.summary.subject": {
+    "message": "Тема садржи „{text}”"
+  },
+  "rules.summary.to": {
+    "message": "За садржи „{text}”"
+  },
+  "rules.title": {
+    "message": "Правила за {account}"
+  },
+  "settings.ai.hint": {
+    "message": "Искључено док га не укључите. Изаберите AI услугу и налепите API кључ са свог налога тамо; затим се наводе њени модели. Текст иде само тој услузи. Уз Ollama или LM Studio на овом рачунару ништа не излази из њега."
+  },
+  "settings.ai.key": {
+    "message": "API кључ"
+  },
+  "settings.ai.key_saved": {
+    "message": "Сачувано; унесите за замену, обришите за уклањање"
+  },
+  "settings.ai.model": {
+    "message": "Модел"
+  },
+  "settings.ai.never": {
+    "message": "Никада се не шаљу: шифрована пошта, кодови за пријаву, ресетовања лозинке и пошта из фасцикле Нежељена пошта. Од поруке иде највише 12.000 знакова."
+  },
+  "settings.ai.not_allowed": {
+    "message": "Обичан http:// је дозвољен само за сервер на овом рачунару; користите https://."
+  },
+  "settings.ai.on": {
+    "message": "Користи AI"
+  },
+  "settings.ai.review": {
+    "message": "Прикажи шта AI писање у састављању шаље пре него што оде"
+  },
+  "settings.ai.review_group": {
+    "message": "Пре слања"
+  },
+  "settings.ai.sent": {
+    "message": "Послато у последњих 30 дана"
+  },
+  "settings.ai.sent_hint": {
+    "message": "Сваки захтев тачно онако како је отишао, сачуван на овом рачунару."
+  },
+  "settings.ai.server": {
+    "message": "Адреса"
+  },
+  "settings.ai.server_group": {
+    "message": "Сервер модела"
+  },
+  "settings.apply": {
+    "message": "Примени"
+  },
+  "settings.autostart": {
+    "message": "Покрени са системом"
+  },
+  "settings.autostart.failed": {
+    "message": "Покретање са системом није могло да се подеси: {reason}"
+  },
+  "settings.badge": {
+    "message": "Икона апликације"
+  },
+  "settings.badge.show": {
+    "message": "Прикажи број непрочитаних на икони на траци задатака"
+  },
+  "settings.blocked": {
+    "message": "Блокирани пошиљаоци"
+  },
+  "settings.blocked.list": {
+    "message": "Блокирани"
+  },
+  "settings.cancel": {
+    "message": "Откажи"
+  },
+  "settings.command_bar.ribbon": {
+    "message": "Трака"
+  },
+  "settings.command_bar.simplified": {
+    "message": "Поједностављена трака"
+  },
+  "settings.command_bar.toolbar": {
+    "message": "Трака са алаткама"
+  },
+  "settings.commands": {
+    "message": "Команде"
+  },
+  "settings.density": {
+    "message": "Густина"
+  },
+  "settings.density.compact": {
+    "message": "Збијено"
+  },
+  "settings.density.normal": {
+    "message": "Нормално"
+  },
+  "settings.density.roomy": {
+    "message": "Пространо"
+  },
+  "settings.directory": {
+    "message": "Именик предузећа (LDAP)"
+  },
+  "settings.directory.address": {
+    "message": "Сервер"
+  },
+  "settings.directory.base": {
+    "message": "База претраге"
+  },
+  "settings.directory.hint": {
+    "message": "Особе пронађене тамо се предлажу док уписујете адресу."
+  },
+  "settings.directory.password": {
+    "message": "Лозинка"
+  },
+  "settings.directory.user": {
+    "message": "Корисник"
+  },
+  "settings.empty": {
+    "message": "Избрисане ставке и Нежељена пошта"
+  },
+  "settings.empty.after": {
+    "message": "Избриши пошту из фасцикли Избрисане ставке и Нежељена пошта после"
+  },
+  "settings.empty.days": {
+    "message": "дана"
+  },
+  "settings.empty.hint": {
+    "message": "Рачуна се од тренутка када ју је ова апликација први пут видела тамо, док апликација ради."
+  },
+  "settings.first_day": {
+    "message": "Први дан у недељи"
+  },
+  "settings.first_day.monday": {
+    "message": "Понедељак"
+  },
+  "settings.first_day.saturday": {
+    "message": "Субота"
+  },
+  "settings.first_day.sunday": {
+    "message": "Недеља"
+  },
+  "settings.forget": {
+    "message": "Заборави"
+  },
+  "settings.language": {
+    "message": "Језик"
+  },
+  "settings.language.system": {
+    "message": "Према систему"
+  },
+  "settings.mark_read": {
+    "message": "Означавање као прочитано"
+  },
+  "settings.mark_read.after": {
+    "message": "Означи као прочитано после"
+  },
+  "settings.mark_read.seconds": {
+    "message": "секунди"
+  },
+  "settings.master": {
+    "message": "Главна лозинка"
+  },
+  "settings.master.change": {
+    "message": "Промени…"
+  },
+  "settings.master.forget_here": {
+    "message": "Заборави на овом рачунару"
+  },
+  "settings.master.forgotten": {
+    "message": "При следећем покретању тражиће се главна лозинка."
+  },
+  "settings.master.locked": {
+    "message": "Сачуване пријаве су закључане. Унесите главну лозинку да бисте их користили на овом рачунару."
+  },
+  "settings.master.none": {
+    "message": "Без главне лозинке сачуване пријаве раде само на овом рачунару. После нове инсталације система на сваки налог се поново пријављујете."
+  },
+  "settings.master.remove": {
+    "message": "Уклони…"
+  },
+  "settings.master.set": {
+    "message": "Сачуване пријаве су закључане вашом главном лозинком. После враћања профила унесите је једном да бисте наставили."
+  },
+  "settings.master.set_button": {
+    "message": "Подеси главну лозинку…"
+  },
+  "settings.master.unlock": {
+    "message": "Откључај…"
+  },
+  "settings.menu_bar": {
+    "message": "Прикажи траку менија"
+  },
+  "settings.ok": {
+    "message": "У реду"
+  },
+  "settings.page.ai": {
+    "message": "AI помоћник"
+  },
+  "settings.page.appearance": {
+    "message": "Изглед"
+  },
+  "settings.page.calendar": {
+    "message": "Календар"
+  },
+  "settings.page.mail": {
+    "message": "Пошта"
+  },
+  "settings.page.profile": {
+    "message": "Профил"
+  },
+  "settings.pictures": {
+    "message": "Слике"
+  },
+  "settings.pictures.always": {
+    "message": "Увек приказуј слике"
+  },
+  "settings.pictures.hint": {
+    "message": "Слике са интернета могу пошиљаоцу открити да сте отворили поруку."
+  },
+  "settings.pictures.trusted": {
+    "message": "Увек приказане од"
+  },
+  "settings.profile.back_up": {
+    "message": "Направи резервну копију профила…"
+  },
+  "settings.profile.folder": {
+    "message": "Фасцикла профила"
+  },
+  "settings.profile.move_hint": {
+    "message": "За прелазак на нови рачунар вратите резервну копију у фасциклу профила тамо."
+  },
+  "settings.templates": {
+    "message": "Предлошци"
+  },
+  "settings.templates.remove": {
+    "message": "Уклони"
+  },
+  "settings.text_size": {
+    "message": "Величина текста"
+  },
+  "settings.text_size.larger": {
+    "message": "Већи"
+  },
+  "settings.text_size.largest": {
+    "message": "Највећи"
+  },
+  "settings.text_size.normal": {
+    "message": "Нормално"
+  },
+  "settings.text_size.smaller": {
+    "message": "Мањи"
+  },
+  "settings.theme": {
+    "message": "Тема"
+  },
+  "settings.theme.dark": {
+    "message": "Тамни"
+  },
+  "settings.theme.light": {
+    "message": "Светли"
+  },
+  "settings.theme.system": {
+    "message": "Систем"
+  },
+  "settings.title": {
+    "message": "Подешавања"
+  },
+  "settings.tray.show": {
+    "message": "Прикажи икону у системској палети"
+  },
+  "settings.undo_send": {
+    "message": "Опозив слања"
+  },
+  "settings.undo_send.off": {
+    "message": "Искључено"
+  },
+  "settings.undo_send.seconds": {
+    "message": "{seconds} с"
+  },
+  "settings.updates": {
+    "message": "Ажурирања"
+  },
+  "settings.updates.check": {
+    "message": "Обавести ме када изађе нова верзија"
+  },
+  "settings.work_hours": {
+    "message": "Радно време"
+  },
+  "settings.zone": {
+    "message": "Друга временска зона"
+  },
+  "settings.zone.find": {
+    "message": "Пронађи град"
+  },
+  "settings.zone.none": {
+    "message": "Нема"
+  },
+  "share.choose": {
+    "message": "Изаберите налоге које ћете пренети."
+  },
+  "share.code_apart": {
+    "message": "Кôд дајте одвојено од текста, нпр. изговорите га; сам текст не отвара ништа."
+  },
+  "share.copy": {
+    "message": "Копирај текст"
+  },
+  "share.how": {
+    "message": "На другом уређају: Налози › Додај са другог уређаја, затим овај кôд."
+  },
+  "share.make": {
+    "message": "Направи кôд"
+  },
+  "share.making": {
+    "message": "Прављење…"
+  },
+  "share.no_oauth": {
+    "message": "Пријаве за Google и Microsoft се не преносе: други уређај се пријављује сам."
+  },
+  "share.no_qr": {
+    "message": "Предугачко за QR кôд; пренесите текст или датотеку."
+  },
+  "share.not_saved": {
+    "message": "Није сачувано: {reason}"
+  },
+  "share.passwords": {
+    "message": "Са њиховим лозинкама"
+  },
+  "share.receive.about": {
+    "message": "Налепите текст подељен са другог уређаја или отворите његову датотеку."
+  },
+  "share.receive.add": {
+    "message": "Додај налоге"
+  },
+  "share.receive.added": {
+    "message": "{count, plural, =0 {Сви ти налози су већ овде.} one {Додат је # налог.} few {Додата су # налога.} other {Додато је # налога.}}"
+  },
+  "share.receive.code": {
+    "message": "Кôд"
+  },
+  "share.receive.not_added": {
+    "message": "{address} није додата: {reason}"
+  },
+  "share.receive.open": {
+    "message": "Отвори датотеку…"
+  },
+  "share.receive.opening": {
+    "message": "Отварање…"
+  },
+  "share.receive.title": {
+    "message": "Додавање са другог уређаја"
+  },
+  "share.receive.unreadable": {
+    "message": "Датотека није могла да се прочита: {reason}"
+  },
+  "share.save": {
+    "message": "Сачувај у датотеку…"
+  },
+  "share.saved": {
+    "message": "Сачувано као {path}."
+  },
+  "share.title": {
+    "message": "Дељење налога"
+  },
+  "shared.add": {
+    "message": "Додај"
+  },
+  "shared.address": {
+    "message": "Адреса"
+  },
+  "shared.asking": {
+    "message": "Упит серверу…"
+  },
+  "shared.bad_address": {
+    "message": "Унесите једну е-адресу."
+  },
+  "shared.exists": {
+    "message": "Та адреса је овде већ отворена."
+  },
+  "shared.intro.address": {
+    "message": "Унесите адресу поштанског сандучета које {owner} сме да отвори, нпр. дељеног сандучета тима. Пријављује се као {owner}."
+  },
+  "shared.intro.listed": {
+    "message": "Сандучад коју су други поделили са овим налогом на његовом серверу. Изаберите једно:"
+  },
+  "shared.list_failed": {
+    "message": "Дељена сандучад није могла да се наведе: {reason}"
+  },
+  "shared.name": {
+    "message": "Назив"
+  },
+  "shared.none": {
+    "message": "Сервер не наводи ниједно сандуче подељено са овим налогом."
+  },
+  "shared.note": {
+    "message": "Пошта коју шаљете из њега иде са ове адресе; сервер мора да дозволи овом налогу да шаље као она."
+  },
+  "shared.pick_one": {
+    "message": "Изаберите сандуче са листе."
+  },
+  "shared.title": {
+    "message": "Додавање дељеног сандучета"
+  },
+  "shared.unoffered": {
+    "message": "Овај налог не може да отвара дељену сандучад: Gmail и POP3 је немају."
+  },
+  "snooze.button": {
+    "message": "Одложи"
+  },
+  "snooze.done": {
+    "message": "Одложено до {when}."
+  },
+  "snooze.folder_failed": {
+    "message": "Фасцикла {folder} није могла да се направи."
+  },
+  "snooze.later_today": {
+    "message": "Касније данас"
+  },
+  "snooze.next_week": {
+    "message": "Следеће недеље"
+  },
+  "snooze.pick": {
+    "message": "Изабери датум и време…"
+  },
+  "snooze.pick.action": {
+    "message": "Одложи"
+  },
+  "snooze.pick.title": {
+    "message": "Одложи до"
+  },
+  "snooze.save_failed": {
+    "message": "Одлагања нису сачувана: {reason}"
+  },
+  "snooze.this_weekend": {
+    "message": "Овај викенд"
+  },
+  "snooze.tomorrow": {
+    "message": "Сутра"
+  },
+  "snooze.when": {
+    "message": "%a %-d. %b, %H:%M"
+  },
+  "tasks.cancel": {
+    "message": "Откажи"
+  },
+  "tasks.change_failed": {
+    "message": "Задатак није промењен: {reason}"
+  },
+  "tasks.completed": {
+    "message": "Довршено ({count})"
+  },
+  "tasks.delete": {
+    "message": "Избриши"
+  },
+  "tasks.dialog.edit": {
+    "message": "Уређивање задатка"
+  },
+  "tasks.due": {
+    "message": "Рок {due}"
+  },
+  "tasks.edit": {
+    "message": "Уреди"
+  },
+  "tasks.empty": {
+    "message": "Нема задатака на овој листи."
+  },
+  "tasks.field.due": {
+    "message": "Рок"
+  },
+  "tasks.field.notes": {
+    "message": "Белешке"
+  },
+  "tasks.field.title": {
+    "message": "Наслов"
+  },
+  "tasks.loading": {
+    "message": "Учитавање…"
+  },
+  "tasks.no_due": {
+    "message": "Без рока"
+  },
+  "tasks.no_lists": {
+    "message": "Овај налог нема листе задатака."
+  },
+  "tasks.no_results": {
+    "message": "Нема одговарајућих задатака."
+  },
+  "tasks.save": {
+    "message": "Сачувај"
+  },
+  "tasks.title": {
+    "message": "Задаци"
+  },
+  "templates.no_subject": {
+    "message": "(Без теме)"
+  },
+  "time.at": {
+    "message": "У"
+  },
+  "time.cancel": {
+    "message": "Откажи"
+  },
+  "time.in_past": {
+    "message": "Изаберите време које још није прошло."
+  },
+  "toolbar.archive": {
+    "message": "Архивирај"
+  },
+  "toolbar.back": {
+    "message": "Назад"
+  },
+  "toolbar.delete": {
+    "message": "Избриши"
+  },
+  "toolbar.export_contacts": {
+    "message": "Извези…"
+  },
+  "toolbar.export_contacts.tip": {
+    "message": "Сачувај све у .vcf датотеку"
+  },
+  "toolbar.flag": {
+    "message": "Заставица"
+  },
+  "toolbar.forward": {
+    "message": "Напред"
+  },
+  "toolbar.forward_mail": {
+    "message": "Проследи"
+  },
+  "toolbar.icon_size": {
+    "message": "Величина икона"
+  },
+  "toolbar.icon_size.default": {
+    "message": "Подразумевано"
+  },
+  "toolbar.icon_size.huge": {
+    "message": "Огромне (48×48)"
+  },
+  "toolbar.icon_size.large": {
+    "message": "Велике (32×32)"
+  },
+  "toolbar.icon_size.medium": {
+    "message": "Средње (22×22)"
+  },
+  "toolbar.icon_size.small": {
+    "message": "Мале (16×16)"
+  },
+  "toolbar.import_contacts": {
+    "message": "Увези…"
+  },
+  "toolbar.import_contacts.tip": {
+    "message": "Додај особе из .vcf датотеке"
+  },
+  "toolbar.label": {
+    "message": "Ознака"
+  },
+  "toolbar.label.remove": {
+    "message": "Уклони „{name}”"
+  },
+  "toolbar.light_mail": {
+    "message": "Светла пошта"
+  },
+  "toolbar.light_mail.off": {
+    "message": "Прикажи пошту у тамном режиму"
+  },
+  "toolbar.light_mail.on": {
+    "message": "Прикажи пошту у светлом режиму"
+  },
+  "toolbar.move": {
+    "message": "Премести"
+  },
+  "toolbar.new_contact": {
+    "message": "Нови контакт"
+  },
+  "toolbar.new_event": {
+    "message": "Нови догађај"
+  },
+  "toolbar.new_group": {
+    "message": "Нова група"
+  },
+  "toolbar.new_mail": {
+    "message": "Нова порука"
+  },
+  "toolbar.new_note": {
+    "message": "Нова белешка"
+  },
+  "toolbar.new_task": {
+    "message": "Нови задатак"
+  },
+  "toolbar.not_junk": {
+    "message": "Није нежељена"
+  },
+  "toolbar.read_unread": {
+    "message": "Прочитано / непрочитано"
+  },
+  "toolbar.reply": {
+    "message": "Одговори"
+  },
+  "toolbar.reply_all": {
+    "message": "Одговори свима"
+  },
+  "toolbar.report_junk": {
+    "message": "Пријави"
+  },
+  "toolbar.side_pane": {
+    "message": "Прикажи или сакриј бочно окно"
+  },
+  "toolbar.style.icons": {
+    "message": "Само иконе"
+  },
+  "toolbar.style.icons_text": {
+    "message": "Иконе и текст"
+  },
+  "toolbar.style.text": {
+    "message": "Само текст"
+  },
+  "toolbar.style.text_under": {
+    "message": "Текст испод икона"
+  },
+  "toolbar.tasks": {
+    "message": "Задаци"
+  },
+  "toolbar.text_position": {
+    "message": "Положај текста"
+  },
+  "toolbar.today": {
+    "message": "Данас"
+  },
+  "tray.new_mail": {
+    "message": "Нова порука"
+  },
+  "tray.no_unread": {
+    "message": "Нема непрочитане поште"
+  },
+  "tray.open": {
+    "message": "Отвори Sirona Mail"
+  },
+  "tray.quit": {
+    "message": "Изађи"
+  },
+  "tray.unread": {
+    "message": "Непрочитано: {count}"
+  },
+  "unsubscribe.button": {
+    "message": "Откажи претплату"
+  },
+  "unsubscribe.done": {
+    "message": "Претплата је отказана. Листи може требати неколико дана."
+  },
+  "unsubscribe.failed": {
+    "message": "Претплата није отказана: {reason}"
+  },
+  "unsubscribe.list": {
+    "message": "Ова пошта долази са мејлинг листе."
+  },
+  "unsubscribe.text": {
+    "message": "Листа се одмах обавештава; не отвара се ниједна страница."
+  },
+  "unsubscribe.title": {
+    "message": "Отказати претплату на {sender}?"
+  },
+  "viewer.status.attachments": {
+    "message": "{count, plural, one {# прилог} few {# прилога} other {# прилога}}"
+  },
+  "viewer.status.fitted": {
+    "message": "Смањено да стане ({percent}%)"
+  },
+  "viewer.status.html": {
+    "message": "HTML"
+  },
+  "viewer.status.pictures_blocked": {
+    "message": "Удаљене слике су блокиране"
+  },
+  "viewer.status.pictures_shown": {
+    "message": "Удаљене слике су приказане"
+  },
+  "viewer.status.plain": {
+    "message": "Обичан текст"
+  },
+  "viewer.zoom.in": {
+    "message": "Увећај"
+  },
+  "viewer.zoom.out": {
+    "message": "Умањи"
+  },
+  "viewer.zoom.reset": {
+    "message": "Назад на 100%"
+  },
+  "common.close": {
+    "message": "Затвори"
+  },
+  "common.more": {
+    "message": "Више радњи"
+  },
+  "calendar.month.previous": {
+    "message": "Претходни месец"
+  },
+  "calendar.month.next": {
+    "message": "Следећи месец"
+  },
+  "settings.ai.key_paste": {
+    "message": "Налепите кључ са веб-локације услуге"
+  },
+  "settings.ai.model_choose": {
+    "message": "Изаберите модел"
+  },
+  "settings.ai.model_find": {
+    "message": "Пронађи модел"
+  },
+  "settings.ai.model_hint": {
+    "message": "Назив модела"
+  },
+  "settings.ai.other": {
+    "message": "Други сервер…"
+  },
+  "settings.ai.service": {
+    "message": "Услуга"
+  },
+  "settings.ai.models_failed": {
+    "message": "Услуга није дала листу модела: {reason}"
+  },
+  "ai.translate.asking": {
+    "message": "Превођење на {to}…"
+  },
+  "ai.translate.done": {
+    "message": "Преведено: {from} → {to}"
+  },
+  "ai.translate.into": {
+    "message": "Превод на {to}"
+  },
+  "ai.translate.language": {
+    "message": "Преведи на"
+  },
+  "ai.translate.original": {
+    "message": "Прикажи оригинал"
+  },
+  "ai.translate.check": {
+    "message": "Превео {model}, који може погрешити; проверите оно важно."
+  },
+  "ai.translate.nothing": {
+    "message": "Ова порука нема текста за превођење."
+  },
+  "mail.group.this_week": {
+    "message": "Ове недеље"
+  },
+  "mail.group.this_month": {
+    "message": "Овог месеца"
+  },
+  "mail.group.last_month": {
+    "message": "Прошлог месеца"
+  },
+  "settings.ai.sent_open": {
+    "message": "{count, plural, =0 {Ништа није послато} one {Прикажи # захтев…} few {Прикажи # захтева…} other {Прикажи # захтева…}}"
+  },
+  "attachments.download": {
+    "message": "Преузми"
+  },
+  "attachments.print": {
+    "message": "Штампај"
+  },
+  "ribbon.reading_pane.right": {
+    "message": "Прикажи десно"
+  },
+  "ribbon.reading_pane.bottom": {
+    "message": "Прикажи на дну"
+  },
+  "ribbon.reading_pane.off": {
+    "message": "Преко целог екрана"
+  },
+  "ribbon.reading_pane.popout": {
+    "message": "Само у искачућем прозору"
+  },
+  "ribbon.density.roomy": {
+    "message": "Пространо"
+  },
+  "ribbon.density.cozy": {
+    "message": "Удобно"
+  },
+  "ribbon.density.compact": {
+    "message": "Збијено"
+  },
+  "ribbon.view_settings": {
+    "message": "Поставке приказа"
+  },
+  "ribbon.conversations": {
+    "message": "Конверзације"
+  },
+  "ribbon.message_preview": {
+    "message": "Преглед поруке"
+  },
+  "ribbon.ribbon": {
+    "message": "Трака"
+  },
+  "ribbon.folder_pane": {
+    "message": "Окно фасцикли"
+  },
+  "ribbon.reading_pane": {
+    "message": "Окно за читање"
+  },
+  "ribbon.density": {
+    "message": "Густина"
+  },
+  "ribbon.settings": {
+    "message": "Подешавања"
+  },
+  "ribbon.messages": {
+    "message": "Поруке"
+  },
+  "ribbon.layout": {
+    "message": "Распоред"
+  },
+  "mail.column.from": {
+    "message": "Од"
+  },
+  "mail.column.subject": {
+    "message": "Тема"
+  },
+  "mail.column.received": {
+    "message": "Примљено"
+  },
+  "reading.close": {
+    "message": "Затвори"
+  },
+  "reading.previous": {
+    "message": "Претходна порука"
+  },
+  "reading.next": {
+    "message": "Следећа порука"
+  },
+  "toolbar.block": {
+    "message": "Блокирај"
+  },
+  "toolbar.meeting": {
+    "message": "Састанак"
+  },
+  "toolbar.meeting.tip": {
+    "message": "Одговори састанком: позвани су сви из ове поруке"
+  },
+  "toolbar.categorize": {
+    "message": "Категоризуј"
+  },
+  "toolbar.print": {
+    "message": "Штампај"
+  },
+  "ribbon.print": {
+    "message": "Штампај"
+  },
+  "calendar.span.days": {
+    "message": "{count} дана"
+  },
+  "calendar.span.day_count": {
+    "message": "{count, plural, one {# дан} few {# дана} other {# дана}}"
+  },
+  "ribbon.time_scale": {
+    "message": "Временска скала"
+  },
+  "ribbon.time_scale.minutes": {
+    "message": "{minutes} минута"
+  },
+  "ribbon.calendar_settings": {
+    "message": "Поставке календара"
+  },
+  "settings.time_scale": {
+    "message": "Временска скала"
+  },
+  "settings.week_numbers": {
+    "message": "Прикажи бројеве недеља"
+  },
+  "contacts.favourites": {
+    "message": "Омиљени"
+  },
+  "toolbar.email_contact": {
+    "message": "Е-пошта"
+  },
+  "toolbar.share_vcard": {
+    "message": "Подели као vCard"
+  },
+  "toolbar.favourite": {
+    "message": "Омиљени"
+  },
+  "ribbon.name_order": {
+    "message": "Приказ имена"
+  },
+  "ribbon.name_order.first": {
+    "message": "Прво име"
+  },
+  "ribbon.name_order.last": {
+    "message": "Прво презиме"
+  }
+}

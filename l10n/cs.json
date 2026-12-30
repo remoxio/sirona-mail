@@ -1,0 +1,3644 @@
+{
+  "about.close": {
+    "message": "Zavřít"
+  },
+  "about.libraries": {
+    "message": "Knihovny"
+  },
+  "about.licence.lead": {
+    "message": "Svobodný software pod licencí"
+  },
+  "about.made_with": {
+    "message": "Vytvořeno pomocí"
+  },
+  "about.part.async_imap": {
+    "message": "Komunikuje se servery IMAP."
+  },
+  "about.part.blitz": {
+    "message": "Zobrazuje e-maily v HTML."
+  },
+  "about.part.calcard": {
+    "message": "Čte a zapisuje kalendáře a vizitky kontaktů."
+  },
+  "about.part.chrono": {
+    "message": "Data a časová pásma."
+  },
+  "about.part.gpui": {
+    "message": "Vykresluje okna."
+  },
+  "about.part.gpui_kit": {
+    "message": "Tlačítka, seznamy, nabídky a dialogová okna."
+  },
+  "about.part.hickory": {
+    "message": "Vyhledává poštovní servery adresy."
+  },
+  "about.part.keyring": {
+    "message": "Uchovává hesla v systémové klíčence."
+  },
+  "about.part.lettre": {
+    "message": "Odesílá poštu přes SMTP."
+  },
+  "about.part.lucide": {
+    "message": "Ikony."
+  },
+  "about.part.mail_parser": {
+    "message": "Čte a zapisuje zprávy."
+  },
+  "about.part.reqwest": {
+    "message": "Komunikuje s Microsoft Graph, Gmail a webovými kalendáři."
+  },
+  "about.part.roxmltree": {
+    "message": "Čte odpovědi CalDAV a CardDAV."
+  },
+  "about.part.rusqlite": {
+    "message": "Uchovává poštu pro čtení offline."
+  },
+  "about.part.rustcrypto": {
+    "message": "Zamyká profil hlavním heslem."
+  },
+  "about.part.rustls": {
+    "message": "Šifruje každé připojení."
+  },
+  "about.part.serde": {
+    "message": "Čte a zapisuje nastavení."
+  },
+  "about.part.simple_icons": {
+    "message": "Logo Apple v seznamu účtů."
+  },
+  "about.part.spellbook": {
+    "message": "Kontroluje pravopis pomocí slovníků Hunspell."
+  },
+  "about.part.tokio": {
+    "message": "Provádí síťové operace."
+  },
+  "about.part.vello": {
+    "message": "Kreslí e-maily v HTML a sází jejich text."
+  },
+  "about.part.zbus": {
+    "message": "Komunikuje s linuxovou pracovní plochou."
+  },
+  "about.shipped": {
+    "message": "Dodáváno s aplikací"
+  },
+  "about.tagline": {
+    "message": "Pošta, kalendář a kontakty z vašich účtů na vašem počítači."
+  },
+  "about.title": {
+    "message": "O aplikaci {name}"
+  },
+  "about.trademarks": {
+    "message": "Google a Gmail jsou ochranné známky společnosti Google LLC. Microsoft a Outlook jsou ochranné známky skupiny společností Microsoft. Apple a iCloud jsou ochranné známky společnosti Apple Inc. registrované v USA a dalších zemích. Yahoo, AOL a Fastmail jsou ochranné známky jejich vlastníků. Jejich názvy a loga pouze ukazují, u které služby je účet veden; Sirona Mail s nimi není nijak spojena ani jimi není podporována."
+  },
+  "about.trademarks.title": {
+    "message": "Ochranné známky"
+  },
+  "about.version": {
+    "message": "Verze {version}"
+  },
+  "account.add.title": {
+    "message": "Přidat nový účet"
+  },
+  "account.button.back": {
+    "message": "Zpět"
+  },
+  "account.button.cancel": {
+    "message": "Zrušit"
+  },
+  "account.button.finish": {
+    "message": "Dokončit"
+  },
+  "account.button.next": {
+    "message": "Další"
+  },
+  "account.button.save": {
+    "message": "Uložit"
+  },
+  "account.check.checking": {
+    "message": "Kontrola serverů…"
+  },
+  "account.check.failed": {
+    "message": "{reason} Opravte to, nebo znovu zvolte Uložit a ponechte vše, jak je."
+  },
+  "account.edit.title": {
+    "message": "Upravit účet"
+  },
+  "account.field.address": {
+    "message": "E-mailová adresa"
+  },
+  "account.field.aliases": {
+    "message": "Další adresy"
+  },
+  "account.field.aliases.placeholder": {
+    "message": "Další adresy pro odesílání, pokud nějaké máte"
+  },
+  "account.field.apple": {
+    "message": "Účet Apple"
+  },
+  "account.field.apple.placeholder": {
+    "message": "E-mailová adresa, kterou se přihlašujete k Apple"
+  },
+  "account.field.caldav.placeholder": {
+    "message": "Server CalDAV: https://…"
+  },
+  "account.field.carddav.placeholder": {
+    "message": "Server CardDAV: https://…"
+  },
+  "account.field.client_id": {
+    "message": "ID klienta"
+  },
+  "account.field.client_secret": {
+    "message": "Tajný klíč klienta"
+  },
+  "account.field.colour": {
+    "message": "Barva"
+  },
+  "account.field.ews": {
+    "message": "Server Exchange"
+  },
+  "account.field.icon": {
+    "message": "Ikona"
+  },
+  "account.field.imap": {
+    "message": "Server IMAP"
+  },
+  "account.field.incoming": {
+    "message": "Pošta přes"
+  },
+  "account.field.jmap": {
+    "message": "Server JMAP"
+  },
+  "account.field.name": {
+    "message": "Název účtu"
+  },
+  "account.field.name.placeholder": {
+    "message": "Doména adresy"
+  },
+  "account.field.password": {
+    "message": "Heslo"
+  },
+  "account.field.password.new": {
+    "message": "Nové heslo"
+  },
+  "account.field.password.unchanged": {
+    "message": "Beze změny"
+  },
+  "account.field.pop3": {
+    "message": "Server POP3"
+  },
+  "account.field.sender": {
+    "message": "Vaše jméno"
+  },
+  "account.field.sender.placeholder": {
+    "message": "Vaše jméno"
+  },
+  "account.field.signature": {
+    "message": "Podpis"
+  },
+  "account.field.smtp": {
+    "message": "Server SMTP"
+  },
+  "account.field.username": {
+    "message": "Uživatelské jméno"
+  },
+  "account.field.username.placeholder": {
+    "message": "E-mailová adresa"
+  },
+  "account.finish.note": {
+    "message": "Tlačítko Dokončit otevře účet. Nejprve se načtou jeho složky a nejnovější pošta, potom kalendáře a kontakty."
+  },
+  "account.finish.note.google": {
+    "message": "Tlačítko Dokončit otevře prohlížeč pro přihlášení ke Google a potom účet. Nejprve se načtou jeho složky a nejnovější pošta, potom kalendáře a kontakty."
+  },
+  "account.finish.note.microsoft": {
+    "message": "Tlačítko Dokončit otevře prohlížeč pro přihlášení k Microsoftu a potom účet. Nejprve se načtou jeho složky a nejnovější pošta, potom kalendáře a kontakty."
+  },
+  "account.hint.apple": {
+    "message": "Pro kalendáře a kontakty, pokud se liší od adresy iCloud Mail."
+  },
+  "account.hint.ews": {
+    "message": "Adresa serveru, např. mail.example.com; /EWS/Exchange.asmx se doplní. Exchange a grommunio poskytují i kalendář a kontakty."
+  },
+  "account.hint.ews_username": {
+    "message": "Často DOMAIN\\name nebo celá adresa; prázdné pole znamená adresu."
+  },
+  "account.hint.google": {
+    "message": "Údaje vaší aplikace Google, jak popisuje README › Google sign-in. Přihlašujete se v prohlížeči."
+  },
+  "account.hint.jmap": {
+    "message": "Adresa serveru, např. api.fastmail.com; tam se vyhledá relace."
+  },
+  "account.hint.microsoft": {
+    "message": "Údaje vaší aplikace Microsoft Entra. Přihlašujete se v prohlížeči."
+  },
+  "account.hint.pop3": {
+    "message": "Pouze Doručená pošta, ponechaná na serveru; označení přečtení zůstávají v tomto počítači."
+  },
+  "account.hint.token": {
+    "message": "Pokud je heslem token API, nechte prázdné."
+  },
+  "account.icon.address_first": {
+    "message": "Nejprve zadejte adresu; ikonu poskytne web její domény."
+  },
+  "account.icon.looking": {
+    "message": "Hledání ikony domény {domain}…"
+  },
+  "account.icon.none": {
+    "message": "Doména {domain} nemá ikonu, kterou by aplikace mohla použít."
+  },
+  "account.icon.not_picture": {
+    "message": "Tento soubor není obrázek, který by aplikace uměla přečíst."
+  },
+  "account.icon.photo": {
+    "message": "Obrázek účtu"
+  },
+  "account.icon.photo.looking": {
+    "message": "Načítání obrázku účtu…"
+  },
+  "account.icon.photo.none": {
+    "message": "Obrázek se nevrátil. Účet Google přihlášený před touto verzí se musí pro povolení přihlásit znovu."
+  },
+  "account.icon.photo.tooltip": {
+    "message": "Fotka účtu, ke kterému se přihlašujete"
+  },
+  "account.icon.picture": {
+    "message": "Obrázek…"
+  },
+  "account.icon.site": {
+    "message": "Ikona webu"
+  },
+  "account.icon.site.tooltip": {
+    "message": "Ikona webu na doméně adresy"
+  },
+  "account.icon.use": {
+    "message": "Použít"
+  },
+  "account.lookup.exchange": {
+    "message": "Doména {domain} používá Exchange ({source}): její adresa a vaše přihlašovací jméno jsou vyplněny."
+  },
+  "account.lookup.found": {
+    "message": "Nalezeno ve zdroji: {source}. Zkontrolujte údaje a zvolte Další."
+  },
+  "account.lookup.google": {
+    "message": "Pošta domény {domain} je u Google ({source}), proto se přihlašuje přes Google."
+  },
+  "account.lookup.looking": {
+    "message": "Vyhledávání serverů domény {domain}…"
+  },
+  "account.lookup.microsoft": {
+    "message": "Pošta domény {domain} je u Microsoftu ({source}), proto se přihlašuje přes Microsoft."
+  },
+  "account.lookup.none": {
+    "message": "Pro doménu {domain} nebylo nalezeno žádné nastavení. Zadejte její servery."
+  },
+  "account.manager.about": {
+    "message": "Zapněte nebo vypněte moduly jednotlivých účtů. Lišta karet zobrazuje účty v tomto pořadí."
+  },
+  "account.manager.add": {
+    "message": "Přidat účet…"
+  },
+  "account.manager.add_shared": {
+    "message": "Přidat sdílenou schránku…"
+  },
+  "account.manager.auto_reply": {
+    "message": "Automatické odpovědi…"
+  },
+  "account.manager.close": {
+    "message": "Zavřít"
+  },
+  "account.manager.column.account": {
+    "message": "Účet"
+  },
+  "account.manager.column.status": {
+    "message": "Stav"
+  },
+  "account.manager.edit": {
+    "message": "Upravit…"
+  },
+  "account.manager.move_down": {
+    "message": "Posunout dolů"
+  },
+  "account.manager.move_up": {
+    "message": "Posunout nahoru"
+  },
+  "account.manager.receive": {
+    "message": "Z jiného zařízení…"
+  },
+  "account.manager.remove": {
+    "message": "Odebrat…"
+  },
+  "account.manager.rules": {
+    "message": "Pravidla…"
+  },
+  "account.manager.samples": {
+    "message": "Dokud nepřidáte vlastní účty, zobrazují se ukázkové."
+  },
+  "account.manager.share": {
+    "message": "Sdílet…"
+  },
+  "account.manager.title": {
+    "message": "Účty"
+  },
+  "account.password.aol": {
+    "message": "Heslo aplikace: v AOL Account security › Generate app password."
+  },
+  "account.password.fastmail": {
+    "message": "Heslo aplikace: ve Fastmail Settings › Privacy & Security › App passwords."
+  },
+  "account.password.icloud": {
+    "message": "Heslo pro aplikaci: account.apple.com › Přihlašování a zabezpečení."
+  },
+  "account.password.yahoo": {
+    "message": "Heslo aplikace: v Yahoo Account security › Generate app password."
+  },
+  "account.problem.address": {
+    "message": "Zadejte e-mailovou adresu účtu."
+  },
+  "account.problem.aliases": {
+    "message": "Další adresy: {reason}"
+  },
+  "account.problem.caldav": {
+    "message": "Zadejte adresu serveru kalendáře, nebo nechte Kalendář vypnutý."
+  },
+  "account.problem.carddav": {
+    "message": "Zadejte adresu serveru kontaktů, nebo nechte Kontakty vypnuté."
+  },
+  "account.problem.ews_server": {
+    "message": "Zadejte adresu serveru Exchange."
+  },
+  "account.problem.google_app": {
+    "message": "Přihlášení ke Google vyžaduje ID klienta a tajný klíč vaší aplikace (README › Google sign-in)."
+  },
+  "account.problem.imap_server": {
+    "message": "Zadejte server IMAP."
+  },
+  "account.problem.jmap_server": {
+    "message": "Zadejte adresu relace JMAP."
+  },
+  "account.problem.locked": {
+    "message": "Uložené přihlašovací údaje jsou zamčené. Nejprve je odemkněte v části Nastavení › Profil."
+  },
+  "account.problem.microsoft_app": {
+    "message": "Přihlášení k Microsoftu vyžaduje ID klienta vaší aplikace."
+  },
+  "account.problem.no_service": {
+    "message": "Zapněte alespoň jednu z nich."
+  },
+  "account.problem.password": {
+    "message": "Zadejte heslo."
+  },
+  "account.problem.password_not_saved": {
+    "message": "Heslo se nepodařilo uložit do profilu."
+  },
+  "account.problem.pop3_server": {
+    "message": "Zadejte server POP3."
+  },
+  "account.problem.port": {
+    "message": "{text} není číslo portu."
+  },
+  "account.problem.sending_remove": {
+    "message": "Odesílá se zpráva. Účet odeberte po jejím odeslání."
+  },
+  "account.problem.sending_save": {
+    "message": "Odesílá se zpráva. Po jejím odeslání uložte znovu."
+  },
+  "account.problem.window_closed": {
+    "message": "Hlavní okno je zavřené."
+  },
+  "account.provider.fastmail.about": {
+    "message": "Pošta, kalendáře a kontakty Fastmail"
+  },
+  "account.provider.google.about": {
+    "message": "Gmail nebo Google Workspace"
+  },
+  "account.provider.icloud.about": {
+    "message": "Pošta, Kalendář a Kontakty iCloud"
+  },
+  "account.provider.microsoft.about": {
+    "message": "Outlook.com, Microsoft 365 (pracovní nebo školní)"
+  },
+  "account.provider.other": {
+    "message": "Jiný e-mailový účet"
+  },
+  "account.provider.other.about": {
+    "message": "Libovolný poskytovatel; jeho servery se vyhledají"
+  },
+  "account.provider.yahoo.about": {
+    "message": "Pošta a Kalendář Yahoo"
+  },
+  "account.remove.confirm": {
+    "message": "Odebrat"
+  },
+  "account.remove.text": {
+    "message": "Adresa {address} se z aplikace Sirona Mail odebere i s uloženými přihlašovacími údaji a s poštou, kalendáři a kontakty uloženými v tomto počítači. Na serveru zůstanou."
+  },
+  "account.remove.title": {
+    "message": "Odebrat účet {name}?"
+  },
+  "account.service.calendar.about": {
+    "message": "Události z jeho kalendářů v modulu Kalendář."
+  },
+  "account.service.contacts.about": {
+    "message": "Jeho adresáře v modulu Kontakty."
+  },
+  "account.service.mail.about": {
+    "message": "Jeho složky a zprávy v modulu Pošta."
+  },
+  "account.service.no_server": {
+    "message": "Není nastaven žádný server. Přidejte ho pomocí příkazu Upravit…."
+  },
+  "account.service.not_offered": {
+    "message": "Tento poskytovatel to jiným aplikacím nenabízí."
+  },
+  "account.service.notes.about": {
+    "message": "Jeho poznámky v modulu Poznámky (Exchange a grommunio)."
+  },
+  "account.service.tasks.about": {
+    "message": "Jeho seznamy úkolů v modulu Úkoly."
+  },
+  "account.service.unoffered": {
+    "message": "Server to pro účet nenabízí, proto bylo vypnuto. Upravte a uložte účet, aby se zeptal znovu."
+  },
+  "account.status.connected": {
+    "message": "Připojeno"
+  },
+  "account.status.connecting": {
+    "message": "Připojování…"
+  },
+  "account.status.failed": {
+    "message": "Selhalo"
+  },
+  "account.status.not_opened": {
+    "message": "Zatím neotevřeno"
+  },
+  "account.status.off": {
+    "message": "Vypnuto"
+  },
+  "account.status.sign_in": {
+    "message": "Vyžaduje přihlášení"
+  },
+  "account.status.signing_in": {
+    "message": "Přihlašování…"
+  },
+  "account.step.connect.about": {
+    "message": "Přihlaste se a zadejte, kde je pošta."
+  },
+  "account.step.connect.title": {
+    "message": "Připojit"
+  },
+  "account.step.finish.about": {
+    "message": "Pojmenujte účet a zvolte jeho vzhled."
+  },
+  "account.step.finish.title": {
+    "message": "Dokončení"
+  },
+  "account.step.provider.about": {
+    "message": "Pokračujte výběrem poskytovatele e-mailu."
+  },
+  "account.step.provider.title": {
+    "message": "Poskytovatel"
+  },
+  "account.step.services.about": {
+    "message": "Zvolte, co má účet přinést."
+  },
+  "account.step.services.title": {
+    "message": "Služby"
+  },
+  "ai.asking": {
+    "message": "Dotazování modelu {model}…"
+  },
+  "ai.copy": {
+    "message": "Kopírovat"
+  },
+  "ai.failed": {
+    "message": "Server modelu odpověděl: {reason}"
+  },
+  "ai.held.encrypted": {
+    "message": "Šifrovaná pošta se modelu nikdy neposílá."
+  },
+  "ai.held.junk": {
+    "message": "Pošta z Nevyžádané pošty se modelu nikdy neposílá."
+  },
+  "ai.held.secret": {
+    "message": "Přihlašovací kódy a obnovení hesla se modelu nikdy neposílají."
+  },
+  "ai.not_allowed": {
+    "message": "Nešifrované http:// je povoleno jen pro server v tomto počítači."
+  },
+  "ai.review.more": {
+    "message": "{count, plural, one {Ještě # znak, po odeslání uvedený v Nastavení › AI} few {Ještě # znaky, po odeslání uvedené v Nastavení › AI} many {Ještě # znaku, po odeslání uvedeného v Nastavení › AI} other {Ještě # znaků, po odeslání uvedených v Nastavení › AI}}"
+  },
+  "ai.review.send": {
+    "message": "Odeslat"
+  },
+  "ai.review.server": {
+    "message": "Server: {server}"
+  },
+  "ai.review.stop": {
+    "message": "Příště se neptat"
+  },
+  "ai.review.title": {
+    "message": "Odeslat toto modelu {model}?"
+  },
+  "ai.summary": {
+    "message": "Souhrn"
+  },
+  "app.no_tabs": {
+    "message": "Žádný účet nemá zapnutý modul. Zapněte je v části Účty v nabídce ozubeného kola."
+  },
+  "app.password.placeholder": {
+    "message": "Heslo"
+  },
+  "app.quit": {
+    "message": "Ukončit"
+  },
+  "app.samples.banner": {
+    "message": "Ukázkové účty. Přidejte vlastní ze seznamu účtů v horní části bočního panelu."
+  },
+  "app.samples.failed": {
+    "message": "Ukázkové účty: {reason}"
+  },
+  "app.search.calendar": {
+    "message": "Hledat v kalendáři"
+  },
+  "app.search.contacts": {
+    "message": "Hledat kontakty"
+  },
+  "app.search.mail": {
+    "message": "Hledat v poště"
+  },
+  "app.search.notes": {
+    "message": "Hledat v poznámkách"
+  },
+  "app.search.tasks": {
+    "message": "Hledat v úkolech"
+  },
+  "app.signins_reset": {
+    "message": "Uložené přihlašovací údaje se v tomto počítači nepodařilo otevřít. Přihlaste se k účtům znovu. Abyste tomu příště předešli, nastavte hlavní heslo v části Nastavení › Profil."
+  },
+  "app.task.add.placeholder": {
+    "message": "Přidat úkol"
+  },
+  "app.unoffered.notes": {
+    "message": "Účet {account} nemá žádné poznámky, ke kterým by se Sirona Mail dostala, proto je jeho modul Poznámky vypnutý."
+  },
+  "app.unoffered.tasks": {
+    "message": "Účet {account} nemá žádné úkoly, ke kterým by se Sirona Mail dostala, proto je jeho modul Úkoly vypnutý."
+  },
+  "app.update.available": {
+    "message": "Je k dispozici {name} {version}."
+  },
+  "app.update.bad_checksum": {
+    "message": "Stažený soubor neodpovídá kontrolnímu součtu, proto nebyl nainstalován."
+  },
+  "app.update.failed": {
+    "message": "Aktualizace nebyla nainstalována: {reason}"
+  },
+  "app.update.install": {
+    "message": "Nainstalovat"
+  },
+  "app.update.installed": {
+    "message": "Nová verze {name} je připravena. Pro použití ji restartujte."
+  },
+  "app.update.installing": {
+    "message": "Stahování verze {version}…"
+  },
+  "app.update.no_checksum": {
+    "message": "Vydání neuvádí kontrolní součet programu pro tento počítač, proto nebylo nainstalováno."
+  },
+  "app.update.no_file": {
+    "message": "Toto vydání nemá program pro tento počítač; stáhněte si ho z jeho stránky."
+  },
+  "app.update.not_writable": {
+    "message": "Do složky {folder} nelze zapisovat; pokud aplikaci nainstaloval systém, aktualizujte ji správcem balíčků systému."
+  },
+  "app.update.restart": {
+    "message": "Restartovat"
+  },
+  "app.update.whats_new": {
+    "message": "Co je nového"
+  },
+  "app.view.calendar": {
+    "message": "Kalendář"
+  },
+  "app.view.contacts": {
+    "message": "Kontakty"
+  },
+  "app.view.mail": {
+    "message": "Pošta"
+  },
+  "app.view.notes": {
+    "message": "Poznámky"
+  },
+  "app.view.tasks": {
+    "message": "Úkoly"
+  },
+  "attachments.message_file": {
+    "message": "zpráva"
+  },
+  "attachments.open_as": {
+    "message": "Otevřít v…"
+  },
+  "attachments.open_external": {
+    "message": "Otevřít ve výchozí aplikaci"
+  },
+  "attachments.open_preview": {
+    "message": "Náhled"
+  },
+  "attachments.open_tab": {
+    "message": "Otevřít na nové kartě"
+  },
+  "attachments.preview.close": {
+    "message": "Zavřít"
+  },
+  "attachments.preview.open": {
+    "message": "Otevřít v jiné aplikaci"
+  },
+  "attachments.save": {
+    "message": "Uložit…"
+  },
+  "attachments.save_all": {
+    "message": "Uložit vše…"
+  },
+  "attachments.save_dialog_failed": {
+    "message": "Dialogové okno pro uložení se nepodařilo otevřít: {reason}"
+  },
+  "attachments.save_failed": {
+    "message": "Soubor {file} se nepodařilo uložit: {reason}"
+  },
+  "attachments.save_here": {
+    "message": "Uložit sem"
+  },
+  "attachments.source_file": {
+    "message": "zdroj zprávy"
+  },
+  "attachments.winmail_unreadable": {
+    "message": "Tento soubor winmail.dat se nepodařilo přečíst."
+  },
+  "auto_reply.cancel": {
+    "message": "Zrušit"
+  },
+  "auto_reply.contacts_only": {
+    "message": "Odpovídat jen lidem z mých kontaktů"
+  },
+  "auto_reply.exchange.address": {
+    "message": "Automatické odpovědi vyžadují, aby přihlašovacím jménem účtu byla jeho e-mailová adresa."
+  },
+  "auto_reply.first_day": {
+    "message": "První den"
+  },
+  "auto_reply.first_day.none": {
+    "message": "Od teď"
+  },
+  "auto_reply.last_before_first": {
+    "message": "Poslední den je dříve než první."
+  },
+  "auto_reply.last_day": {
+    "message": "Poslední den"
+  },
+  "auto_reply.last_day.none": {
+    "message": "Dokud nevypnete"
+  },
+  "auto_reply.main_closed": {
+    "message": "Hlavní okno je zavřené."
+  },
+  "auto_reply.message": {
+    "message": "Zpráva"
+  },
+  "auto_reply.no_text": {
+    "message": "Napište odpověď k odeslání."
+  },
+  "auto_reply.on": {
+    "message": "Odesílat automatické odpovědi"
+  },
+  "auto_reply.read_failed": {
+    "message": "Nastavení se nepodařilo načíst: {reason}"
+  },
+  "auto_reply.reading": {
+    "message": "Načítání nastavení…"
+  },
+  "auto_reply.save": {
+    "message": "Uložit"
+  },
+  "auto_reply.save_failed": {
+    "message": "Neuloženo: {reason}"
+  },
+  "auto_reply.saving": {
+    "message": "Ukládání…"
+  },
+  "auto_reply.subject": {
+    "message": "Předmět"
+  },
+  "auto_reply.title": {
+    "message": "Automatické odpovědi"
+  },
+  "calendar.agenda.empty": {
+    "message": "Nic naplánovaného"
+  },
+  "calendar.agenda.today": {
+    "message": "Dnes, {day}"
+  },
+  "calendar.all_day": {
+    "message": "Celý den"
+  },
+  "calendar.birthday": {
+    "message": "Narozeniny: {name}"
+  },
+  "calendar.birthday.age": {
+    "message": "Narozeniny: {name} ({age})"
+  },
+  "calendar.birthdays": {
+    "message": "Narozeniny"
+  },
+  "calendar.card.accepted": {
+    "message": "Přijato"
+  },
+  "calendar.card.declined": {
+    "message": "Odmítnuto"
+  },
+  "calendar.card.delete": {
+    "message": "Smazat"
+  },
+  "calendar.card.edit": {
+    "message": "Upravit"
+  },
+  "calendar.card.join": {
+    "message": "Připojit se"
+  },
+  "calendar.card.more_people": {
+    "message": "{count, plural, one {a ještě #} few {a ještě #} many {a ještě #} other {a ještě #}}"
+  },
+  "calendar.card.no_reply": {
+    "message": "Bez odpovědi"
+  },
+  "calendar.card.organizer": {
+    "message": "Organizátor"
+  },
+  "calendar.card.tentative": {
+    "message": "Nezávazně"
+  },
+  "calendar.changed_elsewhere": {
+    "message": "mezitím to bylo změněno nebo odstraněno jinde. Kalendář teď zobrazuje aktuální stav."
+  },
+  "calendar.country.australia": {
+    "message": "Austrálie"
+  },
+  "calendar.country.austria": {
+    "message": "Rakousko"
+  },
+  "calendar.country.brazil": {
+    "message": "Brazílie"
+  },
+  "calendar.country.bulgaria": {
+    "message": "Bulharsko"
+  },
+  "calendar.country.canada": {
+    "message": "Kanada"
+  },
+  "calendar.country.china": {
+    "message": "Čína"
+  },
+  "calendar.country.croatia": {
+    "message": "Chorvatsko"
+  },
+  "calendar.country.czechia": {
+    "message": "Česko"
+  },
+  "calendar.country.denmark": {
+    "message": "Dánsko"
+  },
+  "calendar.country.finland": {
+    "message": "Finsko"
+  },
+  "calendar.country.france": {
+    "message": "Francie"
+  },
+  "calendar.country.germany": {
+    "message": "Německo"
+  },
+  "calendar.country.greece": {
+    "message": "Řecko"
+  },
+  "calendar.country.hungary": {
+    "message": "Maďarsko"
+  },
+  "calendar.country.india": {
+    "message": "Indie"
+  },
+  "calendar.country.ireland": {
+    "message": "Irsko"
+  },
+  "calendar.country.italy": {
+    "message": "Itálie"
+  },
+  "calendar.country.japan": {
+    "message": "Japonsko"
+  },
+  "calendar.country.latvia": {
+    "message": "Lotyšsko"
+  },
+  "calendar.country.lithuania": {
+    "message": "Litva"
+  },
+  "calendar.country.mexico": {
+    "message": "Mexiko"
+  },
+  "calendar.country.netherlands": {
+    "message": "Nizozemsko"
+  },
+  "calendar.country.new_zealand": {
+    "message": "Nový Zéland"
+  },
+  "calendar.country.norway": {
+    "message": "Norsko"
+  },
+  "calendar.country.poland": {
+    "message": "Polsko"
+  },
+  "calendar.country.portugal": {
+    "message": "Portugalsko"
+  },
+  "calendar.country.romania": {
+    "message": "Rumunsko"
+  },
+  "calendar.country.russia": {
+    "message": "Rusko"
+  },
+  "calendar.country.slovakia": {
+    "message": "Slovensko"
+  },
+  "calendar.country.slovenia": {
+    "message": "Slovinsko"
+  },
+  "calendar.country.spain": {
+    "message": "Španělsko"
+  },
+  "calendar.country.sweden": {
+    "message": "Švédsko"
+  },
+  "calendar.country.switzerland": {
+    "message": "Švýcarsko"
+  },
+  "calendar.country.turkey": {
+    "message": "Turecko"
+  },
+  "calendar.country.ukraine": {
+    "message": "Ukrajina"
+  },
+  "calendar.country.united_kingdom": {
+    "message": "Spojené království"
+  },
+  "calendar.country.united_states": {
+    "message": "Spojené státy"
+  },
+  "calendar.date.agenda": {
+    "message": "%A %-d. %B"
+  },
+  "calendar.date.month": {
+    "message": "%B"
+  },
+  "calendar.date.short": {
+    "message": "%a %-d. %b"
+  },
+  "calendar.date.short_time": {
+    "message": "%a %-d. %b %H:%M"
+  },
+  "calendar.date.short_year": {
+    "message": "%a %-d. %b %Y"
+  },
+  "calendar.date.weekday": {
+    "message": "%a"
+  },
+  "calendar.delete.button": {
+    "message": "Smazat"
+  },
+  "calendar.delete.text": {
+    "message": "Kalendář a všechny jeho události budou odstraněny ze serveru."
+  },
+  "calendar.delete.title": {
+    "message": "Odstranit {name}?"
+  },
+  "calendar.dialog.cancel": {
+    "message": "Zrušit"
+  },
+  "calendar.dialog.checking": {
+    "message": "Kontrola odkazu…"
+  },
+  "calendar.dialog.colour": {
+    "message": "Barva"
+  },
+  "calendar.dialog.country": {
+    "message": "Země"
+  },
+  "calendar.dialog.edit": {
+    "message": "Upravit kalendář"
+  },
+  "calendar.dialog.holidays": {
+    "message": "Přidat svátky"
+  },
+  "calendar.dialog.link": {
+    "message": "Odkaz"
+  },
+  "calendar.dialog.link_placeholder": {
+    "message": "https://… nebo webcal://…"
+  },
+  "calendar.dialog.name": {
+    "message": "Název"
+  },
+  "calendar.dialog.name_or_own": {
+    "message": "Název (prázdné = vlastní název kalendáře)"
+  },
+  "calendar.dialog.new": {
+    "message": "Nový kalendář"
+  },
+  "calendar.dialog.no_link": {
+    "message": "Vložte odkaz na kalendář."
+  },
+  "calendar.dialog.no_name": {
+    "message": "Zadejte název."
+  },
+  "calendar.dialog.not_a_calendar": {
+    "message": "Odkaz neposkytl kalendář: {reason}"
+  },
+  "calendar.dialog.save": {
+    "message": "Uložit"
+  },
+  "calendar.dialog.subscribe": {
+    "message": "Přihlásit se k odběru kalendáře"
+  },
+  "calendar.dialog.subscribe_button": {
+    "message": "Odebírat"
+  },
+  "calendar.holidays.name": {
+    "message": "Svátky: {country}"
+  },
+  "calendar.import.button": {
+    "message": "Importovat"
+  },
+  "calendar.list.add": {
+    "message": "Přidat kalendář"
+  },
+  "calendar.list.delete": {
+    "message": "Odstranit…"
+  },
+  "calendar.list.edit": {
+    "message": "Upravit…"
+  },
+  "calendar.list.empty": {
+    "message": "Tento účet nemá žádné kalendáře."
+  },
+  "calendar.list.export": {
+    "message": "Exportovat…"
+  },
+  "calendar.list.heading": {
+    "message": "MOJE KALENDÁŘE"
+  },
+  "calendar.list.holidays": {
+    "message": "Přidat svátky…"
+  },
+  "calendar.list.import": {
+    "message": "Importovat události…"
+  },
+  "calendar.list.new": {
+    "message": "Nový kalendář…"
+  },
+  "calendar.list.subscribe": {
+    "message": "Přihlásit se k odběru kalendáře…"
+  },
+  "calendar.list.unsubscribe": {
+    "message": "Zrušit odběr…"
+  },
+  "calendar.loading": {
+    "message": "Načítání…"
+  },
+  "calendar.mini.weekdays": {
+    "message": "Po Út St Čt Pá So Ne"
+  },
+  "calendar.month.more": {
+    "message": "Další: {count}"
+  },
+  "calendar.search.none": {
+    "message": "Žádné odpovídající události"
+  },
+  "calendar.span.agenda": {
+    "message": "Agenda"
+  },
+  "calendar.span.day": {
+    "message": "Den"
+  },
+  "calendar.span.month": {
+    "message": "Měsíc"
+  },
+  "calendar.span.week": {
+    "message": "Týden"
+  },
+  "calendar.span.work_week": {
+    "message": "Pracovní týden"
+  },
+  "calendar.span.year": {
+    "message": "Rok"
+  },
+  "calendar.subscribe.sample_account": {
+    "message": "Ukázkové účty neuchovávají odběry. Nejprve přidejte vlastní účet."
+  },
+  "calendar.subscribed": {
+    "message": "Odebírané"
+  },
+  "calendar.unsubscribe.button": {
+    "message": "Zrušit odběr"
+  },
+  "calendar.unsubscribe.text": {
+    "message": "Jeho události zmizí z kalendáře tohoto účtu. Ve zdroji se nic nezmění."
+  },
+  "calendar.unsubscribe.title": {
+    "message": "Zrušit odběr kalendáře {name}?"
+  },
+  "calendar.week_number": {
+    "message": "T{week}"
+  },
+  "calendar.when.all_day": {
+    "message": "{day} · Celý den"
+  },
+  "calendar.when.all_days": {
+    "message": "{first} – {last} · Celý den"
+  },
+  "calendar.when.range": {
+    "message": "{from} – {to}"
+  },
+  "calendar.when.times": {
+    "message": "{day} · {from} – {to}"
+  },
+  "command.ahead": {
+    "message": "Vpřed"
+  },
+  "command.back": {
+    "message": "Zpět"
+  },
+  "command.close_tab": {
+    "message": "Zavřít kartu"
+  },
+  "command.collapse_ribbon": {
+    "message": "Sbalit pás karet"
+  },
+  "command.delete_folder": {
+    "message": "Odstranit složku…"
+  },
+  "command.empty_folder": {
+    "message": "Vyprázdnit složku…"
+  },
+  "command.find": {
+    "message": "Hledat"
+  },
+  "command.import_mail": {
+    "message": "Importovat poštu…"
+  },
+  "command.mark_all_read": {
+    "message": "Označit vše jako přečtené"
+  },
+  "command.new_contact": {
+    "message": "Nový kontakt"
+  },
+  "command.new_event": {
+    "message": "Nová událost"
+  },
+  "command.new_folder": {
+    "message": "Nová složka…"
+  },
+  "command.new_mail": {
+    "message": "Nová zpráva"
+  },
+  "command.new_note": {
+    "message": "Nová poznámka"
+  },
+  "command.new_task": {
+    "message": "Nový úkol"
+  },
+  "command.next_mail": {
+    "message": "Další zpráva"
+  },
+  "command.next_tab": {
+    "message": "Další karta"
+  },
+  "command.previous_mail": {
+    "message": "Předchozí zpráva"
+  },
+  "command.previous_tab": {
+    "message": "Předchozí karta"
+  },
+  "command.quit": {
+    "message": "Ukončit"
+  },
+  "command.rename_folder": {
+    "message": "Přejmenovat složku…"
+  },
+  "command.select_all": {
+    "message": "Vybrat veškerou poštu"
+  },
+  "command.send_receive": {
+    "message": "Zkontrolovat novou poštu"
+  },
+  "command.settings": {
+    "message": "Nastavení…"
+  },
+  "command.side_pane": {
+    "message": "Boční panel"
+  },
+  "command.summarize": {
+    "message": "Shrnout"
+  },
+  "command.translate": {
+    "message": "Přeložit"
+  },
+  "command.zoom_reset": {
+    "message": "Skutečná velikost"
+  },
+  "composer.account_gone": {
+    "message": "Adresa {address} byla odebrána z účtů, proto z ní nelze odesílat."
+  },
+  "composer.ai": {
+    "message": "AI"
+  },
+  "composer.ai.ask": {
+    "message": "Zeptat se"
+  },
+  "composer.ai.asking": {
+    "message": "Dotazování…"
+  },
+  "composer.ai.discard": {
+    "message": "Zahodit"
+  },
+  "composer.ai.keep": {
+    "message": "Vložit"
+  },
+  "composer.ai.placeholder": {
+    "message": "Co má zpráva říkat? S vybraným textem: jak ho změnit"
+  },
+  "composer.ai.tooltip": {
+    "message": "Napsat z poznámek nebo přepsat vybraný text"
+  },
+  "composer.attach": {
+    "message": "Připojit soubor"
+  },
+  "composer.attach.chooser_failed": {
+    "message": "Dialogové okno pro výběr souboru se nepodařilo otevřít: {reason}"
+  },
+  "composer.attach.failed": {
+    "message": "„{name}“ nelze připojit: {reason}"
+  },
+  "composer.attach.folder": {
+    "message": "„{name}“ je složka; připojit lze jen soubory."
+  },
+  "composer.attach.prompt": {
+    "message": "Připojit"
+  },
+  "composer.attachment.remove": {
+    "message": "Odebrat"
+  },
+  "composer.bad_address": {
+    "message": "{field}: „{wrong}“ není e-mailová adresa."
+  },
+  "composer.cannot_save": {
+    "message": "Koncept nelze uložit, protože jeho účet nebo hlavní okno už neexistuje. Zkopírujte text, nebo zvolte Zahodit."
+  },
+  "composer.check.no_subject": {
+    "message": "Nemá předmět."
+  },
+  "composer.check.promised_file": {
+    "message": "Píše se tu „{word}“, ale nic není přiloženo."
+  },
+  "composer.check.send_anyway": {
+    "message": "Přesto odeslat?"
+  },
+  "composer.check.send_untitled": {
+    "message": "Odeslat bez předmětu?"
+  },
+  "composer.discard": {
+    "message": "Zahodit"
+  },
+  "composer.discard.text": {
+    "message": "Neodešle se a její koncept se odstraní."
+  },
+  "composer.discard.title": {
+    "message": "Zahodit tuto zprávu?"
+  },
+  "composer.draft_failed": {
+    "message": "Koncept nebyl uložen: {reason}"
+  },
+  "composer.field.bcc": {
+    "message": "Skrytá"
+  },
+  "composer.field.cc": {
+    "message": "Kopie"
+  },
+  "composer.field.from": {
+    "message": "Od"
+  },
+  "composer.field.subject": {
+    "message": "Předmět"
+  },
+  "composer.field.to": {
+    "message": "Komu"
+  },
+  "composer.format.bold": {
+    "message": "Tučné"
+  },
+  "composer.format.bullets": {
+    "message": "Seznam s odrážkami"
+  },
+  "composer.format.clear": {
+    "message": "Vymazat formátování"
+  },
+  "composer.format.color": {
+    "message": "Barva textu"
+  },
+  "composer.format.color.none": {
+    "message": "Žádná"
+  },
+  "composer.format.highlight": {
+    "message": "Zvýraznění"
+  },
+  "composer.format.italic": {
+    "message": "Kurzíva"
+  },
+  "composer.format.link": {
+    "message": "Odkaz"
+  },
+  "composer.format.link.address": {
+    "message": "Odkaz na"
+  },
+  "composer.format.link.apply": {
+    "message": "Použít"
+  },
+  "composer.format.link.remove": {
+    "message": "Odebrat odkaz"
+  },
+  "composer.format.numbers": {
+    "message": "Číslovaný seznam"
+  },
+  "composer.format.picture": {
+    "message": "Vložit obrázek"
+  },
+  "composer.format.font": {
+    "message": "Písmo"
+  },
+  "composer.format.font.reader": {
+    "message": "Výchozí písmo"
+  },
+  "composer.format.size": {
+    "message": "Velikost písma"
+  },
+  "composer.format.size.reader": {
+    "message": "Výchozí"
+  },
+  "composer.format.pasted": {
+    "message": "Vložený obrázek"
+  },
+  "composer.format.picture.not_image": {
+    "message": "{name} není obrázek; raději ho připojte."
+  },
+  "composer.format.strike": {
+    "message": "Přeškrtnuté"
+  },
+  "composer.format.underline": {
+    "message": "Podtržené"
+  },
+  "composer.later": {
+    "message": "Odeslat později"
+  },
+  "composer.later.pick": {
+    "message": "Vybrat datum a čas…"
+  },
+  "composer.later.title": {
+    "message": "Odeslat v"
+  },
+  "composer.main_closed": {
+    "message": "Hlavní okno je zavřené, zprávu nelze odeslat."
+  },
+  "composer.message_not_sent": {
+    "message": "Zpráva nebyla odeslána: {reason}"
+  },
+  "composer.new": {
+    "message": "Nová zpráva"
+  },
+  "composer.no_recipient": {
+    "message": "Přidejte alespoň jednoho příjemce."
+  },
+  "composer.no_sender": {
+    "message": "Žádný účet tu neodesílá poštu. Zapněte u některého Poštu v části Účty."
+  },
+  "composer.not_sent": {
+    "message": "Neodesláno: {reason}"
+  },
+  "composer.open_failed": {
+    "message": "Okno nové zprávy se nepodařilo otevřít: {reason}"
+  },
+  "composer.receipt": {
+    "message": "Potvrzení o přečtení"
+  },
+  "composer.receipt.tooltip": {
+    "message": "Požádat o oznámení o přečtení; mnoho aplikací to ignoruje"
+  },
+  "composer.send": {
+    "message": "Odeslat"
+  },
+  "composer.sending": {
+    "message": "Odesílání…"
+  },
+  "composer.suggestion.group": {
+    "message": "skupina · {count, plural, one {# osoba} few {# osoby} many {# osoby} other {# osob}}"
+  },
+  "composer.templates": {
+    "message": "Šablony"
+  },
+  "composer.templates.save": {
+    "message": "Uložit jako šablonu"
+  },
+  "composer.templates.saved": {
+    "message": "Uloženo jako šablona „{name}“."
+  },
+  "contacts.all": {
+    "message": "Kontakty"
+  },
+  "contacts.bad_address": {
+    "message": "„{address}“ není adresa."
+  },
+  "contacts.book.default": {
+    "message": "Moje kontakty"
+  },
+  "contacts.cancel": {
+    "message": "Zrušit"
+  },
+  "contacts.card.birthday": {
+    "message": "Narozeniny"
+  },
+  "contacts.card.email": {
+    "message": "E-MAIL"
+  },
+  "contacts.card.people": {
+    "message": "LIDÉ"
+  },
+  "contacts.card.phone": {
+    "message": "TELEFON"
+  },
+  "contacts.delete": {
+    "message": "Smazat"
+  },
+  "contacts.delete.button": {
+    "message": "Smazat"
+  },
+  "contacts.delete.text": {
+    "message": "Kontakt bude odstraněn z adresáře účtu."
+  },
+  "contacts.delete.title": {
+    "message": "Odstranit {name}?"
+  },
+  "contacts.directory": {
+    "message": "Adresář"
+  },
+  "contacts.edit": {
+    "message": "Upravit"
+  },
+  "contacts.edit.title": {
+    "message": "Upravit kontakt"
+  },
+  "contacts.exchange.too_many": {
+    "message": "Exchange u kontaktu uchovává tři adresy a tři telefonní čísla."
+  },
+  "contacts.export.file": {
+    "message": "kontakty"
+  },
+  "contacts.field.email": {
+    "message": "E-mail"
+  },
+  "contacts.field.name": {
+    "message": "Název"
+  },
+  "contacts.field.one_per_line": {
+    "message": "jedno na řádek"
+  },
+  "contacts.field.organization": {
+    "message": "Organizace"
+  },
+  "contacts.field.phone": {
+    "message": "Telefon"
+  },
+  "contacts.field.photo": {
+    "message": "Obrázek"
+  },
+  "contacts.group.edit.title": {
+    "message": "Upravit skupinu"
+  },
+  "contacts.group.empty": {
+    "message": "Přidejte do skupiny alespoň jednu osobu."
+  },
+  "contacts.group.members": {
+    "message": "Lidé"
+  },
+  "contacts.group.members_hint": {
+    "message": "Jeden na řádek: Jméno <adresa>"
+  },
+  "contacts.group.new.title": {
+    "message": "Nová skupina"
+  },
+  "contacts.group.no_card": {
+    "message": "Apple ve skupině ponechá jen lidi s vizitkou kontaktu; nejprve ji přidejte pro: {addresses}"
+  },
+  "contacts.group.people": {
+    "message": "{count, plural, one {# osoba} few {# osoby} many {# osoby} other {# osob}}"
+  },
+  "contacts.group.unsupported": {
+    "message": "Na tomto účtu nelze skupiny vytvářet ani měnit."
+  },
+  "contacts.import.button": {
+    "message": "Importovat"
+  },
+  "contacts.loading": {
+    "message": "Načítání…"
+  },
+  "contacts.missing_name": {
+    "message": "Zadejte jméno nebo adresu."
+  },
+  "contacts.new.title": {
+    "message": "Nový kontakt"
+  },
+  "contacts.none": {
+    "message": "Žádné kontakty"
+  },
+  "contacts.none_match": {
+    "message": "Žádné odpovídající kontakty"
+  },
+  "contacts.photo.choose": {
+    "message": "Vybrat obrázek…"
+  },
+  "contacts.photo.not_picture": {
+    "message": "Tento soubor není obrázek, který by aplikace uměla přečíst."
+  },
+  "contacts.photo.remove": {
+    "message": "Odebrat"
+  },
+  "contacts.save": {
+    "message": "Uložit"
+  },
+  "contacts.select": {
+    "message": "Vyberte kontakt"
+  },
+  "contacts.window_closed": {
+    "message": "Hlavní okno je zavřené."
+  },
+  "contacts.write_to_all": {
+    "message": "Napsat všem"
+  },
+  "dates.full": {
+    "message": "%A %-d. %B %Y"
+  },
+  "dates.month_year": {
+    "message": "%B %Y"
+  },
+  "dates.range": {
+    "message": "{first} – {last}"
+  },
+  "dates.range.date": {
+    "message": "%-d. %B %Y"
+  },
+  "dates.range.day_year": {
+    "message": "%-d. %Y"
+  },
+  "dates.range.month_day": {
+    "message": "%-d. %B"
+  },
+  "dates.range.month_day_year": {
+    "message": "%-d. %B %Y"
+  },
+  "dates.weekday_time": {
+    "message": "%a %H:%M"
+  },
+  "event.add_meeting_link": {
+    "message": "Přidat odkaz na schůzku"
+  },
+  "event.availability.asking": {
+    "message": "Zjišťování…"
+  },
+  "event.availability.day_after": {
+    "message": "O den později"
+  },
+  "event.availability.day_before": {
+    "message": "O den dříve"
+  },
+  "event.availability.free_at": {
+    "message": "Všichni mají volno v"
+  },
+  "event.availability.no_free_time": {
+    "message": "Mezi 7:00 a 21:00 není žádný čas volný pro všechny."
+  },
+  "event.availability.unknown": {
+    "message": "neznámo"
+  },
+  "event.calendars_loading": {
+    "message": "Kalendáře se ještě načítají."
+  },
+  "event.cancel": {
+    "message": "Zrušit"
+  },
+  "event.check_availability": {
+    "message": "Zkontrolovat dostupnost"
+  },
+  "event.delete.button": {
+    "message": "Smazat"
+  },
+  "event.delete.text": {
+    "message": "Bude odstraněna z kalendáře na serveru."
+  },
+  "event.delete.title": {
+    "message": "Odstranit {title}?"
+  },
+  "event.delete.title_untitled": {
+    "message": "Odstranit tuto událost?"
+  },
+  "event.dialog.edit": {
+    "message": "Upravit událost"
+  },
+  "event.dialog.edit_all": {
+    "message": "Upravit všechny události"
+  },
+  "event.dialog.edit_one": {
+    "message": "Upravit tuto událost"
+  },
+  "event.dialog.new": {
+    "message": "Nová událost"
+  },
+  "event.end_before_start": {
+    "message": "Konec je dříve než začátek."
+  },
+  "event.field.all_day": {
+    "message": "Celý den"
+  },
+  "event.field.calendar": {
+    "message": "Kalendář"
+  },
+  "event.field.end": {
+    "message": "Konec"
+  },
+  "event.field.every": {
+    "message": "Každých"
+  },
+  "event.field.invite": {
+    "message": "Pozvat"
+  },
+  "event.field.notes": {
+    "message": "Poznámky"
+  },
+  "event.field.place": {
+    "message": "Místo"
+  },
+  "event.field.private": {
+    "message": "Soukromé"
+  },
+  "event.field.reminder": {
+    "message": "Připomenutí"
+  },
+  "event.field.repeat": {
+    "message": "Opakovat"
+  },
+  "event.field.show_as": {
+    "message": "Zobrazit jako"
+  },
+  "event.field.start": {
+    "message": "Začátek"
+  },
+  "event.field.title": {
+    "message": "Název"
+  },
+  "event.field.until": {
+    "message": "Do"
+  },
+  "event.field.zone": {
+    "message": "Časové pásmo"
+  },
+  "event.invite.bad_addresses": {
+    "message": "Některé adresy k pozvání nejsou správné."
+  },
+  "event.invite.none_yet": {
+    "message": "Nejprve napište, koho pozvat."
+  },
+  "event.invite.placeholder": {
+    "message": "Adresy k pozvání, pokud nějaké"
+  },
+  "event.main_window_closed": {
+    "message": "Hlavní okno je zavřené."
+  },
+  "event.no_days": {
+    "message": "Vyberte dny."
+  },
+  "event.no_title": {
+    "message": "(Bez názvu)"
+  },
+  "event.no_writable_calendar": {
+    "message": "Tento účet nemá kalendář, do kterého lze přidávat události."
+  },
+  "event.reminder.at_start": {
+    "message": "Na začátku"
+  },
+  "event.reminder.days": {
+    "message": "{count, plural, one {# den předem} few {# dny předem} many {# dne předem} other {# dní předem}}"
+  },
+  "event.reminder.hours": {
+    "message": "{count, plural, one {# hodinu předem} few {# hodiny předem} many {# hodiny předem} other {# hodin předem}}"
+  },
+  "event.reminder.minutes": {
+    "message": "{count, plural, one {# minutu předem} few {# minuty předem} many {# minuty předem} other {# minut předem}}"
+  },
+  "event.reminder.none": {
+    "message": "Žádná"
+  },
+  "event.reminder.weeks": {
+    "message": "{count, plural, one {# týden předem} few {# týdny předem} many {# týdne předem} other {# týdnů předem}}"
+  },
+  "event.repeat.as_it_is": {
+    "message": "Beze změny"
+  },
+  "event.repeat.bad_every": {
+    "message": "Opakování po 1 až 99."
+  },
+  "event.repeat.daily": {
+    "message": "Každý den"
+  },
+  "event.repeat.every_n": {
+    "message": "Každé {count} {unit}"
+  },
+  "event.repeat.monthly": {
+    "message": "Každý měsíc"
+  },
+  "event.repeat.never": {
+    "message": "Nikdy"
+  },
+  "event.repeat.no_end": {
+    "message": "Bez konce"
+  },
+  "event.repeat.repeats": {
+    "message": "Opakuje se"
+  },
+  "event.repeat.unit.days": {
+    "message": "dny"
+  },
+  "event.repeat.unit.months": {
+    "message": "měs."
+  },
+  "event.repeat.unit.weeks": {
+    "message": "týd."
+  },
+  "event.repeat.unit.years": {
+    "message": "roky"
+  },
+  "event.repeat.until": {
+    "message": "do {day}"
+  },
+  "event.repeat.until_before_start": {
+    "message": "Opakování končí před začátkem události."
+  },
+  "event.repeat.weekdays": {
+    "message": "Každý pracovní den"
+  },
+  "event.repeat.weekly": {
+    "message": "Každý týden"
+  },
+  "event.repeat.yearly": {
+    "message": "Každý rok"
+  },
+  "event.save": {
+    "message": "Uložit"
+  },
+  "event.series.all": {
+    "message": "Všechny události"
+  },
+  "event.series.cancel": {
+    "message": "Zrušit"
+  },
+  "event.series.delete.text": {
+    "message": "Odstranit jen tuto událost, nebo všechny události řady?"
+  },
+  "event.series.delete.title": {
+    "message": "Odstranění opakované události"
+  },
+  "event.series.edit.text": {
+    "message": "Změnit jen tuto událost, nebo všechny události řady?"
+  },
+  "event.series.edit.title": {
+    "message": "Úprava opakované události"
+  },
+  "event.series.move.text": {
+    "message": "Přesunout jen tuto událost, nebo všechny události řady?"
+  },
+  "event.series.move.title": {
+    "message": "Přesunutí opakované události"
+  },
+  "event.series.this": {
+    "message": "Tato událost"
+  },
+  "event.show_as.away": {
+    "message": "Mimo kancelář"
+  },
+  "event.show_as.busy": {
+    "message": "Zaneprázdněn"
+  },
+  "event.show_as.free": {
+    "message": "Volno"
+  },
+  "event.show_as.tentative": {
+    "message": "Nezávazně"
+  },
+  "folder.cancel": {
+    "message": "Zrušit"
+  },
+  "folder.connecting": {
+    "message": "Připojování…"
+  },
+  "folder.delete.button": {
+    "message": "Smazat"
+  },
+  "folder.delete.label.text": {
+    "message": "Pošta zůstane ve složce Všechny zprávy."
+  },
+  "folder.delete.label.title": {
+    "message": "Odstranit štítek {label}?"
+  },
+  "folder.delete.text": {
+    "message": "Složka, složky v ní a veškerá jejich pošta budou odstraněny ze serveru."
+  },
+  "folder.delete.title": {
+    "message": "Trvale odstranit složku {folder}?"
+  },
+  "folder.delete.to_trash.text": {
+    "message": "Složka a pošta v ní se přesunou do složky {trash}, odkud je lze vrátit."
+  },
+  "folder.delete.to_trash.title": {
+    "message": "Přesunout složku {folder} do složky {trash}?"
+  },
+  "folder.empty.button": {
+    "message": "Vyprázdnit"
+  },
+  "folder.empty.text": {
+    "message": "Veškerá pošta v ní bude trvale odstraněna."
+  },
+  "folder.empty.title": {
+    "message": "Vyprázdnit složku {folder}?"
+  },
+  "folder.failed.create": {
+    "message": "Složka nebyla vytvořena: {reason}"
+  },
+  "folder.failed.delete": {
+    "message": "Složka nebyla odstraněna: {reason}"
+  },
+  "folder.failed.empty": {
+    "message": "Složka nebyla vyprázdněna: {reason}"
+  },
+  "folder.failed.move": {
+    "message": "Složka nebyla přesunuta: {reason}"
+  },
+  "folder.failed.rename": {
+    "message": "Složka nebyla přejmenována: {reason}"
+  },
+  "folder.heading": {
+    "message": "SLOŽKY"
+  },
+  "folder.import.button": {
+    "message": "Importovat"
+  },
+  "folder.import.done": {
+    "message": "{count, plural, one {Importována # zpráva.} few {Importovány # zprávy.} many {Importováno # zprávy.} other {Importováno # zpráv.}}"
+  },
+  "folder.import.failed": {
+    "message": "Pošta nebyla importována: {reason}"
+  },
+  "folder.loading": {
+    "message": "Načítání…"
+  },
+  "folder.menu.delete": {
+    "message": "Odstranit složku"
+  },
+  "folder.menu.empty": {
+    "message": "Vyprázdnit složku"
+  },
+  "folder.menu.import": {
+    "message": "Importovat poštu…"
+  },
+  "folder.menu.new": {
+    "message": "Nová složka…"
+  },
+  "folder.menu.rename": {
+    "message": "Přejmenovat…"
+  },
+  "folder.name.missing": {
+    "message": "Zadejte název."
+  },
+  "folder.name.placeholder": {
+    "message": "Název"
+  },
+  "folder.new.tip": {
+    "message": "Nová složka"
+  },
+  "folder.new.title": {
+    "message": "Nová složka"
+  },
+  "folder.rename.title": {
+    "message": "Přejmenovat složku"
+  },
+  "folder.retry": {
+    "message": "Opakovat"
+  },
+  "folder.role.all": {
+    "message": "Všechny zprávy"
+  },
+  "folder.role.archive": {
+    "message": "Archiv"
+  },
+  "folder.role.drafts": {
+    "message": "Koncepty"
+  },
+  "folder.role.flagged": {
+    "message": "S příznakem"
+  },
+  "folder.role.important": {
+    "message": "Důležité"
+  },
+  "folder.role.inbox": {
+    "message": "Doručená pošta"
+  },
+  "folder.role.junk": {
+    "message": "Nevyžádaná pošta"
+  },
+  "folder.role.sent": {
+    "message": "Odeslaná pošta"
+  },
+  "folder.role.trash": {
+    "message": "Odstraněná pošta"
+  },
+  "folder.save": {
+    "message": "Uložit"
+  },
+  "folder.sign_in.browser": {
+    "message": "Sirona Mail otevře {provider} v prohlížeči. Přihlaste se tam a povolte přístup k poště, kalendáři a kontaktům."
+  },
+  "folder.sign_in.button": {
+    "message": "Přihlásit se"
+  },
+  "folder.sign_in.open_again": {
+    "message": "Znovu otevřít {provider}"
+  },
+  "folder.sign_in.password": {
+    "message": "Zadejte heslo účtu. Někteří poskytovatelé, například iCloud, vyžadují heslo pro aplikaci z nastavení zabezpečení účtu."
+  },
+  "folder.sign_in.title": {
+    "message": "Přihlášení k {address}"
+  },
+  "folder.sign_in.waiting": {
+    "message": "Dokončete přihlášení na stránce {provider} v prohlížeči."
+  },
+  "folder.sign_in.with": {
+    "message": "Přihlásit se přes {provider}"
+  },
+  "invitation.accept": {
+    "message": "Přijmout"
+  },
+  "invitation.answer_failed": {
+    "message": "Na pozvánku se nepodařilo odpovědět: {reason}"
+  },
+  "invitation.answering": {
+    "message": "Odpovídání…"
+  },
+  "invitation.cancelled": {
+    "message": "Tato událost byla zrušena."
+  },
+  "invitation.decline": {
+    "message": "Odmítnout"
+  },
+  "invitation.mail.cancel.subject": {
+    "message": "Zrušeno: {title}"
+  },
+  "invitation.mail.cancel.text": {
+    "message": "{who} ruší událost {title}, {when}."
+  },
+  "invitation.mail.subject": {
+    "message": "Pozvánka: {title}"
+  },
+  "invitation.mail.text": {
+    "message": "{who} vás zve: {title}, {when}."
+  },
+  "invitation.mail.update.subject": {
+    "message": "Aktualizováno: {title}"
+  },
+  "invitation.mail.update.text": {
+    "message": "{who} mění událost {title}. Nově: {when}."
+  },
+  "invitation.organizer": {
+    "message": "Organizátor: {who}"
+  },
+  "invitation.remove": {
+    "message": "Odebrat z kalendáře"
+  },
+  "invitation.removed": {
+    "message": "Odebráno z vašeho kalendáře."
+  },
+  "invitation.reply.subject": {
+    "message": "{answer, select, accepted {Přijato} tentative {Nezávazně přijato} other {Odmítnuto}}: {title}"
+  },
+  "invitation.reply.text": {
+    "message": "{answer, select, accepted {{who} přijímá pozvání.} tentative {{who} nezávazně přijímá pozvání.} other {{who} odmítá pozvání.}}"
+  },
+  "invitation.sent": {
+    "message": "Pozvánky jsou na cestě."
+  },
+  "invitation.tentative": {
+    "message": "Nezávazně"
+  },
+  "invitation.they_answered": {
+    "message": "{answer, select, accepted {{who}: přijato.} tentative {{who}: nezávazně přijato.} declined {{who}: odmítnuto.} other {{who} odpovídá.}}"
+  },
+  "invitation.you_answered": {
+    "message": "{answer, select, accepted {Přijali jste.} tentative {Nezávazně jste přijali.} declined {Odmítli jste.} other {Odpověděli jste.}}"
+  },
+  "keys.accounts": {
+    "message": "Přepnout na účet na daném místě"
+  },
+  "keys.archive": {
+    "message": "Archivovat vybranou poštu"
+  },
+  "keys.close_tab": {
+    "message": "Zavřít kartu zprávy"
+  },
+  "keys.delete": {
+    "message": "Odstranit vybranou poštu"
+  },
+  "keys.forward": {
+    "message": "Přeposlat"
+  },
+  "keys.move": {
+    "message": "Pohyb v seznamu pošty"
+  },
+  "keys.new_mail": {
+    "message": "Nová zpráva"
+  },
+  "keys.reply": {
+    "message": "Odpovědět"
+  },
+  "keys.reply_all": {
+    "message": "Odpovědět všem"
+  },
+  "keys.search": {
+    "message": "Hledat"
+  },
+  "keys.select_all": {
+    "message": "Vybrat veškerou poštu v seznamu"
+  },
+  "keys.select_more": {
+    "message": "Vybrat další poštu"
+  },
+  "keys.send": {
+    "message": "Odeslat v editoru zprávy"
+  },
+  "keys.settings": {
+    "message": "Nastavení"
+  },
+  "keys.spans": {
+    "message": "Den, pracovní týden, týden, měsíc, rok, agenda"
+  },
+  "keys.step": {
+    "message": "Kalendář zpět a vpřed"
+  },
+  "keys.switcher": {
+    "message": "Seznam účtů; šipky a Enter vyberou, Esc zavře"
+  },
+  "keys.tabs": {
+    "message": "Další karta zprávy (Shift: předchozí)"
+  },
+  "keys.title": {
+    "message": "Klávesové zkratky"
+  },
+  "keys.today": {
+    "message": "Kalendář na dnešek"
+  },
+  "keys.views": {
+    "message": "Pošta, kalendář, kontakty"
+  },
+  "mail.categories.bad_name": {
+    "message": "„{name}“ zde nelze uchovat jako kategorii."
+  },
+  "mail.categories.unsupported": {
+    "message": "Tento účet neuchovává žádné kategorie."
+  },
+  "mail.code.copied": {
+    "message": "Zkopírováno: {code}."
+  },
+  "mail.code.copy": {
+    "message": "Zkopírovat kód"
+  },
+  "mail.delete_for_good.button": {
+    "message": "Smazat"
+  },
+  "mail.delete_for_good.text": {
+    "message": "Nebude je možné obnovit."
+  },
+  "mail.delete_for_good.title": {
+    "message": "{count, plural, =1 {Trvale odstranit tuto zprávu?} one {Trvale odstranit # zprávu?} few {Trvale odstranit # zprávy?} many {Trvale odstranit # zprávy?} other {Trvale odstranit # zpráv?}}"
+  },
+  "mail.done.archived": {
+    "message": "Archivováno."
+  },
+  "mail.done.deleted": {
+    "message": "Odstraněno."
+  },
+  "mail.done.labelled": {
+    "message": "Přidán štítek {label}."
+  },
+  "mail.done.moved": {
+    "message": "Přesunuto do složky {folder}."
+  },
+  "mail.done.to_junk": {
+    "message": "Přesunuto do Nevyžádané pošty."
+  },
+  "mail.done.to_trash": {
+    "message": "Přesunuto do Odstraněné pošty."
+  },
+  "mail.done.unlabelled": {
+    "message": "Štítek {label} byl odebrán."
+  },
+  "mail.filter": {
+    "message": "Filtrovat"
+  },
+  "mail.filter.all": {
+    "message": "Vše"
+  },
+  "mail.filter.attachments": {
+    "message": "S přílohami"
+  },
+  "mail.filter.flagged": {
+    "message": "S příznakem"
+  },
+  "mail.filter.to_me": {
+    "message": "Pro mě"
+  },
+  "mail.filter.unread": {
+    "message": "Nepřečtené"
+  },
+  "mail.folder.unknown": {
+    "message": "složka"
+  },
+  "mail.group.last_week": {
+    "message": "Minulý týden"
+  },
+  "mail.group.today": {
+    "message": "Dnes"
+  },
+  "mail.group.yesterday": {
+    "message": "Včera"
+  },
+  "mail.labels_gmail_only": {
+    "message": "štítky má jen Gmail"
+  },
+  "mail.list.conversations": {
+    "message": "Zobrazit jako konverzace"
+  },
+  "mail.list.empty": {
+    "message": "Ve složce {folder} nic není"
+  },
+  "mail.list.empty.attachments": {
+    "message": "Ve složce {folder} není nic s přílohami"
+  },
+  "mail.list.empty.flagged": {
+    "message": "Ve složce {folder} není nic s příznakem"
+  },
+  "mail.list.empty.to_me": {
+    "message": "Ve složce {folder} není nic pro vás"
+  },
+  "mail.list.empty.unread": {
+    "message": "Ve složce {folder} není nic nepřečteného"
+  },
+  "mail.list.loading": {
+    "message": "Načítání…"
+  },
+  "mail.list.no_results": {
+    "message": "Žádné výsledky"
+  },
+  "mail.list.no_results_in": {
+    "message": "Ve složce {folder} nic nenalezeno"
+  },
+  "mail.list.searching": {
+    "message": "Hledání…"
+  },
+  "mail.menu.archive": {
+    "message": "Archivovat"
+  },
+  "mail.menu.block_sender": {
+    "message": "Blokovat odesílatele"
+  },
+  "mail.menu.categories": {
+    "message": "Kategorie"
+  },
+  "mail.menu.create_rule": {
+    "message": "Vytvořit pravidlo…"
+  },
+  "mail.menu.delete": {
+    "message": "Smazat"
+  },
+  "mail.menu.flag": {
+    "message": "Označit příznakem"
+  },
+  "mail.menu.open_tab": {
+    "message": "Otevřít na nové kartě"
+  },
+  "mail.menu.open_window": {
+    "message": "Otevřít v novém okně"
+  },
+  "mail.menu.print": {
+    "message": "Tisk…"
+  },
+  "mail.menu.save_eml": {
+    "message": "Uložit jako .eml…"
+  },
+  "mail.menu.unflag": {
+    "message": "Odebrat příznak"
+  },
+  "mail.menu.view_source": {
+    "message": "Zobrazit zdroj"
+  },
+  "mail.missing.all_mail": {
+    "message": "Tento účet nemá složku Všechny zprávy."
+  },
+  "mail.missing.archive": {
+    "message": "Tento účet nemá složku Archiv."
+  },
+  "mail.missing.inbox": {
+    "message": "Tento účet nemá Doručenou poštu."
+  },
+  "mail.missing.junk": {
+    "message": "Tento účet nemá složku Nevyžádaná pošta."
+  },
+  "mail.missing.trash": {
+    "message": "Tento účet nemá složku Odstraněná pošta."
+  },
+  "mail.move_failed": {
+    "message": "Nepřesunuto: {reason}"
+  },
+  "mail.new.count": {
+    "message": "{count, plural, one {# nová zpráva} few {# nové zprávy} many {# nové zprávy} other {# nových zpráv}}"
+  },
+  "mail.no_subject": {
+    "message": "(Bez předmětu)"
+  },
+  "mail.search.in_all_accounts": {
+    "message": "„{query}“ ve všech účtech"
+  },
+  "mail.search.in_all_folders": {
+    "message": "„{query}“ ve všech složkách"
+  },
+  "mail.search.in_folder": {
+    "message": "„{query}“ ve složce {folder}"
+  },
+  "mail.search.scope.account": {
+    "message": "Všechny složky"
+  },
+  "mail.search.scope.all": {
+    "message": "Všechny účty"
+  },
+  "mail.search.scope.folder": {
+    "message": "Tato složka"
+  },
+  "mail.sort": {
+    "message": "Řazení"
+  },
+  "mail.sort.a_first": {
+    "message": "A nahoře"
+  },
+  "mail.sort.date": {
+    "message": "Datum"
+  },
+  "mail.sort.from": {
+    "message": "Od"
+  },
+  "mail.sort.newest_first": {
+    "message": "Nejnovější nahoře"
+  },
+  "mail.sort.oldest_first": {
+    "message": "Nejstarší nahoře"
+  },
+  "mail.sort.subject": {
+    "message": "Předmět"
+  },
+  "mail.sort.z_first": {
+    "message": "Z nahoře"
+  },
+  "mail.tab.drop_here": {
+    "message": "Přetáhněte sem pro otevření na nové kartě"
+  },
+  "mail.tab.messages": {
+    "message": "{count, plural, one {# zpráva} few {# zprávy} many {# zprávy} other {# zpráv}}"
+  },
+  "mail.tab.no_message": {
+    "message": "Žádná zpráva"
+  },
+  "mail.undo": {
+    "message": "Vrátit zpět"
+  },
+  "menu.edit": {
+    "message": "Upravit"
+  },
+  "menu.file": {
+    "message": "Soubor"
+  },
+  "menu.folder": {
+    "message": "Složka"
+  },
+  "menu.go": {
+    "message": "Přejít"
+  },
+  "menu.help": {
+    "message": "Nápověda"
+  },
+  "menu.hide_app": {
+    "message": "Skrýt Sirona Mail"
+  },
+  "menu.hide_others": {
+    "message": "Skrýt ostatní"
+  },
+  "menu.message": {
+    "message": "Zpráva"
+  },
+  "menu.minimize": {
+    "message": "Minimalizovat"
+  },
+  "menu.services": {
+    "message": "Služby"
+  },
+  "menu.show_all": {
+    "message": "Zobrazit vše"
+  },
+  "menu.tools": {
+    "message": "Nástroje"
+  },
+  "menu.view": {
+    "message": "Zobrazit"
+  },
+  "menu.zoom": {
+    "message": "Zvětšit"
+  },
+  "notes.change_failed": {
+    "message": "Poznámku se nepodařilo uložit: {reason}"
+  },
+  "notes.delete": {
+    "message": "Odstranit poznámku"
+  },
+  "notes.empty": {
+    "message": "Zatím žádné poznámky."
+  },
+  "notes.loading": {
+    "message": "Načítání poznámek…"
+  },
+  "notes.no_results": {
+    "message": "Žádná odpovídající poznámka."
+  },
+  "notes.none_open": {
+    "message": "Vyberte poznámku nebo napište novou."
+  },
+  "notify.calendar.not_changed": {
+    "message": "Kalendář nebyl změněn: {reason}"
+  },
+  "notify.calendar_file.failed": {
+    "message": "Soubor kalendáře nebyl zpracován: {reason}"
+  },
+  "notify.contact.not_changed": {
+    "message": "Kontakt nebyl změněn: {reason}"
+  },
+  "notify.contacts_file.failed": {
+    "message": "Soubor kontaktů nebyl zpracován: {reason}"
+  },
+  "notify.labels.not_changed": {
+    "message": "Štítky nebyly změněny: {reason}"
+  },
+  "notify.reminder.no_title": {
+    "message": "(Bez názvu)"
+  },
+  "notify.reminder.snooze": {
+    "message": "Odložit o {minutes} min"
+  },
+  "notify.rule.not_saved": {
+    "message": "Pravidlo nebylo uloženo: {reason}"
+  },
+  "outbox.account_gone": {
+    "message": "Účet {account} už tu není, aby zprávu odeslal; je znovu otevřená."
+  },
+  "outbox.failed": {
+    "message": "„{subject}“ nebylo odesláno: {reason}. Zpráva je znovu otevřená."
+  },
+  "outbox.later": {
+    "message": "Odešle se {when}, pokud bude aplikace spuštěná. Otevřete koncept a odeslání zastavíte."
+  },
+  "outbox.save_failed": {
+    "message": "Pošta k odeslání nebyla uložena: {reason}"
+  },
+  "outbox.sending": {
+    "message": "Odesílání…"
+  },
+  "outbox.undo": {
+    "message": "Vrátit zpět"
+  },
+  "outbox.unscheduled": {
+    "message": "Později se neodešle."
+  },
+  "print.cc": {
+    "message": "Kopie"
+  },
+  "print.date": {
+    "message": "%A %-d. %B %Y %H:%M"
+  },
+  "print.date_label": {
+    "message": "Datum"
+  },
+  "print.from": {
+    "message": "Od"
+  },
+  "print.open_first": {
+    "message": "Otevřete zprávu a potom ji vytiskněte."
+  },
+  "print.to": {
+    "message": "Komu"
+  },
+  "print.write_failed": {
+    "message": "Stránku k tisku se nepodařilo zapsat: {reason}"
+  },
+  "profile.backup.done": {
+    "message": "Profil byl zálohován do {path}"
+  },
+  "profile.backup.failed": {
+    "message": "Zálohování selhalo: {reason}"
+  },
+  "profile.backup.here": {
+    "message": "Zálohovat sem"
+  },
+  "profile.backup.picker_failed": {
+    "message": "Dialogové okno pro výběr složky se nepodařilo otevřít: {reason}"
+  },
+  "profile.cancel": {
+    "message": "Zrušit"
+  },
+  "profile.change.button": {
+    "message": "Změnit heslo"
+  },
+  "profile.change.done": {
+    "message": "Hlavní heslo bylo změněno."
+  },
+  "profile.change.title": {
+    "message": "Změnit hlavní heslo"
+  },
+  "profile.field.current": {
+    "message": "Současné heslo"
+  },
+  "profile.field.master": {
+    "message": "Hlavní heslo"
+  },
+  "profile.field.new": {
+    "message": "Nové heslo"
+  },
+  "profile.field.repeat": {
+    "message": "Zopakujte ho"
+  },
+  "profile.forget.button": {
+    "message": "Zapomenout přihlášení"
+  },
+  "profile.forget.text": {
+    "message": "Účty, pošta a nastavení zůstanou; ke každému účtu se přihlásíte znovu."
+  },
+  "profile.forget.title": {
+    "message": "Zapomenout uložené přihlašovací údaje?"
+  },
+  "profile.forgot": {
+    "message": "Zapomněl jsem ho"
+  },
+  "profile.problem.differ": {
+    "message": "Hesla se neshodují."
+  },
+  "profile.problem.not_saved": {
+    "message": "Profil se nepodařilo uložit."
+  },
+  "profile.problem.too_short": {
+    "message": "Alespoň 8 znaků."
+  },
+  "profile.problem.wrong": {
+    "message": "To není hlavní heslo."
+  },
+  "profile.remove.about": {
+    "message": "Uložené přihlašovací údaje pak budou fungovat jen v tomto počítači."
+  },
+  "profile.remove.button": {
+    "message": "Odebrat heslo"
+  },
+  "profile.remove.done": {
+    "message": "Hlavní heslo bylo odebráno."
+  },
+  "profile.remove.title": {
+    "message": "Odebrat hlavní heslo"
+  },
+  "profile.set.about": {
+    "message": "Zamyká uložené přihlašovací údaje. Po obnovení profilu v novém systému ho zadáte jednou a pokračujete tam, kde jste skončili. Pokud ho zapomenete, nelze ho obnovit."
+  },
+  "profile.set.button": {
+    "message": "Nastavit heslo"
+  },
+  "profile.set.done": {
+    "message": "Hlavní heslo bylo nastaveno."
+  },
+  "profile.set.title": {
+    "message": "Nastavit hlavní heslo"
+  },
+  "profile.unlock.about": {
+    "message": "Zadejte hlavní heslo tohoto profilu, abyste mohli použít uložené přihlašovací údaje."
+  },
+  "profile.unlock.button": {
+    "message": "Odemknout"
+  },
+  "profile.unlock.done": {
+    "message": "Uložené přihlašovací údaje byly odemčeny."
+  },
+  "profile.unlock.title": {
+    "message": "Odemknout profil"
+  },
+  "profile.working": {
+    "message": "Pracuji…"
+  },
+  "rail.accounts": {
+    "message": "Účty"
+  },
+  "rail.add_account": {
+    "message": "Přidat účet"
+  },
+  "rail.menu.about": {
+    "message": "O aplikaci Sirona Mail"
+  },
+  "rail.menu.accounts": {
+    "message": "Účty…"
+  },
+  "rail.menu.add_account": {
+    "message": "Přidat účet…"
+  },
+  "rail.menu.rules": {
+    "message": "Pravidla…"
+  },
+  "rail.menu.settings": {
+    "message": "Nastavení…"
+  },
+  "rail.menu.shortcuts": {
+    "message": "Klávesové zkratky"
+  },
+  "rail.narrow": {
+    "message": "Pouze ikony"
+  },
+  "rail.settings": {
+    "message": "Nastavení"
+  },
+  "rail.switcher_keys": {
+    "message": "{key}1…9 přepne · {key}0 otevře"
+  },
+  "rail.wide": {
+    "message": "Zobrazit názvy vedle ikon"
+  },
+  "reading.add_contact": {
+    "message": "Přidat do kontaktů"
+  },
+  "reading.conversation": {
+    "message": "Také v této konverzaci"
+  },
+  "reading.copy": {
+    "message": "Kopírovat"
+  },
+  "reading.date": {
+    "message": "%a %d.%m.%Y %H:%M"
+  },
+  "reading.edit_draft": {
+    "message": "Upravit koncept"
+  },
+  "reading.forward": {
+    "message": "Přeposlat"
+  },
+  "reading.link.open": {
+    "message": "Přesto otevřít"
+  },
+  "reading.link.text": {
+    "message": "Text uvádí {named}, ale odkaz vede na {url}. Pošta, která skrývá cíl odkazu, je často podvod."
+  },
+  "reading.link.title": {
+    "message": "Tento odkaz otevře {url}"
+  },
+  "reading.loading": {
+    "message": "Načítání…"
+  },
+  "reading.none": {
+    "message": "Vyberte položku ke čtení"
+  },
+  "reading.pictures.always": {
+    "message": "Vždy od odesílatele"
+  },
+  "reading.pictures.hidden": {
+    "message": "Obrázky z internetu jsou skryté kvůli ochraně soukromí."
+  },
+  "reading.pictures.show": {
+    "message": "Zobrazit obrázky"
+  },
+  "reading.reply": {
+    "message": "Odpovědět"
+  },
+  "reading.reply_all": {
+    "message": "Odpovědět všem"
+  },
+  "reading.selected": {
+    "message": "{count, plural, one {Vybrána # zpráva} few {Vybrány # zprávy} many {Vybráno # zprávy} other {Vybráno # zpráv}}"
+  },
+  "reading.to": {
+    "message": "Komu: {address}"
+  },
+  "receipts.asked": {
+    "message": "Odesílatel žádá o oznámení, že jste zprávu přečetli."
+  },
+  "receipts.ignore": {
+    "message": "Ignorovat"
+  },
+  "receipts.send": {
+    "message": "Odeslat potvrzení"
+  },
+  "respond.quote.date": {
+    "message": "%a %d.%m.%Y %H:%M"
+  },
+  "respond.quote.header": {
+    "message": "Dne {date} {from} napsal(a):"
+  },
+  "ribbon.accounts": {
+    "message": "Účty"
+  },
+  "ribbon.actions": {
+    "message": "Činnosti"
+  },
+  "ribbon.ai": {
+    "message": "AI"
+  },
+  "ribbon.arrange": {
+    "message": "Uspořádat"
+  },
+  "ribbon.clean_up": {
+    "message": "Vyčistit"
+  },
+  "ribbon.delete": {
+    "message": "Smazat"
+  },
+  "ribbon.go_to": {
+    "message": "Přejít na"
+  },
+  "ribbon.home": {
+    "message": "Domů"
+  },
+  "ribbon.import": {
+    "message": "Import"
+  },
+  "ribbon.mail": {
+    "message": "Pošta"
+  },
+  "ribbon.move": {
+    "message": "Přesunout"
+  },
+  "ribbon.new": {
+    "message": "Nové"
+  },
+  "ribbon.options": {
+    "message": "Možnosti"
+  },
+  "ribbon.reading": {
+    "message": "Čtení"
+  },
+  "ribbon.respond": {
+    "message": "Odpovědět"
+  },
+  "ribbon.send_receive": {
+    "message": "Odeslat a přijmout"
+  },
+  "ribbon.share": {
+    "message": "Sdílet"
+  },
+  "ribbon.show": {
+    "message": "Zobrazit"
+  },
+  "ribbon.tags": {
+    "message": "Značky"
+  },
+  "ribbon.zoom": {
+    "message": "Zvětšit"
+  },
+  "rules.account_read_failed": {
+    "message": "Pravidla účtu se nepodařilo načíst: {reason}"
+  },
+  "rules.attachment": {
+    "message": "Má přílohu"
+  },
+  "rules.bad_forward": {
+    "message": "Přeposlat na potřebuje e-mailovou adresu."
+  },
+  "rules.cancel": {
+    "message": "Zrušit"
+  },
+  "rules.close": {
+    "message": "Zavřít"
+  },
+  "rules.delete": {
+    "message": "Smazat"
+  },
+  "rules.delete.title": {
+    "message": "Odstranit toto pravidlo?"
+  },
+  "rules.dont_move": {
+    "message": "Nepřesouvat"
+  },
+  "rules.edit": {
+    "message": "Upravit pravidlo"
+  },
+  "rules.empty": {
+    "message": "Zatím žádná pravidla."
+  },
+  "rules.field.forward": {
+    "message": "Přeposlat na"
+  },
+  "rules.field.from": {
+    "message": "Od obsahuje"
+  },
+  "rules.field.move_to": {
+    "message": "Přesunout do"
+  },
+  "rules.field.name": {
+    "message": "Název"
+  },
+  "rules.field.subject": {
+    "message": "Předmět obsahuje"
+  },
+  "rules.field.to": {
+    "message": "Komu obsahuje"
+  },
+  "rules.flag": {
+    "message": "Označit příznakem"
+  },
+  "rules.forward.local": {
+    "message": "Přeposílání vyžaduje pravidla uložená na serveru; pravidla tohoto účtu běží v aplikaci."
+  },
+  "rules.heading.then": {
+    "message": "PROVÉST"
+  },
+  "rules.heading.when": {
+    "message": "KDYŽ PŘIJDE NOVÁ ZPRÁVA"
+  },
+  "rules.local": {
+    "message": "Tento server pravidla neuchovává, proto je Sirona Mail spouští na nové doručené poště, dokud je otevřená."
+  },
+  "rules.locked": {
+    "message": "Dělá víc, než je zde uvedeno; upravte ho na webu."
+  },
+  "rules.main_closed": {
+    "message": "Hlavní okno je zavřené."
+  },
+  "rules.mark_read": {
+    "message": "Označit jako přečtené"
+  },
+  "rules.need_then": {
+    "message": "Určete, co se má stát: přesunout, označit jako přečtené nebo odstranit."
+  },
+  "rules.need_when": {
+    "message": "Určete, které pošty se to týká: vyplňte Od, Komu nebo Předmět."
+  },
+  "rules.new": {
+    "message": "Nové pravidlo"
+  },
+  "rules.off": {
+    "message": "Vypnuto"
+  },
+  "rules.raise": {
+    "message": "Přesunout nahoru: ověří se před pravidlem nad ním"
+  },
+  "rules.read_failed": {
+    "message": "Pravidla se nepodařilo načíst: {reason}"
+  },
+  "rules.reading": {
+    "message": "Načítání pravidel…"
+  },
+  "rules.run": {
+    "message": "Spustit na doručenou poštu"
+  },
+  "rules.sample": {
+    "message": "Ukázkové účty neuchovávají pravidla. Nejprve přidejte vlastní účet."
+  },
+  "rules.save": {
+    "message": "Uložit"
+  },
+  "rules.still_reading": {
+    "message": "Pravidla tohoto účtu se ještě načítají; zkuste to za chvíli znovu."
+  },
+  "rules.summary.attachment": {
+    "message": "má přílohu"
+  },
+  "rules.summary.delete": {
+    "message": "odstranit"
+  },
+  "rules.summary.every": {
+    "message": "Každá zpráva"
+  },
+  "rules.summary.flag": {
+    "message": "označit příznakem"
+  },
+  "rules.summary.forward": {
+    "message": "přeposlat na {to}"
+  },
+  "rules.summary.from": {
+    "message": "Od obsahuje „{text}“"
+  },
+  "rules.summary.mark_read": {
+    "message": "označit jako přečtené"
+  },
+  "rules.summary.move_to": {
+    "message": "přesunout do {folder}"
+  },
+  "rules.summary.subject": {
+    "message": "Předmět obsahuje „{text}“"
+  },
+  "rules.summary.to": {
+    "message": "Komu obsahuje „{text}“"
+  },
+  "rules.title": {
+    "message": "Pravidla pro účet {account}"
+  },
+  "settings.ai.hint": {
+    "message": "Vypnuto, dokud to nezapnete. Zvolte službu AI a vložte klíč API ze svého účtu u ní; poté se zobrazí seznam jejích modelů. Text jde jen do této služby. S Ollama nebo LM Studio v tomto počítači nic neodchází."
+  },
+  "settings.ai.key": {
+    "message": "Klíč API"
+  },
+  "settings.ai.key_saved": {
+    "message": "Uložen; psaním nahradíte, vymazáním odeberete"
+  },
+  "settings.ai.model": {
+    "message": "Model"
+  },
+  "settings.ai.never": {
+    "message": "Nikdy se neposílá: šifrovaná pošta, přihlašovací kódy, obnovení hesla a pošta z Nevyžádané pošty. Z jedné zprávy se posílá nejvýše 12 000 znaků."
+  },
+  "settings.ai.not_allowed": {
+    "message": "Nešifrované http:// je povoleno jen pro server v tomto počítači; použijte https://."
+  },
+  "settings.ai.on": {
+    "message": "Používat AI"
+  },
+  "settings.ai.review": {
+    "message": "Zobrazit před odesláním, co psaní s AI v editoru zprávy posílá"
+  },
+  "settings.ai.review_group": {
+    "message": "Před odesláním"
+  },
+  "settings.ai.sent": {
+    "message": "Odesláno za posledních 30 dní"
+  },
+  "settings.ai.sent_hint": {
+    "message": "Každý požadavek přesně tak, jak odešel, uložený v tomto počítači."
+  },
+  "settings.ai.server": {
+    "message": "Adresa"
+  },
+  "settings.ai.server_group": {
+    "message": "Server modelu"
+  },
+  "settings.apply": {
+    "message": "Použít"
+  },
+  "settings.autostart": {
+    "message": "Spouštět se systémem"
+  },
+  "settings.autostart.failed": {
+    "message": "Spouštění se systémem se nepodařilo nastavit: {reason}"
+  },
+  "settings.badge": {
+    "message": "Ikona aplikace"
+  },
+  "settings.badge.show": {
+    "message": "Zobrazovat počet nepřečtených na ikoně na hlavním panelu"
+  },
+  "settings.blocked": {
+    "message": "Blokovaní odesílatelé"
+  },
+  "settings.blocked.list": {
+    "message": "Blokovaní"
+  },
+  "settings.cancel": {
+    "message": "Zrušit"
+  },
+  "settings.command_bar.ribbon": {
+    "message": "Pás karet"
+  },
+  "settings.command_bar.simplified": {
+    "message": "Zjednodušený pás karet"
+  },
+  "settings.command_bar.toolbar": {
+    "message": "Panel nástrojů"
+  },
+  "settings.commands": {
+    "message": "Příkazy"
+  },
+  "settings.density": {
+    "message": "Hustota"
+  },
+  "settings.density.compact": {
+    "message": "Kompaktní"
+  },
+  "settings.density.normal": {
+    "message": "Normální"
+  },
+  "settings.density.roomy": {
+    "message": "Vzdušná"
+  },
+  "settings.directory": {
+    "message": "Firemní adresář (LDAP)"
+  },
+  "settings.directory.address": {
+    "message": "Server"
+  },
+  "settings.directory.base": {
+    "message": "Základ vyhledávání"
+  },
+  "settings.directory.hint": {
+    "message": "Lidé nalezení tam se nabízejí při psaní adresy."
+  },
+  "settings.directory.password": {
+    "message": "Heslo"
+  },
+  "settings.directory.user": {
+    "message": "Uživatel"
+  },
+  "settings.empty": {
+    "message": "Odstraněná a Nevyžádaná pošta"
+  },
+  "settings.empty.after": {
+    "message": "Odstraňovat poštu z Odstraněné a Nevyžádané pošty po"
+  },
+  "settings.empty.days": {
+    "message": "dnech"
+  },
+  "settings.empty.hint": {
+    "message": "Počítá se od doby, kdy ji tam aplikace poprvé viděla, dokud je spuštěná."
+  },
+  "settings.first_day": {
+    "message": "První den týdne"
+  },
+  "settings.first_day.monday": {
+    "message": "Pondělí"
+  },
+  "settings.first_day.saturday": {
+    "message": "Sobota"
+  },
+  "settings.first_day.sunday": {
+    "message": "Neděle"
+  },
+  "settings.forget": {
+    "message": "Zapomenout"
+  },
+  "settings.language": {
+    "message": "Jazyk"
+  },
+  "settings.language.system": {
+    "message": "Podle systému"
+  },
+  "settings.mark_read": {
+    "message": "Označování jako přečtené"
+  },
+  "settings.mark_read.after": {
+    "message": "Označit jako přečtené po"
+  },
+  "settings.mark_read.seconds": {
+    "message": "sekundách"
+  },
+  "settings.master": {
+    "message": "Hlavní heslo"
+  },
+  "settings.master.change": {
+    "message": "Změnit…"
+  },
+  "settings.master.forget_here": {
+    "message": "Zapomenout na tomto počítači"
+  },
+  "settings.master.forgotten": {
+    "message": "Při dalším spuštění se bude vyžadovat hlavní heslo."
+  },
+  "settings.master.locked": {
+    "message": "Uložené přihlašovací údaje jsou zamčené. Chcete-li je v tomto počítači používat, zadejte hlavní heslo."
+  },
+  "settings.master.none": {
+    "message": "Bez hlavního hesla fungují uložené přihlašovací údaje jen v tomto počítači. Po nové instalaci systému se ke každému účtu přihlásíte znovu."
+  },
+  "settings.master.remove": {
+    "message": "Odebrat…"
+  },
+  "settings.master.set": {
+    "message": "Uložené přihlašovací údaje jsou zamčené hlavním heslem. Po obnovení profilu ho jednou zadejte a pokračujte."
+  },
+  "settings.master.set_button": {
+    "message": "Nastavit hlavní heslo…"
+  },
+  "settings.master.unlock": {
+    "message": "Odemknout…"
+  },
+  "settings.menu_bar": {
+    "message": "Zobrazit řádek nabídek"
+  },
+  "settings.ok": {
+    "message": "OK"
+  },
+  "settings.page.ai": {
+    "message": "Asistent AI"
+  },
+  "settings.page.appearance": {
+    "message": "Vzhled"
+  },
+  "settings.page.calendar": {
+    "message": "Kalendář"
+  },
+  "settings.page.mail": {
+    "message": "Pošta"
+  },
+  "settings.page.profile": {
+    "message": "Profil"
+  },
+  "settings.pictures": {
+    "message": "Obrázky"
+  },
+  "settings.pictures.always": {
+    "message": "Vždy zobrazovat obrázky"
+  },
+  "settings.pictures.hint": {
+    "message": "Obrázky z internetu mohou odesílateli prozradit, že jste zprávu otevřeli."
+  },
+  "settings.pictures.trusted": {
+    "message": "Vždy zobrazovány od"
+  },
+  "settings.profile.back_up": {
+    "message": "Zálohovat profil…"
+  },
+  "settings.profile.folder": {
+    "message": "Složka profilu"
+  },
+  "settings.profile.move_hint": {
+    "message": "Při přechodu na nový počítač obnovte zálohu do tamní složky profilu."
+  },
+  "settings.templates": {
+    "message": "Šablony"
+  },
+  "settings.templates.remove": {
+    "message": "Odebrat"
+  },
+  "settings.text_size": {
+    "message": "Velikost textu"
+  },
+  "settings.text_size.larger": {
+    "message": "Větší"
+  },
+  "settings.text_size.largest": {
+    "message": "Největší"
+  },
+  "settings.text_size.normal": {
+    "message": "Normální"
+  },
+  "settings.text_size.smaller": {
+    "message": "Menší"
+  },
+  "settings.theme": {
+    "message": "Motiv"
+  },
+  "settings.theme.dark": {
+    "message": "Tmavý"
+  },
+  "settings.theme.light": {
+    "message": "Světlý"
+  },
+  "settings.theme.system": {
+    "message": "Systémový"
+  },
+  "settings.title": {
+    "message": "Nastavení"
+  },
+  "settings.tray.show": {
+    "message": "Zobrazovat ikonu v oznamovací oblasti"
+  },
+  "settings.undo_send": {
+    "message": "Vrácení odeslání"
+  },
+  "settings.undo_send.off": {
+    "message": "Vypnuto"
+  },
+  "settings.undo_send.seconds": {
+    "message": "{seconds} s"
+  },
+  "settings.updates": {
+    "message": "Aktualizace"
+  },
+  "settings.updates.check": {
+    "message": "Upozorňovat na novou verzi"
+  },
+  "settings.work_hours": {
+    "message": "Pracovní doba"
+  },
+  "settings.zone": {
+    "message": "Druhé časové pásmo"
+  },
+  "settings.zone.find": {
+    "message": "Najít město"
+  },
+  "settings.zone.none": {
+    "message": "Žádná"
+  },
+  "share.choose": {
+    "message": "Vyberte účty k předání."
+  },
+  "share.code_apart": {
+    "message": "Kód předejte zvlášť, např. řekněte ho; samotný text nic neotevře."
+  },
+  "share.copy": {
+    "message": "Zkopírovat text"
+  },
+  "share.how": {
+    "message": "Na druhém zařízení: Účty › Z jiného zařízení a potom tento kód."
+  },
+  "share.make": {
+    "message": "Vytvořit kód"
+  },
+  "share.making": {
+    "message": "Vytváření…"
+  },
+  "share.no_oauth": {
+    "message": "Přihlášení ke Google a Microsoftu se nepředávají: druhé zařízení se přihlásí samo."
+  },
+  "share.no_qr": {
+    "message": "Na QR kód je to příliš dlouhé; předejte text nebo soubor."
+  },
+  "share.not_saved": {
+    "message": "Neuloženo: {reason}"
+  },
+  "share.passwords": {
+    "message": "Včetně hesel"
+  },
+  "share.receive.about": {
+    "message": "Vložte text sdílený z druhého zařízení, nebo otevřete jeho soubor."
+  },
+  "share.receive.add": {
+    "message": "Přidat účty"
+  },
+  "share.receive.added": {
+    "message": "{count, plural, =0 {Všechny tyto účty už tu jsou.} one {Byl přidán # účet.} few {Byly přidány # účty.} many {Bylo přidáno # účtu.} other {Bylo přidáno # účtů.}}"
+  },
+  "share.receive.code": {
+    "message": "Kód"
+  },
+  "share.receive.not_added": {
+    "message": "Adresa {address} nebyla přidána: {reason}"
+  },
+  "share.receive.open": {
+    "message": "Otevřít soubor…"
+  },
+  "share.receive.opening": {
+    "message": "Otevírání…"
+  },
+  "share.receive.title": {
+    "message": "Přidat z jiného zařízení"
+  },
+  "share.receive.unreadable": {
+    "message": "Soubor se nepodařilo přečíst: {reason}"
+  },
+  "share.save": {
+    "message": "Uložit do souboru…"
+  },
+  "share.saved": {
+    "message": "Uloženo jako {path}."
+  },
+  "share.title": {
+    "message": "Sdílet účty"
+  },
+  "shared.add": {
+    "message": "Přidat"
+  },
+  "shared.address": {
+    "message": "Adresa"
+  },
+  "shared.asking": {
+    "message": "Dotazování serveru…"
+  },
+  "shared.bad_address": {
+    "message": "Zadejte jednu e-mailovou adresu."
+  },
+  "shared.exists": {
+    "message": "Tato adresa už je zde otevřená."
+  },
+  "shared.intro.address": {
+    "message": "Zadejte adresu schránky, kterou může {owner} otevřít, například sdílené schránky týmu. Přihlašuje se jako {owner}."
+  },
+  "shared.intro.listed": {
+    "message": "Schránky, které s tímto účtem sdíleli ostatní na jeho serveru. Vyberte jednu:"
+  },
+  "shared.list_failed": {
+    "message": "Sdílené schránky se nepodařilo vypsat: {reason}"
+  },
+  "shared.name": {
+    "message": "Název"
+  },
+  "shared.none": {
+    "message": "Server neuvádí žádné schránky sdílené s tímto účtem."
+  },
+  "shared.note": {
+    "message": "Pošta odeslaná z ní odchází jako tato adresa; server musí tomuto účtu dovolit odesílat jejím jménem."
+  },
+  "shared.pick_one": {
+    "message": "Vyberte schránku ze seznamu."
+  },
+  "shared.title": {
+    "message": "Přidat sdílenou schránku"
+  },
+  "shared.unoffered": {
+    "message": "Tento účet nemůže otevírat sdílené schránky: Gmail a POP3 žádné nemají."
+  },
+  "snooze.button": {
+    "message": "Odložit"
+  },
+  "snooze.done": {
+    "message": "Odloženo do {when}."
+  },
+  "snooze.folder_failed": {
+    "message": "Složku {folder} se nepodařilo vytvořit."
+  },
+  "snooze.later_today": {
+    "message": "Později dnes"
+  },
+  "snooze.next_week": {
+    "message": "Příští týden"
+  },
+  "snooze.pick": {
+    "message": "Vybrat datum a čas…"
+  },
+  "snooze.pick.action": {
+    "message": "Odložit"
+  },
+  "snooze.pick.title": {
+    "message": "Odložit do"
+  },
+  "snooze.save_failed": {
+    "message": "Odložení se nepodařilo uložit: {reason}"
+  },
+  "snooze.this_weekend": {
+    "message": "Tento víkend"
+  },
+  "snooze.tomorrow": {
+    "message": "Zítra"
+  },
+  "snooze.when": {
+    "message": "%a %-d. %b %H:%M"
+  },
+  "tasks.cancel": {
+    "message": "Zrušit"
+  },
+  "tasks.change_failed": {
+    "message": "Úkol nebyl změněn: {reason}"
+  },
+  "tasks.completed": {
+    "message": "Dokončené ({count})"
+  },
+  "tasks.delete": {
+    "message": "Smazat"
+  },
+  "tasks.dialog.edit": {
+    "message": "Upravit úkol"
+  },
+  "tasks.due": {
+    "message": "Termín: {due}"
+  },
+  "tasks.edit": {
+    "message": "Upravit"
+  },
+  "tasks.empty": {
+    "message": "V tomto seznamu nejsou žádné úkoly."
+  },
+  "tasks.field.due": {
+    "message": "Termín"
+  },
+  "tasks.field.notes": {
+    "message": "Poznámky"
+  },
+  "tasks.field.title": {
+    "message": "Název"
+  },
+  "tasks.loading": {
+    "message": "Načítání…"
+  },
+  "tasks.no_due": {
+    "message": "Bez termínu"
+  },
+  "tasks.no_lists": {
+    "message": "Tento účet nemá žádné seznamy úkolů."
+  },
+  "tasks.no_results": {
+    "message": "Žádný odpovídající úkol."
+  },
+  "tasks.save": {
+    "message": "Uložit"
+  },
+  "tasks.title": {
+    "message": "Úkoly"
+  },
+  "templates.no_subject": {
+    "message": "(Bez předmětu)"
+  },
+  "time.at": {
+    "message": "V"
+  },
+  "time.cancel": {
+    "message": "Zrušit"
+  },
+  "time.in_past": {
+    "message": "Vyberte čas, který ještě nenastal."
+  },
+  "toolbar.archive": {
+    "message": "Archivovat"
+  },
+  "toolbar.back": {
+    "message": "Zpět"
+  },
+  "toolbar.delete": {
+    "message": "Smazat"
+  },
+  "toolbar.export_contacts": {
+    "message": "Exportovat…"
+  },
+  "toolbar.export_contacts.tip": {
+    "message": "Uložit všechny do souboru .vcf"
+  },
+  "toolbar.flag": {
+    "message": "Příznak"
+  },
+  "toolbar.forward": {
+    "message": "Vpřed"
+  },
+  "toolbar.forward_mail": {
+    "message": "Přeposlat"
+  },
+  "toolbar.icon_size": {
+    "message": "Velikost ikon"
+  },
+  "toolbar.icon_size.default": {
+    "message": "Výchozí"
+  },
+  "toolbar.icon_size.huge": {
+    "message": "Obrovské (48×48)"
+  },
+  "toolbar.icon_size.large": {
+    "message": "Velké (32×32)"
+  },
+  "toolbar.icon_size.medium": {
+    "message": "Střední (22×22)"
+  },
+  "toolbar.icon_size.small": {
+    "message": "Malé (16×16)"
+  },
+  "toolbar.import_contacts": {
+    "message": "Importovat…"
+  },
+  "toolbar.import_contacts.tip": {
+    "message": "Přidat lidi ze souboru .vcf"
+  },
+  "toolbar.label": {
+    "message": "Štítek"
+  },
+  "toolbar.label.remove": {
+    "message": "Odebrat „{name}“"
+  },
+  "toolbar.light_mail": {
+    "message": "Světlá pošta"
+  },
+  "toolbar.light_mail.off": {
+    "message": "Zobrazit poštu v tmavém režimu"
+  },
+  "toolbar.light_mail.on": {
+    "message": "Zobrazit poštu ve světlém režimu"
+  },
+  "toolbar.move": {
+    "message": "Přesunout"
+  },
+  "toolbar.new_contact": {
+    "message": "Nový kontakt"
+  },
+  "toolbar.new_event": {
+    "message": "Nová událost"
+  },
+  "toolbar.new_group": {
+    "message": "Nová skupina"
+  },
+  "toolbar.new_mail": {
+    "message": "Nová zpráva"
+  },
+  "toolbar.new_note": {
+    "message": "Nová poznámka"
+  },
+  "toolbar.new_task": {
+    "message": "Nový úkol"
+  },
+  "toolbar.not_junk": {
+    "message": "Není nevyžádaná"
+  },
+  "toolbar.read_unread": {
+    "message": "Přečteno / nepřečteno"
+  },
+  "toolbar.reply": {
+    "message": "Odpovědět"
+  },
+  "toolbar.reply_all": {
+    "message": "Odpovědět všem"
+  },
+  "toolbar.report_junk": {
+    "message": "Nahlásit"
+  },
+  "toolbar.side_pane": {
+    "message": "Zobrazit nebo skrýt boční panel"
+  },
+  "toolbar.style.icons": {
+    "message": "Pouze ikony"
+  },
+  "toolbar.style.icons_text": {
+    "message": "Ikony a text"
+  },
+  "toolbar.style.text": {
+    "message": "Pouze text"
+  },
+  "toolbar.style.text_under": {
+    "message": "Text pod ikonami"
+  },
+  "toolbar.tasks": {
+    "message": "Úkoly"
+  },
+  "toolbar.text_position": {
+    "message": "Umístění textu"
+  },
+  "toolbar.today": {
+    "message": "Dnes"
+  },
+  "tray.new_mail": {
+    "message": "Nová zpráva"
+  },
+  "tray.no_unread": {
+    "message": "Žádná nepřečtená pošta"
+  },
+  "tray.open": {
+    "message": "Otevřít Sirona Mail"
+  },
+  "tray.quit": {
+    "message": "Ukončit"
+  },
+  "tray.unread": {
+    "message": "Nepřečtené: {count}"
+  },
+  "unsubscribe.button": {
+    "message": "Odhlásit odběr"
+  },
+  "unsubscribe.done": {
+    "message": "Odběr byl odhlášen. Seznamu to může trvat několik dní."
+  },
+  "unsubscribe.failed": {
+    "message": "Odběr nebyl odhlášen: {reason}"
+  },
+  "unsubscribe.list": {
+    "message": "Tato zpráva pochází z poštovní konference."
+  },
+  "unsubscribe.text": {
+    "message": "Konference se to dozví hned; žádná stránka se neotevře."
+  },
+  "unsubscribe.title": {
+    "message": "Odhlásit odběr od {sender}?"
+  },
+  "viewer.status.attachments": {
+    "message": "{count, plural, one {# příloha} few {# přílohy} many {# přílohy} other {# příloh}}"
+  },
+  "viewer.status.fitted": {
+    "message": "Zmenšeno, aby se vešlo ({percent} %)"
+  },
+  "viewer.status.html": {
+    "message": "HTML"
+  },
+  "viewer.status.pictures_blocked": {
+    "message": "Vzdálené obrázky blokovány"
+  },
+  "viewer.status.pictures_shown": {
+    "message": "Vzdálené obrázky zobrazeny"
+  },
+  "viewer.status.plain": {
+    "message": "Prostý text"
+  },
+  "viewer.zoom.in": {
+    "message": "Přiblížit"
+  },
+  "viewer.zoom.out": {
+    "message": "Oddálit"
+  },
+  "viewer.zoom.reset": {
+    "message": "Zpět na 100 %"
+  },
+  "common.close": {
+    "message": "Zavřít"
+  },
+  "common.more": {
+    "message": "Další akce"
+  },
+  "calendar.month.previous": {
+    "message": "Předchozí měsíc"
+  },
+  "calendar.month.next": {
+    "message": "Další měsíc"
+  },
+  "settings.ai.key_paste": {
+    "message": "Vložte klíč z webu služby"
+  },
+  "settings.ai.model_choose": {
+    "message": "Zvolte model"
+  },
+  "settings.ai.model_find": {
+    "message": "Najít model"
+  },
+  "settings.ai.model_hint": {
+    "message": "Název modelu"
+  },
+  "settings.ai.other": {
+    "message": "Jiný server…"
+  },
+  "settings.ai.service": {
+    "message": "Služba"
+  },
+  "settings.ai.models_failed": {
+    "message": "Služba neposkytla seznam modelů: {reason}"
+  },
+  "ai.translate.asking": {
+    "message": "Překládá se do jazyka {to}…"
+  },
+  "ai.translate.done": {
+    "message": "Přeloženo: {from} → {to}"
+  },
+  "ai.translate.into": {
+    "message": "Překlad do jazyka {to}"
+  },
+  "ai.translate.language": {
+    "message": "Přeložit do"
+  },
+  "ai.translate.original": {
+    "message": "Zobrazit originál"
+  },
+  "ai.translate.check": {
+    "message": "Přeložil model {model}, který se může mýlit; důležité věci si ověřte."
+  },
+  "ai.translate.nothing": {
+    "message": "Tato zpráva nemá žádný text k překladu."
+  },
+  "mail.group.this_week": {
+    "message": "Tento týden"
+  },
+  "mail.group.this_month": {
+    "message": "Tento měsíc"
+  },
+  "mail.group.last_month": {
+    "message": "Minulý měsíc"
+  },
+  "settings.ai.sent_open": {
+    "message": "{count, plural, =0 {Nic neodesláno} one {Zobrazit # požadavek…} few {Zobrazit # požadavky…} many {Zobrazit # požadavku…} other {Zobrazit # požadavků…}}"
+  },
+  "attachments.download": {
+    "message": "Stáhnout"
+  },
+  "attachments.print": {
+    "message": "Vytisknout"
+  },
+  "ribbon.reading_pane.right": {
+    "message": "Zobrazit vpravo"
+  },
+  "ribbon.reading_pane.bottom": {
+    "message": "Zobrazit dole"
+  },
+  "ribbon.reading_pane.off": {
+    "message": "Na celou obrazovku"
+  },
+  "ribbon.reading_pane.popout": {
+    "message": "Jen v samostatném okně"
+  },
+  "ribbon.density.roomy": {
+    "message": "Vzdušné"
+  },
+  "ribbon.density.cozy": {
+    "message": "Pohodlné"
+  },
+  "ribbon.density.compact": {
+    "message": "Kompaktní"
+  },
+  "ribbon.view_settings": {
+    "message": "Nastavení zobrazení"
+  },
+  "ribbon.conversations": {
+    "message": "Konverzace"
+  },
+  "ribbon.message_preview": {
+    "message": "Náhled zpráv"
+  },
+  "ribbon.ribbon": {
+    "message": "Pás karet"
+  },
+  "ribbon.folder_pane": {
+    "message": "Podokno složek"
+  },
+  "ribbon.reading_pane": {
+    "message": "Podokno čtení"
+  },
+  "ribbon.density": {
+    "message": "Hustota"
+  },
+  "ribbon.settings": {
+    "message": "Nastavení"
+  },
+  "ribbon.messages": {
+    "message": "Zprávy"
+  },
+  "ribbon.layout": {
+    "message": "Rozvržení"
+  },
+  "mail.column.from": {
+    "message": "Od"
+  },
+  "mail.column.subject": {
+    "message": "Předmět"
+  },
+  "mail.column.received": {
+    "message": "Přijato"
+  },
+  "reading.close": {
+    "message": "Zavřít"
+  },
+  "reading.previous": {
+    "message": "Předchozí zpráva"
+  },
+  "reading.next": {
+    "message": "Další zpráva"
+  },
+  "toolbar.block": {
+    "message": "Blokovat"
+  },
+  "toolbar.meeting": {
+    "message": "Schůzka"
+  },
+  "toolbar.meeting.tip": {
+    "message": "Odpovědět schůzkou: pozváni budou všichni z této zprávy"
+  },
+  "toolbar.categorize": {
+    "message": "Kategorizovat"
+  },
+  "toolbar.print": {
+    "message": "Tisk"
+  },
+  "ribbon.print": {
+    "message": "Tisk"
+  },
+  "calendar.span.days": {
+    "message": "{count} dny"
+  },
+  "calendar.span.day_count": {
+    "message": "{count, plural, one {# den} few {# dny} many {# dne} other {# dní}}"
+  },
+  "ribbon.time_scale": {
+    "message": "Časové měřítko"
+  },
+  "ribbon.time_scale.minutes": {
+    "message": "{minutes} min"
+  },
+  "ribbon.calendar_settings": {
+    "message": "Nastavení kalendáře"
+  },
+  "settings.time_scale": {
+    "message": "Časové měřítko"
+  },
+  "settings.week_numbers": {
+    "message": "Zobrazovat čísla týdnů"
+  },
+  "contacts.favourites": {
+    "message": "Oblíbené"
+  },
+  "toolbar.email_contact": {
+    "message": "E-mail"
+  },
+  "toolbar.share_vcard": {
+    "message": "Sdílet jako vCard"
+  },
+  "toolbar.favourite": {
+    "message": "Oblíbené"
+  },
+  "ribbon.name_order": {
+    "message": "Zobrazovat jména"
+  },
+  "ribbon.name_order.first": {
+    "message": "Nejprve jméno"
+  },
+  "ribbon.name_order.last": {
+    "message": "Nejprve příjmení"
+  }
+}

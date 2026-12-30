@@ -1,0 +1,3644 @@
+{
+  "about.close": {
+    "message": "閉じる"
+  },
+  "about.libraries": {
+    "message": "ライブラリ"
+  },
+  "about.licence.lead": {
+    "message": "次のライセンスのフリーソフトウェア:"
+  },
+  "about.made_with": {
+    "message": "使用しているプロジェクト"
+  },
+  "about.part.async_imap": {
+    "message": "IMAP サーバーと通信します。"
+  },
+  "about.part.blitz": {
+    "message": "HTML メールを表示します。"
+  },
+  "about.part.calcard": {
+    "message": "予定表と連絡先カードを読み書きします。"
+  },
+  "about.part.chrono": {
+    "message": "日付とタイム ゾーン。"
+  },
+  "about.part.gpui": {
+    "message": "ウィンドウを描画します。"
+  },
+  "about.part.gpui_kit": {
+    "message": "ボタン、リスト、メニュー、ダイアログ。"
+  },
+  "about.part.hickory": {
+    "message": "アドレスのメール サーバーを検索します。"
+  },
+  "about.part.keyring": {
+    "message": "パスワードをシステムのキーリングに保管します。"
+  },
+  "about.part.lettre": {
+    "message": "SMTP でメールを送信します。"
+  },
+  "about.part.lucide": {
+    "message": "アイコン。"
+  },
+  "about.part.mail_parser": {
+    "message": "メッセージを読み書きします。"
+  },
+  "about.part.reqwest": {
+    "message": "Microsoft Graph、Gmail、Web 予定表と通信します。"
+  },
+  "about.part.roxmltree": {
+    "message": "CalDAV と CardDAV の応答を読み取ります。"
+  },
+  "about.part.rusqlite": {
+    "message": "オフラインで読めるようにメールを保存します。"
+  },
+  "about.part.rustcrypto": {
+    "message": "マスター パスワードでプロファイルをロックします。"
+  },
+  "about.part.rustls": {
+    "message": "すべての接続を暗号化します。"
+  },
+  "about.part.serde": {
+    "message": "設定を読み書きします。"
+  },
+  "about.part.simple_icons": {
+    "message": "アカウント一覧の Apple ロゴ。"
+  },
+  "about.part.spellbook": {
+    "message": "Hunspell 辞書でスペルを確認します。"
+  },
+  "about.part.tokio": {
+    "message": "ネットワーク処理を実行します。"
+  },
+  "about.part.vello": {
+    "message": "HTML メールを描画し、テキストをレイアウトします。"
+  },
+  "about.part.zbus": {
+    "message": "Linux デスクトップと通信します。"
+  },
+  "about.shipped": {
+    "message": "同梱されているもの"
+  },
+  "about.tagline": {
+    "message": "アカウントのメール、予定表、連絡先をデスクトップで。"
+  },
+  "about.title": {
+    "message": "{name} のバージョン情報"
+  },
+  "about.trademarks": {
+    "message": "Google および Gmail は Google LLC の商標です。Microsoft および Outlook は Microsoft グループ企業の商標です。Apple および iCloud は、米国およびその他の国で登録された Apple Inc. の商標です。Yahoo、AOL、Fastmail は各所有者の商標です。これらの名称とロゴは、アカウントがどのサービスのものかを示すためにのみ使用しています。Sirona Mail はこれらの企業と提携しておらず、推奨もされていません。"
+  },
+  "about.trademarks.title": {
+    "message": "商標"
+  },
+  "about.version": {
+    "message": "バージョン {version}"
+  },
+  "account.add.title": {
+    "message": "新しいアカウントの追加"
+  },
+  "account.button.back": {
+    "message": "戻る"
+  },
+  "account.button.cancel": {
+    "message": "キャンセル"
+  },
+  "account.button.finish": {
+    "message": "完了"
+  },
+  "account.button.next": {
+    "message": "次へ"
+  },
+  "account.button.save": {
+    "message": "保存"
+  },
+  "account.check.checking": {
+    "message": "サーバーを確認しています…"
+  },
+  "account.check.failed": {
+    "message": "{reason} 修正するか、もう一度 [保存] を押すとこのまま保存されます。"
+  },
+  "account.edit.title": {
+    "message": "アカウントの編集"
+  },
+  "account.field.address": {
+    "message": "メール アドレス"
+  },
+  "account.field.aliases": {
+    "message": "その他のアドレス"
+  },
+  "account.field.aliases.placeholder": {
+    "message": "送信に使う追加のアドレス (任意)"
+  },
+  "account.field.apple": {
+    "message": "Apple アカウント"
+  },
+  "account.field.apple.placeholder": {
+    "message": "Apple へのサインインに使うメール アドレス"
+  },
+  "account.field.caldav.placeholder": {
+    "message": "CalDAV サーバー: https://…"
+  },
+  "account.field.carddav.placeholder": {
+    "message": "CardDAV サーバー: https://…"
+  },
+  "account.field.client_id": {
+    "message": "クライアント ID"
+  },
+  "account.field.client_secret": {
+    "message": "クライアント シークレット"
+  },
+  "account.field.colour": {
+    "message": "色"
+  },
+  "account.field.ews": {
+    "message": "Exchange サーバー"
+  },
+  "account.field.icon": {
+    "message": "アイコン"
+  },
+  "account.field.imap": {
+    "message": "IMAP サーバー"
+  },
+  "account.field.incoming": {
+    "message": "受信方式"
+  },
+  "account.field.jmap": {
+    "message": "JMAP サーバー"
+  },
+  "account.field.name": {
+    "message": "アカウント名"
+  },
+  "account.field.name.placeholder": {
+    "message": "アドレスのドメイン"
+  },
+  "account.field.password": {
+    "message": "パスワード"
+  },
+  "account.field.password.new": {
+    "message": "新しいパスワード"
+  },
+  "account.field.password.unchanged": {
+    "message": "変更しない"
+  },
+  "account.field.pop3": {
+    "message": "POP3 サーバー"
+  },
+  "account.field.sender": {
+    "message": "名前"
+  },
+  "account.field.sender.placeholder": {
+    "message": "名前"
+  },
+  "account.field.signature": {
+    "message": "署名"
+  },
+  "account.field.smtp": {
+    "message": "SMTP サーバー"
+  },
+  "account.field.username": {
+    "message": "ユーザー名"
+  },
+  "account.field.username.placeholder": {
+    "message": "メール アドレス"
+  },
+  "account.finish.note": {
+    "message": "[完了] を押すとアカウントを開きます。最初にフォルダーと最新のメール、次に予定表と連絡先が読み込まれます。"
+  },
+  "account.finish.note.google": {
+    "message": "[完了] を押すとブラウザーが開いて Google にサインインし、アカウントを開きます。最初にフォルダーと最新のメール、次に予定表と連絡先が読み込まれます。"
+  },
+  "account.finish.note.microsoft": {
+    "message": "[完了] を押すとブラウザーが開いて Microsoft にサインインし、アカウントを開きます。最初にフォルダーと最新のメール、次に予定表と連絡先が読み込まれます。"
+  },
+  "account.hint.apple": {
+    "message": "予定表と連絡先用。iCloud メールのアドレスと異なる場合に入力します。"
+  },
+  "account.hint.ews": {
+    "message": "アドレス (例: mail.example.com)。/EWS/Exchange.asmx が追加されます。Exchange と grommunio は予定表と連絡先も提供します。"
+  },
+  "account.hint.ews_username": {
+    "message": "通常は DOMAIN\\name または完全なアドレスです。空欄の場合はアドレスを使います。"
+  },
+  "account.hint.google": {
+    "message": "README › Google sign-in の説明に従って作成した Google アプリの値です。サインインはブラウザーで行います。"
+  },
+  "account.hint.jmap": {
+    "message": "アドレス (例: api.fastmail.com)。セッションはそこで検索されます。"
+  },
+  "account.hint.microsoft": {
+    "message": "Microsoft Entra アプリの値です。サインインはブラウザーで行います。"
+  },
+  "account.hint.pop3": {
+    "message": "受信トレイのみで、メールはサーバーに残ります。既読の状態はこのコンピューターに保存されます。"
+  },
+  "account.hint.token": {
+    "message": "パスワードが API トークンの場合は空欄にします。"
+  },
+  "account.icon.address_first": {
+    "message": "先にアドレスを入力してください。ドメインの Web サイトからアイコンを取得します。"
+  },
+  "account.icon.looking": {
+    "message": "{domain} のアイコンを検索しています…"
+  },
+  "account.icon.none": {
+    "message": "{domain} には、このアプリで使えるアイコンがありません。"
+  },
+  "account.icon.not_picture": {
+    "message": "このファイルは、このアプリで読み取れる画像ではありません。"
+  },
+  "account.icon.photo": {
+    "message": "アカウントの写真"
+  },
+  "account.icon.photo.looking": {
+    "message": "アカウントの写真を取得しています…"
+  },
+  "account.icon.photo.none": {
+    "message": "写真が取得できませんでした。このバージョンより前にサインインした Google アカウントは、許可するために再度サインインする必要があります。"
+  },
+  "account.icon.photo.tooltip": {
+    "message": "サインインするアカウントの写真"
+  },
+  "account.icon.picture": {
+    "message": "画像…"
+  },
+  "account.icon.site": {
+    "message": "サイトのアイコン"
+  },
+  "account.icon.site.tooltip": {
+    "message": "アドレスのドメインにある Web サイトのアイコン"
+  },
+  "account.icon.use": {
+    "message": "使用"
+  },
+  "account.lookup.exchange": {
+    "message": "{domain} は Exchange を使用しています ({source})。アドレスとサインイン名が入力されました。"
+  },
+  "account.lookup.found": {
+    "message": "{source} で見つかりました。確認して [次へ] を押してください。"
+  },
+  "account.lookup.google": {
+    "message": "{domain} のメールは Google にあるため ({source})、Google でサインインします。"
+  },
+  "account.lookup.looking": {
+    "message": "{domain} のサーバーを検索しています…"
+  },
+  "account.lookup.microsoft": {
+    "message": "{domain} のメールは Microsoft にあるため ({source})、Microsoft でサインインします。"
+  },
+  "account.lookup.none": {
+    "message": "{domain} の設定が見つかりません。サーバーを入力してください。"
+  },
+  "account.manager.about": {
+    "message": "アカウントごとにモジュールのオンとオフを切り替えます。タブ バーにはこの順序でアカウントが表示されます。"
+  },
+  "account.manager.add": {
+    "message": "アカウントを追加…"
+  },
+  "account.manager.add_shared": {
+    "message": "共有メールボックスを追加…"
+  },
+  "account.manager.auto_reply": {
+    "message": "自動応答…"
+  },
+  "account.manager.close": {
+    "message": "閉じる"
+  },
+  "account.manager.column.account": {
+    "message": "アカウント"
+  },
+  "account.manager.column.status": {
+    "message": "状態"
+  },
+  "account.manager.edit": {
+    "message": "編集…"
+  },
+  "account.manager.move_down": {
+    "message": "下へ移動"
+  },
+  "account.manager.move_up": {
+    "message": "上へ移動"
+  },
+  "account.manager.receive": {
+    "message": "別のデバイスから…"
+  },
+  "account.manager.remove": {
+    "message": "削除…"
+  },
+  "account.manager.rules": {
+    "message": "ルール…"
+  },
+  "account.manager.samples": {
+    "message": "自分のアカウントを追加するまで、サンプル アカウントが表示されます。"
+  },
+  "account.manager.share": {
+    "message": "共有…"
+  },
+  "account.manager.title": {
+    "message": "アカウント"
+  },
+  "account.password.aol": {
+    "message": "アプリ パスワード: AOL の Account security › Generate app password。"
+  },
+  "account.password.fastmail": {
+    "message": "アプリ パスワード: Fastmail の Settings › Privacy & Security › App passwords。"
+  },
+  "account.password.icloud": {
+    "message": "アプリ用パスワード: account.apple.com › サインインとセキュリティ。"
+  },
+  "account.password.yahoo": {
+    "message": "アプリ パスワード: Yahoo の Account security › Generate app password。"
+  },
+  "account.problem.address": {
+    "message": "アカウントのメール アドレスを入力してください。"
+  },
+  "account.problem.aliases": {
+    "message": "その他のアドレス: {reason}"
+  },
+  "account.problem.caldav": {
+    "message": "予定表サーバーのアドレスを入力するか、予定表をオフのままにしてください。"
+  },
+  "account.problem.carddav": {
+    "message": "連絡先サーバーのアドレスを入力するか、連絡先をオフのままにしてください。"
+  },
+  "account.problem.ews_server": {
+    "message": "Exchange サーバーのアドレスを入力してください。"
+  },
+  "account.problem.google_app": {
+    "message": "Google サインインには、アプリのクライアント ID とシークレットが必要です (README › Google sign-in)。"
+  },
+  "account.problem.imap_server": {
+    "message": "IMAP サーバーを入力してください。"
+  },
+  "account.problem.jmap_server": {
+    "message": "JMAP セッションのアドレスを入力してください。"
+  },
+  "account.problem.locked": {
+    "message": "保存されたサインイン情報はロックされています。先に [設定] › [プロファイル] でロックを解除してください。"
+  },
+  "account.problem.microsoft_app": {
+    "message": "Microsoft サインインには、アプリのクライアント ID が必要です。"
+  },
+  "account.problem.no_service": {
+    "message": "少なくとも 1 つをオンにしてください。"
+  },
+  "account.problem.password": {
+    "message": "パスワードを入力してください。"
+  },
+  "account.problem.password_not_saved": {
+    "message": "パスワードをプロファイルに保存できませんでした。"
+  },
+  "account.problem.pop3_server": {
+    "message": "POP3 サーバーを入力してください。"
+  },
+  "account.problem.port": {
+    "message": "{text} はポート番号ではありません。"
+  },
+  "account.problem.sending_remove": {
+    "message": "メッセージを送信中です。送信が終わってからアカウントを削除してください。"
+  },
+  "account.problem.sending_save": {
+    "message": "メッセージを送信中です。送信が終わってからもう一度保存してください。"
+  },
+  "account.problem.window_closed": {
+    "message": "メイン ウィンドウが閉じられています。"
+  },
+  "account.provider.fastmail.about": {
+    "message": "Fastmail のメール、予定表、連絡先"
+  },
+  "account.provider.google.about": {
+    "message": "Gmail または Google Workspace"
+  },
+  "account.provider.icloud.about": {
+    "message": "iCloud のメール、カレンダー、連絡先"
+  },
+  "account.provider.microsoft.about": {
+    "message": "Outlook.com、Microsoft 365 (職場または学校)"
+  },
+  "account.provider.other": {
+    "message": "その他のメール アカウント"
+  },
+  "account.provider.other.about": {
+    "message": "任意のプロバイダー。サーバーは自動で検索します"
+  },
+  "account.provider.yahoo.about": {
+    "message": "Yahoo のメールと予定表"
+  },
+  "account.remove.confirm": {
+    "message": "削除"
+  },
+  "account.remove.text": {
+    "message": "{address} と、保存されたサインイン情報、このコンピューターに保存されたメール、予定表、連絡先が Sirona Mail から削除されます。サーバー上には残ります。"
+  },
+  "account.remove.title": {
+    "message": "{name} を削除しますか?"
+  },
+  "account.service.calendar.about": {
+    "message": "予定表モジュールに表示される、各予定表の予定。"
+  },
+  "account.service.contacts.about": {
+    "message": "連絡先モジュールに表示されるアドレス帳。"
+  },
+  "account.service.mail.about": {
+    "message": "メール モジュールに表示されるフォルダーとメッセージ。"
+  },
+  "account.service.no_server": {
+    "message": "サーバーが設定されていません。[編集…] で追加してください。"
+  },
+  "account.service.not_offered": {
+    "message": "このプロバイダーは他のアプリに提供していません。"
+  },
+  "account.service.notes.about": {
+    "message": "メモ モジュールに表示されるメモ (Exchange と grommunio)。"
+  },
+  "account.service.tasks.about": {
+    "message": "タスク モジュールに表示されるタスク リスト。"
+  },
+  "account.service.unoffered": {
+    "message": "サーバーがこのアカウントに提供していないため、オフになりました。再確認するには、アカウントを編集して保存してください。"
+  },
+  "account.status.connected": {
+    "message": "接続済み"
+  },
+  "account.status.connecting": {
+    "message": "接続しています…"
+  },
+  "account.status.failed": {
+    "message": "失敗"
+  },
+  "account.status.not_opened": {
+    "message": "まだ開いていません"
+  },
+  "account.status.off": {
+    "message": "オフ"
+  },
+  "account.status.sign_in": {
+    "message": "サインインが必要です"
+  },
+  "account.status.signing_in": {
+    "message": "サインインしています…"
+  },
+  "account.step.connect.about": {
+    "message": "サインインし、メールの場所を指定します。"
+  },
+  "account.step.connect.title": {
+    "message": "接続"
+  },
+  "account.step.finish.about": {
+    "message": "アカウントに名前を付け、表示方法を選びます。"
+  },
+  "account.step.finish.title": {
+    "message": "完了"
+  },
+  "account.step.provider.about": {
+    "message": "続行するにはメール プロバイダーを選択してください。"
+  },
+  "account.step.provider.title": {
+    "message": "プロバイダー"
+  },
+  "account.step.services.about": {
+    "message": "アカウントで使う機能を選びます。"
+  },
+  "account.step.services.title": {
+    "message": "サービス"
+  },
+  "ai.asking": {
+    "message": "{model} に問い合わせています…"
+  },
+  "ai.copy": {
+    "message": "コピー"
+  },
+  "ai.failed": {
+    "message": "モデル サーバーの応答: {reason}"
+  },
+  "ai.held.encrypted": {
+    "message": "暗号化されたメールはモデルに送信されません。"
+  },
+  "ai.held.junk": {
+    "message": "迷惑メール フォルダーのメールはモデルに送信されません。"
+  },
+  "ai.held.secret": {
+    "message": "サインイン コードやパスワード リセットのメールはモデルに送信されません。"
+  },
+  "ai.not_allowed": {
+    "message": "暗号化なしの http:// は、このコンピューター上のサーバーにのみ使用できます。"
+  },
+  "ai.review.more": {
+    "message": "{count, plural, other {残り # 文字。送信後に [設定] › [AI] で確認できます}}"
+  },
+  "ai.review.send": {
+    "message": "送信"
+  },
+  "ai.review.server": {
+    "message": "サーバー: {server}"
+  },
+  "ai.review.stop": {
+    "message": "今後は確認しない"
+  },
+  "ai.review.title": {
+    "message": "これを {model} に送信しますか?"
+  },
+  "ai.summary": {
+    "message": "要約"
+  },
+  "app.no_tabs": {
+    "message": "モジュールがオンのアカウントがありません。歯車メニューの [アカウント] でオンにしてください。"
+  },
+  "app.password.placeholder": {
+    "message": "パスワード"
+  },
+  "app.quit": {
+    "message": "終了"
+  },
+  "app.samples.banner": {
+    "message": "サンプル アカウントです。レール上部のアカウント一覧から自分のアカウントを追加してください。"
+  },
+  "app.samples.failed": {
+    "message": "サンプル アカウント: {reason}"
+  },
+  "app.search.calendar": {
+    "message": "予定表の検索"
+  },
+  "app.search.contacts": {
+    "message": "連絡先の検索"
+  },
+  "app.search.mail": {
+    "message": "メールの検索"
+  },
+  "app.search.notes": {
+    "message": "メモの検索"
+  },
+  "app.search.tasks": {
+    "message": "タスクの検索"
+  },
+  "app.signins_reset": {
+    "message": "このコンピューターで保存されたサインイン情報を開けませんでした。アカウントにもう一度サインインしてください。次回これを防ぐには、[設定] › [プロファイル] でマスター パスワードを設定してください。"
+  },
+  "app.task.add.placeholder": {
+    "message": "タスクの追加"
+  },
+  "app.unoffered.notes": {
+    "message": "{account} には Sirona Mail が利用できるメモがないため、メモ モジュールはオフになりました。"
+  },
+  "app.unoffered.tasks": {
+    "message": "{account} には Sirona Mail が利用できるタスクがないため、タスク モジュールはオフになりました。"
+  },
+  "app.update.available": {
+    "message": "{name} {version} が公開されました。"
+  },
+  "app.update.bad_checksum": {
+    "message": "ダウンロードしたファイルがチェックサムと一致しないため、インストールしませんでした。"
+  },
+  "app.update.failed": {
+    "message": "更新プログラムをインストールできませんでした: {reason}"
+  },
+  "app.update.install": {
+    "message": "インストール"
+  },
+  "app.update.installed": {
+    "message": "新しい {name} の準備ができました。再起動すると使えます。"
+  },
+  "app.update.installing": {
+    "message": "バージョン {version} をダウンロードしています…"
+  },
+  "app.update.no_checksum": {
+    "message": "このリリースにはこのコンピューター用プログラムのチェックサムがないため、インストールしませんでした。"
+  },
+  "app.update.no_file": {
+    "message": "このリリースにはこのコンピューター用のプログラムがありません。リリース ページからダウンロードしてください。"
+  },
+  "app.update.not_writable": {
+    "message": "{folder} に書き込めません。システムがアプリをインストールした場合は、システムのパッケージ マネージャーで更新してください。"
+  },
+  "app.update.restart": {
+    "message": "再起動"
+  },
+  "app.update.whats_new": {
+    "message": "新機能を見る"
+  },
+  "app.view.calendar": {
+    "message": "予定表"
+  },
+  "app.view.contacts": {
+    "message": "連絡先"
+  },
+  "app.view.mail": {
+    "message": "メール"
+  },
+  "app.view.notes": {
+    "message": "メモ"
+  },
+  "app.view.tasks": {
+    "message": "タスク"
+  },
+  "attachments.message_file": {
+    "message": "メッセージ"
+  },
+  "attachments.open_as": {
+    "message": "プログラムから開く…"
+  },
+  "attachments.open_external": {
+    "message": "既定のアプリで開く"
+  },
+  "attachments.open_preview": {
+    "message": "プレビュー"
+  },
+  "attachments.open_tab": {
+    "message": "新しいタブで開く"
+  },
+  "attachments.preview.close": {
+    "message": "閉じる"
+  },
+  "attachments.preview.open": {
+    "message": "別のアプリで開く"
+  },
+  "attachments.save": {
+    "message": "保存…"
+  },
+  "attachments.save_all": {
+    "message": "すべて保存…"
+  },
+  "attachments.save_dialog_failed": {
+    "message": "保存ダイアログを開けませんでした: {reason}"
+  },
+  "attachments.save_failed": {
+    "message": "{file} を保存できませんでした: {reason}"
+  },
+  "attachments.save_here": {
+    "message": "ここに保存"
+  },
+  "attachments.source_file": {
+    "message": "メッセージのソース"
+  },
+  "attachments.winmail_unreadable": {
+    "message": "この winmail.dat を読み取れませんでした。"
+  },
+  "auto_reply.cancel": {
+    "message": "キャンセル"
+  },
+  "auto_reply.contacts_only": {
+    "message": "連絡先の相手にのみ返信する"
+  },
+  "auto_reply.exchange.address": {
+    "message": "自動応答を使うには、アカウントのサインインがメール アドレスである必要があります。"
+  },
+  "auto_reply.first_day": {
+    "message": "開始日"
+  },
+  "auto_reply.first_day.none": {
+    "message": "今から"
+  },
+  "auto_reply.last_before_first": {
+    "message": "終了日が開始日より前になっています。"
+  },
+  "auto_reply.last_day": {
+    "message": "終了日"
+  },
+  "auto_reply.last_day.none": {
+    "message": "オフにするまで"
+  },
+  "auto_reply.main_closed": {
+    "message": "メイン ウィンドウが閉じられています。"
+  },
+  "auto_reply.message": {
+    "message": "メッセージ"
+  },
+  "auto_reply.no_text": {
+    "message": "送信する返信を入力してください。"
+  },
+  "auto_reply.on": {
+    "message": "自動応答を送信する"
+  },
+  "auto_reply.read_failed": {
+    "message": "設定を読み取れませんでした: {reason}"
+  },
+  "auto_reply.reading": {
+    "message": "設定を読み取っています…"
+  },
+  "auto_reply.save": {
+    "message": "保存"
+  },
+  "auto_reply.save_failed": {
+    "message": "保存できませんでした: {reason}"
+  },
+  "auto_reply.saving": {
+    "message": "保存しています…"
+  },
+  "auto_reply.subject": {
+    "message": "件名"
+  },
+  "auto_reply.title": {
+    "message": "自動応答"
+  },
+  "calendar.agenda.empty": {
+    "message": "予定はありません"
+  },
+  "calendar.agenda.today": {
+    "message": "今日、{day}"
+  },
+  "calendar.all_day": {
+    "message": "終日"
+  },
+  "calendar.birthday": {
+    "message": "{name} さんの誕生日"
+  },
+  "calendar.birthday.age": {
+    "message": "{name} さんの誕生日 ({age})"
+  },
+  "calendar.birthdays": {
+    "message": "誕生日"
+  },
+  "calendar.card.accepted": {
+    "message": "承諾"
+  },
+  "calendar.card.declined": {
+    "message": "辞退"
+  },
+  "calendar.card.delete": {
+    "message": "削除"
+  },
+  "calendar.card.edit": {
+    "message": "編集"
+  },
+  "calendar.card.join": {
+    "message": "参加"
+  },
+  "calendar.card.more_people": {
+    "message": "{count, plural, other {他 # 人}}"
+  },
+  "calendar.card.no_reply": {
+    "message": "返信なし"
+  },
+  "calendar.card.organizer": {
+    "message": "開催者"
+  },
+  "calendar.card.tentative": {
+    "message": "仮承諾"
+  },
+  "calendar.changed_elsewhere": {
+    "message": "その間に別の場所で変更または削除されました。予定表には現在の状態が表示されています。"
+  },
+  "calendar.country.australia": {
+    "message": "オーストラリア"
+  },
+  "calendar.country.austria": {
+    "message": "オーストリア"
+  },
+  "calendar.country.brazil": {
+    "message": "ブラジル"
+  },
+  "calendar.country.bulgaria": {
+    "message": "ブルガリア"
+  },
+  "calendar.country.canada": {
+    "message": "カナダ"
+  },
+  "calendar.country.china": {
+    "message": "中国"
+  },
+  "calendar.country.croatia": {
+    "message": "クロアチア"
+  },
+  "calendar.country.czechia": {
+    "message": "チェコ"
+  },
+  "calendar.country.denmark": {
+    "message": "デンマーク"
+  },
+  "calendar.country.finland": {
+    "message": "フィンランド"
+  },
+  "calendar.country.france": {
+    "message": "フランス"
+  },
+  "calendar.country.germany": {
+    "message": "ドイツ"
+  },
+  "calendar.country.greece": {
+    "message": "ギリシャ"
+  },
+  "calendar.country.hungary": {
+    "message": "ハンガリー"
+  },
+  "calendar.country.india": {
+    "message": "インド"
+  },
+  "calendar.country.ireland": {
+    "message": "アイルランド"
+  },
+  "calendar.country.italy": {
+    "message": "イタリア"
+  },
+  "calendar.country.japan": {
+    "message": "日本"
+  },
+  "calendar.country.latvia": {
+    "message": "ラトビア"
+  },
+  "calendar.country.lithuania": {
+    "message": "リトアニア"
+  },
+  "calendar.country.mexico": {
+    "message": "メキシコ"
+  },
+  "calendar.country.netherlands": {
+    "message": "オランダ"
+  },
+  "calendar.country.new_zealand": {
+    "message": "ニュージーランド"
+  },
+  "calendar.country.norway": {
+    "message": "ノルウェー"
+  },
+  "calendar.country.poland": {
+    "message": "ポーランド"
+  },
+  "calendar.country.portugal": {
+    "message": "ポルトガル"
+  },
+  "calendar.country.romania": {
+    "message": "ルーマニア"
+  },
+  "calendar.country.russia": {
+    "message": "ロシア"
+  },
+  "calendar.country.slovakia": {
+    "message": "スロバキア"
+  },
+  "calendar.country.slovenia": {
+    "message": "スロベニア"
+  },
+  "calendar.country.spain": {
+    "message": "スペイン"
+  },
+  "calendar.country.sweden": {
+    "message": "スウェーデン"
+  },
+  "calendar.country.switzerland": {
+    "message": "スイス"
+  },
+  "calendar.country.turkey": {
+    "message": "トルコ"
+  },
+  "calendar.country.ukraine": {
+    "message": "ウクライナ"
+  },
+  "calendar.country.united_kingdom": {
+    "message": "イギリス"
+  },
+  "calendar.country.united_states": {
+    "message": "アメリカ合衆国"
+  },
+  "calendar.date.agenda": {
+    "message": "%-m月%-d日 %A"
+  },
+  "calendar.date.month": {
+    "message": "%B"
+  },
+  "calendar.date.short": {
+    "message": "%-m月%-d日(%a)"
+  },
+  "calendar.date.short_time": {
+    "message": "%-m月%-d日(%a) %H:%M"
+  },
+  "calendar.date.short_year": {
+    "message": "%Y年%-m月%-d日(%a)"
+  },
+  "calendar.date.weekday": {
+    "message": "%a"
+  },
+  "calendar.delete.button": {
+    "message": "削除"
+  },
+  "calendar.delete.text": {
+    "message": "予定表とそのすべての予定がサーバーから削除されます。"
+  },
+  "calendar.delete.title": {
+    "message": "{name} を削除しますか?"
+  },
+  "calendar.dialog.cancel": {
+    "message": "キャンセル"
+  },
+  "calendar.dialog.checking": {
+    "message": "リンクを確認しています…"
+  },
+  "calendar.dialog.colour": {
+    "message": "色"
+  },
+  "calendar.dialog.country": {
+    "message": "国"
+  },
+  "calendar.dialog.edit": {
+    "message": "予定表の編集"
+  },
+  "calendar.dialog.holidays": {
+    "message": "祝日の追加"
+  },
+  "calendar.dialog.link": {
+    "message": "リンク"
+  },
+  "calendar.dialog.link_placeholder": {
+    "message": "https://… または webcal://…"
+  },
+  "calendar.dialog.name": {
+    "message": "名前"
+  },
+  "calendar.dialog.name_or_own": {
+    "message": "名前 (空欄なら予定表の名前)"
+  },
+  "calendar.dialog.new": {
+    "message": "新しい予定表"
+  },
+  "calendar.dialog.no_link": {
+    "message": "予定表のリンクを貼り付けてください。"
+  },
+  "calendar.dialog.no_name": {
+    "message": "名前を付けてください。"
+  },
+  "calendar.dialog.not_a_calendar": {
+    "message": "このリンクから予定表を取得できませんでした: {reason}"
+  },
+  "calendar.dialog.save": {
+    "message": "保存"
+  },
+  "calendar.dialog.subscribe": {
+    "message": "予定表の購読"
+  },
+  "calendar.dialog.subscribe_button": {
+    "message": "購読"
+  },
+  "calendar.holidays.name": {
+    "message": "{country}の祝日"
+  },
+  "calendar.import.button": {
+    "message": "インポート"
+  },
+  "calendar.list.add": {
+    "message": "予定表の追加"
+  },
+  "calendar.list.delete": {
+    "message": "削除…"
+  },
+  "calendar.list.edit": {
+    "message": "編集…"
+  },
+  "calendar.list.empty": {
+    "message": "このアカウントには予定表がありません。"
+  },
+  "calendar.list.export": {
+    "message": "エクスポート…"
+  },
+  "calendar.list.heading": {
+    "message": "個人用の予定表"
+  },
+  "calendar.list.holidays": {
+    "message": "祝日の追加…"
+  },
+  "calendar.list.import": {
+    "message": "予定のインポート…"
+  },
+  "calendar.list.new": {
+    "message": "新しい予定表…"
+  },
+  "calendar.list.subscribe": {
+    "message": "予定表の購読…"
+  },
+  "calendar.list.unsubscribe": {
+    "message": "購読の解除…"
+  },
+  "calendar.loading": {
+    "message": "読み込み中…"
+  },
+  "calendar.mini.weekdays": {
+    "message": "月 火 水 木 金 土 日"
+  },
+  "calendar.month.more": {
+    "message": "他 {count} 件"
+  },
+  "calendar.search.none": {
+    "message": "一致する予定はありません"
+  },
+  "calendar.span.agenda": {
+    "message": "予定一覧"
+  },
+  "calendar.span.day": {
+    "message": "日"
+  },
+  "calendar.span.month": {
+    "message": "月"
+  },
+  "calendar.span.week": {
+    "message": "週"
+  },
+  "calendar.span.work_week": {
+    "message": "稼働日"
+  },
+  "calendar.span.year": {
+    "message": "年"
+  },
+  "calendar.subscribe.sample_account": {
+    "message": "サンプル アカウントは購読を保存しません。先に自分のアカウントを追加してください。"
+  },
+  "calendar.subscribed": {
+    "message": "購読中"
+  },
+  "calendar.unsubscribe.button": {
+    "message": "購読解除"
+  },
+  "calendar.unsubscribe.text": {
+    "message": "この予定はこのアカウントの予定表から削除されます。提供元には何も変更はありません。"
+  },
+  "calendar.unsubscribe.title": {
+    "message": "{name} の購読を解除しますか?"
+  },
+  "calendar.week_number": {
+    "message": "{week}週"
+  },
+  "calendar.when.all_day": {
+    "message": "{day} · 終日"
+  },
+  "calendar.when.all_days": {
+    "message": "{first} – {last} · 終日"
+  },
+  "calendar.when.range": {
+    "message": "{from} – {to}"
+  },
+  "calendar.when.times": {
+    "message": "{day} · {from} – {to}"
+  },
+  "command.ahead": {
+    "message": "進む"
+  },
+  "command.back": {
+    "message": "戻る"
+  },
+  "command.close_tab": {
+    "message": "タブを閉じる"
+  },
+  "command.collapse_ribbon": {
+    "message": "リボンを折りたたむ"
+  },
+  "command.delete_folder": {
+    "message": "フォルダーの削除…"
+  },
+  "command.empty_folder": {
+    "message": "フォルダーを空にする…"
+  },
+  "command.find": {
+    "message": "検索"
+  },
+  "command.import_mail": {
+    "message": "メールのインポート…"
+  },
+  "command.mark_all_read": {
+    "message": "すべて開封済みにする"
+  },
+  "command.new_contact": {
+    "message": "新しい連絡先"
+  },
+  "command.new_event": {
+    "message": "新しい予定"
+  },
+  "command.new_folder": {
+    "message": "新しいフォルダー…"
+  },
+  "command.new_mail": {
+    "message": "新しいメール"
+  },
+  "command.new_note": {
+    "message": "新しいメモ"
+  },
+  "command.new_task": {
+    "message": "新しいタスク"
+  },
+  "command.next_mail": {
+    "message": "次のメール"
+  },
+  "command.next_tab": {
+    "message": "次のタブ"
+  },
+  "command.previous_mail": {
+    "message": "前のメール"
+  },
+  "command.previous_tab": {
+    "message": "前のタブ"
+  },
+  "command.quit": {
+    "message": "終了"
+  },
+  "command.rename_folder": {
+    "message": "フォルダー名の変更…"
+  },
+  "command.select_all": {
+    "message": "すべてのメールを選択"
+  },
+  "command.send_receive": {
+    "message": "新着メールの確認"
+  },
+  "command.settings": {
+    "message": "設定…"
+  },
+  "command.side_pane": {
+    "message": "フォルダー ウィンドウ"
+  },
+  "command.summarize": {
+    "message": "要約"
+  },
+  "command.translate": {
+    "message": "翻訳"
+  },
+  "command.zoom_reset": {
+    "message": "実際のサイズ"
+  },
+  "composer.account_gone": {
+    "message": "{address} はアカウントから削除されたため、送信できません。"
+  },
+  "composer.ai": {
+    "message": "AI"
+  },
+  "composer.ai.ask": {
+    "message": "確認する"
+  },
+  "composer.ai.asking": {
+    "message": "問い合わせ中…"
+  },
+  "composer.ai.discard": {
+    "message": "破棄"
+  },
+  "composer.ai.keep": {
+    "message": "挿入"
+  },
+  "composer.ai.placeholder": {
+    "message": "何を書きますか? テキストを選択した場合: どう変更しますか"
+  },
+  "composer.ai.tooltip": {
+    "message": "メモから文章を作成、または選択したテキストを書き直します"
+  },
+  "composer.attach": {
+    "message": "ファイルの添付"
+  },
+  "composer.attach.chooser_failed": {
+    "message": "ファイル選択ダイアログを開けませんでした: {reason}"
+  },
+  "composer.attach.failed": {
+    "message": "“{name}” を添付できません: {reason}"
+  },
+  "composer.attach.folder": {
+    "message": "“{name}” はフォルダーです。添付できるのはファイルのみです。"
+  },
+  "composer.attach.prompt": {
+    "message": "添付"
+  },
+  "composer.attachment.remove": {
+    "message": "削除"
+  },
+  "composer.bad_address": {
+    "message": "{field}: “{wrong}” はメール アドレスではありません。"
+  },
+  "composer.cannot_save": {
+    "message": "アカウントまたはメイン ウィンドウがなくなったため、下書きを保存できません。本文をコピーするか、破棄してください。"
+  },
+  "composer.check.no_subject": {
+    "message": "件名がありません。"
+  },
+  "composer.check.promised_file": {
+    "message": "本文に “{word}” とありますが、添付ファイルがありません。"
+  },
+  "composer.check.send_anyway": {
+    "message": "このまま送信しますか?"
+  },
+  "composer.check.send_untitled": {
+    "message": "件名なしで送信しますか?"
+  },
+  "composer.discard": {
+    "message": "破棄"
+  },
+  "composer.discard.text": {
+    "message": "メッセージは送信されず、下書きは削除されます。"
+  },
+  "composer.discard.title": {
+    "message": "このメッセージを破棄しますか?"
+  },
+  "composer.draft_failed": {
+    "message": "下書きを保存できませんでした: {reason}"
+  },
+  "composer.field.bcc": {
+    "message": "BCC"
+  },
+  "composer.field.cc": {
+    "message": "CC"
+  },
+  "composer.field.from": {
+    "message": "差出人"
+  },
+  "composer.field.subject": {
+    "message": "件名"
+  },
+  "composer.field.to": {
+    "message": "宛先"
+  },
+  "composer.format.bold": {
+    "message": "太字"
+  },
+  "composer.format.bullets": {
+    "message": "箇条書き"
+  },
+  "composer.format.clear": {
+    "message": "書式のクリア"
+  },
+  "composer.format.color": {
+    "message": "文字の色"
+  },
+  "composer.format.color.none": {
+    "message": "なし"
+  },
+  "composer.format.highlight": {
+    "message": "蛍光ペン"
+  },
+  "composer.format.italic": {
+    "message": "斜体"
+  },
+  "composer.format.link": {
+    "message": "リンク"
+  },
+  "composer.format.link.address": {
+    "message": "リンク先"
+  },
+  "composer.format.link.apply": {
+    "message": "適用"
+  },
+  "composer.format.link.remove": {
+    "message": "リンクの削除"
+  },
+  "composer.format.numbers": {
+    "message": "段落番号"
+  },
+  "composer.format.picture": {
+    "message": "画像の挿入"
+  },
+  "composer.format.font": {
+    "message": "フォント"
+  },
+  "composer.format.font.reader": {
+    "message": "既定のフォント"
+  },
+  "composer.format.size": {
+    "message": "フォント サイズ"
+  },
+  "composer.format.size.reader": {
+    "message": "デフォルト"
+  },
+  "composer.format.pasted": {
+    "message": "貼り付けた画像"
+  },
+  "composer.format.picture.not_image": {
+    "message": "{name} は画像ではありません。添付ファイルにしてください。"
+  },
+  "composer.format.strike": {
+    "message": "取り消し線"
+  },
+  "composer.format.underline": {
+    "message": "下線"
+  },
+  "composer.later": {
+    "message": "後で送信"
+  },
+  "composer.later.pick": {
+    "message": "日時を指定…"
+  },
+  "composer.later.title": {
+    "message": "送信日時"
+  },
+  "composer.main_closed": {
+    "message": "メイン ウィンドウが閉じられているため、メッセージを送信できません。"
+  },
+  "composer.message_not_sent": {
+    "message": "メッセージが送信されませんでした: {reason}"
+  },
+  "composer.new": {
+    "message": "新規メッセージ"
+  },
+  "composer.no_recipient": {
+    "message": "宛先を少なくとも 1 つ追加してください。"
+  },
+  "composer.no_sender": {
+    "message": "メールを送信できるアカウントがありません。[アカウント] でいずれかのメールをオンにしてください。"
+  },
+  "composer.not_sent": {
+    "message": "未送信: {reason}"
+  },
+  "composer.open_failed": {
+    "message": "新規メッセージ ウィンドウを開けませんでした: {reason}"
+  },
+  "composer.receipt": {
+    "message": "開封確認"
+  },
+  "composer.receipt.tooltip": {
+    "message": "開封されたら通知を受け取ります。多くの相手のアプリは応じません"
+  },
+  "composer.send": {
+    "message": "送信"
+  },
+  "composer.sending": {
+    "message": "送信中…"
+  },
+  "composer.suggestion.group": {
+    "message": "グループ · {count, plural, other {# 人}}"
+  },
+  "composer.templates": {
+    "message": "テンプレート"
+  },
+  "composer.templates.save": {
+    "message": "テンプレートとして保存"
+  },
+  "composer.templates.saved": {
+    "message": "テンプレート “{name}” として保存しました。"
+  },
+  "contacts.all": {
+    "message": "連絡先"
+  },
+  "contacts.bad_address": {
+    "message": "“{address}” はアドレスではありません。"
+  },
+  "contacts.book.default": {
+    "message": "連絡先"
+  },
+  "contacts.cancel": {
+    "message": "キャンセル"
+  },
+  "contacts.card.birthday": {
+    "message": "誕生日"
+  },
+  "contacts.card.email": {
+    "message": "メール"
+  },
+  "contacts.card.people": {
+    "message": "メンバー"
+  },
+  "contacts.card.phone": {
+    "message": "電話"
+  },
+  "contacts.delete": {
+    "message": "削除"
+  },
+  "contacts.delete.button": {
+    "message": "削除"
+  },
+  "contacts.delete.text": {
+    "message": "連絡先はアカウントのアドレス帳から削除されます。"
+  },
+  "contacts.delete.title": {
+    "message": "{name} を削除しますか?"
+  },
+  "contacts.directory": {
+    "message": "ディレクトリ"
+  },
+  "contacts.edit": {
+    "message": "編集"
+  },
+  "contacts.edit.title": {
+    "message": "連絡先の編集"
+  },
+  "contacts.exchange.too_many": {
+    "message": "Exchange では、1 件の連絡先に登録できるアドレスと電話番号はそれぞれ 3 つまでです。"
+  },
+  "contacts.export.file": {
+    "message": "連絡先"
+  },
+  "contacts.field.email": {
+    "message": "メール"
+  },
+  "contacts.field.name": {
+    "message": "名前"
+  },
+  "contacts.field.one_per_line": {
+    "message": "1 行に 1 件"
+  },
+  "contacts.field.organization": {
+    "message": "会社"
+  },
+  "contacts.field.phone": {
+    "message": "電話"
+  },
+  "contacts.field.photo": {
+    "message": "写真"
+  },
+  "contacts.group.edit.title": {
+    "message": "グループの編集"
+  },
+  "contacts.group.empty": {
+    "message": "グループに少なくとも 1 人追加してください。"
+  },
+  "contacts.group.members": {
+    "message": "メンバー"
+  },
+  "contacts.group.members_hint": {
+    "message": "1 行に 1 人: 名前 <アドレス>"
+  },
+  "contacts.group.new.title": {
+    "message": "新しいグループ"
+  },
+  "contacts.group.no_card": {
+    "message": "Apple では、グループに追加できるのは連絡先カードがある人のみです。先に次のアドレスのカードを追加してください: {addresses}"
+  },
+  "contacts.group.people": {
+    "message": "{count, plural, other {# 人}}"
+  },
+  "contacts.group.unsupported": {
+    "message": "このアカウントではグループの作成や変更ができません。"
+  },
+  "contacts.import.button": {
+    "message": "インポート"
+  },
+  "contacts.loading": {
+    "message": "読み込み中…"
+  },
+  "contacts.missing_name": {
+    "message": "名前またはアドレスを入力してください。"
+  },
+  "contacts.new.title": {
+    "message": "新しい連絡先"
+  },
+  "contacts.none": {
+    "message": "連絡先はありません"
+  },
+  "contacts.none_match": {
+    "message": "一致する連絡先はありません"
+  },
+  "contacts.photo.choose": {
+    "message": "写真の選択…"
+  },
+  "contacts.photo.not_picture": {
+    "message": "このファイルは、このアプリで読み取れる画像ではありません。"
+  },
+  "contacts.photo.remove": {
+    "message": "削除"
+  },
+  "contacts.save": {
+    "message": "保存"
+  },
+  "contacts.select": {
+    "message": "連絡先を選択してください"
+  },
+  "contacts.window_closed": {
+    "message": "メイン ウィンドウが閉じられています。"
+  },
+  "contacts.write_to_all": {
+    "message": "全員にメール"
+  },
+  "dates.full": {
+    "message": "%Y年%-m月%-d日 %A"
+  },
+  "dates.month_year": {
+    "message": "%Y年%-m月"
+  },
+  "dates.range": {
+    "message": "{first} – {last}"
+  },
+  "dates.range.date": {
+    "message": "%Y年%-m月%-d日"
+  },
+  "dates.range.day_year": {
+    "message": "%-d日"
+  },
+  "dates.range.month_day": {
+    "message": "%-m月%-d日"
+  },
+  "dates.range.month_day_year": {
+    "message": "%-m月%-d日"
+  },
+  "dates.weekday_time": {
+    "message": "%a %H:%M"
+  },
+  "event.add_meeting_link": {
+    "message": "会議リンクの追加"
+  },
+  "event.availability.asking": {
+    "message": "確認中…"
+  },
+  "event.availability.day_after": {
+    "message": "翌日"
+  },
+  "event.availability.day_before": {
+    "message": "前日"
+  },
+  "event.availability.free_at": {
+    "message": "全員が空いている時間"
+  },
+  "event.availability.no_free_time": {
+    "message": "7:00 から 21:00 の間に全員が空いている時間はありません。"
+  },
+  "event.availability.unknown": {
+    "message": "不明"
+  },
+  "event.calendars_loading": {
+    "message": "予定表はまだ読み込み中です。"
+  },
+  "event.cancel": {
+    "message": "キャンセル"
+  },
+  "event.check_availability": {
+    "message": "空き時間の確認"
+  },
+  "event.delete.button": {
+    "message": "削除"
+  },
+  "event.delete.text": {
+    "message": "サーバーの予定表から削除されます。"
+  },
+  "event.delete.title": {
+    "message": "{title} を削除しますか?"
+  },
+  "event.delete.title_untitled": {
+    "message": "この予定を削除しますか?"
+  },
+  "event.dialog.edit": {
+    "message": "予定の編集"
+  },
+  "event.dialog.edit_all": {
+    "message": "すべての予定の編集"
+  },
+  "event.dialog.edit_one": {
+    "message": "この予定の編集"
+  },
+  "event.dialog.new": {
+    "message": "新しい予定"
+  },
+  "event.end_before_start": {
+    "message": "終了が開始より前になっています。"
+  },
+  "event.field.all_day": {
+    "message": "終日"
+  },
+  "event.field.calendar": {
+    "message": "予定表"
+  },
+  "event.field.end": {
+    "message": "終了"
+  },
+  "event.field.every": {
+    "message": "間隔"
+  },
+  "event.field.invite": {
+    "message": "出席依頼"
+  },
+  "event.field.notes": {
+    "message": "メモ"
+  },
+  "event.field.place": {
+    "message": "場所"
+  },
+  "event.field.private": {
+    "message": "非公開"
+  },
+  "event.field.reminder": {
+    "message": "アラーム"
+  },
+  "event.field.repeat": {
+    "message": "繰り返し"
+  },
+  "event.field.show_as": {
+    "message": "公開方法"
+  },
+  "event.field.start": {
+    "message": "開始"
+  },
+  "event.field.title": {
+    "message": "タイトル"
+  },
+  "event.field.until": {
+    "message": "終了日"
+  },
+  "event.field.zone": {
+    "message": "タイム ゾーン"
+  },
+  "event.invite.bad_addresses": {
+    "message": "招待するアドレスの一部が正しくありません。"
+  },
+  "event.invite.none_yet": {
+    "message": "先に招待する相手を入力してください。"
+  },
+  "event.invite.placeholder": {
+    "message": "招待するアドレス (任意)"
+  },
+  "event.main_window_closed": {
+    "message": "メイン ウィンドウが閉じられています。"
+  },
+  "event.no_days": {
+    "message": "曜日を選んでください。"
+  },
+  "event.no_title": {
+    "message": "(タイトルなし)"
+  },
+  "event.no_writable_calendar": {
+    "message": "このアカウントには予定を追加できる予定表がありません。"
+  },
+  "event.reminder.at_start": {
+    "message": "開始時"
+  },
+  "event.reminder.days": {
+    "message": "{count, plural, other {# 日前}}"
+  },
+  "event.reminder.hours": {
+    "message": "{count, plural, other {# 時間前}}"
+  },
+  "event.reminder.minutes": {
+    "message": "{count, plural, other {# 分前}}"
+  },
+  "event.reminder.none": {
+    "message": "なし"
+  },
+  "event.reminder.weeks": {
+    "message": "{count, plural, other {# 週間前}}"
+  },
+  "event.repeat.as_it_is": {
+    "message": "現状のまま"
+  },
+  "event.repeat.bad_every": {
+    "message": "繰り返しの間隔は 1 から 99 で指定してください。"
+  },
+  "event.repeat.daily": {
+    "message": "毎日"
+  },
+  "event.repeat.every_n": {
+    "message": "{count}{unit}ごと"
+  },
+  "event.repeat.monthly": {
+    "message": "毎月"
+  },
+  "event.repeat.never": {
+    "message": "なし"
+  },
+  "event.repeat.no_end": {
+    "message": "終了日なし"
+  },
+  "event.repeat.repeats": {
+    "message": "繰り返し"
+  },
+  "event.repeat.unit.days": {
+    "message": "日"
+  },
+  "event.repeat.unit.months": {
+    "message": "か月"
+  },
+  "event.repeat.unit.weeks": {
+    "message": "週間"
+  },
+  "event.repeat.unit.years": {
+    "message": "年"
+  },
+  "event.repeat.until": {
+    "message": "{day}まで"
+  },
+  "event.repeat.until_before_start": {
+    "message": "繰り返しが予定の開始前に終了しています。"
+  },
+  "event.repeat.weekdays": {
+    "message": "毎平日"
+  },
+  "event.repeat.weekly": {
+    "message": "毎週"
+  },
+  "event.repeat.yearly": {
+    "message": "毎年"
+  },
+  "event.save": {
+    "message": "保存"
+  },
+  "event.series.all": {
+    "message": "すべての予定"
+  },
+  "event.series.cancel": {
+    "message": "キャンセル"
+  },
+  "event.series.delete.text": {
+    "message": "この予定のみを削除しますか、それとも定期的な予定すべてを削除しますか?"
+  },
+  "event.series.delete.title": {
+    "message": "定期的な予定の削除"
+  },
+  "event.series.edit.text": {
+    "message": "この予定のみを変更しますか、それとも定期的な予定すべてを変更しますか?"
+  },
+  "event.series.edit.title": {
+    "message": "定期的な予定の編集"
+  },
+  "event.series.move.text": {
+    "message": "この予定のみを移動しますか、それとも定期的な予定すべてを移動しますか?"
+  },
+  "event.series.move.title": {
+    "message": "定期的な予定の移動"
+  },
+  "event.series.this": {
+    "message": "この予定"
+  },
+  "event.show_as.away": {
+    "message": "外出中"
+  },
+  "event.show_as.busy": {
+    "message": "予定あり"
+  },
+  "event.show_as.free": {
+    "message": "空き時間"
+  },
+  "event.show_as.tentative": {
+    "message": "仮の予定"
+  },
+  "folder.cancel": {
+    "message": "キャンセル"
+  },
+  "folder.connecting": {
+    "message": "接続しています…"
+  },
+  "folder.delete.button": {
+    "message": "削除"
+  },
+  "folder.delete.label.text": {
+    "message": "メールは [すべてのメール] に残ります。"
+  },
+  "folder.delete.label.title": {
+    "message": "{label} ラベルを削除しますか?"
+  },
+  "folder.delete.text": {
+    "message": "このフォルダー、その中のフォルダー、すべてのメールがサーバーから削除されます。"
+  },
+  "folder.delete.title": {
+    "message": "{folder} を完全に削除しますか?"
+  },
+  "folder.delete.to_trash.text": {
+    "message": "フォルダーと中のメールは {trash} に移動し、そこから元に戻せます。"
+  },
+  "folder.delete.to_trash.title": {
+    "message": "{folder} を {trash} に移動しますか?"
+  },
+  "folder.empty.button": {
+    "message": "空にする"
+  },
+  "folder.empty.text": {
+    "message": "中のすべてのメールが完全に削除されます。"
+  },
+  "folder.empty.title": {
+    "message": "{folder} を空にしますか?"
+  },
+  "folder.failed.create": {
+    "message": "フォルダーを作成できませんでした: {reason}"
+  },
+  "folder.failed.delete": {
+    "message": "フォルダーを削除できませんでした: {reason}"
+  },
+  "folder.failed.empty": {
+    "message": "フォルダーを空にできませんでした: {reason}"
+  },
+  "folder.failed.move": {
+    "message": "フォルダーを移動できませんでした: {reason}"
+  },
+  "folder.failed.rename": {
+    "message": "フォルダー名を変更できませんでした: {reason}"
+  },
+  "folder.heading": {
+    "message": "フォルダー"
+  },
+  "folder.import.button": {
+    "message": "インポート"
+  },
+  "folder.import.done": {
+    "message": "{count, plural, other {# 件のメッセージをインポートしました。}}"
+  },
+  "folder.import.failed": {
+    "message": "メールをインポートできませんでした: {reason}"
+  },
+  "folder.loading": {
+    "message": "読み込み中…"
+  },
+  "folder.menu.delete": {
+    "message": "フォルダーの削除"
+  },
+  "folder.menu.empty": {
+    "message": "フォルダーを空にする"
+  },
+  "folder.menu.import": {
+    "message": "メールのインポート…"
+  },
+  "folder.menu.new": {
+    "message": "新しいフォルダー…"
+  },
+  "folder.menu.rename": {
+    "message": "名前の変更…"
+  },
+  "folder.name.missing": {
+    "message": "名前を付けてください。"
+  },
+  "folder.name.placeholder": {
+    "message": "名前"
+  },
+  "folder.new.tip": {
+    "message": "新しいフォルダー"
+  },
+  "folder.new.title": {
+    "message": "新しいフォルダー"
+  },
+  "folder.rename.title": {
+    "message": "フォルダー名の変更"
+  },
+  "folder.retry": {
+    "message": "再試行"
+  },
+  "folder.role.all": {
+    "message": "すべてのメール"
+  },
+  "folder.role.archive": {
+    "message": "アーカイブ"
+  },
+  "folder.role.drafts": {
+    "message": "下書き"
+  },
+  "folder.role.flagged": {
+    "message": "フラグ付き"
+  },
+  "folder.role.important": {
+    "message": "重要"
+  },
+  "folder.role.inbox": {
+    "message": "受信トレイ"
+  },
+  "folder.role.junk": {
+    "message": "迷惑メール"
+  },
+  "folder.role.sent": {
+    "message": "送信済みアイテム"
+  },
+  "folder.role.trash": {
+    "message": "削除済みアイテム"
+  },
+  "folder.save": {
+    "message": "保存"
+  },
+  "folder.sign_in.browser": {
+    "message": "Sirona Mail がブラウザーで {provider} を開きます。そこでサインインし、メール、予定表、連絡先へのアクセスを許可してください。"
+  },
+  "folder.sign_in.button": {
+    "message": "サインイン"
+  },
+  "folder.sign_in.open_again": {
+    "message": "{provider} をもう一度開く"
+  },
+  "folder.sign_in.password": {
+    "message": "アカウントのパスワードを入力してください。iCloud など一部のプロバイダーでは、アカウントのセキュリティ設定で発行するアプリ用パスワードが必要です。"
+  },
+  "folder.sign_in.title": {
+    "message": "{address} にサインイン"
+  },
+  "folder.sign_in.waiting": {
+    "message": "ブラウザーの {provider} ページでサインインを完了してください。"
+  },
+  "folder.sign_in.with": {
+    "message": "{provider} でサインイン"
+  },
+  "invitation.accept": {
+    "message": "承諾"
+  },
+  "invitation.answer_failed": {
+    "message": "出席依頼に返信できませんでした: {reason}"
+  },
+  "invitation.answering": {
+    "message": "返信しています…"
+  },
+  "invitation.cancelled": {
+    "message": "この予定は取り消されました。"
+  },
+  "invitation.decline": {
+    "message": "辞退"
+  },
+  "invitation.mail.cancel.subject": {
+    "message": "取り消し: {title}"
+  },
+  "invitation.mail.cancel.text": {
+    "message": "{who} さんが {title} ({when}) を取り消しました。"
+  },
+  "invitation.mail.subject": {
+    "message": "出席依頼: {title}"
+  },
+  "invitation.mail.text": {
+    "message": "{who} さんからの出席依頼: {title}、{when}。"
+  },
+  "invitation.mail.update.subject": {
+    "message": "更新: {title}"
+  },
+  "invitation.mail.update.text": {
+    "message": "{who} さんが {title} を変更しました。新しい日時は {when} です。"
+  },
+  "invitation.organizer": {
+    "message": "開催者: {who}"
+  },
+  "invitation.remove": {
+    "message": "予定表から削除"
+  },
+  "invitation.removed": {
+    "message": "予定表から削除しました。"
+  },
+  "invitation.reply.subject": {
+    "message": "{answer, select, accepted {承諾} tentative {仮承諾} other {辞退}}: {title}"
+  },
+  "invitation.reply.text": {
+    "message": "{answer, select, accepted {{who} さんが出席依頼を承諾しました。} tentative {{who} さんが出席依頼を仮承諾しました。} other {{who} さんが出席依頼を辞退しました。}}"
+  },
+  "invitation.sent": {
+    "message": "出席依頼を送信しています。"
+  },
+  "invitation.tentative": {
+    "message": "仮承諾"
+  },
+  "invitation.they_answered": {
+    "message": "{answer, select, accepted {{who} さんが承諾しました。} tentative {{who} さんが仮承諾しました。} declined {{who} さんが辞退しました。} other {{who} さんが返信しました。}}"
+  },
+  "invitation.you_answered": {
+    "message": "{answer, select, accepted {承諾しました。} tentative {仮承諾しました。} declined {辞退しました。} other {返信しました。}}"
+  },
+  "keys.accounts": {
+    "message": "その位置のアカウントに切り替え"
+  },
+  "keys.archive": {
+    "message": "選択したメールをアーカイブ"
+  },
+  "keys.close_tab": {
+    "message": "メール タブを閉じる"
+  },
+  "keys.delete": {
+    "message": "選択したメールを削除"
+  },
+  "keys.forward": {
+    "message": "転送"
+  },
+  "keys.move": {
+    "message": "メール一覧内を移動"
+  },
+  "keys.new_mail": {
+    "message": "新しいメール"
+  },
+  "keys.reply": {
+    "message": "返信"
+  },
+  "keys.reply_all": {
+    "message": "全員に返信"
+  },
+  "keys.search": {
+    "message": "検索"
+  },
+  "keys.select_all": {
+    "message": "一覧のすべてのメールを選択"
+  },
+  "keys.select_more": {
+    "message": "複数のメールを選択"
+  },
+  "keys.send": {
+    "message": "送信 (作成画面)"
+  },
+  "keys.settings": {
+    "message": "設定"
+  },
+  "keys.spans": {
+    "message": "日、稼働日、週、月、年、予定一覧"
+  },
+  "keys.step": {
+    "message": "予定表を前後に移動"
+  },
+  "keys.switcher": {
+    "message": "アカウント一覧を表示。矢印キーと Enter で選択、Esc で閉じる"
+  },
+  "keys.tabs": {
+    "message": "次のメール タブ (Shift: 前へ)"
+  },
+  "keys.title": {
+    "message": "キーボード ショートカット"
+  },
+  "keys.today": {
+    "message": "予定表で今日に移動"
+  },
+  "keys.views": {
+    "message": "メール、予定表、連絡先"
+  },
+  "mail.categories.bad_name": {
+    "message": "“{name}” はここでは分類項目として保存できません。"
+  },
+  "mail.categories.unsupported": {
+    "message": "このアカウントは分類項目を保存できません。"
+  },
+  "mail.code.copied": {
+    "message": "{code} をコピーしました。"
+  },
+  "mail.code.copy": {
+    "message": "コードをコピー"
+  },
+  "mail.delete_for_good.button": {
+    "message": "削除"
+  },
+  "mail.delete_for_good.text": {
+    "message": "元に戻すことはできません。"
+  },
+  "mail.delete_for_good.title": {
+    "message": "{count, plural, =1 {このメッセージを完全に削除しますか?} other {# 件のメッセージを完全に削除しますか?}}"
+  },
+  "mail.done.archived": {
+    "message": "アーカイブしました。"
+  },
+  "mail.done.deleted": {
+    "message": "削除しました。"
+  },
+  "mail.done.labelled": {
+    "message": "{label} ラベルを付けました。"
+  },
+  "mail.done.moved": {
+    "message": "{folder} に移動しました。"
+  },
+  "mail.done.to_junk": {
+    "message": "迷惑メールに移動しました。"
+  },
+  "mail.done.to_trash": {
+    "message": "ごみ箱に移動しました。"
+  },
+  "mail.done.unlabelled": {
+    "message": "{label} ラベルを削除しました。"
+  },
+  "mail.filter": {
+    "message": "絞り込み"
+  },
+  "mail.filter.all": {
+    "message": "すべて"
+  },
+  "mail.filter.attachments": {
+    "message": "添付ファイルあり"
+  },
+  "mail.filter.flagged": {
+    "message": "フラグ付き"
+  },
+  "mail.filter.to_me": {
+    "message": "自分宛て"
+  },
+  "mail.filter.unread": {
+    "message": "未読"
+  },
+  "mail.folder.unknown": {
+    "message": "フォルダー"
+  },
+  "mail.group.last_week": {
+    "message": "先週"
+  },
+  "mail.group.today": {
+    "message": "今日"
+  },
+  "mail.group.yesterday": {
+    "message": "昨日"
+  },
+  "mail.labels_gmail_only": {
+    "message": "ラベルがあるのは Gmail のみです"
+  },
+  "mail.list.conversations": {
+    "message": "会話として表示"
+  },
+  "mail.list.empty": {
+    "message": "{folder} にはアイテムがありません"
+  },
+  "mail.list.empty.attachments": {
+    "message": "{folder} に添付ファイル付きのアイテムはありません"
+  },
+  "mail.list.empty.flagged": {
+    "message": "{folder} にフラグ付きのアイテムはありません"
+  },
+  "mail.list.empty.to_me": {
+    "message": "{folder} に自分宛てのアイテムはありません"
+  },
+  "mail.list.empty.unread": {
+    "message": "{folder} に未読のアイテムはありません"
+  },
+  "mail.list.loading": {
+    "message": "読み込み中…"
+  },
+  "mail.list.no_results": {
+    "message": "結果なし"
+  },
+  "mail.list.no_results_in": {
+    "message": "{folder} に検索結果はありません"
+  },
+  "mail.list.searching": {
+    "message": "検索しています…"
+  },
+  "mail.menu.archive": {
+    "message": "アーカイブ"
+  },
+  "mail.menu.block_sender": {
+    "message": "差出人をブロック"
+  },
+  "mail.menu.categories": {
+    "message": "分類"
+  },
+  "mail.menu.create_rule": {
+    "message": "ルールの作成…"
+  },
+  "mail.menu.delete": {
+    "message": "削除"
+  },
+  "mail.menu.flag": {
+    "message": "フラグを設定"
+  },
+  "mail.menu.open_tab": {
+    "message": "新しいタブで開く"
+  },
+  "mail.menu.open_window": {
+    "message": "新しいウィンドウで開く"
+  },
+  "mail.menu.print": {
+    "message": "印刷…"
+  },
+  "mail.menu.save_eml": {
+    "message": ".eml として保存…"
+  },
+  "mail.menu.unflag": {
+    "message": "フラグのクリア"
+  },
+  "mail.menu.view_source": {
+    "message": "ソースの表示"
+  },
+  "mail.missing.all_mail": {
+    "message": "このアカウントには [すべてのメール] フォルダーがありません。"
+  },
+  "mail.missing.archive": {
+    "message": "このアカウントにはアーカイブ フォルダーがありません。"
+  },
+  "mail.missing.inbox": {
+    "message": "このアカウントには受信トレイがありません。"
+  },
+  "mail.missing.junk": {
+    "message": "このアカウントには迷惑メール フォルダーがありません。"
+  },
+  "mail.missing.trash": {
+    "message": "このアカウントにはごみ箱フォルダーがありません。"
+  },
+  "mail.move_failed": {
+    "message": "移動できませんでした: {reason}"
+  },
+  "mail.new.count": {
+    "message": "{count, plural, other {# 件の新着メッセージ}}"
+  },
+  "mail.no_subject": {
+    "message": "(件名なし)"
+  },
+  "mail.search.in_all_accounts": {
+    "message": "すべてのアカウントで “{query}”"
+  },
+  "mail.search.in_all_folders": {
+    "message": "すべてのフォルダーで “{query}”"
+  },
+  "mail.search.in_folder": {
+    "message": "{folder} で “{query}”"
+  },
+  "mail.search.scope.account": {
+    "message": "すべてのフォルダー"
+  },
+  "mail.search.scope.all": {
+    "message": "すべてのアカウント"
+  },
+  "mail.search.scope.folder": {
+    "message": "このフォルダー"
+  },
+  "mail.sort": {
+    "message": "並べ替え"
+  },
+  "mail.sort.a_first": {
+    "message": "昇順 (A が上)"
+  },
+  "mail.sort.date": {
+    "message": "日付"
+  },
+  "mail.sort.from": {
+    "message": "差出人"
+  },
+  "mail.sort.newest_first": {
+    "message": "新しい順"
+  },
+  "mail.sort.oldest_first": {
+    "message": "古い順"
+  },
+  "mail.sort.subject": {
+    "message": "件名"
+  },
+  "mail.sort.z_first": {
+    "message": "降順 (Z が上)"
+  },
+  "mail.tab.drop_here": {
+    "message": "ここにドロップして新しいタブで開く"
+  },
+  "mail.tab.messages": {
+    "message": "{count, plural, other {# 件のメッセージ}}"
+  },
+  "mail.tab.no_message": {
+    "message": "メッセージなし"
+  },
+  "mail.undo": {
+    "message": "元に戻す"
+  },
+  "menu.edit": {
+    "message": "編集"
+  },
+  "menu.file": {
+    "message": "ファイル"
+  },
+  "menu.folder": {
+    "message": "フォルダー"
+  },
+  "menu.go": {
+    "message": "移動"
+  },
+  "menu.help": {
+    "message": "ヘルプ"
+  },
+  "menu.hide_app": {
+    "message": "Sirona Mail を非表示"
+  },
+  "menu.hide_others": {
+    "message": "ほかを非表示"
+  },
+  "menu.message": {
+    "message": "メッセージ"
+  },
+  "menu.minimize": {
+    "message": "しまう"
+  },
+  "menu.services": {
+    "message": "サービス"
+  },
+  "menu.show_all": {
+    "message": "すべてを表示"
+  },
+  "menu.tools": {
+    "message": "ツール"
+  },
+  "menu.view": {
+    "message": "表示"
+  },
+  "menu.zoom": {
+    "message": "拡大/縮小"
+  },
+  "notes.change_failed": {
+    "message": "メモを保存できませんでした: {reason}"
+  },
+  "notes.delete": {
+    "message": "メモの削除"
+  },
+  "notes.empty": {
+    "message": "メモはまだありません。"
+  },
+  "notes.loading": {
+    "message": "メモを読み込んでいます…"
+  },
+  "notes.no_results": {
+    "message": "一致するメモはありません。"
+  },
+  "notes.none_open": {
+    "message": "メモを選ぶか、新しく作成してください。"
+  },
+  "notify.calendar.not_changed": {
+    "message": "予定表を変更できませんでした: {reason}"
+  },
+  "notify.calendar_file.failed": {
+    "message": "予定表ファイルを処理できませんでした: {reason}"
+  },
+  "notify.contact.not_changed": {
+    "message": "連絡先を変更できませんでした: {reason}"
+  },
+  "notify.contacts_file.failed": {
+    "message": "連絡先ファイルを処理できませんでした: {reason}"
+  },
+  "notify.labels.not_changed": {
+    "message": "ラベルを変更できませんでした: {reason}"
+  },
+  "notify.reminder.no_title": {
+    "message": "(タイトルなし)"
+  },
+  "notify.reminder.snooze": {
+    "message": "{minutes} 分後に再通知"
+  },
+  "notify.rule.not_saved": {
+    "message": "ルールを保存できませんでした: {reason}"
+  },
+  "outbox.account_gone": {
+    "message": "{account} がなくなったため送信できません。メールを開き直しました。"
+  },
+  "outbox.failed": {
+    "message": "“{subject}” を送信できませんでした: {reason}。メールを開き直しました。"
+  },
+  "outbox.later": {
+    "message": "このアプリの実行中、{when} に送信されます。取りやめるには下書きを開いてください。"
+  },
+  "outbox.save_failed": {
+    "message": "送信トレイを保存できませんでした: {reason}"
+  },
+  "outbox.sending": {
+    "message": "送信中…"
+  },
+  "outbox.undo": {
+    "message": "元に戻す"
+  },
+  "outbox.unscheduled": {
+    "message": "後で送信されなくなりました。"
+  },
+  "print.cc": {
+    "message": "CC"
+  },
+  "print.date": {
+    "message": "%Y年%-m月%-d日 %A %H:%M"
+  },
+  "print.date_label": {
+    "message": "日付"
+  },
+  "print.from": {
+    "message": "差出人"
+  },
+  "print.open_first": {
+    "message": "メッセージを開いてから印刷してください。"
+  },
+  "print.to": {
+    "message": "宛先"
+  },
+  "print.write_failed": {
+    "message": "印刷用ページを書き出せませんでした: {reason}"
+  },
+  "profile.backup.done": {
+    "message": "プロファイルを {path} にバックアップしました"
+  },
+  "profile.backup.failed": {
+    "message": "バックアップに失敗しました: {reason}"
+  },
+  "profile.backup.here": {
+    "message": "ここにバックアップ"
+  },
+  "profile.backup.picker_failed": {
+    "message": "フォルダー選択ダイアログを開けませんでした: {reason}"
+  },
+  "profile.cancel": {
+    "message": "キャンセル"
+  },
+  "profile.change.button": {
+    "message": "パスワードの変更"
+  },
+  "profile.change.done": {
+    "message": "マスター パスワードを変更しました。"
+  },
+  "profile.change.title": {
+    "message": "マスター パスワードの変更"
+  },
+  "profile.field.current": {
+    "message": "現在のパスワード"
+  },
+  "profile.field.master": {
+    "message": "マスターパスワード"
+  },
+  "profile.field.new": {
+    "message": "新しいパスワード"
+  },
+  "profile.field.repeat": {
+    "message": "もう一度入力"
+  },
+  "profile.forget.button": {
+    "message": "サインイン情報を破棄"
+  },
+  "profile.forget.text": {
+    "message": "アカウント、メール、設定は残ります。各アカウントにもう一度サインインしてください。"
+  },
+  "profile.forget.title": {
+    "message": "保存されたサインイン情報を破棄しますか?"
+  },
+  "profile.forgot": {
+    "message": "忘れました"
+  },
+  "profile.problem.differ": {
+    "message": "2 つのパスワードが一致しません。"
+  },
+  "profile.problem.not_saved": {
+    "message": "プロファイルを保存できませんでした。"
+  },
+  "profile.problem.too_short": {
+    "message": "8 文字以上必要です。"
+  },
+  "profile.problem.wrong": {
+    "message": "マスター パスワードが違います。"
+  },
+  "profile.remove.about": {
+    "message": "保存されたサインイン情報は、このコンピューターでのみ使えるようになります。"
+  },
+  "profile.remove.button": {
+    "message": "パスワードの削除"
+  },
+  "profile.remove.done": {
+    "message": "マスター パスワードを削除しました。"
+  },
+  "profile.remove.title": {
+    "message": "マスター パスワードの削除"
+  },
+  "profile.set.about": {
+    "message": "保存されたサインイン情報をロックします。このプロファイルを新しいシステムに復元した後、一度入力すれば続きから使えます。忘れた場合は復元できません。"
+  },
+  "profile.set.button": {
+    "message": "パスワードの設定"
+  },
+  "profile.set.done": {
+    "message": "マスター パスワードを設定しました。"
+  },
+  "profile.set.title": {
+    "message": "マスター パスワードの設定"
+  },
+  "profile.unlock.about": {
+    "message": "保存されたサインイン情報を使うには、このプロファイルのマスター パスワードを入力してください。"
+  },
+  "profile.unlock.button": {
+    "message": "ロック解除"
+  },
+  "profile.unlock.done": {
+    "message": "保存されたサインイン情報のロックを解除しました。"
+  },
+  "profile.unlock.title": {
+    "message": "プロファイルのロック解除"
+  },
+  "profile.working": {
+    "message": "処理中…"
+  },
+  "rail.accounts": {
+    "message": "アカウント"
+  },
+  "rail.add_account": {
+    "message": "アカウントの追加"
+  },
+  "rail.menu.about": {
+    "message": "Sirona Mail について"
+  },
+  "rail.menu.accounts": {
+    "message": "アカウント…"
+  },
+  "rail.menu.add_account": {
+    "message": "アカウントの追加…"
+  },
+  "rail.menu.rules": {
+    "message": "ルール…"
+  },
+  "rail.menu.settings": {
+    "message": "設定…"
+  },
+  "rail.menu.shortcuts": {
+    "message": "キーボード ショートカット"
+  },
+  "rail.narrow": {
+    "message": "アイコンのみ"
+  },
+  "rail.settings": {
+    "message": "設定"
+  },
+  "rail.switcher_keys": {
+    "message": "{key}1…9 で切り替え · {key}0 で開く"
+  },
+  "rail.wide": {
+    "message": "アイコンの横に名前を表示"
+  },
+  "reading.add_contact": {
+    "message": "連絡先に追加"
+  },
+  "reading.conversation": {
+    "message": "この会話の他のメッセージ"
+  },
+  "reading.copy": {
+    "message": "コピー"
+  },
+  "reading.date": {
+    "message": "%Y/%m/%d(%a) %H:%M"
+  },
+  "reading.edit_draft": {
+    "message": "下書きの編集"
+  },
+  "reading.forward": {
+    "message": "転送"
+  },
+  "reading.link.open": {
+    "message": "このまま開く"
+  },
+  "reading.link.text": {
+    "message": "本文には {named} と表示されていますが、リンク先は {url} です。リンク先を隠すメールは詐欺であることがよくあります。"
+  },
+  "reading.link.title": {
+    "message": "このリンクは {url} を開きます"
+  },
+  "reading.loading": {
+    "message": "読み込み中…"
+  },
+  "reading.none": {
+    "message": "閲覧するアイテムを選択してください"
+  },
+  "reading.pictures.always": {
+    "message": "この差出人は常に表示"
+  },
+  "reading.pictures.hidden": {
+    "message": "プライバシー保護のため、インターネット上の画像は表示されていません。"
+  },
+  "reading.pictures.show": {
+    "message": "画像を表示"
+  },
+  "reading.reply": {
+    "message": "返信"
+  },
+  "reading.reply_all": {
+    "message": "全員に返信"
+  },
+  "reading.selected": {
+    "message": "{count, plural, other {# 件のメッセージを選択中}}"
+  },
+  "reading.to": {
+    "message": "宛先: {address}"
+  },
+  "receipts.asked": {
+    "message": "差出人は開封確認を求めています。"
+  },
+  "receipts.ignore": {
+    "message": "無視"
+  },
+  "receipts.send": {
+    "message": "開封確認を送信"
+  },
+  "respond.quote.date": {
+    "message": "%Y/%m/%d(%a) %H:%M"
+  },
+  "respond.quote.header": {
+    "message": "{date}、{from} さんは書きました:"
+  },
+  "ribbon.accounts": {
+    "message": "アカウント"
+  },
+  "ribbon.actions": {
+    "message": "アクション"
+  },
+  "ribbon.ai": {
+    "message": "AI"
+  },
+  "ribbon.arrange": {
+    "message": "並べ替え"
+  },
+  "ribbon.clean_up": {
+    "message": "整理"
+  },
+  "ribbon.delete": {
+    "message": "削除"
+  },
+  "ribbon.go_to": {
+    "message": "移動"
+  },
+  "ribbon.home": {
+    "message": "ホーム"
+  },
+  "ribbon.import": {
+    "message": "インポート"
+  },
+  "ribbon.mail": {
+    "message": "メール"
+  },
+  "ribbon.move": {
+    "message": "移動"
+  },
+  "ribbon.new": {
+    "message": "新規"
+  },
+  "ribbon.options": {
+    "message": "オプション"
+  },
+  "ribbon.reading": {
+    "message": "閲覧"
+  },
+  "ribbon.respond": {
+    "message": "返信"
+  },
+  "ribbon.send_receive": {
+    "message": "送受信"
+  },
+  "ribbon.share": {
+    "message": "共有"
+  },
+  "ribbon.show": {
+    "message": "表示"
+  },
+  "ribbon.tags": {
+    "message": "タグ"
+  },
+  "ribbon.zoom": {
+    "message": "拡大/縮小"
+  },
+  "rules.account_read_failed": {
+    "message": "アカウントのルールを読み取れませんでした: {reason}"
+  },
+  "rules.attachment": {
+    "message": "添付ファイルがある"
+  },
+  "rules.bad_forward": {
+    "message": "転送先にはメール アドレスが必要です。"
+  },
+  "rules.cancel": {
+    "message": "キャンセル"
+  },
+  "rules.close": {
+    "message": "閉じる"
+  },
+  "rules.delete": {
+    "message": "削除"
+  },
+  "rules.delete.title": {
+    "message": "このルールを削除しますか?"
+  },
+  "rules.dont_move": {
+    "message": "移動しない"
+  },
+  "rules.edit": {
+    "message": "ルールの編集"
+  },
+  "rules.empty": {
+    "message": "ルールはまだありません。"
+  },
+  "rules.field.forward": {
+    "message": "転送先"
+  },
+  "rules.field.from": {
+    "message": "差出人に含まれる文字"
+  },
+  "rules.field.move_to": {
+    "message": "移動先"
+  },
+  "rules.field.name": {
+    "message": "名前"
+  },
+  "rules.field.subject": {
+    "message": "件名に含まれる文字"
+  },
+  "rules.field.to": {
+    "message": "宛先に含まれる文字"
+  },
+  "rules.flag": {
+    "message": "フラグを設定"
+  },
+  "rules.forward.local": {
+    "message": "転送するにはサーバー上に保存されるルールが必要です。このアカウントのルールはアプリで実行されます。"
+  },
+  "rules.heading.then": {
+    "message": "実行する操作"
+  },
+  "rules.heading.when": {
+    "message": "新しいメッセージが届いたとき"
+  },
+  "rules.local": {
+    "message": "このサーバーはルールを保存しないため、Sirona Mail の起動中に受信トレイの新着メールに適用します。"
+  },
+  "rules.locked": {
+    "message": "ここに表示される以外の処理もあります。変更は Web で行ってください。"
+  },
+  "rules.main_closed": {
+    "message": "メイン ウィンドウが閉じられています。"
+  },
+  "rules.mark_read": {
+    "message": "開封済みにする"
+  },
+  "rules.need_then": {
+    "message": "操作を指定してください: 移動、開封済みにする、または削除。"
+  },
+  "rules.need_when": {
+    "message": "対象のメールを指定してください: 差出人、宛先、件名のいずれかを入力します。"
+  },
+  "rules.new": {
+    "message": "新しいルール"
+  },
+  "rules.off": {
+    "message": "オフ"
+  },
+  "rules.raise": {
+    "message": "上へ移動: 上のルールより先に確認されます"
+  },
+  "rules.read_failed": {
+    "message": "ルールを読み取れませんでした: {reason}"
+  },
+  "rules.reading": {
+    "message": "ルールを読み取っています…"
+  },
+  "rules.run": {
+    "message": "受信トレイで今すぐ実行"
+  },
+  "rules.sample": {
+    "message": "サンプル アカウントはルールを保存しません。先に自分のアカウントを追加してください。"
+  },
+  "rules.save": {
+    "message": "保存"
+  },
+  "rules.still_reading": {
+    "message": "このアカウントのルールを読み取り中です。しばらくしてからもう一度お試しください。"
+  },
+  "rules.summary.attachment": {
+    "message": "添付ファイルがある"
+  },
+  "rules.summary.delete": {
+    "message": "削除"
+  },
+  "rules.summary.every": {
+    "message": "すべてのメッセージ"
+  },
+  "rules.summary.flag": {
+    "message": "フラグを設定"
+  },
+  "rules.summary.forward": {
+    "message": "{to} に転送"
+  },
+  "rules.summary.from": {
+    "message": "差出人に “{text}” を含む"
+  },
+  "rules.summary.mark_read": {
+    "message": "開封済みにする"
+  },
+  "rules.summary.move_to": {
+    "message": "{folder} に移動"
+  },
+  "rules.summary.subject": {
+    "message": "件名に “{text}” を含む"
+  },
+  "rules.summary.to": {
+    "message": "宛先に “{text}” を含む"
+  },
+  "rules.title": {
+    "message": "{account} のルール"
+  },
+  "settings.ai.hint": {
+    "message": "オンにするまで無効です。AI サービスを選び、そのアカウントの API キーを貼り付けると、モデルが一覧表示されます。テキストはそのサービスにのみ送られます。このコンピューターの Ollama または LM Studio なら、何も外部に出ません。"
+  },
+  "settings.ai.key": {
+    "message": "API キー"
+  },
+  "settings.ai.key_saved": {
+    "message": "保存済み。入力すると置き換え、消去すると削除します"
+  },
+  "settings.ai.model": {
+    "message": "モデル"
+  },
+  "settings.ai.never": {
+    "message": "暗号化されたメール、サインイン コード、パスワード リセット、迷惑メール フォルダーのメールは送信しません。送信されるのはメールの最大 12,000 文字です。"
+  },
+  "settings.ai.not_allowed": {
+    "message": "暗号化なしの http:// は、このコンピューター上のサーバーにのみ使用できます。https:// を使用してください。"
+  },
+  "settings.ai.on": {
+    "message": "AI を使用する"
+  },
+  "settings.ai.review": {
+    "message": "作成画面の AI 作成で送信する内容を送信前に表示する"
+  },
+  "settings.ai.review_group": {
+    "message": "送信前"
+  },
+  "settings.ai.sent": {
+    "message": "過去 30 日間の送信内容"
+  },
+  "settings.ai.sent_hint": {
+    "message": "すべての要求を送信されたとおりにこのコンピューターに保存します。"
+  },
+  "settings.ai.server": {
+    "message": "アドレス"
+  },
+  "settings.ai.server_group": {
+    "message": "モデル サーバー"
+  },
+  "settings.apply": {
+    "message": "適用"
+  },
+  "settings.autostart": {
+    "message": "システム起動時に開始"
+  },
+  "settings.autostart.failed": {
+    "message": "システム起動時の開始を設定できませんでした: {reason}"
+  },
+  "settings.badge": {
+    "message": "アプリ アイコン"
+  },
+  "settings.badge.show": {
+    "message": "タスク バー アイコンに未読件数を表示"
+  },
+  "settings.blocked": {
+    "message": "受信拒否した差出人"
+  },
+  "settings.blocked.list": {
+    "message": "ブロック中"
+  },
+  "settings.cancel": {
+    "message": "キャンセル"
+  },
+  "settings.command_bar.ribbon": {
+    "message": "リボン"
+  },
+  "settings.command_bar.simplified": {
+    "message": "シンプル リボン"
+  },
+  "settings.command_bar.toolbar": {
+    "message": "ツールバー"
+  },
+  "settings.commands": {
+    "message": "コマンド"
+  },
+  "settings.density": {
+    "message": "表示間隔"
+  },
+  "settings.density.compact": {
+    "message": "コンパクト"
+  },
+  "settings.density.normal": {
+    "message": "標準"
+  },
+  "settings.density.roomy": {
+    "message": "ゆったり"
+  },
+  "settings.directory": {
+    "message": "社内ディレクトリ (LDAP)"
+  },
+  "settings.directory.address": {
+    "message": "サーバー"
+  },
+  "settings.directory.base": {
+    "message": "検索ベース"
+  },
+  "settings.directory.hint": {
+    "message": "アドレスの入力中に、ここで見つかった人が候補に表示されます。"
+  },
+  "settings.directory.password": {
+    "message": "パスワード"
+  },
+  "settings.directory.user": {
+    "message": "ユーザー"
+  },
+  "settings.empty": {
+    "message": "ごみ箱と迷惑メール"
+  },
+  "settings.empty.after": {
+    "message": "ごみ箱と迷惑メールのメールを削除するまでの期間"
+  },
+  "settings.empty.days": {
+    "message": "日"
+  },
+  "settings.empty.hint": {
+    "message": "アプリの実行中に、最初に確認した時点から数えます。"
+  },
+  "settings.first_day": {
+    "message": "週の最初の曜日"
+  },
+  "settings.first_day.monday": {
+    "message": "月曜日"
+  },
+  "settings.first_day.saturday": {
+    "message": "土曜日"
+  },
+  "settings.first_day.sunday": {
+    "message": "日曜日"
+  },
+  "settings.forget": {
+    "message": "消去"
+  },
+  "settings.language": {
+    "message": "言語"
+  },
+  "settings.language.system": {
+    "message": "システムに合わせる"
+  },
+  "settings.mark_read": {
+    "message": "開封済みにする"
+  },
+  "settings.mark_read.after": {
+    "message": "開封済みにするまでの時間"
+  },
+  "settings.mark_read.seconds": {
+    "message": "秒"
+  },
+  "settings.master": {
+    "message": "マスターパスワード"
+  },
+  "settings.master.change": {
+    "message": "変更…"
+  },
+  "settings.master.forget_here": {
+    "message": "このコンピューターで破棄"
+  },
+  "settings.master.forgotten": {
+    "message": "次回の起動時にマスター パスワードを求めます。"
+  },
+  "settings.master.locked": {
+    "message": "保存されたサインイン情報はロックされています。このコンピューターで使うにはマスター パスワードを入力してください。"
+  },
+  "settings.master.none": {
+    "message": "マスター パスワードがない場合、保存されたサインイン情報はこのコンピューターでのみ使えます。システムを再インストールした後は、各アカウントにもう一度サインインします。"
+  },
+  "settings.master.remove": {
+    "message": "削除…"
+  },
+  "settings.master.set": {
+    "message": "保存されたサインイン情報はマスター パスワードでロックされています。このプロファイルを復元した後、一度入力すると続行できます。"
+  },
+  "settings.master.set_button": {
+    "message": "マスターパスワードの設定…"
+  },
+  "settings.master.unlock": {
+    "message": "ロック解除…"
+  },
+  "settings.menu_bar": {
+    "message": "メニュー バーを表示"
+  },
+  "settings.ok": {
+    "message": "OK"
+  },
+  "settings.page.ai": {
+    "message": "AI アシスタント"
+  },
+  "settings.page.appearance": {
+    "message": "外観"
+  },
+  "settings.page.calendar": {
+    "message": "予定表"
+  },
+  "settings.page.mail": {
+    "message": "メール"
+  },
+  "settings.page.profile": {
+    "message": "プロファイル"
+  },
+  "settings.pictures": {
+    "message": "画像"
+  },
+  "settings.pictures.always": {
+    "message": "画像を常に表示"
+  },
+  "settings.pictures.hint": {
+    "message": "インターネット上の画像により、メールを開いたことが差出人に伝わることがあります。"
+  },
+  "settings.pictures.trusted": {
+    "message": "常に表示する差出人"
+  },
+  "settings.profile.back_up": {
+    "message": "プロファイルをバックアップ…"
+  },
+  "settings.profile.folder": {
+    "message": "プロファイルフォルダー"
+  },
+  "settings.profile.move_hint": {
+    "message": "新しいコンピューターに移行するには、そのコンピューターのプロファイル フォルダーにバックアップを復元してください。"
+  },
+  "settings.templates": {
+    "message": "テンプレート"
+  },
+  "settings.templates.remove": {
+    "message": "削除"
+  },
+  "settings.text_size": {
+    "message": "文字サイズ"
+  },
+  "settings.text_size.larger": {
+    "message": "大きい"
+  },
+  "settings.text_size.largest": {
+    "message": "最大"
+  },
+  "settings.text_size.normal": {
+    "message": "標準"
+  },
+  "settings.text_size.smaller": {
+    "message": "小さい"
+  },
+  "settings.theme": {
+    "message": "テーマ"
+  },
+  "settings.theme.dark": {
+    "message": "ダーク"
+  },
+  "settings.theme.light": {
+    "message": "ライト"
+  },
+  "settings.theme.system": {
+    "message": "システム"
+  },
+  "settings.title": {
+    "message": "設定"
+  },
+  "settings.tray.show": {
+    "message": "システム トレイにアイコンを表示"
+  },
+  "settings.undo_send": {
+    "message": "送信取り消し"
+  },
+  "settings.undo_send.off": {
+    "message": "オフ"
+  },
+  "settings.undo_send.seconds": {
+    "message": "{seconds} 秒"
+  },
+  "settings.updates": {
+    "message": "更新"
+  },
+  "settings.updates.check": {
+    "message": "新しいバージョンが公開されたら通知する"
+  },
+  "settings.work_hours": {
+    "message": "稼働時間"
+  },
+  "settings.zone": {
+    "message": "2 つ目のタイム ゾーン"
+  },
+  "settings.zone.find": {
+    "message": "都市を検索"
+  },
+  "settings.zone.none": {
+    "message": "なし"
+  },
+  "share.choose": {
+    "message": "引き継ぐアカウントを選択してください。"
+  },
+  "share.code_apart": {
+    "message": "コードは本文とは別の方法 (口頭など) で伝えてください。本文だけでは何も開けません。"
+  },
+  "share.copy": {
+    "message": "テキストをコピー"
+  },
+  "share.how": {
+    "message": "相手のデバイスで: [アカウント] › [別のデバイスから追加]、続けてこのコードを入力します。"
+  },
+  "share.make": {
+    "message": "コードを作成"
+  },
+  "share.making": {
+    "message": "作成中…"
+  },
+  "share.no_oauth": {
+    "message": "Google と Microsoft のサインイン情報は引き継がれません。相手のデバイスで改めてサインインします。"
+  },
+  "share.no_qr": {
+    "message": "QR コードには長すぎます。テキストまたはファイルで渡してください。"
+  },
+  "share.not_saved": {
+    "message": "保存できませんでした: {reason}"
+  },
+  "share.passwords": {
+    "message": "パスワードを含める"
+  },
+  "share.receive.about": {
+    "message": "別のデバイスから共有されたテキストを貼り付けるか、ファイルを開いてください。"
+  },
+  "share.receive.add": {
+    "message": "アカウントを追加"
+  },
+  "share.receive.added": {
+    "message": "{count, plural, =0 {これらのアカウントはすべて追加済みです。} other {# 個のアカウントを追加しました。}}"
+  },
+  "share.receive.code": {
+    "message": "コード"
+  },
+  "share.receive.not_added": {
+    "message": "{address} は追加されませんでした: {reason}"
+  },
+  "share.receive.open": {
+    "message": "ファイルを開く…"
+  },
+  "share.receive.opening": {
+    "message": "開いています…"
+  },
+  "share.receive.title": {
+    "message": "別のデバイスから追加"
+  },
+  "share.receive.unreadable": {
+    "message": "ファイルを読み取れませんでした: {reason}"
+  },
+  "share.save": {
+    "message": "ファイルに保存…"
+  },
+  "share.saved": {
+    "message": "{path} として保存しました。"
+  },
+  "share.title": {
+    "message": "アカウントの共有"
+  },
+  "shared.add": {
+    "message": "追加"
+  },
+  "shared.address": {
+    "message": "アドレス"
+  },
+  "shared.asking": {
+    "message": "サーバーに問い合わせています…"
+  },
+  "shared.bad_address": {
+    "message": "メール アドレスを 1 つ入力してください。"
+  },
+  "shared.exists": {
+    "message": "このアドレスはすでに開いています。"
+  },
+  "shared.intro.address": {
+    "message": "チームの共有メールボックスなど、{owner} が開けるメールボックスのアドレスを入力してください。{owner} としてサインインします。"
+  },
+  "shared.intro.listed": {
+    "message": "このアカウントに対してサーバー上で共有されたメールボックスです。1 つ選んでください:"
+  },
+  "shared.list_failed": {
+    "message": "共有メールボックスを一覧表示できませんでした: {reason}"
+  },
+  "shared.name": {
+    "message": "名前"
+  },
+  "shared.none": {
+    "message": "サーバーには、このアカウントと共有されたメールボックスはありません。"
+  },
+  "shared.note": {
+    "message": "ここから送信するメールはこのアドレスとして送られます。サーバーでこのアカウントに送信権限が必要です。"
+  },
+  "shared.pick_one": {
+    "message": "一覧からメールボックスを選んでください。"
+  },
+  "shared.title": {
+    "message": "共有メールボックスの追加"
+  },
+  "shared.unoffered": {
+    "message": "このアカウントは共有メールボックスを開けません。Gmail と POP3 にはありません。"
+  },
+  "snooze.button": {
+    "message": "再通知"
+  },
+  "snooze.done": {
+    "message": "{when} まで再通知を設定しました。"
+  },
+  "snooze.folder_failed": {
+    "message": "{folder} フォルダーを作成できませんでした。"
+  },
+  "snooze.later_today": {
+    "message": "今日のあとで"
+  },
+  "snooze.next_week": {
+    "message": "来週"
+  },
+  "snooze.pick": {
+    "message": "日時を指定…"
+  },
+  "snooze.pick.action": {
+    "message": "再通知"
+  },
+  "snooze.pick.title": {
+    "message": "再通知する日時"
+  },
+  "snooze.save_failed": {
+    "message": "再通知の設定を保存できませんでした: {reason}"
+  },
+  "snooze.this_weekend": {
+    "message": "今週末"
+  },
+  "snooze.tomorrow": {
+    "message": "明日"
+  },
+  "snooze.when": {
+    "message": "%-m月%-d日(%a) %H:%M"
+  },
+  "tasks.cancel": {
+    "message": "キャンセル"
+  },
+  "tasks.change_failed": {
+    "message": "タスクを変更できませんでした: {reason}"
+  },
+  "tasks.completed": {
+    "message": "完了 ({count})"
+  },
+  "tasks.delete": {
+    "message": "削除"
+  },
+  "tasks.dialog.edit": {
+    "message": "タスクの編集"
+  },
+  "tasks.due": {
+    "message": "期限 {due}"
+  },
+  "tasks.edit": {
+    "message": "編集"
+  },
+  "tasks.empty": {
+    "message": "このリストにはタスクがありません。"
+  },
+  "tasks.field.due": {
+    "message": "期限"
+  },
+  "tasks.field.notes": {
+    "message": "メモ"
+  },
+  "tasks.field.title": {
+    "message": "タイトル"
+  },
+  "tasks.loading": {
+    "message": "読み込み中…"
+  },
+  "tasks.no_due": {
+    "message": "期限なし"
+  },
+  "tasks.no_lists": {
+    "message": "このアカウントにはタスク リストがありません。"
+  },
+  "tasks.no_results": {
+    "message": "一致するタスクはありません。"
+  },
+  "tasks.save": {
+    "message": "保存"
+  },
+  "tasks.title": {
+    "message": "タスク"
+  },
+  "templates.no_subject": {
+    "message": "(件名なし)"
+  },
+  "time.at": {
+    "message": "時刻"
+  },
+  "time.cancel": {
+    "message": "キャンセル"
+  },
+  "time.in_past": {
+    "message": "現在より後の日時を指定してください。"
+  },
+  "toolbar.archive": {
+    "message": "アーカイブ"
+  },
+  "toolbar.back": {
+    "message": "戻る"
+  },
+  "toolbar.delete": {
+    "message": "削除"
+  },
+  "toolbar.export_contacts": {
+    "message": "エクスポート…"
+  },
+  "toolbar.export_contacts.tip": {
+    "message": "全員を .vcf ファイルに保存"
+  },
+  "toolbar.flag": {
+    "message": "フラグ"
+  },
+  "toolbar.forward": {
+    "message": "進む"
+  },
+  "toolbar.forward_mail": {
+    "message": "転送"
+  },
+  "toolbar.icon_size": {
+    "message": "アイコンのサイズ"
+  },
+  "toolbar.icon_size.default": {
+    "message": "デフォルト"
+  },
+  "toolbar.icon_size.huge": {
+    "message": "特大 (48×48)"
+  },
+  "toolbar.icon_size.large": {
+    "message": "大 (32×32)"
+  },
+  "toolbar.icon_size.medium": {
+    "message": "中 (22×22)"
+  },
+  "toolbar.icon_size.small": {
+    "message": "小 (16×16)"
+  },
+  "toolbar.import_contacts": {
+    "message": "インポート…"
+  },
+  "toolbar.import_contacts.tip": {
+    "message": ".vcf ファイルの人を追加"
+  },
+  "toolbar.label": {
+    "message": "ラベル"
+  },
+  "toolbar.label.remove": {
+    "message": "“{name}” を削除"
+  },
+  "toolbar.light_mail": {
+    "message": "明るい表示"
+  },
+  "toolbar.light_mail.off": {
+    "message": "メールをダーク モードで表示"
+  },
+  "toolbar.light_mail.on": {
+    "message": "メールをライト モードで表示"
+  },
+  "toolbar.move": {
+    "message": "移動"
+  },
+  "toolbar.new_contact": {
+    "message": "新しい連絡先"
+  },
+  "toolbar.new_event": {
+    "message": "新しい予定"
+  },
+  "toolbar.new_group": {
+    "message": "新しいグループ"
+  },
+  "toolbar.new_mail": {
+    "message": "新しいメール"
+  },
+  "toolbar.new_note": {
+    "message": "新しいメモ"
+  },
+  "toolbar.new_task": {
+    "message": "新しいタスク"
+  },
+  "toolbar.not_junk": {
+    "message": "迷惑メールではない"
+  },
+  "toolbar.read_unread": {
+    "message": "開封/未読"
+  },
+  "toolbar.reply": {
+    "message": "返信"
+  },
+  "toolbar.reply_all": {
+    "message": "全員に返信"
+  },
+  "toolbar.report_junk": {
+    "message": "報告"
+  },
+  "toolbar.side_pane": {
+    "message": "サイド ウィンドウの表示/非表示"
+  },
+  "toolbar.style.icons": {
+    "message": "アイコンのみ"
+  },
+  "toolbar.style.icons_text": {
+    "message": "アイコンとテキスト"
+  },
+  "toolbar.style.text": {
+    "message": "テキストのみ"
+  },
+  "toolbar.style.text_under": {
+    "message": "アイコンの下にテキスト"
+  },
+  "toolbar.tasks": {
+    "message": "タスク"
+  },
+  "toolbar.text_position": {
+    "message": "テキストの位置"
+  },
+  "toolbar.today": {
+    "message": "今日"
+  },
+  "tray.new_mail": {
+    "message": "新しいメール"
+  },
+  "tray.no_unread": {
+    "message": "未読メールはありません"
+  },
+  "tray.open": {
+    "message": "Sirona Mail を開く"
+  },
+  "tray.quit": {
+    "message": "終了"
+  },
+  "tray.unread": {
+    "message": "未読 {count} 件"
+  },
+  "unsubscribe.button": {
+    "message": "登録解除"
+  },
+  "unsubscribe.done": {
+    "message": "登録を解除しました。反映に数日かかることがあります。"
+  },
+  "unsubscribe.failed": {
+    "message": "登録を解除できませんでした: {reason}"
+  },
+  "unsubscribe.list": {
+    "message": "このメールはメーリング リストから届いています。"
+  },
+  "unsubscribe.text": {
+    "message": "メーリング リストにすぐ通知します。ページは開きません。"
+  },
+  "unsubscribe.title": {
+    "message": "{sender} の登録を解除しますか?"
+  },
+  "viewer.status.attachments": {
+    "message": "{count, plural, other {添付ファイル # 件}}"
+  },
+  "viewer.status.fitted": {
+    "message": "幅に合わせて縮小 ({percent}%)"
+  },
+  "viewer.status.html": {
+    "message": "HTML"
+  },
+  "viewer.status.pictures_blocked": {
+    "message": "外部画像をブロックしました"
+  },
+  "viewer.status.pictures_shown": {
+    "message": "外部画像を表示中"
+  },
+  "viewer.status.plain": {
+    "message": "テキスト形式"
+  },
+  "viewer.zoom.in": {
+    "message": "拡大"
+  },
+  "viewer.zoom.out": {
+    "message": "縮小"
+  },
+  "viewer.zoom.reset": {
+    "message": "100% に戻す"
+  },
+  "common.close": {
+    "message": "閉じる"
+  },
+  "common.more": {
+    "message": "その他の操作"
+  },
+  "calendar.month.previous": {
+    "message": "前の月"
+  },
+  "calendar.month.next": {
+    "message": "次の月"
+  },
+  "settings.ai.key_paste": {
+    "message": "サービスの Web サイトで取得したキーを貼り付け"
+  },
+  "settings.ai.model_choose": {
+    "message": "モデルを選択"
+  },
+  "settings.ai.model_find": {
+    "message": "モデルを検索"
+  },
+  "settings.ai.model_hint": {
+    "message": "モデル名"
+  },
+  "settings.ai.other": {
+    "message": "その他のサーバー…"
+  },
+  "settings.ai.service": {
+    "message": "サービス"
+  },
+  "settings.ai.models_failed": {
+    "message": "サービスからモデル一覧を取得できませんでした: {reason}"
+  },
+  "ai.translate.asking": {
+    "message": "{to}に翻訳しています…"
+  },
+  "ai.translate.done": {
+    "message": "翻訳しました: {from} → {to}"
+  },
+  "ai.translate.into": {
+    "message": "{to}への翻訳"
+  },
+  "ai.translate.language": {
+    "message": "翻訳先の言語"
+  },
+  "ai.translate.original": {
+    "message": "原文を表示"
+  },
+  "ai.translate.check": {
+    "message": "{model} による翻訳です。誤りが含まれることがあるため、重要な点は確認してください。"
+  },
+  "ai.translate.nothing": {
+    "message": "このメールには翻訳するテキストがありません。"
+  },
+  "mail.group.this_week": {
+    "message": "今週"
+  },
+  "mail.group.this_month": {
+    "message": "今月"
+  },
+  "mail.group.last_month": {
+    "message": "先月"
+  },
+  "settings.ai.sent_open": {
+    "message": "{count, plural, =0 {送信なし} other {# 件の要求を表示…}}"
+  },
+  "attachments.download": {
+    "message": "ダウンロード"
+  },
+  "attachments.print": {
+    "message": "印刷"
+  },
+  "ribbon.reading_pane.right": {
+    "message": "右側に表示"
+  },
+  "ribbon.reading_pane.bottom": {
+    "message": "下側に表示"
+  },
+  "ribbon.reading_pane.off": {
+    "message": "全画面表示"
+  },
+  "ribbon.reading_pane.popout": {
+    "message": "別ウィンドウのみ"
+  },
+  "ribbon.density.roomy": {
+    "message": "ゆったり"
+  },
+  "ribbon.density.cozy": {
+    "message": "標準"
+  },
+  "ribbon.density.compact": {
+    "message": "コンパクト"
+  },
+  "ribbon.view_settings": {
+    "message": "表示設定"
+  },
+  "ribbon.conversations": {
+    "message": "会話"
+  },
+  "ribbon.message_preview": {
+    "message": "メッセージのプレビュー"
+  },
+  "ribbon.ribbon": {
+    "message": "リボン"
+  },
+  "ribbon.folder_pane": {
+    "message": "フォルダー ウィンドウ"
+  },
+  "ribbon.reading_pane": {
+    "message": "閲覧ウィンドウ"
+  },
+  "ribbon.density": {
+    "message": "表示間隔"
+  },
+  "ribbon.settings": {
+    "message": "設定"
+  },
+  "ribbon.messages": {
+    "message": "メッセージ"
+  },
+  "ribbon.layout": {
+    "message": "レイアウト"
+  },
+  "mail.column.from": {
+    "message": "差出人"
+  },
+  "mail.column.subject": {
+    "message": "件名"
+  },
+  "mail.column.received": {
+    "message": "受信日時"
+  },
+  "reading.close": {
+    "message": "閉じる"
+  },
+  "reading.previous": {
+    "message": "前のメール"
+  },
+  "reading.next": {
+    "message": "次のメール"
+  },
+  "toolbar.block": {
+    "message": "ブロック"
+  },
+  "toolbar.meeting": {
+    "message": "会議"
+  },
+  "toolbar.meeting.tip": {
+    "message": "会議で返信: このメールの全員を招待します"
+  },
+  "toolbar.categorize": {
+    "message": "分類"
+  },
+  "toolbar.print": {
+    "message": "印刷"
+  },
+  "ribbon.print": {
+    "message": "印刷"
+  },
+  "calendar.span.days": {
+    "message": "{count} 日間"
+  },
+  "calendar.span.day_count": {
+    "message": "{count, plural, other {# 日}}"
+  },
+  "ribbon.time_scale": {
+    "message": "タイム スケール"
+  },
+  "ribbon.time_scale.minutes": {
+    "message": "{minutes} 分"
+  },
+  "ribbon.calendar_settings": {
+    "message": "予定表の設定"
+  },
+  "settings.time_scale": {
+    "message": "タイム スケール"
+  },
+  "settings.week_numbers": {
+    "message": "週番号を表示"
+  },
+  "contacts.favourites": {
+    "message": "お気に入り"
+  },
+  "toolbar.email_contact": {
+    "message": "メール"
+  },
+  "toolbar.share_vcard": {
+    "message": "vCard として共有"
+  },
+  "toolbar.favourite": {
+    "message": "お気に入り"
+  },
+  "ribbon.name_order": {
+    "message": "名前の表示順"
+  },
+  "ribbon.name_order.first": {
+    "message": "名を先に表示"
+  },
+  "ribbon.name_order.last": {
+    "message": "姓を先に表示"
+  }
+}

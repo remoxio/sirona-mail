@@ -1,0 +1,3644 @@
+{
+  "about.close": {
+    "message": "ปิด"
+  },
+  "about.libraries": {
+    "message": "ไลบรารี"
+  },
+  "about.licence.lead": {
+    "message": "ซอฟต์แวร์เสรีภายใต้"
+  },
+  "about.made_with": {
+    "message": "สร้างด้วย"
+  },
+  "about.part.async_imap": {
+    "message": "สื่อสารกับเซิร์ฟเวอร์ IMAP"
+  },
+  "about.part.blitz": {
+    "message": "แสดงเมล HTML"
+  },
+  "about.part.calcard": {
+    "message": "อ่านและเขียนปฏิทินและนามบัตรผู้ติดต่อ"
+  },
+  "about.part.chrono": {
+    "message": "วันที่และโซนเวลา"
+  },
+  "about.part.gpui": {
+    "message": "วาดหน้าต่าง"
+  },
+  "about.part.gpui_kit": {
+    "message": "ปุ่ม รายการ เมนู และกล่องโต้ตอบ"
+  },
+  "about.part.hickory": {
+    "message": "ค้นหาเซิร์ฟเวอร์เมลของที่อยู่"
+  },
+  "about.part.keyring": {
+    "message": "เก็บรหัสผ่านในพวงกุญแจของระบบ"
+  },
+  "about.part.lettre": {
+    "message": "ส่งเมลผ่าน SMTP"
+  },
+  "about.part.lucide": {
+    "message": "ไอคอน"
+  },
+  "about.part.mail_parser": {
+    "message": "อ่านและเขียนข้อความ"
+  },
+  "about.part.reqwest": {
+    "message": "สื่อสารกับ Microsoft Graph, Gmail และปฏิทินบนเว็บ"
+  },
+  "about.part.roxmltree": {
+    "message": "อ่านการตอบกลับของ CalDAV และ CardDAV"
+  },
+  "about.part.rusqlite": {
+    "message": "เก็บเมลไว้อ่านแบบออฟไลน์"
+  },
+  "about.part.rustcrypto": {
+    "message": "ล็อกโปรไฟล์ด้วยรหัสผ่านหลัก"
+  },
+  "about.part.rustls": {
+    "message": "เข้ารหัสทุกการเชื่อมต่อ"
+  },
+  "about.part.serde": {
+    "message": "อ่านและเขียนการตั้งค่า"
+  },
+  "about.part.simple_icons": {
+    "message": "โลโก้ Apple ในรายการบัญชี"
+  },
+  "about.part.spellbook": {
+    "message": "ตรวจการสะกดด้วยพจนานุกรม Hunspell"
+  },
+  "about.part.tokio": {
+    "message": "ทำงานด้านเครือข่าย"
+  },
+  "about.part.vello": {
+    "message": "วาดเมล HTML และจัดวางข้อความ"
+  },
+  "about.part.zbus": {
+    "message": "สื่อสารกับเดสก์ท็อป Linux"
+  },
+  "about.shipped": {
+    "message": "มาพร้อมกับแอป"
+  },
+  "about.tagline": {
+    "message": "เมล ปฏิทิน และผู้ติดต่อของบัญชีคุณ บนเดสก์ท็อปของคุณ"
+  },
+  "about.title": {
+    "message": "เกี่ยวกับ {name}"
+  },
+  "about.trademarks": {
+    "message": "Google และ Gmail เป็นเครื่องหมายการค้าของ Google LLC Microsoft และ Outlook เป็นเครื่องหมายการค้าของกลุ่มบริษัท Microsoft Apple และ iCloud เป็นเครื่องหมายการค้าของ Apple Inc. ซึ่งจดทะเบียนในสหรัฐอเมริกาและประเทศอื่น ๆ Yahoo, AOL และ Fastmail เป็นเครื่องหมายการค้าของเจ้าของแต่ละราย ชื่อและโลโก้ใช้เพื่อแสดงว่าบัญชีอยู่บนบริการใดเท่านั้น Sirona Mail ไม่มีส่วนเกี่ยวข้องหรือได้รับการรับรองจากบริษัทเหล่านั้น"
+  },
+  "about.trademarks.title": {
+    "message": "เครื่องหมายการค้า"
+  },
+  "about.version": {
+    "message": "เวอร์ชัน {version}"
+  },
+  "account.add.title": {
+    "message": "เพิ่มบัญชีใหม่"
+  },
+  "account.button.back": {
+    "message": "ย้อนกลับ"
+  },
+  "account.button.cancel": {
+    "message": "ยกเลิก"
+  },
+  "account.button.finish": {
+    "message": "เสร็จสิ้น"
+  },
+  "account.button.next": {
+    "message": "ถัดไป"
+  },
+  "account.button.save": {
+    "message": "บันทึก"
+  },
+  "account.check.checking": {
+    "message": "กำลังตรวจสอบเซิร์ฟเวอร์…"
+  },
+  "account.check.failed": {
+    "message": "{reason} โปรดแก้ไข หรือกดบันทึกอีกครั้งเพื่อคงไว้ตามเดิม"
+  },
+  "account.edit.title": {
+    "message": "แก้ไขบัญชี"
+  },
+  "account.field.address": {
+    "message": "ที่อยู่อีเมล"
+  },
+  "account.field.aliases": {
+    "message": "ที่อยู่อื่น"
+  },
+  "account.field.aliases.placeholder": {
+    "message": "ที่อยู่เพิ่มเติมสำหรับใช้ส่ง (ถ้ามี)"
+  },
+  "account.field.apple": {
+    "message": "บัญชี Apple"
+  },
+  "account.field.apple.placeholder": {
+    "message": "ที่อยู่อีเมลที่คุณใช้ลงชื่อเข้าใช้ Apple"
+  },
+  "account.field.caldav.placeholder": {
+    "message": "เซิร์ฟเวอร์ CalDAV: https://…"
+  },
+  "account.field.carddav.placeholder": {
+    "message": "เซิร์ฟเวอร์ CardDAV: https://…"
+  },
+  "account.field.client_id": {
+    "message": "ID ไคลเอ็นต์"
+  },
+  "account.field.client_secret": {
+    "message": "ข้อมูลลับไคลเอ็นต์"
+  },
+  "account.field.colour": {
+    "message": "สี"
+  },
+  "account.field.ews": {
+    "message": "เซิร์ฟเวอร์ Exchange"
+  },
+  "account.field.icon": {
+    "message": "ไอคอน"
+  },
+  "account.field.imap": {
+    "message": "เซิร์ฟเวอร์ IMAP"
+  },
+  "account.field.incoming": {
+    "message": "รับเมลผ่าน"
+  },
+  "account.field.jmap": {
+    "message": "เซิร์ฟเวอร์ JMAP"
+  },
+  "account.field.name": {
+    "message": "ชื่อบัญชี"
+  },
+  "account.field.name.placeholder": {
+    "message": "โดเมนของที่อยู่"
+  },
+  "account.field.password": {
+    "message": "รหัสผ่าน"
+  },
+  "account.field.password.new": {
+    "message": "รหัสผ่านใหม่"
+  },
+  "account.field.password.unchanged": {
+    "message": "ไม่เปลี่ยน"
+  },
+  "account.field.pop3": {
+    "message": "เซิร์ฟเวอร์ POP3"
+  },
+  "account.field.sender": {
+    "message": "ชื่อของคุณ"
+  },
+  "account.field.sender.placeholder": {
+    "message": "ชื่อของคุณ"
+  },
+  "account.field.signature": {
+    "message": "ลายเซ็น"
+  },
+  "account.field.smtp": {
+    "message": "เซิร์ฟเวอร์ SMTP"
+  },
+  "account.field.username": {
+    "message": "ชื่อผู้ใช้"
+  },
+  "account.field.username.placeholder": {
+    "message": "ที่อยู่อีเมล"
+  },
+  "account.finish.note": {
+    "message": "เสร็จสิ้นจะเปิดบัญชี โฟลเดอร์และเมลใหม่สุดจะมาก่อน ตามด้วยปฏิทินและผู้ติดต่อ"
+  },
+  "account.finish.note.google": {
+    "message": "เสร็จสิ้นจะเปิดเบราว์เซอร์เพื่อลงชื่อเข้าใช้ Google แล้วจึงเปิดบัญชี โฟลเดอร์และเมลใหม่สุดจะมาก่อน ตามด้วยปฏิทินและผู้ติดต่อ"
+  },
+  "account.finish.note.microsoft": {
+    "message": "เสร็จสิ้นจะเปิดเบราว์เซอร์เพื่อลงชื่อเข้าใช้ Microsoft แล้วจึงเปิดบัญชี โฟลเดอร์และเมลใหม่สุดจะมาก่อน ตามด้วยปฏิทินและผู้ติดต่อ"
+  },
+  "account.hint.apple": {
+    "message": "สำหรับปฏิทินและผู้ติดต่อ เมื่อต่างจากที่อยู่ iCloud Mail"
+  },
+  "account.hint.ews": {
+    "message": "ที่อยู่ของเซิร์ฟเวอร์ เช่น mail.example.com; ระบบจะเติม /EWS/Exchange.asmx ให้ Exchange และ grommunio ให้บริการปฏิทินและผู้ติดต่อด้วย"
+  },
+  "account.hint.ews_username": {
+    "message": "มักเป็น DOMAIN\\name หรือที่อยู่แบบเต็ม หากเว้นว่างจะใช้ที่อยู่อีเมล"
+  },
+  "account.hint.google": {
+    "message": "ของแอป Google ของคุณ ตามที่ README › Google sign-in อธิบายไว้ คุณจะลงชื่อเข้าใช้ในเบราว์เซอร์"
+  },
+  "account.hint.jmap": {
+    "message": "ที่อยู่ของเซิร์ฟเวอร์ เช่น api.fastmail.com; ระบบจะค้นหาเซสชันที่นั่น"
+  },
+  "account.hint.microsoft": {
+    "message": "ของแอป Microsoft Entra ของคุณ คุณจะลงชื่อเข้าใช้ในเบราว์เซอร์"
+  },
+  "account.hint.pop3": {
+    "message": "เฉพาะกล่องขาเข้า เมลยังคงอยู่บนเซิร์ฟเวอร์ สถานะการอ่านเก็บไว้ในคอมพิวเตอร์เครื่องนี้"
+  },
+  "account.hint.token": {
+    "message": "เว้นว่างเมื่อรหัสผ่านเป็นโทเค็น API"
+  },
+  "account.icon.address_first": {
+    "message": "ป้อนที่อยู่ก่อน ไอคอนจะมาจากเว็บไซต์ของโดเมน"
+  },
+  "account.icon.looking": {
+    "message": "กำลังค้นหาไอคอนของ {domain}…"
+  },
+  "account.icon.none": {
+    "message": "{domain} ไม่มีไอคอนที่แอปนี้ใช้ได้"
+  },
+  "account.icon.not_picture": {
+    "message": "ไฟล์นั้นไม่ใช่รูปภาพที่แอปนี้อ่านได้"
+  },
+  "account.icon.photo": {
+    "message": "รูปของบัญชี"
+  },
+  "account.icon.photo.looking": {
+    "message": "กำลังดึงรูปของบัญชี…"
+  },
+  "account.icon.photo.none": {
+    "message": "ไม่ได้รับรูปกลับมา บัญชี Google ที่ลงชื่อเข้าใช้ก่อนเวอร์ชันนี้ต้องลงชื่อเข้าใช้อีกครั้งเพื่ออนุญาต"
+  },
+  "account.icon.photo.tooltip": {
+    "message": "รูปถ่ายของบัญชีที่คุณใช้ลงชื่อเข้าใช้"
+  },
+  "account.icon.picture": {
+    "message": "รูปภาพ…"
+  },
+  "account.icon.site": {
+    "message": "ไอคอนเว็บไซต์"
+  },
+  "account.icon.site.tooltip": {
+    "message": "ไอคอนของเว็บไซต์ที่โดเมนของที่อยู่"
+  },
+  "account.icon.use": {
+    "message": "ใช้"
+  },
+  "account.lookup.exchange": {
+    "message": "{domain} ใช้ Exchange ({source}): กรอกที่อยู่และชื่อสำหรับลงชื่อเข้าใช้ให้แล้ว"
+  },
+  "account.lookup.found": {
+    "message": "พบใน {source} ตรวจสอบแล้วกดถัดไป"
+  },
+  "account.lookup.google": {
+    "message": "เมลของ {domain} อยู่ที่ Google ({source}) จึงลงชื่อเข้าใช้ด้วย Google"
+  },
+  "account.lookup.looking": {
+    "message": "กำลังค้นหาเซิร์ฟเวอร์ของ {domain}…"
+  },
+  "account.lookup.microsoft": {
+    "message": "เมลของ {domain} อยู่ที่ Microsoft ({source}) จึงลงชื่อเข้าใช้ด้วย Microsoft"
+  },
+  "account.lookup.none": {
+    "message": "ไม่พบการตั้งค่าสำหรับ {domain} โปรดป้อนเซิร์ฟเวอร์"
+  },
+  "account.manager.about": {
+    "message": "เปิดหรือปิดโมดูลของแต่ละบัญชี แถบแท็บจะแสดงบัญชีตามลำดับนี้"
+  },
+  "account.manager.add": {
+    "message": "เพิ่มบัญชี…"
+  },
+  "account.manager.add_shared": {
+    "message": "เพิ่มกล่องจดหมายที่ใช้ร่วมกัน…"
+  },
+  "account.manager.auto_reply": {
+    "message": "การตอบกลับอัตโนมัติ…"
+  },
+  "account.manager.close": {
+    "message": "ปิด"
+  },
+  "account.manager.column.account": {
+    "message": "บัญชี"
+  },
+  "account.manager.column.status": {
+    "message": "สถานะ"
+  },
+  "account.manager.edit": {
+    "message": "แก้ไข…"
+  },
+  "account.manager.move_down": {
+    "message": "ย้ายลง"
+  },
+  "account.manager.move_up": {
+    "message": "ย้ายขึ้น"
+  },
+  "account.manager.receive": {
+    "message": "จากอุปกรณ์อื่น…"
+  },
+  "account.manager.remove": {
+    "message": "เอาออก…"
+  },
+  "account.manager.rules": {
+    "message": "กฎ…"
+  },
+  "account.manager.samples": {
+    "message": "จะแสดงบัญชีตัวอย่างจนกว่าคุณจะเพิ่มบัญชีของคุณเอง"
+  },
+  "account.manager.share": {
+    "message": "แชร์…"
+  },
+  "account.manager.title": {
+    "message": "บัญชี"
+  },
+  "account.password.aol": {
+    "message": "รหัสผ่านสำหรับแอป: Account security › Generate app password ของ AOL"
+  },
+  "account.password.fastmail": {
+    "message": "รหัสผ่านสำหรับแอป: Settings › Privacy & Security › App passwords ของ Fastmail"
+  },
+  "account.password.icloud": {
+    "message": "รหัสผ่านเฉพาะแอป: account.apple.com › Sign-In and Security"
+  },
+  "account.password.yahoo": {
+    "message": "รหัสผ่านสำหรับแอป: Account security › Generate app password ของ Yahoo"
+  },
+  "account.problem.address": {
+    "message": "ป้อนที่อยู่อีเมลของบัญชี"
+  },
+  "account.problem.aliases": {
+    "message": "ที่อยู่อื่น: {reason}"
+  },
+  "account.problem.caldav": {
+    "message": "ป้อนที่อยู่เซิร์ฟเวอร์ปฏิทิน หรือปิดปฏิทินไว้"
+  },
+  "account.problem.carddav": {
+    "message": "ป้อนที่อยู่เซิร์ฟเวอร์ผู้ติดต่อ หรือปิดผู้ติดต่อไว้"
+  },
+  "account.problem.ews_server": {
+    "message": "ป้อนที่อยู่เซิร์ฟเวอร์ Exchange"
+  },
+  "account.problem.google_app": {
+    "message": "การลงชื่อเข้าใช้ Google ต้องมี ID ไคลเอ็นต์และข้อมูลลับของแอปคุณ (README › Google sign-in)"
+  },
+  "account.problem.imap_server": {
+    "message": "ป้อนเซิร์ฟเวอร์ IMAP"
+  },
+  "account.problem.jmap_server": {
+    "message": "ป้อนที่อยู่เซสชัน JMAP"
+  },
+  "account.problem.locked": {
+    "message": "การลงชื่อเข้าใช้ที่บันทึกไว้ถูกล็อก โปรดปลดล็อกในการตั้งค่า › โปรไฟล์ก่อน"
+  },
+  "account.problem.microsoft_app": {
+    "message": "การลงชื่อเข้าใช้ Microsoft ต้องมี ID ไคลเอ็นต์ของแอปคุณ"
+  },
+  "account.problem.no_service": {
+    "message": "เปิดอย่างน้อยหนึ่งรายการ"
+  },
+  "account.problem.password": {
+    "message": "ป้อนรหัสผ่าน"
+  },
+  "account.problem.password_not_saved": {
+    "message": "บันทึกรหัสผ่านในโปรไฟล์ไม่ได้"
+  },
+  "account.problem.pop3_server": {
+    "message": "ป้อนเซิร์ฟเวอร์ POP3"
+  },
+  "account.problem.port": {
+    "message": "{text} ไม่ใช่หมายเลขพอร์ต"
+  },
+  "account.problem.sending_remove": {
+    "message": "กำลังส่งข้อความอยู่ โปรดเอาบัญชีออกหลังจากส่งเสร็จ"
+  },
+  "account.problem.sending_save": {
+    "message": "กำลังส่งข้อความอยู่ โปรดบันทึกอีกครั้งหลังจากส่งเสร็จ"
+  },
+  "account.problem.window_closed": {
+    "message": "หน้าต่างหลักถูกปิดแล้ว"
+  },
+  "account.provider.fastmail.about": {
+    "message": "เมล ปฏิทิน และผู้ติดต่อของ Fastmail"
+  },
+  "account.provider.google.about": {
+    "message": "Gmail หรือ Google Workspace"
+  },
+  "account.provider.icloud.about": {
+    "message": "iCloud Mail ปฏิทิน และผู้ติดต่อ"
+  },
+  "account.provider.microsoft.about": {
+    "message": "Outlook.com, Microsoft 365 (ที่ทำงานหรือโรงเรียน)"
+  },
+  "account.provider.other": {
+    "message": "บัญชีอีเมลอื่น"
+  },
+  "account.provider.other.about": {
+    "message": "ผู้ให้บริการใดก็ได้ ระบบจะค้นหาเซิร์ฟเวอร์ให้"
+  },
+  "account.provider.yahoo.about": {
+    "message": "เมลและปฏิทินของ Yahoo"
+  },
+  "account.remove.confirm": {
+    "message": "เอาออก"
+  },
+  "account.remove.text": {
+    "message": "{address} จะถูกเอาออกจาก Sirona Mail พร้อมการลงชื่อเข้าใช้ที่บันทึกไว้ และเมล ปฏิทิน และผู้ติดต่อที่เก็บในคอมพิวเตอร์เครื่องนี้ ข้อมูลยังคงอยู่บนเซิร์ฟเวอร์"
+  },
+  "account.remove.title": {
+    "message": "เอา {name} ออกใช่ไหม"
+  },
+  "account.service.calendar.about": {
+    "message": "กิจกรรมจากปฏิทินของบัญชี ในโมดูลปฏิทิน"
+  },
+  "account.service.contacts.about": {
+    "message": "สมุดที่อยู่ของบัญชี ในโมดูลผู้ติดต่อ"
+  },
+  "account.service.mail.about": {
+    "message": "โฟลเดอร์และข้อความของบัญชี ในโมดูลเมล"
+  },
+  "account.service.no_server": {
+    "message": "ยังไม่ได้ตั้งค่าเซิร์ฟเวอร์ เพิ่มได้ด้วย แก้ไข…"
+  },
+  "account.service.not_offered": {
+    "message": "ผู้ให้บริการนี้ไม่เปิดให้แอปอื่นใช้"
+  },
+  "account.service.notes.about": {
+    "message": "บันทึกย่อ ในโมดูลบันทึกย่อ (Exchange และ grommunio)"
+  },
+  "account.service.tasks.about": {
+    "message": "รายการงาน ในโมดูลงาน"
+  },
+  "account.service.unoffered": {
+    "message": "เซิร์ฟเวอร์ไม่ให้บริการนี้แก่บัญชี จึงถูกปิดไว้ แก้ไขและบันทึกบัญชีเพื่อถามอีกครั้ง"
+  },
+  "account.status.connected": {
+    "message": "เชื่อมต่อแล้ว"
+  },
+  "account.status.connecting": {
+    "message": "กำลังเชื่อมต่อ…"
+  },
+  "account.status.failed": {
+    "message": "ล้มเหลว"
+  },
+  "account.status.not_opened": {
+    "message": "ยังไม่ได้เปิด"
+  },
+  "account.status.off": {
+    "message": "ปิด"
+  },
+  "account.status.sign_in": {
+    "message": "ต้องลงชื่อเข้าใช้"
+  },
+  "account.status.signing_in": {
+    "message": "กำลังลงชื่อเข้าใช้…"
+  },
+  "account.step.connect.about": {
+    "message": "ลงชื่อเข้าใช้และระบุว่าเมลอยู่ที่ใด"
+  },
+  "account.step.connect.title": {
+    "message": "เชื่อมต่อ"
+  },
+  "account.step.finish.about": {
+    "message": "ตั้งชื่อบัญชีและเลือกลักษณะการแสดง"
+  },
+  "account.step.finish.title": {
+    "message": "เสร็จสิ้น"
+  },
+  "account.step.provider.about": {
+    "message": "เลือกผู้ให้บริการอีเมลเพื่อดำเนินการต่อ"
+  },
+  "account.step.provider.title": {
+    "message": "ผู้ให้บริการ"
+  },
+  "account.step.services.about": {
+    "message": "เลือกสิ่งที่จะใช้จากบัญชี"
+  },
+  "account.step.services.title": {
+    "message": "บริการ"
+  },
+  "ai.asking": {
+    "message": "กำลังถาม {model}…"
+  },
+  "ai.copy": {
+    "message": "คัดลอก"
+  },
+  "ai.failed": {
+    "message": "เซิร์ฟเวอร์โมเดลตอบว่า: {reason}"
+  },
+  "ai.held.encrypted": {
+    "message": "เมลที่เข้ารหัสจะไม่ถูกส่งไปยังโมเดล"
+  },
+  "ai.held.junk": {
+    "message": "เมลในอีเมลขยะจะไม่ถูกส่งไปยังโมเดล"
+  },
+  "ai.held.secret": {
+    "message": "รหัสลงชื่อเข้าใช้และการรีเซ็ตรหัสผ่านจะไม่ถูกส่งไปยังโมเดล"
+  },
+  "ai.not_allowed": {
+    "message": "อนุญาต http:// แบบธรรมดาเฉพาะเซิร์ฟเวอร์ในคอมพิวเตอร์เครื่องนี้"
+  },
+  "ai.review.more": {
+    "message": "{count, plural, other {อีก # อักขระ ดูได้ในการตั้งค่า › AI หลังส่ง}}"
+  },
+  "ai.review.send": {
+    "message": "ส่ง"
+  },
+  "ai.review.server": {
+    "message": "เซิร์ฟเวอร์: {server}"
+  },
+  "ai.review.stop": {
+    "message": "ไม่ต้องถามอีก"
+  },
+  "ai.review.title": {
+    "message": "ส่งสิ่งนี้ไปยัง {model} ใช่ไหม"
+  },
+  "ai.summary": {
+    "message": "สรุป"
+  },
+  "app.no_tabs": {
+    "message": "ไม่มีบัญชีใดเปิดโมดูลไว้ เปิดได้ในบัญชี จากเมนูรูปเฟือง"
+  },
+  "app.password.placeholder": {
+    "message": "รหัสผ่าน"
+  },
+  "app.quit": {
+    "message": "ออก"
+  },
+  "app.samples.banner": {
+    "message": "บัญชีตัวอย่าง เพิ่มบัญชีของคุณจากรายการบัญชีด้านบนของแถบข้าง"
+  },
+  "app.samples.failed": {
+    "message": "บัญชีตัวอย่าง: {reason}"
+  },
+  "app.search.calendar": {
+    "message": "ค้นหาปฏิทิน"
+  },
+  "app.search.contacts": {
+    "message": "ค้นหาผู้ติดต่อ"
+  },
+  "app.search.mail": {
+    "message": "ค้นหาเมล"
+  },
+  "app.search.notes": {
+    "message": "ค้นหาบันทึกย่อ"
+  },
+  "app.search.tasks": {
+    "message": "ค้นหางาน"
+  },
+  "app.signins_reset": {
+    "message": "เปิดการลงชื่อเข้าใช้ที่บันทึกไว้ในคอมพิวเตอร์เครื่องนี้ไม่ได้ โปรดลงชื่อเข้าใช้บัญชีอีกครั้ง ตั้งรหัสผ่านหลักในการตั้งค่า › โปรไฟล์ เพื่อเลี่ยงปัญหานี้ในครั้งต่อไป"
+  },
+  "app.task.add.placeholder": {
+    "message": "เพิ่มงาน"
+  },
+  "app.unoffered.notes": {
+    "message": "{account} ไม่มีบันทึกย่อที่ Sirona Mail เข้าถึงได้ โมดูลบันทึกย่อจึงถูกปิด"
+  },
+  "app.unoffered.tasks": {
+    "message": "{account} ไม่มีงานที่ Sirona Mail เข้าถึงได้ โมดูลงานจึงถูกปิด"
+  },
+  "app.update.available": {
+    "message": "{name} {version} ออกแล้ว"
+  },
+  "app.update.bad_checksum": {
+    "message": "ไฟล์ที่ดาวน์โหลดไม่ตรงกับค่าตรวจสอบ จึงไม่ได้ติดตั้ง"
+  },
+  "app.update.failed": {
+    "message": "ไม่ได้ติดตั้งการอัปเดต: {reason}"
+  },
+  "app.update.install": {
+    "message": "ติดตั้ง"
+  },
+  "app.update.installed": {
+    "message": "ติดตั้ง {name} ใหม่เรียบร้อยแล้ว เริ่มใหม่เพื่อใช้งาน"
+  },
+  "app.update.installing": {
+    "message": "กำลังดาวน์โหลดเวอร์ชัน {version}…"
+  },
+  "app.update.no_checksum": {
+    "message": "รุ่นนี้ไม่ได้ระบุค่าตรวจสอบสำหรับโปรแกรมของคอมพิวเตอร์เครื่องนี้ จึงไม่ได้ติดตั้ง"
+  },
+  "app.update.no_file": {
+    "message": "รุ่นนี้ไม่มีโปรแกรมสำหรับคอมพิวเตอร์เครื่องนี้ โปรดดาวน์โหลดจากหน้าของรุ่น"
+  },
+  "app.update.not_writable": {
+    "message": "เขียนลง {folder} ไม่ได้ หากระบบเป็นผู้ติดตั้งแอป ให้อัปเดตด้วยตัวจัดการแพ็กเกจของระบบ"
+  },
+  "app.update.restart": {
+    "message": "เริ่มใหม่"
+  },
+  "app.update.whats_new": {
+    "message": "ดูสิ่งใหม่"
+  },
+  "app.view.calendar": {
+    "message": "ปฏิทิน"
+  },
+  "app.view.contacts": {
+    "message": "ผู้ติดต่อ"
+  },
+  "app.view.mail": {
+    "message": "เมล"
+  },
+  "app.view.notes": {
+    "message": "บันทึกย่อ"
+  },
+  "app.view.tasks": {
+    "message": "งาน"
+  },
+  "attachments.message_file": {
+    "message": "ข้อความ"
+  },
+  "attachments.open_as": {
+    "message": "เปิดใน…"
+  },
+  "attachments.open_external": {
+    "message": "เปิดในแอปเริ่มต้น"
+  },
+  "attachments.open_preview": {
+    "message": "ดูตัวอย่าง"
+  },
+  "attachments.open_tab": {
+    "message": "เปิดในแท็บใหม่"
+  },
+  "attachments.preview.close": {
+    "message": "ปิด"
+  },
+  "attachments.preview.open": {
+    "message": "เปิดในแอปอื่น"
+  },
+  "attachments.save": {
+    "message": "บันทึก…"
+  },
+  "attachments.save_all": {
+    "message": "บันทึกทั้งหมด…"
+  },
+  "attachments.save_dialog_failed": {
+    "message": "เปิดกล่องโต้ตอบบันทึกไม่ได้: {reason}"
+  },
+  "attachments.save_failed": {
+    "message": "บันทึก {file} ไม่ได้: {reason}"
+  },
+  "attachments.save_here": {
+    "message": "บันทึกที่นี่"
+  },
+  "attachments.source_file": {
+    "message": "ซอร์สของข้อความ"
+  },
+  "attachments.winmail_unreadable": {
+    "message": "อ่าน winmail.dat นี้ไม่ได้"
+  },
+  "auto_reply.cancel": {
+    "message": "ยกเลิก"
+  },
+  "auto_reply.contacts_only": {
+    "message": "ตอบกลับเฉพาะคนในผู้ติดต่อของฉัน"
+  },
+  "auto_reply.exchange.address": {
+    "message": "การตอบกลับอัตโนมัติต้องใช้การลงชื่อเข้าใช้ที่เป็นที่อยู่อีเมลของบัญชี"
+  },
+  "auto_reply.first_day": {
+    "message": "วันแรก"
+  },
+  "auto_reply.first_day.none": {
+    "message": "ตั้งแต่ตอนนี้"
+  },
+  "auto_reply.last_before_first": {
+    "message": "วันสุดท้ายมาก่อนวันแรก"
+  },
+  "auto_reply.last_day": {
+    "message": "วันสุดท้าย"
+  },
+  "auto_reply.last_day.none": {
+    "message": "จนกว่าจะปิด"
+  },
+  "auto_reply.main_closed": {
+    "message": "หน้าต่างหลักถูกปิดแล้ว"
+  },
+  "auto_reply.message": {
+    "message": "ข้อความ"
+  },
+  "auto_reply.no_text": {
+    "message": "เขียนข้อความตอบกลับที่จะส่ง"
+  },
+  "auto_reply.on": {
+    "message": "ส่งการตอบกลับอัตโนมัติ"
+  },
+  "auto_reply.read_failed": {
+    "message": "อ่านการตั้งค่าไม่ได้: {reason}"
+  },
+  "auto_reply.reading": {
+    "message": "กำลังอ่านการตั้งค่า…"
+  },
+  "auto_reply.save": {
+    "message": "บันทึก"
+  },
+  "auto_reply.save_failed": {
+    "message": "ไม่ได้บันทึก: {reason}"
+  },
+  "auto_reply.saving": {
+    "message": "กำลังบันทึก…"
+  },
+  "auto_reply.subject": {
+    "message": "เรื่อง"
+  },
+  "auto_reply.title": {
+    "message": "การตอบกลับอัตโนมัติ"
+  },
+  "calendar.agenda.empty": {
+    "message": "ไม่มีแผน"
+  },
+  "calendar.agenda.today": {
+    "message": "วันนี้ {day}"
+  },
+  "calendar.all_day": {
+    "message": "ตลอดทั้งวัน"
+  },
+  "calendar.birthday": {
+    "message": "วันเกิดของ {name}"
+  },
+  "calendar.birthday.age": {
+    "message": "วันเกิดของ {name} ({age})"
+  },
+  "calendar.birthdays": {
+    "message": "วันเกิด"
+  },
+  "calendar.card.accepted": {
+    "message": "ตอบรับแล้ว"
+  },
+  "calendar.card.declined": {
+    "message": "ปฏิเสธแล้ว"
+  },
+  "calendar.card.delete": {
+    "message": "ลบ"
+  },
+  "calendar.card.edit": {
+    "message": "แก้ไข"
+  },
+  "calendar.card.join": {
+    "message": "เข้าร่วม"
+  },
+  "calendar.card.more_people": {
+    "message": "{count, plural, other {และอีก # คน}}"
+  },
+  "calendar.card.no_reply": {
+    "message": "ยังไม่ตอบ"
+  },
+  "calendar.card.organizer": {
+    "message": "ผู้จัดการประชุม"
+  },
+  "calendar.card.tentative": {
+    "message": "อาจเข้าร่วม"
+  },
+  "calendar.changed_elsewhere": {
+    "message": "รายการถูกเปลี่ยนหรือลบจากที่อื่นในระหว่างนั้น ปฏิทินแสดงข้อมูลตามปัจจุบันแล้ว"
+  },
+  "calendar.country.australia": {
+    "message": "ออสเตรเลีย"
+  },
+  "calendar.country.austria": {
+    "message": "ออสเตรีย"
+  },
+  "calendar.country.brazil": {
+    "message": "บราซิล"
+  },
+  "calendar.country.bulgaria": {
+    "message": "บัลแกเรีย"
+  },
+  "calendar.country.canada": {
+    "message": "แคนาดา"
+  },
+  "calendar.country.china": {
+    "message": "จีน"
+  },
+  "calendar.country.croatia": {
+    "message": "โครเอเชีย"
+  },
+  "calendar.country.czechia": {
+    "message": "เช็กเกีย"
+  },
+  "calendar.country.denmark": {
+    "message": "เดนมาร์ก"
+  },
+  "calendar.country.finland": {
+    "message": "ฟินแลนด์"
+  },
+  "calendar.country.france": {
+    "message": "ฝรั่งเศส"
+  },
+  "calendar.country.germany": {
+    "message": "เยอรมนี"
+  },
+  "calendar.country.greece": {
+    "message": "กรีซ"
+  },
+  "calendar.country.hungary": {
+    "message": "ฮังการี"
+  },
+  "calendar.country.india": {
+    "message": "อินเดีย"
+  },
+  "calendar.country.ireland": {
+    "message": "ไอร์แลนด์"
+  },
+  "calendar.country.italy": {
+    "message": "อิตาลี"
+  },
+  "calendar.country.japan": {
+    "message": "ญี่ปุ่น"
+  },
+  "calendar.country.latvia": {
+    "message": "ลัตเวีย"
+  },
+  "calendar.country.lithuania": {
+    "message": "ลิทัวเนีย"
+  },
+  "calendar.country.mexico": {
+    "message": "เม็กซิโก"
+  },
+  "calendar.country.netherlands": {
+    "message": "เนเธอร์แลนด์"
+  },
+  "calendar.country.new_zealand": {
+    "message": "นิวซีแลนด์"
+  },
+  "calendar.country.norway": {
+    "message": "นอร์เวย์"
+  },
+  "calendar.country.poland": {
+    "message": "โปแลนด์"
+  },
+  "calendar.country.portugal": {
+    "message": "โปรตุเกส"
+  },
+  "calendar.country.romania": {
+    "message": "โรมาเนีย"
+  },
+  "calendar.country.russia": {
+    "message": "รัสเซีย"
+  },
+  "calendar.country.slovakia": {
+    "message": "สโลวาเกีย"
+  },
+  "calendar.country.slovenia": {
+    "message": "สโลวีเนีย"
+  },
+  "calendar.country.spain": {
+    "message": "สเปน"
+  },
+  "calendar.country.sweden": {
+    "message": "สวีเดน"
+  },
+  "calendar.country.switzerland": {
+    "message": "สวิตเซอร์แลนด์"
+  },
+  "calendar.country.turkey": {
+    "message": "ตุรกี"
+  },
+  "calendar.country.ukraine": {
+    "message": "ยูเครน"
+  },
+  "calendar.country.united_kingdom": {
+    "message": "สหราชอาณาจักร"
+  },
+  "calendar.country.united_states": {
+    "message": "สหรัฐอเมริกา"
+  },
+  "calendar.date.agenda": {
+    "message": "%A %-d %B"
+  },
+  "calendar.date.month": {
+    "message": "%B"
+  },
+  "calendar.date.short": {
+    "message": "%a %-d %b"
+  },
+  "calendar.date.short_time": {
+    "message": "%a %-d %b %H:%M"
+  },
+  "calendar.date.short_year": {
+    "message": "%a %-d %b %Y"
+  },
+  "calendar.date.weekday": {
+    "message": "%a"
+  },
+  "calendar.delete.button": {
+    "message": "ลบ"
+  },
+  "calendar.delete.text": {
+    "message": "ปฏิทินและกิจกรรมทั้งหมดในนั้นจะถูกลบบนเซิร์ฟเวอร์"
+  },
+  "calendar.delete.title": {
+    "message": "ลบ {name} ใช่ไหม"
+  },
+  "calendar.dialog.cancel": {
+    "message": "ยกเลิก"
+  },
+  "calendar.dialog.checking": {
+    "message": "กำลังตรวจสอบลิงก์…"
+  },
+  "calendar.dialog.colour": {
+    "message": "สี"
+  },
+  "calendar.dialog.country": {
+    "message": "ประเทศ"
+  },
+  "calendar.dialog.edit": {
+    "message": "แก้ไขปฏิทิน"
+  },
+  "calendar.dialog.holidays": {
+    "message": "เพิ่มวันหยุด"
+  },
+  "calendar.dialog.link": {
+    "message": "ลิงก์"
+  },
+  "calendar.dialog.link_placeholder": {
+    "message": "https://… หรือ webcal://…"
+  },
+  "calendar.dialog.name": {
+    "message": "ชื่อ"
+  },
+  "calendar.dialog.name_or_own": {
+    "message": "ชื่อ (หากว่างจะใช้ชื่อของปฏิทินเอง)"
+  },
+  "calendar.dialog.new": {
+    "message": "ปฏิทินใหม่"
+  },
+  "calendar.dialog.no_link": {
+    "message": "วางลิงก์ของปฏิทิน"
+  },
+  "calendar.dialog.no_name": {
+    "message": "โปรดตั้งชื่อ"
+  },
+  "calendar.dialog.not_a_calendar": {
+    "message": "ลิงก์ไม่ได้ให้ปฏิทิน: {reason}"
+  },
+  "calendar.dialog.save": {
+    "message": "บันทึก"
+  },
+  "calendar.dialog.subscribe": {
+    "message": "สมัครรับปฏิทิน"
+  },
+  "calendar.dialog.subscribe_button": {
+    "message": "สมัครรับ"
+  },
+  "calendar.holidays.name": {
+    "message": "วันหยุดใน{country}"
+  },
+  "calendar.import.button": {
+    "message": "นำเข้า"
+  },
+  "calendar.list.add": {
+    "message": "เพิ่มปฏิทิน"
+  },
+  "calendar.list.delete": {
+    "message": "ลบ…"
+  },
+  "calendar.list.edit": {
+    "message": "แก้ไข…"
+  },
+  "calendar.list.empty": {
+    "message": "ไม่มีปฏิทินสำหรับบัญชีนี้"
+  },
+  "calendar.list.export": {
+    "message": "ส่งออก…"
+  },
+  "calendar.list.heading": {
+    "message": "ปฏิทินของฉัน"
+  },
+  "calendar.list.holidays": {
+    "message": "เพิ่มวันหยุด…"
+  },
+  "calendar.list.import": {
+    "message": "นำเข้ากิจกรรม…"
+  },
+  "calendar.list.new": {
+    "message": "ปฏิทินใหม่…"
+  },
+  "calendar.list.subscribe": {
+    "message": "สมัครรับปฏิทิน…"
+  },
+  "calendar.list.unsubscribe": {
+    "message": "เลิกสมัครรับ…"
+  },
+  "calendar.loading": {
+    "message": "กำลังโหลด…"
+  },
+  "calendar.mini.weekdays": {
+    "message": "จ. อ. พ. พฤ. ศ. ส. อา."
+  },
+  "calendar.month.more": {
+    "message": "อีก {count} รายการ"
+  },
+  "calendar.search.none": {
+    "message": "ไม่มีกิจกรรมที่ตรงกัน"
+  },
+  "calendar.span.agenda": {
+    "message": "กำหนดการ"
+  },
+  "calendar.span.day": {
+    "message": "วัน"
+  },
+  "calendar.span.month": {
+    "message": "เดือน"
+  },
+  "calendar.span.week": {
+    "message": "สัปดาห์"
+  },
+  "calendar.span.work_week": {
+    "message": "สัปดาห์ทำงาน"
+  },
+  "calendar.span.year": {
+    "message": "ปี"
+  },
+  "calendar.subscribe.sample_account": {
+    "message": "บัญชีตัวอย่างไม่เก็บการสมัครรับ โปรดเพิ่มบัญชีของคุณเองก่อน"
+  },
+  "calendar.subscribed": {
+    "message": "สมัครรับแล้ว"
+  },
+  "calendar.unsubscribe.button": {
+    "message": "เลิกสมัครรับ"
+  },
+  "calendar.unsubscribe.text": {
+    "message": "กิจกรรมจะถูกนำออกจากปฏิทินของบัญชีนี้ ต้นทางไม่มีการเปลี่ยนแปลง"
+  },
+  "calendar.unsubscribe.title": {
+    "message": "เลิกสมัครรับ {name} ใช่ไหม"
+  },
+  "calendar.week_number": {
+    "message": "ส.{week}"
+  },
+  "calendar.when.all_day": {
+    "message": "{day} · ตลอดทั้งวัน"
+  },
+  "calendar.when.all_days": {
+    "message": "{first} – {last} · ตลอดทั้งวัน"
+  },
+  "calendar.when.range": {
+    "message": "{from} – {to}"
+  },
+  "calendar.when.times": {
+    "message": "{day} · {from} – {to}"
+  },
+  "command.ahead": {
+    "message": "ไปข้างหน้า"
+  },
+  "command.back": {
+    "message": "ย้อนกลับ"
+  },
+  "command.close_tab": {
+    "message": "ปิดแท็บ"
+  },
+  "command.collapse_ribbon": {
+    "message": "ย่อ Ribbon"
+  },
+  "command.delete_folder": {
+    "message": "ลบโฟลเดอร์…"
+  },
+  "command.empty_folder": {
+    "message": "ล้างโฟลเดอร์…"
+  },
+  "command.find": {
+    "message": "ค้นหา"
+  },
+  "command.import_mail": {
+    "message": "นำเข้าเมล…"
+  },
+  "command.mark_all_read": {
+    "message": "ทำเครื่องหมายทั้งหมดว่าอ่านแล้ว"
+  },
+  "command.new_contact": {
+    "message": "ผู้ติดต่อใหม่"
+  },
+  "command.new_event": {
+    "message": "กิจกรรมใหม่"
+  },
+  "command.new_folder": {
+    "message": "โฟลเดอร์ใหม่…"
+  },
+  "command.new_mail": {
+    "message": "เมลใหม่"
+  },
+  "command.new_note": {
+    "message": "บันทึกย่อใหม่"
+  },
+  "command.new_task": {
+    "message": "งานใหม่"
+  },
+  "command.next_mail": {
+    "message": "เมลถัดไป"
+  },
+  "command.next_tab": {
+    "message": "แท็บถัดไป"
+  },
+  "command.previous_mail": {
+    "message": "เมลก่อนหน้า"
+  },
+  "command.previous_tab": {
+    "message": "แท็บก่อนหน้า"
+  },
+  "command.quit": {
+    "message": "ออก"
+  },
+  "command.rename_folder": {
+    "message": "เปลี่ยนชื่อโฟลเดอร์…"
+  },
+  "command.select_all": {
+    "message": "เลือกเมลทั้งหมด"
+  },
+  "command.send_receive": {
+    "message": "ตรวจหาเมลใหม่"
+  },
+  "command.settings": {
+    "message": "การตั้งค่า…"
+  },
+  "command.side_pane": {
+    "message": "บานหน้าต่างด้านข้าง"
+  },
+  "command.summarize": {
+    "message": "สรุป"
+  },
+  "command.translate": {
+    "message": "แปล"
+  },
+  "command.zoom_reset": {
+    "message": "ขนาดจริง"
+  },
+  "composer.account_gone": {
+    "message": "{address} ถูกเอาออกจากบัญชีแล้ว จึงส่งไม่ได้"
+  },
+  "composer.ai": {
+    "message": "AI"
+  },
+  "composer.ai.ask": {
+    "message": "ถาม"
+  },
+  "composer.ai.asking": {
+    "message": "กำลังถาม…"
+  },
+  "composer.ai.discard": {
+    "message": "ละทิ้ง"
+  },
+  "composer.ai.keep": {
+    "message": "แทรก"
+  },
+  "composer.ai.placeholder": {
+    "message": "ต้องการให้เขียนว่าอะไร หากเลือกข้อความไว้: ต้องการเปลี่ยนอย่างไร"
+  },
+  "composer.ai.tooltip": {
+    "message": "เขียนจากบันทึกสั้น ๆ หรือเขียนข้อความที่เลือกใหม่"
+  },
+  "composer.attach": {
+    "message": "แนบไฟล์"
+  },
+  "composer.attach.chooser_failed": {
+    "message": "เปิดตัวเลือกไฟล์ไม่ได้: {reason}"
+  },
+  "composer.attach.failed": {
+    "message": "แนบ “{name}” ไม่ได้: {reason}"
+  },
+  "composer.attach.folder": {
+    "message": "“{name}” เป็นโฟลเดอร์ แนบได้เฉพาะไฟล์"
+  },
+  "composer.attach.prompt": {
+    "message": "แนบ"
+  },
+  "composer.attachment.remove": {
+    "message": "เอาออก"
+  },
+  "composer.bad_address": {
+    "message": "{field}: “{wrong}” ไม่ใช่ที่อยู่อีเมล"
+  },
+  "composer.cannot_save": {
+    "message": "บันทึกแบบร่างไม่ได้ เพราะบัญชีหรือหน้าต่างหลักไม่มีแล้ว คัดลอกข้อความ หรือกดละทิ้ง"
+  },
+  "composer.check.no_subject": {
+    "message": "ไม่มีเรื่อง"
+  },
+  "composer.check.promised_file": {
+    "message": "ข้อความระบุว่า “{word}” แต่ไม่มีไฟล์แนบ"
+  },
+  "composer.check.send_anyway": {
+    "message": "ส่งเลยใช่ไหม"
+  },
+  "composer.check.send_untitled": {
+    "message": "ส่งโดยไม่มีเรื่องใช่ไหม"
+  },
+  "composer.discard": {
+    "message": "ละทิ้ง"
+  },
+  "composer.discard.text": {
+    "message": "ข้อความจะไม่ถูกส่ง และแบบร่างจะถูกลบ"
+  },
+  "composer.discard.title": {
+    "message": "ละทิ้งข้อความนี้ใช่ไหม"
+  },
+  "composer.draft_failed": {
+    "message": "ไม่ได้บันทึกแบบร่าง: {reason}"
+  },
+  "composer.field.bcc": {
+    "message": "สำเนาลับ"
+  },
+  "composer.field.cc": {
+    "message": "สำเนา"
+  },
+  "composer.field.from": {
+    "message": "จาก"
+  },
+  "composer.field.subject": {
+    "message": "เรื่อง"
+  },
+  "composer.field.to": {
+    "message": "ถึง"
+  },
+  "composer.format.bold": {
+    "message": "ตัวหนา"
+  },
+  "composer.format.bullets": {
+    "message": "รายการสัญลักษณ์หัวข้อย่อย"
+  },
+  "composer.format.clear": {
+    "message": "ล้างการจัดรูปแบบ"
+  },
+  "composer.format.color": {
+    "message": "สีข้อความ"
+  },
+  "composer.format.color.none": {
+    "message": "ไม่มี"
+  },
+  "composer.format.highlight": {
+    "message": "เน้นข้อความ"
+  },
+  "composer.format.italic": {
+    "message": "ตัวเอียง"
+  },
+  "composer.format.link": {
+    "message": "ลิงก์"
+  },
+  "composer.format.link.address": {
+    "message": "ลิงก์ไปยัง"
+  },
+  "composer.format.link.apply": {
+    "message": "นำไปใช้"
+  },
+  "composer.format.link.remove": {
+    "message": "เอาลิงก์ออก"
+  },
+  "composer.format.numbers": {
+    "message": "รายการลำดับเลข"
+  },
+  "composer.format.picture": {
+    "message": "แทรกรูปภาพ"
+  },
+  "composer.format.font": {
+    "message": "ฟอนต์"
+  },
+  "composer.format.font.reader": {
+    "message": "ฟอนต์เริ่มต้น"
+  },
+  "composer.format.size": {
+    "message": "ขนาดฟอนต์"
+  },
+  "composer.format.size.reader": {
+    "message": "ค่าเริ่มต้น"
+  },
+  "composer.format.pasted": {
+    "message": "รูปภาพที่วาง"
+  },
+  "composer.format.picture.not_image": {
+    "message": "{name} ไม่ใช่รูปภาพ ให้แนบเป็นไฟล์แทน"
+  },
+  "composer.format.strike": {
+    "message": "ขีดทับ"
+  },
+  "composer.format.underline": {
+    "message": "ขีดเส้นใต้"
+  },
+  "composer.later": {
+    "message": "ส่งภายหลัง"
+  },
+  "composer.later.pick": {
+    "message": "เลือกวันและเวลา…"
+  },
+  "composer.later.title": {
+    "message": "ส่งเมื่อ"
+  },
+  "composer.main_closed": {
+    "message": "หน้าต่างหลักถูกปิดแล้ว จึงส่งข้อความไม่ได้"
+  },
+  "composer.message_not_sent": {
+    "message": "ข้อความไม่ได้ถูกส่ง: {reason}"
+  },
+  "composer.new": {
+    "message": "ข้อความใหม่"
+  },
+  "composer.no_recipient": {
+    "message": "เพิ่มผู้รับอย่างน้อยหนึ่งคน"
+  },
+  "composer.no_sender": {
+    "message": "ไม่มีบัญชีใดที่ส่งเมลได้ เปิดเมลให้บัญชีใดบัญชีหนึ่งในบัญชี"
+  },
+  "composer.not_sent": {
+    "message": "ไม่ได้ส่ง: {reason}"
+  },
+  "composer.open_failed": {
+    "message": "เปิดหน้าต่างข้อความใหม่ไม่ได้: {reason}"
+  },
+  "composer.receipt": {
+    "message": "ใบตอบรับการอ่าน"
+  },
+  "composer.receipt.tooltip": {
+    "message": "ขอให้แจ้งเมื่อมีการอ่าน แอปของผู้รับหลายแอปจะเพิกเฉย"
+  },
+  "composer.send": {
+    "message": "ส่ง"
+  },
+  "composer.sending": {
+    "message": "กำลังส่ง…"
+  },
+  "composer.suggestion.group": {
+    "message": "กลุ่ม · {count, plural, other {# คน}}"
+  },
+  "composer.templates": {
+    "message": "เทมเพลต"
+  },
+  "composer.templates.save": {
+    "message": "บันทึกเป็นเทมเพลต"
+  },
+  "composer.templates.saved": {
+    "message": "บันทึกเป็นเทมเพลต “{name}” แล้ว"
+  },
+  "contacts.all": {
+    "message": "ผู้ติดต่อ"
+  },
+  "contacts.bad_address": {
+    "message": "“{address}” ไม่ใช่ที่อยู่อีเมล"
+  },
+  "contacts.book.default": {
+    "message": "ผู้ติดต่อของฉัน"
+  },
+  "contacts.cancel": {
+    "message": "ยกเลิก"
+  },
+  "contacts.card.birthday": {
+    "message": "วันเกิด"
+  },
+  "contacts.card.email": {
+    "message": "อีเมล"
+  },
+  "contacts.card.people": {
+    "message": "บุคคล"
+  },
+  "contacts.card.phone": {
+    "message": "โทรศัพท์"
+  },
+  "contacts.delete": {
+    "message": "ลบ"
+  },
+  "contacts.delete.button": {
+    "message": "ลบ"
+  },
+  "contacts.delete.text": {
+    "message": "ผู้ติดต่อจะถูกลบจากสมุดที่อยู่ของบัญชี"
+  },
+  "contacts.delete.title": {
+    "message": "ลบ {name} ใช่ไหม"
+  },
+  "contacts.directory": {
+    "message": "ไดเรกทอรี"
+  },
+  "contacts.edit": {
+    "message": "แก้ไข"
+  },
+  "contacts.edit.title": {
+    "message": "แก้ไขผู้ติดต่อ"
+  },
+  "contacts.exchange.too_many": {
+    "message": "Exchange เก็บที่อยู่อีเมลได้สามรายการและหมายเลขโทรศัพท์สามหมายเลขต่อผู้ติดต่อ"
+  },
+  "contacts.export.file": {
+    "message": "ผู้ติดต่อ"
+  },
+  "contacts.field.email": {
+    "message": "อีเมล"
+  },
+  "contacts.field.name": {
+    "message": "ชื่อ"
+  },
+  "contacts.field.one_per_line": {
+    "message": "บรรทัดละหนึ่งรายการ"
+  },
+  "contacts.field.organization": {
+    "message": "องค์กร"
+  },
+  "contacts.field.phone": {
+    "message": "โทรศัพท์"
+  },
+  "contacts.field.photo": {
+    "message": "รูปภาพ"
+  },
+  "contacts.group.edit.title": {
+    "message": "แก้ไขกลุ่ม"
+  },
+  "contacts.group.empty": {
+    "message": "เพิ่มอย่างน้อยหนึ่งคนในกลุ่ม"
+  },
+  "contacts.group.members": {
+    "message": "บุคคล"
+  },
+  "contacts.group.members_hint": {
+    "message": "บรรทัดละหนึ่งคน: ชื่อ <ที่อยู่>"
+  },
+  "contacts.group.new.title": {
+    "message": "กลุ่มใหม่"
+  },
+  "contacts.group.no_card": {
+    "message": "Apple เก็บเฉพาะคนที่มีนามบัตรผู้ติดต่อในกลุ่ม โปรดเพิ่มนามบัตรให้ก่อนสำหรับ: {addresses}"
+  },
+  "contacts.group.people": {
+    "message": "{count, plural, other {# คน}}"
+  },
+  "contacts.group.unsupported": {
+    "message": "สร้างหรือเปลี่ยนกลุ่มในบัญชีนี้ไม่ได้"
+  },
+  "contacts.import.button": {
+    "message": "นำเข้า"
+  },
+  "contacts.loading": {
+    "message": "กำลังโหลด…"
+  },
+  "contacts.missing_name": {
+    "message": "เขียนชื่อหรือที่อยู่"
+  },
+  "contacts.new.title": {
+    "message": "ผู้ติดต่อใหม่"
+  },
+  "contacts.none": {
+    "message": "ไม่มีผู้ติดต่อ"
+  },
+  "contacts.none_match": {
+    "message": "ไม่มีผู้ติดต่อที่ตรงกัน"
+  },
+  "contacts.photo.choose": {
+    "message": "เลือกรูปภาพ…"
+  },
+  "contacts.photo.not_picture": {
+    "message": "ไฟล์นั้นไม่ใช่รูปภาพที่แอปนี้อ่านได้"
+  },
+  "contacts.photo.remove": {
+    "message": "เอาออก"
+  },
+  "contacts.save": {
+    "message": "บันทึก"
+  },
+  "contacts.select": {
+    "message": "เลือกผู้ติดต่อ"
+  },
+  "contacts.window_closed": {
+    "message": "หน้าต่างหลักถูกปิดแล้ว"
+  },
+  "contacts.write_to_all": {
+    "message": "เขียนถึงทุกคน"
+  },
+  "dates.full": {
+    "message": "%A %-d %B %Y"
+  },
+  "dates.month_year": {
+    "message": "%B %Y"
+  },
+  "dates.range": {
+    "message": "{first} – {last}"
+  },
+  "dates.range.date": {
+    "message": "%-d %B %Y"
+  },
+  "dates.range.day_year": {
+    "message": "%-d %Y"
+  },
+  "dates.range.month_day": {
+    "message": "%-d %B"
+  },
+  "dates.range.month_day_year": {
+    "message": "%-d %B %Y"
+  },
+  "dates.weekday_time": {
+    "message": "%a %H:%M"
+  },
+  "event.add_meeting_link": {
+    "message": "เพิ่มลิงก์การประชุม"
+  },
+  "event.availability.asking": {
+    "message": "กำลังถาม…"
+  },
+  "event.availability.day_after": {
+    "message": "วันถัดไป"
+  },
+  "event.availability.day_before": {
+    "message": "วันก่อนหน้า"
+  },
+  "event.availability.free_at": {
+    "message": "ทุกคนว่างเวลา"
+  },
+  "event.availability.no_free_time": {
+    "message": "ไม่มีเวลาระหว่าง 7:00 ถึง 21:00 ที่ทุกคนว่าง"
+  },
+  "event.availability.unknown": {
+    "message": "ไม่ทราบ"
+  },
+  "event.calendars_loading": {
+    "message": "ปฏิทินยังโหลดอยู่"
+  },
+  "event.cancel": {
+    "message": "ยกเลิก"
+  },
+  "event.check_availability": {
+    "message": "ตรวจสอบเวลาว่าง"
+  },
+  "event.delete.button": {
+    "message": "ลบ"
+  },
+  "event.delete.text": {
+    "message": "กิจกรรมจะถูกลบออกจากปฏิทินบนเซิร์ฟเวอร์"
+  },
+  "event.delete.title": {
+    "message": "ลบ {title} ใช่ไหม"
+  },
+  "event.delete.title_untitled": {
+    "message": "ลบกิจกรรมนี้ใช่ไหม"
+  },
+  "event.dialog.edit": {
+    "message": "แก้ไขกิจกรรม"
+  },
+  "event.dialog.edit_all": {
+    "message": "แก้ไขกิจกรรมทั้งหมด"
+  },
+  "event.dialog.edit_one": {
+    "message": "แก้ไขกิจกรรมนี้"
+  },
+  "event.dialog.new": {
+    "message": "กิจกรรมใหม่"
+  },
+  "event.end_before_start": {
+    "message": "เวลาสิ้นสุดมาก่อนเวลาเริ่มต้น"
+  },
+  "event.field.all_day": {
+    "message": "ตลอดทั้งวัน"
+  },
+  "event.field.calendar": {
+    "message": "ปฏิทิน"
+  },
+  "event.field.end": {
+    "message": "สิ้นสุด"
+  },
+  "event.field.every": {
+    "message": "ทุก"
+  },
+  "event.field.invite": {
+    "message": "เชิญ"
+  },
+  "event.field.notes": {
+    "message": "บันทึกย่อ"
+  },
+  "event.field.place": {
+    "message": "สถานที่"
+  },
+  "event.field.private": {
+    "message": "ส่วนตัว"
+  },
+  "event.field.reminder": {
+    "message": "ตัวเตือน"
+  },
+  "event.field.repeat": {
+    "message": "เกิดซ้ำ"
+  },
+  "event.field.show_as": {
+    "message": "แสดงเป็น"
+  },
+  "event.field.start": {
+    "message": "เริ่มต้น"
+  },
+  "event.field.title": {
+    "message": "ชื่อเรื่อง"
+  },
+  "event.field.until": {
+    "message": "จนถึง"
+  },
+  "event.field.zone": {
+    "message": "โซนเวลา"
+  },
+  "event.invite.bad_addresses": {
+    "message": "ที่อยู่ที่จะเชิญบางรายการไม่ถูกต้อง"
+  },
+  "event.invite.none_yet": {
+    "message": "ระบุผู้ที่จะเชิญก่อน"
+  },
+  "event.invite.placeholder": {
+    "message": "ที่อยู่ที่จะเชิญ (ถ้ามี)"
+  },
+  "event.main_window_closed": {
+    "message": "หน้าต่างหลักถูกปิดแล้ว"
+  },
+  "event.no_days": {
+    "message": "เลือกวัน"
+  },
+  "event.no_title": {
+    "message": "(ไม่มีชื่อเรื่อง)"
+  },
+  "event.no_writable_calendar": {
+    "message": "บัญชีนี้ไม่มีปฏิทินที่เพิ่มกิจกรรมได้"
+  },
+  "event.reminder.at_start": {
+    "message": "เมื่อเริ่มต้น"
+  },
+  "event.reminder.days": {
+    "message": "{count, plural, other {ก่อน # วัน}}"
+  },
+  "event.reminder.hours": {
+    "message": "{count, plural, other {ก่อน # ชั่วโมง}}"
+  },
+  "event.reminder.minutes": {
+    "message": "{count, plural, other {ก่อน # นาที}}"
+  },
+  "event.reminder.none": {
+    "message": "ไม่มี"
+  },
+  "event.reminder.weeks": {
+    "message": "{count, plural, other {ก่อน # สัปดาห์}}"
+  },
+  "event.repeat.as_it_is": {
+    "message": "คงตามเดิม"
+  },
+  "event.repeat.bad_every": {
+    "message": "ระบุการเกิดซ้ำทุก 1 ถึง 99"
+  },
+  "event.repeat.daily": {
+    "message": "ทุกวัน"
+  },
+  "event.repeat.every_n": {
+    "message": "ทุก {count} {unit}"
+  },
+  "event.repeat.monthly": {
+    "message": "ทุกเดือน"
+  },
+  "event.repeat.never": {
+    "message": "ไม่เกิดซ้ำ"
+  },
+  "event.repeat.no_end": {
+    "message": "ไม่มีวันสิ้นสุด"
+  },
+  "event.repeat.repeats": {
+    "message": "เกิดซ้ำ"
+  },
+  "event.repeat.unit.days": {
+    "message": "วัน"
+  },
+  "event.repeat.unit.months": {
+    "message": "เดือน"
+  },
+  "event.repeat.unit.weeks": {
+    "message": "สัปดาห์"
+  },
+  "event.repeat.unit.years": {
+    "message": "ปี"
+  },
+  "event.repeat.until": {
+    "message": "จนถึง {day}"
+  },
+  "event.repeat.until_before_start": {
+    "message": "การเกิดซ้ำสิ้นสุดก่อนกิจกรรมเริ่ม"
+  },
+  "event.repeat.weekdays": {
+    "message": "ทุกวันทำงาน"
+  },
+  "event.repeat.weekly": {
+    "message": "ทุกสัปดาห์"
+  },
+  "event.repeat.yearly": {
+    "message": "ทุกปี"
+  },
+  "event.save": {
+    "message": "บันทึก"
+  },
+  "event.series.all": {
+    "message": "กิจกรรมทั้งหมด"
+  },
+  "event.series.cancel": {
+    "message": "ยกเลิก"
+  },
+  "event.series.delete.text": {
+    "message": "ลบเฉพาะกิจกรรมนี้ หรือกิจกรรมทั้งชุด"
+  },
+  "event.series.delete.title": {
+    "message": "ลบกิจกรรมที่เกิดซ้ำ"
+  },
+  "event.series.edit.text": {
+    "message": "เปลี่ยนเฉพาะกิจกรรมนี้ หรือกิจกรรมทั้งชุด"
+  },
+  "event.series.edit.title": {
+    "message": "แก้ไขกิจกรรมที่เกิดซ้ำ"
+  },
+  "event.series.move.text": {
+    "message": "ย้ายเฉพาะกิจกรรมนี้ หรือกิจกรรมทั้งชุด"
+  },
+  "event.series.move.title": {
+    "message": "ย้ายกิจกรรมที่เกิดซ้ำ"
+  },
+  "event.series.this": {
+    "message": "กิจกรรมนี้"
+  },
+  "event.show_as.away": {
+    "message": "ไม่อยู่"
+  },
+  "event.show_as.busy": {
+    "message": "ไม่ว่าง"
+  },
+  "event.show_as.free": {
+    "message": "ว่าง"
+  },
+  "event.show_as.tentative": {
+    "message": "ไม่แน่นอน"
+  },
+  "folder.cancel": {
+    "message": "ยกเลิก"
+  },
+  "folder.connecting": {
+    "message": "กำลังเชื่อมต่อ…"
+  },
+  "folder.delete.button": {
+    "message": "ลบ"
+  },
+  "folder.delete.label.text": {
+    "message": "เมลยังคงอยู่ใน All Mail"
+  },
+  "folder.delete.label.title": {
+    "message": "ลบป้ายกำกับ {label} ใช่ไหม"
+  },
+  "folder.delete.text": {
+    "message": "โฟลเดอร์ โฟลเดอร์ย่อย และเมลทั้งหมดจะถูกลบบนเซิร์ฟเวอร์"
+  },
+  "folder.delete.title": {
+    "message": "ลบ {folder} อย่างถาวรใช่ไหม"
+  },
+  "folder.delete.to_trash.text": {
+    "message": "โฟลเดอร์และเมลในนั้นจะไปที่ {trash} ซึ่งกู้คืนได้"
+  },
+  "folder.delete.to_trash.title": {
+    "message": "ย้าย {folder} ไปที่ {trash} ใช่ไหม"
+  },
+  "folder.empty.button": {
+    "message": "ล้าง"
+  },
+  "folder.empty.text": {
+    "message": "เมลทั้งหมดในนั้นจะถูกลบอย่างถาวร"
+  },
+  "folder.empty.title": {
+    "message": "ล้าง {folder} ใช่ไหม"
+  },
+  "folder.failed.create": {
+    "message": "ไม่ได้สร้างโฟลเดอร์: {reason}"
+  },
+  "folder.failed.delete": {
+    "message": "ไม่ได้ลบโฟลเดอร์: {reason}"
+  },
+  "folder.failed.empty": {
+    "message": "ไม่ได้ล้างโฟลเดอร์: {reason}"
+  },
+  "folder.failed.move": {
+    "message": "ไม่ได้ย้ายโฟลเดอร์: {reason}"
+  },
+  "folder.failed.rename": {
+    "message": "ไม่ได้เปลี่ยนชื่อโฟลเดอร์: {reason}"
+  },
+  "folder.heading": {
+    "message": "โฟลเดอร์"
+  },
+  "folder.import.button": {
+    "message": "นำเข้า"
+  },
+  "folder.import.done": {
+    "message": "{count, plural, other {นำเข้า # ข้อความแล้ว}}"
+  },
+  "folder.import.failed": {
+    "message": "ไม่ได้นำเข้าเมล: {reason}"
+  },
+  "folder.loading": {
+    "message": "กำลังโหลด…"
+  },
+  "folder.menu.delete": {
+    "message": "ลบโฟลเดอร์"
+  },
+  "folder.menu.empty": {
+    "message": "ล้างโฟลเดอร์"
+  },
+  "folder.menu.import": {
+    "message": "นำเข้าเมล…"
+  },
+  "folder.menu.new": {
+    "message": "โฟลเดอร์ใหม่…"
+  },
+  "folder.menu.rename": {
+    "message": "เปลี่ยนชื่อ…"
+  },
+  "folder.name.missing": {
+    "message": "โปรดตั้งชื่อ"
+  },
+  "folder.name.placeholder": {
+    "message": "ชื่อ"
+  },
+  "folder.new.tip": {
+    "message": "โฟลเดอร์ใหม่"
+  },
+  "folder.new.title": {
+    "message": "โฟลเดอร์ใหม่"
+  },
+  "folder.rename.title": {
+    "message": "เปลี่ยนชื่อโฟลเดอร์"
+  },
+  "folder.retry": {
+    "message": "ลองอีกครั้ง"
+  },
+  "folder.role.all": {
+    "message": "จดหมายทั้งหมด"
+  },
+  "folder.role.archive": {
+    "message": "เก็บถาวร"
+  },
+  "folder.role.drafts": {
+    "message": "แบบร่าง"
+  },
+  "folder.role.flagged": {
+    "message": "ตั้งค่าสถานะ"
+  },
+  "folder.role.important": {
+    "message": "สำคัญ"
+  },
+  "folder.role.inbox": {
+    "message": "กล่องขาเข้า"
+  },
+  "folder.role.junk": {
+    "message": "อีเมลขยะ"
+  },
+  "folder.role.sent": {
+    "message": "รายการที่ส่ง"
+  },
+  "folder.role.trash": {
+    "message": "รายการที่ถูกลบ"
+  },
+  "folder.save": {
+    "message": "บันทึก"
+  },
+  "folder.sign_in.browser": {
+    "message": "Sirona Mail จะเปิด {provider} ในเบราว์เซอร์ของคุณ ลงชื่อเข้าใช้และอนุญาตให้เข้าถึงเมล ปฏิทิน และผู้ติดต่อ"
+  },
+  "folder.sign_in.button": {
+    "message": "ลงชื่อเข้าใช้"
+  },
+  "folder.sign_in.open_again": {
+    "message": "เปิด {provider} อีกครั้ง"
+  },
+  "folder.sign_in.password": {
+    "message": "ป้อนรหัสผ่านของบัญชี ผู้ให้บริการบางราย เช่น iCloud ต้องใช้รหัสผ่านเฉพาะแอปจากการตั้งค่าความปลอดภัยของบัญชี"
+  },
+  "folder.sign_in.title": {
+    "message": "ลงชื่อเข้าใช้ {address}"
+  },
+  "folder.sign_in.waiting": {
+    "message": "ลงชื่อเข้าใช้ให้เสร็จบนหน้า {provider} ในเบราว์เซอร์"
+  },
+  "folder.sign_in.with": {
+    "message": "ลงชื่อเข้าใช้ด้วย {provider}"
+  },
+  "invitation.accept": {
+    "message": "ยอมรับ"
+  },
+  "invitation.answer_failed": {
+    "message": "ไม่ได้ตอบคำเชิญ: {reason}"
+  },
+  "invitation.answering": {
+    "message": "กำลังตอบ…"
+  },
+  "invitation.cancelled": {
+    "message": "กิจกรรมนี้ถูกยกเลิกแล้ว"
+  },
+  "invitation.decline": {
+    "message": "ปฏิเสธ"
+  },
+  "invitation.mail.cancel.subject": {
+    "message": "ยกเลิกแล้ว: {title}"
+  },
+  "invitation.mail.cancel.text": {
+    "message": "{who} ยกเลิก {title} {when}"
+  },
+  "invitation.mail.subject": {
+    "message": "คำเชิญ: {title}"
+  },
+  "invitation.mail.text": {
+    "message": "{who} เชิญคุณ: {title}, {when}"
+  },
+  "invitation.mail.update.subject": {
+    "message": "อัปเดตแล้ว: {title}"
+  },
+  "invitation.mail.update.text": {
+    "message": "{who} เปลี่ยน {title} เวลาปัจจุบันคือ {when}"
+  },
+  "invitation.organizer": {
+    "message": "ผู้จัดการประชุม: {who}"
+  },
+  "invitation.remove": {
+    "message": "เอาออกจากปฏิทิน"
+  },
+  "invitation.removed": {
+    "message": "เอาออกจากปฏิทินของคุณแล้ว"
+  },
+  "invitation.reply.subject": {
+    "message": "{answer, select, accepted {ตอบรับแล้ว} tentative {อาจเข้าร่วม} other {ปฏิเสธแล้ว}}: {title}"
+  },
+  "invitation.reply.text": {
+    "message": "{answer, select, accepted {{who} ตอบรับคำเชิญแล้ว} tentative {{who} ตอบรับคำเชิญแบบไม่แน่นอน} other {{who} ปฏิเสธคำเชิญแล้ว}}"
+  },
+  "invitation.sent": {
+    "message": "กำลังส่งคำเชิญ"
+  },
+  "invitation.tentative": {
+    "message": "อาจเข้าร่วม"
+  },
+  "invitation.they_answered": {
+    "message": "{answer, select, accepted {{who} ตอบรับแล้ว} tentative {{who} ตอบรับแบบไม่แน่นอน} declined {{who} ปฏิเสธแล้ว} other {{who} ตอบแล้ว}}"
+  },
+  "invitation.you_answered": {
+    "message": "{answer, select, accepted {คุณตอบรับแล้ว} tentative {คุณตอบรับแบบไม่แน่นอน} declined {คุณปฏิเสธแล้ว} other {คุณตอบแล้ว}}"
+  },
+  "keys.accounts": {
+    "message": "สลับไปบัญชีในลำดับนั้น"
+  },
+  "keys.archive": {
+    "message": "เก็บถาวรเมลที่เลือก"
+  },
+  "keys.close_tab": {
+    "message": "ปิดแท็บเมล"
+  },
+  "keys.delete": {
+    "message": "ลบเมลที่เลือก"
+  },
+  "keys.forward": {
+    "message": "ส่งต่อ"
+  },
+  "keys.move": {
+    "message": "เลื่อนในรายการเมล"
+  },
+  "keys.new_mail": {
+    "message": "เมลใหม่"
+  },
+  "keys.reply": {
+    "message": "ตอบกลับ"
+  },
+  "keys.reply_all": {
+    "message": "ตอบกลับทั้งหมด"
+  },
+  "keys.search": {
+    "message": "ค้นหา"
+  },
+  "keys.select_all": {
+    "message": "เลือกเมลทั้งหมดในรายการ"
+  },
+  "keys.select_more": {
+    "message": "เลือกเมลเพิ่ม"
+  },
+  "keys.send": {
+    "message": "ส่ง (ในหน้าต่างเขียน)"
+  },
+  "keys.settings": {
+    "message": "การตั้งค่า"
+  },
+  "keys.spans": {
+    "message": "วัน สัปดาห์ทำงาน สัปดาห์ เดือน ปี กำหนดการ"
+  },
+  "keys.step": {
+    "message": "เลื่อนปฏิทินย้อนหลังและไปข้างหน้า"
+  },
+  "keys.switcher": {
+    "message": "แสดงรายการบัญชี ลูกศรและ Enter เพื่อเลือก Esc เพื่อปิด"
+  },
+  "keys.tabs": {
+    "message": "แท็บเมลถัดไป (Shift: ก่อนหน้า)"
+  },
+  "keys.title": {
+    "message": "แป้นพิมพ์ลัด"
+  },
+  "keys.today": {
+    "message": "เลื่อนปฏิทินไปวันนี้"
+  },
+  "keys.views": {
+    "message": "เมล ปฏิทิน ผู้ติดต่อ"
+  },
+  "mail.categories.bad_name": {
+    "message": "ใช้ “{name}” เป็นประเภทที่นี่ไม่ได้"
+  },
+  "mail.categories.unsupported": {
+    "message": "บัญชีนี้ไม่เก็บประเภท"
+  },
+  "mail.code.copied": {
+    "message": "คัดลอก {code} แล้ว"
+  },
+  "mail.code.copy": {
+    "message": "คัดลอกรหัส"
+  },
+  "mail.delete_for_good.button": {
+    "message": "ลบ"
+  },
+  "mail.delete_for_good.text": {
+    "message": "จะกู้คืนไม่ได้"
+  },
+  "mail.delete_for_good.title": {
+    "message": "{count, plural, =1 {ลบข้อความนี้อย่างถาวรใช่ไหม} other {ลบ # ข้อความอย่างถาวรใช่ไหม}}"
+  },
+  "mail.done.archived": {
+    "message": "เก็บถาวรแล้ว"
+  },
+  "mail.done.deleted": {
+    "message": "ลบแล้ว"
+  },
+  "mail.done.labelled": {
+    "message": "ติดป้ายกำกับ {label} แล้ว"
+  },
+  "mail.done.moved": {
+    "message": "ย้ายไปที่ {folder} แล้ว"
+  },
+  "mail.done.to_junk": {
+    "message": "ย้ายไปอีเมลขยะแล้ว"
+  },
+  "mail.done.to_trash": {
+    "message": "ย้ายไปถังขยะแล้ว"
+  },
+  "mail.done.unlabelled": {
+    "message": "เอาป้ายกำกับ {label} ออกแล้ว"
+  },
+  "mail.filter": {
+    "message": "กรอง"
+  },
+  "mail.filter.all": {
+    "message": "ทั้งหมด"
+  },
+  "mail.filter.attachments": {
+    "message": "มีไฟล์"
+  },
+  "mail.filter.flagged": {
+    "message": "ตั้งค่าสถานะ"
+  },
+  "mail.filter.to_me": {
+    "message": "ถึงฉัน"
+  },
+  "mail.filter.unread": {
+    "message": "ยังไม่ได้อ่าน"
+  },
+  "mail.folder.unknown": {
+    "message": "โฟลเดอร์"
+  },
+  "mail.group.last_week": {
+    "message": "สัปดาห์ที่แล้ว"
+  },
+  "mail.group.today": {
+    "message": "วันนี้"
+  },
+  "mail.group.yesterday": {
+    "message": "เมื่อวาน"
+  },
+  "mail.labels_gmail_only": {
+    "message": "มีเฉพาะ Gmail ที่มีป้ายกำกับ"
+  },
+  "mail.list.conversations": {
+    "message": "แสดงเป็นการสนทนา"
+  },
+  "mail.list.empty": {
+    "message": "ไม่มีรายการใน {folder}"
+  },
+  "mail.list.empty.attachments": {
+    "message": "ไม่มีรายการที่มีไฟล์ใน {folder}"
+  },
+  "mail.list.empty.flagged": {
+    "message": "ไม่มีรายการที่ตั้งค่าสถานะใน {folder}"
+  },
+  "mail.list.empty.to_me": {
+    "message": "ไม่มีรายการถึงคุณใน {folder}"
+  },
+  "mail.list.empty.unread": {
+    "message": "ไม่มีรายการที่ยังไม่ได้อ่านใน {folder}"
+  },
+  "mail.list.loading": {
+    "message": "กำลังโหลด…"
+  },
+  "mail.list.no_results": {
+    "message": "ไม่พบผลลัพธ์"
+  },
+  "mail.list.no_results_in": {
+    "message": "ไม่พบผลลัพธ์ใน {folder}"
+  },
+  "mail.list.searching": {
+    "message": "กำลังค้นหา…"
+  },
+  "mail.menu.archive": {
+    "message": "เก็บถาวร"
+  },
+  "mail.menu.block_sender": {
+    "message": "บล็อกผู้ส่ง"
+  },
+  "mail.menu.categories": {
+    "message": "ประเภท"
+  },
+  "mail.menu.create_rule": {
+    "message": "สร้างกฎ…"
+  },
+  "mail.menu.delete": {
+    "message": "ลบ"
+  },
+  "mail.menu.flag": {
+    "message": "ตั้งค่าสถานะ"
+  },
+  "mail.menu.open_tab": {
+    "message": "เปิดในแท็บใหม่"
+  },
+  "mail.menu.open_window": {
+    "message": "เปิดในหน้าต่างใหม่"
+  },
+  "mail.menu.print": {
+    "message": "พิมพ์…"
+  },
+  "mail.menu.save_eml": {
+    "message": "บันทึกเป็น .eml…"
+  },
+  "mail.menu.unflag": {
+    "message": "ล้างค่าสถานะ"
+  },
+  "mail.menu.view_source": {
+    "message": "ดูซอร์ส"
+  },
+  "mail.missing.all_mail": {
+    "message": "บัญชีนี้ไม่มีโฟลเดอร์ All Mail"
+  },
+  "mail.missing.archive": {
+    "message": "บัญชีนี้ไม่มีโฟลเดอร์เก็บถาวร"
+  },
+  "mail.missing.inbox": {
+    "message": "บัญชีนี้ไม่มีกล่องขาเข้า"
+  },
+  "mail.missing.junk": {
+    "message": "บัญชีนี้ไม่มีโฟลเดอร์อีเมลขยะ"
+  },
+  "mail.missing.trash": {
+    "message": "บัญชีนี้ไม่มีโฟลเดอร์ถังขยะ"
+  },
+  "mail.move_failed": {
+    "message": "ไม่ได้ย้าย: {reason}"
+  },
+  "mail.new.count": {
+    "message": "{count, plural, other {ข้อความใหม่ # ข้อความ}}"
+  },
+  "mail.no_subject": {
+    "message": "(ไม่มีเรื่อง)"
+  },
+  "mail.search.in_all_accounts": {
+    "message": "“{query}” ในทุกบัญชี"
+  },
+  "mail.search.in_all_folders": {
+    "message": "“{query}” ในทุกโฟลเดอร์"
+  },
+  "mail.search.in_folder": {
+    "message": "“{query}” ใน {folder}"
+  },
+  "mail.search.scope.account": {
+    "message": "ทุกโฟลเดอร์"
+  },
+  "mail.search.scope.all": {
+    "message": "ทุกบัญชี"
+  },
+  "mail.search.scope.folder": {
+    "message": "โฟลเดอร์นี้"
+  },
+  "mail.sort": {
+    "message": "เรียงลำดับ"
+  },
+  "mail.sort.a_first": {
+    "message": "A อยู่บนสุด"
+  },
+  "mail.sort.date": {
+    "message": "วันที่"
+  },
+  "mail.sort.from": {
+    "message": "จาก"
+  },
+  "mail.sort.newest_first": {
+    "message": "ใหม่สุดอยู่บน"
+  },
+  "mail.sort.oldest_first": {
+    "message": "เก่าสุดอยู่บน"
+  },
+  "mail.sort.subject": {
+    "message": "เรื่อง"
+  },
+  "mail.sort.z_first": {
+    "message": "Z อยู่บนสุด"
+  },
+  "mail.tab.drop_here": {
+    "message": "ปล่อยที่นี่เพื่อเปิดในแท็บใหม่"
+  },
+  "mail.tab.messages": {
+    "message": "{count, plural, other {# ข้อความ}}"
+  },
+  "mail.tab.no_message": {
+    "message": "ไม่มีข้อความ"
+  },
+  "mail.undo": {
+    "message": "เลิกทำ"
+  },
+  "menu.edit": {
+    "message": "แก้ไข"
+  },
+  "menu.file": {
+    "message": "ไฟล์"
+  },
+  "menu.folder": {
+    "message": "โฟลเดอร์"
+  },
+  "menu.go": {
+    "message": "ไป"
+  },
+  "menu.help": {
+    "message": "ความช่วยเหลือ"
+  },
+  "menu.hide_app": {
+    "message": "ซ่อน Sirona Mail"
+  },
+  "menu.hide_others": {
+    "message": "ซ่อนรายการอื่น"
+  },
+  "menu.message": {
+    "message": "ข้อความ"
+  },
+  "menu.minimize": {
+    "message": "ย่อ"
+  },
+  "menu.services": {
+    "message": "บริการ"
+  },
+  "menu.show_all": {
+    "message": "แสดงทั้งหมด"
+  },
+  "menu.tools": {
+    "message": "เครื่องมือ"
+  },
+  "menu.view": {
+    "message": "ดู"
+  },
+  "menu.zoom": {
+    "message": "ซูม"
+  },
+  "notes.change_failed": {
+    "message": "บันทึกบันทึกย่อไม่ได้: {reason}"
+  },
+  "notes.delete": {
+    "message": "ลบบันทึกย่อ"
+  },
+  "notes.empty": {
+    "message": "ยังไม่มีบันทึกย่อ"
+  },
+  "notes.loading": {
+    "message": "กำลังโหลดบันทึกย่อ…"
+  },
+  "notes.no_results": {
+    "message": "ไม่มีบันทึกย่อที่ตรงกัน"
+  },
+  "notes.none_open": {
+    "message": "เลือกบันทึกย่อ หรือเขียนใหม่"
+  },
+  "notify.calendar.not_changed": {
+    "message": "ไม่ได้เปลี่ยนปฏิทิน: {reason}"
+  },
+  "notify.calendar_file.failed": {
+    "message": "ไม่ได้ประมวลผลไฟล์ปฏิทิน: {reason}"
+  },
+  "notify.contact.not_changed": {
+    "message": "ไม่ได้เปลี่ยนผู้ติดต่อ: {reason}"
+  },
+  "notify.contacts_file.failed": {
+    "message": "ไม่ได้ประมวลผลไฟล์ผู้ติดต่อ: {reason}"
+  },
+  "notify.labels.not_changed": {
+    "message": "ไม่ได้เปลี่ยนป้ายกำกับ: {reason}"
+  },
+  "notify.reminder.no_title": {
+    "message": "(ไม่มีชื่อเรื่อง)"
+  },
+  "notify.reminder.snooze": {
+    "message": "เลื่อน {minutes} นาที"
+  },
+  "notify.rule.not_saved": {
+    "message": "ไม่ได้บันทึกกฎ: {reason}"
+  },
+  "outbox.account_gone": {
+    "message": "ไม่มี {account} สำหรับส่งแล้ว ข้อความถูกเปิดอีกครั้ง"
+  },
+  "outbox.failed": {
+    "message": "“{subject}” ไม่ได้ถูกส่ง: {reason} ข้อความถูกเปิดอีกครั้ง"
+  },
+  "outbox.later": {
+    "message": "จะส่ง {when} ขณะที่แอปนี้ทำงานอยู่ เปิดแบบร่างเพื่อหยุด"
+  },
+  "outbox.save_failed": {
+    "message": "ไม่ได้บันทึกกล่องขาออก: {reason}"
+  },
+  "outbox.sending": {
+    "message": "กำลังส่ง…"
+  },
+  "outbox.undo": {
+    "message": "เลิกทำ"
+  },
+  "outbox.unscheduled": {
+    "message": "จะไม่ส่งภายหลังแล้ว"
+  },
+  "print.cc": {
+    "message": "สำเนา"
+  },
+  "print.date": {
+    "message": "%A %-d %B %Y %H:%M"
+  },
+  "print.date_label": {
+    "message": "วันที่"
+  },
+  "print.from": {
+    "message": "จาก"
+  },
+  "print.open_first": {
+    "message": "เปิดข้อความก่อน แล้วจึงพิมพ์"
+  },
+  "print.to": {
+    "message": "ถึง"
+  },
+  "print.write_failed": {
+    "message": "เขียนหน้าที่จะพิมพ์ไม่ได้: {reason}"
+  },
+  "profile.backup.done": {
+    "message": "สำรองโปรไฟล์ไปที่ {path} แล้ว"
+  },
+  "profile.backup.failed": {
+    "message": "การสำรองข้อมูลล้มเหลว: {reason}"
+  },
+  "profile.backup.here": {
+    "message": "สำรองที่นี่"
+  },
+  "profile.backup.picker_failed": {
+    "message": "เปิดตัวเลือกโฟลเดอร์ไม่ได้: {reason}"
+  },
+  "profile.cancel": {
+    "message": "ยกเลิก"
+  },
+  "profile.change.button": {
+    "message": "เปลี่ยนรหัสผ่าน"
+  },
+  "profile.change.done": {
+    "message": "เปลี่ยนรหัสผ่านหลักแล้ว"
+  },
+  "profile.change.title": {
+    "message": "เปลี่ยนรหัสผ่านหลัก"
+  },
+  "profile.field.current": {
+    "message": "รหัสผ่านปัจจุบัน"
+  },
+  "profile.field.master": {
+    "message": "รหัสผ่านหลัก"
+  },
+  "profile.field.new": {
+    "message": "รหัสผ่านใหม่"
+  },
+  "profile.field.repeat": {
+    "message": "ป้อนอีกครั้ง"
+  },
+  "profile.forget.button": {
+    "message": "ลืมการลงชื่อเข้าใช้"
+  },
+  "profile.forget.text": {
+    "message": "บัญชี เมล และการตั้งค่าของคุณยังอยู่ แต่ต้องลงชื่อเข้าใช้แต่ละบัญชีอีกครั้ง"
+  },
+  "profile.forget.title": {
+    "message": "ลืมการลงชื่อเข้าใช้ที่บันทึกไว้ใช่ไหม"
+  },
+  "profile.forgot": {
+    "message": "ฉันลืมรหัสผ่าน"
+  },
+  "profile.problem.differ": {
+    "message": "รหัสผ่านทั้งสองไม่ตรงกัน"
+  },
+  "profile.problem.not_saved": {
+    "message": "บันทึกโปรไฟล์ไม่ได้"
+  },
+  "profile.problem.too_short": {
+    "message": "อย่างน้อย 8 ตัวอักษร"
+  },
+  "profile.problem.wrong": {
+    "message": "รหัสผ่านหลักไม่ถูกต้อง"
+  },
+  "profile.remove.about": {
+    "message": "การลงชื่อเข้าใช้ที่บันทึกไว้จะใช้ได้เฉพาะคอมพิวเตอร์เครื่องนี้"
+  },
+  "profile.remove.button": {
+    "message": "เอารหัสผ่านออก"
+  },
+  "profile.remove.done": {
+    "message": "เอารหัสผ่านหลักออกแล้ว"
+  },
+  "profile.remove.title": {
+    "message": "เอารหัสผ่านหลักออก"
+  },
+  "profile.set.about": {
+    "message": "ใช้ล็อกการลงชื่อเข้าใช้ที่บันทึกไว้ หลังกู้คืนโปรไฟล์นี้บนระบบใหม่ ให้ป้อนครั้งเดียวแล้วใช้งานต่อได้ หากลืมจะกู้คืนไม่ได้"
+  },
+  "profile.set.button": {
+    "message": "ตั้งรหัสผ่าน"
+  },
+  "profile.set.done": {
+    "message": "ตั้งรหัสผ่านหลักแล้ว"
+  },
+  "profile.set.title": {
+    "message": "ตั้งรหัสผ่านหลัก"
+  },
+  "profile.unlock.about": {
+    "message": "ป้อนรหัสผ่านหลักของโปรไฟล์นี้เพื่อใช้การลงชื่อเข้าใช้ที่บันทึกไว้"
+  },
+  "profile.unlock.button": {
+    "message": "ปลดล็อก"
+  },
+  "profile.unlock.done": {
+    "message": "ปลดล็อกการลงชื่อเข้าใช้ที่บันทึกไว้แล้ว"
+  },
+  "profile.unlock.title": {
+    "message": "ปลดล็อกโปรไฟล์ของคุณ"
+  },
+  "profile.working": {
+    "message": "กำลังดำเนินการ…"
+  },
+  "rail.accounts": {
+    "message": "บัญชี"
+  },
+  "rail.add_account": {
+    "message": "เพิ่มบัญชี"
+  },
+  "rail.menu.about": {
+    "message": "เกี่ยวกับ Sirona Mail"
+  },
+  "rail.menu.accounts": {
+    "message": "บัญชี…"
+  },
+  "rail.menu.add_account": {
+    "message": "เพิ่มบัญชี…"
+  },
+  "rail.menu.rules": {
+    "message": "กฎ…"
+  },
+  "rail.menu.settings": {
+    "message": "การตั้งค่า…"
+  },
+  "rail.menu.shortcuts": {
+    "message": "แป้นพิมพ์ลัด"
+  },
+  "rail.narrow": {
+    "message": "ไอคอนเท่านั้น"
+  },
+  "rail.settings": {
+    "message": "การตั้งค่า"
+  },
+  "rail.switcher_keys": {
+    "message": "{key}1…9 สลับ · {key}0 เปิด"
+  },
+  "rail.wide": {
+    "message": "แสดงชื่อข้างไอคอน"
+  },
+  "reading.add_contact": {
+    "message": "เพิ่มในผู้ติดต่อ"
+  },
+  "reading.conversation": {
+    "message": "อยู่ในการสนทนานี้ด้วย"
+  },
+  "reading.copy": {
+    "message": "คัดลอก"
+  },
+  "reading.date": {
+    "message": "%a %d/%m/%Y %H:%M"
+  },
+  "reading.edit_draft": {
+    "message": "แก้ไขแบบร่าง"
+  },
+  "reading.forward": {
+    "message": "ส่งต่อ"
+  },
+  "reading.link.open": {
+    "message": "เปิดต่อไป"
+  },
+  "reading.link.text": {
+    "message": "ข้อความของลิงก์ระบุ {named} แต่ลิงก์ไปที่ {url} เมลที่ซ่อนปลายทางของลิงก์มักเป็นการหลอกลวง"
+  },
+  "reading.link.title": {
+    "message": "ลิงก์นี้จะเปิด {url}"
+  },
+  "reading.loading": {
+    "message": "กำลังโหลด…"
+  },
+  "reading.none": {
+    "message": "เลือกรายการที่จะอ่าน"
+  },
+  "reading.pictures.always": {
+    "message": "แสดงจากผู้ส่งนี้เสมอ"
+  },
+  "reading.pictures.hidden": {
+    "message": "ซ่อนรูปภาพจากอินเทอร์เน็ตเพื่อปกป้องความเป็นส่วนตัวของคุณ"
+  },
+  "reading.pictures.show": {
+    "message": "แสดงรูปภาพ"
+  },
+  "reading.reply": {
+    "message": "ตอบกลับ"
+  },
+  "reading.reply_all": {
+    "message": "ตอบกลับทั้งหมด"
+  },
+  "reading.selected": {
+    "message": "{count, plural, other {เลือกอยู่ # ข้อความ}}"
+  },
+  "reading.to": {
+    "message": "ถึง: {address}"
+  },
+  "receipts.asked": {
+    "message": "ผู้ส่งขอให้แจ้งเมื่อคุณอ่านข้อความนี้"
+  },
+  "receipts.ignore": {
+    "message": "ละเว้น"
+  },
+  "receipts.send": {
+    "message": "ส่งใบตอบรับ"
+  },
+  "respond.quote.date": {
+    "message": "%a %d/%m/%Y %H:%M"
+  },
+  "respond.quote.header": {
+    "message": "เมื่อ {date} {from} เขียนว่า:"
+  },
+  "ribbon.accounts": {
+    "message": "บัญชี"
+  },
+  "ribbon.actions": {
+    "message": "การกระทำ"
+  },
+  "ribbon.ai": {
+    "message": "AI"
+  },
+  "ribbon.arrange": {
+    "message": "จัดเรียง"
+  },
+  "ribbon.clean_up": {
+    "message": "ล้างข้อมูล"
+  },
+  "ribbon.delete": {
+    "message": "ลบ"
+  },
+  "ribbon.go_to": {
+    "message": "ไปที่"
+  },
+  "ribbon.home": {
+    "message": "หน้าแรก"
+  },
+  "ribbon.import": {
+    "message": "นำเข้า"
+  },
+  "ribbon.mail": {
+    "message": "เมล"
+  },
+  "ribbon.move": {
+    "message": "ย้าย"
+  },
+  "ribbon.new": {
+    "message": "ใหม่"
+  },
+  "ribbon.options": {
+    "message": "ตัวเลือก"
+  },
+  "ribbon.reading": {
+    "message": "การอ่าน"
+  },
+  "ribbon.respond": {
+    "message": "ตอบกลับ"
+  },
+  "ribbon.send_receive": {
+    "message": "ส่ง/รับ"
+  },
+  "ribbon.share": {
+    "message": "แชร์"
+  },
+  "ribbon.show": {
+    "message": "แสดง"
+  },
+  "ribbon.tags": {
+    "message": "แท็ก"
+  },
+  "ribbon.zoom": {
+    "message": "ซูม"
+  },
+  "rules.account_read_failed": {
+    "message": "อ่านกฎของบัญชีไม่ได้: {reason}"
+  },
+  "rules.attachment": {
+    "message": "มีสิ่งที่แนบ"
+  },
+  "rules.bad_forward": {
+    "message": "ส่งต่อไปยังต้องเป็นที่อยู่อีเมล"
+  },
+  "rules.cancel": {
+    "message": "ยกเลิก"
+  },
+  "rules.close": {
+    "message": "ปิด"
+  },
+  "rules.delete": {
+    "message": "ลบ"
+  },
+  "rules.delete.title": {
+    "message": "ลบกฎนี้ใช่ไหม"
+  },
+  "rules.dont_move": {
+    "message": "ไม่ย้าย"
+  },
+  "rules.edit": {
+    "message": "แก้ไขกฎ"
+  },
+  "rules.empty": {
+    "message": "ยังไม่มีกฎ"
+  },
+  "rules.field.forward": {
+    "message": "ส่งต่อไปยัง"
+  },
+  "rules.field.from": {
+    "message": "จาก มีคำว่า"
+  },
+  "rules.field.move_to": {
+    "message": "ย้ายไปที่"
+  },
+  "rules.field.name": {
+    "message": "ชื่อ"
+  },
+  "rules.field.subject": {
+    "message": "เรื่องมีคำว่า"
+  },
+  "rules.field.to": {
+    "message": "ถึง มีคำว่า"
+  },
+  "rules.flag": {
+    "message": "ตั้งค่าสถานะ"
+  },
+  "rules.forward.local": {
+    "message": "การส่งต่อต้องใช้กฎที่เก็บบนเซิร์ฟเวอร์ กฎของบัญชีนี้ทำงานในแอป"
+  },
+  "rules.heading.then": {
+    "message": "ให้ทำ"
+  },
+  "rules.heading.when": {
+    "message": "เมื่อมีข้อความใหม่เข้ามา"
+  },
+  "rules.local": {
+    "message": "เซิร์ฟเวอร์นี้ไม่เก็บกฎ Sirona Mail จึงใช้กฎกับเมลใหม่ในกล่องขาเข้าขณะที่แอปเปิดอยู่"
+  },
+  "rules.locked": {
+    "message": "ทำมากกว่าที่แสดง โปรดเปลี่ยนบนเว็บ"
+  },
+  "rules.main_closed": {
+    "message": "หน้าต่างหลักถูกปิดแล้ว"
+  },
+  "rules.mark_read": {
+    "message": "ทำเครื่องหมายว่าอ่านแล้ว"
+  },
+  "rules.need_then": {
+    "message": "ระบุสิ่งที่จะทำ: ย้าย ทำเครื่องหมายว่าอ่านแล้ว หรือลบ"
+  },
+  "rules.need_when": {
+    "message": "ระบุว่าเมลใด: กรอก จาก ถึง หรือ เรื่อง"
+  },
+  "rules.new": {
+    "message": "กฎใหม่"
+  },
+  "rules.off": {
+    "message": "ปิด"
+  },
+  "rules.raise": {
+    "message": "เลื่อนขึ้น: จะตรวจสอบก่อนกฎที่อยู่ด้านบน"
+  },
+  "rules.read_failed": {
+    "message": "อ่านกฎไม่ได้: {reason}"
+  },
+  "rules.reading": {
+    "message": "กำลังอ่านกฎ…"
+  },
+  "rules.run": {
+    "message": "เรียกใช้กับกล่องขาเข้าตอนนี้"
+  },
+  "rules.sample": {
+    "message": "บัญชีตัวอย่างไม่เก็บกฎ โปรดเพิ่มบัญชีของคุณเองก่อน"
+  },
+  "rules.save": {
+    "message": "บันทึก"
+  },
+  "rules.still_reading": {
+    "message": "ยังอ่านกฎของบัญชีนี้อยู่ ลองอีกครั้งในอีกสักครู่"
+  },
+  "rules.summary.attachment": {
+    "message": "มีสิ่งที่แนบ"
+  },
+  "rules.summary.delete": {
+    "message": "ลบ"
+  },
+  "rules.summary.every": {
+    "message": "ทุกข้อความ"
+  },
+  "rules.summary.flag": {
+    "message": "ตั้งค่าสถานะ"
+  },
+  "rules.summary.forward": {
+    "message": "ส่งต่อไปยัง {to}"
+  },
+  "rules.summary.from": {
+    "message": "จาก มีคำว่า “{text}”"
+  },
+  "rules.summary.mark_read": {
+    "message": "ทำเครื่องหมายว่าอ่านแล้ว"
+  },
+  "rules.summary.move_to": {
+    "message": "ย้ายไปที่ {folder}"
+  },
+  "rules.summary.subject": {
+    "message": "เรื่องมีคำว่า “{text}”"
+  },
+  "rules.summary.to": {
+    "message": "ถึง มีคำว่า “{text}”"
+  },
+  "rules.title": {
+    "message": "กฎสำหรับ {account}"
+  },
+  "settings.ai.hint": {
+    "message": "ปิดอยู่จนกว่าจะเปิด เลือกบริการ AI และวางคีย์ API จากบัญชีของคุณที่นั่น แล้วรายชื่อโมเดลจะแสดง ข้อความจะส่งไปยังบริการนั้นเท่านั้น หากใช้ Ollama หรือ LM Studio บนคอมพิวเตอร์เครื่องนี้ จะไม่มีข้อมูลออกจากเครื่อง"
+  },
+  "settings.ai.key": {
+    "message": "คีย์ API"
+  },
+  "settings.ai.key_saved": {
+    "message": "บันทึกแล้ว พิมพ์เพื่อแทนที่ ล้างเพื่อเอาออก"
+  },
+  "settings.ai.model": {
+    "message": "โมเดล"
+  },
+  "settings.ai.never": {
+    "message": "ไม่ส่ง: เมลที่เข้ารหัส รหัสลงชื่อเข้าใช้ การรีเซ็ตรหัสผ่าน และเมลในอีเมลขยะ ส่งได้สูงสุด 12,000 อักขระต่อเมล"
+  },
+  "settings.ai.not_allowed": {
+    "message": "อนุญาต http:// แบบธรรมดาเฉพาะเซิร์ฟเวอร์ในคอมพิวเตอร์เครื่องนี้ ให้ใช้ https://"
+  },
+  "settings.ai.on": {
+    "message": "ใช้ AI"
+  },
+  "settings.ai.review": {
+    "message": "แสดงสิ่งที่การเขียนด้วย AI จะส่งก่อนส่งจริง"
+  },
+  "settings.ai.review_group": {
+    "message": "ก่อนส่ง"
+  },
+  "settings.ai.sent": {
+    "message": "ส่งใน 30 วันที่ผ่านมา"
+  },
+  "settings.ai.sent_hint": {
+    "message": "ทุกคำขอตามที่ส่งไปจริง เก็บไว้ในคอมพิวเตอร์เครื่องนี้"
+  },
+  "settings.ai.server": {
+    "message": "ที่อยู่"
+  },
+  "settings.ai.server_group": {
+    "message": "เซิร์ฟเวอร์โมเดล"
+  },
+  "settings.apply": {
+    "message": "นำไปใช้"
+  },
+  "settings.autostart": {
+    "message": "เริ่มพร้อมกับระบบ"
+  },
+  "settings.autostart.failed": {
+    "message": "ตั้งค่าให้เริ่มพร้อมกับระบบไม่ได้: {reason}"
+  },
+  "settings.badge": {
+    "message": "ไอคอนแอป"
+  },
+  "settings.badge.show": {
+    "message": "แสดงจำนวนที่ยังไม่ได้อ่านบนไอคอนแถบงาน"
+  },
+  "settings.blocked": {
+    "message": "ผู้ส่งที่ถูกบล็อก"
+  },
+  "settings.blocked.list": {
+    "message": "ถูกบล็อก"
+  },
+  "settings.cancel": {
+    "message": "ยกเลิก"
+  },
+  "settings.command_bar.ribbon": {
+    "message": "Ribbon"
+  },
+  "settings.command_bar.simplified": {
+    "message": "Ribbon แบบง่าย"
+  },
+  "settings.command_bar.toolbar": {
+    "message": "แถบเครื่องมือ"
+  },
+  "settings.commands": {
+    "message": "คำสั่ง"
+  },
+  "settings.density": {
+    "message": "ความหนาแน่น"
+  },
+  "settings.density.compact": {
+    "message": "กะทัดรัด"
+  },
+  "settings.density.normal": {
+    "message": "ปกติ"
+  },
+  "settings.density.roomy": {
+    "message": "โปร่ง"
+  },
+  "settings.directory": {
+    "message": "ไดเรกทอรีของบริษัท (LDAP)"
+  },
+  "settings.directory.address": {
+    "message": "เซิร์ฟเวอร์"
+  },
+  "settings.directory.base": {
+    "message": "ฐานการค้นหา"
+  },
+  "settings.directory.hint": {
+    "message": "บุคคลที่พบจะถูกแนะนำเมื่อคุณเขียนที่อยู่"
+  },
+  "settings.directory.password": {
+    "message": "รหัสผ่าน"
+  },
+  "settings.directory.user": {
+    "message": "ผู้ใช้"
+  },
+  "settings.empty": {
+    "message": "ถังขยะและอีเมลขยะ"
+  },
+  "settings.empty.after": {
+    "message": "ลบเมลจากถังขยะและอีเมลขยะหลังจาก"
+  },
+  "settings.empty.days": {
+    "message": "วัน"
+  },
+  "settings.empty.hint": {
+    "message": "นับจากเมื่อแอปนี้เห็นเมลที่นั่นครั้งแรก ขณะที่แอปทำงาน"
+  },
+  "settings.first_day": {
+    "message": "วันแรกของสัปดาห์"
+  },
+  "settings.first_day.monday": {
+    "message": "วันจันทร์"
+  },
+  "settings.first_day.saturday": {
+    "message": "วันเสาร์"
+  },
+  "settings.first_day.sunday": {
+    "message": "วันอาทิตย์"
+  },
+  "settings.forget": {
+    "message": "ลืม"
+  },
+  "settings.language": {
+    "message": "ภาษา"
+  },
+  "settings.language.system": {
+    "message": "ตามระบบ"
+  },
+  "settings.mark_read": {
+    "message": "การทำเครื่องหมายว่าอ่านแล้ว"
+  },
+  "settings.mark_read.after": {
+    "message": "ทำเครื่องหมายว่าอ่านแล้วหลังจาก"
+  },
+  "settings.mark_read.seconds": {
+    "message": "วินาที"
+  },
+  "settings.master": {
+    "message": "รหัสผ่านหลัก"
+  },
+  "settings.master.change": {
+    "message": "เปลี่ยน…"
+  },
+  "settings.master.forget_here": {
+    "message": "ลืมบนคอมพิวเตอร์เครื่องนี้"
+  },
+  "settings.master.forgotten": {
+    "message": "การเริ่มครั้งถัดไปจะถามรหัสผ่านหลัก"
+  },
+  "settings.master.locked": {
+    "message": "การลงชื่อเข้าใช้ที่บันทึกไว้ถูกล็อก ป้อนรหัสผ่านหลักเพื่อใช้บนคอมพิวเตอร์เครื่องนี้"
+  },
+  "settings.master.none": {
+    "message": "หากไม่มีรหัสผ่านหลัก การลงชื่อเข้าใช้ที่บันทึกไว้จะใช้ได้เฉพาะคอมพิวเตอร์เครื่องนี้ หลังติดตั้งระบบใหม่ คุณต้องลงชื่อเข้าใช้แต่ละบัญชีอีกครั้ง"
+  },
+  "settings.master.remove": {
+    "message": "เอาออก…"
+  },
+  "settings.master.set": {
+    "message": "การลงชื่อเข้าใช้ที่บันทึกไว้ถูกล็อกด้วยรหัสผ่านหลักของคุณ หลังกู้คืนโปรไฟล์นี้ ให้ป้อนครั้งเดียวเพื่อใช้งานต่อ"
+  },
+  "settings.master.set_button": {
+    "message": "ตั้งรหัสผ่านหลัก…"
+  },
+  "settings.master.unlock": {
+    "message": "ปลดล็อก…"
+  },
+  "settings.menu_bar": {
+    "message": "แสดงแถบเมนู"
+  },
+  "settings.ok": {
+    "message": "ตกลง"
+  },
+  "settings.page.ai": {
+    "message": "ผู้ช่วย AI"
+  },
+  "settings.page.appearance": {
+    "message": "รูปลักษณ์"
+  },
+  "settings.page.calendar": {
+    "message": "ปฏิทิน"
+  },
+  "settings.page.mail": {
+    "message": "เมล"
+  },
+  "settings.page.profile": {
+    "message": "โปรไฟล์"
+  },
+  "settings.pictures": {
+    "message": "รูปภาพ"
+  },
+  "settings.pictures.always": {
+    "message": "แสดงรูปภาพเสมอ"
+  },
+  "settings.pictures.hint": {
+    "message": "รูปภาพจากอินเทอร์เน็ตอาจบอกผู้ส่งว่าคุณเปิดเมลแล้ว"
+  },
+  "settings.pictures.trusted": {
+    "message": "แสดงเสมอจาก"
+  },
+  "settings.profile.back_up": {
+    "message": "สำรองโปรไฟล์…"
+  },
+  "settings.profile.folder": {
+    "message": "โฟลเดอร์โปรไฟล์"
+  },
+  "settings.profile.move_hint": {
+    "message": "หากจะย้ายไปคอมพิวเตอร์เครื่องใหม่ ให้กู้คืนข้อมูลสำรองลงในโฟลเดอร์โปรไฟล์ที่นั่น"
+  },
+  "settings.templates": {
+    "message": "เทมเพลต"
+  },
+  "settings.templates.remove": {
+    "message": "เอาออก"
+  },
+  "settings.text_size": {
+    "message": "ขนาดข้อความ"
+  },
+  "settings.text_size.larger": {
+    "message": "ใหญ่ขึ้น"
+  },
+  "settings.text_size.largest": {
+    "message": "ใหญ่ที่สุด"
+  },
+  "settings.text_size.normal": {
+    "message": "ปกติ"
+  },
+  "settings.text_size.smaller": {
+    "message": "เล็กลง"
+  },
+  "settings.theme": {
+    "message": "ธีม"
+  },
+  "settings.theme.dark": {
+    "message": "มืด"
+  },
+  "settings.theme.light": {
+    "message": "สว่าง"
+  },
+  "settings.theme.system": {
+    "message": "ระบบ"
+  },
+  "settings.title": {
+    "message": "การตั้งค่า"
+  },
+  "settings.tray.show": {
+    "message": "แสดงไอคอนในถาดระบบ"
+  },
+  "settings.undo_send": {
+    "message": "เลิกส่ง"
+  },
+  "settings.undo_send.off": {
+    "message": "ปิด"
+  },
+  "settings.undo_send.seconds": {
+    "message": "{seconds} วิ"
+  },
+  "settings.updates": {
+    "message": "การอัปเดต"
+  },
+  "settings.updates.check": {
+    "message": "แจ้งให้ทราบเมื่อมีเวอร์ชันใหม่"
+  },
+  "settings.work_hours": {
+    "message": "เวลาทำงาน"
+  },
+  "settings.zone": {
+    "message": "โซนเวลาที่สอง"
+  },
+  "settings.zone.find": {
+    "message": "ค้นหาเมือง"
+  },
+  "settings.zone.none": {
+    "message": "ไม่มี"
+  },
+  "share.choose": {
+    "message": "เลือกบัญชีที่จะส่งต่อ"
+  },
+  "share.code_apart": {
+    "message": "ส่งรหัสแยกจากข้อความ เช่น บอกด้วยวาจา ข้อความอย่างเดียวเปิดอะไรไม่ได้"
+  },
+  "share.copy": {
+    "message": "คัดลอกข้อความ"
+  },
+  "share.how": {
+    "message": "บนอุปกรณ์อีกเครื่อง: บัญชี › เพิ่มจากอุปกรณ์อื่น แล้วป้อนรหัสนี้"
+  },
+  "share.make": {
+    "message": "สร้างรหัส"
+  },
+  "share.making": {
+    "message": "กำลังสร้าง…"
+  },
+  "share.no_oauth": {
+    "message": "การลงชื่อเข้าใช้ Google และ Microsoft จะไม่ถูกส่งต่อ อุปกรณ์อีกเครื่องต้องลงชื่อเข้าใช้เอง"
+  },
+  "share.no_qr": {
+    "message": "ยาวเกินไปสำหรับรหัส QR ให้ส่งข้อความหรือไฟล์แทน"
+  },
+  "share.not_saved": {
+    "message": "ไม่ได้บันทึก: {reason}"
+  },
+  "share.passwords": {
+    "message": "พร้อมรหัสผ่าน"
+  },
+  "share.receive.about": {
+    "message": "วางข้อความที่แชร์จากอุปกรณ์อีกเครื่อง หรือเปิดไฟล์"
+  },
+  "share.receive.add": {
+    "message": "เพิ่มบัญชี"
+  },
+  "share.receive.added": {
+    "message": "{count, plural, =0 {มีบัญชีเหล่านี้ทั้งหมดอยู่แล้ว} other {เพิ่ม # บัญชีแล้ว}}"
+  },
+  "share.receive.code": {
+    "message": "รหัส"
+  },
+  "share.receive.not_added": {
+    "message": "ไม่ได้เพิ่ม {address}: {reason}"
+  },
+  "share.receive.open": {
+    "message": "เปิดไฟล์…"
+  },
+  "share.receive.opening": {
+    "message": "กำลังเปิด…"
+  },
+  "share.receive.title": {
+    "message": "เพิ่มจากอุปกรณ์อื่น"
+  },
+  "share.receive.unreadable": {
+    "message": "อ่านไฟล์ไม่ได้: {reason}"
+  },
+  "share.save": {
+    "message": "บันทึกเป็นไฟล์…"
+  },
+  "share.saved": {
+    "message": "บันทึกเป็น {path} แล้ว"
+  },
+  "share.title": {
+    "message": "แชร์บัญชี"
+  },
+  "shared.add": {
+    "message": "เพิ่ม"
+  },
+  "shared.address": {
+    "message": "ที่อยู่"
+  },
+  "shared.asking": {
+    "message": "กำลังถามเซิร์ฟเวอร์…"
+  },
+  "shared.bad_address": {
+    "message": "พิมพ์ที่อยู่อีเมลหนึ่งรายการ"
+  },
+  "shared.exists": {
+    "message": "ที่อยู่นี้เปิดอยู่ที่นี่แล้ว"
+  },
+  "shared.intro.address": {
+    "message": "พิมพ์ที่อยู่ของกล่องจดหมายที่ {owner} เปิดได้ เช่น กล่องจดหมายที่ใช้ร่วมกันของทีม ระบบจะลงชื่อเข้าใช้ในชื่อ {owner}"
+  },
+  "shared.intro.listed": {
+    "message": "กล่องจดหมายที่ผู้อื่นแชร์กับบัญชีนี้บนเซิร์ฟเวอร์ เลือกหนึ่งรายการ:"
+  },
+  "shared.list_failed": {
+    "message": "แสดงรายการกล่องจดหมายที่ใช้ร่วมกันไม่ได้: {reason}"
+  },
+  "shared.name": {
+    "message": "ชื่อ"
+  },
+  "shared.none": {
+    "message": "เซิร์ฟเวอร์ไม่มีกล่องจดหมายที่แชร์กับบัญชีนี้"
+  },
+  "shared.note": {
+    "message": "เมลที่ส่งจากกล่องนี้จะส่งในนามที่อยู่นี้ เซิร์ฟเวอร์ต้องอนุญาตให้บัญชีนี้ส่งในนามนั้น"
+  },
+  "shared.pick_one": {
+    "message": "เลือกกล่องจดหมายจากรายการ"
+  },
+  "shared.title": {
+    "message": "เพิ่มกล่องจดหมายที่ใช้ร่วมกัน"
+  },
+  "shared.unoffered": {
+    "message": "บัญชีนี้เปิดกล่องจดหมายที่ใช้ร่วมกันไม่ได้: Gmail และ POP3 ไม่มี"
+  },
+  "snooze.button": {
+    "message": "เลื่อนการแจ้ง"
+  },
+  "snooze.done": {
+    "message": "เลื่อนไปจนถึง {when}"
+  },
+  "snooze.folder_failed": {
+    "message": "สร้างโฟลเดอร์ {folder} ไม่ได้"
+  },
+  "snooze.later_today": {
+    "message": "ภายหลังในวันนี้"
+  },
+  "snooze.next_week": {
+    "message": "สัปดาห์หน้า"
+  },
+  "snooze.pick": {
+    "message": "เลือกวันและเวลา…"
+  },
+  "snooze.pick.action": {
+    "message": "เลื่อนการแจ้ง"
+  },
+  "snooze.pick.title": {
+    "message": "เลื่อนจนถึง"
+  },
+  "snooze.save_failed": {
+    "message": "ไม่ได้บันทึกการเลื่อน: {reason}"
+  },
+  "snooze.this_weekend": {
+    "message": "สุดสัปดาห์นี้"
+  },
+  "snooze.tomorrow": {
+    "message": "พรุ่งนี้"
+  },
+  "snooze.when": {
+    "message": "%a %-d %b %H:%M"
+  },
+  "tasks.cancel": {
+    "message": "ยกเลิก"
+  },
+  "tasks.change_failed": {
+    "message": "ไม่ได้เปลี่ยนงาน: {reason}"
+  },
+  "tasks.completed": {
+    "message": "เสร็จสมบูรณ์ ({count})"
+  },
+  "tasks.delete": {
+    "message": "ลบ"
+  },
+  "tasks.dialog.edit": {
+    "message": "แก้ไขงาน"
+  },
+  "tasks.due": {
+    "message": "ครบกำหนด {due}"
+  },
+  "tasks.edit": {
+    "message": "แก้ไข"
+  },
+  "tasks.empty": {
+    "message": "ไม่มีงานในรายการนี้"
+  },
+  "tasks.field.due": {
+    "message": "วันครบกำหนด"
+  },
+  "tasks.field.notes": {
+    "message": "บันทึกย่อ"
+  },
+  "tasks.field.title": {
+    "message": "ชื่อเรื่อง"
+  },
+  "tasks.loading": {
+    "message": "กำลังโหลด…"
+  },
+  "tasks.no_due": {
+    "message": "ไม่มีวันครบกำหนด"
+  },
+  "tasks.no_lists": {
+    "message": "บัญชีนี้ไม่มีรายการงาน"
+  },
+  "tasks.no_results": {
+    "message": "ไม่มีงานที่ตรงกัน"
+  },
+  "tasks.save": {
+    "message": "บันทึก"
+  },
+  "tasks.title": {
+    "message": "งาน"
+  },
+  "templates.no_subject": {
+    "message": "(ไม่มีเรื่อง)"
+  },
+  "time.at": {
+    "message": "เวลา"
+  },
+  "time.cancel": {
+    "message": "ยกเลิก"
+  },
+  "time.in_past": {
+    "message": "เลือกเวลาที่ยังมาไม่ถึง"
+  },
+  "toolbar.archive": {
+    "message": "เก็บถาวร"
+  },
+  "toolbar.back": {
+    "message": "ย้อนกลับ"
+  },
+  "toolbar.delete": {
+    "message": "ลบ"
+  },
+  "toolbar.export_contacts": {
+    "message": "ส่งออก…"
+  },
+  "toolbar.export_contacts.tip": {
+    "message": "บันทึกทุกคนเป็นไฟล์ .vcf"
+  },
+  "toolbar.flag": {
+    "message": "ตั้งค่าสถานะ"
+  },
+  "toolbar.forward": {
+    "message": "ไปข้างหน้า"
+  },
+  "toolbar.forward_mail": {
+    "message": "ส่งต่อ"
+  },
+  "toolbar.icon_size": {
+    "message": "ขนาดไอคอน"
+  },
+  "toolbar.icon_size.default": {
+    "message": "ค่าเริ่มต้น"
+  },
+  "toolbar.icon_size.huge": {
+    "message": "ใหญ่มาก (48×48)"
+  },
+  "toolbar.icon_size.large": {
+    "message": "ใหญ่ (32×32)"
+  },
+  "toolbar.icon_size.medium": {
+    "message": "กลาง (22×22)"
+  },
+  "toolbar.icon_size.small": {
+    "message": "เล็ก (16×16)"
+  },
+  "toolbar.import_contacts": {
+    "message": "นำเข้า…"
+  },
+  "toolbar.import_contacts.tip": {
+    "message": "เพิ่มบุคคลจากไฟล์ .vcf"
+  },
+  "toolbar.label": {
+    "message": "ป้ายกำกับ"
+  },
+  "toolbar.label.remove": {
+    "message": "เอา “{name}” ออก"
+  },
+  "toolbar.light_mail": {
+    "message": "เมลพื้นสว่าง"
+  },
+  "toolbar.light_mail.off": {
+    "message": "แสดงเมลในโหมดมืด"
+  },
+  "toolbar.light_mail.on": {
+    "message": "แสดงเมลในโหมดสว่าง"
+  },
+  "toolbar.move": {
+    "message": "ย้าย"
+  },
+  "toolbar.new_contact": {
+    "message": "ผู้ติดต่อใหม่"
+  },
+  "toolbar.new_event": {
+    "message": "กิจกรรมใหม่"
+  },
+  "toolbar.new_group": {
+    "message": "กลุ่มใหม่"
+  },
+  "toolbar.new_mail": {
+    "message": "เมลใหม่"
+  },
+  "toolbar.new_note": {
+    "message": "บันทึกย่อใหม่"
+  },
+  "toolbar.new_task": {
+    "message": "งานใหม่"
+  },
+  "toolbar.not_junk": {
+    "message": "ไม่ใช่อีเมลขยะ"
+  },
+  "toolbar.read_unread": {
+    "message": "อ่านแล้ว / ยังไม่ได้อ่าน"
+  },
+  "toolbar.reply": {
+    "message": "ตอบกลับ"
+  },
+  "toolbar.reply_all": {
+    "message": "ตอบกลับทั้งหมด"
+  },
+  "toolbar.report_junk": {
+    "message": "รายงาน"
+  },
+  "toolbar.side_pane": {
+    "message": "แสดงหรือซ่อนบานหน้าต่างด้านข้าง"
+  },
+  "toolbar.style.icons": {
+    "message": "ไอคอนเท่านั้น"
+  },
+  "toolbar.style.icons_text": {
+    "message": "ไอคอนและข้อความ"
+  },
+  "toolbar.style.text": {
+    "message": "ข้อความเท่านั้น"
+  },
+  "toolbar.style.text_under": {
+    "message": "ข้อความใต้ไอคอน"
+  },
+  "toolbar.tasks": {
+    "message": "งาน"
+  },
+  "toolbar.text_position": {
+    "message": "ตำแหน่งข้อความ"
+  },
+  "toolbar.today": {
+    "message": "วันนี้"
+  },
+  "tray.new_mail": {
+    "message": "เมลใหม่"
+  },
+  "tray.no_unread": {
+    "message": "ไม่มีเมลที่ยังไม่ได้อ่าน"
+  },
+  "tray.open": {
+    "message": "เปิด Sirona Mail"
+  },
+  "tray.quit": {
+    "message": "ออก"
+  },
+  "tray.unread": {
+    "message": "ยังไม่ได้อ่าน {count}"
+  },
+  "unsubscribe.button": {
+    "message": "เลิกสมัครรับ"
+  },
+  "unsubscribe.done": {
+    "message": "เลิกสมัครรับแล้ว รายชื่ออาจใช้เวลาสองสามวัน"
+  },
+  "unsubscribe.failed": {
+    "message": "ไม่ได้เลิกสมัครรับ: {reason}"
+  },
+  "unsubscribe.list": {
+    "message": "เมลนี้มาจากรายชื่อผู้รับจดหมาย"
+  },
+  "unsubscribe.text": {
+    "message": "แจ้งรายชื่อทันที ไม่มีหน้าใดเปิดขึ้น"
+  },
+  "unsubscribe.title": {
+    "message": "เลิกสมัครรับจาก {sender} ใช่ไหม"
+  },
+  "viewer.status.attachments": {
+    "message": "{count, plural, other {สิ่งที่แนบ # รายการ}}"
+  },
+  "viewer.status.fitted": {
+    "message": "ย่อให้พอดี ({percent}%)"
+  },
+  "viewer.status.html": {
+    "message": "HTML"
+  },
+  "viewer.status.pictures_blocked": {
+    "message": "บล็อกรูปภาพระยะไกลแล้ว"
+  },
+  "viewer.status.pictures_shown": {
+    "message": "แสดงรูปภาพระยะไกลแล้ว"
+  },
+  "viewer.status.plain": {
+    "message": "ข้อความธรรมดา"
+  },
+  "viewer.zoom.in": {
+    "message": "ขยาย"
+  },
+  "viewer.zoom.out": {
+    "message": "ย่อ"
+  },
+  "viewer.zoom.reset": {
+    "message": "กลับไป 100%"
+  },
+  "common.close": {
+    "message": "ปิด"
+  },
+  "common.more": {
+    "message": "การดำเนินการเพิ่มเติม"
+  },
+  "calendar.month.previous": {
+    "message": "เดือนก่อนหน้า"
+  },
+  "calendar.month.next": {
+    "message": "เดือนถัดไป"
+  },
+  "settings.ai.key_paste": {
+    "message": "วางคีย์จากเว็บไซต์ของบริการ"
+  },
+  "settings.ai.model_choose": {
+    "message": "เลือกโมเดล"
+  },
+  "settings.ai.model_find": {
+    "message": "ค้นหาโมเดล"
+  },
+  "settings.ai.model_hint": {
+    "message": "ชื่อโมเดล"
+  },
+  "settings.ai.other": {
+    "message": "เซิร์ฟเวอร์อื่น…"
+  },
+  "settings.ai.service": {
+    "message": "บริการ"
+  },
+  "settings.ai.models_failed": {
+    "message": "บริการไม่ได้ให้รายชื่อโมเดล: {reason}"
+  },
+  "ai.translate.asking": {
+    "message": "กำลังแปลเป็น{to}…"
+  },
+  "ai.translate.done": {
+    "message": "แปลแล้ว: {from} → {to}"
+  },
+  "ai.translate.into": {
+    "message": "แปลเป็น{to}"
+  },
+  "ai.translate.language": {
+    "message": "แปลเป็น"
+  },
+  "ai.translate.original": {
+    "message": "แสดงต้นฉบับ"
+  },
+  "ai.translate.check": {
+    "message": "แปลโดย {model} ซึ่งอาจผิดพลาดได้ โปรดตรวจสอบส่วนที่สำคัญ"
+  },
+  "ai.translate.nothing": {
+    "message": "เมลนี้ไม่มีข้อความให้แปล"
+  },
+  "mail.group.this_week": {
+    "message": "สัปดาห์นี้"
+  },
+  "mail.group.this_month": {
+    "message": "เดือนนี้"
+  },
+  "mail.group.last_month": {
+    "message": "เดือนที่แล้ว"
+  },
+  "settings.ai.sent_open": {
+    "message": "{count, plural, =0 {ยังไม่ได้ส่งอะไร} other {แสดง # คำขอ…}}"
+  },
+  "attachments.download": {
+    "message": "ดาวน์โหลด"
+  },
+  "attachments.print": {
+    "message": "พิมพ์"
+  },
+  "ribbon.reading_pane.right": {
+    "message": "แสดงทางด้านขวา"
+  },
+  "ribbon.reading_pane.bottom": {
+    "message": "แสดงด้านล่าง"
+  },
+  "ribbon.reading_pane.off": {
+    "message": "เต็มหน้าจอ"
+  },
+  "ribbon.reading_pane.popout": {
+    "message": "เฉพาะหน้าต่างแยก"
+  },
+  "ribbon.density.roomy": {
+    "message": "โปร่ง"
+  },
+  "ribbon.density.cozy": {
+    "message": "สบายตา"
+  },
+  "ribbon.density.compact": {
+    "message": "กะทัดรัด"
+  },
+  "ribbon.view_settings": {
+    "message": "การตั้งค่ามุมมอง"
+  },
+  "ribbon.conversations": {
+    "message": "การสนทนา"
+  },
+  "ribbon.message_preview": {
+    "message": "ตัวอย่างข้อความ"
+  },
+  "ribbon.ribbon": {
+    "message": "Ribbon"
+  },
+  "ribbon.folder_pane": {
+    "message": "บานหน้าต่างโฟลเดอร์"
+  },
+  "ribbon.reading_pane": {
+    "message": "บานหน้าต่างการอ่าน"
+  },
+  "ribbon.density": {
+    "message": "ความหนาแน่น"
+  },
+  "ribbon.settings": {
+    "message": "การตั้งค่า"
+  },
+  "ribbon.messages": {
+    "message": "ข้อความ"
+  },
+  "ribbon.layout": {
+    "message": "เค้าโครง"
+  },
+  "mail.column.from": {
+    "message": "จาก"
+  },
+  "mail.column.subject": {
+    "message": "เรื่อง"
+  },
+  "mail.column.received": {
+    "message": "ได้รับ"
+  },
+  "reading.close": {
+    "message": "ปิด"
+  },
+  "reading.previous": {
+    "message": "เมลก่อนหน้า"
+  },
+  "reading.next": {
+    "message": "เมลถัดไป"
+  },
+  "toolbar.block": {
+    "message": "บล็อก"
+  },
+  "toolbar.meeting": {
+    "message": "การประชุม"
+  },
+  "toolbar.meeting.tip": {
+    "message": "ตอบกลับด้วยการประชุม: เชิญทุกคนในเมลนี้"
+  },
+  "toolbar.categorize": {
+    "message": "จัดประเภท"
+  },
+  "toolbar.print": {
+    "message": "พิมพ์"
+  },
+  "ribbon.print": {
+    "message": "พิมพ์"
+  },
+  "calendar.span.days": {
+    "message": "{count} วัน"
+  },
+  "calendar.span.day_count": {
+    "message": "{count, plural, other {# วัน}}"
+  },
+  "ribbon.time_scale": {
+    "message": "มาตราส่วนเวลา"
+  },
+  "ribbon.time_scale.minutes": {
+    "message": "{minutes} นาที"
+  },
+  "ribbon.calendar_settings": {
+    "message": "การตั้งค่าปฏิทิน"
+  },
+  "settings.time_scale": {
+    "message": "มาตราส่วนเวลา"
+  },
+  "settings.week_numbers": {
+    "message": "แสดงหมายเลขสัปดาห์"
+  },
+  "contacts.favourites": {
+    "message": "รายการโปรด"
+  },
+  "toolbar.email_contact": {
+    "message": "อีเมล"
+  },
+  "toolbar.share_vcard": {
+    "message": "แชร์เป็น vCard"
+  },
+  "toolbar.favourite": {
+    "message": "รายการโปรด"
+  },
+  "ribbon.name_order": {
+    "message": "แสดงชื่อ"
+  },
+  "ribbon.name_order.first": {
+    "message": "ชื่อขึ้นก่อน"
+  },
+  "ribbon.name_order.last": {
+    "message": "นามสกุลขึ้นก่อน"
+  }
+}

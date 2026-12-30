@@ -1,0 +1,3644 @@
+{
+  "about.close": {
+    "message": "Zapri"
+  },
+  "about.libraries": {
+    "message": "Knjižnice"
+  },
+  "about.licence.lead": {
+    "message": "Prosta programska oprema pod licenco"
+  },
+  "about.made_with": {
+    "message": "Izdelano z"
+  },
+  "about.part.async_imap": {
+    "message": "Komunicira s strežniki IMAP."
+  },
+  "about.part.blitz": {
+    "message": "Prikazuje pošto HTML."
+  },
+  "about.part.calcard": {
+    "message": "Bere in zapisuje koledarje in vizitke."
+  },
+  "about.part.chrono": {
+    "message": "Datumi in časovni pasovi."
+  },
+  "about.part.gpui": {
+    "message": "Izrisuje okna."
+  },
+  "about.part.gpui_kit": {
+    "message": "Gumbi, seznami, meniji in pogovorna okna."
+  },
+  "about.part.hickory": {
+    "message": "Poišče poštne strežnike naslova."
+  },
+  "about.part.keyring": {
+    "message": "Hrani gesla v sistemski shrambi ključev."
+  },
+  "about.part.lettre": {
+    "message": "Pošilja pošto prek SMTP."
+  },
+  "about.part.lucide": {
+    "message": "Ikone."
+  },
+  "about.part.mail_parser": {
+    "message": "Bere in zapisuje sporočila."
+  },
+  "about.part.reqwest": {
+    "message": "Komunicira z Microsoft Graph, Gmail in spletnimi koledarji."
+  },
+  "about.part.roxmltree": {
+    "message": "Bere odgovore CalDAV in CardDAV."
+  },
+  "about.part.rusqlite": {
+    "message": "Hrani pošto za branje brez povezave."
+  },
+  "about.part.rustcrypto": {
+    "message": "Zaklene profil z glavnim geslom."
+  },
+  "about.part.rustls": {
+    "message": "Šifrira vsako povezavo."
+  },
+  "about.part.serde": {
+    "message": "Bere in zapisuje nastavitve."
+  },
+  "about.part.simple_icons": {
+    "message": "Logotip Apple na seznamu računov."
+  },
+  "about.part.spellbook": {
+    "message": "Preverja črkovanje s slovarji Hunspell."
+  },
+  "about.part.tokio": {
+    "message": "Izvaja omrežno delo."
+  },
+  "about.part.vello": {
+    "message": "Izrisuje pošto HTML in razporeja njeno besedilo."
+  },
+  "about.part.zbus": {
+    "message": "Komunicira z namizjem Linux."
+  },
+  "about.shipped": {
+    "message": "Priloženo aplikaciji"
+  },
+  "about.tagline": {
+    "message": "Pošta, koledar in stiki za vaše račune na vašem namizju."
+  },
+  "about.title": {
+    "message": "O aplikaciji {name}"
+  },
+  "about.trademarks": {
+    "message": "Google in Gmail sta blagovni znamki družbe Google LLC. Microsoft in Outlook sta blagovni znamki skupine družb Microsoft. Apple in iCloud sta blagovni znamki družbe Apple Inc., registrirani v ZDA in drugih državah. Yahoo, AOL in Fastmail so blagovne znamke svojih lastnikov. Njihova imena in logotipi samo kažejo, pri kateri storitvi je račun; Sirona Mail z njimi ni povezan in ga niso potrdili."
+  },
+  "about.trademarks.title": {
+    "message": "Blagovne znamke"
+  },
+  "about.version": {
+    "message": "Različica {version}"
+  },
+  "account.add.title": {
+    "message": "Dodajanje novega računa"
+  },
+  "account.button.back": {
+    "message": "Nazaj"
+  },
+  "account.button.cancel": {
+    "message": "Prekliči"
+  },
+  "account.button.finish": {
+    "message": "Dokončaj"
+  },
+  "account.button.next": {
+    "message": "Naprej"
+  },
+  "account.button.save": {
+    "message": "Shrani"
+  },
+  "account.check.checking": {
+    "message": "Preverjanje strežnikov …"
+  },
+  "account.check.failed": {
+    "message": "{reason} Odpravite težavo ali znova izberite Shrani, da ostane, kot je."
+  },
+  "account.edit.title": {
+    "message": "Urejanje računa"
+  },
+  "account.field.address": {
+    "message": "E-poštni naslov"
+  },
+  "account.field.aliases": {
+    "message": "Drugi naslovi"
+  },
+  "account.field.aliases.placeholder": {
+    "message": "Morebitni dodatni naslovi za pošiljanje"
+  },
+  "account.field.apple": {
+    "message": "Račun Apple"
+  },
+  "account.field.apple.placeholder": {
+    "message": "E-poštni naslov, s katerim se vpisujete v Apple"
+  },
+  "account.field.caldav.placeholder": {
+    "message": "Strežnik CalDAV: https://…"
+  },
+  "account.field.carddav.placeholder": {
+    "message": "Strežnik CardDAV: https://…"
+  },
+  "account.field.client_id": {
+    "message": "ID odjemalca"
+  },
+  "account.field.client_secret": {
+    "message": "Skrivnost odjemalca"
+  },
+  "account.field.colour": {
+    "message": "Barva"
+  },
+  "account.field.ews": {
+    "message": "Strežnik Exchange"
+  },
+  "account.field.icon": {
+    "message": "Ikona"
+  },
+  "account.field.imap": {
+    "message": "Strežnik IMAP"
+  },
+  "account.field.incoming": {
+    "message": "Pošta prek"
+  },
+  "account.field.jmap": {
+    "message": "Strežnik JMAP"
+  },
+  "account.field.name": {
+    "message": "Ime računa"
+  },
+  "account.field.name.placeholder": {
+    "message": "Domena naslova"
+  },
+  "account.field.password": {
+    "message": "Geslo"
+  },
+  "account.field.password.new": {
+    "message": "Novo geslo"
+  },
+  "account.field.password.unchanged": {
+    "message": "Nespremenjeno"
+  },
+  "account.field.pop3": {
+    "message": "Strežnik POP3"
+  },
+  "account.field.sender": {
+    "message": "Vaše ime"
+  },
+  "account.field.sender.placeholder": {
+    "message": "Vaše ime"
+  },
+  "account.field.signature": {
+    "message": "Podpis"
+  },
+  "account.field.smtp": {
+    "message": "Strežnik SMTP"
+  },
+  "account.field.username": {
+    "message": "Uporabniško ime"
+  },
+  "account.field.username.placeholder": {
+    "message": "E-poštni naslov"
+  },
+  "account.finish.note": {
+    "message": "Dokončaj odpre račun. Najprej se naložijo njegove mape in najnovejša pošta, nato koledarji in stiki."
+  },
+  "account.finish.note.google": {
+    "message": "Dokončaj odpre brskalnik za vpis v Google, nato pa račun. Najprej se naložijo njegove mape in najnovejša pošta, nato koledarji in stiki."
+  },
+  "account.finish.note.microsoft": {
+    "message": "Dokončaj odpre brskalnik za vpis v Microsoft, nato pa račun. Najprej se naložijo njegove mape in najnovejša pošta, nato koledarji in stiki."
+  },
+  "account.hint.apple": {
+    "message": "Za koledarje in stike, če se razlikuje od naslova iCloud Mail."
+  },
+  "account.hint.ews": {
+    "message": "Njegov naslov, npr. mail.example.com; doda se /EWS/Exchange.asmx. Exchange in grommunio ponujata tudi koledar in stike."
+  },
+  "account.hint.ews_username": {
+    "message": "Pogosto DOMAIN\\name ali celoten naslov; prazno pomeni naslov."
+  },
+  "account.hint.google": {
+    "message": "Podatki vaše aplikacije Google, kot opisuje README › Vpis z Google. Vpišete se v brskalniku."
+  },
+  "account.hint.jmap": {
+    "message": "Njegov naslov, npr. api.fastmail.com; seja se poišče tam."
+  },
+  "account.hint.microsoft": {
+    "message": "Podatki vaše aplikacije Microsoft Entra. Vpišete se v brskalniku."
+  },
+  "account.hint.pop3": {
+    "message": "Samo mapa Prejeto, ki ostane na strežniku; oznake o branju ostanejo v tem računalniku."
+  },
+  "account.hint.token": {
+    "message": "Če je geslo žeton API, pustite prazno."
+  },
+  "account.icon.address_first": {
+    "message": "Najprej vnesite naslov; ikono da spletno mesto njegove domene."
+  },
+  "account.icon.looking": {
+    "message": "Iskanje ikone domene {domain} …"
+  },
+  "account.icon.none": {
+    "message": "Domena {domain} nima ikone, ki bi jo ta aplikacija lahko uporabila."
+  },
+  "account.icon.not_picture": {
+    "message": "Ta datoteka ni slika, ki bi jo ta aplikacija znala prebrati."
+  },
+  "account.icon.photo": {
+    "message": "Slika računa"
+  },
+  "account.icon.photo.looking": {
+    "message": "Pridobivanje slike računa …"
+  },
+  "account.icon.photo.none": {
+    "message": "Slike ni bilo. Račun Google, vpisan pred to različico, se mora znova vpisati, da to dovoli."
+  },
+  "account.icon.photo.tooltip": {
+    "message": "Fotografija računa, s katerim se vpisujete"
+  },
+  "account.icon.picture": {
+    "message": "Slika …"
+  },
+  "account.icon.site": {
+    "message": "Ikona spletnega mesta"
+  },
+  "account.icon.site.tooltip": {
+    "message": "Ikona spletnega mesta na domeni naslova"
+  },
+  "account.icon.use": {
+    "message": "Uporabi"
+  },
+  "account.lookup.exchange": {
+    "message": "Domena {domain} uporablja Exchange ({source}): njegov naslov in vaše uporabniško ime sta izpolnjena."
+  },
+  "account.lookup.found": {
+    "message": "Najdeno v viru {source}. Preverite podatke, nato izberite Naprej."
+  },
+  "account.lookup.google": {
+    "message": "Pošta domene {domain} je pri Googlu ({source}), zato se vpiše z Google."
+  },
+  "account.lookup.looking": {
+    "message": "Iskanje strežnikov domene {domain} …"
+  },
+  "account.lookup.microsoft": {
+    "message": "Pošta domene {domain} je pri Microsoftu ({source}), zato se vpiše z Microsoft."
+  },
+  "account.lookup.none": {
+    "message": "Za domeno {domain} ni najdenih nastavitev. Vnesite njene strežnike."
+  },
+  "account.manager.about": {
+    "message": "Vklopite ali izklopite module posameznega računa. Vrstica z zavihki prikazuje račune v tem vrstnem redu."
+  },
+  "account.manager.add": {
+    "message": "Dodaj račun …"
+  },
+  "account.manager.add_shared": {
+    "message": "Dodaj nabiralnik v skupni rabi …"
+  },
+  "account.manager.auto_reply": {
+    "message": "Samodejni odgovori …"
+  },
+  "account.manager.close": {
+    "message": "Zapri"
+  },
+  "account.manager.column.account": {
+    "message": "Račun"
+  },
+  "account.manager.column.status": {
+    "message": "Stanje"
+  },
+  "account.manager.edit": {
+    "message": "Uredi …"
+  },
+  "account.manager.move_down": {
+    "message": "Premakni navzdol"
+  },
+  "account.manager.move_up": {
+    "message": "Premakni navzgor"
+  },
+  "account.manager.receive": {
+    "message": "Iz druge naprave …"
+  },
+  "account.manager.remove": {
+    "message": "Odstrani …"
+  },
+  "account.manager.rules": {
+    "message": "Pravila …"
+  },
+  "account.manager.samples": {
+    "message": "Dokler ne dodate svojih računov, so prikazani vzorčni."
+  },
+  "account.manager.share": {
+    "message": "Daj v skupno rabo …"
+  },
+  "account.manager.title": {
+    "message": "Računi"
+  },
+  "account.password.aol": {
+    "message": "Geslo za aplikacijo: AOL, Account security › Generate app password."
+  },
+  "account.password.fastmail": {
+    "message": "Geslo za aplikacijo: Fastmail, Settings › Privacy & Security › App passwords."
+  },
+  "account.password.icloud": {
+    "message": "Geslo za posamezno aplikacijo: account.apple.com › Sign-In and Security."
+  },
+  "account.password.yahoo": {
+    "message": "Geslo za aplikacijo: Yahoo, Account security › Generate app password."
+  },
+  "account.problem.address": {
+    "message": "Vnesite e-poštni naslov računa."
+  },
+  "account.problem.aliases": {
+    "message": "Drugi naslovi: {reason}"
+  },
+  "account.problem.caldav": {
+    "message": "Vnesite naslov koledarskega strežnika ali pustite Koledar izklopljen."
+  },
+  "account.problem.carddav": {
+    "message": "Vnesite naslov strežnika stikov ali pustite Stike izklopljene."
+  },
+  "account.problem.ews_server": {
+    "message": "Vnesite naslov strežnika Exchange."
+  },
+  "account.problem.google_app": {
+    "message": "Za vpis z Google sta potrebna ID odjemalca in skrivnost vaše aplikacije (README › Vpis z Google)."
+  },
+  "account.problem.imap_server": {
+    "message": "Vnesite strežnik IMAP."
+  },
+  "account.problem.jmap_server": {
+    "message": "Vnesite naslov seje JMAP."
+  },
+  "account.problem.locked": {
+    "message": "Shranjeni vpisi so zaklenjeni. Najprej jih odklenite v Nastavitve › Profil."
+  },
+  "account.problem.microsoft_app": {
+    "message": "Za vpis z Microsoft je potreben ID odjemalca vaše aplikacije."
+  },
+  "account.problem.no_service": {
+    "message": "Vklopite vsaj enega."
+  },
+  "account.problem.password": {
+    "message": "Vnesite geslo."
+  },
+  "account.problem.password_not_saved": {
+    "message": "Gesla ni bilo mogoče shraniti v profil."
+  },
+  "account.problem.pop3_server": {
+    "message": "Vnesite strežnik POP3."
+  },
+  "account.problem.port": {
+    "message": "{text} ni številka vrat."
+  },
+  "account.problem.sending_remove": {
+    "message": "Sporočilo se pošilja. Račun odstranite, ko bo poslano."
+  },
+  "account.problem.sending_save": {
+    "message": "Sporočilo se pošilja. Znova shranite, ko bo poslano."
+  },
+  "account.problem.window_closed": {
+    "message": "Glavno okno je zaprto."
+  },
+  "account.provider.fastmail.about": {
+    "message": "Pošta, koledarji in stiki Fastmail"
+  },
+  "account.provider.google.about": {
+    "message": "Gmail ali Google Workspace"
+  },
+  "account.provider.icloud.about": {
+    "message": "iCloud Mail, Koledar in Stiki"
+  },
+  "account.provider.microsoft.about": {
+    "message": "Outlook.com, Microsoft 365 (služba ali šola)"
+  },
+  "account.provider.other": {
+    "message": "Drug e-poštni račun"
+  },
+  "account.provider.other.about": {
+    "message": "Kateri koli ponudnik; njegovi strežniki se poiščejo"
+  },
+  "account.provider.yahoo.about": {
+    "message": "Yahoo Mail in Koledar"
+  },
+  "account.remove.confirm": {
+    "message": "Odstrani"
+  },
+  "account.remove.text": {
+    "message": "Naslov {address} bo odstranjen iz aplikacije Sirona Mail skupaj s shranjenim vpisom ter pošto, koledarji in stiki, shranjenimi v tem računalniku. Na strežniku ostanejo."
+  },
+  "account.remove.title": {
+    "message": "Želite odstraniti {name}?"
+  },
+  "account.service.calendar.about": {
+    "message": "Dogodki njegovih koledarjev v modulu Koledar."
+  },
+  "account.service.contacts.about": {
+    "message": "Njegovi imeniki v modulu Stiki."
+  },
+  "account.service.mail.about": {
+    "message": "Njegove mape in sporočila v modulu Pošta."
+  },
+  "account.service.no_server": {
+    "message": "Strežnik zanj ni nastavljen. Dodajte ga z Uredi …."
+  },
+  "account.service.not_offered": {
+    "message": "Ta ponudnik tega ne ponuja drugim aplikacijam."
+  },
+  "account.service.notes.about": {
+    "message": "Njegovi zapiski v modulu Zapiski (Exchange in grommunio)."
+  },
+  "account.service.tasks.about": {
+    "message": "Njegovi seznami opravil v modulu Opravila."
+  },
+  "account.service.unoffered": {
+    "message": "Strežnik tega računu ne ponuja, zato je bilo izklopljeno. Če želite znova preveriti, uredite in shranite račun."
+  },
+  "account.status.connected": {
+    "message": "Povezano"
+  },
+  "account.status.connecting": {
+    "message": "Povezovanje …"
+  },
+  "account.status.failed": {
+    "message": "Ni uspelo"
+  },
+  "account.status.not_opened": {
+    "message": "Še ni odprto"
+  },
+  "account.status.off": {
+    "message": "Izklopljeno"
+  },
+  "account.status.sign_in": {
+    "message": "Potreben je vpis"
+  },
+  "account.status.signing_in": {
+    "message": "Vpisovanje …"
+  },
+  "account.step.connect.about": {
+    "message": "Vpišite se in povejte, kje je pošta."
+  },
+  "account.step.connect.title": {
+    "message": "Poveži"
+  },
+  "account.step.finish.about": {
+    "message": "Poimenujte račun in izberite, kako je prikazan."
+  },
+  "account.step.finish.title": {
+    "message": "Dokončanje"
+  },
+  "account.step.provider.about": {
+    "message": "Za nadaljevanje izberite ponudnika e-pošte."
+  },
+  "account.step.provider.title": {
+    "message": "Ponudnik"
+  },
+  "account.step.services.about": {
+    "message": "Izberite, kaj prinese račun."
+  },
+  "account.step.services.title": {
+    "message": "Storitve"
+  },
+  "ai.asking": {
+    "message": "Sprašujem model {model} …"
+  },
+  "ai.copy": {
+    "message": "Kopiraj"
+  },
+  "ai.failed": {
+    "message": "Strežnik modela je odgovoril: {reason}"
+  },
+  "ai.held.encrypted": {
+    "message": "Šifrirana pošta se modelu nikoli ne pošlje."
+  },
+  "ai.held.junk": {
+    "message": "Pošta v neželeni pošti se modelu nikoli ne pošlje."
+  },
+  "ai.held.secret": {
+    "message": "Kode za vpis in ponastavitve gesel se modelu nikoli ne pošljejo."
+  },
+  "ai.not_allowed": {
+    "message": "Navaden http:// je dovoljen samo za strežnik v tem računalniku."
+  },
+  "ai.review.more": {
+    "message": "{count, plural, one {Še # znak, po pošiljanju naveden v Nastavitve › AI} two {Še # znaka, po pošiljanju navedena v Nastavitve › AI} few {Še # znaki, po pošiljanju navedeni v Nastavitve › AI} other {Še # znakov, po pošiljanju navedenih v Nastavitve › AI}}"
+  },
+  "ai.review.send": {
+    "message": "Pošlji"
+  },
+  "ai.review.server": {
+    "message": "Strežnik: {server}"
+  },
+  "ai.review.stop": {
+    "message": "Ne sprašuj več"
+  },
+  "ai.review.title": {
+    "message": "Želite to poslati modelu {model}?"
+  },
+  "ai.summary": {
+    "message": "Povzetek"
+  },
+  "app.no_tabs": {
+    "message": "Noben račun nima vklopljenega modula. Vklopite jih v oknu Računi v meniju zobnika."
+  },
+  "app.password.placeholder": {
+    "message": "Geslo"
+  },
+  "app.quit": {
+    "message": "Izhod"
+  },
+  "app.samples.banner": {
+    "message": "Vzorčni računi. Svoje dodajte na seznamu računov na vrhu stranske vrstice."
+  },
+  "app.samples.failed": {
+    "message": "Vzorčni računi: {reason}"
+  },
+  "app.search.calendar": {
+    "message": "Išči po koledarju"
+  },
+  "app.search.contacts": {
+    "message": "Išči po stikih"
+  },
+  "app.search.mail": {
+    "message": "Išči po pošti"
+  },
+  "app.search.notes": {
+    "message": "Išči po zapiskih"
+  },
+  "app.search.tasks": {
+    "message": "Išči po opravilih"
+  },
+  "app.signins_reset": {
+    "message": "Shranjenih vpisov v tem računalniku ni bilo mogoče odpreti. Znova se vpišite v svoje račune. Da se to ne ponovi, nastavite glavno geslo v Nastavitve › Profil."
+  },
+  "app.task.add.placeholder": {
+    "message": "Dodaj opravilo"
+  },
+  "app.unoffered.notes": {
+    "message": "Račun {account} nima zapiskov, do katerih bi Sirona Mail lahko dostopal, zato je njegov modul Zapiski izklopljen."
+  },
+  "app.unoffered.tasks": {
+    "message": "Račun {account} nima opravil, do katerih bi Sirona Mail lahko dostopal, zato je njegov modul Opravila izklopljen."
+  },
+  "app.update.available": {
+    "message": "Izšla je različica {version} aplikacije {name}."
+  },
+  "app.update.bad_checksum": {
+    "message": "Prenos se ne ujema s kontrolno vsoto, zato ni bil nameščen."
+  },
+  "app.update.failed": {
+    "message": "Posodobitev ni bila nameščena: {reason}"
+  },
+  "app.update.install": {
+    "message": "Namesti"
+  },
+  "app.update.installed": {
+    "message": "Nova aplikacija {name} je nameščena. Za uporabo jo znova zaženite."
+  },
+  "app.update.installing": {
+    "message": "Prenašanje različice {version} …"
+  },
+  "app.update.no_checksum": {
+    "message": "Izdaja ne navaja kontrolne vsote programa za ta računalnik, zato ni bil nameščen."
+  },
+  "app.update.no_file": {
+    "message": "Ta izdaja nima programa za ta računalnik; prenesite ga z njene strani."
+  },
+  "app.update.not_writable": {
+    "message": "V mapo {folder} ni mogoče pisati; če je aplikacijo namestil sistem, jo posodobite z upraviteljem paketov sistema."
+  },
+  "app.update.restart": {
+    "message": "Znova zaženi"
+  },
+  "app.update.whats_new": {
+    "message": "Oglejte si novosti"
+  },
+  "app.view.calendar": {
+    "message": "Koledar"
+  },
+  "app.view.contacts": {
+    "message": "Stiki"
+  },
+  "app.view.mail": {
+    "message": "Pošta"
+  },
+  "app.view.notes": {
+    "message": "Zapiski"
+  },
+  "app.view.tasks": {
+    "message": "Opravila"
+  },
+  "attachments.message_file": {
+    "message": "sporocilo"
+  },
+  "attachments.open_as": {
+    "message": "Odpri v …"
+  },
+  "attachments.open_external": {
+    "message": "Odpri v privzeti aplikaciji"
+  },
+  "attachments.open_preview": {
+    "message": "Predogled"
+  },
+  "attachments.open_tab": {
+    "message": "Odpri v novem zavihku"
+  },
+  "attachments.preview.close": {
+    "message": "Zapri"
+  },
+  "attachments.preview.open": {
+    "message": "Odpri v drugi aplikaciji"
+  },
+  "attachments.save": {
+    "message": "Shrani …"
+  },
+  "attachments.save_all": {
+    "message": "Shrani vse …"
+  },
+  "attachments.save_dialog_failed": {
+    "message": "Pogovornega okna za shranjevanje ni bilo mogoče odpreti: {reason}"
+  },
+  "attachments.save_failed": {
+    "message": "Datoteke {file} ni bilo mogoče shraniti: {reason}"
+  },
+  "attachments.save_here": {
+    "message": "Shrani sem"
+  },
+  "attachments.source_file": {
+    "message": "izvorna koda sporocila"
+  },
+  "attachments.winmail_unreadable": {
+    "message": "Te datoteke winmail.dat ni bilo mogoče prebrati."
+  },
+  "auto_reply.cancel": {
+    "message": "Prekliči"
+  },
+  "auto_reply.contacts_only": {
+    "message": "Odgovori samo osebam iz mojih stikov"
+  },
+  "auto_reply.exchange.address": {
+    "message": "Za samodejne odgovore mora biti vpisno ime računa njegov e-poštni naslov."
+  },
+  "auto_reply.first_day": {
+    "message": "Prvi dan"
+  },
+  "auto_reply.first_day.none": {
+    "message": "Od zdaj"
+  },
+  "auto_reply.last_before_first": {
+    "message": "Zadnji dan je pred prvim."
+  },
+  "auto_reply.last_day": {
+    "message": "Zadnji dan"
+  },
+  "auto_reply.last_day.none": {
+    "message": "Do izklopa"
+  },
+  "auto_reply.main_closed": {
+    "message": "Glavno okno je zaprto."
+  },
+  "auto_reply.message": {
+    "message": "Sporočilo"
+  },
+  "auto_reply.no_text": {
+    "message": "Napišite odgovor, ki naj se pošilja."
+  },
+  "auto_reply.on": {
+    "message": "Pošiljaj samodejne odgovore"
+  },
+  "auto_reply.read_failed": {
+    "message": "Nastavitev ni bilo mogoče prebrati: {reason}"
+  },
+  "auto_reply.reading": {
+    "message": "Branje nastavitev …"
+  },
+  "auto_reply.save": {
+    "message": "Shrani"
+  },
+  "auto_reply.save_failed": {
+    "message": "Ni shranjeno: {reason}"
+  },
+  "auto_reply.saving": {
+    "message": "Shranjevanje …"
+  },
+  "auto_reply.subject": {
+    "message": "Zadeva"
+  },
+  "auto_reply.title": {
+    "message": "Samodejni odgovori"
+  },
+  "calendar.agenda.empty": {
+    "message": "Nič ni načrtovano"
+  },
+  "calendar.agenda.today": {
+    "message": "Danes, {day}"
+  },
+  "calendar.all_day": {
+    "message": "Ves dan"
+  },
+  "calendar.birthday": {
+    "message": "Rojstni dan: {name}"
+  },
+  "calendar.birthday.age": {
+    "message": "Rojstni dan: {name} ({age})"
+  },
+  "calendar.birthdays": {
+    "message": "Rojstni dnevi"
+  },
+  "calendar.card.accepted": {
+    "message": "Sprejeto"
+  },
+  "calendar.card.declined": {
+    "message": "Zavrnjeno"
+  },
+  "calendar.card.delete": {
+    "message": "Izbriši"
+  },
+  "calendar.card.edit": {
+    "message": "Uredi"
+  },
+  "calendar.card.join": {
+    "message": "Pridruži se"
+  },
+  "calendar.card.more_people": {
+    "message": "{count, plural, one {in še #} two {in še #} few {in še #} other {in še #}}"
+  },
+  "calendar.card.no_reply": {
+    "message": "Ni odgovora"
+  },
+  "calendar.card.organizer": {
+    "message": "Organizator"
+  },
+  "calendar.card.tentative": {
+    "message": "Pogojno"
+  },
+  "calendar.changed_elsewhere": {
+    "message": "medtem je bil spremenjen ali izbrisan drugje. Koledar ga zdaj prikazuje, kakršen je."
+  },
+  "calendar.country.australia": {
+    "message": "Avstralija"
+  },
+  "calendar.country.austria": {
+    "message": "Avstrija"
+  },
+  "calendar.country.brazil": {
+    "message": "Brazilija"
+  },
+  "calendar.country.bulgaria": {
+    "message": "Bolgarija"
+  },
+  "calendar.country.canada": {
+    "message": "Kanada"
+  },
+  "calendar.country.china": {
+    "message": "Kitajska"
+  },
+  "calendar.country.croatia": {
+    "message": "Hrvaška"
+  },
+  "calendar.country.czechia": {
+    "message": "Češka"
+  },
+  "calendar.country.denmark": {
+    "message": "Danska"
+  },
+  "calendar.country.finland": {
+    "message": "Finska"
+  },
+  "calendar.country.france": {
+    "message": "Francija"
+  },
+  "calendar.country.germany": {
+    "message": "Nemčija"
+  },
+  "calendar.country.greece": {
+    "message": "Grčija"
+  },
+  "calendar.country.hungary": {
+    "message": "Madžarska"
+  },
+  "calendar.country.india": {
+    "message": "Indija"
+  },
+  "calendar.country.ireland": {
+    "message": "Irska"
+  },
+  "calendar.country.italy": {
+    "message": "Italija"
+  },
+  "calendar.country.japan": {
+    "message": "Japonska"
+  },
+  "calendar.country.latvia": {
+    "message": "Latvija"
+  },
+  "calendar.country.lithuania": {
+    "message": "Litva"
+  },
+  "calendar.country.mexico": {
+    "message": "Mehika"
+  },
+  "calendar.country.netherlands": {
+    "message": "Nizozemska"
+  },
+  "calendar.country.new_zealand": {
+    "message": "Nova Zelandija"
+  },
+  "calendar.country.norway": {
+    "message": "Norveška"
+  },
+  "calendar.country.poland": {
+    "message": "Poljska"
+  },
+  "calendar.country.portugal": {
+    "message": "Portugalska"
+  },
+  "calendar.country.romania": {
+    "message": "Romunija"
+  },
+  "calendar.country.russia": {
+    "message": "Rusija"
+  },
+  "calendar.country.slovakia": {
+    "message": "Slovaška"
+  },
+  "calendar.country.slovenia": {
+    "message": "Slovenija"
+  },
+  "calendar.country.spain": {
+    "message": "Španija"
+  },
+  "calendar.country.sweden": {
+    "message": "Švedska"
+  },
+  "calendar.country.switzerland": {
+    "message": "Švica"
+  },
+  "calendar.country.turkey": {
+    "message": "Turčija"
+  },
+  "calendar.country.ukraine": {
+    "message": "Ukrajina"
+  },
+  "calendar.country.united_kingdom": {
+    "message": "Združeno kraljestvo"
+  },
+  "calendar.country.united_states": {
+    "message": "Združene države"
+  },
+  "calendar.date.agenda": {
+    "message": "%A, %-d. %B"
+  },
+  "calendar.date.month": {
+    "message": "%B"
+  },
+  "calendar.date.short": {
+    "message": "%a, %-d. %b"
+  },
+  "calendar.date.short_time": {
+    "message": "%a, %-d. %b, %H:%M"
+  },
+  "calendar.date.short_year": {
+    "message": "%a, %-d. %b %Y"
+  },
+  "calendar.date.weekday": {
+    "message": "%a"
+  },
+  "calendar.delete.button": {
+    "message": "Izbriši"
+  },
+  "calendar.delete.text": {
+    "message": "Koledar in vsi njegovi dogodki bodo izbrisani s strežnika."
+  },
+  "calendar.delete.title": {
+    "message": "Želite izbrisati {name}?"
+  },
+  "calendar.dialog.cancel": {
+    "message": "Prekliči"
+  },
+  "calendar.dialog.checking": {
+    "message": "Preverjanje povezave …"
+  },
+  "calendar.dialog.colour": {
+    "message": "Barva"
+  },
+  "calendar.dialog.country": {
+    "message": "Država"
+  },
+  "calendar.dialog.edit": {
+    "message": "Urejanje koledarja"
+  },
+  "calendar.dialog.holidays": {
+    "message": "Dodajanje praznikov"
+  },
+  "calendar.dialog.link": {
+    "message": "Povezava"
+  },
+  "calendar.dialog.link_placeholder": {
+    "message": "https://… ali webcal://…"
+  },
+  "calendar.dialog.name": {
+    "message": "Ime"
+  },
+  "calendar.dialog.name_or_own": {
+    "message": "Ime (če je prazno, se uporabi ime koledarja)"
+  },
+  "calendar.dialog.new": {
+    "message": "Nov koledar"
+  },
+  "calendar.dialog.no_link": {
+    "message": "Prilepite povezavo do koledarja."
+  },
+  "calendar.dialog.no_name": {
+    "message": "Vnesite ime."
+  },
+  "calendar.dialog.not_a_calendar": {
+    "message": "Povezava ni vrnila koledarja: {reason}"
+  },
+  "calendar.dialog.save": {
+    "message": "Shrani"
+  },
+  "calendar.dialog.subscribe": {
+    "message": "Naročanje na koledar"
+  },
+  "calendar.dialog.subscribe_button": {
+    "message": "Naroči se"
+  },
+  "calendar.holidays.name": {
+    "message": "Prazniki – {country}"
+  },
+  "calendar.import.button": {
+    "message": "Uvozi"
+  },
+  "calendar.list.add": {
+    "message": "Dodaj koledar"
+  },
+  "calendar.list.delete": {
+    "message": "Izbriši …"
+  },
+  "calendar.list.edit": {
+    "message": "Uredi …"
+  },
+  "calendar.list.empty": {
+    "message": "Za ta račun ni koledarjev."
+  },
+  "calendar.list.export": {
+    "message": "Izvozi …"
+  },
+  "calendar.list.heading": {
+    "message": "MOJI KOLEDARJI"
+  },
+  "calendar.list.holidays": {
+    "message": "Dodaj praznike …"
+  },
+  "calendar.list.import": {
+    "message": "Uvozi dogodke …"
+  },
+  "calendar.list.new": {
+    "message": "Nov koledar …"
+  },
+  "calendar.list.subscribe": {
+    "message": "Naroči se na koledar …"
+  },
+  "calendar.list.unsubscribe": {
+    "message": "Odjava od koledarja …"
+  },
+  "calendar.loading": {
+    "message": "Nalaganje …"
+  },
+  "calendar.mini.weekdays": {
+    "message": "Po To Sr Če Pe So Ne"
+  },
+  "calendar.month.more": {
+    "message": "Še {count}"
+  },
+  "calendar.search.none": {
+    "message": "Ni ustreznih dogodkov"
+  },
+  "calendar.span.agenda": {
+    "message": "Dnevni red"
+  },
+  "calendar.span.day": {
+    "message": "Dan"
+  },
+  "calendar.span.month": {
+    "message": "Mesec"
+  },
+  "calendar.span.week": {
+    "message": "Teden"
+  },
+  "calendar.span.work_week": {
+    "message": "Delovni teden"
+  },
+  "calendar.span.year": {
+    "message": "Leto"
+  },
+  "calendar.subscribe.sample_account": {
+    "message": "Vzorčni računi ne hranijo naročnin. Najprej dodajte svoj račun."
+  },
+  "calendar.subscribed": {
+    "message": "Naročeni koledar"
+  },
+  "calendar.unsubscribe.button": {
+    "message": "Odjavi se"
+  },
+  "calendar.unsubscribe.text": {
+    "message": "Njegovi dogodki bodo odstranjeni iz koledarja tega računa. V viru se nič ne spremeni."
+  },
+  "calendar.unsubscribe.title": {
+    "message": "Se želite odjaviti od koledarja {name}?"
+  },
+  "calendar.week_number": {
+    "message": "T{week}"
+  },
+  "calendar.when.all_day": {
+    "message": "{day} · Ves dan"
+  },
+  "calendar.when.all_days": {
+    "message": "{first} – {last} · Ves dan"
+  },
+  "calendar.when.range": {
+    "message": "{from} – {to}"
+  },
+  "calendar.when.times": {
+    "message": "{day} · {from} – {to}"
+  },
+  "command.ahead": {
+    "message": "Naprej"
+  },
+  "command.back": {
+    "message": "Nazaj"
+  },
+  "command.close_tab": {
+    "message": "Zapri zavihek"
+  },
+  "command.collapse_ribbon": {
+    "message": "Strni trak"
+  },
+  "command.delete_folder": {
+    "message": "Izbriši mapo …"
+  },
+  "command.empty_folder": {
+    "message": "Izprazni mapo …"
+  },
+  "command.find": {
+    "message": "Išči"
+  },
+  "command.import_mail": {
+    "message": "Uvozi pošto …"
+  },
+  "command.mark_all_read": {
+    "message": "Označi vse kot prebrano"
+  },
+  "command.new_contact": {
+    "message": "Nov stik"
+  },
+  "command.new_event": {
+    "message": "Nov dogodek"
+  },
+  "command.new_folder": {
+    "message": "Nova mapa …"
+  },
+  "command.new_mail": {
+    "message": "Novo sporočilo"
+  },
+  "command.new_note": {
+    "message": "Nov zapisek"
+  },
+  "command.new_task": {
+    "message": "Novo opravilo"
+  },
+  "command.next_mail": {
+    "message": "Naslednje sporočilo"
+  },
+  "command.next_tab": {
+    "message": "Naslednji zavihek"
+  },
+  "command.previous_mail": {
+    "message": "Prejšnje sporočilo"
+  },
+  "command.previous_tab": {
+    "message": "Prejšnji zavihek"
+  },
+  "command.quit": {
+    "message": "Izhod"
+  },
+  "command.rename_folder": {
+    "message": "Preimenuj mapo …"
+  },
+  "command.select_all": {
+    "message": "Izberi vso pošto"
+  },
+  "command.send_receive": {
+    "message": "Preveri novo pošto"
+  },
+  "command.settings": {
+    "message": "Nastavitve …"
+  },
+  "command.side_pane": {
+    "message": "Stransko podokno"
+  },
+  "command.summarize": {
+    "message": "Povzemi"
+  },
+  "command.translate": {
+    "message": "Prevedi"
+  },
+  "command.zoom_reset": {
+    "message": "Dejanska velikost"
+  },
+  "composer.account_gone": {
+    "message": "Naslov {address} je bil odstranjen iz računov, zato z njega ni mogoče pošiljati."
+  },
+  "composer.ai": {
+    "message": "AI"
+  },
+  "composer.ai.ask": {
+    "message": "Vprašaj"
+  },
+  "composer.ai.asking": {
+    "message": "Sprašujem …"
+  },
+  "composer.ai.discard": {
+    "message": "Zavrzi"
+  },
+  "composer.ai.keep": {
+    "message": "Vstavi"
+  },
+  "composer.ai.placeholder": {
+    "message": "Kaj naj pove? Ob izbranem besedilu: kako ga spremeniti"
+  },
+  "composer.ai.tooltip": {
+    "message": "Napiši iz zapiskov ali preoblikuj izbrano besedilo"
+  },
+  "composer.attach": {
+    "message": "Priloži datoteko"
+  },
+  "composer.attach.chooser_failed": {
+    "message": "Izbirnika datotek ni bilo mogoče odpreti: {reason}"
+  },
+  "composer.attach.failed": {
+    "message": "Datoteke »{name}« ni mogoče priložiti: {reason}"
+  },
+  "composer.attach.folder": {
+    "message": "»{name}« je mapa; priložiti je mogoče samo datoteke."
+  },
+  "composer.attach.prompt": {
+    "message": "Priloži"
+  },
+  "composer.attachment.remove": {
+    "message": "Odstrani"
+  },
+  "composer.bad_address": {
+    "message": "{field}: »{wrong}« ni e-poštni naslov."
+  },
+  "composer.cannot_save": {
+    "message": "Osnutka ni mogoče shraniti, ker njegovega računa ali glavnega okna ni več. Kopirajte besedilo ali ga zavrzite."
+  },
+  "composer.check.no_subject": {
+    "message": "Sporočilo nima zadeve."
+  },
+  "composer.check.promised_file": {
+    "message": "V sporočilu piše »{word}«, vendar ni nič priloženo."
+  },
+  "composer.check.send_anyway": {
+    "message": "Želite vseeno poslati?"
+  },
+  "composer.check.send_untitled": {
+    "message": "Želite poslati brez zadeve?"
+  },
+  "composer.discard": {
+    "message": "Zavrzi"
+  },
+  "composer.discard.text": {
+    "message": "Sporočilo ne bo poslano, njegov osnutek pa bo izbrisan."
+  },
+  "composer.discard.title": {
+    "message": "Želite zavreči to sporočilo?"
+  },
+  "composer.draft_failed": {
+    "message": "Osnutek ni bil shranjen: {reason}"
+  },
+  "composer.field.bcc": {
+    "message": "Skp"
+  },
+  "composer.field.cc": {
+    "message": "Kp"
+  },
+  "composer.field.from": {
+    "message": "Od"
+  },
+  "composer.field.subject": {
+    "message": "Zadeva"
+  },
+  "composer.field.to": {
+    "message": "Za"
+  },
+  "composer.format.bold": {
+    "message": "Krepko"
+  },
+  "composer.format.bullets": {
+    "message": "Označeni seznam"
+  },
+  "composer.format.clear": {
+    "message": "Počisti oblikovanje"
+  },
+  "composer.format.color": {
+    "message": "Barva besedila"
+  },
+  "composer.format.color.none": {
+    "message": "Brez"
+  },
+  "composer.format.highlight": {
+    "message": "Poudarjanje"
+  },
+  "composer.format.italic": {
+    "message": "Ležeče"
+  },
+  "composer.format.link": {
+    "message": "Povezava"
+  },
+  "composer.format.link.address": {
+    "message": "Povezava do"
+  },
+  "composer.format.link.apply": {
+    "message": "Uporabi"
+  },
+  "composer.format.link.remove": {
+    "message": "Odstrani povezavo"
+  },
+  "composer.format.numbers": {
+    "message": "Oštevilčen seznam"
+  },
+  "composer.format.picture": {
+    "message": "Vstavi sliko"
+  },
+  "composer.format.font": {
+    "message": "Pisava"
+  },
+  "composer.format.font.reader": {
+    "message": "Privzeta pisava"
+  },
+  "composer.format.size": {
+    "message": "Velikost pisave"
+  },
+  "composer.format.size.reader": {
+    "message": "Privzeto"
+  },
+  "composer.format.pasted": {
+    "message": "Prilepljena slika"
+  },
+  "composer.format.picture.not_image": {
+    "message": "{name} ni slika; raje ga priložite."
+  },
+  "composer.format.strike": {
+    "message": "Prečrtano"
+  },
+  "composer.format.underline": {
+    "message": "Podčrtano"
+  },
+  "composer.later": {
+    "message": "Pošlji pozneje"
+  },
+  "composer.later.pick": {
+    "message": "Izberi datum in uro …"
+  },
+  "composer.later.title": {
+    "message": "Pošlji ob"
+  },
+  "composer.main_closed": {
+    "message": "Glavno okno je zaprto, zato sporočila ni mogoče poslati."
+  },
+  "composer.message_not_sent": {
+    "message": "Sporočilo ni bilo poslano: {reason}"
+  },
+  "composer.new": {
+    "message": "Novo sporočilo"
+  },
+  "composer.no_recipient": {
+    "message": "Dodajte vsaj enega prejemnika."
+  },
+  "composer.no_sender": {
+    "message": "Noben račun tukaj ne pošilja pošte. V oknu Računi enemu vklopite modul Pošta."
+  },
+  "composer.not_sent": {
+    "message": "Ni poslano: {reason}"
+  },
+  "composer.open_failed": {
+    "message": "Okna novega sporočila ni bilo mogoče odpreti: {reason}"
+  },
+  "composer.receipt": {
+    "message": "Potrdilo o branju"
+  },
+  "composer.receipt.tooltip": {
+    "message": "Zahtevaj obvestilo o branju; aplikacije številnih pošiljateljev to prezrejo"
+  },
+  "composer.send": {
+    "message": "Pošlji"
+  },
+  "composer.sending": {
+    "message": "Pošiljanje …"
+  },
+  "composer.suggestion.group": {
+    "message": "skupina · {count, plural, one {# oseba} two {# osebi} few {# osebe} other {# oseb}}"
+  },
+  "composer.templates": {
+    "message": "Predloge"
+  },
+  "composer.templates.save": {
+    "message": "Shrani kot predlogo"
+  },
+  "composer.templates.saved": {
+    "message": "Shranjeno kot predloga »{name}«."
+  },
+  "contacts.all": {
+    "message": "Stiki"
+  },
+  "contacts.bad_address": {
+    "message": "»{address}« ni naslov."
+  },
+  "contacts.book.default": {
+    "message": "Moji stiki"
+  },
+  "contacts.cancel": {
+    "message": "Prekliči"
+  },
+  "contacts.card.birthday": {
+    "message": "Rojstni dan"
+  },
+  "contacts.card.email": {
+    "message": "E-POŠTA"
+  },
+  "contacts.card.people": {
+    "message": "OSEBE"
+  },
+  "contacts.card.phone": {
+    "message": "TELEFON"
+  },
+  "contacts.delete": {
+    "message": "Izbriši"
+  },
+  "contacts.delete.button": {
+    "message": "Izbriši"
+  },
+  "contacts.delete.text": {
+    "message": "Stik bo izbrisan iz imenika računa."
+  },
+  "contacts.delete.title": {
+    "message": "Želite izbrisati {name}?"
+  },
+  "contacts.directory": {
+    "message": "Imenik"
+  },
+  "contacts.edit": {
+    "message": "Uredi"
+  },
+  "contacts.edit.title": {
+    "message": "Urejanje stika"
+  },
+  "contacts.exchange.too_many": {
+    "message": "Exchange za stik hrani tri naslove in tri telefonske številke."
+  },
+  "contacts.export.file": {
+    "message": "stiki"
+  },
+  "contacts.field.email": {
+    "message": "E-pošta"
+  },
+  "contacts.field.name": {
+    "message": "Ime"
+  },
+  "contacts.field.one_per_line": {
+    "message": "eden na vrstico"
+  },
+  "contacts.field.organization": {
+    "message": "Organizacija"
+  },
+  "contacts.field.phone": {
+    "message": "Telefon"
+  },
+  "contacts.field.photo": {
+    "message": "Slika"
+  },
+  "contacts.group.edit.title": {
+    "message": "Urejanje skupine"
+  },
+  "contacts.group.empty": {
+    "message": "V skupino dodajte vsaj eno osebo."
+  },
+  "contacts.group.members": {
+    "message": "Osebe"
+  },
+  "contacts.group.members_hint": {
+    "message": "Ena na vrstico: Ime <naslov>"
+  },
+  "contacts.group.new.title": {
+    "message": "Nova skupina"
+  },
+  "contacts.group.no_card": {
+    "message": "Apple v skupini hrani samo osebe z vizitko stika; najprej jo dodajte za: {addresses}"
+  },
+  "contacts.group.people": {
+    "message": "{count, plural, one {# oseba} two {# osebi} few {# osebe} other {# oseb}}"
+  },
+  "contacts.group.unsupported": {
+    "message": "V tem računu ni mogoče ustvarjati ali spreminjati skupin."
+  },
+  "contacts.import.button": {
+    "message": "Uvozi"
+  },
+  "contacts.loading": {
+    "message": "Nalaganje …"
+  },
+  "contacts.missing_name": {
+    "message": "Napišite ime ali naslov."
+  },
+  "contacts.new.title": {
+    "message": "Nov stik"
+  },
+  "contacts.none": {
+    "message": "Ni stikov"
+  },
+  "contacts.none_match": {
+    "message": "Ni ustreznih stikov"
+  },
+  "contacts.photo.choose": {
+    "message": "Izberi sliko …"
+  },
+  "contacts.photo.not_picture": {
+    "message": "Ta datoteka ni slika, ki bi jo ta aplikacija znala prebrati."
+  },
+  "contacts.photo.remove": {
+    "message": "Odstrani"
+  },
+  "contacts.save": {
+    "message": "Shrani"
+  },
+  "contacts.select": {
+    "message": "Izberite stik"
+  },
+  "contacts.window_closed": {
+    "message": "Glavno okno je zaprto."
+  },
+  "contacts.write_to_all": {
+    "message": "Piši vsem"
+  },
+  "dates.full": {
+    "message": "%A, %-d. %B %Y"
+  },
+  "dates.month_year": {
+    "message": "%B %Y"
+  },
+  "dates.range": {
+    "message": "{first} – {last}"
+  },
+  "dates.range.date": {
+    "message": "%-d. %B %Y"
+  },
+  "dates.range.day_year": {
+    "message": "%-d. %B %Y"
+  },
+  "dates.range.month_day": {
+    "message": "%-d. %B"
+  },
+  "dates.range.month_day_year": {
+    "message": "%-d. %B %Y"
+  },
+  "dates.weekday_time": {
+    "message": "%a %H:%M"
+  },
+  "event.add_meeting_link": {
+    "message": "Dodaj povezavo za sestanek"
+  },
+  "event.availability.asking": {
+    "message": "Sprašujem …"
+  },
+  "event.availability.day_after": {
+    "message": "Dan pozneje"
+  },
+  "event.availability.day_before": {
+    "message": "Dan prej"
+  },
+  "event.availability.free_at": {
+    "message": "Vsi so prosti ob"
+  },
+  "event.availability.no_free_time": {
+    "message": "Med 7:00 in 21:00 ni časa, ko bi bili prosti vsi."
+  },
+  "event.availability.unknown": {
+    "message": "neznano"
+  },
+  "event.calendars_loading": {
+    "message": "Koledarji se še nalagajo."
+  },
+  "event.cancel": {
+    "message": "Prekliči"
+  },
+  "event.check_availability": {
+    "message": "Preveri razpoložljivost"
+  },
+  "event.delete.button": {
+    "message": "Izbriši"
+  },
+  "event.delete.text": {
+    "message": "Izbrisan bo iz koledarja na strežniku."
+  },
+  "event.delete.title": {
+    "message": "Želite izbrisati {title}?"
+  },
+  "event.delete.title_untitled": {
+    "message": "Želite izbrisati ta dogodek?"
+  },
+  "event.dialog.edit": {
+    "message": "Urejanje dogodka"
+  },
+  "event.dialog.edit_all": {
+    "message": "Urejanje vseh dogodkov"
+  },
+  "event.dialog.edit_one": {
+    "message": "Urejanje tega dogodka"
+  },
+  "event.dialog.new": {
+    "message": "Nov dogodek"
+  },
+  "event.end_before_start": {
+    "message": "Konec je pred začetkom."
+  },
+  "event.field.all_day": {
+    "message": "Ves dan"
+  },
+  "event.field.calendar": {
+    "message": "Koledar"
+  },
+  "event.field.end": {
+    "message": "Konec"
+  },
+  "event.field.every": {
+    "message": "Interval"
+  },
+  "event.field.invite": {
+    "message": "Povabi"
+  },
+  "event.field.notes": {
+    "message": "Zapiski"
+  },
+  "event.field.place": {
+    "message": "Mesto"
+  },
+  "event.field.private": {
+    "message": "Zasebno"
+  },
+  "event.field.reminder": {
+    "message": "Opomnik"
+  },
+  "event.field.repeat": {
+    "message": "Ponavljanje"
+  },
+  "event.field.show_as": {
+    "message": "Pokaži kot"
+  },
+  "event.field.start": {
+    "message": "Začetek"
+  },
+  "event.field.title": {
+    "message": "Naslov"
+  },
+  "event.field.until": {
+    "message": "Do"
+  },
+  "event.field.zone": {
+    "message": "Časovni pas"
+  },
+  "event.invite.bad_addresses": {
+    "message": "Nekateri naslovi za povabilo niso pravilni."
+  },
+  "event.invite.none_yet": {
+    "message": "Najprej napišite, koga želite povabiti."
+  },
+  "event.invite.placeholder": {
+    "message": "Morebitni naslovi za povabilo"
+  },
+  "event.main_window_closed": {
+    "message": "Glavno okno je zaprto."
+  },
+  "event.no_days": {
+    "message": "Izberite dneve."
+  },
+  "event.no_title": {
+    "message": "(Brez naslova)"
+  },
+  "event.no_writable_calendar": {
+    "message": "Ta račun nima koledarja, v katerega bi bilo mogoče dodajati dogodke."
+  },
+  "event.reminder.at_start": {
+    "message": "Ob začetku"
+  },
+  "event.reminder.days": {
+    "message": "{count, plural, one {# dan prej} two {# dneva prej} few {# dni prej} other {# dni prej}}"
+  },
+  "event.reminder.hours": {
+    "message": "{count, plural, one {# uro prej} two {# uri prej} few {# ure prej} other {# ur prej}}"
+  },
+  "event.reminder.minutes": {
+    "message": "{count, plural, one {# minuto prej} two {# minuti prej} few {# minute prej} other {# minut prej}}"
+  },
+  "event.reminder.none": {
+    "message": "Brez"
+  },
+  "event.reminder.weeks": {
+    "message": "{count, plural, one {# teden prej} two {# tedna prej} few {# tedne prej} other {# tednov prej}}"
+  },
+  "event.repeat.as_it_is": {
+    "message": "Kot je"
+  },
+  "event.repeat.bad_every": {
+    "message": "Vnesite interval ponavljanja od 1 do 99."
+  },
+  "event.repeat.daily": {
+    "message": "Vsak dan"
+  },
+  "event.repeat.every_n": {
+    "message": "Interval: {count} ({unit})"
+  },
+  "event.repeat.monthly": {
+    "message": "Vsak mesec"
+  },
+  "event.repeat.never": {
+    "message": "Nikoli"
+  },
+  "event.repeat.no_end": {
+    "message": "Brez konca"
+  },
+  "event.repeat.repeats": {
+    "message": "Se ponavlja"
+  },
+  "event.repeat.unit.days": {
+    "message": "dnevi"
+  },
+  "event.repeat.unit.months": {
+    "message": "meseci"
+  },
+  "event.repeat.unit.weeks": {
+    "message": "tedni"
+  },
+  "event.repeat.unit.years": {
+    "message": "leta"
+  },
+  "event.repeat.until": {
+    "message": "do {day}"
+  },
+  "event.repeat.until_before_start": {
+    "message": "Ponavljanje se konča, preden se dogodek začne."
+  },
+  "event.repeat.weekdays": {
+    "message": "Vsak delovni dan"
+  },
+  "event.repeat.weekly": {
+    "message": "Vsak teden"
+  },
+  "event.repeat.yearly": {
+    "message": "Vsako leto"
+  },
+  "event.save": {
+    "message": "Shrani"
+  },
+  "event.series.all": {
+    "message": "Vsi dogodki"
+  },
+  "event.series.cancel": {
+    "message": "Prekliči"
+  },
+  "event.series.delete.text": {
+    "message": "Želite izbrisati samo ta dogodek ali vse dogodke niza?"
+  },
+  "event.series.delete.title": {
+    "message": "Brisanje ponavljajočega se dogodka"
+  },
+  "event.series.edit.text": {
+    "message": "Želite spremeniti samo ta dogodek ali vse dogodke niza?"
+  },
+  "event.series.edit.title": {
+    "message": "Urejanje ponavljajočega se dogodka"
+  },
+  "event.series.move.text": {
+    "message": "Želite premakniti samo ta dogodek ali vse dogodke niza?"
+  },
+  "event.series.move.title": {
+    "message": "Premik ponavljajočega se dogodka"
+  },
+  "event.series.this": {
+    "message": "Ta dogodek"
+  },
+  "event.show_as.away": {
+    "message": "Odsoten"
+  },
+  "event.show_as.busy": {
+    "message": "Zaseden"
+  },
+  "event.show_as.free": {
+    "message": "Prost"
+  },
+  "event.show_as.tentative": {
+    "message": "Pogojno"
+  },
+  "folder.cancel": {
+    "message": "Prekliči"
+  },
+  "folder.connecting": {
+    "message": "Povezovanje …"
+  },
+  "folder.delete.button": {
+    "message": "Izbriši"
+  },
+  "folder.delete.label.text": {
+    "message": "Njegova pošta ostane v mapi Vsa pošta."
+  },
+  "folder.delete.label.title": {
+    "message": "Želite izbrisati oznako {label}?"
+  },
+  "folder.delete.text": {
+    "message": "Mapa, njene podmape in vsa njihova pošta bodo izbrisane s strežnika."
+  },
+  "folder.delete.title": {
+    "message": "Želite trajno izbrisati mapo {folder}?"
+  },
+  "folder.delete.to_trash.text": {
+    "message": "Mapa in pošta v njej se premakneta v mapo {trash}, od koder ju je mogoče obnoviti."
+  },
+  "folder.delete.to_trash.title": {
+    "message": "Želite mapo {folder} premakniti v mapo {trash}?"
+  },
+  "folder.empty.button": {
+    "message": "Izprazni"
+  },
+  "folder.empty.text": {
+    "message": "Vsa pošta v njej bo trajno izbrisana."
+  },
+  "folder.empty.title": {
+    "message": "Želite izprazniti mapo {folder}?"
+  },
+  "folder.failed.create": {
+    "message": "Mapa ni bila ustvarjena: {reason}"
+  },
+  "folder.failed.delete": {
+    "message": "Mapa ni bila izbrisana: {reason}"
+  },
+  "folder.failed.empty": {
+    "message": "Mapa ni bila izpraznjena: {reason}"
+  },
+  "folder.failed.move": {
+    "message": "Mapa ni bila premaknjena: {reason}"
+  },
+  "folder.failed.rename": {
+    "message": "Mapa ni bila preimenovana: {reason}"
+  },
+  "folder.heading": {
+    "message": "MAPE"
+  },
+  "folder.import.button": {
+    "message": "Uvozi"
+  },
+  "folder.import.done": {
+    "message": "{count, plural, one {Uvoženo je # sporočilo.} two {Uvoženi sta # sporočili.} few {Uvožena so # sporočila.} other {Uvoženih je # sporočil.}}"
+  },
+  "folder.import.failed": {
+    "message": "Pošta ni bila uvožena: {reason}"
+  },
+  "folder.loading": {
+    "message": "Nalaganje …"
+  },
+  "folder.menu.delete": {
+    "message": "Izbriši mapo"
+  },
+  "folder.menu.empty": {
+    "message": "Izprazni mapo"
+  },
+  "folder.menu.import": {
+    "message": "Uvozi pošto …"
+  },
+  "folder.menu.new": {
+    "message": "Nova mapa …"
+  },
+  "folder.menu.rename": {
+    "message": "Preimenuj …"
+  },
+  "folder.name.missing": {
+    "message": "Vnesite ime."
+  },
+  "folder.name.placeholder": {
+    "message": "Ime"
+  },
+  "folder.new.tip": {
+    "message": "Nova mapa"
+  },
+  "folder.new.title": {
+    "message": "Nova mapa"
+  },
+  "folder.rename.title": {
+    "message": "Preimenovanje mape"
+  },
+  "folder.retry": {
+    "message": "Poskusi znova"
+  },
+  "folder.role.all": {
+    "message": "Vsa pošta"
+  },
+  "folder.role.archive": {
+    "message": "Arhiv"
+  },
+  "folder.role.drafts": {
+    "message": "Osnutki"
+  },
+  "folder.role.flagged": {
+    "message": "Z zastavico"
+  },
+  "folder.role.important": {
+    "message": "Pomembno"
+  },
+  "folder.role.inbox": {
+    "message": "Prejeto"
+  },
+  "folder.role.junk": {
+    "message": "Neželena pošta"
+  },
+  "folder.role.sent": {
+    "message": "Poslani elementi"
+  },
+  "folder.role.trash": {
+    "message": "Izbrisani elementi"
+  },
+  "folder.save": {
+    "message": "Shrani"
+  },
+  "folder.sign_in.browser": {
+    "message": "Sirona Mail odpre {provider} v brskalniku. Tam se vpišite in dovolite dostop do pošte, koledarja in stikov."
+  },
+  "folder.sign_in.button": {
+    "message": "Vpis"
+  },
+  "folder.sign_in.open_again": {
+    "message": "Znova odpri {provider}"
+  },
+  "folder.sign_in.password": {
+    "message": "Vnesite geslo računa. Nekateri ponudniki, na primer iCloud, zahtevajo geslo za posamezno aplikacijo iz varnostnih nastavitev računa."
+  },
+  "folder.sign_in.title": {
+    "message": "Vpis v {address}"
+  },
+  "folder.sign_in.waiting": {
+    "message": "Dokončajte vpis na strani {provider} v brskalniku."
+  },
+  "folder.sign_in.with": {
+    "message": "Vpis z računom {provider}"
+  },
+  "invitation.accept": {
+    "message": "Sprejmi"
+  },
+  "invitation.answer_failed": {
+    "message": "Na povabilo ni bilo odgovorjeno: {reason}"
+  },
+  "invitation.answering": {
+    "message": "Odgovarjanje …"
+  },
+  "invitation.cancelled": {
+    "message": "Ta dogodek je bil odpovedan."
+  },
+  "invitation.decline": {
+    "message": "Zavrni"
+  },
+  "invitation.mail.cancel.subject": {
+    "message": "Odpovedano: {title}"
+  },
+  "invitation.mail.cancel.text": {
+    "message": "{who} odpoveduje dogodek {title}, {when}."
+  },
+  "invitation.mail.subject": {
+    "message": "Povabilo: {title}"
+  },
+  "invitation.mail.text": {
+    "message": "{who} vas vabi: {title}, {when}."
+  },
+  "invitation.mail.update.subject": {
+    "message": "Posodobljeno: {title}"
+  },
+  "invitation.mail.update.text": {
+    "message": "{who} spreminja dogodek {title}. Novi termin: {when}."
+  },
+  "invitation.organizer": {
+    "message": "Organizator: {who}"
+  },
+  "invitation.remove": {
+    "message": "Odstrani iz koledarja"
+  },
+  "invitation.removed": {
+    "message": "Odstranjeno iz vašega koledarja."
+  },
+  "invitation.reply.subject": {
+    "message": "{answer, select, accepted {Sprejeto} tentative {Pogojno} other {Zavrnjeno}}: {title}"
+  },
+  "invitation.reply.text": {
+    "message": "{answer, select, accepted {{who}: povabilo sprejeto.} tentative {{who}: povabilo pogojno sprejeto.} other {{who}: povabilo zavrnjeno.}}"
+  },
+  "invitation.sent": {
+    "message": "Povabila so na poti."
+  },
+  "invitation.tentative": {
+    "message": "Pogojno"
+  },
+  "invitation.they_answered": {
+    "message": "{answer, select, accepted {{who}: sprejeto.} tentative {{who}: pogojno sprejeto.} declined {{who}: zavrnjeno.} other {{who}: odgovorjeno.}}"
+  },
+  "invitation.you_answered": {
+    "message": "{answer, select, accepted {Sprejeli ste.} tentative {Pogojno ste sprejeli.} declined {Zavrnili ste.} other {Odgovorili ste.}}"
+  },
+  "keys.accounts": {
+    "message": "Preklopi na račun na tem mestu"
+  },
+  "keys.archive": {
+    "message": "Arhiviraj izbrano pošto"
+  },
+  "keys.close_tab": {
+    "message": "Zapri zavihek s sporočilom"
+  },
+  "keys.delete": {
+    "message": "Izbriši izbrano pošto"
+  },
+  "keys.forward": {
+    "message": "Posreduj"
+  },
+  "keys.move": {
+    "message": "Premikanje po seznamu pošte"
+  },
+  "keys.new_mail": {
+    "message": "Novo sporočilo"
+  },
+  "keys.reply": {
+    "message": "Odgovori"
+  },
+  "keys.reply_all": {
+    "message": "Odgovori vsem"
+  },
+  "keys.search": {
+    "message": "Išči"
+  },
+  "keys.select_all": {
+    "message": "Izberi vso pošto na seznamu"
+  },
+  "keys.select_more": {
+    "message": "Izberi več pošte"
+  },
+  "keys.send": {
+    "message": "Pošlji v urejevalniku sporočila"
+  },
+  "keys.settings": {
+    "message": "Nastavitve"
+  },
+  "keys.spans": {
+    "message": "Dan, delovni teden, teden, mesec, leto, dnevni red"
+  },
+  "keys.step": {
+    "message": "Koledar nazaj in naprej"
+  },
+  "keys.switcher": {
+    "message": "Seznam računov; puščice in Enter izberejo, Esc zapre"
+  },
+  "keys.tabs": {
+    "message": "Naslednji zavihek s sporočilom (Shift: prejšnji)"
+  },
+  "keys.title": {
+    "message": "Bližnjice na tipkovnici"
+  },
+  "keys.today": {
+    "message": "Koledar na danes"
+  },
+  "keys.views": {
+    "message": "Pošta, koledar, stiki"
+  },
+  "mail.categories.bad_name": {
+    "message": "»{name}« tukaj ni mogoče hraniti kot kategorijo."
+  },
+  "mail.categories.unsupported": {
+    "message": "Ta račun ne hrani kategorij."
+  },
+  "mail.code.copied": {
+    "message": "Koda {code} je kopirana."
+  },
+  "mail.code.copy": {
+    "message": "Kopiraj kodo"
+  },
+  "mail.delete_for_good.button": {
+    "message": "Izbriši"
+  },
+  "mail.delete_for_good.text": {
+    "message": "Ni jih mogoče obnoviti."
+  },
+  "mail.delete_for_good.title": {
+    "message": "{count, plural, =1 {Želite trajno izbrisati to sporočilo?} two {Želite trajno izbrisati # sporočili?} few {Želite trajno izbrisati # sporočila?} other {Želite trajno izbrisati # sporočil?}}"
+  },
+  "mail.done.archived": {
+    "message": "Arhivirano."
+  },
+  "mail.done.deleted": {
+    "message": "Izbrisano."
+  },
+  "mail.done.labelled": {
+    "message": "Dodana oznaka {label}."
+  },
+  "mail.done.moved": {
+    "message": "Premaknjeno v mapo {folder}."
+  },
+  "mail.done.to_junk": {
+    "message": "Premaknjeno v neželeno pošto."
+  },
+  "mail.done.to_trash": {
+    "message": "Premaknjeno v izbrisane elemente."
+  },
+  "mail.done.unlabelled": {
+    "message": "Oznaka {label} je odstranjena."
+  },
+  "mail.filter": {
+    "message": "Filtriraj"
+  },
+  "mail.filter.all": {
+    "message": "Vse"
+  },
+  "mail.filter.attachments": {
+    "message": "Z datotekami"
+  },
+  "mail.filter.flagged": {
+    "message": "Z zastavico"
+  },
+  "mail.filter.to_me": {
+    "message": "Zame"
+  },
+  "mail.filter.unread": {
+    "message": "Neprebrano"
+  },
+  "mail.folder.unknown": {
+    "message": "mapa"
+  },
+  "mail.group.last_week": {
+    "message": "Prejšnji teden"
+  },
+  "mail.group.today": {
+    "message": "Danes"
+  },
+  "mail.group.yesterday": {
+    "message": "Včeraj"
+  },
+  "mail.labels_gmail_only": {
+    "message": "oznake ima samo Gmail"
+  },
+  "mail.list.conversations": {
+    "message": "Pokaži kot pogovore"
+  },
+  "mail.list.empty": {
+    "message": "V mapi {folder} ni ničesar"
+  },
+  "mail.list.empty.attachments": {
+    "message": "V mapi {folder} ni ničesar z datotekami"
+  },
+  "mail.list.empty.flagged": {
+    "message": "V mapi {folder} ni ničesar z zastavico"
+  },
+  "mail.list.empty.to_me": {
+    "message": "V mapi {folder} ni ničesar za vas"
+  },
+  "mail.list.empty.unread": {
+    "message": "V mapi {folder} ni ničesar neprebranega"
+  },
+  "mail.list.loading": {
+    "message": "Nalaganje …"
+  },
+  "mail.list.no_results": {
+    "message": "Ni zadetkov"
+  },
+  "mail.list.no_results_in": {
+    "message": "Ni zadetkov v mapi {folder}"
+  },
+  "mail.list.searching": {
+    "message": "Iskanje …"
+  },
+  "mail.menu.archive": {
+    "message": "Arhiviraj"
+  },
+  "mail.menu.block_sender": {
+    "message": "Blokiraj pošiljatelja"
+  },
+  "mail.menu.categories": {
+    "message": "Kategorije"
+  },
+  "mail.menu.create_rule": {
+    "message": "Ustvari pravilo …"
+  },
+  "mail.menu.delete": {
+    "message": "Izbriši"
+  },
+  "mail.menu.flag": {
+    "message": "Označi z zastavico"
+  },
+  "mail.menu.open_tab": {
+    "message": "Odpri v novem zavihku"
+  },
+  "mail.menu.open_window": {
+    "message": "Odpri v novem oknu"
+  },
+  "mail.menu.print": {
+    "message": "Natisni …"
+  },
+  "mail.menu.save_eml": {
+    "message": "Shrani kot .eml …"
+  },
+  "mail.menu.unflag": {
+    "message": "Odstrani zastavico"
+  },
+  "mail.menu.view_source": {
+    "message": "Prikaži izvorno kodo"
+  },
+  "mail.missing.all_mail": {
+    "message": "Ta račun nima mape Vsa pošta."
+  },
+  "mail.missing.archive": {
+    "message": "Ta račun nima mape Arhiv."
+  },
+  "mail.missing.inbox": {
+    "message": "Ta račun nima mape Prejeto."
+  },
+  "mail.missing.junk": {
+    "message": "Ta račun nima mape Neželena pošta."
+  },
+  "mail.missing.trash": {
+    "message": "Ta račun nima mape Izbrisani elementi."
+  },
+  "mail.move_failed": {
+    "message": "Ni premaknjeno: {reason}"
+  },
+  "mail.new.count": {
+    "message": "{count, plural, one {# novo sporočilo} two {# novi sporočili} few {# nova sporočila} other {# novih sporočil}}"
+  },
+  "mail.no_subject": {
+    "message": "(Brez zadeve)"
+  },
+  "mail.search.in_all_accounts": {
+    "message": "»{query}« v vseh računih"
+  },
+  "mail.search.in_all_folders": {
+    "message": "»{query}« v vseh mapah"
+  },
+  "mail.search.in_folder": {
+    "message": "»{query}« v mapi {folder}"
+  },
+  "mail.search.scope.account": {
+    "message": "Vse mape"
+  },
+  "mail.search.scope.all": {
+    "message": "Vsi računi"
+  },
+  "mail.search.scope.folder": {
+    "message": "Ta mapa"
+  },
+  "mail.sort": {
+    "message": "Razvrsti"
+  },
+  "mail.sort.a_first": {
+    "message": "A na vrhu"
+  },
+  "mail.sort.date": {
+    "message": "Datum"
+  },
+  "mail.sort.from": {
+    "message": "Od"
+  },
+  "mail.sort.newest_first": {
+    "message": "Najnovejše na vrhu"
+  },
+  "mail.sort.oldest_first": {
+    "message": "Najstarejše na vrhu"
+  },
+  "mail.sort.subject": {
+    "message": "Zadeva"
+  },
+  "mail.sort.z_first": {
+    "message": "Ž na vrhu"
+  },
+  "mail.tab.drop_here": {
+    "message": "Spustite sem, da se odpre v novem zavihku"
+  },
+  "mail.tab.messages": {
+    "message": "{count, plural, one {# sporočilo} two {# sporočili} few {# sporočila} other {# sporočil}}"
+  },
+  "mail.tab.no_message": {
+    "message": "Ni sporočila"
+  },
+  "mail.undo": {
+    "message": "Razveljavi"
+  },
+  "menu.edit": {
+    "message": "Uredi"
+  },
+  "menu.file": {
+    "message": "Datoteka"
+  },
+  "menu.folder": {
+    "message": "Mapa"
+  },
+  "menu.go": {
+    "message": "Pojdi"
+  },
+  "menu.help": {
+    "message": "Pomoč"
+  },
+  "menu.hide_app": {
+    "message": "Skrij Sirona Mail"
+  },
+  "menu.hide_others": {
+    "message": "Skrij druge"
+  },
+  "menu.message": {
+    "message": "Sporočilo"
+  },
+  "menu.minimize": {
+    "message": "Pomanjšaj"
+  },
+  "menu.services": {
+    "message": "Storitve"
+  },
+  "menu.show_all": {
+    "message": "Pokaži vse"
+  },
+  "menu.tools": {
+    "message": "Orodja"
+  },
+  "menu.view": {
+    "message": "Ogled"
+  },
+  "menu.zoom": {
+    "message": "Povečaj"
+  },
+  "notes.change_failed": {
+    "message": "Zapiska ni bilo mogoče shraniti: {reason}"
+  },
+  "notes.delete": {
+    "message": "Izbriši zapisek"
+  },
+  "notes.empty": {
+    "message": "Zapiskov še ni."
+  },
+  "notes.loading": {
+    "message": "Nalaganje zapiskov …"
+  },
+  "notes.no_results": {
+    "message": "Noben zapisek ne ustreza."
+  },
+  "notes.none_open": {
+    "message": "Izberite zapisek ali napišite novega."
+  },
+  "notify.calendar.not_changed": {
+    "message": "Koledar ni bil spremenjen: {reason}"
+  },
+  "notify.calendar_file.failed": {
+    "message": "Datoteka koledarja ni bila obdelana: {reason}"
+  },
+  "notify.contact.not_changed": {
+    "message": "Stik ni bil spremenjen: {reason}"
+  },
+  "notify.contacts_file.failed": {
+    "message": "Datoteka stikov ni bila obdelana: {reason}"
+  },
+  "notify.labels.not_changed": {
+    "message": "Oznake niso bile spremenjene: {reason}"
+  },
+  "notify.reminder.no_title": {
+    "message": "(Brez naslova)"
+  },
+  "notify.reminder.snooze": {
+    "message": "Preloži za {minutes} min"
+  },
+  "notify.rule.not_saved": {
+    "message": "Pravilo ni bilo shranjeno: {reason}"
+  },
+  "outbox.account_gone": {
+    "message": "Računa {account} za pošiljanje ni več; sporočilo je znova odprto."
+  },
+  "outbox.failed": {
+    "message": "»{subject}« ni bilo poslano: {reason}. Sporočilo je znova odprto."
+  },
+  "outbox.later": {
+    "message": "Poslano bo {when}, če bo aplikacija takrat zagnana. Če želite to ustaviti, odprite osnutek."
+  },
+  "outbox.save_failed": {
+    "message": "Mapa V pošiljanju ni bila shranjena: {reason}"
+  },
+  "outbox.sending": {
+    "message": "Pošiljanje …"
+  },
+  "outbox.undo": {
+    "message": "Razveljavi"
+  },
+  "outbox.unscheduled": {
+    "message": "Ne bo poslano pozneje."
+  },
+  "print.cc": {
+    "message": "Kp"
+  },
+  "print.date": {
+    "message": "%A, %-d. %B %Y %H:%M"
+  },
+  "print.date_label": {
+    "message": "Datum"
+  },
+  "print.from": {
+    "message": "Od"
+  },
+  "print.open_first": {
+    "message": "Odprite sporočilo in ga nato natisnite."
+  },
+  "print.to": {
+    "message": "Za"
+  },
+  "print.write_failed": {
+    "message": "Strani za tiskanje ni bilo mogoče zapisati: {reason}"
+  },
+  "profile.backup.done": {
+    "message": "Profil je varnostno kopiran v {path}"
+  },
+  "profile.backup.failed": {
+    "message": "Varnostno kopiranje ni uspelo: {reason}"
+  },
+  "profile.backup.here": {
+    "message": "Kopiraj sem"
+  },
+  "profile.backup.picker_failed": {
+    "message": "Izbirnika map ni bilo mogoče odpreti: {reason}"
+  },
+  "profile.cancel": {
+    "message": "Prekliči"
+  },
+  "profile.change.button": {
+    "message": "Spremeni geslo"
+  },
+  "profile.change.done": {
+    "message": "Glavno geslo je spremenjeno."
+  },
+  "profile.change.title": {
+    "message": "Sprememba glavnega gesla"
+  },
+  "profile.field.current": {
+    "message": "Trenutno geslo"
+  },
+  "profile.field.master": {
+    "message": "Glavno geslo"
+  },
+  "profile.field.new": {
+    "message": "Novo geslo"
+  },
+  "profile.field.repeat": {
+    "message": "Ponovite geslo"
+  },
+  "profile.forget.button": {
+    "message": "Pozabi vpise"
+  },
+  "profile.forget.text": {
+    "message": "Računi, pošta in nastavitve ostanejo; v vsak račun se znova vpišete."
+  },
+  "profile.forget.title": {
+    "message": "Želite pozabiti shranjene vpise?"
+  },
+  "profile.forgot": {
+    "message": "Pozabil sem ga"
+  },
+  "profile.problem.differ": {
+    "message": "Gesli se ne ujemata."
+  },
+  "profile.problem.not_saved": {
+    "message": "Profila ni bilo mogoče shraniti."
+  },
+  "profile.problem.too_short": {
+    "message": "Vsaj 8 znakov."
+  },
+  "profile.problem.wrong": {
+    "message": "To ni glavno geslo."
+  },
+  "profile.remove.about": {
+    "message": "Shranjeni vpisi bodo nato delovali samo v tem računalniku."
+  },
+  "profile.remove.button": {
+    "message": "Odstrani geslo"
+  },
+  "profile.remove.done": {
+    "message": "Glavno geslo je odstranjeno."
+  },
+  "profile.remove.title": {
+    "message": "Odstranitev glavnega gesla"
+  },
+  "profile.set.about": {
+    "message": "Zaklene shranjene vpise. Po obnovitvi profila v novem sistemu ga vnesete enkrat in nadaljujete, kjer ste končali. Če ga pozabite, ga ni mogoče obnoviti."
+  },
+  "profile.set.button": {
+    "message": "Nastavi geslo"
+  },
+  "profile.set.done": {
+    "message": "Glavno geslo je nastavljeno."
+  },
+  "profile.set.title": {
+    "message": "Nastavitev glavnega gesla"
+  },
+  "profile.unlock.about": {
+    "message": "Vnesite glavno geslo tega profila, da uporabite njegove shranjene vpise."
+  },
+  "profile.unlock.button": {
+    "message": "Odkleni"
+  },
+  "profile.unlock.done": {
+    "message": "Shranjeni vpisi so odklenjeni."
+  },
+  "profile.unlock.title": {
+    "message": "Odklenite svoj profil"
+  },
+  "profile.working": {
+    "message": "Obdelava …"
+  },
+  "rail.accounts": {
+    "message": "Računi"
+  },
+  "rail.add_account": {
+    "message": "Dodaj račun"
+  },
+  "rail.menu.about": {
+    "message": "O aplikaciji Sirona Mail"
+  },
+  "rail.menu.accounts": {
+    "message": "Računi …"
+  },
+  "rail.menu.add_account": {
+    "message": "Dodaj račun …"
+  },
+  "rail.menu.rules": {
+    "message": "Pravila …"
+  },
+  "rail.menu.settings": {
+    "message": "Nastavitve …"
+  },
+  "rail.menu.shortcuts": {
+    "message": "Bližnjice na tipkovnici"
+  },
+  "rail.narrow": {
+    "message": "Samo ikone"
+  },
+  "rail.settings": {
+    "message": "Nastavitve"
+  },
+  "rail.switcher_keys": {
+    "message": "{key}1…9 preklopi · {key}0 odpre"
+  },
+  "rail.wide": {
+    "message": "Pokaži imena ob ikonah"
+  },
+  "reading.add_contact": {
+    "message": "Dodaj v stike"
+  },
+  "reading.conversation": {
+    "message": "Tudi v tem pogovoru"
+  },
+  "reading.copy": {
+    "message": "Kopiraj"
+  },
+  "reading.date": {
+    "message": "%a %-d. %-m. %Y %H:%M"
+  },
+  "reading.edit_draft": {
+    "message": "Uredi osnutek"
+  },
+  "reading.forward": {
+    "message": "Posreduj"
+  },
+  "reading.link.open": {
+    "message": "Vseeno odpri"
+  },
+  "reading.link.text": {
+    "message": "Besedilo povezave pravi {named}, vodi pa na {url}. Pošta, ki skriva, kam vodi povezava, je pogosto prevara."
+  },
+  "reading.link.title": {
+    "message": "Ta povezava odpre {url}"
+  },
+  "reading.loading": {
+    "message": "Nalaganje …"
+  },
+  "reading.none": {
+    "message": "Izberite element za branje"
+  },
+  "reading.pictures.always": {
+    "message": "Vedno od pošiljatelja"
+  },
+  "reading.pictures.hidden": {
+    "message": "Slike iz interneta so zaradi zasebnosti skrite."
+  },
+  "reading.pictures.show": {
+    "message": "Pokaži slike"
+  },
+  "reading.reply": {
+    "message": "Odgovori"
+  },
+  "reading.reply_all": {
+    "message": "Odgovori vsem"
+  },
+  "reading.selected": {
+    "message": "{count, plural, one {# izbrano sporočilo} two {# izbrani sporočili} few {# izbrana sporočila} other {# izbranih sporočil}}"
+  },
+  "reading.to": {
+    "message": "Za: {address}"
+  },
+  "receipts.asked": {
+    "message": "Pošiljatelj želi obvestilo, ko to preberete."
+  },
+  "receipts.ignore": {
+    "message": "Prezri"
+  },
+  "receipts.send": {
+    "message": "Pošlji potrdilo"
+  },
+  "respond.quote.date": {
+    "message": "%a %-d. %-m. %Y %H:%M"
+  },
+  "respond.quote.header": {
+    "message": "Dne {date} je {from} napisal(-a):"
+  },
+  "ribbon.accounts": {
+    "message": "Računi"
+  },
+  "ribbon.actions": {
+    "message": "Dejanja"
+  },
+  "ribbon.ai": {
+    "message": "AI"
+  },
+  "ribbon.arrange": {
+    "message": "Razporedi"
+  },
+  "ribbon.clean_up": {
+    "message": "Počisti"
+  },
+  "ribbon.delete": {
+    "message": "Izbriši"
+  },
+  "ribbon.go_to": {
+    "message": "Pojdi"
+  },
+  "ribbon.home": {
+    "message": "Osnovno"
+  },
+  "ribbon.import": {
+    "message": "Uvoz"
+  },
+  "ribbon.mail": {
+    "message": "Pošta"
+  },
+  "ribbon.move": {
+    "message": "Premakni"
+  },
+  "ribbon.new": {
+    "message": "Novo"
+  },
+  "ribbon.options": {
+    "message": "Možnosti"
+  },
+  "ribbon.reading": {
+    "message": "Branje"
+  },
+  "ribbon.respond": {
+    "message": "Odgovor"
+  },
+  "ribbon.send_receive": {
+    "message": "Pošlji/prejmi"
+  },
+  "ribbon.share": {
+    "message": "Skupna raba"
+  },
+  "ribbon.show": {
+    "message": "Prikaži"
+  },
+  "ribbon.tags": {
+    "message": "Oznake"
+  },
+  "ribbon.zoom": {
+    "message": "Povečaj"
+  },
+  "rules.account_read_failed": {
+    "message": "Pravil računa ni bilo mogoče prebrati: {reason}"
+  },
+  "rules.attachment": {
+    "message": "Ima prilogo"
+  },
+  "rules.bad_forward": {
+    "message": "Za posredovanje je potreben e-poštni naslov."
+  },
+  "rules.cancel": {
+    "message": "Prekliči"
+  },
+  "rules.close": {
+    "message": "Zapri"
+  },
+  "rules.delete": {
+    "message": "Izbriši"
+  },
+  "rules.delete.title": {
+    "message": "Želite izbrisati to pravilo?"
+  },
+  "rules.dont_move": {
+    "message": "Ne premakni"
+  },
+  "rules.edit": {
+    "message": "Urejanje pravila"
+  },
+  "rules.empty": {
+    "message": "Pravil še ni."
+  },
+  "rules.field.forward": {
+    "message": "Posreduj na"
+  },
+  "rules.field.from": {
+    "message": "Od vsebuje"
+  },
+  "rules.field.move_to": {
+    "message": "Premakni v"
+  },
+  "rules.field.name": {
+    "message": "Ime"
+  },
+  "rules.field.subject": {
+    "message": "Zadeva vsebuje"
+  },
+  "rules.field.to": {
+    "message": "Za vsebuje"
+  },
+  "rules.flag": {
+    "message": "Označi z zastavico"
+  },
+  "rules.forward.local": {
+    "message": "Za posredovanje so potrebna pravila na strežniku; pravila tega računa se izvajajo v aplikaciji."
+  },
+  "rules.heading.then": {
+    "message": "NAREDI TO"
+  },
+  "rules.heading.when": {
+    "message": "KO PRISPE NOVO SPOROČILO"
+  },
+  "rules.local": {
+    "message": "Ta strežnik ne hrani pravil, zato jih Sirona Mail izvaja na novi prejeti pošti, dokler je odprt."
+  },
+  "rules.locked": {
+    "message": "Naredi več, kot je prikazano; spremenite ga v spletu."
+  },
+  "rules.main_closed": {
+    "message": "Glavno okno je zaprto."
+  },
+  "rules.mark_read": {
+    "message": "Označi kot prebrano"
+  },
+  "rules.need_then": {
+    "message": "Določite, kaj naj naredi: premakne, označi kot prebrano ali izbriše."
+  },
+  "rules.need_when": {
+    "message": "Določite, katera pošta: izpolnite Od, Za ali Zadeva."
+  },
+  "rules.new": {
+    "message": "Novo pravilo"
+  },
+  "rules.off": {
+    "message": "Izklopljeno"
+  },
+  "rules.raise": {
+    "message": "Premakni navzgor: preveri se pred pravilom nad njim"
+  },
+  "rules.read_failed": {
+    "message": "Pravil ni bilo mogoče prebrati: {reason}"
+  },
+  "rules.reading": {
+    "message": "Branje pravil …"
+  },
+  "rules.run": {
+    "message": "Zaženi v mapi Prejeto"
+  },
+  "rules.sample": {
+    "message": "Vzorčni računi ne hranijo pravil. Najprej dodajte svoj račun."
+  },
+  "rules.save": {
+    "message": "Shrani"
+  },
+  "rules.still_reading": {
+    "message": "Pravila tega računa se še berejo; poskusite znova čez trenutek."
+  },
+  "rules.summary.attachment": {
+    "message": "ima prilogo"
+  },
+  "rules.summary.delete": {
+    "message": "izbriši"
+  },
+  "rules.summary.every": {
+    "message": "Vsako sporočilo"
+  },
+  "rules.summary.flag": {
+    "message": "označi z zastavico"
+  },
+  "rules.summary.forward": {
+    "message": "posreduj na {to}"
+  },
+  "rules.summary.from": {
+    "message": "Od vsebuje »{text}«"
+  },
+  "rules.summary.mark_read": {
+    "message": "označi kot prebrano"
+  },
+  "rules.summary.move_to": {
+    "message": "premakni v mapo {folder}"
+  },
+  "rules.summary.subject": {
+    "message": "Zadeva vsebuje »{text}«"
+  },
+  "rules.summary.to": {
+    "message": "Za vsebuje »{text}«"
+  },
+  "rules.title": {
+    "message": "Pravila za {account}"
+  },
+  "settings.ai.hint": {
+    "message": "Izklopljeno, dokler ne vklopite. Izberite storitev AI in prilepite ključ API iz svojega računa pri njej; nato so navedeni njeni modeli. Besedilo gre samo tej storitvi. Z Ollama ali LM Studio v tem računalniku ga nič ne zapusti."
+  },
+  "settings.ai.key": {
+    "message": "Ključ API"
+  },
+  "settings.ai.key_saved": {
+    "message": "Shranjen; vpišite za zamenjavo, počistite za odstranitev"
+  },
+  "settings.ai.model": {
+    "message": "Model"
+  },
+  "settings.ai.never": {
+    "message": "Nikoli se ne pošlje: šifrirana pošta, kode za vpis, ponastavitve gesel in neželena pošta. Od sporočila gre največ 12.000 znakov."
+  },
+  "settings.ai.not_allowed": {
+    "message": "Navaden http:// je dovoljen samo za strežnik v tem računalniku; uporabite https://."
+  },
+  "settings.ai.on": {
+    "message": "Uporabljaj AI"
+  },
+  "settings.ai.review": {
+    "message": "Pred pošiljanjem pokaži, kaj pošlje pisanje z AI v urejevalniku"
+  },
+  "settings.ai.review_group": {
+    "message": "Pred pošiljanjem"
+  },
+  "settings.ai.sent": {
+    "message": "Poslano v zadnjih 30 dneh"
+  },
+  "settings.ai.sent_hint": {
+    "message": "Vsaka zahteva natanko tako, kot je bila poslana, shranjena v tem računalniku."
+  },
+  "settings.ai.server": {
+    "message": "Naslov"
+  },
+  "settings.ai.server_group": {
+    "message": "Strežnik modela"
+  },
+  "settings.apply": {
+    "message": "Uporabi"
+  },
+  "settings.autostart": {
+    "message": "Zaženi ob zagonu sistema"
+  },
+  "settings.autostart.failed": {
+    "message": "Zagona ob zagonu sistema ni bilo mogoče nastaviti: {reason}"
+  },
+  "settings.badge": {
+    "message": "Ikona aplikacije"
+  },
+  "settings.badge.show": {
+    "message": "Na ikoni v opravilni vrstici pokaži število neprebranih"
+  },
+  "settings.blocked": {
+    "message": "Blokirani pošiljatelji"
+  },
+  "settings.blocked.list": {
+    "message": "Blokirani"
+  },
+  "settings.cancel": {
+    "message": "Prekliči"
+  },
+  "settings.command_bar.ribbon": {
+    "message": "Trak"
+  },
+  "settings.command_bar.simplified": {
+    "message": "Poenostavljen trak"
+  },
+  "settings.command_bar.toolbar": {
+    "message": "Orodna vrstica"
+  },
+  "settings.commands": {
+    "message": "Ukazi"
+  },
+  "settings.density": {
+    "message": "Gostota"
+  },
+  "settings.density.compact": {
+    "message": "Strnjena"
+  },
+  "settings.density.normal": {
+    "message": "Običajno"
+  },
+  "settings.density.roomy": {
+    "message": "Prostorna"
+  },
+  "settings.directory": {
+    "message": "Imenik podjetja (LDAP)"
+  },
+  "settings.directory.address": {
+    "message": "Strežnik"
+  },
+  "settings.directory.base": {
+    "message": "Osnova iskanja"
+  },
+  "settings.directory.hint": {
+    "message": "Osebe, najdene tam, so predlagane, ko pišete naslov."
+  },
+  "settings.directory.password": {
+    "message": "Geslo"
+  },
+  "settings.directory.user": {
+    "message": "Uporabnik"
+  },
+  "settings.empty": {
+    "message": "Izbrisani elementi in neželena pošta"
+  },
+  "settings.empty.after": {
+    "message": "Izbriši pošto iz izbrisanih elementov in neželene pošte po"
+  },
+  "settings.empty.days": {
+    "message": "dneh"
+  },
+  "settings.empty.hint": {
+    "message": "Šteje od takrat, ko jo je ta aplikacija tam prvič videla, dokler je zagnana."
+  },
+  "settings.first_day": {
+    "message": "Prvi dan v tednu"
+  },
+  "settings.first_day.monday": {
+    "message": "Ponedeljek"
+  },
+  "settings.first_day.saturday": {
+    "message": "Sobota"
+  },
+  "settings.first_day.sunday": {
+    "message": "Nedelja"
+  },
+  "settings.forget": {
+    "message": "Pozabi"
+  },
+  "settings.language": {
+    "message": "Jezik"
+  },
+  "settings.language.system": {
+    "message": "Kot v sistemu"
+  },
+  "settings.mark_read": {
+    "message": "Označevanje kot prebrano"
+  },
+  "settings.mark_read.after": {
+    "message": "Označi kot prebrano po"
+  },
+  "settings.mark_read.seconds": {
+    "message": "sekundah"
+  },
+  "settings.master": {
+    "message": "Glavno geslo"
+  },
+  "settings.master.change": {
+    "message": "Spremeni …"
+  },
+  "settings.master.forget_here": {
+    "message": "Pozabi v tem računalniku"
+  },
+  "settings.master.forgotten": {
+    "message": "Ob naslednjem zagonu bo zahtevano glavno geslo."
+  },
+  "settings.master.locked": {
+    "message": "Shranjeni vpisi so zaklenjeni. Vnesite glavno geslo, da jih uporabite v tem računalniku."
+  },
+  "settings.master.none": {
+    "message": "Brez glavnega gesla shranjeni vpisi delujejo samo v tem računalniku. Po novi namestitvi sistema se v vsak račun znova vpišete."
+  },
+  "settings.master.remove": {
+    "message": "Odstrani …"
+  },
+  "settings.master.set": {
+    "message": "Shranjeni vpisi so zaklenjeni z vašim glavnim geslom. Po obnovitvi tega profila ga vnesite enkrat za nadaljevanje."
+  },
+  "settings.master.set_button": {
+    "message": "Nastavi glavno geslo …"
+  },
+  "settings.master.unlock": {
+    "message": "Odkleni …"
+  },
+  "settings.menu_bar": {
+    "message": "Pokaži menijsko vrstico"
+  },
+  "settings.ok": {
+    "message": "V redu"
+  },
+  "settings.page.ai": {
+    "message": "Pomočnik AI"
+  },
+  "settings.page.appearance": {
+    "message": "Videz"
+  },
+  "settings.page.calendar": {
+    "message": "Koledar"
+  },
+  "settings.page.mail": {
+    "message": "Pošta"
+  },
+  "settings.page.profile": {
+    "message": "Profil"
+  },
+  "settings.pictures": {
+    "message": "Slike"
+  },
+  "settings.pictures.always": {
+    "message": "Vedno pokaži slike"
+  },
+  "settings.pictures.hint": {
+    "message": "Slike iz interneta lahko pošiljatelju razkrijejo, da ste sporočilo odprli."
+  },
+  "settings.pictures.trusted": {
+    "message": "Vedno prikazane od"
+  },
+  "settings.profile.back_up": {
+    "message": "Varnostno kopiraj profil …"
+  },
+  "settings.profile.folder": {
+    "message": "Mapa profila"
+  },
+  "settings.profile.move_hint": {
+    "message": "Za selitev v nov računalnik tam obnovite varnostno kopijo v mapo profila."
+  },
+  "settings.templates": {
+    "message": "Predloge"
+  },
+  "settings.templates.remove": {
+    "message": "Odstrani"
+  },
+  "settings.text_size": {
+    "message": "Velikost besedila"
+  },
+  "settings.text_size.larger": {
+    "message": "Večja"
+  },
+  "settings.text_size.largest": {
+    "message": "Največja"
+  },
+  "settings.text_size.normal": {
+    "message": "Običajno"
+  },
+  "settings.text_size.smaller": {
+    "message": "Manjša"
+  },
+  "settings.theme": {
+    "message": "Tema"
+  },
+  "settings.theme.dark": {
+    "message": "Temen"
+  },
+  "settings.theme.light": {
+    "message": "Svetel"
+  },
+  "settings.theme.system": {
+    "message": "Sistemska"
+  },
+  "settings.title": {
+    "message": "Nastavitve"
+  },
+  "settings.tray.show": {
+    "message": "Pokaži ikono v sistemski vrstici"
+  },
+  "settings.undo_send": {
+    "message": "Razveljavitev pošiljanja"
+  },
+  "settings.undo_send.off": {
+    "message": "Izklopljeno"
+  },
+  "settings.undo_send.seconds": {
+    "message": "{seconds} s"
+  },
+  "settings.updates": {
+    "message": "Posodobitve"
+  },
+  "settings.updates.check": {
+    "message": "Obvesti me o novi različici"
+  },
+  "settings.work_hours": {
+    "message": "Delovni čas"
+  },
+  "settings.zone": {
+    "message": "Drugi časovni pas"
+  },
+  "settings.zone.find": {
+    "message": "Poiščite mesto"
+  },
+  "settings.zone.none": {
+    "message": "Brez"
+  },
+  "share.choose": {
+    "message": "Izberite račune, ki jih želite predati."
+  },
+  "share.code_apart": {
+    "message": "Kodo posredujte ločeno od besedila, npr. povejte jo; samo besedilo ne odpre ničesar."
+  },
+  "share.copy": {
+    "message": "Kopiraj besedilo"
+  },
+  "share.how": {
+    "message": "V drugi napravi: Računi › Dodaj iz druge naprave, nato ta koda."
+  },
+  "share.make": {
+    "message": "Ustvari kodo"
+  },
+  "share.making": {
+    "message": "Ustvarjanje …"
+  },
+  "share.no_oauth": {
+    "message": "Vpisi z Google in Microsoft se ne prenesejo: druga naprava se vpiše sama."
+  },
+  "share.no_qr": {
+    "message": "Predolgo za kodo QR; predajte besedilo ali datoteko."
+  },
+  "share.not_saved": {
+    "message": "Ni shranjeno: {reason}"
+  },
+  "share.passwords": {
+    "message": "Z njihovimi gesli"
+  },
+  "share.receive.about": {
+    "message": "Prilepite besedilo, deljeno iz druge naprave, ali odprite njeno datoteko."
+  },
+  "share.receive.add": {
+    "message": "Dodaj račune"
+  },
+  "share.receive.added": {
+    "message": "{count, plural, =0 {Vsi ti računi so že tukaj.} one {Dodan je # račun.} two {Dodana sta # računa.} few {Dodani so # računi.} other {Dodanih je # računov.}}"
+  },
+  "share.receive.code": {
+    "message": "Koda"
+  },
+  "share.receive.not_added": {
+    "message": "Naslov {address} ni bil dodan: {reason}"
+  },
+  "share.receive.open": {
+    "message": "Odpri datoteko …"
+  },
+  "share.receive.opening": {
+    "message": "Odpiranje …"
+  },
+  "share.receive.title": {
+    "message": "Dodajanje iz druge naprave"
+  },
+  "share.receive.unreadable": {
+    "message": "Datoteke ni bilo mogoče prebrati: {reason}"
+  },
+  "share.save": {
+    "message": "Shrani v datoteko …"
+  },
+  "share.saved": {
+    "message": "Shranjeno kot {path}."
+  },
+  "share.title": {
+    "message": "Skupna raba računov"
+  },
+  "shared.add": {
+    "message": "Dodaj"
+  },
+  "shared.address": {
+    "message": "Naslov"
+  },
+  "shared.asking": {
+    "message": "Poizvedba na strežniku …"
+  },
+  "shared.bad_address": {
+    "message": "Vnesite en e-poštni naslov."
+  },
+  "shared.exists": {
+    "message": "Ta naslov je tukaj že odprt."
+  },
+  "shared.intro.address": {
+    "message": "Vnesite naslov nabiralnika, ki ga {owner} lahko odpre, na primer skupni nabiralnik ekipe. Vpiše se kot {owner}."
+  },
+  "shared.intro.listed": {
+    "message": "Nabiralniki, ki so jih drugi dali v skupno rabo s tem računom na njegovem strežniku. Izberite enega:"
+  },
+  "shared.list_failed": {
+    "message": "Nabiralnikov v skupni rabi ni bilo mogoče navesti: {reason}"
+  },
+  "shared.name": {
+    "message": "Ime"
+  },
+  "shared.none": {
+    "message": "Strežnik ne navaja nabiralnikov v skupni rabi s tem računom."
+  },
+  "shared.note": {
+    "message": "Pošta, ki jo pošljete iz njega, gre s tega naslova; strežnik mora temu računu dovoliti pošiljanje v njegovem imenu."
+  },
+  "shared.pick_one": {
+    "message": "Izberite nabiralnik s seznama."
+  },
+  "shared.title": {
+    "message": "Dodajanje nabiralnika v skupni rabi"
+  },
+  "shared.unoffered": {
+    "message": "Ta račun ne more odpirati nabiralnikov v skupni rabi: Gmail in POP3 jih nimata."
+  },
+  "snooze.button": {
+    "message": "Preloži"
+  },
+  "snooze.done": {
+    "message": "Preloženo do {when}."
+  },
+  "snooze.folder_failed": {
+    "message": "Mape {folder} ni bilo mogoče ustvariti."
+  },
+  "snooze.later_today": {
+    "message": "Pozneje danes"
+  },
+  "snooze.next_week": {
+    "message": "Naslednji teden"
+  },
+  "snooze.pick": {
+    "message": "Izberi datum in uro …"
+  },
+  "snooze.pick.action": {
+    "message": "Preloži"
+  },
+  "snooze.pick.title": {
+    "message": "Preloži do"
+  },
+  "snooze.save_failed": {
+    "message": "Preložitve niso bile shranjene: {reason}"
+  },
+  "snooze.this_weekend": {
+    "message": "Ta vikend"
+  },
+  "snooze.tomorrow": {
+    "message": "Jutri"
+  },
+  "snooze.when": {
+    "message": "%a %-d. %b, %H:%M"
+  },
+  "tasks.cancel": {
+    "message": "Prekliči"
+  },
+  "tasks.change_failed": {
+    "message": "Opravilo ni bilo spremenjeno: {reason}"
+  },
+  "tasks.completed": {
+    "message": "Dokončano ({count})"
+  },
+  "tasks.delete": {
+    "message": "Izbriši"
+  },
+  "tasks.dialog.edit": {
+    "message": "Urejanje opravila"
+  },
+  "tasks.due": {
+    "message": "Rok {due}"
+  },
+  "tasks.edit": {
+    "message": "Uredi"
+  },
+  "tasks.empty": {
+    "message": "Na tem seznamu ni opravil."
+  },
+  "tasks.field.due": {
+    "message": "Rok"
+  },
+  "tasks.field.notes": {
+    "message": "Zapiski"
+  },
+  "tasks.field.title": {
+    "message": "Naslov"
+  },
+  "tasks.loading": {
+    "message": "Nalaganje …"
+  },
+  "tasks.no_due": {
+    "message": "Brez roka"
+  },
+  "tasks.no_lists": {
+    "message": "Ta račun nima seznamov opravil."
+  },
+  "tasks.no_results": {
+    "message": "Nobeno opravilo ne ustreza."
+  },
+  "tasks.save": {
+    "message": "Shrani"
+  },
+  "tasks.title": {
+    "message": "Opravila"
+  },
+  "templates.no_subject": {
+    "message": "(Brez zadeve)"
+  },
+  "time.at": {
+    "message": "Ob"
+  },
+  "time.cancel": {
+    "message": "Prekliči"
+  },
+  "time.in_past": {
+    "message": "Izberite čas, ki je še pred vami."
+  },
+  "toolbar.archive": {
+    "message": "Arhiviraj"
+  },
+  "toolbar.back": {
+    "message": "Nazaj"
+  },
+  "toolbar.delete": {
+    "message": "Izbriši"
+  },
+  "toolbar.export_contacts": {
+    "message": "Izvozi …"
+  },
+  "toolbar.export_contacts.tip": {
+    "message": "Shrani vse v datoteko .vcf"
+  },
+  "toolbar.flag": {
+    "message": "Zastavica"
+  },
+  "toolbar.forward": {
+    "message": "Naprej"
+  },
+  "toolbar.forward_mail": {
+    "message": "Posreduj"
+  },
+  "toolbar.icon_size": {
+    "message": "Velikost ikon"
+  },
+  "toolbar.icon_size.default": {
+    "message": "Privzeto"
+  },
+  "toolbar.icon_size.huge": {
+    "message": "Ogromne (48×48)"
+  },
+  "toolbar.icon_size.large": {
+    "message": "Velike (32×32)"
+  },
+  "toolbar.icon_size.medium": {
+    "message": "Srednje (22×22)"
+  },
+  "toolbar.icon_size.small": {
+    "message": "Majhne (16×16)"
+  },
+  "toolbar.import_contacts": {
+    "message": "Uvozi …"
+  },
+  "toolbar.import_contacts.tip": {
+    "message": "Dodaj osebe iz datoteke .vcf"
+  },
+  "toolbar.label": {
+    "message": "Oznaka"
+  },
+  "toolbar.label.remove": {
+    "message": "Odstrani »{name}«"
+  },
+  "toolbar.light_mail": {
+    "message": "Svetla pošta"
+  },
+  "toolbar.light_mail.off": {
+    "message": "Prikaži pošto v temnem načinu"
+  },
+  "toolbar.light_mail.on": {
+    "message": "Prikaži pošto v svetlem načinu"
+  },
+  "toolbar.move": {
+    "message": "Premakni"
+  },
+  "toolbar.new_contact": {
+    "message": "Nov stik"
+  },
+  "toolbar.new_event": {
+    "message": "Nov dogodek"
+  },
+  "toolbar.new_group": {
+    "message": "Nova skupina"
+  },
+  "toolbar.new_mail": {
+    "message": "Novo sporočilo"
+  },
+  "toolbar.new_note": {
+    "message": "Nov zapisek"
+  },
+  "toolbar.new_task": {
+    "message": "Novo opravilo"
+  },
+  "toolbar.not_junk": {
+    "message": "Ni neželeno"
+  },
+  "toolbar.read_unread": {
+    "message": "Prebrano / neprebrano"
+  },
+  "toolbar.reply": {
+    "message": "Odgovori"
+  },
+  "toolbar.reply_all": {
+    "message": "Odgovori vsem"
+  },
+  "toolbar.report_junk": {
+    "message": "Prijavi"
+  },
+  "toolbar.side_pane": {
+    "message": "Pokaži ali skrij stransko podokno"
+  },
+  "toolbar.style.icons": {
+    "message": "Samo ikone"
+  },
+  "toolbar.style.icons_text": {
+    "message": "Ikone in besedilo"
+  },
+  "toolbar.style.text": {
+    "message": "Samo besedilo"
+  },
+  "toolbar.style.text_under": {
+    "message": "Besedilo pod ikonami"
+  },
+  "toolbar.tasks": {
+    "message": "Opravila"
+  },
+  "toolbar.text_position": {
+    "message": "Položaj besedila"
+  },
+  "toolbar.today": {
+    "message": "Danes"
+  },
+  "tray.new_mail": {
+    "message": "Novo sporočilo"
+  },
+  "tray.no_unread": {
+    "message": "Ni neprebrane pošte"
+  },
+  "tray.open": {
+    "message": "Odpri Sirona Mail"
+  },
+  "tray.quit": {
+    "message": "Izhod"
+  },
+  "tray.unread": {
+    "message": "Neprebrano: {count}"
+  },
+  "unsubscribe.button": {
+    "message": "Odjava"
+  },
+  "unsubscribe.done": {
+    "message": "Odjavljeni ste. Seznam lahko za to potrebuje nekaj dni."
+  },
+  "unsubscribe.failed": {
+    "message": "Odjava ni uspela: {reason}"
+  },
+  "unsubscribe.list": {
+    "message": "Ta pošta prihaja z e-poštnega seznama."
+  },
+  "unsubscribe.text": {
+    "message": "Seznam je o tem obveščen takoj; stran se ne odpre."
+  },
+  "unsubscribe.title": {
+    "message": "Se želite odjaviti od pošiljatelja {sender}?"
+  },
+  "viewer.status.attachments": {
+    "message": "{count, plural, one {# priloga} two {# prilogi} few {# priloge} other {# prilog}}"
+  },
+  "viewer.status.fitted": {
+    "message": "Pomanjšano, da se prilega ({percent} %)"
+  },
+  "viewer.status.html": {
+    "message": "HTML"
+  },
+  "viewer.status.pictures_blocked": {
+    "message": "Oddaljene slike blokirane"
+  },
+  "viewer.status.pictures_shown": {
+    "message": "Oddaljene slike prikazane"
+  },
+  "viewer.status.plain": {
+    "message": "Golo besedilo"
+  },
+  "viewer.zoom.in": {
+    "message": "Povečaj"
+  },
+  "viewer.zoom.out": {
+    "message": "Pomanjšaj"
+  },
+  "viewer.zoom.reset": {
+    "message": "Nazaj na 100 %"
+  },
+  "common.close": {
+    "message": "Zapri"
+  },
+  "common.more": {
+    "message": "Več dejanj"
+  },
+  "calendar.month.previous": {
+    "message": "Prejšnji mesec"
+  },
+  "calendar.month.next": {
+    "message": "Naslednji mesec"
+  },
+  "settings.ai.key_paste": {
+    "message": "Prilepite ključ s spletnega mesta storitve"
+  },
+  "settings.ai.model_choose": {
+    "message": "Izberite model"
+  },
+  "settings.ai.model_find": {
+    "message": "Poiščite model"
+  },
+  "settings.ai.model_hint": {
+    "message": "Ime modela"
+  },
+  "settings.ai.other": {
+    "message": "Drug strežnik …"
+  },
+  "settings.ai.service": {
+    "message": "Storitev"
+  },
+  "settings.ai.models_failed": {
+    "message": "Storitev ni vrnila seznama modelov: {reason}"
+  },
+  "ai.translate.asking": {
+    "message": "Prevajanje v {to} …"
+  },
+  "ai.translate.done": {
+    "message": "Prevedeno: {from} → {to}"
+  },
+  "ai.translate.into": {
+    "message": "Prevod v {to}"
+  },
+  "ai.translate.language": {
+    "message": "Prevedi v"
+  },
+  "ai.translate.original": {
+    "message": "Pokaži izvirnik"
+  },
+  "ai.translate.check": {
+    "message": "Prevedel model {model}, ki se lahko moti; preverite, kar je pomembno."
+  },
+  "ai.translate.nothing": {
+    "message": "To sporočilo nima besedila za prevod."
+  },
+  "mail.group.this_week": {
+    "message": "Ta teden"
+  },
+  "mail.group.this_month": {
+    "message": "Ta mesec"
+  },
+  "mail.group.last_month": {
+    "message": "Prejšnji mesec"
+  },
+  "settings.ai.sent_open": {
+    "message": "{count, plural, =0 {Nič ni poslano} one {Pokaži # zahtevo …} two {Pokaži # zahtevi …} few {Pokaži # zahteve …} other {Pokaži # zahtev …}}"
+  },
+  "attachments.download": {
+    "message": "Prenesi"
+  },
+  "attachments.print": {
+    "message": "Natisni"
+  },
+  "ribbon.reading_pane.right": {
+    "message": "Pokaži na desni"
+  },
+  "ribbon.reading_pane.bottom": {
+    "message": "Pokaži spodaj"
+  },
+  "ribbon.reading_pane.off": {
+    "message": "Čez ves zaslon"
+  },
+  "ribbon.reading_pane.popout": {
+    "message": "Samo v ločenem oknu"
+  },
+  "ribbon.density.roomy": {
+    "message": "Prostorno"
+  },
+  "ribbon.density.cozy": {
+    "message": "Udobno"
+  },
+  "ribbon.density.compact": {
+    "message": "Strnjeno"
+  },
+  "ribbon.view_settings": {
+    "message": "Nastavitve pogleda"
+  },
+  "ribbon.conversations": {
+    "message": "Pogovori"
+  },
+  "ribbon.message_preview": {
+    "message": "Predogled sporočila"
+  },
+  "ribbon.ribbon": {
+    "message": "Trak"
+  },
+  "ribbon.folder_pane": {
+    "message": "Podokno z mapami"
+  },
+  "ribbon.reading_pane": {
+    "message": "Bralno podokno"
+  },
+  "ribbon.density": {
+    "message": "Gostota"
+  },
+  "ribbon.settings": {
+    "message": "Nastavitve"
+  },
+  "ribbon.messages": {
+    "message": "Sporočila"
+  },
+  "ribbon.layout": {
+    "message": "Postavitev"
+  },
+  "mail.column.from": {
+    "message": "Od"
+  },
+  "mail.column.subject": {
+    "message": "Zadeva"
+  },
+  "mail.column.received": {
+    "message": "Prejeto"
+  },
+  "reading.close": {
+    "message": "Zapri"
+  },
+  "reading.previous": {
+    "message": "Prejšnje sporočilo"
+  },
+  "reading.next": {
+    "message": "Naslednje sporočilo"
+  },
+  "toolbar.block": {
+    "message": "Blokiraj"
+  },
+  "toolbar.meeting": {
+    "message": "Sestanek"
+  },
+  "toolbar.meeting.tip": {
+    "message": "Odgovori s sestankom: povabljeni so vsi iz tega sporočila"
+  },
+  "toolbar.categorize": {
+    "message": "Kategoriziraj"
+  },
+  "toolbar.print": {
+    "message": "Natisni"
+  },
+  "ribbon.print": {
+    "message": "Tiskanje"
+  },
+  "calendar.span.days": {
+    "message": "Dnevi: {count}"
+  },
+  "calendar.span.day_count": {
+    "message": "{count, plural, one {# dan} two {# dneva} few {# dnevi} other {# dni}}"
+  },
+  "ribbon.time_scale": {
+    "message": "Časovno merilo"
+  },
+  "ribbon.time_scale.minutes": {
+    "message": "{minutes} minut"
+  },
+  "ribbon.calendar_settings": {
+    "message": "Nastavitve koledarja"
+  },
+  "settings.time_scale": {
+    "message": "Časovno merilo"
+  },
+  "settings.week_numbers": {
+    "message": "Pokaži številke tednov"
+  },
+  "contacts.favourites": {
+    "message": "Priljubljeni"
+  },
+  "toolbar.email_contact": {
+    "message": "E-pošta"
+  },
+  "toolbar.share_vcard": {
+    "message": "Deli kot vCard"
+  },
+  "toolbar.favourite": {
+    "message": "Priljubljen"
+  },
+  "ribbon.name_order": {
+    "message": "Prikaz imen"
+  },
+  "ribbon.name_order.first": {
+    "message": "Najprej ime"
+  },
+  "ribbon.name_order.last": {
+    "message": "Najprej priimek"
+  }
+}

@@ -1,0 +1,3644 @@
+{
+  "about.close": {
+    "message": "Tutup"
+  },
+  "about.libraries": {
+    "message": "Pustaka"
+  },
+  "about.licence.lead": {
+    "message": "Perangkat lunak bebas di bawah"
+  },
+  "about.made_with": {
+    "message": "Dibuat dengan"
+  },
+  "about.part.async_imap": {
+    "message": "Berkomunikasi dengan server IMAP."
+  },
+  "about.part.blitz": {
+    "message": "Menampilkan email HTML."
+  },
+  "about.part.calcard": {
+    "message": "Membaca dan menulis kalender serta kartu kontak."
+  },
+  "about.part.chrono": {
+    "message": "Tanggal dan zona waktu."
+  },
+  "about.part.gpui": {
+    "message": "Menggambar jendela."
+  },
+  "about.part.gpui_kit": {
+    "message": "Tombol, daftar, menu, dan dialog."
+  },
+  "about.part.hickory": {
+    "message": "Mencari server email suatu alamat."
+  },
+  "about.part.keyring": {
+    "message": "Menyimpan kata sandi di keyring sistem."
+  },
+  "about.part.lettre": {
+    "message": "Mengirim email melalui SMTP."
+  },
+  "about.part.lucide": {
+    "message": "Ikon-ikonnya."
+  },
+  "about.part.mail_parser": {
+    "message": "Membaca dan menulis pesan."
+  },
+  "about.part.reqwest": {
+    "message": "Berkomunikasi dengan Microsoft Graph, Gmail, dan kalender web."
+  },
+  "about.part.roxmltree": {
+    "message": "Membaca jawaban CalDAV dan CardDAV."
+  },
+  "about.part.rusqlite": {
+    "message": "Menyimpan email untuk dibaca offline."
+  },
+  "about.part.rustcrypto": {
+    "message": "Mengunci profil dengan kata sandi utama."
+  },
+  "about.part.rustls": {
+    "message": "Mengenkripsi setiap koneksi."
+  },
+  "about.part.serde": {
+    "message": "Membaca dan menulis pengaturan."
+  },
+  "about.part.simple_icons": {
+    "message": "Logo Apple pada daftar akun."
+  },
+  "about.part.spellbook": {
+    "message": "Memeriksa ejaan dengan kamus Hunspell."
+  },
+  "about.part.tokio": {
+    "message": "Menjalankan pekerjaan jaringan."
+  },
+  "about.part.vello": {
+    "message": "Melukis email HTML dan menata teksnya."
+  },
+  "about.part.zbus": {
+    "message": "Berkomunikasi dengan desktop Linux."
+  },
+  "about.shipped": {
+    "message": "Disertakan"
+  },
+  "about.tagline": {
+    "message": "Email, kalender, dan kontak untuk akun Anda, di desktop Anda."
+  },
+  "about.title": {
+    "message": "Tentang {name}"
+  },
+  "about.trademarks": {
+    "message": "Google dan Gmail adalah merek dagang Google LLC. Microsoft dan Outlook adalah merek dagang grup perusahaan Microsoft. Apple dan iCloud adalah merek dagang Apple Inc., terdaftar di AS dan negara lain. Yahoo, AOL, dan Fastmail adalah merek dagang pemiliknya masing-masing. Nama dan logo mereka hanya menunjukkan layanan tempat akun berada; Sirona Mail tidak berafiliasi dengan atau didukung oleh mereka."
+  },
+  "about.trademarks.title": {
+    "message": "Merek dagang"
+  },
+  "about.version": {
+    "message": "Versi {version}"
+  },
+  "account.add.title": {
+    "message": "Tambahkan akun baru"
+  },
+  "account.button.back": {
+    "message": "Kembali"
+  },
+  "account.button.cancel": {
+    "message": "Batal"
+  },
+  "account.button.finish": {
+    "message": "Selesai"
+  },
+  "account.button.next": {
+    "message": "Berikutnya"
+  },
+  "account.button.save": {
+    "message": "Simpan"
+  },
+  "account.check.checking": {
+    "message": "Memeriksa server…"
+  },
+  "account.check.failed": {
+    "message": "{reason} Perbaiki, atau Simpan lagi untuk membiarkannya apa adanya."
+  },
+  "account.edit.title": {
+    "message": "Edit akun"
+  },
+  "account.field.address": {
+    "message": "Alamat email"
+  },
+  "account.field.aliases": {
+    "message": "Alamat lain"
+  },
+  "account.field.aliases.placeholder": {
+    "message": "Alamat lain untuk mengirim, jika ada"
+  },
+  "account.field.apple": {
+    "message": "Akun Apple"
+  },
+  "account.field.apple.placeholder": {
+    "message": "Alamat email yang Anda gunakan untuk masuk ke Apple"
+  },
+  "account.field.caldav.placeholder": {
+    "message": "Server CalDAV: https://…"
+  },
+  "account.field.carddav.placeholder": {
+    "message": "Server CardDAV: https://…"
+  },
+  "account.field.client_id": {
+    "message": "ID klien"
+  },
+  "account.field.client_secret": {
+    "message": "Rahasia klien"
+  },
+  "account.field.colour": {
+    "message": "Warna"
+  },
+  "account.field.ews": {
+    "message": "Server Exchange"
+  },
+  "account.field.icon": {
+    "message": "Ikon"
+  },
+  "account.field.imap": {
+    "message": "Server IMAP"
+  },
+  "account.field.incoming": {
+    "message": "Email melalui"
+  },
+  "account.field.jmap": {
+    "message": "Server JMAP"
+  },
+  "account.field.name": {
+    "message": "Nama akun"
+  },
+  "account.field.name.placeholder": {
+    "message": "Domain alamat"
+  },
+  "account.field.password": {
+    "message": "Kata sandi"
+  },
+  "account.field.password.new": {
+    "message": "Kata sandi baru"
+  },
+  "account.field.password.unchanged": {
+    "message": "Tidak diubah"
+  },
+  "account.field.pop3": {
+    "message": "Server POP3"
+  },
+  "account.field.sender": {
+    "message": "Nama Anda"
+  },
+  "account.field.sender.placeholder": {
+    "message": "Nama Anda"
+  },
+  "account.field.signature": {
+    "message": "Tanda tangan"
+  },
+  "account.field.smtp": {
+    "message": "Server SMTP"
+  },
+  "account.field.username": {
+    "message": "Nama pengguna"
+  },
+  "account.field.username.placeholder": {
+    "message": "Alamat email"
+  },
+  "account.finish.note": {
+    "message": "Selesai membuka akun. Folder dan email terbarunya muncul lebih dulu, lalu kalender dan kontaknya."
+  },
+  "account.finish.note.google": {
+    "message": "Selesai membuka browser untuk masuk ke Google, lalu akun. Folder dan email terbarunya muncul lebih dulu, lalu kalender dan kontaknya."
+  },
+  "account.finish.note.microsoft": {
+    "message": "Selesai membuka browser untuk masuk ke Microsoft, lalu akun. Folder dan email terbarunya muncul lebih dulu, lalu kalender dan kontaknya."
+  },
+  "account.hint.apple": {
+    "message": "Untuk kalender dan kontak, jika berbeda dari alamat iCloud Mail."
+  },
+  "account.hint.ews": {
+    "message": "Alamatnya, mis. mail.example.com; /EWS/Exchange.asmx ditambahkan. Exchange dan grommunio juga menyediakan kalender dan kontak."
+  },
+  "account.hint.ews_username": {
+    "message": "Sering kali DOMAIN\\name atau alamat lengkap; kosong berarti alamatnya."
+  },
+  "account.hint.google": {
+    "message": "Milik aplikasi Google Anda, seperti dijelaskan di README › Google sign-in. Anda masuk di browser."
+  },
+  "account.hint.jmap": {
+    "message": "Alamatnya, mis. api.fastmail.com; sesi dicari di sana."
+  },
+  "account.hint.microsoft": {
+    "message": "Milik aplikasi Microsoft Entra Anda. Anda masuk di browser."
+  },
+  "account.hint.pop3": {
+    "message": "Hanya Kotak Masuk, tetap ada di server; tanda dibaca tersimpan di komputer ini."
+  },
+  "account.hint.token": {
+    "message": "Biarkan kosong jika kata sandinya berupa token API."
+  },
+  "account.icon.address_first": {
+    "message": "Masukkan alamat dulu; situs web domainnya menyediakan ikon."
+  },
+  "account.icon.looking": {
+    "message": "Mencari ikon {domain}…"
+  },
+  "account.icon.none": {
+    "message": "{domain} tidak punya ikon yang dapat dipakai aplikasi ini."
+  },
+  "account.icon.not_picture": {
+    "message": "File itu bukan gambar yang dapat dibaca aplikasi ini."
+  },
+  "account.icon.photo": {
+    "message": "Foto akun"
+  },
+  "account.icon.photo.looking": {
+    "message": "Mengambil foto akun…"
+  },
+  "account.icon.photo.none": {
+    "message": "Tidak ada foto yang diterima. Akun Google yang masuk sebelum versi ini harus masuk lagi untuk mengizinkannya."
+  },
+  "account.icon.photo.tooltip": {
+    "message": "Foto akun yang Anda gunakan untuk masuk"
+  },
+  "account.icon.picture": {
+    "message": "Gambar…"
+  },
+  "account.icon.site": {
+    "message": "Ikon situs"
+  },
+  "account.icon.site.tooltip": {
+    "message": "Ikon situs web pada domain alamat"
+  },
+  "account.icon.use": {
+    "message": "Gunakan"
+  },
+  "account.lookup.exchange": {
+    "message": "{domain} menjalankan Exchange ({source}): alamatnya dan nama masuk Anda sudah diisi."
+  },
+  "account.lookup.found": {
+    "message": "Ditemukan di {source}. Periksa, lalu Berikutnya."
+  },
+  "account.lookup.google": {
+    "message": "Email {domain} ada di Google ({source}), jadi masuk dengan Google."
+  },
+  "account.lookup.looking": {
+    "message": "Mencari server {domain}…"
+  },
+  "account.lookup.microsoft": {
+    "message": "Email {domain} ada di Microsoft ({source}), jadi masuk dengan Microsoft."
+  },
+  "account.lookup.none": {
+    "message": "Tidak ada pengaturan untuk {domain}. Masukkan servernya."
+  },
+  "account.manager.about": {
+    "message": "Aktifkan atau nonaktifkan modul tiap akun. Bilah tab menampilkan akun dalam urutan ini."
+  },
+  "account.manager.add": {
+    "message": "Tambah akun…"
+  },
+  "account.manager.add_shared": {
+    "message": "Tambah kotak surat bersama…"
+  },
+  "account.manager.auto_reply": {
+    "message": "Balasan otomatis…"
+  },
+  "account.manager.close": {
+    "message": "Tutup"
+  },
+  "account.manager.column.account": {
+    "message": "Akun"
+  },
+  "account.manager.column.status": {
+    "message": "Status"
+  },
+  "account.manager.edit": {
+    "message": "Edit…"
+  },
+  "account.manager.move_down": {
+    "message": "Pindah ke bawah"
+  },
+  "account.manager.move_up": {
+    "message": "Pindah ke atas"
+  },
+  "account.manager.receive": {
+    "message": "Dari perangkat lain…"
+  },
+  "account.manager.remove": {
+    "message": "Hapus…"
+  },
+  "account.manager.rules": {
+    "message": "Aturan…"
+  },
+  "account.manager.samples": {
+    "message": "Akun contoh ditampilkan sampai Anda menambahkan akun sendiri."
+  },
+  "account.manager.share": {
+    "message": "Bagikan…"
+  },
+  "account.manager.title": {
+    "message": "Akun"
+  },
+  "account.password.aol": {
+    "message": "Kata sandi aplikasi: Account security › Generate app password di AOL."
+  },
+  "account.password.fastmail": {
+    "message": "Kata sandi aplikasi: Settings › Privacy & Security › App passwords di Fastmail."
+  },
+  "account.password.icloud": {
+    "message": "Kata sandi khusus aplikasi: account.apple.com › Sign-In and Security."
+  },
+  "account.password.yahoo": {
+    "message": "Kata sandi aplikasi: Account security › Generate app password di Yahoo."
+  },
+  "account.problem.address": {
+    "message": "Masukkan alamat email akun."
+  },
+  "account.problem.aliases": {
+    "message": "Alamat lain: {reason}"
+  },
+  "account.problem.caldav": {
+    "message": "Masukkan alamat server kalender, atau biarkan Kalender nonaktif."
+  },
+  "account.problem.carddav": {
+    "message": "Masukkan alamat server kontak, atau biarkan Kontak nonaktif."
+  },
+  "account.problem.ews_server": {
+    "message": "Masukkan alamat server Exchange."
+  },
+  "account.problem.google_app": {
+    "message": "Masuk dengan Google memerlukan ID klien dan rahasia aplikasi Anda (README › Google sign-in)."
+  },
+  "account.problem.imap_server": {
+    "message": "Masukkan server IMAP."
+  },
+  "account.problem.jmap_server": {
+    "message": "Masukkan alamat sesi JMAP."
+  },
+  "account.problem.locked": {
+    "message": "Info masuk tersimpan terkunci. Buka dulu di Pengaturan › Profil."
+  },
+  "account.problem.microsoft_app": {
+    "message": "Masuk dengan Microsoft memerlukan ID klien aplikasi Anda."
+  },
+  "account.problem.no_service": {
+    "message": "Aktifkan setidaknya salah satunya."
+  },
+  "account.problem.password": {
+    "message": "Masukkan kata sandi."
+  },
+  "account.problem.password_not_saved": {
+    "message": "Kata sandi tidak dapat disimpan di profil."
+  },
+  "account.problem.pop3_server": {
+    "message": "Masukkan server POP3."
+  },
+  "account.problem.port": {
+    "message": "{text} bukan nomor port."
+  },
+  "account.problem.sending_remove": {
+    "message": "Sebuah pesan sedang dikirim. Hapus akun setelah pesan terkirim."
+  },
+  "account.problem.sending_save": {
+    "message": "Sebuah pesan sedang dikirim. Simpan lagi setelah pesan terkirim."
+  },
+  "account.problem.window_closed": {
+    "message": "Jendela utama ditutup."
+  },
+  "account.provider.fastmail.about": {
+    "message": "Email, kalender, dan kontak Fastmail"
+  },
+  "account.provider.google.about": {
+    "message": "Gmail atau Google Workspace"
+  },
+  "account.provider.icloud.about": {
+    "message": "iCloud Mail, Kalender, dan Kontak"
+  },
+  "account.provider.microsoft.about": {
+    "message": "Outlook.com, Microsoft 365 (kantor atau sekolah)"
+  },
+  "account.provider.other": {
+    "message": "Akun email lain"
+  },
+  "account.provider.other.about": {
+    "message": "Penyedia apa pun; servernya dicari otomatis"
+  },
+  "account.provider.yahoo.about": {
+    "message": "Yahoo Mail dan Kalender"
+  },
+  "account.remove.confirm": {
+    "message": "Hapus"
+  },
+  "account.remove.text": {
+    "message": "{address} dihapus dari Sirona Mail beserta info masuk tersimpan serta email, kalender, dan kontak di komputer ini. Semuanya tetap ada di server."
+  },
+  "account.remove.title": {
+    "message": "Hapus {name}?"
+  },
+  "account.service.calendar.about": {
+    "message": "Acara dari kalendernya, di modul Kalender."
+  },
+  "account.service.contacts.about": {
+    "message": "Buku alamatnya, di modul Kontak."
+  },
+  "account.service.mail.about": {
+    "message": "Folder dan pesannya, di modul Email."
+  },
+  "account.service.no_server": {
+    "message": "Belum ada server yang diatur. Tambahkan lewat Edit…."
+  },
+  "account.service.not_offered": {
+    "message": "Tidak disediakan untuk aplikasi lain oleh penyedia ini."
+  },
+  "account.service.notes.about": {
+    "message": "Catatannya, di modul Catatan (Exchange dan grommunio)."
+  },
+  "account.service.tasks.about": {
+    "message": "Daftar tugasnya, di modul Tugas."
+  },
+  "account.service.unoffered": {
+    "message": "Server tidak menyediakannya untuk akun ini, jadi dinonaktifkan. Edit dan simpan akun untuk memintanya lagi."
+  },
+  "account.status.connected": {
+    "message": "Tersambung"
+  },
+  "account.status.connecting": {
+    "message": "Menyambungkan…"
+  },
+  "account.status.failed": {
+    "message": "Gagal"
+  },
+  "account.status.not_opened": {
+    "message": "Belum dibuka"
+  },
+  "account.status.off": {
+    "message": "Nonaktif"
+  },
+  "account.status.sign_in": {
+    "message": "Perlu masuk"
+  },
+  "account.status.signing_in": {
+    "message": "Sedang masuk…"
+  },
+  "account.step.connect.about": {
+    "message": "Masuk dan tentukan di mana email berada."
+  },
+  "account.step.connect.title": {
+    "message": "Hubungkan"
+  },
+  "account.step.finish.about": {
+    "message": "Beri nama akun dan pilih tampilannya."
+  },
+  "account.step.finish.title": {
+    "message": "Selesai"
+  },
+  "account.step.provider.about": {
+    "message": "Pilih penyedia email Anda untuk melanjutkan."
+  },
+  "account.step.provider.title": {
+    "message": "Penyedia"
+  },
+  "account.step.services.about": {
+    "message": "Pilih apa yang dibawa akun."
+  },
+  "account.step.services.title": {
+    "message": "Layanan"
+  },
+  "ai.asking": {
+    "message": "Bertanya ke {model}…"
+  },
+  "ai.copy": {
+    "message": "Salin"
+  },
+  "ai.failed": {
+    "message": "Server model menjawab: {reason}"
+  },
+  "ai.held.encrypted": {
+    "message": "Email terenkripsi tidak pernah dikirim ke model."
+  },
+  "ai.held.junk": {
+    "message": "Email di Sampah tidak pernah dikirim ke model."
+  },
+  "ai.held.secret": {
+    "message": "Kode masuk dan reset kata sandi tidak pernah dikirim ke model."
+  },
+  "ai.not_allowed": {
+    "message": "http:// biasa hanya diizinkan untuk server di komputer ini."
+  },
+  "ai.review.more": {
+    "message": "{count, plural, other {# karakter lagi, tercantum di Pengaturan › AI setelah dikirim}}"
+  },
+  "ai.review.send": {
+    "message": "Kirim"
+  },
+  "ai.review.server": {
+    "message": "Server: {server}"
+  },
+  "ai.review.stop": {
+    "message": "Jangan tanya lagi"
+  },
+  "ai.review.title": {
+    "message": "Kirim ini ke {model}?"
+  },
+  "ai.summary": {
+    "message": "Ringkasan"
+  },
+  "app.no_tabs": {
+    "message": "Tidak ada akun dengan modul aktif. Aktifkan di Akun, pada menu roda gigi."
+  },
+  "app.password.placeholder": {
+    "message": "Kata sandi"
+  },
+  "app.quit": {
+    "message": "Keluar"
+  },
+  "app.samples.banner": {
+    "message": "Akun contoh. Tambahkan akun Anda dari daftar akun di bagian atas rel."
+  },
+  "app.samples.failed": {
+    "message": "Akun contoh: {reason}"
+  },
+  "app.search.calendar": {
+    "message": "Cari di kalender"
+  },
+  "app.search.contacts": {
+    "message": "Cari kontak"
+  },
+  "app.search.mail": {
+    "message": "Cari email"
+  },
+  "app.search.notes": {
+    "message": "Cari catatan"
+  },
+  "app.search.tasks": {
+    "message": "Cari tugas"
+  },
+  "app.signins_reset": {
+    "message": "Info masuk tersimpan tidak dapat dibuka di komputer ini. Masuk lagi ke akun Anda. Atur kata sandi utama di Pengaturan › Profil agar ini tidak terulang."
+  },
+  "app.task.add.placeholder": {
+    "message": "Tambahkan tugas"
+  },
+  "app.unoffered.notes": {
+    "message": "{account} tidak punya catatan yang dapat dijangkau Sirona Mail, jadi modul Catatan dinonaktifkan."
+  },
+  "app.unoffered.tasks": {
+    "message": "{account} tidak punya tugas yang dapat dijangkau Sirona Mail, jadi modul Tugas dinonaktifkan."
+  },
+  "app.update.available": {
+    "message": "{name} {version} sudah tersedia."
+  },
+  "app.update.bad_checksum": {
+    "message": "Unduhan tidak cocok dengan checksum-nya, jadi tidak diinstal."
+  },
+  "app.update.failed": {
+    "message": "Pembaruan tidak diinstal: {reason}"
+  },
+  "app.update.install": {
+    "message": "Instal"
+  },
+  "app.update.installed": {
+    "message": "{name} yang baru sudah terpasang. Mulai ulang untuk menggunakannya."
+  },
+  "app.update.installing": {
+    "message": "Mengunduh versi {version}…"
+  },
+  "app.update.no_checksum": {
+    "message": "Rilis tidak mencantumkan checksum untuk program komputer ini, jadi tidak diinstal."
+  },
+  "app.update.no_file": {
+    "message": "Rilis ini tidak memiliki program untuk komputer ini; unduh dari halamannya."
+  },
+  "app.update.not_writable": {
+    "message": "{folder} tidak dapat ditulisi; jika aplikasi diinstal oleh sistem, perbarui dengan pengelola paket sistem."
+  },
+  "app.update.restart": {
+    "message": "Mulai ulang"
+  },
+  "app.update.whats_new": {
+    "message": "Lihat yang baru"
+  },
+  "app.view.calendar": {
+    "message": "Kalender"
+  },
+  "app.view.contacts": {
+    "message": "Kontak"
+  },
+  "app.view.mail": {
+    "message": "Email"
+  },
+  "app.view.notes": {
+    "message": "Catatan"
+  },
+  "app.view.tasks": {
+    "message": "Tugas"
+  },
+  "attachments.message_file": {
+    "message": "pesan"
+  },
+  "attachments.open_as": {
+    "message": "Buka dengan…"
+  },
+  "attachments.open_external": {
+    "message": "Buka di aplikasi default"
+  },
+  "attachments.open_preview": {
+    "message": "Pratinjau"
+  },
+  "attachments.open_tab": {
+    "message": "Buka di tab baru"
+  },
+  "attachments.preview.close": {
+    "message": "Tutup"
+  },
+  "attachments.preview.open": {
+    "message": "Buka di aplikasi lain"
+  },
+  "attachments.save": {
+    "message": "Simpan…"
+  },
+  "attachments.save_all": {
+    "message": "Simpan semua…"
+  },
+  "attachments.save_dialog_failed": {
+    "message": "Dialog simpan tidak dapat dibuka: {reason}"
+  },
+  "attachments.save_failed": {
+    "message": "{file} tidak dapat disimpan: {reason}"
+  },
+  "attachments.save_here": {
+    "message": "Simpan di sini"
+  },
+  "attachments.source_file": {
+    "message": "sumber pesan"
+  },
+  "attachments.winmail_unreadable": {
+    "message": "winmail.dat ini tidak dapat dibaca."
+  },
+  "auto_reply.cancel": {
+    "message": "Batal"
+  },
+  "auto_reply.contacts_only": {
+    "message": "Hanya balas orang di kontak saya"
+  },
+  "auto_reply.exchange.address": {
+    "message": "Balasan otomatis memerlukan info masuk akun berupa alamat emailnya."
+  },
+  "auto_reply.first_day": {
+    "message": "Hari pertama"
+  },
+  "auto_reply.first_day.none": {
+    "message": "Mulai sekarang"
+  },
+  "auto_reply.last_before_first": {
+    "message": "Hari terakhir mendahului hari pertama."
+  },
+  "auto_reply.last_day": {
+    "message": "Hari terakhir"
+  },
+  "auto_reply.last_day.none": {
+    "message": "Sampai dinonaktifkan"
+  },
+  "auto_reply.main_closed": {
+    "message": "Jendela utama ditutup."
+  },
+  "auto_reply.message": {
+    "message": "Pesan"
+  },
+  "auto_reply.no_text": {
+    "message": "Tulis balasan yang akan dikirim."
+  },
+  "auto_reply.on": {
+    "message": "Kirim balasan otomatis"
+  },
+  "auto_reply.read_failed": {
+    "message": "Pengaturan tidak dapat dibaca: {reason}"
+  },
+  "auto_reply.reading": {
+    "message": "Membaca pengaturan…"
+  },
+  "auto_reply.save": {
+    "message": "Simpan"
+  },
+  "auto_reply.save_failed": {
+    "message": "Tidak disimpan: {reason}"
+  },
+  "auto_reply.saving": {
+    "message": "Menyimpan…"
+  },
+  "auto_reply.subject": {
+    "message": "Subjek"
+  },
+  "auto_reply.title": {
+    "message": "Balasan otomatis"
+  },
+  "calendar.agenda.empty": {
+    "message": "Tidak ada rencana"
+  },
+  "calendar.agenda.today": {
+    "message": "Hari ini, {day}"
+  },
+  "calendar.all_day": {
+    "message": "Sepanjang hari"
+  },
+  "calendar.birthday": {
+    "message": "Ulang tahun {name}"
+  },
+  "calendar.birthday.age": {
+    "message": "Ulang tahun {name} ({age})"
+  },
+  "calendar.birthdays": {
+    "message": "Ulang tahun"
+  },
+  "calendar.card.accepted": {
+    "message": "Menerima"
+  },
+  "calendar.card.declined": {
+    "message": "Menolak"
+  },
+  "calendar.card.delete": {
+    "message": "Hapus"
+  },
+  "calendar.card.edit": {
+    "message": "Edit"
+  },
+  "calendar.card.join": {
+    "message": "Gabung"
+  },
+  "calendar.card.more_people": {
+    "message": "{count, plural, other {dan # lainnya}}"
+  },
+  "calendar.card.no_reply": {
+    "message": "Belum membalas"
+  },
+  "calendar.card.organizer": {
+    "message": "Penyelenggara"
+  },
+  "calendar.card.tentative": {
+    "message": "Tentatif"
+  },
+  "calendar.changed_elsewhere": {
+    "message": "sementara itu sudah diubah atau dihapus di tempat lain. Kalender kini menampilkannya apa adanya."
+  },
+  "calendar.country.australia": {
+    "message": "Australia"
+  },
+  "calendar.country.austria": {
+    "message": "Austria"
+  },
+  "calendar.country.brazil": {
+    "message": "Brasil"
+  },
+  "calendar.country.bulgaria": {
+    "message": "Bulgaria"
+  },
+  "calendar.country.canada": {
+    "message": "Kanada"
+  },
+  "calendar.country.china": {
+    "message": "Tiongkok"
+  },
+  "calendar.country.croatia": {
+    "message": "Kroasia"
+  },
+  "calendar.country.czechia": {
+    "message": "Ceko"
+  },
+  "calendar.country.denmark": {
+    "message": "Denmark"
+  },
+  "calendar.country.finland": {
+    "message": "Finlandia"
+  },
+  "calendar.country.france": {
+    "message": "Prancis"
+  },
+  "calendar.country.germany": {
+    "message": "Jerman"
+  },
+  "calendar.country.greece": {
+    "message": "Yunani"
+  },
+  "calendar.country.hungary": {
+    "message": "Hungaria"
+  },
+  "calendar.country.india": {
+    "message": "India"
+  },
+  "calendar.country.ireland": {
+    "message": "Irlandia"
+  },
+  "calendar.country.italy": {
+    "message": "Italia"
+  },
+  "calendar.country.japan": {
+    "message": "Jepang"
+  },
+  "calendar.country.latvia": {
+    "message": "Latvia"
+  },
+  "calendar.country.lithuania": {
+    "message": "Lituania"
+  },
+  "calendar.country.mexico": {
+    "message": "Meksiko"
+  },
+  "calendar.country.netherlands": {
+    "message": "Belanda"
+  },
+  "calendar.country.new_zealand": {
+    "message": "Selandia Baru"
+  },
+  "calendar.country.norway": {
+    "message": "Norwegia"
+  },
+  "calendar.country.poland": {
+    "message": "Polandia"
+  },
+  "calendar.country.portugal": {
+    "message": "Portugal"
+  },
+  "calendar.country.romania": {
+    "message": "Rumania"
+  },
+  "calendar.country.russia": {
+    "message": "Rusia"
+  },
+  "calendar.country.slovakia": {
+    "message": "Slovakia"
+  },
+  "calendar.country.slovenia": {
+    "message": "Slovenia"
+  },
+  "calendar.country.spain": {
+    "message": "Spanyol"
+  },
+  "calendar.country.sweden": {
+    "message": "Swedia"
+  },
+  "calendar.country.switzerland": {
+    "message": "Swiss"
+  },
+  "calendar.country.turkey": {
+    "message": "Turki"
+  },
+  "calendar.country.ukraine": {
+    "message": "Ukraina"
+  },
+  "calendar.country.united_kingdom": {
+    "message": "Britania Raya"
+  },
+  "calendar.country.united_states": {
+    "message": "Amerika Serikat"
+  },
+  "calendar.date.agenda": {
+    "message": "%A, %-d %B"
+  },
+  "calendar.date.month": {
+    "message": "%B"
+  },
+  "calendar.date.short": {
+    "message": "%a, %-d %b"
+  },
+  "calendar.date.short_time": {
+    "message": "%a, %-d %b, %H:%M"
+  },
+  "calendar.date.short_year": {
+    "message": "%a, %-d %b %Y"
+  },
+  "calendar.date.weekday": {
+    "message": "%a"
+  },
+  "calendar.delete.button": {
+    "message": "Hapus"
+  },
+  "calendar.delete.text": {
+    "message": "Kalender beserta semua acaranya dihapus di server."
+  },
+  "calendar.delete.title": {
+    "message": "Hapus {name}?"
+  },
+  "calendar.dialog.cancel": {
+    "message": "Batal"
+  },
+  "calendar.dialog.checking": {
+    "message": "Memeriksa tautan…"
+  },
+  "calendar.dialog.colour": {
+    "message": "Warna"
+  },
+  "calendar.dialog.country": {
+    "message": "Negara"
+  },
+  "calendar.dialog.edit": {
+    "message": "Edit kalender"
+  },
+  "calendar.dialog.holidays": {
+    "message": "Tambah hari libur"
+  },
+  "calendar.dialog.link": {
+    "message": "Tautan"
+  },
+  "calendar.dialog.link_placeholder": {
+    "message": "https://… atau webcal://…"
+  },
+  "calendar.dialog.name": {
+    "message": "Nama"
+  },
+  "calendar.dialog.name_or_own": {
+    "message": "Nama (nama asli kalender jika kosong)"
+  },
+  "calendar.dialog.new": {
+    "message": "Kalender baru"
+  },
+  "calendar.dialog.no_link": {
+    "message": "Tempel tautan kalender."
+  },
+  "calendar.dialog.no_name": {
+    "message": "Beri nama."
+  },
+  "calendar.dialog.not_a_calendar": {
+    "message": "Tautan tidak menghasilkan kalender: {reason}"
+  },
+  "calendar.dialog.save": {
+    "message": "Simpan"
+  },
+  "calendar.dialog.subscribe": {
+    "message": "Berlangganan kalender"
+  },
+  "calendar.dialog.subscribe_button": {
+    "message": "Berlangganan"
+  },
+  "calendar.holidays.name": {
+    "message": "Hari libur di {country}"
+  },
+  "calendar.import.button": {
+    "message": "Impor"
+  },
+  "calendar.list.add": {
+    "message": "Tambah kalender"
+  },
+  "calendar.list.delete": {
+    "message": "Hapus…"
+  },
+  "calendar.list.edit": {
+    "message": "Edit…"
+  },
+  "calendar.list.empty": {
+    "message": "Tidak ada kalender untuk akun ini."
+  },
+  "calendar.list.export": {
+    "message": "Ekspor…"
+  },
+  "calendar.list.heading": {
+    "message": "KALENDER SAYA"
+  },
+  "calendar.list.holidays": {
+    "message": "Tambah hari libur…"
+  },
+  "calendar.list.import": {
+    "message": "Impor acara…"
+  },
+  "calendar.list.new": {
+    "message": "Kalender baru…"
+  },
+  "calendar.list.subscribe": {
+    "message": "Berlangganan kalender…"
+  },
+  "calendar.list.unsubscribe": {
+    "message": "Berhenti berlangganan…"
+  },
+  "calendar.loading": {
+    "message": "Memuat…"
+  },
+  "calendar.mini.weekdays": {
+    "message": "Sn Sl Rb Km Jm Sb Mg"
+  },
+  "calendar.month.more": {
+    "message": "{count} lagi"
+  },
+  "calendar.search.none": {
+    "message": "Tidak ada acara yang cocok"
+  },
+  "calendar.span.agenda": {
+    "message": "Agenda"
+  },
+  "calendar.span.day": {
+    "message": "Hari"
+  },
+  "calendar.span.month": {
+    "message": "Bulan"
+  },
+  "calendar.span.week": {
+    "message": "Minggu"
+  },
+  "calendar.span.work_week": {
+    "message": "Minggu kerja"
+  },
+  "calendar.span.year": {
+    "message": "Tahun"
+  },
+  "calendar.subscribe.sample_account": {
+    "message": "Akun contoh tidak menyimpan langganan. Tambahkan akun Anda dulu."
+  },
+  "calendar.subscribed": {
+    "message": "Langganan"
+  },
+  "calendar.unsubscribe.button": {
+    "message": "Berhenti berlangganan"
+  },
+  "calendar.unsubscribe.text": {
+    "message": "Acaranya dikeluarkan dari kalender akun ini. Sumber asalnya tidak berubah."
+  },
+  "calendar.unsubscribe.title": {
+    "message": "Berhenti berlangganan {name}?"
+  },
+  "calendar.week_number": {
+    "message": "M{week}"
+  },
+  "calendar.when.all_day": {
+    "message": "{day} · Sepanjang hari"
+  },
+  "calendar.when.all_days": {
+    "message": "{first} – {last} · Sepanjang hari"
+  },
+  "calendar.when.range": {
+    "message": "{from} – {to}"
+  },
+  "calendar.when.times": {
+    "message": "{day} · {from} – {to}"
+  },
+  "command.ahead": {
+    "message": "Maju"
+  },
+  "command.back": {
+    "message": "Kembali"
+  },
+  "command.close_tab": {
+    "message": "Tutup tab"
+  },
+  "command.collapse_ribbon": {
+    "message": "Ciutkan pita"
+  },
+  "command.delete_folder": {
+    "message": "Hapus folder…"
+  },
+  "command.empty_folder": {
+    "message": "Kosongkan folder…"
+  },
+  "command.find": {
+    "message": "Cari"
+  },
+  "command.import_mail": {
+    "message": "Impor email…"
+  },
+  "command.mark_all_read": {
+    "message": "Tandai semua telah dibaca"
+  },
+  "command.new_contact": {
+    "message": "Kontak baru"
+  },
+  "command.new_event": {
+    "message": "Acara baru"
+  },
+  "command.new_folder": {
+    "message": "Folder baru…"
+  },
+  "command.new_mail": {
+    "message": "Email baru"
+  },
+  "command.new_note": {
+    "message": "Catatan baru"
+  },
+  "command.new_task": {
+    "message": "Tugas baru"
+  },
+  "command.next_mail": {
+    "message": "Email berikutnya"
+  },
+  "command.next_tab": {
+    "message": "Tab berikutnya"
+  },
+  "command.previous_mail": {
+    "message": "Email sebelumnya"
+  },
+  "command.previous_tab": {
+    "message": "Tab sebelumnya"
+  },
+  "command.quit": {
+    "message": "Keluar"
+  },
+  "command.rename_folder": {
+    "message": "Ganti nama folder…"
+  },
+  "command.select_all": {
+    "message": "Pilih semua email"
+  },
+  "command.send_receive": {
+    "message": "Periksa email baru"
+  },
+  "command.settings": {
+    "message": "Pengaturan…"
+  },
+  "command.side_pane": {
+    "message": "Panel samping"
+  },
+  "command.summarize": {
+    "message": "Ringkas"
+  },
+  "command.translate": {
+    "message": "Terjemahkan"
+  },
+  "command.zoom_reset": {
+    "message": "Ukuran sebenarnya"
+  },
+  "composer.account_gone": {
+    "message": "{address} telah dihapus dari akun, jadi tidak dapat mengirim."
+  },
+  "composer.ai": {
+    "message": "AI"
+  },
+  "composer.ai.ask": {
+    "message": "Tanya"
+  },
+  "composer.ai.asking": {
+    "message": "Bertanya…"
+  },
+  "composer.ai.discard": {
+    "message": "Buang"
+  },
+  "composer.ai.keep": {
+    "message": "Sisipkan"
+  },
+  "composer.ai.placeholder": {
+    "message": "Apa yang ingin ditulis? Jika teks dipilih: bagaimana mengubahnya"
+  },
+  "composer.ai.tooltip": {
+    "message": "Tulis dari catatan, atau tulis ulang teks yang dipilih"
+  },
+  "composer.attach": {
+    "message": "Lampirkan file"
+  },
+  "composer.attach.chooser_failed": {
+    "message": "Pemilih file tidak dapat dibuka: {reason}"
+  },
+  "composer.attach.failed": {
+    "message": "“{name}” tidak dapat dilampirkan: {reason}"
+  },
+  "composer.attach.folder": {
+    "message": "“{name}” adalah folder; hanya file yang dapat dilampirkan."
+  },
+  "composer.attach.prompt": {
+    "message": "Lampirkan"
+  },
+  "composer.attachment.remove": {
+    "message": "Hapus"
+  },
+  "composer.bad_address": {
+    "message": "{field}: “{wrong}” bukan alamat email."
+  },
+  "composer.cannot_save": {
+    "message": "Draf tidak dapat disimpan karena akun atau jendela utamanya sudah tidak ada. Salin teksnya, atau Buang."
+  },
+  "composer.check.no_subject": {
+    "message": "Tidak ada subjek."
+  },
+  "composer.check.promised_file": {
+    "message": "Tertulis “{word}”, tetapi tidak ada yang dilampirkan."
+  },
+  "composer.check.send_anyway": {
+    "message": "Tetap kirim?"
+  },
+  "composer.check.send_untitled": {
+    "message": "Kirim tanpa subjek?"
+  },
+  "composer.discard": {
+    "message": "Buang"
+  },
+  "composer.discard.text": {
+    "message": "Pesan tidak dikirim, dan drafnya dihapus."
+  },
+  "composer.discard.title": {
+    "message": "Buang pesan ini?"
+  },
+  "composer.draft_failed": {
+    "message": "Draf tidak disimpan: {reason}"
+  },
+  "composer.field.bcc": {
+    "message": "Bcc"
+  },
+  "composer.field.cc": {
+    "message": "Cc"
+  },
+  "composer.field.from": {
+    "message": "Dari"
+  },
+  "composer.field.subject": {
+    "message": "Subjek"
+  },
+  "composer.field.to": {
+    "message": "Kepada"
+  },
+  "composer.format.bold": {
+    "message": "Tebal"
+  },
+  "composer.format.bullets": {
+    "message": "Daftar berpoin"
+  },
+  "composer.format.clear": {
+    "message": "Hapus format"
+  },
+  "composer.format.color": {
+    "message": "Warna teks"
+  },
+  "composer.format.color.none": {
+    "message": "Tidak ada"
+  },
+  "composer.format.highlight": {
+    "message": "Sorot"
+  },
+  "composer.format.italic": {
+    "message": "Miring"
+  },
+  "composer.format.link": {
+    "message": "Tautan"
+  },
+  "composer.format.link.address": {
+    "message": "Tautkan ke"
+  },
+  "composer.format.link.apply": {
+    "message": "Terapkan"
+  },
+  "composer.format.link.remove": {
+    "message": "Hapus tautan"
+  },
+  "composer.format.numbers": {
+    "message": "Daftar bernomor"
+  },
+  "composer.format.picture": {
+    "message": "Sisipkan gambar"
+  },
+  "composer.format.font": {
+    "message": "Fon"
+  },
+  "composer.format.font.reader": {
+    "message": "Font default"
+  },
+  "composer.format.size": {
+    "message": "Ukuran font"
+  },
+  "composer.format.size.reader": {
+    "message": "Bawaan"
+  },
+  "composer.format.pasted": {
+    "message": "Gambar tempelan"
+  },
+  "composer.format.picture.not_image": {
+    "message": "{name} bukan gambar; lampirkan saja."
+  },
+  "composer.format.strike": {
+    "message": "Coret"
+  },
+  "composer.format.underline": {
+    "message": "Garis bawah"
+  },
+  "composer.later": {
+    "message": "Kirim nanti"
+  },
+  "composer.later.pick": {
+    "message": "Pilih tanggal dan waktu…"
+  },
+  "composer.later.title": {
+    "message": "Kirim pada"
+  },
+  "composer.main_closed": {
+    "message": "Jendela utama ditutup, jadi pesan tidak dapat dikirim."
+  },
+  "composer.message_not_sent": {
+    "message": "Sebuah pesan tidak terkirim: {reason}"
+  },
+  "composer.new": {
+    "message": "Pesan baru"
+  },
+  "composer.no_recipient": {
+    "message": "Tambahkan setidaknya satu penerima."
+  },
+  "composer.no_sender": {
+    "message": "Tidak ada akun yang mengirim email. Aktifkan Email untuk salah satu di Akun."
+  },
+  "composer.not_sent": {
+    "message": "Tidak terkirim: {reason}"
+  },
+  "composer.open_failed": {
+    "message": "Jendela pesan baru tidak dapat dibuka: {reason}"
+  },
+  "composer.receipt": {
+    "message": "Tanda terima baca"
+  },
+  "composer.receipt.tooltip": {
+    "message": "Minta diberi tahu saat dibaca; banyak aplikasi mengabaikannya"
+  },
+  "composer.send": {
+    "message": "Kirim"
+  },
+  "composer.sending": {
+    "message": "Mengirim…"
+  },
+  "composer.suggestion.group": {
+    "message": "grup · {count, plural, other {# orang}}"
+  },
+  "composer.templates": {
+    "message": "Templat"
+  },
+  "composer.templates.save": {
+    "message": "Simpan sebagai templat"
+  },
+  "composer.templates.saved": {
+    "message": "Disimpan sebagai templat “{name}”."
+  },
+  "contacts.all": {
+    "message": "Kontak"
+  },
+  "contacts.bad_address": {
+    "message": "“{address}” bukan alamat."
+  },
+  "contacts.book.default": {
+    "message": "Kontak saya"
+  },
+  "contacts.cancel": {
+    "message": "Batal"
+  },
+  "contacts.card.birthday": {
+    "message": "Ulang tahun"
+  },
+  "contacts.card.email": {
+    "message": "EMAIL"
+  },
+  "contacts.card.people": {
+    "message": "ORANG"
+  },
+  "contacts.card.phone": {
+    "message": "TELEPON"
+  },
+  "contacts.delete": {
+    "message": "Hapus"
+  },
+  "contacts.delete.button": {
+    "message": "Hapus"
+  },
+  "contacts.delete.text": {
+    "message": "Kontak dihapus dari buku alamat akun."
+  },
+  "contacts.delete.title": {
+    "message": "Hapus {name}?"
+  },
+  "contacts.directory": {
+    "message": "Direktori"
+  },
+  "contacts.edit": {
+    "message": "Edit"
+  },
+  "contacts.edit.title": {
+    "message": "Edit kontak"
+  },
+  "contacts.exchange.too_many": {
+    "message": "Exchange menyimpan tiga alamat dan tiga nomor telepon per kontak."
+  },
+  "contacts.export.file": {
+    "message": "kontak"
+  },
+  "contacts.field.email": {
+    "message": "Email"
+  },
+  "contacts.field.name": {
+    "message": "Nama"
+  },
+  "contacts.field.one_per_line": {
+    "message": "satu per baris"
+  },
+  "contacts.field.organization": {
+    "message": "Organisasi"
+  },
+  "contacts.field.phone": {
+    "message": "Telepon"
+  },
+  "contacts.field.photo": {
+    "message": "Foto"
+  },
+  "contacts.group.edit.title": {
+    "message": "Edit grup"
+  },
+  "contacts.group.empty": {
+    "message": "Tambahkan setidaknya satu orang ke grup."
+  },
+  "contacts.group.members": {
+    "message": "Orang"
+  },
+  "contacts.group.members_hint": {
+    "message": "Satu per baris: Nama <alamat>"
+  },
+  "contacts.group.new.title": {
+    "message": "Grup baru"
+  },
+  "contacts.group.no_card": {
+    "message": "Apple hanya menyimpan orang yang punya kartu kontak dalam grup; tambahkan dulu untuk: {addresses}"
+  },
+  "contacts.group.people": {
+    "message": "{count, plural, other {# orang}}"
+  },
+  "contacts.group.unsupported": {
+    "message": "Grup tidak dapat dibuat atau diubah pada akun ini."
+  },
+  "contacts.import.button": {
+    "message": "Impor"
+  },
+  "contacts.loading": {
+    "message": "Memuat…"
+  },
+  "contacts.missing_name": {
+    "message": "Tulis nama atau alamat."
+  },
+  "contacts.new.title": {
+    "message": "Kontak baru"
+  },
+  "contacts.none": {
+    "message": "Tidak ada kontak"
+  },
+  "contacts.none_match": {
+    "message": "Tidak ada kontak yang cocok"
+  },
+  "contacts.photo.choose": {
+    "message": "Pilih gambar…"
+  },
+  "contacts.photo.not_picture": {
+    "message": "File itu bukan gambar yang dapat dibaca aplikasi ini."
+  },
+  "contacts.photo.remove": {
+    "message": "Hapus"
+  },
+  "contacts.save": {
+    "message": "Simpan"
+  },
+  "contacts.select": {
+    "message": "Pilih kontak"
+  },
+  "contacts.window_closed": {
+    "message": "Jendela utama ditutup."
+  },
+  "contacts.write_to_all": {
+    "message": "Tulis ke semua"
+  },
+  "dates.full": {
+    "message": "%A, %-d %B %Y"
+  },
+  "dates.month_year": {
+    "message": "%B %Y"
+  },
+  "dates.range": {
+    "message": "{first} – {last}"
+  },
+  "dates.range.date": {
+    "message": "%-d %B %Y"
+  },
+  "dates.range.day_year": {
+    "message": "%-d %B %Y"
+  },
+  "dates.range.month_day": {
+    "message": "%-d %B"
+  },
+  "dates.range.month_day_year": {
+    "message": "%-d %B %Y"
+  },
+  "dates.weekday_time": {
+    "message": "%a %H:%M"
+  },
+  "event.add_meeting_link": {
+    "message": "Tambah tautan rapat"
+  },
+  "event.availability.asking": {
+    "message": "Menanyakan…"
+  },
+  "event.availability.day_after": {
+    "message": "Hari sesudahnya"
+  },
+  "event.availability.day_before": {
+    "message": "Hari sebelumnya"
+  },
+  "event.availability.free_at": {
+    "message": "Semua luang pukul"
+  },
+  "event.availability.no_free_time": {
+    "message": "Tidak ada waktu antara 7:00 dan 21:00 saat semua orang luang."
+  },
+  "event.availability.unknown": {
+    "message": "tidak diketahui"
+  },
+  "event.calendars_loading": {
+    "message": "Kalender masih dimuat."
+  },
+  "event.cancel": {
+    "message": "Batal"
+  },
+  "event.check_availability": {
+    "message": "Cek ketersediaan"
+  },
+  "event.delete.button": {
+    "message": "Hapus"
+  },
+  "event.delete.text": {
+    "message": "Dihapus dari kalender di server."
+  },
+  "event.delete.title": {
+    "message": "Hapus {title}?"
+  },
+  "event.delete.title_untitled": {
+    "message": "Hapus acara ini?"
+  },
+  "event.dialog.edit": {
+    "message": "Edit acara"
+  },
+  "event.dialog.edit_all": {
+    "message": "Edit semua acara"
+  },
+  "event.dialog.edit_one": {
+    "message": "Edit acara ini"
+  },
+  "event.dialog.new": {
+    "message": "Acara baru"
+  },
+  "event.end_before_start": {
+    "message": "Waktu selesai mendahului waktu mulai."
+  },
+  "event.field.all_day": {
+    "message": "Sepanjang hari"
+  },
+  "event.field.calendar": {
+    "message": "Kalender"
+  },
+  "event.field.end": {
+    "message": "Selesai"
+  },
+  "event.field.every": {
+    "message": "Setiap"
+  },
+  "event.field.invite": {
+    "message": "Undang"
+  },
+  "event.field.notes": {
+    "message": "Catatan"
+  },
+  "event.field.place": {
+    "message": "Lokasi"
+  },
+  "event.field.private": {
+    "message": "Pribadi"
+  },
+  "event.field.reminder": {
+    "message": "Pengingat"
+  },
+  "event.field.repeat": {
+    "message": "Ulangi"
+  },
+  "event.field.show_as": {
+    "message": "Tampilkan sebagai"
+  },
+  "event.field.start": {
+    "message": "Mulai"
+  },
+  "event.field.title": {
+    "message": "Judul"
+  },
+  "event.field.until": {
+    "message": "Sampai"
+  },
+  "event.field.zone": {
+    "message": "Zona waktu"
+  },
+  "event.invite.bad_addresses": {
+    "message": "Beberapa alamat undangan tidak benar."
+  },
+  "event.invite.none_yet": {
+    "message": "Tulis dulu siapa yang diundang."
+  },
+  "event.invite.placeholder": {
+    "message": "Alamat untuk diundang, jika ada"
+  },
+  "event.main_window_closed": {
+    "message": "Jendela utama ditutup."
+  },
+  "event.no_days": {
+    "message": "Pilih harinya."
+  },
+  "event.no_title": {
+    "message": "(Tanpa judul)"
+  },
+  "event.no_writable_calendar": {
+    "message": "Akun ini tidak punya kalender yang dapat ditambahi acara."
+  },
+  "event.reminder.at_start": {
+    "message": "Saat dimulai"
+  },
+  "event.reminder.days": {
+    "message": "{count, plural, other {# hari sebelumnya}}"
+  },
+  "event.reminder.hours": {
+    "message": "{count, plural, other {# jam sebelumnya}}"
+  },
+  "event.reminder.minutes": {
+    "message": "{count, plural, other {# menit sebelumnya}}"
+  },
+  "event.reminder.none": {
+    "message": "Tidak ada"
+  },
+  "event.reminder.weeks": {
+    "message": "{count, plural, other {# minggu sebelumnya}}"
+  },
+  "event.repeat.as_it_is": {
+    "message": "Apa adanya"
+  },
+  "event.repeat.bad_every": {
+    "message": "Ulangi setiap 1 hingga 99."
+  },
+  "event.repeat.daily": {
+    "message": "Setiap hari"
+  },
+  "event.repeat.every_n": {
+    "message": "Setiap {count} {unit}"
+  },
+  "event.repeat.monthly": {
+    "message": "Setiap bulan"
+  },
+  "event.repeat.never": {
+    "message": "Tidak pernah"
+  },
+  "event.repeat.no_end": {
+    "message": "Tanpa akhir"
+  },
+  "event.repeat.repeats": {
+    "message": "Berulang"
+  },
+  "event.repeat.unit.days": {
+    "message": "hari"
+  },
+  "event.repeat.unit.months": {
+    "message": "bulan"
+  },
+  "event.repeat.unit.weeks": {
+    "message": "minggu"
+  },
+  "event.repeat.unit.years": {
+    "message": "tahun"
+  },
+  "event.repeat.until": {
+    "message": "sampai {day}"
+  },
+  "event.repeat.until_before_start": {
+    "message": "Pengulangan berakhir sebelum acara dimulai."
+  },
+  "event.repeat.weekdays": {
+    "message": "Setiap hari kerja"
+  },
+  "event.repeat.weekly": {
+    "message": "Setiap minggu"
+  },
+  "event.repeat.yearly": {
+    "message": "Setiap tahun"
+  },
+  "event.save": {
+    "message": "Simpan"
+  },
+  "event.series.all": {
+    "message": "Semua acara"
+  },
+  "event.series.cancel": {
+    "message": "Batal"
+  },
+  "event.series.delete.text": {
+    "message": "Hapus hanya acara ini, atau semua acara dalam seri?"
+  },
+  "event.series.delete.title": {
+    "message": "Hapus acara berulang"
+  },
+  "event.series.edit.text": {
+    "message": "Ubah hanya acara ini, atau semua acara dalam seri?"
+  },
+  "event.series.edit.title": {
+    "message": "Edit acara berulang"
+  },
+  "event.series.move.text": {
+    "message": "Pindahkan hanya acara ini, atau semua acara dalam seri?"
+  },
+  "event.series.move.title": {
+    "message": "Pindahkan acara berulang"
+  },
+  "event.series.this": {
+    "message": "Acara ini"
+  },
+  "event.show_as.away": {
+    "message": "Di luar kantor"
+  },
+  "event.show_as.busy": {
+    "message": "Sibuk"
+  },
+  "event.show_as.free": {
+    "message": "Luang"
+  },
+  "event.show_as.tentative": {
+    "message": "Tentatif"
+  },
+  "folder.cancel": {
+    "message": "Batal"
+  },
+  "folder.connecting": {
+    "message": "Menyambungkan…"
+  },
+  "folder.delete.button": {
+    "message": "Hapus"
+  },
+  "folder.delete.label.text": {
+    "message": "Emailnya tetap ada di Semua Email."
+  },
+  "folder.delete.label.title": {
+    "message": "Hapus label {label}?"
+  },
+  "folder.delete.text": {
+    "message": "Folder, folder di dalamnya, dan semua emailnya dihapus di server."
+  },
+  "folder.delete.title": {
+    "message": "Hapus permanen {folder}?"
+  },
+  "folder.delete.to_trash.text": {
+    "message": "Folder beserta emailnya dipindahkan ke {trash}, dan dapat dikembalikan dari sana."
+  },
+  "folder.delete.to_trash.title": {
+    "message": "Pindahkan {folder} ke {trash}?"
+  },
+  "folder.empty.button": {
+    "message": "Kosongkan"
+  },
+  "folder.empty.text": {
+    "message": "Semua email di dalamnya dihapus permanen."
+  },
+  "folder.empty.title": {
+    "message": "Kosongkan {folder}?"
+  },
+  "folder.failed.create": {
+    "message": "Folder tidak dibuat: {reason}"
+  },
+  "folder.failed.delete": {
+    "message": "Folder tidak dihapus: {reason}"
+  },
+  "folder.failed.empty": {
+    "message": "Folder tidak dikosongkan: {reason}"
+  },
+  "folder.failed.move": {
+    "message": "Folder tidak dipindahkan: {reason}"
+  },
+  "folder.failed.rename": {
+    "message": "Nama folder tidak diganti: {reason}"
+  },
+  "folder.heading": {
+    "message": "FOLDER"
+  },
+  "folder.import.button": {
+    "message": "Impor"
+  },
+  "folder.import.done": {
+    "message": "{count, plural, other {# pesan diimpor.}}"
+  },
+  "folder.import.failed": {
+    "message": "Email tidak diimpor: {reason}"
+  },
+  "folder.loading": {
+    "message": "Memuat…"
+  },
+  "folder.menu.delete": {
+    "message": "Hapus folder"
+  },
+  "folder.menu.empty": {
+    "message": "Kosongkan folder"
+  },
+  "folder.menu.import": {
+    "message": "Impor email…"
+  },
+  "folder.menu.new": {
+    "message": "Folder baru…"
+  },
+  "folder.menu.rename": {
+    "message": "Ganti nama…"
+  },
+  "folder.name.missing": {
+    "message": "Beri nama."
+  },
+  "folder.name.placeholder": {
+    "message": "Nama"
+  },
+  "folder.new.tip": {
+    "message": "Folder baru"
+  },
+  "folder.new.title": {
+    "message": "Folder baru"
+  },
+  "folder.rename.title": {
+    "message": "Ganti nama folder"
+  },
+  "folder.retry": {
+    "message": "Coba lagi"
+  },
+  "folder.role.all": {
+    "message": "Semua Email"
+  },
+  "folder.role.archive": {
+    "message": "Arsip"
+  },
+  "folder.role.drafts": {
+    "message": "Draf"
+  },
+  "folder.role.flagged": {
+    "message": "Ditandai"
+  },
+  "folder.role.important": {
+    "message": "Penting"
+  },
+  "folder.role.inbox": {
+    "message": "Kotak Masuk"
+  },
+  "folder.role.junk": {
+    "message": "Email Sampah"
+  },
+  "folder.role.sent": {
+    "message": "Item Terkirim"
+  },
+  "folder.role.trash": {
+    "message": "Item Terhapus"
+  },
+  "folder.save": {
+    "message": "Simpan"
+  },
+  "folder.sign_in.browser": {
+    "message": "Sirona Mail membuka {provider} di browser Anda. Masuk di sana dan izinkan akses ke email, kalender, dan kontak."
+  },
+  "folder.sign_in.button": {
+    "message": "Masuk"
+  },
+  "folder.sign_in.open_again": {
+    "message": "Buka {provider} lagi"
+  },
+  "folder.sign_in.password": {
+    "message": "Masukkan kata sandi akun. Beberapa penyedia, seperti iCloud, memerlukan kata sandi khusus aplikasi dari pengaturan keamanan akun."
+  },
+  "folder.sign_in.title": {
+    "message": "Masuk ke {address}"
+  },
+  "folder.sign_in.waiting": {
+    "message": "Selesaikan proses masuk di halaman {provider} di browser Anda."
+  },
+  "folder.sign_in.with": {
+    "message": "Masuk dengan {provider}"
+  },
+  "invitation.accept": {
+    "message": "Terima"
+  },
+  "invitation.answer_failed": {
+    "message": "Undangan tidak dijawab: {reason}"
+  },
+  "invitation.answering": {
+    "message": "Menjawab…"
+  },
+  "invitation.cancelled": {
+    "message": "Acara ini dibatalkan."
+  },
+  "invitation.decline": {
+    "message": "Tolak"
+  },
+  "invitation.mail.cancel.subject": {
+    "message": "Dibatalkan: {title}"
+  },
+  "invitation.mail.cancel.text": {
+    "message": "{who} membatalkan {title}, {when}."
+  },
+  "invitation.mail.subject": {
+    "message": "Undangan: {title}"
+  },
+  "invitation.mail.text": {
+    "message": "{who} mengundang Anda: {title}, {when}."
+  },
+  "invitation.mail.update.subject": {
+    "message": "Diperbarui: {title}"
+  },
+  "invitation.mail.update.text": {
+    "message": "{who} mengubah {title}. Sekarang {when}."
+  },
+  "invitation.organizer": {
+    "message": "Penyelenggara: {who}"
+  },
+  "invitation.remove": {
+    "message": "Hapus dari kalender"
+  },
+  "invitation.removed": {
+    "message": "Dihapus dari kalender Anda."
+  },
+  "invitation.reply.subject": {
+    "message": "{answer, select, accepted {Diterima} tentative {Tentatif} other {Ditolak}}: {title}"
+  },
+  "invitation.reply.text": {
+    "message": "{answer, select, accepted {{who} telah menerima undangan.} tentative {{who} telah menerima undangan secara tentatif.} other {{who} telah menolak undangan.}}"
+  },
+  "invitation.sent": {
+    "message": "Undangan sedang dikirim."
+  },
+  "invitation.tentative": {
+    "message": "Tentatif"
+  },
+  "invitation.they_answered": {
+    "message": "{answer, select, accepted {{who} menerima.} tentative {{who} menerima secara tentatif.} declined {{who} menolak.} other {{who} menjawab.}}"
+  },
+  "invitation.you_answered": {
+    "message": "{answer, select, accepted {Anda menerima.} tentative {Anda menerima secara tentatif.} declined {Anda menolak.} other {Anda menjawab.}}"
+  },
+  "keys.accounts": {
+    "message": "Beralih ke akun di urutan itu"
+  },
+  "keys.archive": {
+    "message": "Arsipkan email terpilih"
+  },
+  "keys.close_tab": {
+    "message": "Tutup tab email"
+  },
+  "keys.delete": {
+    "message": "Hapus email terpilih"
+  },
+  "keys.forward": {
+    "message": "Teruskan"
+  },
+  "keys.move": {
+    "message": "Bergerak dalam daftar email"
+  },
+  "keys.new_mail": {
+    "message": "Email baru"
+  },
+  "keys.reply": {
+    "message": "Balas"
+  },
+  "keys.reply_all": {
+    "message": "Balas semua"
+  },
+  "keys.search": {
+    "message": "Cari"
+  },
+  "keys.select_all": {
+    "message": "Pilih semua email dalam daftar"
+  },
+  "keys.select_more": {
+    "message": "Pilih lebih banyak email"
+  },
+  "keys.send": {
+    "message": "Kirim, di penulis pesan"
+  },
+  "keys.settings": {
+    "message": "Pengaturan"
+  },
+  "keys.spans": {
+    "message": "Hari, minggu kerja, minggu, bulan, tahun, agenda"
+  },
+  "keys.step": {
+    "message": "Kalender mundur dan maju"
+  },
+  "keys.switcher": {
+    "message": "Daftar akun; panah dan Enter memilih, Esc menutup"
+  },
+  "keys.tabs": {
+    "message": "Tab email berikutnya (Shift: sebelumnya)"
+  },
+  "keys.title": {
+    "message": "Pintasan keyboard"
+  },
+  "keys.today": {
+    "message": "Kalender ke hari ini"
+  },
+  "keys.views": {
+    "message": "Email, kalender, kontak"
+  },
+  "mail.categories.bad_name": {
+    "message": "“{name}” tidak dapat disimpan sebagai kategori di sini."
+  },
+  "mail.categories.unsupported": {
+    "message": "Akun ini tidak menyimpan kategori."
+  },
+  "mail.code.copied": {
+    "message": "{code} disalin."
+  },
+  "mail.code.copy": {
+    "message": "Salin kode"
+  },
+  "mail.delete_for_good.button": {
+    "message": "Hapus"
+  },
+  "mail.delete_for_good.text": {
+    "message": "Tidak dapat dikembalikan."
+  },
+  "mail.delete_for_good.title": {
+    "message": "{count, plural, =1 {Hapus permanen pesan ini?} other {Hapus permanen # pesan?}}"
+  },
+  "mail.done.archived": {
+    "message": "Diarsipkan."
+  },
+  "mail.done.deleted": {
+    "message": "Dihapus."
+  },
+  "mail.done.labelled": {
+    "message": "Diberi label {label}."
+  },
+  "mail.done.moved": {
+    "message": "Dipindahkan ke {folder}."
+  },
+  "mail.done.to_junk": {
+    "message": "Dipindahkan ke Sampah."
+  },
+  "mail.done.to_trash": {
+    "message": "Dipindahkan ke Item Terhapus."
+  },
+  "mail.done.unlabelled": {
+    "message": "Label {label} dihapus."
+  },
+  "mail.filter": {
+    "message": "Saring"
+  },
+  "mail.filter.all": {
+    "message": "Semua"
+  },
+  "mail.filter.attachments": {
+    "message": "Berlampiran"
+  },
+  "mail.filter.flagged": {
+    "message": "Ditandai"
+  },
+  "mail.filter.to_me": {
+    "message": "Untuk saya"
+  },
+  "mail.filter.unread": {
+    "message": "Belum dibaca"
+  },
+  "mail.folder.unknown": {
+    "message": "folder"
+  },
+  "mail.group.last_week": {
+    "message": "Minggu lalu"
+  },
+  "mail.group.today": {
+    "message": "Hari ini"
+  },
+  "mail.group.yesterday": {
+    "message": "Kemarin"
+  },
+  "mail.labels_gmail_only": {
+    "message": "hanya Gmail yang memiliki label"
+  },
+  "mail.list.conversations": {
+    "message": "Tampilkan sebagai percakapan"
+  },
+  "mail.list.empty": {
+    "message": "Tidak ada apa pun di {folder}"
+  },
+  "mail.list.empty.attachments": {
+    "message": "Tidak ada yang berlampiran di {folder}"
+  },
+  "mail.list.empty.flagged": {
+    "message": "Tidak ada yang ditandai di {folder}"
+  },
+  "mail.list.empty.to_me": {
+    "message": "Tidak ada yang untuk Anda di {folder}"
+  },
+  "mail.list.empty.unread": {
+    "message": "Tidak ada yang belum dibaca di {folder}"
+  },
+  "mail.list.loading": {
+    "message": "Memuat…"
+  },
+  "mail.list.no_results": {
+    "message": "Tidak ada hasil"
+  },
+  "mail.list.no_results_in": {
+    "message": "Tidak ada hasil di {folder}"
+  },
+  "mail.list.searching": {
+    "message": "Mencari…"
+  },
+  "mail.menu.archive": {
+    "message": "Arsipkan"
+  },
+  "mail.menu.block_sender": {
+    "message": "Blokir pengirim"
+  },
+  "mail.menu.categories": {
+    "message": "Kategori"
+  },
+  "mail.menu.create_rule": {
+    "message": "Buat aturan…"
+  },
+  "mail.menu.delete": {
+    "message": "Hapus"
+  },
+  "mail.menu.flag": {
+    "message": "Beri bendera"
+  },
+  "mail.menu.open_tab": {
+    "message": "Buka di tab baru"
+  },
+  "mail.menu.open_window": {
+    "message": "Buka di jendela baru"
+  },
+  "mail.menu.print": {
+    "message": "Cetak…"
+  },
+  "mail.menu.save_eml": {
+    "message": "Simpan sebagai .eml…"
+  },
+  "mail.menu.unflag": {
+    "message": "Hapus bendera"
+  },
+  "mail.menu.view_source": {
+    "message": "Lihat sumber"
+  },
+  "mail.missing.all_mail": {
+    "message": "Akun ini tidak punya folder Semua Email."
+  },
+  "mail.missing.archive": {
+    "message": "Akun ini tidak punya folder Arsip."
+  },
+  "mail.missing.inbox": {
+    "message": "Akun ini tidak punya Kotak Masuk."
+  },
+  "mail.missing.junk": {
+    "message": "Akun ini tidak punya folder Email Sampah."
+  },
+  "mail.missing.trash": {
+    "message": "Akun ini tidak punya folder Item Terhapus."
+  },
+  "mail.move_failed": {
+    "message": "Tidak dipindahkan: {reason}"
+  },
+  "mail.new.count": {
+    "message": "{count, plural, other {# pesan baru}}"
+  },
+  "mail.no_subject": {
+    "message": "(Tanpa subjek)"
+  },
+  "mail.search.in_all_accounts": {
+    "message": "“{query}” di semua akun"
+  },
+  "mail.search.in_all_folders": {
+    "message": "“{query}” di semua folder"
+  },
+  "mail.search.in_folder": {
+    "message": "“{query}” di {folder}"
+  },
+  "mail.search.scope.account": {
+    "message": "Semua folder"
+  },
+  "mail.search.scope.all": {
+    "message": "Semua akun"
+  },
+  "mail.search.scope.folder": {
+    "message": "Folder ini"
+  },
+  "mail.sort": {
+    "message": "Urutkan"
+  },
+  "mail.sort.a_first": {
+    "message": "A di atas"
+  },
+  "mail.sort.date": {
+    "message": "Tanggal"
+  },
+  "mail.sort.from": {
+    "message": "Dari"
+  },
+  "mail.sort.newest_first": {
+    "message": "Terbaru di atas"
+  },
+  "mail.sort.oldest_first": {
+    "message": "Terlama di atas"
+  },
+  "mail.sort.subject": {
+    "message": "Subjek"
+  },
+  "mail.sort.z_first": {
+    "message": "Z di atas"
+  },
+  "mail.tab.drop_here": {
+    "message": "Letakkan di sini untuk membuka di tab baru"
+  },
+  "mail.tab.messages": {
+    "message": "{count, plural, other {# pesan}}"
+  },
+  "mail.tab.no_message": {
+    "message": "Tidak ada pesan"
+  },
+  "mail.undo": {
+    "message": "Urungkan"
+  },
+  "menu.edit": {
+    "message": "Edit"
+  },
+  "menu.file": {
+    "message": "Berkas"
+  },
+  "menu.folder": {
+    "message": "Folder"
+  },
+  "menu.go": {
+    "message": "Lompat"
+  },
+  "menu.help": {
+    "message": "Bantuan"
+  },
+  "menu.hide_app": {
+    "message": "Sembunyikan Sirona Mail"
+  },
+  "menu.hide_others": {
+    "message": "Sembunyikan Lainnya"
+  },
+  "menu.message": {
+    "message": "Pesan"
+  },
+  "menu.minimize": {
+    "message": "Minimalkan"
+  },
+  "menu.services": {
+    "message": "Layanan"
+  },
+  "menu.show_all": {
+    "message": "Tampilkan Semua"
+  },
+  "menu.tools": {
+    "message": "Alat"
+  },
+  "menu.view": {
+    "message": "Lihat"
+  },
+  "menu.zoom": {
+    "message": "Zoom"
+  },
+  "notes.change_failed": {
+    "message": "Catatan tidak dapat disimpan: {reason}"
+  },
+  "notes.delete": {
+    "message": "Hapus catatan"
+  },
+  "notes.empty": {
+    "message": "Belum ada catatan."
+  },
+  "notes.loading": {
+    "message": "Memuat catatan…"
+  },
+  "notes.no_results": {
+    "message": "Tidak ada catatan yang cocok."
+  },
+  "notes.none_open": {
+    "message": "Pilih catatan, atau tulis yang baru."
+  },
+  "notify.calendar.not_changed": {
+    "message": "Kalender tidak diubah: {reason}"
+  },
+  "notify.calendar_file.failed": {
+    "message": "File kalender tidak dapat diproses: {reason}"
+  },
+  "notify.contact.not_changed": {
+    "message": "Kontak tidak diubah: {reason}"
+  },
+  "notify.contacts_file.failed": {
+    "message": "File kontak tidak dapat diproses: {reason}"
+  },
+  "notify.labels.not_changed": {
+    "message": "Label tidak diubah: {reason}"
+  },
+  "notify.reminder.no_title": {
+    "message": "(Tanpa judul)"
+  },
+  "notify.reminder.snooze": {
+    "message": "Tunda {minutes} mnt"
+  },
+  "notify.rule.not_saved": {
+    "message": "Aturan tidak disimpan: {reason}"
+  },
+  "outbox.account_gone": {
+    "message": "{account} sudah tidak ada untuk mengirimnya; pesan dibuka kembali."
+  },
+  "outbox.failed": {
+    "message": "“{subject}” tidak terkirim: {reason}. Pesan dibuka kembali."
+  },
+  "outbox.later": {
+    "message": "Akan dikirim {when}, selama aplikasi ini berjalan. Buka drafnya untuk menghentikan."
+  },
+  "outbox.save_failed": {
+    "message": "Kotak Keluar tidak disimpan: {reason}"
+  },
+  "outbox.sending": {
+    "message": "Mengirim…"
+  },
+  "outbox.undo": {
+    "message": "Urungkan"
+  },
+  "outbox.unscheduled": {
+    "message": "Tidak akan dikirim nanti."
+  },
+  "print.cc": {
+    "message": "Cc"
+  },
+  "print.date": {
+    "message": "%A, %-d %B %Y %H:%M"
+  },
+  "print.date_label": {
+    "message": "Tanggal"
+  },
+  "print.from": {
+    "message": "Dari"
+  },
+  "print.open_first": {
+    "message": "Buka pesan dulu, lalu cetak."
+  },
+  "print.to": {
+    "message": "Kepada"
+  },
+  "print.write_failed": {
+    "message": "Halaman cetak tidak dapat ditulis: {reason}"
+  },
+  "profile.backup.done": {
+    "message": "Profil dicadangkan ke {path}"
+  },
+  "profile.backup.failed": {
+    "message": "Pencadangan gagal: {reason}"
+  },
+  "profile.backup.here": {
+    "message": "Cadangkan di sini"
+  },
+  "profile.backup.picker_failed": {
+    "message": "Pemilih folder tidak dapat dibuka: {reason}"
+  },
+  "profile.cancel": {
+    "message": "Batal"
+  },
+  "profile.change.button": {
+    "message": "Ubah kata sandi"
+  },
+  "profile.change.done": {
+    "message": "Kata sandi utama diubah."
+  },
+  "profile.change.title": {
+    "message": "Ubah kata sandi utama"
+  },
+  "profile.field.current": {
+    "message": "Kata sandi saat ini"
+  },
+  "profile.field.master": {
+    "message": "Kata sandi utama"
+  },
+  "profile.field.new": {
+    "message": "Kata sandi baru"
+  },
+  "profile.field.repeat": {
+    "message": "Ulangi"
+  },
+  "profile.forget.button": {
+    "message": "Lupakan info masuk"
+  },
+  "profile.forget.text": {
+    "message": "Akun, email, dan pengaturan Anda tetap ada; Anda masuk lagi ke setiap akun."
+  },
+  "profile.forget.title": {
+    "message": "Lupakan info masuk tersimpan?"
+  },
+  "profile.forgot": {
+    "message": "Saya lupa"
+  },
+  "profile.problem.differ": {
+    "message": "Kedua kata sandi berbeda."
+  },
+  "profile.problem.not_saved": {
+    "message": "Profil tidak dapat disimpan."
+  },
+  "profile.problem.too_short": {
+    "message": "Minimal 8 karakter."
+  },
+  "profile.problem.wrong": {
+    "message": "Itu bukan kata sandi utama."
+  },
+  "profile.remove.about": {
+    "message": "Info masuk tersimpan lalu hanya berfungsi di komputer ini."
+  },
+  "profile.remove.button": {
+    "message": "Hapus kata sandi"
+  },
+  "profile.remove.done": {
+    "message": "Kata sandi utama dihapus."
+  },
+  "profile.remove.title": {
+    "message": "Hapus kata sandi utama"
+  },
+  "profile.set.about": {
+    "message": "Ini mengunci info masuk tersimpan Anda. Setelah memulihkan profil ini di sistem baru, masukkan sekali lalu lanjutkan dari posisi terakhir. Tidak dapat dipulihkan jika lupa."
+  },
+  "profile.set.button": {
+    "message": "Atur kata sandi"
+  },
+  "profile.set.done": {
+    "message": "Kata sandi utama diatur."
+  },
+  "profile.set.title": {
+    "message": "Atur kata sandi utama"
+  },
+  "profile.unlock.about": {
+    "message": "Masukkan kata sandi utama profil ini untuk memakai info masuk tersimpan."
+  },
+  "profile.unlock.button": {
+    "message": "Buka kunci"
+  },
+  "profile.unlock.done": {
+    "message": "Info masuk tersimpan dibuka."
+  },
+  "profile.unlock.title": {
+    "message": "Buka kunci profil Anda"
+  },
+  "profile.working": {
+    "message": "Memproses…"
+  },
+  "rail.accounts": {
+    "message": "Akun"
+  },
+  "rail.add_account": {
+    "message": "Tambah akun"
+  },
+  "rail.menu.about": {
+    "message": "Tentang Sirona Mail"
+  },
+  "rail.menu.accounts": {
+    "message": "Akun…"
+  },
+  "rail.menu.add_account": {
+    "message": "Tambah akun…"
+  },
+  "rail.menu.rules": {
+    "message": "Aturan…"
+  },
+  "rail.menu.settings": {
+    "message": "Pengaturan…"
+  },
+  "rail.menu.shortcuts": {
+    "message": "Pintasan keyboard"
+  },
+  "rail.narrow": {
+    "message": "Hanya ikon"
+  },
+  "rail.settings": {
+    "message": "Pengaturan"
+  },
+  "rail.switcher_keys": {
+    "message": "{key}1…9 beralih · {key}0 membuka"
+  },
+  "rail.wide": {
+    "message": "Tampilkan nama di samping ikon"
+  },
+  "reading.add_contact": {
+    "message": "Tambahkan ke kontak"
+  },
+  "reading.conversation": {
+    "message": "Juga dalam percakapan ini"
+  },
+  "reading.copy": {
+    "message": "Salin"
+  },
+  "reading.date": {
+    "message": "%a %d/%m/%Y %H:%M"
+  },
+  "reading.edit_draft": {
+    "message": "Edit draf"
+  },
+  "reading.forward": {
+    "message": "Teruskan"
+  },
+  "reading.link.open": {
+    "message": "Tetap buka"
+  },
+  "reading.link.text": {
+    "message": "Teksnya menyebut {named}, tetapi menuju ke {url}. Email yang menyembunyikan tujuan tautan sering kali penipuan."
+  },
+  "reading.link.title": {
+    "message": "Tautan ini membuka {url}"
+  },
+  "reading.loading": {
+    "message": "Memuat…"
+  },
+  "reading.none": {
+    "message": "Pilih item untuk dibaca"
+  },
+  "reading.pictures.always": {
+    "message": "Selalu dari pengirim"
+  },
+  "reading.pictures.hidden": {
+    "message": "Gambar dari internet disembunyikan untuk melindungi privasi Anda."
+  },
+  "reading.pictures.show": {
+    "message": "Tampilkan gambar"
+  },
+  "reading.reply": {
+    "message": "Balas"
+  },
+  "reading.reply_all": {
+    "message": "Balas semua"
+  },
+  "reading.selected": {
+    "message": "{count, plural, other {# pesan dipilih}}"
+  },
+  "reading.to": {
+    "message": "Kepada: {address}"
+  },
+  "receipts.asked": {
+    "message": "Pengirim meminta diberi tahu saat Anda membaca ini."
+  },
+  "receipts.ignore": {
+    "message": "Abaikan"
+  },
+  "receipts.send": {
+    "message": "Kirim tanda terima"
+  },
+  "respond.quote.date": {
+    "message": "%a %d/%m/%Y %H:%M"
+  },
+  "respond.quote.header": {
+    "message": "Pada {date}, {from} menulis:"
+  },
+  "ribbon.accounts": {
+    "message": "Akun"
+  },
+  "ribbon.actions": {
+    "message": "Aksi"
+  },
+  "ribbon.ai": {
+    "message": "AI"
+  },
+  "ribbon.arrange": {
+    "message": "Susun"
+  },
+  "ribbon.clean_up": {
+    "message": "Rapikan"
+  },
+  "ribbon.delete": {
+    "message": "Hapus"
+  },
+  "ribbon.go_to": {
+    "message": "Buka"
+  },
+  "ribbon.home": {
+    "message": "Beranda"
+  },
+  "ribbon.import": {
+    "message": "Impor"
+  },
+  "ribbon.mail": {
+    "message": "Email"
+  },
+  "ribbon.move": {
+    "message": "Pindah"
+  },
+  "ribbon.new": {
+    "message": "Baru"
+  },
+  "ribbon.options": {
+    "message": "Opsi"
+  },
+  "ribbon.reading": {
+    "message": "Membaca"
+  },
+  "ribbon.respond": {
+    "message": "Tanggapi"
+  },
+  "ribbon.send_receive": {
+    "message": "Kirim / Terima"
+  },
+  "ribbon.share": {
+    "message": "Bagikan"
+  },
+  "ribbon.show": {
+    "message": "Tampilkan"
+  },
+  "ribbon.tags": {
+    "message": "Tag"
+  },
+  "ribbon.zoom": {
+    "message": "Zoom"
+  },
+  "rules.account_read_failed": {
+    "message": "Aturan akun tidak dapat dibaca: {reason}"
+  },
+  "rules.attachment": {
+    "message": "Memiliki lampiran"
+  },
+  "rules.bad_forward": {
+    "message": "Teruskan ke memerlukan alamat email."
+  },
+  "rules.cancel": {
+    "message": "Batal"
+  },
+  "rules.close": {
+    "message": "Tutup"
+  },
+  "rules.delete": {
+    "message": "Hapus"
+  },
+  "rules.delete.title": {
+    "message": "Hapus aturan ini?"
+  },
+  "rules.dont_move": {
+    "message": "Jangan pindahkan"
+  },
+  "rules.edit": {
+    "message": "Edit aturan"
+  },
+  "rules.empty": {
+    "message": "Belum ada aturan."
+  },
+  "rules.field.forward": {
+    "message": "Teruskan ke"
+  },
+  "rules.field.from": {
+    "message": "Dari berisi"
+  },
+  "rules.field.move_to": {
+    "message": "Pindahkan ke"
+  },
+  "rules.field.name": {
+    "message": "Nama"
+  },
+  "rules.field.subject": {
+    "message": "Subjek berisi"
+  },
+  "rules.field.to": {
+    "message": "Kepada berisi"
+  },
+  "rules.flag": {
+    "message": "Beri bendera"
+  },
+  "rules.forward.local": {
+    "message": "Penerusan memerlukan aturan di server; aturan akun ini dijalankan di aplikasi."
+  },
+  "rules.heading.then": {
+    "message": "LAKUKAN INI"
+  },
+  "rules.heading.when": {
+    "message": "SAAT PESAN BARU MASUK"
+  },
+  "rules.local": {
+    "message": "Server ini tidak menyimpan aturan, jadi Sirona Mail menjalankannya pada email baru di Kotak Masuk selagi terbuka."
+  },
+  "rules.locked": {
+    "message": "Melakukan lebih dari yang ditampilkan; ubah di web."
+  },
+  "rules.main_closed": {
+    "message": "Jendela utama ditutup."
+  },
+  "rules.mark_read": {
+    "message": "Tandai telah dibaca"
+  },
+  "rules.need_then": {
+    "message": "Tentukan tindakannya: pindahkan, tandai dibaca, atau hapus."
+  },
+  "rules.need_when": {
+    "message": "Tentukan email mana: isi Dari, Kepada, atau Subjek."
+  },
+  "rules.new": {
+    "message": "Aturan baru"
+  },
+  "rules.off": {
+    "message": "Nonaktif"
+  },
+  "rules.raise": {
+    "message": "Naikkan: diperiksa sebelum aturan di atasnya"
+  },
+  "rules.read_failed": {
+    "message": "Aturan tidak dapat dibaca: {reason}"
+  },
+  "rules.reading": {
+    "message": "Membaca aturan…"
+  },
+  "rules.run": {
+    "message": "Jalankan di Kotak Masuk"
+  },
+  "rules.sample": {
+    "message": "Akun contoh tidak menyimpan aturan. Tambahkan akun Anda dulu."
+  },
+  "rules.save": {
+    "message": "Simpan"
+  },
+  "rules.still_reading": {
+    "message": "Aturan akun ini masih dibaca; coba lagi sebentar."
+  },
+  "rules.summary.attachment": {
+    "message": "memiliki lampiran"
+  },
+  "rules.summary.delete": {
+    "message": "hapus"
+  },
+  "rules.summary.every": {
+    "message": "Setiap pesan"
+  },
+  "rules.summary.flag": {
+    "message": "beri bendera"
+  },
+  "rules.summary.forward": {
+    "message": "teruskan ke {to}"
+  },
+  "rules.summary.from": {
+    "message": "Dari berisi “{text}”"
+  },
+  "rules.summary.mark_read": {
+    "message": "tandai dibaca"
+  },
+  "rules.summary.move_to": {
+    "message": "pindahkan ke {folder}"
+  },
+  "rules.summary.subject": {
+    "message": "Subjek berisi “{text}”"
+  },
+  "rules.summary.to": {
+    "message": "Kepada berisi “{text}”"
+  },
+  "rules.title": {
+    "message": "Aturan untuk {account}"
+  },
+  "settings.ai.hint": {
+    "message": "Nonaktif sampai diaktifkan. Pilih layanan AI Anda dan tempel kunci API dari akun Anda di sana; modelnya lalu ditampilkan. Teks hanya dikirim ke layanan itu. Dengan Ollama atau LM Studio di komputer ini, tidak ada yang keluar dari komputer."
+  },
+  "settings.ai.key": {
+    "message": "Kunci API"
+  },
+  "settings.ai.key_saved": {
+    "message": "Tersimpan; ketik untuk mengganti, kosongkan untuk menghapus"
+  },
+  "settings.ai.model": {
+    "message": "Model"
+  },
+  "settings.ai.never": {
+    "message": "Tidak pernah dikirim: email terenkripsi, kode masuk, reset kata sandi, dan email di Sampah. Paling banyak 12.000 karakter dari sebuah email dikirim."
+  },
+  "settings.ai.not_allowed": {
+    "message": "http:// biasa hanya diizinkan untuk server di komputer ini; gunakan https://."
+  },
+  "settings.ai.on": {
+    "message": "Gunakan AI"
+  },
+  "settings.ai.review": {
+    "message": "Tampilkan apa yang dikirim fitur tulis AI sebelum dikirim"
+  },
+  "settings.ai.review_group": {
+    "message": "Sebelum mengirim"
+  },
+  "settings.ai.sent": {
+    "message": "Dikirim dalam 30 hari terakhir"
+  },
+  "settings.ai.sent_hint": {
+    "message": "Setiap permintaan persis seperti saat dikirim, disimpan di komputer ini."
+  },
+  "settings.ai.server": {
+    "message": "Alamat"
+  },
+  "settings.ai.server_group": {
+    "message": "Server model"
+  },
+  "settings.apply": {
+    "message": "Terapkan"
+  },
+  "settings.autostart": {
+    "message": "Mulai bersama sistem"
+  },
+  "settings.autostart.failed": {
+    "message": "Mulai bersama sistem tidak dapat diatur: {reason}"
+  },
+  "settings.badge": {
+    "message": "Ikon aplikasi"
+  },
+  "settings.badge.show": {
+    "message": "Tampilkan jumlah belum dibaca pada ikon bilah tugas"
+  },
+  "settings.blocked": {
+    "message": "Pengirim diblokir"
+  },
+  "settings.blocked.list": {
+    "message": "Diblokir"
+  },
+  "settings.cancel": {
+    "message": "Batal"
+  },
+  "settings.command_bar.ribbon": {
+    "message": "Pita"
+  },
+  "settings.command_bar.simplified": {
+    "message": "Pita yang disederhanakan"
+  },
+  "settings.command_bar.toolbar": {
+    "message": "Bilah alat"
+  },
+  "settings.commands": {
+    "message": "Perintah"
+  },
+  "settings.density": {
+    "message": "Kepadatan"
+  },
+  "settings.density.compact": {
+    "message": "Ringkas"
+  },
+  "settings.density.normal": {
+    "message": "Normal"
+  },
+  "settings.density.roomy": {
+    "message": "Lapang"
+  },
+  "settings.directory": {
+    "message": "Direktori perusahaan (LDAP)"
+  },
+  "settings.directory.address": {
+    "message": "Server"
+  },
+  "settings.directory.base": {
+    "message": "Basis pencarian"
+  },
+  "settings.directory.hint": {
+    "message": "Orang yang ditemukan di sana disarankan saat Anda menulis alamat."
+  },
+  "settings.directory.password": {
+    "message": "Kata sandi"
+  },
+  "settings.directory.user": {
+    "message": "Pengguna"
+  },
+  "settings.empty": {
+    "message": "Item Terhapus dan Sampah"
+  },
+  "settings.empty.after": {
+    "message": "Hapus email di Item Terhapus dan Sampah setelah"
+  },
+  "settings.empty.days": {
+    "message": "hari"
+  },
+  "settings.empty.hint": {
+    "message": "Dihitung sejak aplikasi ini pertama melihatnya di sana, selama aplikasi berjalan."
+  },
+  "settings.first_day": {
+    "message": "Hari pertama dalam minggu"
+  },
+  "settings.first_day.monday": {
+    "message": "Senin"
+  },
+  "settings.first_day.saturday": {
+    "message": "Sabtu"
+  },
+  "settings.first_day.sunday": {
+    "message": "Minggu"
+  },
+  "settings.forget": {
+    "message": "Lupakan"
+  },
+  "settings.language": {
+    "message": "Bahasa"
+  },
+  "settings.language.system": {
+    "message": "Ikuti sistem"
+  },
+  "settings.mark_read": {
+    "message": "Penandaan telah dibaca"
+  },
+  "settings.mark_read.after": {
+    "message": "Tandai dibaca setelah"
+  },
+  "settings.mark_read.seconds": {
+    "message": "detik"
+  },
+  "settings.master": {
+    "message": "Kata sandi utama"
+  },
+  "settings.master.change": {
+    "message": "Ubah…"
+  },
+  "settings.master.forget_here": {
+    "message": "Lupakan di komputer ini"
+  },
+  "settings.master.forgotten": {
+    "message": "Saat dimulai berikutnya, kata sandi utama akan diminta."
+  },
+  "settings.master.locked": {
+    "message": "Info masuk tersimpan terkunci. Masukkan kata sandi utama untuk memakainya di komputer ini."
+  },
+  "settings.master.none": {
+    "message": "Tanpa kata sandi utama, info masuk tersimpan hanya berfungsi di komputer ini. Setelah instal ulang sistem, Anda masuk lagi ke setiap akun."
+  },
+  "settings.master.remove": {
+    "message": "Hapus…"
+  },
+  "settings.master.set": {
+    "message": "Info masuk tersimpan dikunci dengan kata sandi utama Anda. Setelah memulihkan profil ini, masukkan sekali untuk melanjutkan."
+  },
+  "settings.master.set_button": {
+    "message": "Atur kata sandi utama…"
+  },
+  "settings.master.unlock": {
+    "message": "Buka kunci…"
+  },
+  "settings.menu_bar": {
+    "message": "Tampilkan bilah menu"
+  },
+  "settings.ok": {
+    "message": "OK"
+  },
+  "settings.page.ai": {
+    "message": "Asisten AI"
+  },
+  "settings.page.appearance": {
+    "message": "Penampilan"
+  },
+  "settings.page.calendar": {
+    "message": "Kalender"
+  },
+  "settings.page.mail": {
+    "message": "Email"
+  },
+  "settings.page.profile": {
+    "message": "Profil"
+  },
+  "settings.pictures": {
+    "message": "Gambar"
+  },
+  "settings.pictures.always": {
+    "message": "Selalu tampilkan gambar"
+  },
+  "settings.pictures.hint": {
+    "message": "Gambar dari internet dapat memberi tahu pengirim bahwa Anda membuka email."
+  },
+  "settings.pictures.trusted": {
+    "message": "Selalu ditampilkan dari"
+  },
+  "settings.profile.back_up": {
+    "message": "Cadangkan profil…"
+  },
+  "settings.profile.folder": {
+    "message": "Folder profil"
+  },
+  "settings.profile.move_hint": {
+    "message": "Untuk pindah ke komputer baru, pulihkan cadangan ke folder profil di sana."
+  },
+  "settings.templates": {
+    "message": "Templat"
+  },
+  "settings.templates.remove": {
+    "message": "Hapus"
+  },
+  "settings.text_size": {
+    "message": "Ukuran teks"
+  },
+  "settings.text_size.larger": {
+    "message": "Lebih besar"
+  },
+  "settings.text_size.largest": {
+    "message": "Terbesar"
+  },
+  "settings.text_size.normal": {
+    "message": "Normal"
+  },
+  "settings.text_size.smaller": {
+    "message": "Lebih kecil"
+  },
+  "settings.theme": {
+    "message": "Tema"
+  },
+  "settings.theme.dark": {
+    "message": "Gelap"
+  },
+  "settings.theme.light": {
+    "message": "Terang"
+  },
+  "settings.theme.system": {
+    "message": "Sistem"
+  },
+  "settings.title": {
+    "message": "Pengaturan"
+  },
+  "settings.tray.show": {
+    "message": "Tampilkan ikon di baki sistem"
+  },
+  "settings.undo_send": {
+    "message": "Urungkan pengiriman"
+  },
+  "settings.undo_send.off": {
+    "message": "Nonaktif"
+  },
+  "settings.undo_send.seconds": {
+    "message": "{seconds} dtk"
+  },
+  "settings.updates": {
+    "message": "Pembaruan"
+  },
+  "settings.updates.check": {
+    "message": "Beri tahu saya saat ada versi baru"
+  },
+  "settings.work_hours": {
+    "message": "Jam kerja"
+  },
+  "settings.zone": {
+    "message": "Zona waktu kedua"
+  },
+  "settings.zone.find": {
+    "message": "Cari kota"
+  },
+  "settings.zone.none": {
+    "message": "Tidak ada"
+  },
+  "share.choose": {
+    "message": "Pilih akun yang akan diteruskan."
+  },
+  "share.code_apart": {
+    "message": "Berikan kode terpisah dari teks, mis. ucapkan; teks saja tidak membuka apa pun."
+  },
+  "share.copy": {
+    "message": "Salin teks"
+  },
+  "share.how": {
+    "message": "Di perangkat lain: Akun › Tambahkan dari perangkat lain, lalu kode ini."
+  },
+  "share.make": {
+    "message": "Buat kode"
+  },
+  "share.making": {
+    "message": "Membuat…"
+  },
+  "share.no_oauth": {
+    "message": "Info masuk Google dan Microsoft tidak diteruskan: perangkat lain masuk sendiri."
+  },
+  "share.no_qr": {
+    "message": "Terlalu panjang untuk kode QR; teruskan teks atau filenya."
+  },
+  "share.not_saved": {
+    "message": "Tidak disimpan: {reason}"
+  },
+  "share.passwords": {
+    "message": "Dengan kata sandinya"
+  },
+  "share.receive.about": {
+    "message": "Tempel teks yang dibagikan dari perangkat lain, atau buka filenya."
+  },
+  "share.receive.add": {
+    "message": "Tambahkan akun"
+  },
+  "share.receive.added": {
+    "message": "{count, plural, =0 {Semua akun ini sudah ada di sini.} other {# akun ditambahkan.}}"
+  },
+  "share.receive.code": {
+    "message": "Kode"
+  },
+  "share.receive.not_added": {
+    "message": "{address} tidak ditambahkan: {reason}"
+  },
+  "share.receive.open": {
+    "message": "Buka file…"
+  },
+  "share.receive.opening": {
+    "message": "Membuka…"
+  },
+  "share.receive.title": {
+    "message": "Tambahkan dari perangkat lain"
+  },
+  "share.receive.unreadable": {
+    "message": "File tidak dapat dibaca: {reason}"
+  },
+  "share.save": {
+    "message": "Simpan ke file…"
+  },
+  "share.saved": {
+    "message": "Disimpan sebagai {path}."
+  },
+  "share.title": {
+    "message": "Bagikan akun"
+  },
+  "shared.add": {
+    "message": "Tambah"
+  },
+  "shared.address": {
+    "message": "Alamat"
+  },
+  "shared.asking": {
+    "message": "Menanyakan server…"
+  },
+  "shared.bad_address": {
+    "message": "Ketik satu alamat email."
+  },
+  "shared.exists": {
+    "message": "Alamat ini sudah dibuka di sini."
+  },
+  "shared.intro.address": {
+    "message": "Ketik alamat kotak surat yang boleh dibuka {owner}, misalnya kotak surat bersama tim. Masuknya sebagai {owner}."
+  },
+  "shared.intro.listed": {
+    "message": "Kotak surat yang dibagikan orang lain ke akun ini di servernya. Pilih satu:"
+  },
+  "shared.list_failed": {
+    "message": "Kotak surat bersama tidak dapat dicantumkan: {reason}"
+  },
+  "shared.name": {
+    "message": "Nama"
+  },
+  "shared.none": {
+    "message": "Server tidak mencantumkan kotak surat yang dibagikan ke akun ini."
+  },
+  "shared.note": {
+    "message": "Email yang Anda kirim darinya keluar sebagai alamat ini; server harus mengizinkan akun ini mengirim atas namanya."
+  },
+  "shared.pick_one": {
+    "message": "Pilih kotak surat dari daftar."
+  },
+  "shared.title": {
+    "message": "Tambah kotak surat bersama"
+  },
+  "shared.unoffered": {
+    "message": "Akun ini tidak dapat membuka kotak surat bersama: Gmail dan POP3 tidak memilikinya."
+  },
+  "snooze.button": {
+    "message": "Tunda"
+  },
+  "snooze.done": {
+    "message": "Ditunda sampai {when}."
+  },
+  "snooze.folder_failed": {
+    "message": "Folder {folder} tidak dapat dibuat."
+  },
+  "snooze.later_today": {
+    "message": "Nanti hari ini"
+  },
+  "snooze.next_week": {
+    "message": "Minggu depan"
+  },
+  "snooze.pick": {
+    "message": "Pilih tanggal dan waktu…"
+  },
+  "snooze.pick.action": {
+    "message": "Tunda"
+  },
+  "snooze.pick.title": {
+    "message": "Tunda sampai"
+  },
+  "snooze.save_failed": {
+    "message": "Penundaan tidak disimpan: {reason}"
+  },
+  "snooze.this_weekend": {
+    "message": "Akhir pekan ini"
+  },
+  "snooze.tomorrow": {
+    "message": "Besok"
+  },
+  "snooze.when": {
+    "message": "%a %-d %b, %H:%M"
+  },
+  "tasks.cancel": {
+    "message": "Batal"
+  },
+  "tasks.change_failed": {
+    "message": "Tugas tidak diubah: {reason}"
+  },
+  "tasks.completed": {
+    "message": "Selesai ({count})"
+  },
+  "tasks.delete": {
+    "message": "Hapus"
+  },
+  "tasks.dialog.edit": {
+    "message": "Edit tugas"
+  },
+  "tasks.due": {
+    "message": "Jatuh tempo {due}"
+  },
+  "tasks.edit": {
+    "message": "Edit"
+  },
+  "tasks.empty": {
+    "message": "Tidak ada tugas dalam daftar ini."
+  },
+  "tasks.field.due": {
+    "message": "Jatuh tempo"
+  },
+  "tasks.field.notes": {
+    "message": "Catatan"
+  },
+  "tasks.field.title": {
+    "message": "Judul"
+  },
+  "tasks.loading": {
+    "message": "Memuat…"
+  },
+  "tasks.no_due": {
+    "message": "Tanpa jatuh tempo"
+  },
+  "tasks.no_lists": {
+    "message": "Akun ini tidak punya daftar tugas."
+  },
+  "tasks.no_results": {
+    "message": "Tidak ada tugas yang cocok."
+  },
+  "tasks.save": {
+    "message": "Simpan"
+  },
+  "tasks.title": {
+    "message": "Tugas"
+  },
+  "templates.no_subject": {
+    "message": "(Tanpa subjek)"
+  },
+  "time.at": {
+    "message": "Pukul"
+  },
+  "time.cancel": {
+    "message": "Batal"
+  },
+  "time.in_past": {
+    "message": "Pilih waktu yang belum lewat."
+  },
+  "toolbar.archive": {
+    "message": "Arsipkan"
+  },
+  "toolbar.back": {
+    "message": "Kembali"
+  },
+  "toolbar.delete": {
+    "message": "Hapus"
+  },
+  "toolbar.export_contacts": {
+    "message": "Ekspor…"
+  },
+  "toolbar.export_contacts.tip": {
+    "message": "Simpan semua ke file .vcf"
+  },
+  "toolbar.flag": {
+    "message": "Bendera"
+  },
+  "toolbar.forward": {
+    "message": "Maju"
+  },
+  "toolbar.forward_mail": {
+    "message": "Teruskan"
+  },
+  "toolbar.icon_size": {
+    "message": "Ukuran ikon"
+  },
+  "toolbar.icon_size.default": {
+    "message": "Bawaan"
+  },
+  "toolbar.icon_size.huge": {
+    "message": "Sangat besar (48×48)"
+  },
+  "toolbar.icon_size.large": {
+    "message": "Besar (32×32)"
+  },
+  "toolbar.icon_size.medium": {
+    "message": "Sedang (22×22)"
+  },
+  "toolbar.icon_size.small": {
+    "message": "Kecil (16×16)"
+  },
+  "toolbar.import_contacts": {
+    "message": "Impor…"
+  },
+  "toolbar.import_contacts.tip": {
+    "message": "Tambahkan orang dari file .vcf"
+  },
+  "toolbar.label": {
+    "message": "Label"
+  },
+  "toolbar.label.remove": {
+    "message": "Hapus “{name}”"
+  },
+  "toolbar.light_mail": {
+    "message": "Email terang"
+  },
+  "toolbar.light_mail.off": {
+    "message": "Tampilkan email dalam mode gelap"
+  },
+  "toolbar.light_mail.on": {
+    "message": "Tampilkan email dalam mode terang"
+  },
+  "toolbar.move": {
+    "message": "Pindah"
+  },
+  "toolbar.new_contact": {
+    "message": "Kontak baru"
+  },
+  "toolbar.new_event": {
+    "message": "Acara baru"
+  },
+  "toolbar.new_group": {
+    "message": "Grup baru"
+  },
+  "toolbar.new_mail": {
+    "message": "Email baru"
+  },
+  "toolbar.new_note": {
+    "message": "Catatan baru"
+  },
+  "toolbar.new_task": {
+    "message": "Tugas baru"
+  },
+  "toolbar.not_junk": {
+    "message": "Bukan sampah"
+  },
+  "toolbar.read_unread": {
+    "message": "Dibaca / Belum"
+  },
+  "toolbar.reply": {
+    "message": "Balas"
+  },
+  "toolbar.reply_all": {
+    "message": "Balas semua"
+  },
+  "toolbar.report_junk": {
+    "message": "Laporkan"
+  },
+  "toolbar.side_pane": {
+    "message": "Tampilkan atau sembunyikan panel samping"
+  },
+  "toolbar.style.icons": {
+    "message": "Hanya ikon"
+  },
+  "toolbar.style.icons_text": {
+    "message": "Ikon dan teks"
+  },
+  "toolbar.style.text": {
+    "message": "Hanya teks"
+  },
+  "toolbar.style.text_under": {
+    "message": "Teks di bawah ikon"
+  },
+  "toolbar.tasks": {
+    "message": "Tugas"
+  },
+  "toolbar.text_position": {
+    "message": "Posisi teks"
+  },
+  "toolbar.today": {
+    "message": "Hari ini"
+  },
+  "tray.new_mail": {
+    "message": "Email baru"
+  },
+  "tray.no_unread": {
+    "message": "Tidak ada email belum dibaca"
+  },
+  "tray.open": {
+    "message": "Buka Sirona Mail"
+  },
+  "tray.quit": {
+    "message": "Keluar"
+  },
+  "tray.unread": {
+    "message": "{count} belum dibaca"
+  },
+  "unsubscribe.button": {
+    "message": "Berhenti berlangganan"
+  },
+  "unsubscribe.done": {
+    "message": "Langganan dihentikan. Daftar mungkin memerlukan beberapa hari."
+  },
+  "unsubscribe.failed": {
+    "message": "Langganan tidak dihentikan: {reason}"
+  },
+  "unsubscribe.list": {
+    "message": "Email ini berasal dari milis."
+  },
+  "unsubscribe.text": {
+    "message": "Milis langsung diberi tahu; tidak ada halaman yang dibuka."
+  },
+  "unsubscribe.title": {
+    "message": "Berhenti berlangganan dari {sender}?"
+  },
+  "viewer.status.attachments": {
+    "message": "{count, plural, other {# lampiran}}"
+  },
+  "viewer.status.fitted": {
+    "message": "Diperkecil agar pas ({percent}%)"
+  },
+  "viewer.status.html": {
+    "message": "HTML"
+  },
+  "viewer.status.pictures_blocked": {
+    "message": "Gambar jarak jauh diblokir"
+  },
+  "viewer.status.pictures_shown": {
+    "message": "Gambar jarak jauh ditampilkan"
+  },
+  "viewer.status.plain": {
+    "message": "Teks biasa"
+  },
+  "viewer.zoom.in": {
+    "message": "Perbesar"
+  },
+  "viewer.zoom.out": {
+    "message": "Perkecil"
+  },
+  "viewer.zoom.reset": {
+    "message": "Kembali ke 100%"
+  },
+  "common.close": {
+    "message": "Tutup"
+  },
+  "common.more": {
+    "message": "Tindakan lainnya"
+  },
+  "calendar.month.previous": {
+    "message": "Bulan sebelumnya"
+  },
+  "calendar.month.next": {
+    "message": "Bulan berikutnya"
+  },
+  "settings.ai.key_paste": {
+    "message": "Tempel kunci dari situs web layanan"
+  },
+  "settings.ai.model_choose": {
+    "message": "Pilih model"
+  },
+  "settings.ai.model_find": {
+    "message": "Cari model"
+  },
+  "settings.ai.model_hint": {
+    "message": "Nama model"
+  },
+  "settings.ai.other": {
+    "message": "Server lain…"
+  },
+  "settings.ai.service": {
+    "message": "Layanan"
+  },
+  "settings.ai.models_failed": {
+    "message": "Layanan tidak memberikan daftar model: {reason}"
+  },
+  "ai.translate.asking": {
+    "message": "Menerjemahkan ke {to}…"
+  },
+  "ai.translate.done": {
+    "message": "Diterjemahkan: {from} → {to}"
+  },
+  "ai.translate.into": {
+    "message": "Terjemahan ke {to}"
+  },
+  "ai.translate.language": {
+    "message": "Terjemahkan ke"
+  },
+  "ai.translate.original": {
+    "message": "Tampilkan asli"
+  },
+  "ai.translate.check": {
+    "message": "Diterjemahkan oleh {model}, yang bisa keliru; periksa hal yang penting."
+  },
+  "ai.translate.nothing": {
+    "message": "Email ini tidak berisi teks untuk diterjemahkan."
+  },
+  "mail.group.this_week": {
+    "message": "Minggu ini"
+  },
+  "mail.group.this_month": {
+    "message": "Bulan ini"
+  },
+  "mail.group.last_month": {
+    "message": "Bulan lalu"
+  },
+  "settings.ai.sent_open": {
+    "message": "{count, plural, =0 {Belum ada yang dikirim} other {Tampilkan # permintaan…}}"
+  },
+  "attachments.download": {
+    "message": "Unduh"
+  },
+  "attachments.print": {
+    "message": "Cetak"
+  },
+  "ribbon.reading_pane.right": {
+    "message": "Tampilkan di kanan"
+  },
+  "ribbon.reading_pane.bottom": {
+    "message": "Tampilkan di bawah"
+  },
+  "ribbon.reading_pane.off": {
+    "message": "Penuhi layar"
+  },
+  "ribbon.reading_pane.popout": {
+    "message": "Hanya jendela terpisah"
+  },
+  "ribbon.density.roomy": {
+    "message": "Lapang"
+  },
+  "ribbon.density.cozy": {
+    "message": "Nyaman"
+  },
+  "ribbon.density.compact": {
+    "message": "Ringkas"
+  },
+  "ribbon.view_settings": {
+    "message": "Pengaturan tampilan"
+  },
+  "ribbon.conversations": {
+    "message": "Percakapan"
+  },
+  "ribbon.message_preview": {
+    "message": "Pratinjau pesan"
+  },
+  "ribbon.ribbon": {
+    "message": "Pita"
+  },
+  "ribbon.folder_pane": {
+    "message": "Panel folder"
+  },
+  "ribbon.reading_pane": {
+    "message": "Panel Baca"
+  },
+  "ribbon.density": {
+    "message": "Kepadatan"
+  },
+  "ribbon.settings": {
+    "message": "Pengaturan"
+  },
+  "ribbon.messages": {
+    "message": "Pesan"
+  },
+  "ribbon.layout": {
+    "message": "Tata letak"
+  },
+  "mail.column.from": {
+    "message": "Dari"
+  },
+  "mail.column.subject": {
+    "message": "Subjek"
+  },
+  "mail.column.received": {
+    "message": "Diterima"
+  },
+  "reading.close": {
+    "message": "Tutup"
+  },
+  "reading.previous": {
+    "message": "Email sebelumnya"
+  },
+  "reading.next": {
+    "message": "Email berikutnya"
+  },
+  "toolbar.block": {
+    "message": "Blokir"
+  },
+  "toolbar.meeting": {
+    "message": "Rapat"
+  },
+  "toolbar.meeting.tip": {
+    "message": "Balas dengan rapat: semua orang di email ini diundang"
+  },
+  "toolbar.categorize": {
+    "message": "Kategorikan"
+  },
+  "toolbar.print": {
+    "message": "Cetak"
+  },
+  "ribbon.print": {
+    "message": "Cetak"
+  },
+  "calendar.span.days": {
+    "message": "{count} hari"
+  },
+  "calendar.span.day_count": {
+    "message": "{count, plural, other {# hari}}"
+  },
+  "ribbon.time_scale": {
+    "message": "Skala waktu"
+  },
+  "ribbon.time_scale.minutes": {
+    "message": "{minutes} menit"
+  },
+  "ribbon.calendar_settings": {
+    "message": "Pengaturan kalender"
+  },
+  "settings.time_scale": {
+    "message": "Skala waktu"
+  },
+  "settings.week_numbers": {
+    "message": "Tampilkan nomor minggu"
+  },
+  "contacts.favourites": {
+    "message": "Favorit"
+  },
+  "toolbar.email_contact": {
+    "message": "Email"
+  },
+  "toolbar.share_vcard": {
+    "message": "Bagikan sebagai vCard"
+  },
+  "toolbar.favourite": {
+    "message": "Favorit"
+  },
+  "ribbon.name_order": {
+    "message": "Tampilkan nama"
+  },
+  "ribbon.name_order.first": {
+    "message": "Nama depan dulu"
+  },
+  "ribbon.name_order.last": {
+    "message": "Nama belakang dulu"
+  }
+}

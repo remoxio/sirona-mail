@@ -1,0 +1,3644 @@
+{
+  "about.close": {
+    "message": "Tanca"
+  },
+  "about.libraries": {
+    "message": "Biblioteques"
+  },
+  "about.licence.lead": {
+    "message": "Programari lliure sota la"
+  },
+  "about.made_with": {
+    "message": "Fet amb"
+  },
+  "about.part.async_imap": {
+    "message": "Es comunica amb els servidors IMAP."
+  },
+  "about.part.blitz": {
+    "message": "Mostra el correu HTML."
+  },
+  "about.part.calcard": {
+    "message": "Llegeix i escriu calendaris i fitxes de contacte."
+  },
+  "about.part.chrono": {
+    "message": "Dates i fusos horaris."
+  },
+  "about.part.gpui": {
+    "message": "Dibuixa les finestres."
+  },
+  "about.part.gpui_kit": {
+    "message": "Botons, llistes, menús i quadres de diàleg."
+  },
+  "about.part.hickory": {
+    "message": "Troba els servidors de correu d’una adreça."
+  },
+  "about.part.keyring": {
+    "message": "Desa les contrasenyes a l’anell de claus del sistema."
+  },
+  "about.part.lettre": {
+    "message": "Envia el correu per SMTP."
+  },
+  "about.part.lucide": {
+    "message": "Les icones."
+  },
+  "about.part.mail_parser": {
+    "message": "Llegeix i escriu missatges."
+  },
+  "about.part.reqwest": {
+    "message": "Es comunica amb Microsoft Graph, Gmail i els calendaris web."
+  },
+  "about.part.roxmltree": {
+    "message": "Llegeix les respostes CalDAV i CardDAV."
+  },
+  "about.part.rusqlite": {
+    "message": "Conserva el correu per llegir-lo sense connexió."
+  },
+  "about.part.rustcrypto": {
+    "message": "Bloqueja el perfil amb una contrasenya mestra."
+  },
+  "about.part.rustls": {
+    "message": "Xifra totes les connexions."
+  },
+  "about.part.serde": {
+    "message": "Llegeix i escriu la configuració."
+  },
+  "about.part.simple_icons": {
+    "message": "El logotip d’Apple a la llista de comptes."
+  },
+  "about.part.spellbook": {
+    "message": "Comprova l’ortografia amb diccionaris Hunspell."
+  },
+  "about.part.tokio": {
+    "message": "Executa les tasques de xarxa."
+  },
+  "about.part.vello": {
+    "message": "Pinta el correu HTML i en compon el text."
+  },
+  "about.part.zbus": {
+    "message": "Es comunica amb l’escriptori Linux."
+  },
+  "about.shipped": {
+    "message": "Inclòs amb l’aplicació"
+  },
+  "about.tagline": {
+    "message": "Correu, calendari i contactes dels teus comptes, al teu escriptori."
+  },
+  "about.title": {
+    "message": "Quant a {name}"
+  },
+  "about.trademarks": {
+    "message": "Google i Gmail són marques comercials de Google LLC. Microsoft i Outlook són marques comercials del grup d’empreses Microsoft. Apple i iCloud són marques comercials d’Apple Inc., registrades als EUA i altres països. Yahoo, AOL i Fastmail són marques comercials dels seus propietaris. Els seus noms i logotips només indiquen en quin servei és un compte; Sirona Mail no hi està afiliat ni compta amb el seu aval."
+  },
+  "about.trademarks.title": {
+    "message": "Marques comercials"
+  },
+  "about.version": {
+    "message": "Versió {version}"
+  },
+  "account.add.title": {
+    "message": "Afegeix un compte nou"
+  },
+  "account.button.back": {
+    "message": "Enrere"
+  },
+  "account.button.cancel": {
+    "message": "Cancel·la"
+  },
+  "account.button.finish": {
+    "message": "Finalitza"
+  },
+  "account.button.next": {
+    "message": "Següent"
+  },
+  "account.button.save": {
+    "message": "Desa"
+  },
+  "account.check.checking": {
+    "message": "S’estan comprovant els servidors…"
+  },
+  "account.check.failed": {
+    "message": "{reason} Corregeix-ho, o torna a desar per mantenir-lo tal com és."
+  },
+  "account.edit.title": {
+    "message": "Edita el compte"
+  },
+  "account.field.address": {
+    "message": "Adreça electrònica"
+  },
+  "account.field.aliases": {
+    "message": "Altres adreces"
+  },
+  "account.field.aliases.placeholder": {
+    "message": "Més adreces des d’on enviar, si n’hi ha"
+  },
+  "account.field.apple": {
+    "message": "Compte d’Apple"
+  },
+  "account.field.apple.placeholder": {
+    "message": "L’adreça electrònica amb què inicies la sessió a Apple"
+  },
+  "account.field.caldav.placeholder": {
+    "message": "El servidor CalDAV: https://…"
+  },
+  "account.field.carddav.placeholder": {
+    "message": "El servidor CardDAV: https://…"
+  },
+  "account.field.client_id": {
+    "message": "ID de client"
+  },
+  "account.field.client_secret": {
+    "message": "Secret de client"
+  },
+  "account.field.colour": {
+    "message": "Color"
+  },
+  "account.field.ews": {
+    "message": "Servidor Exchange"
+  },
+  "account.field.icon": {
+    "message": "Icona"
+  },
+  "account.field.imap": {
+    "message": "Servidor IMAP"
+  },
+  "account.field.incoming": {
+    "message": "Correu per"
+  },
+  "account.field.jmap": {
+    "message": "Servidor JMAP"
+  },
+  "account.field.name": {
+    "message": "Nom del compte"
+  },
+  "account.field.name.placeholder": {
+    "message": "El domini de l’adreça"
+  },
+  "account.field.password": {
+    "message": "Contrasenya"
+  },
+  "account.field.password.new": {
+    "message": "Contrasenya nova"
+  },
+  "account.field.password.unchanged": {
+    "message": "Sense canvis"
+  },
+  "account.field.pop3": {
+    "message": "Servidor POP3"
+  },
+  "account.field.sender": {
+    "message": "El teu nom"
+  },
+  "account.field.sender.placeholder": {
+    "message": "El teu nom"
+  },
+  "account.field.signature": {
+    "message": "Signatura"
+  },
+  "account.field.smtp": {
+    "message": "Servidor SMTP"
+  },
+  "account.field.username": {
+    "message": "Nom d’usuari"
+  },
+  "account.field.username.placeholder": {
+    "message": "L’adreça electrònica"
+  },
+  "account.finish.note": {
+    "message": "«Finalitza» obre el compte. Primer arriben les carpetes i el correu més recent, i després els calendaris i contactes."
+  },
+  "account.finish.note.google": {
+    "message": "«Finalitza» obre el navegador per iniciar la sessió a Google i després el compte. Primer arriben les carpetes i el correu més recent, i després els calendaris i contactes."
+  },
+  "account.finish.note.microsoft": {
+    "message": "«Finalitza» obre el navegador per iniciar la sessió a Microsoft i després el compte. Primer arriben les carpetes i el correu més recent, i després els calendaris i contactes."
+  },
+  "account.hint.apple": {
+    "message": "Per a calendaris i contactes, quan és diferent de l’adreça d’iCloud Mail."
+  },
+  "account.hint.ews": {
+    "message": "La seva adreça, p. ex. mail.example.com; s’hi afegeix /EWS/Exchange.asmx. Exchange i grommunio també ofereixen el calendari i els contactes."
+  },
+  "account.hint.ews_username": {
+    "message": "Sovint DOMAIN\\name o l’adreça completa; si és buit, s’usa l’adreça."
+  },
+  "account.hint.google": {
+    "message": "Els de la teva aplicació de Google, tal com explica README › Inici de sessió de Google. La sessió s’inicia al navegador."
+  },
+  "account.hint.jmap": {
+    "message": "La seva adreça, p. ex. api.fastmail.com; la sessió es cerca allà."
+  },
+  "account.hint.microsoft": {
+    "message": "El de la teva aplicació de Microsoft Entra. La sessió s’inicia al navegador."
+  },
+  "account.hint.pop3": {
+    "message": "Només la safata d’entrada, que es manté al servidor; les marques de lectura es queden en aquest ordinador."
+  },
+  "account.hint.token": {
+    "message": "Deixa-ho buit quan la contrasenya sigui un testimoni d’API."
+  },
+  "account.icon.address_first": {
+    "message": "Introdueix primer l’adreça; el lloc web del seu domini proporciona la icona."
+  },
+  "account.icon.looking": {
+    "message": "S’està cercant la icona de {domain}…"
+  },
+  "account.icon.none": {
+    "message": "{domain} no té cap icona que aquesta aplicació pugui utilitzar."
+  },
+  "account.icon.not_picture": {
+    "message": "Aquest fitxer no és una imatge que aquesta aplicació pugui llegir."
+  },
+  "account.icon.photo": {
+    "message": "Imatge del compte"
+  },
+  "account.icon.photo.looking": {
+    "message": "S’està obtenint la imatge del compte…"
+  },
+  "account.icon.photo.none": {
+    "message": "No s’ha rebut cap imatge. Cal que un compte de Google connectat abans d’aquesta versió torni a iniciar la sessió per permetre-ho."
+  },
+  "account.icon.photo.tooltip": {
+    "message": "La foto del compte amb què inicies la sessió"
+  },
+  "account.icon.picture": {
+    "message": "Imatge…"
+  },
+  "account.icon.site": {
+    "message": "Icona del lloc"
+  },
+  "account.icon.site.tooltip": {
+    "message": "La icona del lloc web del domini de l’adreça"
+  },
+  "account.icon.use": {
+    "message": "Utilitza"
+  },
+  "account.lookup.exchange": {
+    "message": "{domain} utilitza Exchange ({source}): l’adreça i el teu nom d’inici de sessió ja estan emplenats."
+  },
+  "account.lookup.found": {
+    "message": "S’ha trobat a {source}. Comprova-ho i fes clic a Següent."
+  },
+  "account.lookup.google": {
+    "message": "El correu de {domain} és a Google ({source}), de manera que s’inicia la sessió amb Google."
+  },
+  "account.lookup.looking": {
+    "message": "S’estan cercant els servidors de {domain}…"
+  },
+  "account.lookup.microsoft": {
+    "message": "El correu de {domain} és a Microsoft ({source}), de manera que s’inicia la sessió amb Microsoft."
+  },
+  "account.lookup.none": {
+    "message": "No s’ha trobat cap configuració per a {domain}. Introdueix-ne els servidors."
+  },
+  "account.manager.about": {
+    "message": "Activa o desactiva els mòduls de cada compte. La barra de pestanyes mostra els comptes en aquest ordre."
+  },
+  "account.manager.add": {
+    "message": "Afegeix un compte…"
+  },
+  "account.manager.add_shared": {
+    "message": "Afegeix una bústia compartida…"
+  },
+  "account.manager.auto_reply": {
+    "message": "Respostes automàtiques…"
+  },
+  "account.manager.close": {
+    "message": "Tanca"
+  },
+  "account.manager.column.account": {
+    "message": "Compte"
+  },
+  "account.manager.column.status": {
+    "message": "Estat"
+  },
+  "account.manager.edit": {
+    "message": "Edita…"
+  },
+  "account.manager.move_down": {
+    "message": "Mou avall"
+  },
+  "account.manager.move_up": {
+    "message": "Mou amunt"
+  },
+  "account.manager.receive": {
+    "message": "Des d’un altre dispositiu…"
+  },
+  "account.manager.remove": {
+    "message": "Elimina…"
+  },
+  "account.manager.rules": {
+    "message": "Regles…"
+  },
+  "account.manager.samples": {
+    "message": "Es mostren comptes d’exemple fins que n’afegeixis els teus."
+  },
+  "account.manager.share": {
+    "message": "Comparteix…"
+  },
+  "account.manager.title": {
+    "message": "Comptes"
+  },
+  "account.password.aol": {
+    "message": "Una contrasenya d’aplicació: Account security › Generate app password d’AOL."
+  },
+  "account.password.fastmail": {
+    "message": "Una contrasenya d’aplicació: Settings › Privacy & Security › App passwords de Fastmail."
+  },
+  "account.password.icloud": {
+    "message": "Una contrasenya específica per a apps: account.apple.com › Inici de sessió i seguretat."
+  },
+  "account.password.yahoo": {
+    "message": "Una contrasenya d’aplicació: Account security › Generate app password de Yahoo."
+  },
+  "account.problem.address": {
+    "message": "Introdueix l’adreça electrònica del compte."
+  },
+  "account.problem.aliases": {
+    "message": "Altres adreces: {reason}"
+  },
+  "account.problem.caldav": {
+    "message": "Introdueix l’adreça del servidor de calendari o deixa Calendari desactivat."
+  },
+  "account.problem.carddav": {
+    "message": "Introdueix l’adreça del servidor de contactes o deixa Contactes desactivat."
+  },
+  "account.problem.ews_server": {
+    "message": "Introdueix l’adreça del servidor Exchange."
+  },
+  "account.problem.google_app": {
+    "message": "L’inici de sessió de Google necessita l’ID i el secret de client de la teva aplicació (README › Inici de sessió de Google)."
+  },
+  "account.problem.imap_server": {
+    "message": "Introdueix el servidor IMAP."
+  },
+  "account.problem.jmap_server": {
+    "message": "Introdueix l’adreça de sessió JMAP."
+  },
+  "account.problem.locked": {
+    "message": "Els inicis de sessió desats estan bloquejats. Desbloqueja’ls primer a Configuració › Perfil."
+  },
+  "account.problem.microsoft_app": {
+    "message": "L’inici de sessió de Microsoft necessita l’ID de client de la teva aplicació."
+  },
+  "account.problem.no_service": {
+    "message": "Activa’n almenys un."
+  },
+  "account.problem.password": {
+    "message": "Introdueix la contrasenya."
+  },
+  "account.problem.password_not_saved": {
+    "message": "No s’ha pogut desar la contrasenya al perfil."
+  },
+  "account.problem.pop3_server": {
+    "message": "Introdueix el servidor POP3."
+  },
+  "account.problem.port": {
+    "message": "{text} no és un número de port."
+  },
+  "account.problem.sending_remove": {
+    "message": "S’està enviant un missatge. Elimina el compte quan hagi sortit."
+  },
+  "account.problem.sending_save": {
+    "message": "S’està enviant un missatge. Torna a desar quan hagi sortit."
+  },
+  "account.problem.window_closed": {
+    "message": "La finestra principal està tancada."
+  },
+  "account.provider.fastmail.about": {
+    "message": "Correu, calendaris i contactes de Fastmail"
+  },
+  "account.provider.google.about": {
+    "message": "Gmail o Google Workspace"
+  },
+  "account.provider.icloud.about": {
+    "message": "Mail, Calendari i Contactes d’iCloud"
+  },
+  "account.provider.microsoft.about": {
+    "message": "Outlook.com, Microsoft 365 (feina o escola)"
+  },
+  "account.provider.other": {
+    "message": "Un altre compte de correu"
+  },
+  "account.provider.other.about": {
+    "message": "Qualsevol proveïdor; se’n cerquen els servidors"
+  },
+  "account.provider.yahoo.about": {
+    "message": "Correu i Calendari de Yahoo"
+  },
+  "account.remove.confirm": {
+    "message": "Elimina"
+  },
+  "account.remove.text": {
+    "message": "{address} s’elimina de Sirona Mail amb l’inici de sessió desat i el correu, els calendaris i els contactes guardats en aquest ordinador. Es mantenen al servidor."
+  },
+  "account.remove.title": {
+    "message": "Vols eliminar {name}?"
+  },
+  "account.service.calendar.about": {
+    "message": "Els esdeveniments dels seus calendaris, al mòdul Calendari."
+  },
+  "account.service.contacts.about": {
+    "message": "Les seves llibretes d’adreces, al mòdul Contactes."
+  },
+  "account.service.mail.about": {
+    "message": "Les seves carpetes i missatges, al mòdul Correu."
+  },
+  "account.service.no_server": {
+    "message": "No hi ha cap servidor definit. Afegeix-ne un amb Edita…."
+  },
+  "account.service.not_offered": {
+    "message": "Aquest proveïdor no ho ofereix a altres aplicacions."
+  },
+  "account.service.notes.about": {
+    "message": "Les seves notes, al mòdul Notes (Exchange i grommunio)."
+  },
+  "account.service.tasks.about": {
+    "message": "Les seves llistes de tasques, al mòdul Tasques."
+  },
+  "account.service.unoffered": {
+    "message": "El servidor no ho ofereix a aquest compte, per això s’ha desactivat. Edita i desa el compte per tornar-ho a demanar."
+  },
+  "account.status.connected": {
+    "message": "Connectat"
+  },
+  "account.status.connecting": {
+    "message": "S’està connectant…"
+  },
+  "account.status.failed": {
+    "message": "Ha fallat"
+  },
+  "account.status.not_opened": {
+    "message": "Encara no obert"
+  },
+  "account.status.off": {
+    "message": "Desactivat"
+  },
+  "account.status.sign_in": {
+    "message": "Cal iniciar la sessió"
+  },
+  "account.status.signing_in": {
+    "message": "S’està iniciant la sessió…"
+  },
+  "account.step.connect.about": {
+    "message": "Inicia la sessió i indica on és el correu."
+  },
+  "account.step.connect.title": {
+    "message": "Connecta"
+  },
+  "account.step.finish.about": {
+    "message": "Posa nom al compte i tria com es mostra."
+  },
+  "account.step.finish.title": {
+    "message": "Finalitza"
+  },
+  "account.step.provider.about": {
+    "message": "Selecciona el proveïdor de correu per continuar."
+  },
+  "account.step.provider.title": {
+    "message": "Proveïdor"
+  },
+  "account.step.services.about": {
+    "message": "Tria què aporta el compte."
+  },
+  "account.step.services.title": {
+    "message": "Serveis"
+  },
+  "ai.asking": {
+    "message": "S’està preguntant a {model}…"
+  },
+  "ai.copy": {
+    "message": "Copia"
+  },
+  "ai.failed": {
+    "message": "El servidor del model ha respost: {reason}"
+  },
+  "ai.held.encrypted": {
+    "message": "El correu xifrat no s’envia mai al model."
+  },
+  "ai.held.junk": {
+    "message": "El correu brossa no s’envia mai al model."
+  },
+  "ai.held.secret": {
+    "message": "Els codis d’inici de sessió i els restabliments de contrasenya no s’envien mai al model."
+  },
+  "ai.not_allowed": {
+    "message": "http:// sense xifrar només es permet per a un servidor en aquest ordinador."
+  },
+  "ai.review.more": {
+    "message": "{count, plural, one {# caràcter més, es pot veure a Configuració › IA després d’enviar} other {# caràcters més, es poden veure a Configuració › IA després d’enviar}}"
+  },
+  "ai.review.send": {
+    "message": "Envia"
+  },
+  "ai.review.server": {
+    "message": "Servidor: {server}"
+  },
+  "ai.review.stop": {
+    "message": "No ho tornis a preguntar"
+  },
+  "ai.review.title": {
+    "message": "Vols enviar això a {model}?"
+  },
+  "ai.summary": {
+    "message": "Resum"
+  },
+  "app.no_tabs": {
+    "message": "Cap compte té cap mòdul activat. Activa’ls a Comptes, al menú de la roda dentada."
+  },
+  "app.password.placeholder": {
+    "message": "Contrasenya"
+  },
+  "app.quit": {
+    "message": "Surt"
+  },
+  "app.samples.banner": {
+    "message": "Comptes d’exemple. Afegeix els teus des de la llista de comptes a dalt de la barra lateral."
+  },
+  "app.samples.failed": {
+    "message": "Comptes d’exemple: {reason}"
+  },
+  "app.search.calendar": {
+    "message": "Cerca al calendari"
+  },
+  "app.search.contacts": {
+    "message": "Cerca contactes"
+  },
+  "app.search.mail": {
+    "message": "Cerca al correu"
+  },
+  "app.search.notes": {
+    "message": "Cerca notes"
+  },
+  "app.search.tasks": {
+    "message": "Cerca tasques"
+  },
+  "app.signins_reset": {
+    "message": "No s’han pogut obrir els inicis de sessió desats en aquest ordinador. Torna a iniciar la sessió als teus comptes. Defineix una contrasenya mestra a Configuració › Perfil per evitar-ho la propera vegada."
+  },
+  "app.task.add.placeholder": {
+    "message": "Afegeix una tasca"
+  },
+  "app.unoffered.notes": {
+    "message": "{account} no té notes a què Sirona Mail pugui accedir, així que el mòdul Notes està desactivat."
+  },
+  "app.unoffered.tasks": {
+    "message": "{account} no té tasques a què Sirona Mail pugui accedir, així que el mòdul Tasques està desactivat."
+  },
+  "app.update.available": {
+    "message": "{name} {version} ja està disponible."
+  },
+  "app.update.bad_checksum": {
+    "message": "La baixada no coincideix amb la suma de verificació, per això no s’ha instal·lat."
+  },
+  "app.update.failed": {
+    "message": "L’actualització no s’ha instal·lat: {reason}"
+  },
+  "app.update.install": {
+    "message": "Instal·la"
+  },
+  "app.update.installed": {
+    "message": "La nova versió de {name} ja és a lloc. Reinicia per utilitzar-la."
+  },
+  "app.update.installing": {
+    "message": "S’està baixant la versió {version}…"
+  },
+  "app.update.no_checksum": {
+    "message": "La publicació no indica cap suma de verificació per al programa d’aquest ordinador, per això no s’ha instal·lat."
+  },
+  "app.update.no_file": {
+    "message": "Aquesta versió no té programa per a aquest ordinador; baixa’l de la seva pàgina."
+  },
+  "app.update.not_writable": {
+    "message": "No es pot escriure a {folder}; si el sistema va instal·lar l’aplicació, actualitza-la amb el gestor de paquets del sistema."
+  },
+  "app.update.restart": {
+    "message": "Reinicia"
+  },
+  "app.update.whats_new": {
+    "message": "Mostra les novetats"
+  },
+  "app.view.calendar": {
+    "message": "Calendari"
+  },
+  "app.view.contacts": {
+    "message": "Contactes"
+  },
+  "app.view.mail": {
+    "message": "Correu"
+  },
+  "app.view.notes": {
+    "message": "Notes"
+  },
+  "app.view.tasks": {
+    "message": "Tasques"
+  },
+  "attachments.message_file": {
+    "message": "missatge"
+  },
+  "attachments.open_as": {
+    "message": "Obre amb…"
+  },
+  "attachments.open_external": {
+    "message": "Obre amb l’aplicació predeterminada"
+  },
+  "attachments.open_preview": {
+    "message": "Previsualització"
+  },
+  "attachments.open_tab": {
+    "message": "Obre en una pestanya nova"
+  },
+  "attachments.preview.close": {
+    "message": "Tanca"
+  },
+  "attachments.preview.open": {
+    "message": "Obre amb una altra aplicació"
+  },
+  "attachments.save": {
+    "message": "Desa…"
+  },
+  "attachments.save_all": {
+    "message": "Desa-ho tot…"
+  },
+  "attachments.save_dialog_failed": {
+    "message": "No s’ha pogut obrir el quadre de desament: {reason}"
+  },
+  "attachments.save_failed": {
+    "message": "No s’ha pogut desar {file}: {reason}"
+  },
+  "attachments.save_here": {
+    "message": "Desa aquí"
+  },
+  "attachments.source_file": {
+    "message": "codi font del missatge"
+  },
+  "attachments.winmail_unreadable": {
+    "message": "No s’ha pogut llegir aquest winmail.dat."
+  },
+  "auto_reply.cancel": {
+    "message": "Cancel·la"
+  },
+  "auto_reply.contacts_only": {
+    "message": "Respon només a les persones dels meus contactes"
+  },
+  "auto_reply.exchange.address": {
+    "message": "Les respostes automàtiques necessiten que l’inici de sessió del compte sigui la seva adreça electrònica."
+  },
+  "auto_reply.first_day": {
+    "message": "Primer dia"
+  },
+  "auto_reply.first_day.none": {
+    "message": "Des d’ara"
+  },
+  "auto_reply.last_before_first": {
+    "message": "L’últim dia és anterior al primer."
+  },
+  "auto_reply.last_day": {
+    "message": "Últim dia"
+  },
+  "auto_reply.last_day.none": {
+    "message": "Fins que es desactivi"
+  },
+  "auto_reply.main_closed": {
+    "message": "La finestra principal està tancada."
+  },
+  "auto_reply.message": {
+    "message": "Missatge"
+  },
+  "auto_reply.no_text": {
+    "message": "Escriu la resposta que cal enviar."
+  },
+  "auto_reply.on": {
+    "message": "Envia respostes automàtiques"
+  },
+  "auto_reply.read_failed": {
+    "message": "No s’ha pogut llegir la configuració: {reason}"
+  },
+  "auto_reply.reading": {
+    "message": "S’està llegint la configuració…"
+  },
+  "auto_reply.save": {
+    "message": "Desa"
+  },
+  "auto_reply.save_failed": {
+    "message": "No s’ha desat: {reason}"
+  },
+  "auto_reply.saving": {
+    "message": "S’està desant…"
+  },
+  "auto_reply.subject": {
+    "message": "Assumpte"
+  },
+  "auto_reply.title": {
+    "message": "Respostes automàtiques"
+  },
+  "calendar.agenda.empty": {
+    "message": "No hi ha res planificat"
+  },
+  "calendar.agenda.today": {
+    "message": "Avui, {day}"
+  },
+  "calendar.all_day": {
+    "message": "Tot el dia"
+  },
+  "calendar.birthday": {
+    "message": "Aniversari de {name}"
+  },
+  "calendar.birthday.age": {
+    "message": "Aniversari de {name} ({age})"
+  },
+  "calendar.birthdays": {
+    "message": "Aniversaris"
+  },
+  "calendar.card.accepted": {
+    "message": "Acceptat"
+  },
+  "calendar.card.declined": {
+    "message": "Rebutjat"
+  },
+  "calendar.card.delete": {
+    "message": "Suprimeix"
+  },
+  "calendar.card.edit": {
+    "message": "Edita"
+  },
+  "calendar.card.join": {
+    "message": "Uneix-te"
+  },
+  "calendar.card.more_people": {
+    "message": "{count, plural, one {i # més} other {i # més}}"
+  },
+  "calendar.card.no_reply": {
+    "message": "Sense resposta"
+  },
+  "calendar.card.organizer": {
+    "message": "Organitzador"
+  },
+  "calendar.card.tentative": {
+    "message": "Provisional"
+  },
+  "calendar.changed_elsewhere": {
+    "message": "mentrestant s’ha modificat o suprimit des d’un altre lloc. El calendari ara el mostra tal com és."
+  },
+  "calendar.country.australia": {
+    "message": "Austràlia"
+  },
+  "calendar.country.austria": {
+    "message": "Àustria"
+  },
+  "calendar.country.brazil": {
+    "message": "Brasil"
+  },
+  "calendar.country.bulgaria": {
+    "message": "Bulgària"
+  },
+  "calendar.country.canada": {
+    "message": "Canadà"
+  },
+  "calendar.country.china": {
+    "message": "Xina"
+  },
+  "calendar.country.croatia": {
+    "message": "Croàcia"
+  },
+  "calendar.country.czechia": {
+    "message": "Txèquia"
+  },
+  "calendar.country.denmark": {
+    "message": "Dinamarca"
+  },
+  "calendar.country.finland": {
+    "message": "Finlàndia"
+  },
+  "calendar.country.france": {
+    "message": "França"
+  },
+  "calendar.country.germany": {
+    "message": "Alemanya"
+  },
+  "calendar.country.greece": {
+    "message": "Grècia"
+  },
+  "calendar.country.hungary": {
+    "message": "Hongria"
+  },
+  "calendar.country.india": {
+    "message": "Índia"
+  },
+  "calendar.country.ireland": {
+    "message": "Irlanda"
+  },
+  "calendar.country.italy": {
+    "message": "Itàlia"
+  },
+  "calendar.country.japan": {
+    "message": "Japó"
+  },
+  "calendar.country.latvia": {
+    "message": "Letònia"
+  },
+  "calendar.country.lithuania": {
+    "message": "Lituània"
+  },
+  "calendar.country.mexico": {
+    "message": "Mèxic"
+  },
+  "calendar.country.netherlands": {
+    "message": "Països Baixos"
+  },
+  "calendar.country.new_zealand": {
+    "message": "Nova Zelanda"
+  },
+  "calendar.country.norway": {
+    "message": "Noruega"
+  },
+  "calendar.country.poland": {
+    "message": "Polònia"
+  },
+  "calendar.country.portugal": {
+    "message": "Portugal"
+  },
+  "calendar.country.romania": {
+    "message": "Romania"
+  },
+  "calendar.country.russia": {
+    "message": "Rússia"
+  },
+  "calendar.country.slovakia": {
+    "message": "Eslovàquia"
+  },
+  "calendar.country.slovenia": {
+    "message": "Eslovènia"
+  },
+  "calendar.country.spain": {
+    "message": "Espanya"
+  },
+  "calendar.country.sweden": {
+    "message": "Suècia"
+  },
+  "calendar.country.switzerland": {
+    "message": "Suïssa"
+  },
+  "calendar.country.turkey": {
+    "message": "Turquia"
+  },
+  "calendar.country.ukraine": {
+    "message": "Ucraïna"
+  },
+  "calendar.country.united_kingdom": {
+    "message": "Regne Unit"
+  },
+  "calendar.country.united_states": {
+    "message": "Estats Units"
+  },
+  "calendar.date.agenda": {
+    "message": "%A, %-d %B"
+  },
+  "calendar.date.month": {
+    "message": "%B"
+  },
+  "calendar.date.short": {
+    "message": "%a, %-d %b"
+  },
+  "calendar.date.short_time": {
+    "message": "%a, %-d %b, %H:%M"
+  },
+  "calendar.date.short_year": {
+    "message": "%a, %-d %b de %Y"
+  },
+  "calendar.date.weekday": {
+    "message": "%a"
+  },
+  "calendar.delete.button": {
+    "message": "Suprimeix"
+  },
+  "calendar.delete.text": {
+    "message": "El calendari i tots els seus esdeveniments se suprimeixen del servidor."
+  },
+  "calendar.delete.title": {
+    "message": "Vols suprimir {name}?"
+  },
+  "calendar.dialog.cancel": {
+    "message": "Cancel·la"
+  },
+  "calendar.dialog.checking": {
+    "message": "S’està comprovant l’enllaç…"
+  },
+  "calendar.dialog.colour": {
+    "message": "Color"
+  },
+  "calendar.dialog.country": {
+    "message": "País"
+  },
+  "calendar.dialog.edit": {
+    "message": "Edita el calendari"
+  },
+  "calendar.dialog.holidays": {
+    "message": "Afegeix festius"
+  },
+  "calendar.dialog.link": {
+    "message": "Enllaç"
+  },
+  "calendar.dialog.link_placeholder": {
+    "message": "https://… o webcal://…"
+  },
+  "calendar.dialog.name": {
+    "message": "Nom"
+  },
+  "calendar.dialog.name_or_own": {
+    "message": "Nom (el del calendari si és buit)"
+  },
+  "calendar.dialog.new": {
+    "message": "Calendari nou"
+  },
+  "calendar.dialog.no_link": {
+    "message": "Enganxa l’enllaç del calendari."
+  },
+  "calendar.dialog.no_name": {
+    "message": "Posa-li un nom."
+  },
+  "calendar.dialog.not_a_calendar": {
+    "message": "L’enllaç no ha proporcionat cap calendari: {reason}"
+  },
+  "calendar.dialog.save": {
+    "message": "Desa"
+  },
+  "calendar.dialog.subscribe": {
+    "message": "Subscripció a un calendari"
+  },
+  "calendar.dialog.subscribe_button": {
+    "message": "Subscriu-m’hi"
+  },
+  "calendar.holidays.name": {
+    "message": "Festius: {country}"
+  },
+  "calendar.import.button": {
+    "message": "Importa"
+  },
+  "calendar.list.add": {
+    "message": "Afegeix un calendari"
+  },
+  "calendar.list.delete": {
+    "message": "Suprimeix…"
+  },
+  "calendar.list.edit": {
+    "message": "Edita…"
+  },
+  "calendar.list.empty": {
+    "message": "No hi ha calendaris per a aquest compte."
+  },
+  "calendar.list.export": {
+    "message": "Exporta…"
+  },
+  "calendar.list.heading": {
+    "message": "ELS MEUS CALENDARIS"
+  },
+  "calendar.list.holidays": {
+    "message": "Afegeix festius…"
+  },
+  "calendar.list.import": {
+    "message": "Importa esdeveniments…"
+  },
+  "calendar.list.new": {
+    "message": "Calendari nou…"
+  },
+  "calendar.list.subscribe": {
+    "message": "Subscriu-te a un calendari…"
+  },
+  "calendar.list.unsubscribe": {
+    "message": "Cancel·la la subscripció…"
+  },
+  "calendar.loading": {
+    "message": "S’està carregant…"
+  },
+  "calendar.mini.weekdays": {
+    "message": "Dl Dt Dc Dj Dv Ds Dg"
+  },
+  "calendar.month.more": {
+    "message": "{count} més"
+  },
+  "calendar.search.none": {
+    "message": "Cap esdeveniment coincident"
+  },
+  "calendar.span.agenda": {
+    "message": "Agenda"
+  },
+  "calendar.span.day": {
+    "message": "Dia"
+  },
+  "calendar.span.month": {
+    "message": "Mes"
+  },
+  "calendar.span.week": {
+    "message": "Setmana"
+  },
+  "calendar.span.work_week": {
+    "message": "Setmana laboral"
+  },
+  "calendar.span.year": {
+    "message": "Any"
+  },
+  "calendar.subscribe.sample_account": {
+    "message": "Els comptes d’exemple no conserven subscripcions. Afegeix primer un compte teu."
+  },
+  "calendar.subscribed": {
+    "message": "Subscrit"
+  },
+  "calendar.unsubscribe.button": {
+    "message": "Cancel·la la subscripció"
+  },
+  "calendar.unsubscribe.text": {
+    "message": "Els seus esdeveniments desapareixen del calendari d’aquest compte. A l’origen no canvia res."
+  },
+  "calendar.unsubscribe.title": {
+    "message": "Vols cancel·lar la subscripció a {name}?"
+  },
+  "calendar.week_number": {
+    "message": "S{week}"
+  },
+  "calendar.when.all_day": {
+    "message": "{day} · Tot el dia"
+  },
+  "calendar.when.all_days": {
+    "message": "{first} – {last} · Tot el dia"
+  },
+  "calendar.when.range": {
+    "message": "{from} – {to}"
+  },
+  "calendar.when.times": {
+    "message": "{day} · {from} – {to}"
+  },
+  "command.ahead": {
+    "message": "Endavant"
+  },
+  "command.back": {
+    "message": "Enrere"
+  },
+  "command.close_tab": {
+    "message": "Tanca la pestanya"
+  },
+  "command.collapse_ribbon": {
+    "message": "Redueix la cinta"
+  },
+  "command.delete_folder": {
+    "message": "Suprimeix la carpeta…"
+  },
+  "command.empty_folder": {
+    "message": "Buida la carpeta…"
+  },
+  "command.find": {
+    "message": "Cerca"
+  },
+  "command.import_mail": {
+    "message": "Importa correu…"
+  },
+  "command.mark_all_read": {
+    "message": "Marca-ho tot com a llegit"
+  },
+  "command.new_contact": {
+    "message": "Contacte nou"
+  },
+  "command.new_event": {
+    "message": "Esdeveniment nou"
+  },
+  "command.new_folder": {
+    "message": "Carpeta nova…"
+  },
+  "command.new_mail": {
+    "message": "Correu nou"
+  },
+  "command.new_note": {
+    "message": "Nota nova"
+  },
+  "command.new_task": {
+    "message": "Tasca nova"
+  },
+  "command.next_mail": {
+    "message": "Correu següent"
+  },
+  "command.next_tab": {
+    "message": "Pestanya següent"
+  },
+  "command.previous_mail": {
+    "message": "Correu anterior"
+  },
+  "command.previous_tab": {
+    "message": "Pestanya anterior"
+  },
+  "command.quit": {
+    "message": "Surt"
+  },
+  "command.rename_folder": {
+    "message": "Canvia el nom de la carpeta…"
+  },
+  "command.select_all": {
+    "message": "Selecciona tot el correu"
+  },
+  "command.send_receive": {
+    "message": "Comprova si hi ha correu nou"
+  },
+  "command.settings": {
+    "message": "Configuració…"
+  },
+  "command.side_pane": {
+    "message": "Subfinestra lateral"
+  },
+  "command.summarize": {
+    "message": "Resumeix"
+  },
+  "command.translate": {
+    "message": "Tradueix"
+  },
+  "command.zoom_reset": {
+    "message": "Mida real"
+  },
+  "composer.account_gone": {
+    "message": "{address} s’ha eliminat dels comptes i per tant no pot enviar."
+  },
+  "composer.ai": {
+    "message": "IA"
+  },
+  "composer.ai.ask": {
+    "message": "Pregunta"
+  },
+  "composer.ai.asking": {
+    "message": "S’està preguntant…"
+  },
+  "composer.ai.discard": {
+    "message": "Descarta"
+  },
+  "composer.ai.keep": {
+    "message": "Insereix"
+  },
+  "composer.ai.placeholder": {
+    "message": "Què ha de dir? Amb text seleccionat: com s’ha de canviar"
+  },
+  "composer.ai.tooltip": {
+    "message": "Redacta a partir de notes o reescriu el text seleccionat"
+  },
+  "composer.attach": {
+    "message": "Adjunta un fitxer"
+  },
+  "composer.attach.chooser_failed": {
+    "message": "No s’ha pogut obrir el selector de fitxers: {reason}"
+  },
+  "composer.attach.failed": {
+    "message": "No es pot adjuntar «{name}»: {reason}"
+  },
+  "composer.attach.folder": {
+    "message": "«{name}» és una carpeta; només es poden adjuntar fitxers."
+  },
+  "composer.attach.prompt": {
+    "message": "Adjunta"
+  },
+  "composer.attachment.remove": {
+    "message": "Elimina"
+  },
+  "composer.bad_address": {
+    "message": "{field}: «{wrong}» no és una adreça electrònica."
+  },
+  "composer.cannot_save": {
+    "message": "No es pot desar l’esborrany perquè el seu compte o la finestra principal ja no hi són. Copia el text o descarta’l."
+  },
+  "composer.check.no_subject": {
+    "message": "No té assumpte."
+  },
+  "composer.check.promised_file": {
+    "message": "Diu «{word}», però no hi ha res adjunt."
+  },
+  "composer.check.send_anyway": {
+    "message": "Vols enviar-lo igualment?"
+  },
+  "composer.check.send_untitled": {
+    "message": "Vols enviar sense assumpte?"
+  },
+  "composer.discard": {
+    "message": "Descarta"
+  },
+  "composer.discard.text": {
+    "message": "No s’envia i se’n suprimeix l’esborrany."
+  },
+  "composer.discard.title": {
+    "message": "Vols descartar aquest missatge?"
+  },
+  "composer.draft_failed": {
+    "message": "L’esborrany no s’ha desat: {reason}"
+  },
+  "composer.field.bcc": {
+    "message": "C/o"
+  },
+  "composer.field.cc": {
+    "message": "A/c"
+  },
+  "composer.field.from": {
+    "message": "De"
+  },
+  "composer.field.subject": {
+    "message": "Assumpte"
+  },
+  "composer.field.to": {
+    "message": "Per a"
+  },
+  "composer.format.bold": {
+    "message": "Negreta"
+  },
+  "composer.format.bullets": {
+    "message": "Llista de pics"
+  },
+  "composer.format.clear": {
+    "message": "Esborra el format"
+  },
+  "composer.format.color": {
+    "message": "Color del text"
+  },
+  "composer.format.color.none": {
+    "message": "Cap"
+  },
+  "composer.format.highlight": {
+    "message": "Ressaltat"
+  },
+  "composer.format.italic": {
+    "message": "Cursiva"
+  },
+  "composer.format.link": {
+    "message": "Enllaç"
+  },
+  "composer.format.link.address": {
+    "message": "Enllaç a"
+  },
+  "composer.format.link.apply": {
+    "message": "Aplica"
+  },
+  "composer.format.link.remove": {
+    "message": "Elimina l’enllaç"
+  },
+  "composer.format.numbers": {
+    "message": "Llista numerada"
+  },
+  "composer.format.picture": {
+    "message": "Insereix una imatge"
+  },
+  "composer.format.font": {
+    "message": "Lletra"
+  },
+  "composer.format.font.reader": {
+    "message": "Lletra predeterminada"
+  },
+  "composer.format.size": {
+    "message": "Mida de la lletra"
+  },
+  "composer.format.size.reader": {
+    "message": "Predeterminat"
+  },
+  "composer.format.pasted": {
+    "message": "Imatge enganxada"
+  },
+  "composer.format.picture.not_image": {
+    "message": "{name} no és una imatge; adjunta’l."
+  },
+  "composer.format.strike": {
+    "message": "Ratllat"
+  },
+  "composer.format.underline": {
+    "message": "Subratllat"
+  },
+  "composer.later": {
+    "message": "Envia més tard"
+  },
+  "composer.later.pick": {
+    "message": "Tria una data i hora…"
+  },
+  "composer.later.title": {
+    "message": "Envia el"
+  },
+  "composer.main_closed": {
+    "message": "La finestra principal està tancada, per això no es pot enviar el missatge."
+  },
+  "composer.message_not_sent": {
+    "message": "No s’ha enviat un missatge: {reason}"
+  },
+  "composer.new": {
+    "message": "Missatge nou"
+  },
+  "composer.no_recipient": {
+    "message": "Afegeix almenys un destinatari."
+  },
+  "composer.no_sender": {
+    "message": "Cap compte envia correu. Activa Correu en algun a Comptes."
+  },
+  "composer.not_sent": {
+    "message": "No enviat: {reason}"
+  },
+  "composer.open_failed": {
+    "message": "No s’ha pogut obrir la finestra del missatge nou: {reason}"
+  },
+  "composer.receipt": {
+    "message": "Confirmació de lectura"
+  },
+  "composer.receipt.tooltip": {
+    "message": "Demana que t’avisin quan es llegeixi; moltes aplicacions dels destinataris ho ignoren"
+  },
+  "composer.send": {
+    "message": "Envia"
+  },
+  "composer.sending": {
+    "message": "S’està enviant…"
+  },
+  "composer.suggestion.group": {
+    "message": "grup · {count, plural, one {# persona} other {# persones}}"
+  },
+  "composer.templates": {
+    "message": "Plantilles"
+  },
+  "composer.templates.save": {
+    "message": "Desa com a plantilla"
+  },
+  "composer.templates.saved": {
+    "message": "S’ha desat com a plantilla «{name}»."
+  },
+  "contacts.all": {
+    "message": "Contactes"
+  },
+  "contacts.bad_address": {
+    "message": "«{address}» no és una adreça."
+  },
+  "contacts.book.default": {
+    "message": "Els meus contactes"
+  },
+  "contacts.cancel": {
+    "message": "Cancel·la"
+  },
+  "contacts.card.birthday": {
+    "message": "Aniversari"
+  },
+  "contacts.card.email": {
+    "message": "CORREU ELECTRÒNIC"
+  },
+  "contacts.card.people": {
+    "message": "PERSONES"
+  },
+  "contacts.card.phone": {
+    "message": "TELÈFON"
+  },
+  "contacts.delete": {
+    "message": "Suprimeix"
+  },
+  "contacts.delete.button": {
+    "message": "Suprimeix"
+  },
+  "contacts.delete.text": {
+    "message": "El contacte se suprimeix de la llibreta d’adreces del compte."
+  },
+  "contacts.delete.title": {
+    "message": "Vols suprimir {name}?"
+  },
+  "contacts.directory": {
+    "message": "Directori"
+  },
+  "contacts.edit": {
+    "message": "Edita"
+  },
+  "contacts.edit.title": {
+    "message": "Edita el contacte"
+  },
+  "contacts.exchange.too_many": {
+    "message": "Exchange desa tres adreces i tres números de telèfon per contacte."
+  },
+  "contacts.export.file": {
+    "message": "contactes"
+  },
+  "contacts.field.email": {
+    "message": "Correu electrònic"
+  },
+  "contacts.field.name": {
+    "message": "Nom"
+  },
+  "contacts.field.one_per_line": {
+    "message": "un per línia"
+  },
+  "contacts.field.organization": {
+    "message": "Organització"
+  },
+  "contacts.field.phone": {
+    "message": "Telèfon"
+  },
+  "contacts.field.photo": {
+    "message": "Imatge"
+  },
+  "contacts.group.edit.title": {
+    "message": "Edita el grup"
+  },
+  "contacts.group.empty": {
+    "message": "Afegeix almenys una persona al grup."
+  },
+  "contacts.group.members": {
+    "message": "Persones"
+  },
+  "contacts.group.members_hint": {
+    "message": "Un per línia: Nom <adreça>"
+  },
+  "contacts.group.new.title": {
+    "message": "Grup nou"
+  },
+  "contacts.group.no_card": {
+    "message": "Apple només admet en un grup persones amb fitxa de contacte; afegeix-ne primer una per a: {addresses}"
+  },
+  "contacts.group.people": {
+    "message": "{count, plural, one {# persona} other {# persones}}"
+  },
+  "contacts.group.unsupported": {
+    "message": "En aquest compte no es poden crear ni modificar grups."
+  },
+  "contacts.import.button": {
+    "message": "Importa"
+  },
+  "contacts.loading": {
+    "message": "S’està carregant…"
+  },
+  "contacts.missing_name": {
+    "message": "Escriu un nom o una adreça."
+  },
+  "contacts.new.title": {
+    "message": "Contacte nou"
+  },
+  "contacts.none": {
+    "message": "No hi ha contactes"
+  },
+  "contacts.none_match": {
+    "message": "Cap contacte coincident"
+  },
+  "contacts.photo.choose": {
+    "message": "Tria una imatge…"
+  },
+  "contacts.photo.not_picture": {
+    "message": "Aquest fitxer no és una imatge que aquesta aplicació pugui llegir."
+  },
+  "contacts.photo.remove": {
+    "message": "Elimina"
+  },
+  "contacts.save": {
+    "message": "Desa"
+  },
+  "contacts.select": {
+    "message": "Selecciona un contacte"
+  },
+  "contacts.window_closed": {
+    "message": "La finestra principal està tancada."
+  },
+  "contacts.write_to_all": {
+    "message": "Escriu a tothom"
+  },
+  "dates.full": {
+    "message": "%A, %-d %B de %Y"
+  },
+  "dates.month_year": {
+    "message": "%B del %Y"
+  },
+  "dates.range": {
+    "message": "{first} – {last}"
+  },
+  "dates.range.date": {
+    "message": "%-d %B de %Y"
+  },
+  "dates.range.day_year": {
+    "message": "%-d %B de %Y"
+  },
+  "dates.range.month_day": {
+    "message": "%-d %B"
+  },
+  "dates.range.month_day_year": {
+    "message": "%-d %B de %Y"
+  },
+  "dates.weekday_time": {
+    "message": "%a %H:%M"
+  },
+  "event.add_meeting_link": {
+    "message": "Afegeix un enllaç de reunió"
+  },
+  "event.availability.asking": {
+    "message": "S’està preguntant…"
+  },
+  "event.availability.day_after": {
+    "message": "Dia següent"
+  },
+  "event.availability.day_before": {
+    "message": "Dia anterior"
+  },
+  "event.availability.free_at": {
+    "message": "Lliure per a tothom a les"
+  },
+  "event.availability.no_free_time": {
+    "message": "No hi ha cap hora entre les 7:00 i les 21:00 lliure per a tothom."
+  },
+  "event.availability.unknown": {
+    "message": "desconegut"
+  },
+  "event.calendars_loading": {
+    "message": "Els calendaris encara s’estan carregant."
+  },
+  "event.cancel": {
+    "message": "Cancel·la"
+  },
+  "event.check_availability": {
+    "message": "Comprova la disponibilitat"
+  },
+  "event.delete.button": {
+    "message": "Suprimeix"
+  },
+  "event.delete.text": {
+    "message": "Se suprimeix del calendari al servidor."
+  },
+  "event.delete.title": {
+    "message": "Vols suprimir {title}?"
+  },
+  "event.delete.title_untitled": {
+    "message": "Vols suprimir aquest esdeveniment?"
+  },
+  "event.dialog.edit": {
+    "message": "Edita l’esdeveniment"
+  },
+  "event.dialog.edit_all": {
+    "message": "Edita tots els esdeveniments"
+  },
+  "event.dialog.edit_one": {
+    "message": "Edita aquest esdeveniment"
+  },
+  "event.dialog.new": {
+    "message": "Esdeveniment nou"
+  },
+  "event.end_before_start": {
+    "message": "El final és anterior a l’inici."
+  },
+  "event.field.all_day": {
+    "message": "Tot el dia"
+  },
+  "event.field.calendar": {
+    "message": "Calendari"
+  },
+  "event.field.end": {
+    "message": "Final"
+  },
+  "event.field.every": {
+    "message": "Cada"
+  },
+  "event.field.invite": {
+    "message": "Convida"
+  },
+  "event.field.notes": {
+    "message": "Notes"
+  },
+  "event.field.place": {
+    "message": "Lloc"
+  },
+  "event.field.private": {
+    "message": "Privat"
+  },
+  "event.field.reminder": {
+    "message": "Recordatori"
+  },
+  "event.field.repeat": {
+    "message": "Repetició"
+  },
+  "event.field.show_as": {
+    "message": "Mostra com a"
+  },
+  "event.field.start": {
+    "message": "Inici"
+  },
+  "event.field.title": {
+    "message": "Títol"
+  },
+  "event.field.until": {
+    "message": "Fins al"
+  },
+  "event.field.zone": {
+    "message": "Fus horari"
+  },
+  "event.invite.bad_addresses": {
+    "message": "Algunes de les adreces que vols convidar no són correctes."
+  },
+  "event.invite.none_yet": {
+    "message": "Escriu primer a qui vols convidar."
+  },
+  "event.invite.placeholder": {
+    "message": "Adreces per convidar, si n’hi ha"
+  },
+  "event.main_window_closed": {
+    "message": "La finestra principal està tancada."
+  },
+  "event.no_days": {
+    "message": "Tria els dies."
+  },
+  "event.no_title": {
+    "message": "(Sense títol)"
+  },
+  "event.no_writable_calendar": {
+    "message": "Aquest compte no té cap calendari on es puguin afegir esdeveniments."
+  },
+  "event.reminder.at_start": {
+    "message": "A l’inici"
+  },
+  "event.reminder.days": {
+    "message": "{count, plural, one {# dia abans} other {# dies abans}}"
+  },
+  "event.reminder.hours": {
+    "message": "{count, plural, one {# hora abans} other {# hores abans}}"
+  },
+  "event.reminder.minutes": {
+    "message": "{count, plural, one {# minut abans} other {# minuts abans}}"
+  },
+  "event.reminder.none": {
+    "message": "Cap"
+  },
+  "event.reminder.weeks": {
+    "message": "{count, plural, one {# setmana abans} other {# setmanes abans}}"
+  },
+  "event.repeat.as_it_is": {
+    "message": "Tal com és"
+  },
+  "event.repeat.bad_every": {
+    "message": "Repeteix cada 1 a 99."
+  },
+  "event.repeat.daily": {
+    "message": "Cada dia"
+  },
+  "event.repeat.every_n": {
+    "message": "Cada {count} {unit}"
+  },
+  "event.repeat.monthly": {
+    "message": "Cada mes"
+  },
+  "event.repeat.never": {
+    "message": "Mai"
+  },
+  "event.repeat.no_end": {
+    "message": "Sense final"
+  },
+  "event.repeat.repeats": {
+    "message": "Es repeteix"
+  },
+  "event.repeat.unit.days": {
+    "message": "dies"
+  },
+  "event.repeat.unit.months": {
+    "message": "mesos"
+  },
+  "event.repeat.unit.weeks": {
+    "message": "setmanes"
+  },
+  "event.repeat.unit.years": {
+    "message": "anys"
+  },
+  "event.repeat.until": {
+    "message": "fins al {day}"
+  },
+  "event.repeat.until_before_start": {
+    "message": "La repetició acaba abans que comenci l’esdeveniment."
+  },
+  "event.repeat.weekdays": {
+    "message": "Cada dia feiner"
+  },
+  "event.repeat.weekly": {
+    "message": "Cada setmana"
+  },
+  "event.repeat.yearly": {
+    "message": "Cada any"
+  },
+  "event.save": {
+    "message": "Desa"
+  },
+  "event.series.all": {
+    "message": "Tots els esdeveniments"
+  },
+  "event.series.cancel": {
+    "message": "Cancel·la"
+  },
+  "event.series.delete.text": {
+    "message": "Vols suprimir només aquest esdeveniment o tots els de la sèrie?"
+  },
+  "event.series.delete.title": {
+    "message": "Suprimeix un esdeveniment periòdic"
+  },
+  "event.series.edit.text": {
+    "message": "Vols canviar només aquest esdeveniment o tots els de la sèrie?"
+  },
+  "event.series.edit.title": {
+    "message": "Edita un esdeveniment periòdic"
+  },
+  "event.series.move.text": {
+    "message": "Vols moure només aquest esdeveniment o tots els de la sèrie?"
+  },
+  "event.series.move.title": {
+    "message": "Mou un esdeveniment periòdic"
+  },
+  "event.series.this": {
+    "message": "Aquest esdeveniment"
+  },
+  "event.show_as.away": {
+    "message": "Fora de l’oficina"
+  },
+  "event.show_as.busy": {
+    "message": "Ocupat"
+  },
+  "event.show_as.free": {
+    "message": "Lliure"
+  },
+  "event.show_as.tentative": {
+    "message": "Provisional"
+  },
+  "folder.cancel": {
+    "message": "Cancel·la"
+  },
+  "folder.connecting": {
+    "message": "S’està connectant…"
+  },
+  "folder.delete.button": {
+    "message": "Suprimeix"
+  },
+  "folder.delete.label.text": {
+    "message": "El seu correu es manté a Tot el correu."
+  },
+  "folder.delete.label.title": {
+    "message": "Vols suprimir l’etiqueta {label}?"
+  },
+  "folder.delete.text": {
+    "message": "La carpeta, les seves subcarpetes i tot el seu correu se suprimeixen del servidor."
+  },
+  "folder.delete.title": {
+    "message": "Vols suprimir {folder} definitivament?"
+  },
+  "folder.delete.to_trash.text": {
+    "message": "La carpeta i el seu correu van a {trash}, d’on es poden recuperar."
+  },
+  "folder.delete.to_trash.title": {
+    "message": "Vols moure {folder} a {trash}?"
+  },
+  "folder.empty.button": {
+    "message": "Buida"
+  },
+  "folder.empty.text": {
+    "message": "Tot el correu que conté se suprimeix definitivament."
+  },
+  "folder.empty.title": {
+    "message": "Vols buidar {folder}?"
+  },
+  "folder.failed.create": {
+    "message": "No s’ha creat la carpeta: {reason}"
+  },
+  "folder.failed.delete": {
+    "message": "No s’ha suprimit la carpeta: {reason}"
+  },
+  "folder.failed.empty": {
+    "message": "No s’ha buidat la carpeta: {reason}"
+  },
+  "folder.failed.move": {
+    "message": "No s’ha mogut la carpeta: {reason}"
+  },
+  "folder.failed.rename": {
+    "message": "No s’ha canviat el nom de la carpeta: {reason}"
+  },
+  "folder.heading": {
+    "message": "CARPETES"
+  },
+  "folder.import.button": {
+    "message": "Importa"
+  },
+  "folder.import.done": {
+    "message": "{count, plural, one {S’ha importat # correu.} other {S’han importat # correus.}}"
+  },
+  "folder.import.failed": {
+    "message": "No s’ha importat el correu: {reason}"
+  },
+  "folder.loading": {
+    "message": "S’està carregant…"
+  },
+  "folder.menu.delete": {
+    "message": "Suprimeix la carpeta"
+  },
+  "folder.menu.empty": {
+    "message": "Buida la carpeta"
+  },
+  "folder.menu.import": {
+    "message": "Importa correu…"
+  },
+  "folder.menu.new": {
+    "message": "Carpeta nova…"
+  },
+  "folder.menu.rename": {
+    "message": "Canvia el nom…"
+  },
+  "folder.name.missing": {
+    "message": "Posa-li un nom."
+  },
+  "folder.name.placeholder": {
+    "message": "Nom"
+  },
+  "folder.new.tip": {
+    "message": "Carpeta nova"
+  },
+  "folder.new.title": {
+    "message": "Carpeta nova"
+  },
+  "folder.rename.title": {
+    "message": "Canvia el nom de la carpeta"
+  },
+  "folder.retry": {
+    "message": "Torna-ho a provar"
+  },
+  "folder.role.all": {
+    "message": "Tot el correu"
+  },
+  "folder.role.archive": {
+    "message": "Arxiu"
+  },
+  "folder.role.drafts": {
+    "message": "Esborranys"
+  },
+  "folder.role.flagged": {
+    "message": "Amb senyalador"
+  },
+  "folder.role.important": {
+    "message": "Important"
+  },
+  "folder.role.inbox": {
+    "message": "Safata d’entrada"
+  },
+  "folder.role.junk": {
+    "message": "Correu brossa"
+  },
+  "folder.role.sent": {
+    "message": "Elements enviats"
+  },
+  "folder.role.trash": {
+    "message": "Elements suprimits"
+  },
+  "folder.save": {
+    "message": "Desa"
+  },
+  "folder.sign_in.browser": {
+    "message": "Sirona Mail obre {provider} al navegador. Inicia la sessió allà i permet l’accés al correu, al calendari i als contactes."
+  },
+  "folder.sign_in.button": {
+    "message": "Inicia la sessió"
+  },
+  "folder.sign_in.open_again": {
+    "message": "Torna a obrir {provider}"
+  },
+  "folder.sign_in.password": {
+    "message": "Introdueix la contrasenya del compte. Alguns proveïdors, com iCloud, necessiten una contrasenya específica per a apps de la configuració de seguretat del compte."
+  },
+  "folder.sign_in.title": {
+    "message": "Inicia la sessió a {address}"
+  },
+  "folder.sign_in.waiting": {
+    "message": "Acaba d’iniciar la sessió a la pàgina de {provider} del navegador."
+  },
+  "folder.sign_in.with": {
+    "message": "Inicia la sessió amb {provider}"
+  },
+  "invitation.accept": {
+    "message": "Accepta"
+  },
+  "invitation.answer_failed": {
+    "message": "No s’ha respost a la invitació: {reason}"
+  },
+  "invitation.answering": {
+    "message": "S’està responent…"
+  },
+  "invitation.cancelled": {
+    "message": "Aquest esdeveniment s’ha cancel·lat."
+  },
+  "invitation.decline": {
+    "message": "Rebutja"
+  },
+  "invitation.mail.cancel.subject": {
+    "message": "Cancel·lat: {title}"
+  },
+  "invitation.mail.cancel.text": {
+    "message": "{who} ha cancel·lat {title}, {when}."
+  },
+  "invitation.mail.subject": {
+    "message": "Invitació: {title}"
+  },
+  "invitation.mail.text": {
+    "message": "{who} et convida: {title}, {when}."
+  },
+  "invitation.mail.update.subject": {
+    "message": "Actualitzat: {title}"
+  },
+  "invitation.mail.update.text": {
+    "message": "{who} ha canviat {title}. Ara és {when}."
+  },
+  "invitation.organizer": {
+    "message": "Organitzador: {who}"
+  },
+  "invitation.remove": {
+    "message": "Elimina del calendari"
+  },
+  "invitation.removed": {
+    "message": "S’ha eliminat del calendari."
+  },
+  "invitation.reply.subject": {
+    "message": "{answer, select, accepted {Acceptat} tentative {Provisional} other {Rebutjat}}: {title}"
+  },
+  "invitation.reply.text": {
+    "message": "{answer, select, accepted {{who} ha acceptat la invitació.} tentative {{who} ha acceptat provisionalment la invitació.} other {{who} ha rebutjat la invitació.}}"
+  },
+  "invitation.sent": {
+    "message": "Les invitacions s’estan enviant."
+  },
+  "invitation.tentative": {
+    "message": "Provisional"
+  },
+  "invitation.they_answered": {
+    "message": "{answer, select, accepted {{who} ha acceptat.} tentative {{who} ha acceptat provisionalment.} declined {{who} ha rebutjat.} other {{who} ha respost.}}"
+  },
+  "invitation.you_answered": {
+    "message": "{answer, select, accepted {Has acceptat.} tentative {Has acceptat provisionalment.} declined {Has rebutjat.} other {Has respost.}}"
+  },
+  "keys.accounts": {
+    "message": "Canvia al compte d’aquesta posició"
+  },
+  "keys.archive": {
+    "message": "Arxiva el correu seleccionat"
+  },
+  "keys.close_tab": {
+    "message": "Tanca la pestanya del correu"
+  },
+  "keys.delete": {
+    "message": "Suprimeix el correu seleccionat"
+  },
+  "keys.forward": {
+    "message": "Reenvia"
+  },
+  "keys.move": {
+    "message": "Mou-te per la llista de correu"
+  },
+  "keys.new_mail": {
+    "message": "Correu nou"
+  },
+  "keys.reply": {
+    "message": "Respon"
+  },
+  "keys.reply_all": {
+    "message": "Respon a tothom"
+  },
+  "keys.search": {
+    "message": "Cerca"
+  },
+  "keys.select_all": {
+    "message": "Selecciona tot el correu de la llista"
+  },
+  "keys.select_more": {
+    "message": "Selecciona més correu"
+  },
+  "keys.send": {
+    "message": "Envia, a la finestra de redacció"
+  },
+  "keys.settings": {
+    "message": "Configuració"
+  },
+  "keys.spans": {
+    "message": "Dia, setmana laboral, setmana, mes, any, agenda"
+  },
+  "keys.step": {
+    "message": "Calendari enrere i endavant"
+  },
+  "keys.switcher": {
+    "message": "Llista els comptes; les fletxes i Enter trien, Esc tanca"
+  },
+  "keys.tabs": {
+    "message": "Pestanya de correu següent (Shift: anterior)"
+  },
+  "keys.title": {
+    "message": "Tecles de drecera"
+  },
+  "keys.today": {
+    "message": "Calendari a avui"
+  },
+  "keys.views": {
+    "message": "Correu, calendari, contactes"
+  },
+  "mail.categories.bad_name": {
+    "message": "«{name}» no es pot desar com a categoria aquí."
+  },
+  "mail.categories.unsupported": {
+    "message": "Aquest compte no desa categories."
+  },
+  "mail.code.copied": {
+    "message": "S’ha copiat {code}."
+  },
+  "mail.code.copy": {
+    "message": "Copia el codi"
+  },
+  "mail.delete_for_good.button": {
+    "message": "Suprimeix"
+  },
+  "mail.delete_for_good.text": {
+    "message": "No es podran recuperar."
+  },
+  "mail.delete_for_good.title": {
+    "message": "{count, plural, =1 {Vols suprimir aquest missatge definitivament?} other {Vols suprimir # missatges definitivament?}}"
+  },
+  "mail.done.archived": {
+    "message": "Arxivat."
+  },
+  "mail.done.deleted": {
+    "message": "Suprimit."
+  },
+  "mail.done.labelled": {
+    "message": "S’ha etiquetat com a {label}."
+  },
+  "mail.done.moved": {
+    "message": "S’ha mogut a {folder}."
+  },
+  "mail.done.to_junk": {
+    "message": "S’ha mogut al correu brossa."
+  },
+  "mail.done.to_trash": {
+    "message": "S’ha mogut a Elements suprimits."
+  },
+  "mail.done.unlabelled": {
+    "message": "S’ha eliminat l’etiqueta {label}."
+  },
+  "mail.filter": {
+    "message": "Filtra"
+  },
+  "mail.filter.all": {
+    "message": "Totes"
+  },
+  "mail.filter.attachments": {
+    "message": "Amb fitxers"
+  },
+  "mail.filter.flagged": {
+    "message": "Amb senyalador"
+  },
+  "mail.filter.to_me": {
+    "message": "Per a mi"
+  },
+  "mail.filter.unread": {
+    "message": "No llegits"
+  },
+  "mail.folder.unknown": {
+    "message": "la carpeta"
+  },
+  "mail.group.last_week": {
+    "message": "La setmana passada"
+  },
+  "mail.group.today": {
+    "message": "Avui"
+  },
+  "mail.group.yesterday": {
+    "message": "Ahir"
+  },
+  "mail.labels_gmail_only": {
+    "message": "només Gmail té etiquetes"
+  },
+  "mail.list.conversations": {
+    "message": "Mostra com a converses"
+  },
+  "mail.list.empty": {
+    "message": "No hi ha res a {folder}"
+  },
+  "mail.list.empty.attachments": {
+    "message": "No hi ha res amb fitxers a {folder}"
+  },
+  "mail.list.empty.flagged": {
+    "message": "No hi ha res amb senyalador a {folder}"
+  },
+  "mail.list.empty.to_me": {
+    "message": "No hi ha res per a tu a {folder}"
+  },
+  "mail.list.empty.unread": {
+    "message": "No hi ha res per llegir a {folder}"
+  },
+  "mail.list.loading": {
+    "message": "S’està carregant…"
+  },
+  "mail.list.no_results": {
+    "message": "Cap resultat"
+  },
+  "mail.list.no_results_in": {
+    "message": "Cap resultat a {folder}"
+  },
+  "mail.list.searching": {
+    "message": "S’està cercant…"
+  },
+  "mail.menu.archive": {
+    "message": "Arxiva"
+  },
+  "mail.menu.block_sender": {
+    "message": "Bloca el remitent"
+  },
+  "mail.menu.categories": {
+    "message": "Categories"
+  },
+  "mail.menu.create_rule": {
+    "message": "Crea una regla…"
+  },
+  "mail.menu.delete": {
+    "message": "Suprimeix"
+  },
+  "mail.menu.flag": {
+    "message": "Marca amb senyalador"
+  },
+  "mail.menu.open_tab": {
+    "message": "Obre en una pestanya nova"
+  },
+  "mail.menu.open_window": {
+    "message": "Obre en una finestra nova"
+  },
+  "mail.menu.print": {
+    "message": "Imprimeix…"
+  },
+  "mail.menu.save_eml": {
+    "message": "Desa com a .eml…"
+  },
+  "mail.menu.unflag": {
+    "message": "Treu el senyalador"
+  },
+  "mail.menu.view_source": {
+    "message": "Mostra el codi font"
+  },
+  "mail.missing.all_mail": {
+    "message": "Aquest compte no té la carpeta Tot el correu."
+  },
+  "mail.missing.archive": {
+    "message": "Aquest compte no té carpeta d’arxiu."
+  },
+  "mail.missing.inbox": {
+    "message": "Aquest compte no té safata d’entrada."
+  },
+  "mail.missing.junk": {
+    "message": "Aquest compte no té carpeta de correu brossa."
+  },
+  "mail.missing.trash": {
+    "message": "Aquest compte no té carpeta d’elements suprimits."
+  },
+  "mail.move_failed": {
+    "message": "No s’ha mogut: {reason}"
+  },
+  "mail.new.count": {
+    "message": "{count, plural, one {# missatge nou} other {# missatges nous}}"
+  },
+  "mail.no_subject": {
+    "message": "(Sense assumpte)"
+  },
+  "mail.search.in_all_accounts": {
+    "message": "«{query}» a tots els comptes"
+  },
+  "mail.search.in_all_folders": {
+    "message": "«{query}» a totes les carpetes"
+  },
+  "mail.search.in_folder": {
+    "message": "«{query}» a {folder}"
+  },
+  "mail.search.scope.account": {
+    "message": "Totes les carpetes"
+  },
+  "mail.search.scope.all": {
+    "message": "Tots els comptes"
+  },
+  "mail.search.scope.folder": {
+    "message": "Aquesta carpeta"
+  },
+  "mail.sort": {
+    "message": "Ordena"
+  },
+  "mail.sort.a_first": {
+    "message": "La A a dalt"
+  },
+  "mail.sort.date": {
+    "message": "Data"
+  },
+  "mail.sort.from": {
+    "message": "De"
+  },
+  "mail.sort.newest_first": {
+    "message": "Més recents a dalt"
+  },
+  "mail.sort.oldest_first": {
+    "message": "Més antics a dalt"
+  },
+  "mail.sort.subject": {
+    "message": "Assumpte"
+  },
+  "mail.sort.z_first": {
+    "message": "La Z a dalt"
+  },
+  "mail.tab.drop_here": {
+    "message": "Deixa anar aquí per obrir-ho en una pestanya nova"
+  },
+  "mail.tab.messages": {
+    "message": "{count, plural, one {# missatge} other {# missatges}}"
+  },
+  "mail.tab.no_message": {
+    "message": "Cap missatge"
+  },
+  "mail.undo": {
+    "message": "Desfés"
+  },
+  "menu.edit": {
+    "message": "Edita"
+  },
+  "menu.file": {
+    "message": "Fitxer"
+  },
+  "menu.folder": {
+    "message": "Carpeta"
+  },
+  "menu.go": {
+    "message": "Vés-hi"
+  },
+  "menu.help": {
+    "message": "Ajuda"
+  },
+  "menu.hide_app": {
+    "message": "Amaga Sirona Mail"
+  },
+  "menu.hide_others": {
+    "message": "Amaga els altres"
+  },
+  "menu.message": {
+    "message": "Missatge"
+  },
+  "menu.minimize": {
+    "message": "Minimitza"
+  },
+  "menu.services": {
+    "message": "Serveis"
+  },
+  "menu.show_all": {
+    "message": "Mostra-ho tot"
+  },
+  "menu.tools": {
+    "message": "Eines"
+  },
+  "menu.view": {
+    "message": "Visualitza"
+  },
+  "menu.zoom": {
+    "message": "Zoom"
+  },
+  "notes.change_failed": {
+    "message": "No s’ha pogut desar la nota: {reason}"
+  },
+  "notes.delete": {
+    "message": "Suprimeix la nota"
+  },
+  "notes.empty": {
+    "message": "Encara no hi ha notes."
+  },
+  "notes.loading": {
+    "message": "S’estan carregant les notes…"
+  },
+  "notes.no_results": {
+    "message": "Cap nota coincident."
+  },
+  "notes.none_open": {
+    "message": "Tria una nota o escriu-ne una de nova."
+  },
+  "notify.calendar.not_changed": {
+    "message": "No s’ha canviat el calendari: {reason}"
+  },
+  "notify.calendar_file.failed": {
+    "message": "No s’ha processat el fitxer de calendari: {reason}"
+  },
+  "notify.contact.not_changed": {
+    "message": "No s’ha canviat el contacte: {reason}"
+  },
+  "notify.contacts_file.failed": {
+    "message": "No s’ha processat el fitxer de contactes: {reason}"
+  },
+  "notify.labels.not_changed": {
+    "message": "No s’han canviat les etiquetes: {reason}"
+  },
+  "notify.reminder.no_title": {
+    "message": "(Sense títol)"
+  },
+  "notify.reminder.snooze": {
+    "message": "Posposa {minutes} min"
+  },
+  "notify.rule.not_saved": {
+    "message": "No s’ha desat la regla: {reason}"
+  },
+  "outbox.account_gone": {
+    "message": "{account} ja no hi és per enviar-lo; s’ha tornat a obrir."
+  },
+  "outbox.failed": {
+    "message": "No s’ha enviat «{subject}»: {reason}. S’ha tornat a obrir."
+  },
+  "outbox.later": {
+    "message": "S’enviarà {when}, mentre aquesta aplicació estigui en marxa. Obre’n l’esborrany per aturar-ho."
+  },
+  "outbox.save_failed": {
+    "message": "No s’ha desat la safata de sortida: {reason}"
+  },
+  "outbox.sending": {
+    "message": "S’està enviant…"
+  },
+  "outbox.undo": {
+    "message": "Desfés"
+  },
+  "outbox.unscheduled": {
+    "message": "No s’enviarà més tard."
+  },
+  "print.cc": {
+    "message": "A/c"
+  },
+  "print.date": {
+    "message": "%A, %-d %B de %Y, %H:%M"
+  },
+  "print.date_label": {
+    "message": "Data"
+  },
+  "print.from": {
+    "message": "De"
+  },
+  "print.open_first": {
+    "message": "Obre el missatge i després imprimeix-lo."
+  },
+  "print.to": {
+    "message": "Per a"
+  },
+  "print.write_failed": {
+    "message": "No s’ha pogut escriure la pàgina per imprimir: {reason}"
+  },
+  "profile.backup.done": {
+    "message": "Còpia de seguretat del perfil feta a {path}"
+  },
+  "profile.backup.failed": {
+    "message": "La còpia de seguretat ha fallat: {reason}"
+  },
+  "profile.backup.here": {
+    "message": "Fes la còpia aquí"
+  },
+  "profile.backup.picker_failed": {
+    "message": "No s’ha pogut obrir el selector de carpetes: {reason}"
+  },
+  "profile.cancel": {
+    "message": "Cancel·la"
+  },
+  "profile.change.button": {
+    "message": "Canvia la contrasenya"
+  },
+  "profile.change.done": {
+    "message": "S’ha canviat la contrasenya mestra."
+  },
+  "profile.change.title": {
+    "message": "Canvia la contrasenya mestra"
+  },
+  "profile.field.current": {
+    "message": "Contrasenya actual"
+  },
+  "profile.field.master": {
+    "message": "Contrasenya mestra"
+  },
+  "profile.field.new": {
+    "message": "Contrasenya nova"
+  },
+  "profile.field.repeat": {
+    "message": "Repeteix-la"
+  },
+  "profile.forget.button": {
+    "message": "Oblida els inicis de sessió"
+  },
+  "profile.forget.text": {
+    "message": "Els comptes, el correu i la configuració es conserven; tornaràs a iniciar la sessió a cada compte."
+  },
+  "profile.forget.title": {
+    "message": "Vols oblidar els inicis de sessió desats?"
+  },
+  "profile.forgot": {
+    "message": "L’he oblidada"
+  },
+  "profile.problem.differ": {
+    "message": "Les dues contrasenyes no coincideixen."
+  },
+  "profile.problem.not_saved": {
+    "message": "No s’ha pogut desar el perfil."
+  },
+  "profile.problem.too_short": {
+    "message": "Com a mínim 8 caràcters."
+  },
+  "profile.problem.wrong": {
+    "message": "Aquesta no és la contrasenya mestra."
+  },
+  "profile.remove.about": {
+    "message": "Aleshores, els inicis de sessió desats només funcionaran en aquest ordinador."
+  },
+  "profile.remove.button": {
+    "message": "Elimina la contrasenya"
+  },
+  "profile.remove.done": {
+    "message": "S’ha eliminat la contrasenya mestra."
+  },
+  "profile.remove.title": {
+    "message": "Elimina la contrasenya mestra"
+  },
+  "profile.set.about": {
+    "message": "Bloqueja els inicis de sessió desats. Després de restaurar aquest perfil en un sistema nou, l’introdueixes una vegada i continues on eres. Si l’oblides, no es pot recuperar."
+  },
+  "profile.set.button": {
+    "message": "Defineix la contrasenya"
+  },
+  "profile.set.done": {
+    "message": "S’ha definit la contrasenya mestra."
+  },
+  "profile.set.title": {
+    "message": "Defineix la contrasenya mestra"
+  },
+  "profile.unlock.about": {
+    "message": "Introdueix la contrasenya mestra d’aquest perfil per utilitzar-ne els inicis de sessió desats."
+  },
+  "profile.unlock.button": {
+    "message": "Desbloqueja"
+  },
+  "profile.unlock.done": {
+    "message": "S’han desbloquejat els inicis de sessió desats."
+  },
+  "profile.unlock.title": {
+    "message": "Desbloqueja el perfil"
+  },
+  "profile.working": {
+    "message": "Un moment…"
+  },
+  "rail.accounts": {
+    "message": "Comptes"
+  },
+  "rail.add_account": {
+    "message": "Afegeix un compte"
+  },
+  "rail.menu.about": {
+    "message": "Quant a Sirona Mail"
+  },
+  "rail.menu.accounts": {
+    "message": "Comptes…"
+  },
+  "rail.menu.add_account": {
+    "message": "Afegeix un compte…"
+  },
+  "rail.menu.rules": {
+    "message": "Regles…"
+  },
+  "rail.menu.settings": {
+    "message": "Configuració…"
+  },
+  "rail.menu.shortcuts": {
+    "message": "Tecles de drecera"
+  },
+  "rail.narrow": {
+    "message": "Només icones"
+  },
+  "rail.settings": {
+    "message": "Configuració"
+  },
+  "rail.switcher_keys": {
+    "message": "{key}1…9 canvia · {key}0 obre"
+  },
+  "rail.wide": {
+    "message": "Mostra els noms al costat de les icones"
+  },
+  "reading.add_contact": {
+    "message": "Afegeix als contactes"
+  },
+  "reading.conversation": {
+    "message": "També en aquesta conversa"
+  },
+  "reading.copy": {
+    "message": "Copia"
+  },
+  "reading.date": {
+    "message": "%a %d/%m/%Y %H:%M"
+  },
+  "reading.edit_draft": {
+    "message": "Edita l’esborrany"
+  },
+  "reading.forward": {
+    "message": "Reenvia"
+  },
+  "reading.link.open": {
+    "message": "Obre igualment"
+  },
+  "reading.link.text": {
+    "message": "El text diu {named}, però porta a {url}. El correu que amaga on va un enllaç sovint és una estafa."
+  },
+  "reading.link.title": {
+    "message": "Aquest enllaç obre {url}"
+  },
+  "reading.loading": {
+    "message": "S’està carregant…"
+  },
+  "reading.none": {
+    "message": "Selecciona un element per llegir"
+  },
+  "reading.pictures.always": {
+    "message": "Sempre d’aquest remitent"
+  },
+  "reading.pictures.hidden": {
+    "message": "Les imatges d’Internet estan amagades per protegir la teva privadesa."
+  },
+  "reading.pictures.show": {
+    "message": "Mostra les imatges"
+  },
+  "reading.reply": {
+    "message": "Respon"
+  },
+  "reading.reply_all": {
+    "message": "Respon a tothom"
+  },
+  "reading.selected": {
+    "message": "{count, plural, one {# missatge seleccionat} other {# missatges seleccionats}}"
+  },
+  "reading.to": {
+    "message": "Per a: {address}"
+  },
+  "receipts.asked": {
+    "message": "El remitent ha demanat que l’avisin quan llegeixis això."
+  },
+  "receipts.ignore": {
+    "message": "Ignora"
+  },
+  "receipts.send": {
+    "message": "Envia la confirmació"
+  },
+  "respond.quote.date": {
+    "message": "%a %d/%m/%Y %H:%M"
+  },
+  "respond.quote.header": {
+    "message": "El {date}, {from} va escriure:"
+  },
+  "ribbon.accounts": {
+    "message": "Comptes"
+  },
+  "ribbon.actions": {
+    "message": "Accions"
+  },
+  "ribbon.ai": {
+    "message": "IA"
+  },
+  "ribbon.arrange": {
+    "message": "Organitza"
+  },
+  "ribbon.clean_up": {
+    "message": "Neteja"
+  },
+  "ribbon.delete": {
+    "message": "Suprimeix"
+  },
+  "ribbon.go_to": {
+    "message": "Vés a"
+  },
+  "ribbon.home": {
+    "message": "Inici"
+  },
+  "ribbon.import": {
+    "message": "Importa"
+  },
+  "ribbon.mail": {
+    "message": "Correu"
+  },
+  "ribbon.move": {
+    "message": "Mou"
+  },
+  "ribbon.new": {
+    "message": "Nou"
+  },
+  "ribbon.options": {
+    "message": "Opcions"
+  },
+  "ribbon.reading": {
+    "message": "Lectura"
+  },
+  "ribbon.respond": {
+    "message": "Respon"
+  },
+  "ribbon.send_receive": {
+    "message": "Envia i rep"
+  },
+  "ribbon.share": {
+    "message": "Comparteix"
+  },
+  "ribbon.show": {
+    "message": "Mostra"
+  },
+  "ribbon.tags": {
+    "message": "Etiquetes"
+  },
+  "ribbon.zoom": {
+    "message": "Zoom"
+  },
+  "rules.account_read_failed": {
+    "message": "No s’han pogut llegir les regles del compte: {reason}"
+  },
+  "rules.attachment": {
+    "message": "Té un fitxer adjunt"
+  },
+  "rules.bad_forward": {
+    "message": "«Reenvia a» necessita una adreça electrònica."
+  },
+  "rules.cancel": {
+    "message": "Cancel·la"
+  },
+  "rules.close": {
+    "message": "Tanca"
+  },
+  "rules.delete": {
+    "message": "Suprimeix"
+  },
+  "rules.delete.title": {
+    "message": "Vols suprimir aquesta regla?"
+  },
+  "rules.dont_move": {
+    "message": "No la moguis"
+  },
+  "rules.edit": {
+    "message": "Edita la regla"
+  },
+  "rules.empty": {
+    "message": "Encara no hi ha regles."
+  },
+  "rules.field.forward": {
+    "message": "Reenvia a"
+  },
+  "rules.field.from": {
+    "message": "El remitent conté"
+  },
+  "rules.field.move_to": {
+    "message": "Mou a"
+  },
+  "rules.field.name": {
+    "message": "Nom"
+  },
+  "rules.field.subject": {
+    "message": "L’assumpte conté"
+  },
+  "rules.field.to": {
+    "message": "El destinatari conté"
+  },
+  "rules.flag": {
+    "message": "Marca-ho amb senyalador"
+  },
+  "rules.forward.local": {
+    "message": "Per reenviar cal que les regles es desin al servidor; les regles d’aquest compte s’executen a l’aplicació."
+  },
+  "rules.heading.then": {
+    "message": "FES AIXÒ"
+  },
+  "rules.heading.when": {
+    "message": "QUAN ARRIBA UN MISSATGE NOU"
+  },
+  "rules.local": {
+    "message": "Aquest servidor no desa regles, per això Sirona Mail les executa sobre el correu nou de la safata d’entrada mentre està obert."
+  },
+  "rules.locked": {
+    "message": "Fa més del que es mostra aquí; canvia-la al web."
+  },
+  "rules.main_closed": {
+    "message": "La finestra principal està tancada."
+  },
+  "rules.mark_read": {
+    "message": "Marca com a llegit"
+  },
+  "rules.need_then": {
+    "message": "Indica què cal fer: moure, marcar com a llegit o suprimir."
+  },
+  "rules.need_when": {
+    "message": "Indica quin correu: emplena De, Per a o Assumpte."
+  },
+  "rules.new": {
+    "message": "Regla nova"
+  },
+  "rules.off": {
+    "message": "Desactivada"
+  },
+  "rules.raise": {
+    "message": "Mou amunt: es comprova abans que la de sobre"
+  },
+  "rules.read_failed": {
+    "message": "No s’han pogut llegir les regles: {reason}"
+  },
+  "rules.reading": {
+    "message": "S’estan llegint les regles…"
+  },
+  "rules.run": {
+    "message": "Executa ara a la safata d’entrada"
+  },
+  "rules.sample": {
+    "message": "Els comptes d’exemple no desen regles. Afegeix primer un compte teu."
+  },
+  "rules.save": {
+    "message": "Desa"
+  },
+  "rules.still_reading": {
+    "message": "Encara s’estan llegint les regles d’aquest compte; torna-ho a provar d’aquí a un moment."
+  },
+  "rules.summary.attachment": {
+    "message": "té un fitxer adjunt"
+  },
+  "rules.summary.delete": {
+    "message": "suprimeix"
+  },
+  "rules.summary.every": {
+    "message": "Tots els missatges"
+  },
+  "rules.summary.flag": {
+    "message": "marca amb senyalador"
+  },
+  "rules.summary.forward": {
+    "message": "reenvia a {to}"
+  },
+  "rules.summary.from": {
+    "message": "El remitent conté «{text}»"
+  },
+  "rules.summary.mark_read": {
+    "message": "marca com a llegit"
+  },
+  "rules.summary.move_to": {
+    "message": "mou a {folder}"
+  },
+  "rules.summary.subject": {
+    "message": "L’assumpte conté «{text}»"
+  },
+  "rules.summary.to": {
+    "message": "El destinatari conté «{text}»"
+  },
+  "rules.title": {
+    "message": "Regles de {account}"
+  },
+  "settings.ai.hint": {
+    "message": "Desactivada fins que l’activis. Tria el servei d’IA i enganxa la clau d’API del teu compte; llavors es llisten els seus models. El text només va a aquest servei. Amb Ollama o LM Studio en aquest ordinador, no en surt res."
+  },
+  "settings.ai.key": {
+    "message": "Clau d’API"
+  },
+  "settings.ai.key_saved": {
+    "message": "Desada; escriu per substituir-la o esborra per eliminar-la"
+  },
+  "settings.ai.model": {
+    "message": "Model"
+  },
+  "settings.ai.never": {
+    "message": "No s’envien mai: correu xifrat, codis d’inici de sessió, restabliments de contrasenya ni correu brossa. D’un correu s’envien com a màxim 12.000 caràcters."
+  },
+  "settings.ai.not_allowed": {
+    "message": "http:// sense xifrar només es permet per a un servidor en aquest ordinador; fes servir https://."
+  },
+  "settings.ai.on": {
+    "message": "Fes servir la IA"
+  },
+  "settings.ai.review": {
+    "message": "Mostra el que envia la redacció amb IA abans d’enviar-ho"
+  },
+  "settings.ai.review_group": {
+    "message": "Abans d’enviar"
+  },
+  "settings.ai.sent": {
+    "message": "Enviat els darrers 30 dies"
+  },
+  "settings.ai.sent_hint": {
+    "message": "Cada sol·licitud exactament com es va enviar, desada en aquest ordinador."
+  },
+  "settings.ai.server": {
+    "message": "Adreça"
+  },
+  "settings.ai.server_group": {
+    "message": "Servidor de models"
+  },
+  "settings.apply": {
+    "message": "Aplica"
+  },
+  "settings.autostart": {
+    "message": "Inicia amb el sistema"
+  },
+  "settings.autostart.failed": {
+    "message": "No s’ha pogut configurar l’inici amb el sistema: {reason}"
+  },
+  "settings.badge": {
+    "message": "Icona de l’aplicació"
+  },
+  "settings.badge.show": {
+    "message": "Mostra el nombre de no llegits a la icona de la barra de tasques"
+  },
+  "settings.blocked": {
+    "message": "Remitents bloquejats"
+  },
+  "settings.blocked.list": {
+    "message": "Bloquejats"
+  },
+  "settings.cancel": {
+    "message": "Cancel·la"
+  },
+  "settings.command_bar.ribbon": {
+    "message": "Cinta"
+  },
+  "settings.command_bar.simplified": {
+    "message": "Cinta simplificada"
+  },
+  "settings.command_bar.toolbar": {
+    "message": "Barra d’eines"
+  },
+  "settings.commands": {
+    "message": "Ordres"
+  },
+  "settings.density": {
+    "message": "Densitat"
+  },
+  "settings.density.compact": {
+    "message": "Compacta"
+  },
+  "settings.density.normal": {
+    "message": "Normal"
+  },
+  "settings.density.roomy": {
+    "message": "Espaiosa"
+  },
+  "settings.directory": {
+    "message": "Directori de l’empresa (LDAP)"
+  },
+  "settings.directory.address": {
+    "message": "Servidor"
+  },
+  "settings.directory.base": {
+    "message": "Base de cerca"
+  },
+  "settings.directory.hint": {
+    "message": "Les persones que s’hi troben se suggereixen quan escrius una adreça."
+  },
+  "settings.directory.password": {
+    "message": "Contrasenya"
+  },
+  "settings.directory.user": {
+    "message": "Usuari"
+  },
+  "settings.empty": {
+    "message": "Elements suprimits i correu brossa"
+  },
+  "settings.empty.after": {
+    "message": "Suprimeix el correu d’Elements suprimits i Correu brossa després de"
+  },
+  "settings.empty.days": {
+    "message": "dies"
+  },
+  "settings.empty.hint": {
+    "message": "Es compta des que aquesta aplicació l’hi va veure per primer cop, mentre està en marxa."
+  },
+  "settings.first_day": {
+    "message": "Primer dia de la setmana"
+  },
+  "settings.first_day.monday": {
+    "message": "Dilluns"
+  },
+  "settings.first_day.saturday": {
+    "message": "Dissabte"
+  },
+  "settings.first_day.sunday": {
+    "message": "Diumenge"
+  },
+  "settings.forget": {
+    "message": "Oblida"
+  },
+  "settings.language": {
+    "message": "Idioma"
+  },
+  "settings.language.system": {
+    "message": "Com el sistema"
+  },
+  "settings.mark_read": {
+    "message": "Marcatge com a llegit"
+  },
+  "settings.mark_read.after": {
+    "message": "Marca com a llegit després de"
+  },
+  "settings.mark_read.seconds": {
+    "message": "segons"
+  },
+  "settings.master": {
+    "message": "Contrasenya mestra"
+  },
+  "settings.master.change": {
+    "message": "Canvia…"
+  },
+  "settings.master.forget_here": {
+    "message": "Oblida-la en aquest ordinador"
+  },
+  "settings.master.forgotten": {
+    "message": "La propera vegada que iniciïs es demanarà la contrasenya mestra."
+  },
+  "settings.master.locked": {
+    "message": "Els inicis de sessió desats estan bloquejats. Introdueix la contrasenya mestra per utilitzar-los en aquest ordinador."
+  },
+  "settings.master.none": {
+    "message": "Sense contrasenya mestra, els inicis de sessió desats només funcionen en aquest ordinador. Després d’instal·lar un sistema nou, tornes a iniciar la sessió a cada compte."
+  },
+  "settings.master.remove": {
+    "message": "Elimina…"
+  },
+  "settings.master.set": {
+    "message": "Els inicis de sessió desats estan bloquejats amb la contrasenya mestra. Després de restaurar aquest perfil, introdueix-la una vegada per continuar."
+  },
+  "settings.master.set_button": {
+    "message": "Defineix una contrasenya mestra…"
+  },
+  "settings.master.unlock": {
+    "message": "Desbloqueja…"
+  },
+  "settings.menu_bar": {
+    "message": "Mostra la barra de menús"
+  },
+  "settings.ok": {
+    "message": "D’acord"
+  },
+  "settings.page.ai": {
+    "message": "Assistent d’IA"
+  },
+  "settings.page.appearance": {
+    "message": "Aparença"
+  },
+  "settings.page.calendar": {
+    "message": "Calendari"
+  },
+  "settings.page.mail": {
+    "message": "Correu"
+  },
+  "settings.page.profile": {
+    "message": "Perfil"
+  },
+  "settings.pictures": {
+    "message": "Imatges"
+  },
+  "settings.pictures.always": {
+    "message": "Mostra sempre les imatges"
+  },
+  "settings.pictures.hint": {
+    "message": "Les imatges d’Internet poden indicar al remitent que has obert el correu."
+  },
+  "settings.pictures.trusted": {
+    "message": "Es mostren sempre de"
+  },
+  "settings.profile.back_up": {
+    "message": "Fes una còpia de seguretat del perfil…"
+  },
+  "settings.profile.folder": {
+    "message": "Carpeta del perfil"
+  },
+  "settings.profile.move_hint": {
+    "message": "Per passar a un ordinador nou, restaura una còpia de seguretat a la carpeta del perfil."
+  },
+  "settings.templates": {
+    "message": "Plantilles"
+  },
+  "settings.templates.remove": {
+    "message": "Elimina"
+  },
+  "settings.text_size": {
+    "message": "Mida del text"
+  },
+  "settings.text_size.larger": {
+    "message": "Més gran"
+  },
+  "settings.text_size.largest": {
+    "message": "La més gran"
+  },
+  "settings.text_size.normal": {
+    "message": "Normal"
+  },
+  "settings.text_size.smaller": {
+    "message": "Més petit"
+  },
+  "settings.theme": {
+    "message": "Tema"
+  },
+  "settings.theme.dark": {
+    "message": "Fosc"
+  },
+  "settings.theme.light": {
+    "message": "Clar"
+  },
+  "settings.theme.system": {
+    "message": "Sistema"
+  },
+  "settings.title": {
+    "message": "Configuració"
+  },
+  "settings.tray.show": {
+    "message": "Mostra una icona a la safata del sistema"
+  },
+  "settings.undo_send": {
+    "message": "Desfés l’enviament"
+  },
+  "settings.undo_send.off": {
+    "message": "Desactivat"
+  },
+  "settings.undo_send.seconds": {
+    "message": "{seconds} s"
+  },
+  "settings.updates": {
+    "message": "Actualitzacions"
+  },
+  "settings.updates.check": {
+    "message": "Avisa’m quan surti una versió nova"
+  },
+  "settings.work_hours": {
+    "message": "Horari laboral"
+  },
+  "settings.zone": {
+    "message": "Segon fus horari"
+  },
+  "settings.zone.find": {
+    "message": "Cerca una ciutat"
+  },
+  "settings.zone.none": {
+    "message": "Cap"
+  },
+  "share.choose": {
+    "message": "Tria els comptes que vols passar."
+  },
+  "share.code_apart": {
+    "message": "Dona el codi a part del text, per exemple de paraula; el text sol no obre res."
+  },
+  "share.copy": {
+    "message": "Copia el text"
+  },
+  "share.how": {
+    "message": "A l’altre dispositiu: Comptes › Afegeix des d’un altre dispositiu i, després, aquest codi."
+  },
+  "share.make": {
+    "message": "Crea el codi"
+  },
+  "share.making": {
+    "message": "S’està creant…"
+  },
+  "share.no_oauth": {
+    "message": "Els inicis de sessió de Google i Microsoft no es passen: l’altre dispositiu inicia la sessió pel seu compte."
+  },
+  "share.no_qr": {
+    "message": "Massa llarg per a un codi QR; passa el text o el fitxer."
+  },
+  "share.not_saved": {
+    "message": "No s’ha desat: {reason}"
+  },
+  "share.passwords": {
+    "message": "Amb les contrasenyes"
+  },
+  "share.receive.about": {
+    "message": "Enganxa el text compartit des de l’altre dispositiu o obre’n el fitxer."
+  },
+  "share.receive.add": {
+    "message": "Afegeix els comptes"
+  },
+  "share.receive.added": {
+    "message": "{count, plural, =0 {Tots aquests comptes ja hi són.} one {S’ha afegit # compte.} other {S’han afegit # comptes.}}"
+  },
+  "share.receive.code": {
+    "message": "Codi"
+  },
+  "share.receive.not_added": {
+    "message": "No s’ha afegit {address}: {reason}"
+  },
+  "share.receive.open": {
+    "message": "Obre un fitxer…"
+  },
+  "share.receive.opening": {
+    "message": "S’està obrint…"
+  },
+  "share.receive.title": {
+    "message": "Afegeix des d’un altre dispositiu"
+  },
+  "share.receive.unreadable": {
+    "message": "No s’ha pogut llegir el fitxer: {reason}"
+  },
+  "share.save": {
+    "message": "Desa en un fitxer…"
+  },
+  "share.saved": {
+    "message": "Desat com a {path}."
+  },
+  "share.title": {
+    "message": "Comparteix comptes"
+  },
+  "shared.add": {
+    "message": "Afegeix"
+  },
+  "shared.address": {
+    "message": "Adreça"
+  },
+  "shared.asking": {
+    "message": "S’està preguntant al servidor…"
+  },
+  "shared.bad_address": {
+    "message": "Escriu una sola adreça electrònica."
+  },
+  "shared.exists": {
+    "message": "Aquesta adreça ja està oberta aquí."
+  },
+  "shared.intro.address": {
+    "message": "Escriu l’adreça d’una bústia que {owner} pugui obrir, com ara la bústia compartida d’un equip. S’inicia la sessió com a {owner}."
+  },
+  "shared.intro.listed": {
+    "message": "Bústies que altres han compartit amb aquest compte al seu servidor. Tria’n una:"
+  },
+  "shared.list_failed": {
+    "message": "No s’han pogut llistar les bústies compartides: {reason}"
+  },
+  "shared.name": {
+    "message": "Nom"
+  },
+  "shared.none": {
+    "message": "El servidor no llista cap bústia compartida amb aquest compte."
+  },
+  "shared.note": {
+    "message": "El correu que enviïs des d’aquí surt amb aquesta adreça; el servidor ha de permetre que aquest compte enviï com ella."
+  },
+  "shared.pick_one": {
+    "message": "Tria una bústia de la llista."
+  },
+  "shared.title": {
+    "message": "Afegeix una bústia compartida"
+  },
+  "shared.unoffered": {
+    "message": "Aquest compte no pot obrir bústies compartides: Gmail i POP3 no en tenen."
+  },
+  "snooze.button": {
+    "message": "Posposa"
+  },
+  "snooze.done": {
+    "message": "Posposat fins a {when}."
+  },
+  "snooze.folder_failed": {
+    "message": "No s’ha pogut crear la carpeta {folder}."
+  },
+  "snooze.later_today": {
+    "message": "Més tard avui"
+  },
+  "snooze.next_week": {
+    "message": "La setmana que ve"
+  },
+  "snooze.pick": {
+    "message": "Tria una data i hora…"
+  },
+  "snooze.pick.action": {
+    "message": "Posposa"
+  },
+  "snooze.pick.title": {
+    "message": "Posposa fins a"
+  },
+  "snooze.save_failed": {
+    "message": "No s’han desat les posposicions: {reason}"
+  },
+  "snooze.this_weekend": {
+    "message": "Aquest cap de setmana"
+  },
+  "snooze.tomorrow": {
+    "message": "Demà"
+  },
+  "snooze.when": {
+    "message": "%a, %-d %b, %H:%M"
+  },
+  "tasks.cancel": {
+    "message": "Cancel·la"
+  },
+  "tasks.change_failed": {
+    "message": "No s’ha canviat la tasca: {reason}"
+  },
+  "tasks.completed": {
+    "message": "Completades ({count})"
+  },
+  "tasks.delete": {
+    "message": "Suprimeix"
+  },
+  "tasks.dialog.edit": {
+    "message": "Edita la tasca"
+  },
+  "tasks.due": {
+    "message": "Venciment: {due}"
+  },
+  "tasks.edit": {
+    "message": "Edita"
+  },
+  "tasks.empty": {
+    "message": "No hi ha tasques en aquesta llista."
+  },
+  "tasks.field.due": {
+    "message": "Venciment"
+  },
+  "tasks.field.notes": {
+    "message": "Notes"
+  },
+  "tasks.field.title": {
+    "message": "Títol"
+  },
+  "tasks.loading": {
+    "message": "S’està carregant…"
+  },
+  "tasks.no_due": {
+    "message": "Sense data de venciment"
+  },
+  "tasks.no_lists": {
+    "message": "Aquest compte no té llistes de tasques."
+  },
+  "tasks.no_results": {
+    "message": "Cap tasca coincident."
+  },
+  "tasks.save": {
+    "message": "Desa"
+  },
+  "tasks.title": {
+    "message": "Tasques"
+  },
+  "templates.no_subject": {
+    "message": "(Sense assumpte)"
+  },
+  "time.at": {
+    "message": "A les"
+  },
+  "time.cancel": {
+    "message": "Cancel·la"
+  },
+  "time.in_past": {
+    "message": "Tria una hora futura."
+  },
+  "toolbar.archive": {
+    "message": "Arxiva"
+  },
+  "toolbar.back": {
+    "message": "Enrere"
+  },
+  "toolbar.delete": {
+    "message": "Suprimeix"
+  },
+  "toolbar.export_contacts": {
+    "message": "Exporta…"
+  },
+  "toolbar.export_contacts.tip": {
+    "message": "Desa tothom en un fitxer .vcf"
+  },
+  "toolbar.flag": {
+    "message": "Senyalador"
+  },
+  "toolbar.forward": {
+    "message": "Endavant"
+  },
+  "toolbar.forward_mail": {
+    "message": "Reenvia"
+  },
+  "toolbar.icon_size": {
+    "message": "Mida de les icones"
+  },
+  "toolbar.icon_size.default": {
+    "message": "Predeterminat"
+  },
+  "toolbar.icon_size.huge": {
+    "message": "Enormes (48×48)"
+  },
+  "toolbar.icon_size.large": {
+    "message": "Grans (32×32)"
+  },
+  "toolbar.icon_size.medium": {
+    "message": "Mitjanes (22×22)"
+  },
+  "toolbar.icon_size.small": {
+    "message": "Petites (16×16)"
+  },
+  "toolbar.import_contacts": {
+    "message": "Importa…"
+  },
+  "toolbar.import_contacts.tip": {
+    "message": "Afegeix les persones d’un fitxer .vcf"
+  },
+  "toolbar.label": {
+    "message": "Etiqueta"
+  },
+  "toolbar.label.remove": {
+    "message": "Treu «{name}»"
+  },
+  "toolbar.light_mail": {
+    "message": "Correu clar"
+  },
+  "toolbar.light_mail.off": {
+    "message": "Mostra el correu en mode fosc"
+  },
+  "toolbar.light_mail.on": {
+    "message": "Mostra el correu en mode clar"
+  },
+  "toolbar.move": {
+    "message": "Mou"
+  },
+  "toolbar.new_contact": {
+    "message": "Contacte nou"
+  },
+  "toolbar.new_event": {
+    "message": "Esdeveniment nou"
+  },
+  "toolbar.new_group": {
+    "message": "Grup nou"
+  },
+  "toolbar.new_mail": {
+    "message": "Correu nou"
+  },
+  "toolbar.new_note": {
+    "message": "Nota nova"
+  },
+  "toolbar.new_task": {
+    "message": "Tasca nova"
+  },
+  "toolbar.not_junk": {
+    "message": "No és brossa"
+  },
+  "toolbar.read_unread": {
+    "message": "Llegit / No llegit"
+  },
+  "toolbar.reply": {
+    "message": "Respon"
+  },
+  "toolbar.reply_all": {
+    "message": "Respon a tothom"
+  },
+  "toolbar.report_junk": {
+    "message": "Denuncia"
+  },
+  "toolbar.side_pane": {
+    "message": "Mostra o amaga la subfinestra lateral"
+  },
+  "toolbar.style.icons": {
+    "message": "Només icones"
+  },
+  "toolbar.style.icons_text": {
+    "message": "Icones i text"
+  },
+  "toolbar.style.text": {
+    "message": "Només text"
+  },
+  "toolbar.style.text_under": {
+    "message": "Text sota les icones"
+  },
+  "toolbar.tasks": {
+    "message": "Tasques"
+  },
+  "toolbar.text_position": {
+    "message": "Posició del text"
+  },
+  "toolbar.today": {
+    "message": "Avui"
+  },
+  "tray.new_mail": {
+    "message": "Correu nou"
+  },
+  "tray.no_unread": {
+    "message": "No hi ha correu per llegir"
+  },
+  "tray.open": {
+    "message": "Obre Sirona Mail"
+  },
+  "tray.quit": {
+    "message": "Surt"
+  },
+  "tray.unread": {
+    "message": "{count} sense llegir"
+  },
+  "unsubscribe.button": {
+    "message": "Cancel·la la subscripció"
+  },
+  "unsubscribe.done": {
+    "message": "S’ha cancel·lat la subscripció. La llista pot trigar uns dies a aplicar-ho."
+  },
+  "unsubscribe.failed": {
+    "message": "No s’ha cancel·lat la subscripció: {reason}"
+  },
+  "unsubscribe.list": {
+    "message": "Aquest correu prové d’una llista de distribució."
+  },
+  "unsubscribe.text": {
+    "message": "S’avisa la llista a l’instant; no s’obre cap pàgina."
+  },
+  "unsubscribe.title": {
+    "message": "Vols cancel·lar la subscripció a {sender}?"
+  },
+  "viewer.status.attachments": {
+    "message": "{count, plural, one {# fitxer adjunt} other {# fitxers adjunts}}"
+  },
+  "viewer.status.fitted": {
+    "message": "Reduït per ajustar-se ({percent}%)"
+  },
+  "viewer.status.html": {
+    "message": "HTML"
+  },
+  "viewer.status.pictures_blocked": {
+    "message": "Imatges remotes bloquejades"
+  },
+  "viewer.status.pictures_shown": {
+    "message": "Imatges remotes mostrades"
+  },
+  "viewer.status.plain": {
+    "message": "Text sense format"
+  },
+  "viewer.zoom.in": {
+    "message": "Amplia"
+  },
+  "viewer.zoom.out": {
+    "message": "Redueix"
+  },
+  "viewer.zoom.reset": {
+    "message": "Torna al 100%"
+  },
+  "common.close": {
+    "message": "Tanca"
+  },
+  "common.more": {
+    "message": "Més accions"
+  },
+  "calendar.month.previous": {
+    "message": "Mes anterior"
+  },
+  "calendar.month.next": {
+    "message": "Mes següent"
+  },
+  "settings.ai.key_paste": {
+    "message": "Enganxa la clau del lloc web del servei"
+  },
+  "settings.ai.model_choose": {
+    "message": "Tria un model"
+  },
+  "settings.ai.model_find": {
+    "message": "Cerca un model"
+  },
+  "settings.ai.model_hint": {
+    "message": "El nom del model"
+  },
+  "settings.ai.other": {
+    "message": "Un altre servidor…"
+  },
+  "settings.ai.service": {
+    "message": "Servei"
+  },
+  "settings.ai.models_failed": {
+    "message": "El servei no ha donat cap llista de models: {reason}"
+  },
+  "ai.translate.asking": {
+    "message": "S’està traduint a {to}…"
+  },
+  "ai.translate.done": {
+    "message": "Traduït: {from} → {to}"
+  },
+  "ai.translate.into": {
+    "message": "Traducció a {to}"
+  },
+  "ai.translate.language": {
+    "message": "Tradueix a"
+  },
+  "ai.translate.original": {
+    "message": "Mostra l’original"
+  },
+  "ai.translate.check": {
+    "message": "Traduït per {model}, que es pot equivocar; comprova el que sigui important."
+  },
+  "ai.translate.nothing": {
+    "message": "Aquest correu no té text per traduir."
+  },
+  "mail.group.this_week": {
+    "message": "Aquesta setmana"
+  },
+  "mail.group.this_month": {
+    "message": "Aquest mes"
+  },
+  "mail.group.last_month": {
+    "message": "El mes passat"
+  },
+  "settings.ai.sent_open": {
+    "message": "{count, plural, =0 {No s’ha enviat res} one {Mostra # sol·licitud…} other {Mostra les # sol·licituds…}}"
+  },
+  "attachments.download": {
+    "message": "Baixa"
+  },
+  "attachments.print": {
+    "message": "Imprimeix"
+  },
+  "ribbon.reading_pane.right": {
+    "message": "Mostra a la dreta"
+  },
+  "ribbon.reading_pane.bottom": {
+    "message": "Mostra a baix"
+  },
+  "ribbon.reading_pane.off": {
+    "message": "Omple la pantalla"
+  },
+  "ribbon.reading_pane.popout": {
+    "message": "Només en finestra emergent"
+  },
+  "ribbon.density.roomy": {
+    "message": "Espaiosa"
+  },
+  "ribbon.density.cozy": {
+    "message": "Còmoda"
+  },
+  "ribbon.density.compact": {
+    "message": "Compacta"
+  },
+  "ribbon.view_settings": {
+    "message": "Configuració de visualització"
+  },
+  "ribbon.conversations": {
+    "message": "Converses"
+  },
+  "ribbon.message_preview": {
+    "message": "Previsualització del missatge"
+  },
+  "ribbon.ribbon": {
+    "message": "Cinta"
+  },
+  "ribbon.folder_pane": {
+    "message": "Subfinestra de carpetes"
+  },
+  "ribbon.reading_pane": {
+    "message": "Subfinestra de lectura"
+  },
+  "ribbon.density": {
+    "message": "Densitat"
+  },
+  "ribbon.settings": {
+    "message": "Configuració"
+  },
+  "ribbon.messages": {
+    "message": "Missatges"
+  },
+  "ribbon.layout": {
+    "message": "Disposició"
+  },
+  "mail.column.from": {
+    "message": "De"
+  },
+  "mail.column.subject": {
+    "message": "Assumpte"
+  },
+  "mail.column.received": {
+    "message": "Rebut"
+  },
+  "reading.close": {
+    "message": "Tanca"
+  },
+  "reading.previous": {
+    "message": "Correu anterior"
+  },
+  "reading.next": {
+    "message": "Correu següent"
+  },
+  "toolbar.block": {
+    "message": "Bloca"
+  },
+  "toolbar.meeting": {
+    "message": "Reunió"
+  },
+  "toolbar.meeting.tip": {
+    "message": "Respon amb una reunió: es convida tothom d’aquest correu"
+  },
+  "toolbar.categorize": {
+    "message": "Categoritza"
+  },
+  "toolbar.print": {
+    "message": "Imprimeix"
+  },
+  "ribbon.print": {
+    "message": "Imprimeix"
+  },
+  "calendar.span.days": {
+    "message": "{count} dies"
+  },
+  "calendar.span.day_count": {
+    "message": "{count, plural, one {# dia} other {# dies}}"
+  },
+  "ribbon.time_scale": {
+    "message": "Escala de temps"
+  },
+  "ribbon.time_scale.minutes": {
+    "message": "{minutes} minuts"
+  },
+  "ribbon.calendar_settings": {
+    "message": "Configuració del calendari"
+  },
+  "settings.time_scale": {
+    "message": "Escala de temps"
+  },
+  "settings.week_numbers": {
+    "message": "Mostra els números de setmana"
+  },
+  "contacts.favourites": {
+    "message": "Preferits"
+  },
+  "toolbar.email_contact": {
+    "message": "Correu"
+  },
+  "toolbar.share_vcard": {
+    "message": "Comparteix com a vCard"
+  },
+  "toolbar.favourite": {
+    "message": "Preferit"
+  },
+  "ribbon.name_order": {
+    "message": "Mostra els noms"
+  },
+  "ribbon.name_order.first": {
+    "message": "Primer el nom"
+  },
+  "ribbon.name_order.last": {
+    "message": "Primer el cognom"
+  }
+}

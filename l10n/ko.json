@@ -1,0 +1,3644 @@
+{
+  "about.close": {
+    "message": "닫기"
+  },
+  "about.libraries": {
+    "message": "라이브러리"
+  },
+  "about.licence.lead": {
+    "message": "다음 라이선스의 자유 소프트웨어:"
+  },
+  "about.made_with": {
+    "message": "사용된 프로젝트"
+  },
+  "about.part.async_imap": {
+    "message": "IMAP 서버와 통신합니다."
+  },
+  "about.part.blitz": {
+    "message": "HTML 메일을 표시합니다."
+  },
+  "about.part.calcard": {
+    "message": "일정과 연락처 카드를 읽고 씁니다."
+  },
+  "about.part.chrono": {
+    "message": "날짜와 표준 시간대."
+  },
+  "about.part.gpui": {
+    "message": "창을 그립니다."
+  },
+  "about.part.gpui_kit": {
+    "message": "단추, 목록, 메뉴, 대화 상자."
+  },
+  "about.part.hickory": {
+    "message": "주소의 메일 서버를 찾습니다."
+  },
+  "about.part.keyring": {
+    "message": "시스템 키링에 암호를 보관합니다."
+  },
+  "about.part.lettre": {
+    "message": "SMTP로 메일을 보냅니다."
+  },
+  "about.part.lucide": {
+    "message": "아이콘."
+  },
+  "about.part.mail_parser": {
+    "message": "메시지를 읽고 씁니다."
+  },
+  "about.part.reqwest": {
+    "message": "Microsoft Graph, Gmail, 웹 일정과 통신합니다."
+  },
+  "about.part.roxmltree": {
+    "message": "CalDAV 및 CardDAV 응답을 읽습니다."
+  },
+  "about.part.rusqlite": {
+    "message": "오프라인에서 읽을 수 있도록 메일을 보관합니다."
+  },
+  "about.part.rustcrypto": {
+    "message": "마스터 암호로 프로필을 잠급니다."
+  },
+  "about.part.rustls": {
+    "message": "모든 연결을 암호화합니다."
+  },
+  "about.part.serde": {
+    "message": "설정을 읽고 씁니다."
+  },
+  "about.part.simple_icons": {
+    "message": "계정 목록의 Apple 로고."
+  },
+  "about.part.spellbook": {
+    "message": "Hunspell 사전으로 맞춤법을 검사합니다."
+  },
+  "about.part.tokio": {
+    "message": "네트워크 작업을 실행합니다."
+  },
+  "about.part.vello": {
+    "message": "HTML 메일을 그리고 텍스트를 배치합니다."
+  },
+  "about.part.zbus": {
+    "message": "Linux 데스크톱과 통신합니다."
+  },
+  "about.shipped": {
+    "message": "함께 제공되는 항목"
+  },
+  "about.tagline": {
+    "message": "내 계정의 메일, 일정, 연락처를 데스크톱에서."
+  },
+  "about.title": {
+    "message": "{name} 정보"
+  },
+  "about.trademarks": {
+    "message": "Google 및 Gmail은 Google LLC의 상표입니다. Microsoft 및 Outlook은 Microsoft 그룹사의 상표입니다. Apple 및 iCloud는 미국 및 기타 국가에 등록된 Apple Inc.의 상표입니다. Yahoo, AOL, Fastmail은 각 소유자의 상표입니다. 이러한 이름과 로고는 계정이 어떤 서비스에 속하는지 표시하기 위한 것일 뿐이며, Sirona Mail은 해당 회사와 제휴하거나 보증을 받지 않았습니다."
+  },
+  "about.trademarks.title": {
+    "message": "상표"
+  },
+  "about.version": {
+    "message": "버전 {version}"
+  },
+  "account.add.title": {
+    "message": "새 계정 추가"
+  },
+  "account.button.back": {
+    "message": "뒤로"
+  },
+  "account.button.cancel": {
+    "message": "취소"
+  },
+  "account.button.finish": {
+    "message": "마침"
+  },
+  "account.button.next": {
+    "message": "다음"
+  },
+  "account.button.save": {
+    "message": "저장"
+  },
+  "account.check.checking": {
+    "message": "서버 확인 중…"
+  },
+  "account.check.failed": {
+    "message": "{reason} 문제를 해결하거나, 저장을 다시 누르면 그대로 저장됩니다."
+  },
+  "account.edit.title": {
+    "message": "계정 편집"
+  },
+  "account.field.address": {
+    "message": "전자 메일 주소"
+  },
+  "account.field.aliases": {
+    "message": "다른 주소"
+  },
+  "account.field.aliases.placeholder": {
+    "message": "보내기에 사용할 추가 주소(선택)"
+  },
+  "account.field.apple": {
+    "message": "Apple 계정"
+  },
+  "account.field.apple.placeholder": {
+    "message": "Apple에 로그인할 때 사용하는 전자 메일 주소"
+  },
+  "account.field.caldav.placeholder": {
+    "message": "CalDAV 서버: https://…"
+  },
+  "account.field.carddav.placeholder": {
+    "message": "CardDAV 서버: https://…"
+  },
+  "account.field.client_id": {
+    "message": "클라이언트 ID"
+  },
+  "account.field.client_secret": {
+    "message": "클라이언트 비밀"
+  },
+  "account.field.colour": {
+    "message": "색"
+  },
+  "account.field.ews": {
+    "message": "Exchange 서버"
+  },
+  "account.field.icon": {
+    "message": "아이콘"
+  },
+  "account.field.imap": {
+    "message": "IMAP 서버"
+  },
+  "account.field.incoming": {
+    "message": "수신 방식"
+  },
+  "account.field.jmap": {
+    "message": "JMAP 서버"
+  },
+  "account.field.name": {
+    "message": "계정 이름"
+  },
+  "account.field.name.placeholder": {
+    "message": "주소의 도메인"
+  },
+  "account.field.password": {
+    "message": "암호"
+  },
+  "account.field.password.new": {
+    "message": "새 암호"
+  },
+  "account.field.password.unchanged": {
+    "message": "변경 안 함"
+  },
+  "account.field.pop3": {
+    "message": "POP3 서버"
+  },
+  "account.field.sender": {
+    "message": "내 이름"
+  },
+  "account.field.sender.placeholder": {
+    "message": "내 이름"
+  },
+  "account.field.signature": {
+    "message": "서명"
+  },
+  "account.field.smtp": {
+    "message": "SMTP 서버"
+  },
+  "account.field.username": {
+    "message": "사용자 이름"
+  },
+  "account.field.username.placeholder": {
+    "message": "전자 메일 주소"
+  },
+  "account.finish.note": {
+    "message": "마침을 누르면 계정이 열립니다. 먼저 폴더와 최신 메일을, 그다음 일정과 연락처를 가져옵니다."
+  },
+  "account.finish.note.google": {
+    "message": "마침을 누르면 브라우저에서 Google에 로그인한 후 계정이 열립니다. 먼저 폴더와 최신 메일을, 그다음 일정과 연락처를 가져옵니다."
+  },
+  "account.finish.note.microsoft": {
+    "message": "마침을 누르면 브라우저에서 Microsoft에 로그인한 후 계정이 열립니다. 먼저 폴더와 최신 메일을, 그다음 일정과 연락처를 가져옵니다."
+  },
+  "account.hint.apple": {
+    "message": "일정과 연락처용이며, iCloud Mail 주소와 다를 때 입력합니다."
+  },
+  "account.hint.ews": {
+    "message": "주소(예: mail.example.com). /EWS/Exchange.asmx가 추가됩니다. Exchange와 grommunio는 일정과 연락처도 제공합니다."
+  },
+  "account.hint.ews_username": {
+    "message": "대개 DOMAIN\\name 또는 전체 주소이며, 비워 두면 주소를 사용합니다."
+  },
+  "account.hint.google": {
+    "message": "README › Google sign-in의 설명대로 만든 Google 앱의 값입니다. 브라우저에서 로그인합니다."
+  },
+  "account.hint.jmap": {
+    "message": "주소(예: api.fastmail.com). 세션은 해당 주소에서 조회됩니다."
+  },
+  "account.hint.microsoft": {
+    "message": "Microsoft Entra 앱의 값입니다. 브라우저에서 로그인합니다."
+  },
+  "account.hint.pop3": {
+    "message": "받은 편지함만 가져오며 메일은 서버에 남습니다. 읽음 표시는 이 컴퓨터에 저장됩니다."
+  },
+  "account.hint.token": {
+    "message": "암호가 API 토큰이면 비워 두세요."
+  },
+  "account.icon.address_first": {
+    "message": "먼저 주소를 입력하세요. 해당 도메인의 웹 사이트에서 아이콘을 가져옵니다."
+  },
+  "account.icon.looking": {
+    "message": "{domain} 아이콘을 찾는 중…"
+  },
+  "account.icon.none": {
+    "message": "{domain}에는 이 앱에서 사용할 수 있는 아이콘이 없습니다."
+  },
+  "account.icon.not_picture": {
+    "message": "이 파일은 이 앱에서 읽을 수 있는 그림이 아닙니다."
+  },
+  "account.icon.photo": {
+    "message": "계정 사진"
+  },
+  "account.icon.photo.looking": {
+    "message": "계정 사진을 가져오는 중…"
+  },
+  "account.icon.photo.none": {
+    "message": "사진을 가져오지 못했습니다. 이 버전 이전에 로그인한 Google 계정은 다시 로그인해야 허용됩니다."
+  },
+  "account.icon.photo.tooltip": {
+    "message": "로그인하는 계정의 사진"
+  },
+  "account.icon.picture": {
+    "message": "그림…"
+  },
+  "account.icon.site": {
+    "message": "사이트 아이콘"
+  },
+  "account.icon.site.tooltip": {
+    "message": "주소 도메인에 있는 웹 사이트의 아이콘"
+  },
+  "account.icon.use": {
+    "message": "사용"
+  },
+  "account.lookup.exchange": {
+    "message": "{domain}은(는) Exchange를 사용합니다({source}). 주소와 로그인 이름이 입력되었습니다."
+  },
+  "account.lookup.found": {
+    "message": "{source}에서 찾았습니다. 확인한 후 다음을 누르세요."
+  },
+  "account.lookup.google": {
+    "message": "{domain}의 메일은 Google에 있으므로({source}) Google로 로그인합니다."
+  },
+  "account.lookup.looking": {
+    "message": "{domain} 서버를 찾는 중…"
+  },
+  "account.lookup.microsoft": {
+    "message": "{domain}의 메일은 Microsoft에 있으므로({source}) Microsoft로 로그인합니다."
+  },
+  "account.lookup.none": {
+    "message": "{domain}의 설정을 찾지 못했습니다. 서버를 입력하세요."
+  },
+  "account.manager.about": {
+    "message": "계정별로 모듈을 켜거나 끕니다. 탭 표시줄에는 이 순서대로 계정이 표시됩니다."
+  },
+  "account.manager.add": {
+    "message": "계정 추가…"
+  },
+  "account.manager.add_shared": {
+    "message": "공유 사서함 추가…"
+  },
+  "account.manager.auto_reply": {
+    "message": "자동 회신…"
+  },
+  "account.manager.close": {
+    "message": "닫기"
+  },
+  "account.manager.column.account": {
+    "message": "계정"
+  },
+  "account.manager.column.status": {
+    "message": "상태"
+  },
+  "account.manager.edit": {
+    "message": "편집…"
+  },
+  "account.manager.move_down": {
+    "message": "아래로 이동"
+  },
+  "account.manager.move_up": {
+    "message": "위로 이동"
+  },
+  "account.manager.receive": {
+    "message": "다른 장치에서…"
+  },
+  "account.manager.remove": {
+    "message": "제거…"
+  },
+  "account.manager.rules": {
+    "message": "규칙…"
+  },
+  "account.manager.samples": {
+    "message": "내 계정을 추가하기 전까지 샘플 계정이 표시됩니다."
+  },
+  "account.manager.share": {
+    "message": "공유…"
+  },
+  "account.manager.title": {
+    "message": "계정"
+  },
+  "account.password.aol": {
+    "message": "앱 암호: AOL의 Account security › Generate app password."
+  },
+  "account.password.fastmail": {
+    "message": "앱 암호: Fastmail의 Settings › Privacy & Security › App passwords."
+  },
+  "account.password.icloud": {
+    "message": "앱 암호: account.apple.com › 로그인 및 보안."
+  },
+  "account.password.yahoo": {
+    "message": "앱 암호: Yahoo의 Account security › Generate app password."
+  },
+  "account.problem.address": {
+    "message": "계정의 전자 메일 주소를 입력하세요."
+  },
+  "account.problem.aliases": {
+    "message": "다른 주소: {reason}"
+  },
+  "account.problem.caldav": {
+    "message": "일정 서버 주소를 입력하거나 일정을 꺼 두세요."
+  },
+  "account.problem.carddav": {
+    "message": "연락처 서버 주소를 입력하거나 연락처를 꺼 두세요."
+  },
+  "account.problem.ews_server": {
+    "message": "Exchange 서버 주소를 입력하세요."
+  },
+  "account.problem.google_app": {
+    "message": "Google 로그인에는 앱의 클라이언트 ID와 비밀이 필요합니다(README › Google sign-in)."
+  },
+  "account.problem.imap_server": {
+    "message": "IMAP 서버를 입력하세요."
+  },
+  "account.problem.jmap_server": {
+    "message": "JMAP 세션 주소를 입력하세요."
+  },
+  "account.problem.locked": {
+    "message": "저장된 로그인 정보가 잠겨 있습니다. 먼저 설정 › 프로필에서 잠금을 해제하세요."
+  },
+  "account.problem.microsoft_app": {
+    "message": "Microsoft 로그인에는 앱의 클라이언트 ID가 필요합니다."
+  },
+  "account.problem.no_service": {
+    "message": "하나 이상을 켜세요."
+  },
+  "account.problem.password": {
+    "message": "암호를 입력하세요."
+  },
+  "account.problem.password_not_saved": {
+    "message": "암호를 프로필에 저장하지 못했습니다."
+  },
+  "account.problem.pop3_server": {
+    "message": "POP3 서버를 입력하세요."
+  },
+  "account.problem.port": {
+    "message": "{text}은(는) 포트 번호가 아닙니다."
+  },
+  "account.problem.sending_remove": {
+    "message": "메시지를 보내는 중입니다. 전송이 끝난 후 계정을 제거하세요."
+  },
+  "account.problem.sending_save": {
+    "message": "메시지를 보내는 중입니다. 전송이 끝난 후 다시 저장하세요."
+  },
+  "account.problem.window_closed": {
+    "message": "주 창이 닫혀 있습니다."
+  },
+  "account.provider.fastmail.about": {
+    "message": "Fastmail 메일, 일정, 연락처"
+  },
+  "account.provider.google.about": {
+    "message": "Gmail 또는 Google Workspace"
+  },
+  "account.provider.icloud.about": {
+    "message": "iCloud Mail, 일정, 연락처"
+  },
+  "account.provider.microsoft.about": {
+    "message": "Outlook.com, Microsoft 365(회사 또는 학교)"
+  },
+  "account.provider.other": {
+    "message": "다른 전자 메일 계정"
+  },
+  "account.provider.other.about": {
+    "message": "모든 공급자, 서버는 자동으로 찾습니다"
+  },
+  "account.provider.yahoo.about": {
+    "message": "Yahoo Mail 및 일정"
+  },
+  "account.remove.confirm": {
+    "message": "제거"
+  },
+  "account.remove.text": {
+    "message": "{address} 계정이 저장된 로그인 정보, 이 컴퓨터에 보관된 메일, 일정, 연락처와 함께 Sirona Mail에서 제거됩니다. 서버에는 그대로 남습니다."
+  },
+  "account.remove.title": {
+    "message": "{name}을(를) 제거하시겠습니까?"
+  },
+  "account.service.calendar.about": {
+    "message": "일정 모듈에 표시되는 각 일정의 약속."
+  },
+  "account.service.contacts.about": {
+    "message": "연락처 모듈에 표시되는 주소록."
+  },
+  "account.service.mail.about": {
+    "message": "메일 모듈에 표시되는 폴더와 메시지."
+  },
+  "account.service.no_server": {
+    "message": "설정된 서버가 없습니다. 편집…에서 추가하세요."
+  },
+  "account.service.not_offered": {
+    "message": "이 공급자는 다른 앱에 제공하지 않습니다."
+  },
+  "account.service.notes.about": {
+    "message": "메모 모듈에 표시되는 메모(Exchange 및 grommunio)."
+  },
+  "account.service.tasks.about": {
+    "message": "작업 모듈에 표시되는 작업 목록."
+  },
+  "account.service.unoffered": {
+    "message": "서버가 이 계정에 제공하지 않아 꺼졌습니다. 다시 확인하려면 계정을 편집하고 저장하세요."
+  },
+  "account.status.connected": {
+    "message": "연결됨"
+  },
+  "account.status.connecting": {
+    "message": "연결 중…"
+  },
+  "account.status.failed": {
+    "message": "실패"
+  },
+  "account.status.not_opened": {
+    "message": "아직 열지 않음"
+  },
+  "account.status.off": {
+    "message": "꺼짐"
+  },
+  "account.status.sign_in": {
+    "message": "로그인 필요"
+  },
+  "account.status.signing_in": {
+    "message": "로그인 중…"
+  },
+  "account.step.connect.about": {
+    "message": "로그인하고 메일 위치를 지정합니다."
+  },
+  "account.step.connect.title": {
+    "message": "연결"
+  },
+  "account.step.finish.about": {
+    "message": "계정 이름과 표시 방식을 지정합니다."
+  },
+  "account.step.finish.title": {
+    "message": "마침"
+  },
+  "account.step.provider.about": {
+    "message": "계속하려면 전자 메일 공급자를 선택하세요."
+  },
+  "account.step.provider.title": {
+    "message": "공급자"
+  },
+  "account.step.services.about": {
+    "message": "계정에서 가져올 항목을 선택합니다."
+  },
+  "account.step.services.title": {
+    "message": "서비스"
+  },
+  "ai.asking": {
+    "message": "{model}에 요청하는 중…"
+  },
+  "ai.copy": {
+    "message": "복사"
+  },
+  "ai.failed": {
+    "message": "모델 서버 응답: {reason}"
+  },
+  "ai.held.encrypted": {
+    "message": "암호화된 메일은 모델에 보내지 않습니다."
+  },
+  "ai.held.junk": {
+    "message": "정크 메일의 메일은 모델에 보내지 않습니다."
+  },
+  "ai.held.secret": {
+    "message": "로그인 코드와 암호 재설정 메일은 모델에 보내지 않습니다."
+  },
+  "ai.not_allowed": {
+    "message": "암호화되지 않은 http://는 이 컴퓨터의 서버에만 허용됩니다."
+  },
+  "ai.review.more": {
+    "message": "{count, plural, other {#자가 더 있으며, 보낸 후 설정 › AI에서 볼 수 있습니다}}"
+  },
+  "ai.review.send": {
+    "message": "보내기"
+  },
+  "ai.review.server": {
+    "message": "서버: {server}"
+  },
+  "ai.review.stop": {
+    "message": "다시 묻지 않음"
+  },
+  "ai.review.title": {
+    "message": "{model}에 보내시겠습니까?"
+  },
+  "ai.summary": {
+    "message": "요약"
+  },
+  "app.no_tabs": {
+    "message": "모듈이 켜진 계정이 없습니다. 톱니바퀴 메뉴의 계정에서 켜세요."
+  },
+  "app.password.placeholder": {
+    "message": "암호"
+  },
+  "app.quit": {
+    "message": "종료"
+  },
+  "app.samples.banner": {
+    "message": "샘플 계정입니다. 레일 상단의 계정 목록에서 내 계정을 추가하세요."
+  },
+  "app.samples.failed": {
+    "message": "샘플 계정: {reason}"
+  },
+  "app.search.calendar": {
+    "message": "일정 검색"
+  },
+  "app.search.contacts": {
+    "message": "연락처 검색"
+  },
+  "app.search.mail": {
+    "message": "메일 검색"
+  },
+  "app.search.notes": {
+    "message": "메모 검색"
+  },
+  "app.search.tasks": {
+    "message": "작업 검색"
+  },
+  "app.signins_reset": {
+    "message": "이 컴퓨터에서 저장된 로그인 정보를 열 수 없습니다. 계정에 다시 로그인하세요. 다음에 이런 일이 없도록 설정 › 프로필에서 마스터 암호를 설정하세요."
+  },
+  "app.task.add.placeholder": {
+    "message": "작업 추가"
+  },
+  "app.unoffered.notes": {
+    "message": "{account}에는 Sirona Mail이 접근할 수 있는 메모가 없어 메모 모듈을 껐습니다."
+  },
+  "app.unoffered.tasks": {
+    "message": "{account}에는 Sirona Mail이 접근할 수 있는 작업이 없어 작업 모듈을 껐습니다."
+  },
+  "app.update.available": {
+    "message": "{name} {version}이(가) 출시되었습니다."
+  },
+  "app.update.bad_checksum": {
+    "message": "다운로드한 파일이 체크섬과 일치하지 않아 설치하지 않았습니다."
+  },
+  "app.update.failed": {
+    "message": "업데이트를 설치하지 못했습니다: {reason}"
+  },
+  "app.update.install": {
+    "message": "설치"
+  },
+  "app.update.installed": {
+    "message": "새 {name}이(가) 설치되었습니다. 다시 시작하면 사용할 수 있습니다."
+  },
+  "app.update.installing": {
+    "message": "버전 {version} 다운로드 중…"
+  },
+  "app.update.no_checksum": {
+    "message": "이 릴리스에는 이 컴퓨터용 프로그램의 체크섬이 없어 설치하지 않았습니다."
+  },
+  "app.update.no_file": {
+    "message": "이 릴리스에는 이 컴퓨터용 프로그램이 없습니다. 릴리스 페이지에서 다운로드하세요."
+  },
+  "app.update.not_writable": {
+    "message": "{folder}에 쓸 수 없습니다. 시스템에서 앱을 설치한 경우 시스템의 패키지 관리자로 업데이트하세요."
+  },
+  "app.update.restart": {
+    "message": "다시 시작"
+  },
+  "app.update.whats_new": {
+    "message": "새로운 기능 보기"
+  },
+  "app.view.calendar": {
+    "message": "일정"
+  },
+  "app.view.contacts": {
+    "message": "연락처"
+  },
+  "app.view.mail": {
+    "message": "메일"
+  },
+  "app.view.notes": {
+    "message": "메모"
+  },
+  "app.view.tasks": {
+    "message": "작업"
+  },
+  "attachments.message_file": {
+    "message": "메시지"
+  },
+  "attachments.open_as": {
+    "message": "다음으로 열기…"
+  },
+  "attachments.open_external": {
+    "message": "기본 앱으로 열기"
+  },
+  "attachments.open_preview": {
+    "message": "미리 보기"
+  },
+  "attachments.open_tab": {
+    "message": "새 탭에서 열기"
+  },
+  "attachments.preview.close": {
+    "message": "닫기"
+  },
+  "attachments.preview.open": {
+    "message": "다른 앱에서 열기"
+  },
+  "attachments.save": {
+    "message": "저장…"
+  },
+  "attachments.save_all": {
+    "message": "모두 저장…"
+  },
+  "attachments.save_dialog_failed": {
+    "message": "저장 대화 상자를 열지 못했습니다: {reason}"
+  },
+  "attachments.save_failed": {
+    "message": "{file}을(를) 저장하지 못했습니다: {reason}"
+  },
+  "attachments.save_here": {
+    "message": "여기에 저장"
+  },
+  "attachments.source_file": {
+    "message": "메시지 원본"
+  },
+  "attachments.winmail_unreadable": {
+    "message": "이 winmail.dat 파일을 읽을 수 없습니다."
+  },
+  "auto_reply.cancel": {
+    "message": "취소"
+  },
+  "auto_reply.contacts_only": {
+    "message": "내 연락처에 있는 사람에게만 회신"
+  },
+  "auto_reply.exchange.address": {
+    "message": "자동 회신을 사용하려면 계정의 로그인 이름이 전자 메일 주소여야 합니다."
+  },
+  "auto_reply.first_day": {
+    "message": "시작 날짜"
+  },
+  "auto_reply.first_day.none": {
+    "message": "지금부터"
+  },
+  "auto_reply.last_before_first": {
+    "message": "종료 날짜가 시작 날짜보다 앞섭니다."
+  },
+  "auto_reply.last_day": {
+    "message": "종료 날짜"
+  },
+  "auto_reply.last_day.none": {
+    "message": "끌 때까지"
+  },
+  "auto_reply.main_closed": {
+    "message": "주 창이 닫혀 있습니다."
+  },
+  "auto_reply.message": {
+    "message": "메시지"
+  },
+  "auto_reply.no_text": {
+    "message": "보낼 회신을 작성하세요."
+  },
+  "auto_reply.on": {
+    "message": "자동 회신 보내기"
+  },
+  "auto_reply.read_failed": {
+    "message": "설정을 읽지 못했습니다: {reason}"
+  },
+  "auto_reply.reading": {
+    "message": "설정 읽는 중…"
+  },
+  "auto_reply.save": {
+    "message": "저장"
+  },
+  "auto_reply.save_failed": {
+    "message": "저장하지 못함: {reason}"
+  },
+  "auto_reply.saving": {
+    "message": "저장 중…"
+  },
+  "auto_reply.subject": {
+    "message": "제목"
+  },
+  "auto_reply.title": {
+    "message": "자동 회신"
+  },
+  "calendar.agenda.empty": {
+    "message": "일정 없음"
+  },
+  "calendar.agenda.today": {
+    "message": "오늘, {day}"
+  },
+  "calendar.all_day": {
+    "message": "하루 종일"
+  },
+  "calendar.birthday": {
+    "message": "{name}님의 생일"
+  },
+  "calendar.birthday.age": {
+    "message": "{name}님의 생일({age})"
+  },
+  "calendar.birthdays": {
+    "message": "생일"
+  },
+  "calendar.card.accepted": {
+    "message": "수락됨"
+  },
+  "calendar.card.declined": {
+    "message": "거절됨"
+  },
+  "calendar.card.delete": {
+    "message": "삭제"
+  },
+  "calendar.card.edit": {
+    "message": "편집"
+  },
+  "calendar.card.join": {
+    "message": "참가"
+  },
+  "calendar.card.more_people": {
+    "message": "{count, plural, other {외 #명}}"
+  },
+  "calendar.card.no_reply": {
+    "message": "응답 없음"
+  },
+  "calendar.card.organizer": {
+    "message": "이끌이"
+  },
+  "calendar.card.tentative": {
+    "message": "미정"
+  },
+  "calendar.changed_elsewhere": {
+    "message": "그 사이에 다른 곳에서 변경되거나 삭제되었습니다. 일정에는 현재 상태가 표시됩니다."
+  },
+  "calendar.country.australia": {
+    "message": "오스트레일리아"
+  },
+  "calendar.country.austria": {
+    "message": "오스트리아"
+  },
+  "calendar.country.brazil": {
+    "message": "브라질"
+  },
+  "calendar.country.bulgaria": {
+    "message": "불가리아"
+  },
+  "calendar.country.canada": {
+    "message": "캐나다"
+  },
+  "calendar.country.china": {
+    "message": "중국"
+  },
+  "calendar.country.croatia": {
+    "message": "크로아티아"
+  },
+  "calendar.country.czechia": {
+    "message": "체코"
+  },
+  "calendar.country.denmark": {
+    "message": "덴마크"
+  },
+  "calendar.country.finland": {
+    "message": "핀란드"
+  },
+  "calendar.country.france": {
+    "message": "프랑스"
+  },
+  "calendar.country.germany": {
+    "message": "독일"
+  },
+  "calendar.country.greece": {
+    "message": "그리스"
+  },
+  "calendar.country.hungary": {
+    "message": "헝가리"
+  },
+  "calendar.country.india": {
+    "message": "인도"
+  },
+  "calendar.country.ireland": {
+    "message": "아일랜드"
+  },
+  "calendar.country.italy": {
+    "message": "이탈리아"
+  },
+  "calendar.country.japan": {
+    "message": "일본"
+  },
+  "calendar.country.latvia": {
+    "message": "라트비아"
+  },
+  "calendar.country.lithuania": {
+    "message": "리투아니아"
+  },
+  "calendar.country.mexico": {
+    "message": "멕시코"
+  },
+  "calendar.country.netherlands": {
+    "message": "네덜란드"
+  },
+  "calendar.country.new_zealand": {
+    "message": "뉴질랜드"
+  },
+  "calendar.country.norway": {
+    "message": "노르웨이"
+  },
+  "calendar.country.poland": {
+    "message": "폴란드"
+  },
+  "calendar.country.portugal": {
+    "message": "포르투갈"
+  },
+  "calendar.country.romania": {
+    "message": "루마니아"
+  },
+  "calendar.country.russia": {
+    "message": "러시아"
+  },
+  "calendar.country.slovakia": {
+    "message": "슬로바키아"
+  },
+  "calendar.country.slovenia": {
+    "message": "슬로베니아"
+  },
+  "calendar.country.spain": {
+    "message": "스페인"
+  },
+  "calendar.country.sweden": {
+    "message": "스웨덴"
+  },
+  "calendar.country.switzerland": {
+    "message": "스위스"
+  },
+  "calendar.country.turkey": {
+    "message": "튀르키예"
+  },
+  "calendar.country.ukraine": {
+    "message": "우크라이나"
+  },
+  "calendar.country.united_kingdom": {
+    "message": "영국"
+  },
+  "calendar.country.united_states": {
+    "message": "미국"
+  },
+  "calendar.date.agenda": {
+    "message": "%B %-d일 %A"
+  },
+  "calendar.date.month": {
+    "message": "%B"
+  },
+  "calendar.date.short": {
+    "message": "%B %-d일 (%a)"
+  },
+  "calendar.date.short_time": {
+    "message": "%B %-d일 (%a) %H:%M"
+  },
+  "calendar.date.short_year": {
+    "message": "%Y년 %B %-d일 (%a)"
+  },
+  "calendar.date.weekday": {
+    "message": "%a"
+  },
+  "calendar.delete.button": {
+    "message": "삭제"
+  },
+  "calendar.delete.text": {
+    "message": "일정과 그 안의 모든 약속이 서버에서 삭제됩니다."
+  },
+  "calendar.delete.title": {
+    "message": "{name}을(를) 삭제하시겠습니까?"
+  },
+  "calendar.dialog.cancel": {
+    "message": "취소"
+  },
+  "calendar.dialog.checking": {
+    "message": "링크 확인 중…"
+  },
+  "calendar.dialog.colour": {
+    "message": "색"
+  },
+  "calendar.dialog.country": {
+    "message": "국가"
+  },
+  "calendar.dialog.edit": {
+    "message": "일정 편집"
+  },
+  "calendar.dialog.holidays": {
+    "message": "공휴일 추가"
+  },
+  "calendar.dialog.link": {
+    "message": "링크"
+  },
+  "calendar.dialog.link_placeholder": {
+    "message": "https://… 또는 webcal://…"
+  },
+  "calendar.dialog.name": {
+    "message": "이름"
+  },
+  "calendar.dialog.name_or_own": {
+    "message": "이름(비워 두면 일정 이름)"
+  },
+  "calendar.dialog.new": {
+    "message": "새 일정"
+  },
+  "calendar.dialog.no_link": {
+    "message": "일정 링크를 붙여 넣으세요."
+  },
+  "calendar.dialog.no_name": {
+    "message": "이름을 지정하세요."
+  },
+  "calendar.dialog.not_a_calendar": {
+    "message": "링크에서 일정을 가져오지 못했습니다: {reason}"
+  },
+  "calendar.dialog.save": {
+    "message": "저장"
+  },
+  "calendar.dialog.subscribe": {
+    "message": "일정 구독"
+  },
+  "calendar.dialog.subscribe_button": {
+    "message": "구독"
+  },
+  "calendar.holidays.name": {
+    "message": "{country} 공휴일"
+  },
+  "calendar.import.button": {
+    "message": "가져오기"
+  },
+  "calendar.list.add": {
+    "message": "일정 추가"
+  },
+  "calendar.list.delete": {
+    "message": "삭제…"
+  },
+  "calendar.list.edit": {
+    "message": "편집…"
+  },
+  "calendar.list.empty": {
+    "message": "이 계정에는 일정이 없습니다."
+  },
+  "calendar.list.export": {
+    "message": "내보내기…"
+  },
+  "calendar.list.heading": {
+    "message": "내 일정"
+  },
+  "calendar.list.holidays": {
+    "message": "공휴일 추가…"
+  },
+  "calendar.list.import": {
+    "message": "약속 가져오기…"
+  },
+  "calendar.list.new": {
+    "message": "새 일정…"
+  },
+  "calendar.list.subscribe": {
+    "message": "일정 구독…"
+  },
+  "calendar.list.unsubscribe": {
+    "message": "구독 취소…"
+  },
+  "calendar.loading": {
+    "message": "불러오는 중…"
+  },
+  "calendar.mini.weekdays": {
+    "message": "월 화 수 목 금 토 일"
+  },
+  "calendar.month.more": {
+    "message": "{count}개 더"
+  },
+  "calendar.search.none": {
+    "message": "일치하는 약속 없음"
+  },
+  "calendar.span.agenda": {
+    "message": "일정 목록"
+  },
+  "calendar.span.day": {
+    "message": "일"
+  },
+  "calendar.span.month": {
+    "message": "월"
+  },
+  "calendar.span.week": {
+    "message": "주"
+  },
+  "calendar.span.work_week": {
+    "message": "작업 주"
+  },
+  "calendar.span.year": {
+    "message": "연도"
+  },
+  "calendar.subscribe.sample_account": {
+    "message": "샘플 계정은 구독을 저장하지 않습니다. 먼저 내 계정을 추가하세요."
+  },
+  "calendar.subscribed": {
+    "message": "구독한 일정"
+  },
+  "calendar.unsubscribe.button": {
+    "message": "구독 취소"
+  },
+  "calendar.unsubscribe.text": {
+    "message": "이 일정의 약속이 계정의 일정에서 제거됩니다. 원본에는 아무 변화가 없습니다."
+  },
+  "calendar.unsubscribe.title": {
+    "message": "{name} 구독을 취소하시겠습니까?"
+  },
+  "calendar.week_number": {
+    "message": "{week}주"
+  },
+  "calendar.when.all_day": {
+    "message": "{day} · 하루 종일"
+  },
+  "calendar.when.all_days": {
+    "message": "{first} – {last} · 하루 종일"
+  },
+  "calendar.when.range": {
+    "message": "{from} – {to}"
+  },
+  "calendar.when.times": {
+    "message": "{day} · {from} – {to}"
+  },
+  "command.ahead": {
+    "message": "앞으로"
+  },
+  "command.back": {
+    "message": "뒤로"
+  },
+  "command.close_tab": {
+    "message": "탭 닫기"
+  },
+  "command.collapse_ribbon": {
+    "message": "리본 메뉴 축소"
+  },
+  "command.delete_folder": {
+    "message": "폴더 삭제…"
+  },
+  "command.empty_folder": {
+    "message": "폴더 비우기…"
+  },
+  "command.find": {
+    "message": "찾기"
+  },
+  "command.import_mail": {
+    "message": "메일 가져오기…"
+  },
+  "command.mark_all_read": {
+    "message": "모두 읽은 상태로 표시"
+  },
+  "command.new_contact": {
+    "message": "새 연락처"
+  },
+  "command.new_event": {
+    "message": "새 약속"
+  },
+  "command.new_folder": {
+    "message": "새 폴더…"
+  },
+  "command.new_mail": {
+    "message": "새 메일"
+  },
+  "command.new_note": {
+    "message": "새 메모"
+  },
+  "command.new_task": {
+    "message": "새 작업"
+  },
+  "command.next_mail": {
+    "message": "다음 메일"
+  },
+  "command.next_tab": {
+    "message": "다음 탭"
+  },
+  "command.previous_mail": {
+    "message": "이전 메일"
+  },
+  "command.previous_tab": {
+    "message": "이전 탭"
+  },
+  "command.quit": {
+    "message": "종료"
+  },
+  "command.rename_folder": {
+    "message": "폴더 이름 바꾸기…"
+  },
+  "command.select_all": {
+    "message": "모든 메일 선택"
+  },
+  "command.send_receive": {
+    "message": "새 메일 확인"
+  },
+  "command.settings": {
+    "message": "설정…"
+  },
+  "command.side_pane": {
+    "message": "폴더 창"
+  },
+  "command.summarize": {
+    "message": "요약"
+  },
+  "command.translate": {
+    "message": "번역"
+  },
+  "command.zoom_reset": {
+    "message": "실제 크기"
+  },
+  "composer.account_gone": {
+    "message": "{address} 계정이 제거되어 보낼 수 없습니다."
+  },
+  "composer.ai": {
+    "message": "AI"
+  },
+  "composer.ai.ask": {
+    "message": "묻기"
+  },
+  "composer.ai.asking": {
+    "message": "요청 중…"
+  },
+  "composer.ai.discard": {
+    "message": "버리기"
+  },
+  "composer.ai.keep": {
+    "message": "삽입"
+  },
+  "composer.ai.placeholder": {
+    "message": "무엇을 쓸까요? 텍스트를 선택한 경우: 어떻게 바꿀까요"
+  },
+  "composer.ai.tooltip": {
+    "message": "메모로 글을 쓰거나 선택한 텍스트를 다시 씁니다"
+  },
+  "composer.attach": {
+    "message": "파일 첨부"
+  },
+  "composer.attach.chooser_failed": {
+    "message": "파일 선택 창을 열지 못했습니다: {reason}"
+  },
+  "composer.attach.failed": {
+    "message": "“{name}”을(를) 첨부할 수 없습니다: {reason}"
+  },
+  "composer.attach.folder": {
+    "message": "“{name}”은(는) 폴더입니다. 파일만 첨부할 수 있습니다."
+  },
+  "composer.attach.prompt": {
+    "message": "첨부"
+  },
+  "composer.attachment.remove": {
+    "message": "제거"
+  },
+  "composer.bad_address": {
+    "message": "{field}: “{wrong}”은(는) 전자 메일 주소가 아닙니다."
+  },
+  "composer.cannot_save": {
+    "message": "계정 또는 주 창이 없어져 임시 보관 메시지를 저장할 수 없습니다. 텍스트를 복사하거나 버리세요."
+  },
+  "composer.check.no_subject": {
+    "message": "제목이 없습니다."
+  },
+  "composer.check.promised_file": {
+    "message": "“{word}”(이)라고 적혀 있지만 첨부 파일이 없습니다."
+  },
+  "composer.check.send_anyway": {
+    "message": "그래도 보내시겠습니까?"
+  },
+  "composer.check.send_untitled": {
+    "message": "제목 없이 보내시겠습니까?"
+  },
+  "composer.discard": {
+    "message": "버리기"
+  },
+  "composer.discard.text": {
+    "message": "메시지를 보내지 않고 임시 보관 메시지를 삭제합니다."
+  },
+  "composer.discard.title": {
+    "message": "이 메시지를 버리시겠습니까?"
+  },
+  "composer.draft_failed": {
+    "message": "임시 보관 메시지를 저장하지 못했습니다: {reason}"
+  },
+  "composer.field.bcc": {
+    "message": "숨은 참조"
+  },
+  "composer.field.cc": {
+    "message": "참조"
+  },
+  "composer.field.from": {
+    "message": "보낸 사람"
+  },
+  "composer.field.subject": {
+    "message": "제목"
+  },
+  "composer.field.to": {
+    "message": "받는 사람"
+  },
+  "composer.format.bold": {
+    "message": "굵게"
+  },
+  "composer.format.bullets": {
+    "message": "글머리 기호"
+  },
+  "composer.format.clear": {
+    "message": "서식 지우기"
+  },
+  "composer.format.color": {
+    "message": "글꼴 색"
+  },
+  "composer.format.color.none": {
+    "message": "없음"
+  },
+  "composer.format.highlight": {
+    "message": "형광펜"
+  },
+  "composer.format.italic": {
+    "message": "기울임꼴"
+  },
+  "composer.format.link": {
+    "message": "링크"
+  },
+  "composer.format.link.address": {
+    "message": "연결 대상"
+  },
+  "composer.format.link.apply": {
+    "message": "적용"
+  },
+  "composer.format.link.remove": {
+    "message": "링크 제거"
+  },
+  "composer.format.numbers": {
+    "message": "번호 매기기"
+  },
+  "composer.format.picture": {
+    "message": "그림 삽입"
+  },
+  "composer.format.font": {
+    "message": "글꼴"
+  },
+  "composer.format.font.reader": {
+    "message": "기본 글꼴"
+  },
+  "composer.format.size": {
+    "message": "글꼴 크기"
+  },
+  "composer.format.size.reader": {
+    "message": "기본값"
+  },
+  "composer.format.pasted": {
+    "message": "붙여넣은 이미지"
+  },
+  "composer.format.picture.not_image": {
+    "message": "{name}은(는) 그림이 아닙니다. 대신 첨부하세요."
+  },
+  "composer.format.strike": {
+    "message": "취소선"
+  },
+  "composer.format.underline": {
+    "message": "밑줄"
+  },
+  "composer.later": {
+    "message": "나중에 보내기"
+  },
+  "composer.later.pick": {
+    "message": "날짜 및 시간 선택…"
+  },
+  "composer.later.title": {
+    "message": "보낼 시간"
+  },
+  "composer.main_closed": {
+    "message": "주 창이 닫혀 있어 메시지를 보낼 수 없습니다."
+  },
+  "composer.message_not_sent": {
+    "message": "메시지를 보내지 못했습니다: {reason}"
+  },
+  "composer.new": {
+    "message": "새 메시지"
+  },
+  "composer.no_recipient": {
+    "message": "받는 사람을 한 명 이상 추가하세요."
+  },
+  "composer.no_sender": {
+    "message": "메일을 보낼 수 있는 계정이 없습니다. 계정에서 하나의 메일을 켜세요."
+  },
+  "composer.not_sent": {
+    "message": "보내지 못함: {reason}"
+  },
+  "composer.open_failed": {
+    "message": "새 메시지 창을 열지 못했습니다: {reason}"
+  },
+  "composer.receipt": {
+    "message": "읽음 확인"
+  },
+  "composer.receipt.tooltip": {
+    "message": "읽으면 알려 달라고 요청합니다. 많은 상대방 앱은 무시합니다"
+  },
+  "composer.send": {
+    "message": "보내기"
+  },
+  "composer.sending": {
+    "message": "보내는 중…"
+  },
+  "composer.suggestion.group": {
+    "message": "그룹 · {count, plural, other {#명}}"
+  },
+  "composer.templates": {
+    "message": "서식 파일"
+  },
+  "composer.templates.save": {
+    "message": "서식 파일로 저장"
+  },
+  "composer.templates.saved": {
+    "message": "“{name}” 서식 파일로 저장했습니다."
+  },
+  "contacts.all": {
+    "message": "연락처"
+  },
+  "contacts.bad_address": {
+    "message": "“{address}”은(는) 주소가 아닙니다."
+  },
+  "contacts.book.default": {
+    "message": "내 연락처"
+  },
+  "contacts.cancel": {
+    "message": "취소"
+  },
+  "contacts.card.birthday": {
+    "message": "생일"
+  },
+  "contacts.card.email": {
+    "message": "전자 메일"
+  },
+  "contacts.card.people": {
+    "message": "구성원"
+  },
+  "contacts.card.phone": {
+    "message": "전화"
+  },
+  "contacts.delete": {
+    "message": "삭제"
+  },
+  "contacts.delete.button": {
+    "message": "삭제"
+  },
+  "contacts.delete.text": {
+    "message": "연락처가 계정의 주소록에서 삭제됩니다."
+  },
+  "contacts.delete.title": {
+    "message": "{name}을(를) 삭제하시겠습니까?"
+  },
+  "contacts.directory": {
+    "message": "디렉터리"
+  },
+  "contacts.edit": {
+    "message": "편집"
+  },
+  "contacts.edit.title": {
+    "message": "연락처 편집"
+  },
+  "contacts.exchange.too_many": {
+    "message": "Exchange는 연락처당 주소 3개와 전화번호 3개까지만 보관합니다."
+  },
+  "contacts.export.file": {
+    "message": "연락처"
+  },
+  "contacts.field.email": {
+    "message": "전자 메일"
+  },
+  "contacts.field.name": {
+    "message": "이름"
+  },
+  "contacts.field.one_per_line": {
+    "message": "한 줄에 하나씩"
+  },
+  "contacts.field.organization": {
+    "message": "회사"
+  },
+  "contacts.field.phone": {
+    "message": "전화"
+  },
+  "contacts.field.photo": {
+    "message": "사진"
+  },
+  "contacts.group.edit.title": {
+    "message": "그룹 편집"
+  },
+  "contacts.group.empty": {
+    "message": "그룹에 한 명 이상 추가하세요."
+  },
+  "contacts.group.members": {
+    "message": "구성원"
+  },
+  "contacts.group.members_hint": {
+    "message": "한 줄에 한 명: 이름 <주소>"
+  },
+  "contacts.group.new.title": {
+    "message": "새 그룹"
+  },
+  "contacts.group.no_card": {
+    "message": "Apple은 연락처 카드가 있는 사람만 그룹에 보관합니다. 먼저 다음 주소의 카드를 추가하세요: {addresses}"
+  },
+  "contacts.group.people": {
+    "message": "{count, plural, other {#명}}"
+  },
+  "contacts.group.unsupported": {
+    "message": "이 계정에서는 그룹을 만들거나 변경할 수 없습니다."
+  },
+  "contacts.import.button": {
+    "message": "가져오기"
+  },
+  "contacts.loading": {
+    "message": "불러오는 중…"
+  },
+  "contacts.missing_name": {
+    "message": "이름 또는 주소를 입력하세요."
+  },
+  "contacts.new.title": {
+    "message": "새 연락처"
+  },
+  "contacts.none": {
+    "message": "연락처 없음"
+  },
+  "contacts.none_match": {
+    "message": "일치하는 연락처 없음"
+  },
+  "contacts.photo.choose": {
+    "message": "사진 선택…"
+  },
+  "contacts.photo.not_picture": {
+    "message": "이 파일은 이 앱에서 읽을 수 있는 그림이 아닙니다."
+  },
+  "contacts.photo.remove": {
+    "message": "제거"
+  },
+  "contacts.save": {
+    "message": "저장"
+  },
+  "contacts.select": {
+    "message": "연락처를 선택하세요"
+  },
+  "contacts.window_closed": {
+    "message": "주 창이 닫혀 있습니다."
+  },
+  "contacts.write_to_all": {
+    "message": "모두에게 메일 쓰기"
+  },
+  "dates.full": {
+    "message": "%Y년 %B %-d일 %A"
+  },
+  "dates.month_year": {
+    "message": "%Y년 %B"
+  },
+  "dates.range": {
+    "message": "{first} – {last}"
+  },
+  "dates.range.date": {
+    "message": "%Y년 %B %-d일"
+  },
+  "dates.range.day_year": {
+    "message": "%-d일"
+  },
+  "dates.range.month_day": {
+    "message": "%B %-d일"
+  },
+  "dates.range.month_day_year": {
+    "message": "%B %-d일"
+  },
+  "dates.weekday_time": {
+    "message": "(%a) %H:%M"
+  },
+  "event.add_meeting_link": {
+    "message": "모임 링크 추가"
+  },
+  "event.availability.asking": {
+    "message": "확인 중…"
+  },
+  "event.availability.day_after": {
+    "message": "다음 날"
+  },
+  "event.availability.day_before": {
+    "message": "전날"
+  },
+  "event.availability.free_at": {
+    "message": "모두 가능한 시간"
+  },
+  "event.availability.no_free_time": {
+    "message": "7:00에서 21:00 사이에 모두 가능한 시간이 없습니다."
+  },
+  "event.availability.unknown": {
+    "message": "알 수 없음"
+  },
+  "event.calendars_loading": {
+    "message": "일정을 아직 불러오는 중입니다."
+  },
+  "event.cancel": {
+    "message": "취소"
+  },
+  "event.check_availability": {
+    "message": "약속 있음/없음 확인"
+  },
+  "event.delete.button": {
+    "message": "삭제"
+  },
+  "event.delete.text": {
+    "message": "서버의 일정에서 삭제됩니다."
+  },
+  "event.delete.title": {
+    "message": "{title}을(를) 삭제하시겠습니까?"
+  },
+  "event.delete.title_untitled": {
+    "message": "이 약속을 삭제하시겠습니까?"
+  },
+  "event.dialog.edit": {
+    "message": "약속 편집"
+  },
+  "event.dialog.edit_all": {
+    "message": "모든 약속 편집"
+  },
+  "event.dialog.edit_one": {
+    "message": "이 약속 편집"
+  },
+  "event.dialog.new": {
+    "message": "새 약속"
+  },
+  "event.end_before_start": {
+    "message": "종료가 시작보다 앞섭니다."
+  },
+  "event.field.all_day": {
+    "message": "하루 종일"
+  },
+  "event.field.calendar": {
+    "message": "일정"
+  },
+  "event.field.end": {
+    "message": "종료"
+  },
+  "event.field.every": {
+    "message": "간격"
+  },
+  "event.field.invite": {
+    "message": "초대"
+  },
+  "event.field.notes": {
+    "message": "메모"
+  },
+  "event.field.place": {
+    "message": "장소"
+  },
+  "event.field.private": {
+    "message": "비공개"
+  },
+  "event.field.reminder": {
+    "message": "미리 알림"
+  },
+  "event.field.repeat": {
+    "message": "되풀이"
+  },
+  "event.field.show_as": {
+    "message": "표시 형식"
+  },
+  "event.field.start": {
+    "message": "시작"
+  },
+  "event.field.title": {
+    "message": "제목"
+  },
+  "event.field.until": {
+    "message": "종료 날짜"
+  },
+  "event.field.zone": {
+    "message": "표준 시간대"
+  },
+  "event.invite.bad_addresses": {
+    "message": "초대할 주소 중 일부가 올바르지 않습니다."
+  },
+  "event.invite.none_yet": {
+    "message": "먼저 초대할 사람을 입력하세요."
+  },
+  "event.invite.placeholder": {
+    "message": "초대할 주소(선택)"
+  },
+  "event.main_window_closed": {
+    "message": "주 창이 닫혀 있습니다."
+  },
+  "event.no_days": {
+    "message": "요일을 선택하세요."
+  },
+  "event.no_title": {
+    "message": "(제목 없음)"
+  },
+  "event.no_writable_calendar": {
+    "message": "이 계정에는 약속을 추가할 수 있는 일정이 없습니다."
+  },
+  "event.reminder.at_start": {
+    "message": "시작 시"
+  },
+  "event.reminder.days": {
+    "message": "{count, plural, other {#일 전}}"
+  },
+  "event.reminder.hours": {
+    "message": "{count, plural, other {#시간 전}}"
+  },
+  "event.reminder.minutes": {
+    "message": "{count, plural, other {#분 전}}"
+  },
+  "event.reminder.none": {
+    "message": "없음"
+  },
+  "event.reminder.weeks": {
+    "message": "{count, plural, other {#주 전}}"
+  },
+  "event.repeat.as_it_is": {
+    "message": "현재 설정 유지"
+  },
+  "event.repeat.bad_every": {
+    "message": "1에서 99 사이의 간격으로 되풀이하세요."
+  },
+  "event.repeat.daily": {
+    "message": "매일"
+  },
+  "event.repeat.every_n": {
+    "message": "{count}{unit}마다"
+  },
+  "event.repeat.monthly": {
+    "message": "매월"
+  },
+  "event.repeat.never": {
+    "message": "안 함"
+  },
+  "event.repeat.no_end": {
+    "message": "종료 날짜 없음"
+  },
+  "event.repeat.repeats": {
+    "message": "되풀이"
+  },
+  "event.repeat.unit.days": {
+    "message": "일"
+  },
+  "event.repeat.unit.months": {
+    "message": "개월"
+  },
+  "event.repeat.unit.weeks": {
+    "message": "주"
+  },
+  "event.repeat.unit.years": {
+    "message": "년"
+  },
+  "event.repeat.until": {
+    "message": "{day}까지"
+  },
+  "event.repeat.until_before_start": {
+    "message": "약속이 시작되기 전에 되풀이가 끝납니다."
+  },
+  "event.repeat.weekdays": {
+    "message": "평일마다"
+  },
+  "event.repeat.weekly": {
+    "message": "매주"
+  },
+  "event.repeat.yearly": {
+    "message": "매년"
+  },
+  "event.save": {
+    "message": "저장"
+  },
+  "event.series.all": {
+    "message": "모든 약속"
+  },
+  "event.series.cancel": {
+    "message": "취소"
+  },
+  "event.series.delete.text": {
+    "message": "이 약속만 삭제하시겠습니까, 아니면 되풀이되는 모든 약속을 삭제하시겠습니까?"
+  },
+  "event.series.delete.title": {
+    "message": "되풀이 약속 삭제"
+  },
+  "event.series.edit.text": {
+    "message": "이 약속만 변경하시겠습니까, 아니면 되풀이되는 모든 약속을 변경하시겠습니까?"
+  },
+  "event.series.edit.title": {
+    "message": "되풀이 약속 편집"
+  },
+  "event.series.move.text": {
+    "message": "이 약속만 이동하시겠습니까, 아니면 되풀이되는 모든 약속을 이동하시겠습니까?"
+  },
+  "event.series.move.title": {
+    "message": "되풀이 약속 이동"
+  },
+  "event.series.this": {
+    "message": "이 약속"
+  },
+  "event.show_as.away": {
+    "message": "부재 중"
+  },
+  "event.show_as.busy": {
+    "message": "바쁨"
+  },
+  "event.show_as.free": {
+    "message": "약속 없음"
+  },
+  "event.show_as.tentative": {
+    "message": "미정"
+  },
+  "folder.cancel": {
+    "message": "취소"
+  },
+  "folder.connecting": {
+    "message": "연결 중…"
+  },
+  "folder.delete.button": {
+    "message": "삭제"
+  },
+  "folder.delete.label.text": {
+    "message": "메일은 전체보관함에 남습니다."
+  },
+  "folder.delete.label.title": {
+    "message": "{label} 라벨을 삭제하시겠습니까?"
+  },
+  "folder.delete.text": {
+    "message": "폴더와 하위 폴더, 그 안의 모든 메일이 서버에서 삭제됩니다."
+  },
+  "folder.delete.title": {
+    "message": "{folder}을(를) 영구 삭제하시겠습니까?"
+  },
+  "folder.delete.to_trash.text": {
+    "message": "폴더와 그 안의 메일이 {trash}(으)로 이동하며, 그곳에서 복원할 수 있습니다."
+  },
+  "folder.delete.to_trash.title": {
+    "message": "{folder}을(를) {trash}(으)로 이동하시겠습니까?"
+  },
+  "folder.empty.button": {
+    "message": "비우기"
+  },
+  "folder.empty.text": {
+    "message": "안의 모든 메일이 영구 삭제됩니다."
+  },
+  "folder.empty.title": {
+    "message": "{folder}을(를) 비우시겠습니까?"
+  },
+  "folder.failed.create": {
+    "message": "폴더를 만들지 못했습니다: {reason}"
+  },
+  "folder.failed.delete": {
+    "message": "폴더를 삭제하지 못했습니다: {reason}"
+  },
+  "folder.failed.empty": {
+    "message": "폴더를 비우지 못했습니다: {reason}"
+  },
+  "folder.failed.move": {
+    "message": "폴더를 이동하지 못했습니다: {reason}"
+  },
+  "folder.failed.rename": {
+    "message": "폴더 이름을 바꾸지 못했습니다: {reason}"
+  },
+  "folder.heading": {
+    "message": "폴더"
+  },
+  "folder.import.button": {
+    "message": "가져오기"
+  },
+  "folder.import.done": {
+    "message": "{count, plural, other {메시지 #개를 가져왔습니다.}}"
+  },
+  "folder.import.failed": {
+    "message": "메일을 가져오지 못했습니다: {reason}"
+  },
+  "folder.loading": {
+    "message": "불러오는 중…"
+  },
+  "folder.menu.delete": {
+    "message": "폴더 삭제"
+  },
+  "folder.menu.empty": {
+    "message": "폴더 비우기"
+  },
+  "folder.menu.import": {
+    "message": "메일 가져오기…"
+  },
+  "folder.menu.new": {
+    "message": "새 폴더…"
+  },
+  "folder.menu.rename": {
+    "message": "이름 변경…"
+  },
+  "folder.name.missing": {
+    "message": "이름을 지정하세요."
+  },
+  "folder.name.placeholder": {
+    "message": "이름"
+  },
+  "folder.new.tip": {
+    "message": "새 폴더"
+  },
+  "folder.new.title": {
+    "message": "새 폴더"
+  },
+  "folder.rename.title": {
+    "message": "폴더 이름 바꾸기"
+  },
+  "folder.retry": {
+    "message": "다시 시도"
+  },
+  "folder.role.all": {
+    "message": "전체보관함"
+  },
+  "folder.role.archive": {
+    "message": "보관"
+  },
+  "folder.role.drafts": {
+    "message": "임시 보관함"
+  },
+  "folder.role.flagged": {
+    "message": "플래그 지정됨"
+  },
+  "folder.role.important": {
+    "message": "중요"
+  },
+  "folder.role.inbox": {
+    "message": "받은 편지함"
+  },
+  "folder.role.junk": {
+    "message": "정크 메일"
+  },
+  "folder.role.sent": {
+    "message": "보낸 편지함"
+  },
+  "folder.role.trash": {
+    "message": "지운 편지함"
+  },
+  "folder.save": {
+    "message": "저장"
+  },
+  "folder.sign_in.browser": {
+    "message": "Sirona Mail이 브라우저에서 {provider}을(를) 엽니다. 로그인한 후 메일, 일정, 연락처 액세스를 허용하세요."
+  },
+  "folder.sign_in.button": {
+    "message": "로그인"
+  },
+  "folder.sign_in.open_again": {
+    "message": "{provider} 다시 열기"
+  },
+  "folder.sign_in.password": {
+    "message": "계정의 암호를 입력하세요. iCloud 같은 일부 공급자는 계정 보안 설정에서 만든 앱 암호가 필요합니다."
+  },
+  "folder.sign_in.title": {
+    "message": "{address}에 로그인"
+  },
+  "folder.sign_in.waiting": {
+    "message": "브라우저의 {provider} 페이지에서 로그인을 완료하세요."
+  },
+  "folder.sign_in.with": {
+    "message": "{provider}(으)로 로그인"
+  },
+  "invitation.accept": {
+    "message": "수락"
+  },
+  "invitation.answer_failed": {
+    "message": "모임 요청에 응답하지 못했습니다: {reason}"
+  },
+  "invitation.answering": {
+    "message": "응답하는 중…"
+  },
+  "invitation.cancelled": {
+    "message": "이 모임은 취소되었습니다."
+  },
+  "invitation.decline": {
+    "message": "거절"
+  },
+  "invitation.mail.cancel.subject": {
+    "message": "취소됨: {title}"
+  },
+  "invitation.mail.cancel.text": {
+    "message": "{who}님이 {title}({when})을(를) 취소했습니다."
+  },
+  "invitation.mail.subject": {
+    "message": "모임 요청: {title}"
+  },
+  "invitation.mail.text": {
+    "message": "{who}님의 초대: {title}, {when}."
+  },
+  "invitation.mail.update.subject": {
+    "message": "업데이트: {title}"
+  },
+  "invitation.mail.update.text": {
+    "message": "{who}님이 {title}을(를) 변경했습니다. 새 일시는 {when}입니다."
+  },
+  "invitation.organizer": {
+    "message": "이끌이: {who}"
+  },
+  "invitation.remove": {
+    "message": "일정에서 제거"
+  },
+  "invitation.removed": {
+    "message": "일정에서 제거했습니다."
+  },
+  "invitation.reply.subject": {
+    "message": "{answer, select, accepted {수락} tentative {미정} other {거절}}: {title}"
+  },
+  "invitation.reply.text": {
+    "message": "{answer, select, accepted {{who}님이 모임 요청을 수락했습니다.} tentative {{who}님이 모임 요청을 미정으로 응답했습니다.} other {{who}님이 모임 요청을 거절했습니다.}}"
+  },
+  "invitation.sent": {
+    "message": "초대를 보냈습니다."
+  },
+  "invitation.tentative": {
+    "message": "미정"
+  },
+  "invitation.they_answered": {
+    "message": "{answer, select, accepted {{who}님이 수락했습니다.} tentative {{who}님이 미정으로 응답했습니다.} declined {{who}님이 거절했습니다.} other {{who}님이 응답했습니다.}}"
+  },
+  "invitation.you_answered": {
+    "message": "{answer, select, accepted {수락했습니다.} tentative {미정으로 응답했습니다.} declined {거절했습니다.} other {응답했습니다.}}"
+  },
+  "keys.accounts": {
+    "message": "해당 위치의 계정으로 전환"
+  },
+  "keys.archive": {
+    "message": "선택한 메일 보관"
+  },
+  "keys.close_tab": {
+    "message": "메일 탭 닫기"
+  },
+  "keys.delete": {
+    "message": "선택한 메일 삭제"
+  },
+  "keys.forward": {
+    "message": "전달"
+  },
+  "keys.move": {
+    "message": "메일 목록에서 이동"
+  },
+  "keys.new_mail": {
+    "message": "새 메일"
+  },
+  "keys.reply": {
+    "message": "회신"
+  },
+  "keys.reply_all": {
+    "message": "전체 회신"
+  },
+  "keys.search": {
+    "message": "찾기"
+  },
+  "keys.select_all": {
+    "message": "목록의 모든 메일 선택"
+  },
+  "keys.select_more": {
+    "message": "메일 추가 선택"
+  },
+  "keys.send": {
+    "message": "보내기(작성 창)"
+  },
+  "keys.settings": {
+    "message": "설정"
+  },
+  "keys.spans": {
+    "message": "일, 작업 주, 주, 월, 연도, 일정 목록"
+  },
+  "keys.step": {
+    "message": "일정 앞뒤로 이동"
+  },
+  "keys.switcher": {
+    "message": "계정 목록 표시. 화살표와 Enter로 선택, Esc로 닫기"
+  },
+  "keys.tabs": {
+    "message": "다음 메일 탭(Shift: 이전)"
+  },
+  "keys.title": {
+    "message": "바로 가기 키"
+  },
+  "keys.today": {
+    "message": "일정에서 오늘로 이동"
+  },
+  "keys.views": {
+    "message": "메일, 일정, 연락처"
+  },
+  "mail.categories.bad_name": {
+    "message": "“{name}”은(는) 여기서 범주로 저장할 수 없습니다."
+  },
+  "mail.categories.unsupported": {
+    "message": "이 계정은 범주를 지원하지 않습니다."
+  },
+  "mail.code.copied": {
+    "message": "{code}을(를) 복사했습니다."
+  },
+  "mail.code.copy": {
+    "message": "코드 복사"
+  },
+  "mail.delete_for_good.button": {
+    "message": "삭제"
+  },
+  "mail.delete_for_good.text": {
+    "message": "복구할 수 없습니다."
+  },
+  "mail.delete_for_good.title": {
+    "message": "{count, plural, =1 {이 메시지를 영구 삭제하시겠습니까?} other {메시지 #개를 영구 삭제하시겠습니까?}}"
+  },
+  "mail.done.archived": {
+    "message": "보관했습니다."
+  },
+  "mail.done.deleted": {
+    "message": "삭제했습니다."
+  },
+  "mail.done.labelled": {
+    "message": "{label} 라벨을 지정했습니다."
+  },
+  "mail.done.moved": {
+    "message": "{folder}(으)로 이동했습니다."
+  },
+  "mail.done.to_junk": {
+    "message": "정크 메일로 이동했습니다."
+  },
+  "mail.done.to_trash": {
+    "message": "휴지통으로 이동했습니다."
+  },
+  "mail.done.unlabelled": {
+    "message": "{label} 라벨을 제거했습니다."
+  },
+  "mail.filter": {
+    "message": "필터"
+  },
+  "mail.filter.all": {
+    "message": "모두"
+  },
+  "mail.filter.attachments": {
+    "message": "첨부 파일 있음"
+  },
+  "mail.filter.flagged": {
+    "message": "플래그 지정됨"
+  },
+  "mail.filter.to_me": {
+    "message": "나에게 온 메일"
+  },
+  "mail.filter.unread": {
+    "message": "읽지 않음"
+  },
+  "mail.folder.unknown": {
+    "message": "해당 폴더"
+  },
+  "mail.group.last_week": {
+    "message": "지난주"
+  },
+  "mail.group.today": {
+    "message": "오늘"
+  },
+  "mail.group.yesterday": {
+    "message": "어제"
+  },
+  "mail.labels_gmail_only": {
+    "message": "라벨은 Gmail에만 있습니다"
+  },
+  "mail.list.conversations": {
+    "message": "대화로 표시"
+  },
+  "mail.list.empty": {
+    "message": "{folder}에 항목이 없습니다"
+  },
+  "mail.list.empty.attachments": {
+    "message": "{folder}에 첨부 파일이 있는 항목이 없습니다"
+  },
+  "mail.list.empty.flagged": {
+    "message": "{folder}에 플래그가 지정된 항목이 없습니다"
+  },
+  "mail.list.empty.to_me": {
+    "message": "{folder}에 나에게 온 항목이 없습니다"
+  },
+  "mail.list.empty.unread": {
+    "message": "{folder}에 읽지 않은 항목이 없습니다"
+  },
+  "mail.list.loading": {
+    "message": "불러오는 중…"
+  },
+  "mail.list.no_results": {
+    "message": "결과 없음"
+  },
+  "mail.list.no_results_in": {
+    "message": "{folder}에 검색 결과가 없습니다"
+  },
+  "mail.list.searching": {
+    "message": "검색 중…"
+  },
+  "mail.menu.archive": {
+    "message": "보관"
+  },
+  "mail.menu.block_sender": {
+    "message": "보낸 사람 차단"
+  },
+  "mail.menu.categories": {
+    "message": "범주"
+  },
+  "mail.menu.create_rule": {
+    "message": "규칙 만들기…"
+  },
+  "mail.menu.delete": {
+    "message": "삭제"
+  },
+  "mail.menu.flag": {
+    "message": "플래그 지정"
+  },
+  "mail.menu.open_tab": {
+    "message": "새 탭에서 열기"
+  },
+  "mail.menu.open_window": {
+    "message": "새 창에서 열기"
+  },
+  "mail.menu.print": {
+    "message": "인쇄…"
+  },
+  "mail.menu.save_eml": {
+    "message": ".eml로 저장…"
+  },
+  "mail.menu.unflag": {
+    "message": "플래그 해제"
+  },
+  "mail.menu.view_source": {
+    "message": "원본 보기"
+  },
+  "mail.missing.all_mail": {
+    "message": "이 계정에는 전체보관함이 없습니다."
+  },
+  "mail.missing.archive": {
+    "message": "이 계정에는 압축 파일 폴더가 없습니다."
+  },
+  "mail.missing.inbox": {
+    "message": "이 계정에는 받은 편지함이 없습니다."
+  },
+  "mail.missing.junk": {
+    "message": "이 계정에는 정크 메일 폴더가 없습니다."
+  },
+  "mail.missing.trash": {
+    "message": "이 계정에는 휴지통 폴더가 없습니다."
+  },
+  "mail.move_failed": {
+    "message": "이동하지 못함: {reason}"
+  },
+  "mail.new.count": {
+    "message": "{count, plural, other {새 메시지 #개}}"
+  },
+  "mail.no_subject": {
+    "message": "(제목 없음)"
+  },
+  "mail.search.in_all_accounts": {
+    "message": "모든 계정의 “{query}”"
+  },
+  "mail.search.in_all_folders": {
+    "message": "모든 폴더의 “{query}”"
+  },
+  "mail.search.in_folder": {
+    "message": "{folder}의 “{query}”"
+  },
+  "mail.search.scope.account": {
+    "message": "모든 폴더"
+  },
+  "mail.search.scope.all": {
+    "message": "모든 계정"
+  },
+  "mail.search.scope.folder": {
+    "message": "현재 폴더"
+  },
+  "mail.sort": {
+    "message": "정렬"
+  },
+  "mail.sort.a_first": {
+    "message": "A가 위"
+  },
+  "mail.sort.date": {
+    "message": "날짜"
+  },
+  "mail.sort.from": {
+    "message": "보낸 사람"
+  },
+  "mail.sort.newest_first": {
+    "message": "최신 항목이 위"
+  },
+  "mail.sort.oldest_first": {
+    "message": "오래된 항목이 위"
+  },
+  "mail.sort.subject": {
+    "message": "제목"
+  },
+  "mail.sort.z_first": {
+    "message": "Z가 위"
+  },
+  "mail.tab.drop_here": {
+    "message": "여기에 놓아 새 탭에서 열기"
+  },
+  "mail.tab.messages": {
+    "message": "{count, plural, other {메시지 #개}}"
+  },
+  "mail.tab.no_message": {
+    "message": "메시지 없음"
+  },
+  "mail.undo": {
+    "message": "실행 취소"
+  },
+  "menu.edit": {
+    "message": "편집"
+  },
+  "menu.file": {
+    "message": "파일"
+  },
+  "menu.folder": {
+    "message": "폴더"
+  },
+  "menu.go": {
+    "message": "이동"
+  },
+  "menu.help": {
+    "message": "도움말"
+  },
+  "menu.hide_app": {
+    "message": "Sirona Mail 가리기"
+  },
+  "menu.hide_others": {
+    "message": "기타 가리기"
+  },
+  "menu.message": {
+    "message": "메시지"
+  },
+  "menu.minimize": {
+    "message": "최소화"
+  },
+  "menu.services": {
+    "message": "서비스"
+  },
+  "menu.show_all": {
+    "message": "모두 보기"
+  },
+  "menu.tools": {
+    "message": "도구"
+  },
+  "menu.view": {
+    "message": "보기"
+  },
+  "menu.zoom": {
+    "message": "확대/축소"
+  },
+  "notes.change_failed": {
+    "message": "메모를 저장하지 못했습니다: {reason}"
+  },
+  "notes.delete": {
+    "message": "메모 삭제"
+  },
+  "notes.empty": {
+    "message": "아직 메모가 없습니다."
+  },
+  "notes.loading": {
+    "message": "메모 불러오는 중…"
+  },
+  "notes.no_results": {
+    "message": "일치하는 메모가 없습니다."
+  },
+  "notes.none_open": {
+    "message": "메모를 선택하거나 새로 작성하세요."
+  },
+  "notify.calendar.not_changed": {
+    "message": "일정을 변경하지 못했습니다: {reason}"
+  },
+  "notify.calendar_file.failed": {
+    "message": "일정 파일을 처리하지 못했습니다: {reason}"
+  },
+  "notify.contact.not_changed": {
+    "message": "연락처를 변경하지 못했습니다: {reason}"
+  },
+  "notify.contacts_file.failed": {
+    "message": "연락처 파일을 처리하지 못했습니다: {reason}"
+  },
+  "notify.labels.not_changed": {
+    "message": "라벨을 변경하지 못함: {reason}"
+  },
+  "notify.reminder.no_title": {
+    "message": "(제목 없음)"
+  },
+  "notify.reminder.snooze": {
+    "message": "{minutes}분 후 다시 알림"
+  },
+  "notify.rule.not_saved": {
+    "message": "규칙을 저장하지 못했습니다: {reason}"
+  },
+  "outbox.account_gone": {
+    "message": "{account} 계정이 없어 보낼 수 없습니다. 다시 열었습니다."
+  },
+  "outbox.failed": {
+    "message": "“{subject}”을(를) 보내지 못했습니다: {reason}. 다시 열었습니다."
+  },
+  "outbox.later": {
+    "message": "이 앱이 실행 중이면 {when}에 보냅니다. 중지하려면 임시 보관 메시지를 여세요."
+  },
+  "outbox.save_failed": {
+    "message": "보낼 편지함을 저장하지 못했습니다: {reason}"
+  },
+  "outbox.sending": {
+    "message": "보내는 중…"
+  },
+  "outbox.undo": {
+    "message": "실행 취소"
+  },
+  "outbox.unscheduled": {
+    "message": "나중에 보내지 않습니다."
+  },
+  "print.cc": {
+    "message": "참조"
+  },
+  "print.date": {
+    "message": "%Y년 %B %-d일 %A %H:%M"
+  },
+  "print.date_label": {
+    "message": "날짜"
+  },
+  "print.from": {
+    "message": "보낸 사람"
+  },
+  "print.open_first": {
+    "message": "메시지를 연 다음 인쇄하세요."
+  },
+  "print.to": {
+    "message": "받는 사람"
+  },
+  "print.write_failed": {
+    "message": "인쇄할 페이지를 쓰지 못했습니다: {reason}"
+  },
+  "profile.backup.done": {
+    "message": "프로필을 {path}에 백업했습니다"
+  },
+  "profile.backup.failed": {
+    "message": "백업하지 못했습니다: {reason}"
+  },
+  "profile.backup.here": {
+    "message": "여기에 백업"
+  },
+  "profile.backup.picker_failed": {
+    "message": "폴더 선택 창을 열지 못했습니다: {reason}"
+  },
+  "profile.cancel": {
+    "message": "취소"
+  },
+  "profile.change.button": {
+    "message": "암호 변경"
+  },
+  "profile.change.done": {
+    "message": "마스터 암호를 변경했습니다."
+  },
+  "profile.change.title": {
+    "message": "마스터 암호 변경"
+  },
+  "profile.field.current": {
+    "message": "현재 암호"
+  },
+  "profile.field.master": {
+    "message": "마스터 암호"
+  },
+  "profile.field.new": {
+    "message": "새 암호"
+  },
+  "profile.field.repeat": {
+    "message": "다시 입력"
+  },
+  "profile.forget.button": {
+    "message": "로그인 정보 지우기"
+  },
+  "profile.forget.text": {
+    "message": "계정, 메일, 설정은 유지됩니다. 각 계정에 다시 로그인합니다."
+  },
+  "profile.forget.title": {
+    "message": "저장된 로그인 정보를 지우시겠습니까?"
+  },
+  "profile.forgot": {
+    "message": "암호를 잊었습니다"
+  },
+  "profile.problem.differ": {
+    "message": "두 암호가 서로 다릅니다."
+  },
+  "profile.problem.not_saved": {
+    "message": "프로필을 저장하지 못했습니다."
+  },
+  "profile.problem.too_short": {
+    "message": "8자 이상이어야 합니다."
+  },
+  "profile.problem.wrong": {
+    "message": "마스터 암호가 아닙니다."
+  },
+  "profile.remove.about": {
+    "message": "저장된 로그인 정보는 이 컴퓨터에서만 작동하게 됩니다."
+  },
+  "profile.remove.button": {
+    "message": "암호 제거"
+  },
+  "profile.remove.done": {
+    "message": "마스터 암호를 제거했습니다."
+  },
+  "profile.remove.title": {
+    "message": "마스터 암호 제거"
+  },
+  "profile.set.about": {
+    "message": "저장된 로그인 정보를 잠급니다. 이 프로필을 새 시스템에 복원한 후 한 번만 입력하면 이어서 사용할 수 있습니다. 잊으면 복구할 수 없습니다."
+  },
+  "profile.set.button": {
+    "message": "암호 설정"
+  },
+  "profile.set.done": {
+    "message": "마스터 암호를 설정했습니다."
+  },
+  "profile.set.title": {
+    "message": "마스터 암호 설정"
+  },
+  "profile.unlock.about": {
+    "message": "저장된 로그인 정보를 사용하려면 이 프로필의 마스터 암호를 입력하세요."
+  },
+  "profile.unlock.button": {
+    "message": "잠금 해제"
+  },
+  "profile.unlock.done": {
+    "message": "저장된 로그인 정보의 잠금을 해제했습니다."
+  },
+  "profile.unlock.title": {
+    "message": "프로필 잠금 해제"
+  },
+  "profile.working": {
+    "message": "처리 중…"
+  },
+  "rail.accounts": {
+    "message": "계정"
+  },
+  "rail.add_account": {
+    "message": "계정 추가"
+  },
+  "rail.menu.about": {
+    "message": "Sirona Mail 정보"
+  },
+  "rail.menu.accounts": {
+    "message": "계정…"
+  },
+  "rail.menu.add_account": {
+    "message": "계정 추가…"
+  },
+  "rail.menu.rules": {
+    "message": "규칙…"
+  },
+  "rail.menu.settings": {
+    "message": "설정…"
+  },
+  "rail.menu.shortcuts": {
+    "message": "바로 가기 키"
+  },
+  "rail.narrow": {
+    "message": "아이콘만"
+  },
+  "rail.settings": {
+    "message": "설정"
+  },
+  "rail.switcher_keys": {
+    "message": "{key}1…9 전환 · {key}0 열기"
+  },
+  "rail.wide": {
+    "message": "아이콘 옆에 이름 표시"
+  },
+  "reading.add_contact": {
+    "message": "연락처에 추가"
+  },
+  "reading.conversation": {
+    "message": "이 대화의 다른 메시지"
+  },
+  "reading.copy": {
+    "message": "복사"
+  },
+  "reading.date": {
+    "message": "%Y-%m-%d (%a) %H:%M"
+  },
+  "reading.edit_draft": {
+    "message": "임시 보관 메시지 편집"
+  },
+  "reading.forward": {
+    "message": "전달"
+  },
+  "reading.link.open": {
+    "message": "그래도 열기"
+  },
+  "reading.link.text": {
+    "message": "본문에는 {named}(이)라고 되어 있지만 {url}(으)로 연결됩니다. 연결 대상을 숨기는 메일은 사기인 경우가 많습니다."
+  },
+  "reading.link.title": {
+    "message": "이 링크는 {url}을(를) 엽니다"
+  },
+  "reading.loading": {
+    "message": "불러오는 중…"
+  },
+  "reading.none": {
+    "message": "읽을 항목을 선택하세요"
+  },
+  "reading.pictures.always": {
+    "message": "이 보낸 사람은 항상 표시"
+  },
+  "reading.pictures.hidden": {
+    "message": "개인 정보 보호를 위해 인터넷의 그림을 숨겼습니다."
+  },
+  "reading.pictures.show": {
+    "message": "그림 표시"
+  },
+  "reading.reply": {
+    "message": "회신"
+  },
+  "reading.reply_all": {
+    "message": "전체 회신"
+  },
+  "reading.selected": {
+    "message": "{count, plural, other {메시지 #개 선택됨}}"
+  },
+  "reading.to": {
+    "message": "받는 사람: {address}"
+  },
+  "receipts.asked": {
+    "message": "보낸 사람이 읽음 확인을 요청했습니다."
+  },
+  "receipts.ignore": {
+    "message": "무시"
+  },
+  "receipts.send": {
+    "message": "읽음 확인 보내기"
+  },
+  "respond.quote.date": {
+    "message": "%Y-%m-%d (%a) %H:%M"
+  },
+  "respond.quote.header": {
+    "message": "{date}에 {from}님이 작성:"
+  },
+  "ribbon.accounts": {
+    "message": "계정"
+  },
+  "ribbon.actions": {
+    "message": "동작"
+  },
+  "ribbon.ai": {
+    "message": "AI"
+  },
+  "ribbon.arrange": {
+    "message": "정렬"
+  },
+  "ribbon.clean_up": {
+    "message": "정리"
+  },
+  "ribbon.delete": {
+    "message": "삭제"
+  },
+  "ribbon.go_to": {
+    "message": "이동"
+  },
+  "ribbon.home": {
+    "message": "홈"
+  },
+  "ribbon.import": {
+    "message": "가져오기"
+  },
+  "ribbon.mail": {
+    "message": "메일"
+  },
+  "ribbon.move": {
+    "message": "이동"
+  },
+  "ribbon.new": {
+    "message": "신규"
+  },
+  "ribbon.options": {
+    "message": "옵션"
+  },
+  "ribbon.reading": {
+    "message": "읽기"
+  },
+  "ribbon.respond": {
+    "message": "응답"
+  },
+  "ribbon.send_receive": {
+    "message": "보내기/받기"
+  },
+  "ribbon.share": {
+    "message": "공유"
+  },
+  "ribbon.show": {
+    "message": "표시"
+  },
+  "ribbon.tags": {
+    "message": "태그"
+  },
+  "ribbon.zoom": {
+    "message": "확대/축소"
+  },
+  "rules.account_read_failed": {
+    "message": "계정의 규칙을 읽지 못했습니다: {reason}"
+  },
+  "rules.attachment": {
+    "message": "첨부 파일 있음"
+  },
+  "rules.bad_forward": {
+    "message": "전달 대상에는 전자 메일 주소가 필요합니다."
+  },
+  "rules.cancel": {
+    "message": "취소"
+  },
+  "rules.close": {
+    "message": "닫기"
+  },
+  "rules.delete": {
+    "message": "삭제"
+  },
+  "rules.delete.title": {
+    "message": "이 규칙을 삭제하시겠습니까?"
+  },
+  "rules.dont_move": {
+    "message": "이동 안 함"
+  },
+  "rules.edit": {
+    "message": "규칙 편집"
+  },
+  "rules.empty": {
+    "message": "아직 규칙이 없습니다."
+  },
+  "rules.field.forward": {
+    "message": "전달 대상"
+  },
+  "rules.field.from": {
+    "message": "보낸 사람에 포함"
+  },
+  "rules.field.move_to": {
+    "message": "이동 위치"
+  },
+  "rules.field.name": {
+    "message": "이름"
+  },
+  "rules.field.subject": {
+    "message": "제목에 포함"
+  },
+  "rules.field.to": {
+    "message": "받는 사람에 포함"
+  },
+  "rules.flag": {
+    "message": "플래그 지정"
+  },
+  "rules.forward.local": {
+    "message": "전달하려면 서버에 보관되는 규칙이 필요합니다. 이 계정의 규칙은 앱에서 실행됩니다."
+  },
+  "rules.heading.then": {
+    "message": "수행할 작업"
+  },
+  "rules.heading.when": {
+    "message": "새 메시지가 도착하면"
+  },
+  "rules.local": {
+    "message": "이 서버는 규칙을 보관하지 않으므로, Sirona Mail이 열려 있는 동안 받은 편지함의 새 메일에 실행합니다."
+  },
+  "rules.locked": {
+    "message": "여기에 표시된 것보다 더 많은 작업을 합니다. 웹에서 변경하세요."
+  },
+  "rules.main_closed": {
+    "message": "주 창이 닫혀 있습니다."
+  },
+  "rules.mark_read": {
+    "message": "읽은 상태로 표시"
+  },
+  "rules.need_then": {
+    "message": "수행할 작업을 지정하세요: 이동, 읽음 표시 또는 삭제."
+  },
+  "rules.need_when": {
+    "message": "대상 메일을 지정하세요: 보낸 사람, 받는 사람 또는 제목을 입력하세요."
+  },
+  "rules.new": {
+    "message": "새 규칙"
+  },
+  "rules.off": {
+    "message": "꺼짐"
+  },
+  "rules.raise": {
+    "message": "위로 이동: 위의 규칙보다 먼저 확인됩니다"
+  },
+  "rules.read_failed": {
+    "message": "규칙을 읽지 못했습니다: {reason}"
+  },
+  "rules.reading": {
+    "message": "규칙 읽는 중…"
+  },
+  "rules.run": {
+    "message": "지금 받은 편지함에서 실행"
+  },
+  "rules.sample": {
+    "message": "샘플 계정은 규칙을 저장하지 않습니다. 먼저 내 계정을 추가하세요."
+  },
+  "rules.save": {
+    "message": "저장"
+  },
+  "rules.still_reading": {
+    "message": "아직 이 계정의 규칙을 읽는 중입니다. 잠시 후 다시 시도하세요."
+  },
+  "rules.summary.attachment": {
+    "message": "첨부 파일 있음"
+  },
+  "rules.summary.delete": {
+    "message": "삭제"
+  },
+  "rules.summary.every": {
+    "message": "모든 메시지"
+  },
+  "rules.summary.flag": {
+    "message": "플래그 지정"
+  },
+  "rules.summary.forward": {
+    "message": "{to}에게 전달"
+  },
+  "rules.summary.from": {
+    "message": "보낸 사람에 “{text}” 포함"
+  },
+  "rules.summary.mark_read": {
+    "message": "읽음 표시"
+  },
+  "rules.summary.move_to": {
+    "message": "{folder}(으)로 이동"
+  },
+  "rules.summary.subject": {
+    "message": "제목에 “{text}” 포함"
+  },
+  "rules.summary.to": {
+    "message": "받는 사람에 “{text}” 포함"
+  },
+  "rules.title": {
+    "message": "{account}의 규칙"
+  },
+  "settings.ai.hint": {
+    "message": "켜기 전에는 사용하지 않습니다. AI 서비스를 선택하고 해당 계정의 API 키를 붙여 넣으면 모델 목록이 표시됩니다. 텍스트는 그 서비스에만 전송됩니다. 이 컴퓨터의 Ollama나 LM Studio를 사용하면 아무것도 밖으로 나가지 않습니다."
+  },
+  "settings.ai.key": {
+    "message": "API 키"
+  },
+  "settings.ai.key_saved": {
+    "message": "저장됨, 입력하면 바꾸고 지우면 제거됩니다"
+  },
+  "settings.ai.model": {
+    "message": "모델"
+  },
+  "settings.ai.never": {
+    "message": "보내지 않는 항목: 암호화된 메일, 로그인 코드, 암호 재설정, 정크 메일의 메일. 메일은 최대 12,000자까지만 전송됩니다."
+  },
+  "settings.ai.not_allowed": {
+    "message": "암호화되지 않은 http://는 이 컴퓨터의 서버에만 허용됩니다. https://를 사용하세요."
+  },
+  "settings.ai.on": {
+    "message": "AI 사용"
+  },
+  "settings.ai.review": {
+    "message": "작성 창의 AI 글쓰기가 보내는 내용을 보내기 전에 표시"
+  },
+  "settings.ai.review_group": {
+    "message": "보내기 전"
+  },
+  "settings.ai.sent": {
+    "message": "최근 30일간 보낸 항목"
+  },
+  "settings.ai.sent_hint": {
+    "message": "보낸 그대로의 모든 요청을 이 컴퓨터에 보관합니다."
+  },
+  "settings.ai.server": {
+    "message": "주소"
+  },
+  "settings.ai.server_group": {
+    "message": "모델 서버"
+  },
+  "settings.apply": {
+    "message": "적용"
+  },
+  "settings.autostart": {
+    "message": "시스템 시작 시 실행"
+  },
+  "settings.autostart.failed": {
+    "message": "시스템 시작 시 실행을 설정하지 못했습니다: {reason}"
+  },
+  "settings.badge": {
+    "message": "앱 아이콘"
+  },
+  "settings.badge.show": {
+    "message": "작업 표시줄 아이콘에 읽지 않은 메일 수 표시"
+  },
+  "settings.blocked": {
+    "message": "차단된 보낸 사람"
+  },
+  "settings.blocked.list": {
+    "message": "차단됨"
+  },
+  "settings.cancel": {
+    "message": "취소"
+  },
+  "settings.command_bar.ribbon": {
+    "message": "리본"
+  },
+  "settings.command_bar.simplified": {
+    "message": "간소화된 리본"
+  },
+  "settings.command_bar.toolbar": {
+    "message": "도구 모음"
+  },
+  "settings.commands": {
+    "message": "명령"
+  },
+  "settings.density": {
+    "message": "표시 밀도"
+  },
+  "settings.density.compact": {
+    "message": "좁게"
+  },
+  "settings.density.normal": {
+    "message": "보통"
+  },
+  "settings.density.roomy": {
+    "message": "넓게"
+  },
+  "settings.directory": {
+    "message": "회사 디렉터리(LDAP)"
+  },
+  "settings.directory.address": {
+    "message": "서버"
+  },
+  "settings.directory.base": {
+    "message": "검색 기준"
+  },
+  "settings.directory.hint": {
+    "message": "주소를 입력할 때 여기에서 찾은 사람이 추천됩니다."
+  },
+  "settings.directory.password": {
+    "message": "암호"
+  },
+  "settings.directory.user": {
+    "message": "사용자"
+  },
+  "settings.empty": {
+    "message": "휴지통 및 정크 메일"
+  },
+  "settings.empty.after": {
+    "message": "휴지통과 정크 메일의 메일 삭제 기간"
+  },
+  "settings.empty.days": {
+    "message": "일"
+  },
+  "settings.empty.hint": {
+    "message": "앱이 실행되는 동안 이 앱에서 처음 확인한 시점부터 계산합니다."
+  },
+  "settings.first_day": {
+    "message": "주의 시작 요일"
+  },
+  "settings.first_day.monday": {
+    "message": "월요일"
+  },
+  "settings.first_day.saturday": {
+    "message": "토요일"
+  },
+  "settings.first_day.sunday": {
+    "message": "일요일"
+  },
+  "settings.forget": {
+    "message": "지우기"
+  },
+  "settings.language": {
+    "message": "언어"
+  },
+  "settings.language.system": {
+    "message": "시스템 설정 따르기"
+  },
+  "settings.mark_read": {
+    "message": "읽음 표시"
+  },
+  "settings.mark_read.after": {
+    "message": "읽음으로 표시할 시간"
+  },
+  "settings.mark_read.seconds": {
+    "message": "초"
+  },
+  "settings.master": {
+    "message": "마스터 암호"
+  },
+  "settings.master.change": {
+    "message": "변경…"
+  },
+  "settings.master.forget_here": {
+    "message": "이 컴퓨터에서 지우기"
+  },
+  "settings.master.forgotten": {
+    "message": "다음에 시작할 때 마스터 암호를 묻습니다."
+  },
+  "settings.master.locked": {
+    "message": "저장된 로그인 정보가 잠겨 있습니다. 이 컴퓨터에서 사용하려면 마스터 암호를 입력하세요."
+  },
+  "settings.master.none": {
+    "message": "마스터 암호가 없으면 저장된 로그인 정보는 이 컴퓨터에서만 작동합니다. 시스템을 새로 설치한 후에는 각 계정에 다시 로그인해야 합니다."
+  },
+  "settings.master.remove": {
+    "message": "제거…"
+  },
+  "settings.master.set": {
+    "message": "저장된 로그인 정보는 마스터 암호로 잠겨 있습니다. 이 프로필을 복원한 후 한 번 입력하면 계속할 수 있습니다."
+  },
+  "settings.master.set_button": {
+    "message": "마스터 암호 설정…"
+  },
+  "settings.master.unlock": {
+    "message": "잠금 해제…"
+  },
+  "settings.menu_bar": {
+    "message": "메뉴 모음 표시"
+  },
+  "settings.ok": {
+    "message": "확인"
+  },
+  "settings.page.ai": {
+    "message": "AI 도우미"
+  },
+  "settings.page.appearance": {
+    "message": "모양"
+  },
+  "settings.page.calendar": {
+    "message": "일정"
+  },
+  "settings.page.mail": {
+    "message": "메일"
+  },
+  "settings.page.profile": {
+    "message": "프로필"
+  },
+  "settings.pictures": {
+    "message": "이미지"
+  },
+  "settings.pictures.always": {
+    "message": "항상 그림 표시"
+  },
+  "settings.pictures.hint": {
+    "message": "인터넷의 그림을 통해 보낸 사람이 메일을 열어 본 것을 알 수 있습니다."
+  },
+  "settings.pictures.trusted": {
+    "message": "항상 표시하는 보낸 사람"
+  },
+  "settings.profile.back_up": {
+    "message": "프로필 백업…"
+  },
+  "settings.profile.folder": {
+    "message": "프로필 폴더"
+  },
+  "settings.profile.move_hint": {
+    "message": "새 컴퓨터로 옮기려면 그 컴퓨터의 프로필 폴더에 백업을 복원하세요."
+  },
+  "settings.templates": {
+    "message": "서식 파일"
+  },
+  "settings.templates.remove": {
+    "message": "제거"
+  },
+  "settings.text_size": {
+    "message": "글자 크기"
+  },
+  "settings.text_size.larger": {
+    "message": "크게"
+  },
+  "settings.text_size.largest": {
+    "message": "가장 크게"
+  },
+  "settings.text_size.normal": {
+    "message": "보통"
+  },
+  "settings.text_size.smaller": {
+    "message": "작게"
+  },
+  "settings.theme": {
+    "message": "테마"
+  },
+  "settings.theme.dark": {
+    "message": "어둡게"
+  },
+  "settings.theme.light": {
+    "message": "밝게"
+  },
+  "settings.theme.system": {
+    "message": "시스템"
+  },
+  "settings.title": {
+    "message": "설정"
+  },
+  "settings.tray.show": {
+    "message": "시스템 트레이에 아이콘 표시"
+  },
+  "settings.undo_send": {
+    "message": "보내기 취소"
+  },
+  "settings.undo_send.off": {
+    "message": "끔"
+  },
+  "settings.undo_send.seconds": {
+    "message": "{seconds}초"
+  },
+  "settings.updates": {
+    "message": "업데이트"
+  },
+  "settings.updates.check": {
+    "message": "새 버전이 나오면 알림"
+  },
+  "settings.work_hours": {
+    "message": "근무 시간"
+  },
+  "settings.zone": {
+    "message": "두 번째 표준 시간대"
+  },
+  "settings.zone.find": {
+    "message": "도시 찾기"
+  },
+  "settings.zone.none": {
+    "message": "없음"
+  },
+  "share.choose": {
+    "message": "전달할 계정을 선택하세요."
+  },
+  "share.code_apart": {
+    "message": "코드는 텍스트와 따로 전달하세요(예: 말로 알려 주기). 텍스트만으로는 아무것도 열 수 없습니다."
+  },
+  "share.copy": {
+    "message": "텍스트 복사"
+  },
+  "share.how": {
+    "message": "다른 장치에서: 계정 › 다른 장치에서 추가, 그다음 이 코드."
+  },
+  "share.make": {
+    "message": "코드 만들기"
+  },
+  "share.making": {
+    "message": "만드는 중…"
+  },
+  "share.no_oauth": {
+    "message": "Google 및 Microsoft 로그인은 전달되지 않으며, 다른 장치에서 직접 로그인합니다."
+  },
+  "share.no_qr": {
+    "message": "QR 코드로 담기에는 너무 깁니다. 텍스트나 파일로 전달하세요."
+  },
+  "share.not_saved": {
+    "message": "저장하지 못함: {reason}"
+  },
+  "share.passwords": {
+    "message": "암호 포함"
+  },
+  "share.receive.about": {
+    "message": "다른 장치에서 공유한 텍스트를 붙여 넣거나 해당 파일을 여세요."
+  },
+  "share.receive.add": {
+    "message": "계정 추가"
+  },
+  "share.receive.added": {
+    "message": "{count, plural, =0 {모든 계정이 이미 여기에 있습니다.} other {계정 #개를 추가했습니다.}}"
+  },
+  "share.receive.code": {
+    "message": "코드"
+  },
+  "share.receive.not_added": {
+    "message": "{address}을(를) 추가하지 못했습니다: {reason}"
+  },
+  "share.receive.open": {
+    "message": "파일 열기…"
+  },
+  "share.receive.opening": {
+    "message": "여는 중…"
+  },
+  "share.receive.title": {
+    "message": "다른 장치에서 추가"
+  },
+  "share.receive.unreadable": {
+    "message": "파일을 읽지 못했습니다: {reason}"
+  },
+  "share.save": {
+    "message": "파일로 저장…"
+  },
+  "share.saved": {
+    "message": "{path}(으)로 저장했습니다."
+  },
+  "share.title": {
+    "message": "계정 공유"
+  },
+  "shared.add": {
+    "message": "추가"
+  },
+  "shared.address": {
+    "message": "주소"
+  },
+  "shared.asking": {
+    "message": "서버에 요청하는 중…"
+  },
+  "shared.bad_address": {
+    "message": "전자 메일 주소 하나를 입력하세요."
+  },
+  "shared.exists": {
+    "message": "이 주소는 이미 여기에 열려 있습니다."
+  },
+  "shared.intro.address": {
+    "message": "팀의 공유 사서함처럼 {owner}이(가) 열 수 있는 사서함의 주소를 입력하세요. {owner}(으)로 로그인합니다."
+  },
+  "shared.intro.listed": {
+    "message": "서버에서 다른 사용자가 이 계정과 공유한 사서함입니다. 하나를 선택하세요:"
+  },
+  "shared.list_failed": {
+    "message": "공유 사서함 목록을 가져오지 못했습니다: {reason}"
+  },
+  "shared.name": {
+    "message": "이름"
+  },
+  "shared.none": {
+    "message": "서버에 이 계정과 공유된 사서함이 없습니다."
+  },
+  "shared.note": {
+    "message": "여기에서 보내는 메일은 이 주소로 발송됩니다. 서버에서 이 계정에 해당 주소로 보낼 권한이 있어야 합니다."
+  },
+  "shared.pick_one": {
+    "message": "목록에서 사서함을 선택하세요."
+  },
+  "shared.title": {
+    "message": "공유 사서함 추가"
+  },
+  "shared.unoffered": {
+    "message": "이 계정은 공유 사서함을 열 수 없습니다. Gmail과 POP3에는 공유 사서함이 없습니다."
+  },
+  "snooze.button": {
+    "message": "다시 알림"
+  },
+  "snooze.done": {
+    "message": "{when}까지 다시 알림으로 설정했습니다."
+  },
+  "snooze.folder_failed": {
+    "message": "{folder} 폴더를 만들지 못했습니다."
+  },
+  "snooze.later_today": {
+    "message": "오늘 나중에"
+  },
+  "snooze.next_week": {
+    "message": "다음 주"
+  },
+  "snooze.pick": {
+    "message": "날짜 및 시간 선택…"
+  },
+  "snooze.pick.action": {
+    "message": "다시 알림"
+  },
+  "snooze.pick.title": {
+    "message": "다시 알릴 시간"
+  },
+  "snooze.save_failed": {
+    "message": "다시 알림 설정을 저장하지 못했습니다: {reason}"
+  },
+  "snooze.this_weekend": {
+    "message": "이번 주말"
+  },
+  "snooze.tomorrow": {
+    "message": "내일"
+  },
+  "snooze.when": {
+    "message": "%B %-d일 (%a) %H:%M"
+  },
+  "tasks.cancel": {
+    "message": "취소"
+  },
+  "tasks.change_failed": {
+    "message": "작업을 변경하지 못했습니다: {reason}"
+  },
+  "tasks.completed": {
+    "message": "완료됨({count})"
+  },
+  "tasks.delete": {
+    "message": "삭제"
+  },
+  "tasks.dialog.edit": {
+    "message": "작업 편집"
+  },
+  "tasks.due": {
+    "message": "기한 {due}"
+  },
+  "tasks.edit": {
+    "message": "편집"
+  },
+  "tasks.empty": {
+    "message": "이 목록에 작업이 없습니다."
+  },
+  "tasks.field.due": {
+    "message": "기한"
+  },
+  "tasks.field.notes": {
+    "message": "메모"
+  },
+  "tasks.field.title": {
+    "message": "제목"
+  },
+  "tasks.loading": {
+    "message": "불러오는 중…"
+  },
+  "tasks.no_due": {
+    "message": "기한 없음"
+  },
+  "tasks.no_lists": {
+    "message": "이 계정에는 작업 목록이 없습니다."
+  },
+  "tasks.no_results": {
+    "message": "일치하는 작업이 없습니다."
+  },
+  "tasks.save": {
+    "message": "저장"
+  },
+  "tasks.title": {
+    "message": "작업"
+  },
+  "templates.no_subject": {
+    "message": "(제목 없음)"
+  },
+  "time.at": {
+    "message": "시간"
+  },
+  "time.cancel": {
+    "message": "취소"
+  },
+  "time.in_past": {
+    "message": "앞으로의 시간을 선택하세요."
+  },
+  "toolbar.archive": {
+    "message": "보관"
+  },
+  "toolbar.back": {
+    "message": "뒤로"
+  },
+  "toolbar.delete": {
+    "message": "삭제"
+  },
+  "toolbar.export_contacts": {
+    "message": "내보내기…"
+  },
+  "toolbar.export_contacts.tip": {
+    "message": "모든 사람을 .vcf 파일로 저장"
+  },
+  "toolbar.flag": {
+    "message": "플래그"
+  },
+  "toolbar.forward": {
+    "message": "앞으로"
+  },
+  "toolbar.forward_mail": {
+    "message": "전달"
+  },
+  "toolbar.icon_size": {
+    "message": "아이콘 크기"
+  },
+  "toolbar.icon_size.default": {
+    "message": "기본값"
+  },
+  "toolbar.icon_size.huge": {
+    "message": "아주 크게(48×48)"
+  },
+  "toolbar.icon_size.large": {
+    "message": "크게(32×32)"
+  },
+  "toolbar.icon_size.medium": {
+    "message": "보통(22×22)"
+  },
+  "toolbar.icon_size.small": {
+    "message": "작게(16×16)"
+  },
+  "toolbar.import_contacts": {
+    "message": "가져오기…"
+  },
+  "toolbar.import_contacts.tip": {
+    "message": ".vcf 파일의 사람 추가"
+  },
+  "toolbar.label": {
+    "message": "라벨"
+  },
+  "toolbar.label.remove": {
+    "message": "“{name}” 제거"
+  },
+  "toolbar.light_mail": {
+    "message": "밝은 메일"
+  },
+  "toolbar.light_mail.off": {
+    "message": "어두운 모드로 메일 표시"
+  },
+  "toolbar.light_mail.on": {
+    "message": "밝은 모드로 메일 표시"
+  },
+  "toolbar.move": {
+    "message": "이동"
+  },
+  "toolbar.new_contact": {
+    "message": "새 연락처"
+  },
+  "toolbar.new_event": {
+    "message": "새 약속"
+  },
+  "toolbar.new_group": {
+    "message": "새 그룹"
+  },
+  "toolbar.new_mail": {
+    "message": "새 메일"
+  },
+  "toolbar.new_note": {
+    "message": "새 메모"
+  },
+  "toolbar.new_task": {
+    "message": "새 작업"
+  },
+  "toolbar.not_junk": {
+    "message": "정크 아님"
+  },
+  "toolbar.read_unread": {
+    "message": "읽음/읽지 않음"
+  },
+  "toolbar.reply": {
+    "message": "회신"
+  },
+  "toolbar.reply_all": {
+    "message": "전체 회신"
+  },
+  "toolbar.report_junk": {
+    "message": "신고"
+  },
+  "toolbar.side_pane": {
+    "message": "측면 창 표시 또는 숨기기"
+  },
+  "toolbar.style.icons": {
+    "message": "아이콘만"
+  },
+  "toolbar.style.icons_text": {
+    "message": "아이콘 및 텍스트"
+  },
+  "toolbar.style.text": {
+    "message": "텍스트만"
+  },
+  "toolbar.style.text_under": {
+    "message": "아이콘 아래 텍스트"
+  },
+  "toolbar.tasks": {
+    "message": "작업"
+  },
+  "toolbar.text_position": {
+    "message": "텍스트 위치"
+  },
+  "toolbar.today": {
+    "message": "오늘"
+  },
+  "tray.new_mail": {
+    "message": "새 메일"
+  },
+  "tray.no_unread": {
+    "message": "읽지 않은 메일 없음"
+  },
+  "tray.open": {
+    "message": "Sirona Mail 열기"
+  },
+  "tray.quit": {
+    "message": "종료"
+  },
+  "tray.unread": {
+    "message": "읽지 않음 {count}개"
+  },
+  "unsubscribe.button": {
+    "message": "수신 거부"
+  },
+  "unsubscribe.done": {
+    "message": "구독을 취소했습니다. 목록에 반영되는 데 며칠 걸릴 수 있습니다."
+  },
+  "unsubscribe.failed": {
+    "message": "수신 거부하지 못함: {reason}"
+  },
+  "unsubscribe.list": {
+    "message": "이 메일은 메일링 리스트에서 왔습니다."
+  },
+  "unsubscribe.text": {
+    "message": "메일링 리스트에 바로 알리며 페이지는 열리지 않습니다."
+  },
+  "unsubscribe.title": {
+    "message": "{sender}의 구독을 취소하시겠습니까?"
+  },
+  "viewer.status.attachments": {
+    "message": "{count, plural, other {첨부 파일 #개}}"
+  },
+  "viewer.status.fitted": {
+    "message": "맞춤 축소({percent}%)"
+  },
+  "viewer.status.html": {
+    "message": "HTML"
+  },
+  "viewer.status.pictures_blocked": {
+    "message": "원격 그림 차단됨"
+  },
+  "viewer.status.pictures_shown": {
+    "message": "원격 그림 표시됨"
+  },
+  "viewer.status.plain": {
+    "message": "일반 텍스트"
+  },
+  "viewer.zoom.in": {
+    "message": "확대"
+  },
+  "viewer.zoom.out": {
+    "message": "축소"
+  },
+  "viewer.zoom.reset": {
+    "message": "100%로 되돌리기"
+  },
+  "common.close": {
+    "message": "닫기"
+  },
+  "common.more": {
+    "message": "기타 작업"
+  },
+  "calendar.month.previous": {
+    "message": "이전 달"
+  },
+  "calendar.month.next": {
+    "message": "다음 달"
+  },
+  "settings.ai.key_paste": {
+    "message": "서비스 웹 사이트의 키를 붙여 넣으세요"
+  },
+  "settings.ai.model_choose": {
+    "message": "모델 선택"
+  },
+  "settings.ai.model_find": {
+    "message": "모델 찾기"
+  },
+  "settings.ai.model_hint": {
+    "message": "모델 이름"
+  },
+  "settings.ai.other": {
+    "message": "다른 서버…"
+  },
+  "settings.ai.service": {
+    "message": "서비스"
+  },
+  "settings.ai.models_failed": {
+    "message": "서비스에서 모델 목록을 받지 못했습니다: {reason}"
+  },
+  "ai.translate.asking": {
+    "message": "{to}(으)로 번역 중…"
+  },
+  "ai.translate.done": {
+    "message": "번역됨: {from} → {to}"
+  },
+  "ai.translate.into": {
+    "message": "{to}(으)로 번역"
+  },
+  "ai.translate.language": {
+    "message": "번역할 언어"
+  },
+  "ai.translate.original": {
+    "message": "원본 표시"
+  },
+  "ai.translate.check": {
+    "message": "{model}(으)로 번역했으며 오류가 있을 수 있으니 중요한 내용은 확인하세요."
+  },
+  "ai.translate.nothing": {
+    "message": "이 메일에는 번역할 텍스트가 없습니다."
+  },
+  "mail.group.this_week": {
+    "message": "이번 주"
+  },
+  "mail.group.this_month": {
+    "message": "이번 달"
+  },
+  "mail.group.last_month": {
+    "message": "지난달"
+  },
+  "settings.ai.sent_open": {
+    "message": "{count, plural, =0 {보낸 항목 없음} other {요청 #개 보기…}}"
+  },
+  "attachments.download": {
+    "message": "다운로드"
+  },
+  "attachments.print": {
+    "message": "인쇄"
+  },
+  "ribbon.reading_pane.right": {
+    "message": "오른쪽에 표시"
+  },
+  "ribbon.reading_pane.bottom": {
+    "message": "아래쪽에 표시"
+  },
+  "ribbon.reading_pane.off": {
+    "message": "화면 채우기"
+  },
+  "ribbon.reading_pane.popout": {
+    "message": "새 창에서만"
+  },
+  "ribbon.density.roomy": {
+    "message": "넓게"
+  },
+  "ribbon.density.cozy": {
+    "message": "보통"
+  },
+  "ribbon.density.compact": {
+    "message": "좁게"
+  },
+  "ribbon.view_settings": {
+    "message": "보기 설정"
+  },
+  "ribbon.conversations": {
+    "message": "대화"
+  },
+  "ribbon.message_preview": {
+    "message": "메시지 미리 보기"
+  },
+  "ribbon.ribbon": {
+    "message": "리본"
+  },
+  "ribbon.folder_pane": {
+    "message": "폴더 창"
+  },
+  "ribbon.reading_pane": {
+    "message": "읽기 창"
+  },
+  "ribbon.density": {
+    "message": "표시 밀도"
+  },
+  "ribbon.settings": {
+    "message": "설정"
+  },
+  "ribbon.messages": {
+    "message": "메시지"
+  },
+  "ribbon.layout": {
+    "message": "레이아웃"
+  },
+  "mail.column.from": {
+    "message": "보낸 사람"
+  },
+  "mail.column.subject": {
+    "message": "제목"
+  },
+  "mail.column.received": {
+    "message": "받은 날짜"
+  },
+  "reading.close": {
+    "message": "닫기"
+  },
+  "reading.previous": {
+    "message": "이전 메일"
+  },
+  "reading.next": {
+    "message": "다음 메일"
+  },
+  "toolbar.block": {
+    "message": "차단"
+  },
+  "toolbar.meeting": {
+    "message": "모임"
+  },
+  "toolbar.meeting.tip": {
+    "message": "모임으로 회신: 이 메일의 모든 사람을 초대합니다"
+  },
+  "toolbar.categorize": {
+    "message": "범주 지정"
+  },
+  "toolbar.print": {
+    "message": "인쇄"
+  },
+  "ribbon.print": {
+    "message": "인쇄"
+  },
+  "calendar.span.days": {
+    "message": "{count}일"
+  },
+  "calendar.span.day_count": {
+    "message": "{count, plural, other {#일}}"
+  },
+  "ribbon.time_scale": {
+    "message": "시간 간격"
+  },
+  "ribbon.time_scale.minutes": {
+    "message": "{minutes}분"
+  },
+  "ribbon.calendar_settings": {
+    "message": "일정 설정"
+  },
+  "settings.time_scale": {
+    "message": "시간 간격"
+  },
+  "settings.week_numbers": {
+    "message": "주 번호 표시"
+  },
+  "contacts.favourites": {
+    "message": "즐겨찾기"
+  },
+  "toolbar.email_contact": {
+    "message": "전자 메일"
+  },
+  "toolbar.share_vcard": {
+    "message": "vCard로 공유"
+  },
+  "toolbar.favourite": {
+    "message": "즐겨찾기"
+  },
+  "ribbon.name_order": {
+    "message": "이름 표시"
+  },
+  "ribbon.name_order.first": {
+    "message": "이름 먼저"
+  },
+  "ribbon.name_order.last": {
+    "message": "성 먼저"
+  }
+}

@@ -1,0 +1,3644 @@
+{
+  "about.close": {
+    "message": "Sulje"
+  },
+  "about.libraries": {
+    "message": "Kirjastot"
+  },
+  "about.licence.lead": {
+    "message": "Vapaa ohjelmisto, lisenssi"
+  },
+  "about.made_with": {
+    "message": "Tehty näillä"
+  },
+  "about.part.async_imap": {
+    "message": "Keskustelee IMAP-palvelinten kanssa."
+  },
+  "about.part.blitz": {
+    "message": "Näyttää HTML-viestit."
+  },
+  "about.part.calcard": {
+    "message": "Lukee ja kirjoittaa kalentereita ja yhteystietokortteja."
+  },
+  "about.part.chrono": {
+    "message": "Päivämäärät ja aikavyöhykkeet."
+  },
+  "about.part.gpui": {
+    "message": "Piirtää ikkunat."
+  },
+  "about.part.gpui_kit": {
+    "message": "Painikkeet, luettelot, valikot ja valintaikkunat."
+  },
+  "about.part.hickory": {
+    "message": "Etsii osoitteen sähköpostipalvelimet."
+  },
+  "about.part.keyring": {
+    "message": "Säilyttää salasanat järjestelmän avainnipussa."
+  },
+  "about.part.lettre": {
+    "message": "Lähettää sähköpostin SMTP:llä."
+  },
+  "about.part.lucide": {
+    "message": "Kuvakkeet."
+  },
+  "about.part.mail_parser": {
+    "message": "Lukee ja kirjoittaa viestejä."
+  },
+  "about.part.reqwest": {
+    "message": "Keskustelee Microsoft Graphin, Gmailin ja verkkokalenterien kanssa."
+  },
+  "about.part.roxmltree": {
+    "message": "Lukee CalDAV- ja CardDAV-vastaukset."
+  },
+  "about.part.rusqlite": {
+    "message": "Säilyttää viestit offline-lukua varten."
+  },
+  "about.part.rustcrypto": {
+    "message": "Lukitsee profiilin pääsalasanalla."
+  },
+  "about.part.rustls": {
+    "message": "Salaa jokaisen yhteyden."
+  },
+  "about.part.serde": {
+    "message": "Lukee ja kirjoittaa asetukset."
+  },
+  "about.part.simple_icons": {
+    "message": "Applen logo tililuettelossa."
+  },
+  "about.part.spellbook": {
+    "message": "Tarkistaa oikeinkirjoituksen Hunspell-sanastoilla."
+  },
+  "about.part.tokio": {
+    "message": "Hoitaa verkkoliikenteen."
+  },
+  "about.part.vello": {
+    "message": "Piirtää HTML-viestit ja asettelee niiden tekstin."
+  },
+  "about.part.zbus": {
+    "message": "Keskustelee Linux-työpöydän kanssa."
+  },
+  "about.shipped": {
+    "message": "Mukana toimitettu"
+  },
+  "about.tagline": {
+    "message": "Tiliesi sähköposti, kalenteri ja yhteystiedot työpöydälläsi."
+  },
+  "about.title": {
+    "message": "Tietoja: {name}"
+  },
+  "about.trademarks": {
+    "message": "Google ja Gmail ovat Google LLC:n tavaramerkkejä. Microsoft ja Outlook ovat Microsoft-konsernin tavaramerkkejä. Apple ja iCloud ovat Apple Inc:n tavaramerkkejä, jotka on rekisteröity Yhdysvalloissa ja muissa maissa. Yahoo, AOL ja Fastmail ovat omistajiensa tavaramerkkejä. Niiden nimet ja logot osoittavat vain, mihin palveluun tili kuuluu; Sirona Mail ei ole niiden yhteistyökumppani eivätkä ne ole hyväksyneet sitä."
+  },
+  "about.trademarks.title": {
+    "message": "Tavaramerkit"
+  },
+  "about.version": {
+    "message": "Versio {version}"
+  },
+  "account.add.title": {
+    "message": "Lisää uusi tili"
+  },
+  "account.button.back": {
+    "message": "Takaisin"
+  },
+  "account.button.cancel": {
+    "message": "Peruuta"
+  },
+  "account.button.finish": {
+    "message": "Valmis"
+  },
+  "account.button.next": {
+    "message": "Seuraava"
+  },
+  "account.button.save": {
+    "message": "Tallenna"
+  },
+  "account.check.checking": {
+    "message": "Tarkistetaan palvelimia…"
+  },
+  "account.check.failed": {
+    "message": "{reason} Korjaa se tai säilytä nykyisellään valitsemalla Tallenna uudelleen."
+  },
+  "account.edit.title": {
+    "message": "Muokkaa tiliä"
+  },
+  "account.field.address": {
+    "message": "Sähköpostiosoite"
+  },
+  "account.field.aliases": {
+    "message": "Muut osoitteet"
+  },
+  "account.field.aliases.placeholder": {
+    "message": "Muut lähetysosoitteet, jos niitä on"
+  },
+  "account.field.apple": {
+    "message": "Apple-tili"
+  },
+  "account.field.apple.placeholder": {
+    "message": "Sähköpostiosoite, jolla kirjaudut Appleen"
+  },
+  "account.field.caldav.placeholder": {
+    "message": "CalDAV-palvelin: https://…"
+  },
+  "account.field.carddav.placeholder": {
+    "message": "CardDAV-palvelin: https://…"
+  },
+  "account.field.client_id": {
+    "message": "Asiakas-ID"
+  },
+  "account.field.client_secret": {
+    "message": "Asiakassalaisuus"
+  },
+  "account.field.colour": {
+    "message": "Väri"
+  },
+  "account.field.ews": {
+    "message": "Exchange-palvelin"
+  },
+  "account.field.icon": {
+    "message": "Kuvake"
+  },
+  "account.field.imap": {
+    "message": "IMAP-palvelin"
+  },
+  "account.field.incoming": {
+    "message": "Posti protokollalla"
+  },
+  "account.field.jmap": {
+    "message": "JMAP-palvelin"
+  },
+  "account.field.name": {
+    "message": "Tilin nimi"
+  },
+  "account.field.name.placeholder": {
+    "message": "Osoitteen toimialue"
+  },
+  "account.field.password": {
+    "message": "Salasana"
+  },
+  "account.field.password.new": {
+    "message": "Uusi salasana"
+  },
+  "account.field.password.unchanged": {
+    "message": "Ennallaan"
+  },
+  "account.field.pop3": {
+    "message": "POP3-palvelin"
+  },
+  "account.field.sender": {
+    "message": "Nimesi"
+  },
+  "account.field.sender.placeholder": {
+    "message": "Nimesi"
+  },
+  "account.field.signature": {
+    "message": "Allekirjoitus"
+  },
+  "account.field.smtp": {
+    "message": "SMTP-palvelin"
+  },
+  "account.field.username": {
+    "message": "Käyttäjänimi"
+  },
+  "account.field.username.placeholder": {
+    "message": "Sähköpostiosoite"
+  },
+  "account.finish.note": {
+    "message": "Valmis avaa tilin. Ensin tulevat kansiot ja uusimmat viestit, sitten kalenterit ja yhteystiedot."
+  },
+  "account.finish.note.google": {
+    "message": "Valmis avaa selaimen Google-kirjautumista varten ja sitten tilin. Ensin tulevat kansiot ja uusimmat viestit, sitten kalenterit ja yhteystiedot."
+  },
+  "account.finish.note.microsoft": {
+    "message": "Valmis avaa selaimen Microsoft-kirjautumista varten ja sitten tilin. Ensin tulevat kansiot ja uusimmat viestit, sitten kalenterit ja yhteystiedot."
+  },
+  "account.hint.apple": {
+    "message": "Kalentereille ja yhteystiedoille, jos se poikkeaa iCloud Mail -osoitteesta."
+  },
+  "account.hint.ews": {
+    "message": "Palvelimen osoite, esim. mail.example.com; /EWS/Exchange.asmx lisätään. Exchange ja grommunio tarjoavat myös kalenterin ja yhteystiedot."
+  },
+  "account.hint.ews_username": {
+    "message": "Usein DOMAIN\\nimi tai koko osoite; tyhjä tarkoittaa osoitetta."
+  },
+  "account.hint.google": {
+    "message": "Google-sovelluksestasi, kuten README › Google sign-in kertoo. Kirjautuminen tapahtuu selaimessa."
+  },
+  "account.hint.jmap": {
+    "message": "Palvelimen osoite, esim. api.fastmail.com; istunto haetaan sieltä."
+  },
+  "account.hint.microsoft": {
+    "message": "Microsoft Entra -sovelluksestasi. Kirjautuminen tapahtuu selaimessa."
+  },
+  "account.hint.pop3": {
+    "message": "Vain Saapuneet-kansio, viestit jäävät palvelimelle; luettu-merkinnät jäävät tähän tietokoneeseen."
+  },
+  "account.hint.token": {
+    "message": "Jätä tyhjäksi, jos salasana on API-tunnus."
+  },
+  "account.icon.address_first": {
+    "message": "Kirjoita ensin osoite; kuvake saadaan toimialueen verkkosivustolta."
+  },
+  "account.icon.looking": {
+    "message": "Haetaan toimialueen {domain} kuvaketta…"
+  },
+  "account.icon.none": {
+    "message": "Toimialueella {domain} ei ole kuvaketta, jota sovellus voisi käyttää."
+  },
+  "account.icon.not_picture": {
+    "message": "Tiedosto ei ole kuva, jota sovellus pystyy lukemaan."
+  },
+  "account.icon.photo": {
+    "message": "Tilin kuva"
+  },
+  "account.icon.photo.looking": {
+    "message": "Haetaan tilin kuvaa…"
+  },
+  "account.icon.photo.none": {
+    "message": "Kuvaa ei saatu. Ennen tätä versiota kirjautuneen Google-tilin on kirjauduttava uudelleen sen sallimiseksi."
+  },
+  "account.icon.photo.tooltip": {
+    "message": "Kirjautumistilisi valokuva"
+  },
+  "account.icon.picture": {
+    "message": "Kuva…"
+  },
+  "account.icon.site": {
+    "message": "Sivuston kuvake"
+  },
+  "account.icon.site.tooltip": {
+    "message": "Osoitteen toimialueen verkkosivuston kuvake"
+  },
+  "account.icon.use": {
+    "message": "Käytä"
+  },
+  "account.lookup.exchange": {
+    "message": "{domain} käyttää Exchangea ({source}): osoite ja kirjautumisnimesi on täytetty."
+  },
+  "account.lookup.found": {
+    "message": "Löytyi: {source}. Tarkista tiedot ja valitse Seuraava."
+  },
+  "account.lookup.google": {
+    "message": "Toimialueen {domain} posti on Googlella ({source}), joten kirjautuminen tehdään Googlella."
+  },
+  "account.lookup.looking": {
+    "message": "Haetaan toimialueen {domain} palvelimia…"
+  },
+  "account.lookup.microsoft": {
+    "message": "Toimialueen {domain} posti on Microsoftilla ({source}), joten kirjautuminen tehdään Microsoftilla."
+  },
+  "account.lookup.none": {
+    "message": "Toimialueelle {domain} ei löytynyt asetuksia. Kirjoita palvelimet."
+  },
+  "account.manager.about": {
+    "message": "Ota kunkin tilin moduulit käyttöön tai pois. Välilehtipalkki näyttää tilit tässä järjestyksessä."
+  },
+  "account.manager.add": {
+    "message": "Lisää tili…"
+  },
+  "account.manager.add_shared": {
+    "message": "Lisää jaettu postilaatikko…"
+  },
+  "account.manager.auto_reply": {
+    "message": "Automaattiset vastaukset…"
+  },
+  "account.manager.close": {
+    "message": "Sulje"
+  },
+  "account.manager.column.account": {
+    "message": "Tili"
+  },
+  "account.manager.column.status": {
+    "message": "Tila"
+  },
+  "account.manager.edit": {
+    "message": "Muokkaa…"
+  },
+  "account.manager.move_down": {
+    "message": "Siirrä alas"
+  },
+  "account.manager.move_up": {
+    "message": "Siirrä ylös"
+  },
+  "account.manager.receive": {
+    "message": "Toisesta laitteesta…"
+  },
+  "account.manager.remove": {
+    "message": "Poista…"
+  },
+  "account.manager.rules": {
+    "message": "Säännöt…"
+  },
+  "account.manager.samples": {
+    "message": "Mallitilit näkyvät, kunnes lisäät omasi."
+  },
+  "account.manager.share": {
+    "message": "Jaa…"
+  },
+  "account.manager.title": {
+    "message": "Tilit"
+  },
+  "account.password.aol": {
+    "message": "Sovellussalasana: AOL:n Account security › Generate app password."
+  },
+  "account.password.fastmail": {
+    "message": "Sovellussalasana: Fastmailin Settings › Privacy & Security › App passwords."
+  },
+  "account.password.icloud": {
+    "message": "Sovelluskohtainen salasana: account.apple.com › Sign-In and Security."
+  },
+  "account.password.yahoo": {
+    "message": "Sovellussalasana: Yahoon Account security › Generate app password."
+  },
+  "account.problem.address": {
+    "message": "Kirjoita tilin sähköpostiosoite."
+  },
+  "account.problem.aliases": {
+    "message": "Muut osoitteet: {reason}"
+  },
+  "account.problem.caldav": {
+    "message": "Kirjoita kalenteripalvelimen osoite tai jätä Kalenteri pois käytöstä."
+  },
+  "account.problem.carddav": {
+    "message": "Kirjoita yhteystietopalvelimen osoite tai jätä Yhteystiedot pois käytöstä."
+  },
+  "account.problem.ews_server": {
+    "message": "Kirjoita Exchange-palvelimen osoite."
+  },
+  "account.problem.google_app": {
+    "message": "Google-kirjautuminen vaatii sovelluksesi asiakas-ID:n ja salaisuuden (README › Google sign-in)."
+  },
+  "account.problem.imap_server": {
+    "message": "Kirjoita IMAP-palvelin."
+  },
+  "account.problem.jmap_server": {
+    "message": "Kirjoita JMAP-istunnon osoite."
+  },
+  "account.problem.locked": {
+    "message": "Tallennetut kirjautumiset on lukittu. Avaa ne ensin kohdassa Asetukset › Profiili."
+  },
+  "account.problem.microsoft_app": {
+    "message": "Microsoft-kirjautuminen vaatii sovelluksesi asiakas-ID:n."
+  },
+  "account.problem.no_service": {
+    "message": "Ota käyttöön vähintään yksi niistä."
+  },
+  "account.problem.password": {
+    "message": "Kirjoita salasana."
+  },
+  "account.problem.password_not_saved": {
+    "message": "Salasanaa ei voitu tallentaa profiiliin."
+  },
+  "account.problem.pop3_server": {
+    "message": "Kirjoita POP3-palvelin."
+  },
+  "account.problem.port": {
+    "message": "{text} ei ole portin numero."
+  },
+  "account.problem.sending_remove": {
+    "message": "Viestiä lähetetään. Poista tili, kun se on lähtenyt."
+  },
+  "account.problem.sending_save": {
+    "message": "Viestiä lähetetään. Tallenna uudelleen, kun se on lähtenyt."
+  },
+  "account.problem.window_closed": {
+    "message": "Pääikkuna on suljettu."
+  },
+  "account.provider.fastmail.about": {
+    "message": "Fastmail-posti, kalenterit ja yhteystiedot"
+  },
+  "account.provider.google.about": {
+    "message": "Gmail tai Google Workspace"
+  },
+  "account.provider.icloud.about": {
+    "message": "iCloud-posti, kalenteri ja yhteystiedot"
+  },
+  "account.provider.microsoft.about": {
+    "message": "Outlook.com, Microsoft 365 (työ tai koulu)"
+  },
+  "account.provider.other": {
+    "message": "Muu sähköpostitili"
+  },
+  "account.provider.other.about": {
+    "message": "Mikä tahansa palveluntarjoaja; palvelimet haetaan"
+  },
+  "account.provider.yahoo.about": {
+    "message": "Yahoo Mail ja kalenteri"
+  },
+  "account.remove.confirm": {
+    "message": "Poista"
+  },
+  "account.remove.text": {
+    "message": "{address} poistetaan Sirona Mailista tallennettuine kirjautumisineen sekä tähän tietokoneeseen tallennettuine viesteineen, kalentereineen ja yhteystietoineen. Ne säilyvät palvelimella."
+  },
+  "account.remove.title": {
+    "message": "Poistetaanko {name}?"
+  },
+  "account.service.calendar.about": {
+    "message": "Sen kalenterien tapahtumat Kalenteri-moduulissa."
+  },
+  "account.service.contacts.about": {
+    "message": "Sen osoitteistot Yhteystiedot-moduulissa."
+  },
+  "account.service.mail.about": {
+    "message": "Sen kansiot ja viestit Posti-moduulissa."
+  },
+  "account.service.no_server": {
+    "message": "Sille ei ole määritetty palvelinta. Lisää se valitsemalla Muokkaa…."
+  },
+  "account.service.not_offered": {
+    "message": "Palveluntarjoaja ei tarjoa tätä muille sovelluksille."
+  },
+  "account.service.notes.about": {
+    "message": "Sen muistiinpanot Muistiinpanot-moduulissa (Exchange ja grommunio)."
+  },
+  "account.service.tasks.about": {
+    "message": "Sen tehtäväluettelot Tehtävät-moduulissa."
+  },
+  "account.service.unoffered": {
+    "message": "Palvelin ei tarjoa tätä tilille, joten se poistettiin käytöstä. Muokkaa ja tallenna tili kysyäksesi uudelleen."
+  },
+  "account.status.connected": {
+    "message": "Yhdistetty"
+  },
+  "account.status.connecting": {
+    "message": "Yhdistetään…"
+  },
+  "account.status.failed": {
+    "message": "Epäonnistui"
+  },
+  "account.status.not_opened": {
+    "message": "Ei vielä avattu"
+  },
+  "account.status.off": {
+    "message": "Pois"
+  },
+  "account.status.sign_in": {
+    "message": "Kirjaudu sisään"
+  },
+  "account.status.signing_in": {
+    "message": "Kirjaudutaan…"
+  },
+  "account.step.connect.about": {
+    "message": "Kirjaudu ja kerro, missä posti on."
+  },
+  "account.step.connect.title": {
+    "message": "Yhdistä"
+  },
+  "account.step.finish.about": {
+    "message": "Nimeä tili ja valitse, miten se näkyy."
+  },
+  "account.step.finish.title": {
+    "message": "Valmis"
+  },
+  "account.step.provider.about": {
+    "message": "Jatka valitsemalla sähköpostipalveluntarjoaja."
+  },
+  "account.step.provider.title": {
+    "message": "Palvelu"
+  },
+  "account.step.services.about": {
+    "message": "Valitse, mitä tili tuo mukanaan."
+  },
+  "account.step.services.title": {
+    "message": "Palvelut"
+  },
+  "ai.asking": {
+    "message": "Kysytään mallilta {model}…"
+  },
+  "ai.copy": {
+    "message": "Kopioi"
+  },
+  "ai.failed": {
+    "message": "Mallipalvelin vastasi: {reason}"
+  },
+  "ai.held.encrypted": {
+    "message": "Salattua postia ei koskaan lähetetä mallille."
+  },
+  "ai.held.junk": {
+    "message": "Roskapostin viestejä ei koskaan lähetetä mallille."
+  },
+  "ai.held.secret": {
+    "message": "Kirjautumiskoodeja ja salasanan palautuksia ei koskaan lähetetä mallille."
+  },
+  "ai.not_allowed": {
+    "message": "Salaamaton http:// on sallittu vain tämän tietokoneen palvelimelle."
+  },
+  "ai.review.more": {
+    "message": "{count, plural, one {vielä # merkki, näkyy lähettämisen jälkeen kohdassa Asetukset › AI} other {vielä # merkkiä, näkyvät lähettämisen jälkeen kohdassa Asetukset › AI}}"
+  },
+  "ai.review.send": {
+    "message": "Lähetä"
+  },
+  "ai.review.server": {
+    "message": "Palvelin: {server}"
+  },
+  "ai.review.stop": {
+    "message": "Älä kysy uudelleen"
+  },
+  "ai.review.title": {
+    "message": "Lähetetäänkö tämä mallille {model}?"
+  },
+  "ai.summary": {
+    "message": "Yhteenveto"
+  },
+  "app.no_tabs": {
+    "message": "Millään tilillä ei ole moduulia käytössä. Ota ne käyttöön kohdassa Tilit hammasratasvalikossa."
+  },
+  "app.password.placeholder": {
+    "message": "Salasana"
+  },
+  "app.quit": {
+    "message": "Lopeta"
+  },
+  "app.samples.banner": {
+    "message": "Mallitilit. Lisää omasi sivupalkin yläosan tililuettelosta."
+  },
+  "app.samples.failed": {
+    "message": "Mallitilit: {reason}"
+  },
+  "app.search.calendar": {
+    "message": "Hae kalenterista"
+  },
+  "app.search.contacts": {
+    "message": "Hae yhteystiedoista"
+  },
+  "app.search.mail": {
+    "message": "Hae postista"
+  },
+  "app.search.notes": {
+    "message": "Hae muistiinpanoista"
+  },
+  "app.search.tasks": {
+    "message": "Hae tehtävistä"
+  },
+  "app.signins_reset": {
+    "message": "Tallennettuja kirjautumisia ei voitu avata tässä tietokoneessa. Kirjaudu tileillesi uudelleen. Vältä tämä jatkossa asettamalla pääsalasana kohdassa Asetukset › Profiili."
+  },
+  "app.task.add.placeholder": {
+    "message": "Lisää tehtävä"
+  },
+  "app.unoffered.notes": {
+    "message": "Tilillä {account} ei ole muistiinpanoja, joihin Sirona Mail pääsee, joten sen Muistiinpanot-moduuli on poistettu käytöstä."
+  },
+  "app.unoffered.tasks": {
+    "message": "Tilillä {account} ei ole tehtäviä, joihin Sirona Mail pääsee, joten sen Tehtävät-moduuli on poistettu käytöstä."
+  },
+  "app.update.available": {
+    "message": "{name} {version} on julkaistu."
+  },
+  "app.update.bad_checksum": {
+    "message": "Lataus ei vastaa tarkistussummaansa, joten sitä ei asennettu."
+  },
+  "app.update.failed": {
+    "message": "Päivitystä ei asennettu: {reason}"
+  },
+  "app.update.install": {
+    "message": "Asenna"
+  },
+  "app.update.installed": {
+    "message": "Uusi {name} on paikallaan. Ota se käyttöön käynnistämällä uudelleen."
+  },
+  "app.update.installing": {
+    "message": "Ladataan versiota {version}…"
+  },
+  "app.update.no_checksum": {
+    "message": "Julkaisussa ei ole tarkistussummaa tämän tietokoneen ohjelmalle, joten sitä ei asennettu."
+  },
+  "app.update.no_file": {
+    "message": "Tässä julkaisussa ei ole ohjelmaa tälle tietokoneelle; lataa se julkaisun sivulta."
+  },
+  "app.update.not_writable": {
+    "message": "Kansioon {folder} ei voi kirjoittaa; jos järjestelmä asensi sovelluksen, päivitä se järjestelmän paketinhallinnalla."
+  },
+  "app.update.restart": {
+    "message": "Käynnistä uudelleen"
+  },
+  "app.update.whats_new": {
+    "message": "Katso uutuudet"
+  },
+  "app.view.calendar": {
+    "message": "Kalenteri"
+  },
+  "app.view.contacts": {
+    "message": "Yhteystiedot"
+  },
+  "app.view.mail": {
+    "message": "Posti"
+  },
+  "app.view.notes": {
+    "message": "Muistiinpanot"
+  },
+  "app.view.tasks": {
+    "message": "Tehtävät"
+  },
+  "attachments.message_file": {
+    "message": "viesti"
+  },
+  "attachments.open_as": {
+    "message": "Avaa sovelluksessa…"
+  },
+  "attachments.open_external": {
+    "message": "Avaa oletussovelluksessa"
+  },
+  "attachments.open_preview": {
+    "message": "Esikatsele"
+  },
+  "attachments.open_tab": {
+    "message": "Avaa uudessa välilehdessä"
+  },
+  "attachments.preview.close": {
+    "message": "Sulje"
+  },
+  "attachments.preview.open": {
+    "message": "Avaa toisessa sovelluksessa"
+  },
+  "attachments.save": {
+    "message": "Tallenna…"
+  },
+  "attachments.save_all": {
+    "message": "Tallenna kaikki…"
+  },
+  "attachments.save_dialog_failed": {
+    "message": "Tallennusikkunaa ei voitu avata: {reason}"
+  },
+  "attachments.save_failed": {
+    "message": "Tiedostoa {file} ei voitu tallentaa: {reason}"
+  },
+  "attachments.save_here": {
+    "message": "Tallenna tähän"
+  },
+  "attachments.source_file": {
+    "message": "viestin lähde"
+  },
+  "attachments.winmail_unreadable": {
+    "message": "Tätä winmail.dat-tiedostoa ei voitu lukea."
+  },
+  "auto_reply.cancel": {
+    "message": "Peruuta"
+  },
+  "auto_reply.contacts_only": {
+    "message": "Vastaa vain yhteystiedoissani oleville"
+  },
+  "auto_reply.exchange.address": {
+    "message": "Automaattiset vastaukset edellyttävät, että tilin kirjautumistunnus on sen sähköpostiosoite."
+  },
+  "auto_reply.first_day": {
+    "message": "Ensimmäinen päivä"
+  },
+  "auto_reply.first_day.none": {
+    "message": "Nyt alkaen"
+  },
+  "auto_reply.last_before_first": {
+    "message": "Viimeinen päivä on ennen ensimmäistä."
+  },
+  "auto_reply.last_day": {
+    "message": "Viimeinen päivä"
+  },
+  "auto_reply.last_day.none": {
+    "message": "Kunnes poistetaan käytöstä"
+  },
+  "auto_reply.main_closed": {
+    "message": "Pääikkuna on suljettu."
+  },
+  "auto_reply.message": {
+    "message": "Viesti"
+  },
+  "auto_reply.no_text": {
+    "message": "Kirjoita lähetettävä vastaus."
+  },
+  "auto_reply.on": {
+    "message": "Lähetä automaattisia vastauksia"
+  },
+  "auto_reply.read_failed": {
+    "message": "Asetuksia ei voitu lukea: {reason}"
+  },
+  "auto_reply.reading": {
+    "message": "Luetaan asetuksia…"
+  },
+  "auto_reply.save": {
+    "message": "Tallenna"
+  },
+  "auto_reply.save_failed": {
+    "message": "Ei tallennettu: {reason}"
+  },
+  "auto_reply.saving": {
+    "message": "Tallennetaan…"
+  },
+  "auto_reply.subject": {
+    "message": "Aihe"
+  },
+  "auto_reply.title": {
+    "message": "Automaattiset vastaukset"
+  },
+  "calendar.agenda.empty": {
+    "message": "Ei suunniteltuja"
+  },
+  "calendar.agenda.today": {
+    "message": "Tänään, {day}"
+  },
+  "calendar.all_day": {
+    "message": "Koko päivä"
+  },
+  "calendar.birthday": {
+    "message": "Syntymäpäivä: {name}"
+  },
+  "calendar.birthday.age": {
+    "message": "Syntymäpäivä: {name} ({age})"
+  },
+  "calendar.birthdays": {
+    "message": "Syntymäpäivät"
+  },
+  "calendar.card.accepted": {
+    "message": "Hyväksynyt"
+  },
+  "calendar.card.declined": {
+    "message": "Hylännyt"
+  },
+  "calendar.card.delete": {
+    "message": "Poista"
+  },
+  "calendar.card.edit": {
+    "message": "Muokkaa"
+  },
+  "calendar.card.join": {
+    "message": "Liity"
+  },
+  "calendar.card.more_people": {
+    "message": "{count, plural, one {ja # muu} other {ja # muuta}}"
+  },
+  "calendar.card.no_reply": {
+    "message": "Ei vastausta"
+  },
+  "calendar.card.organizer": {
+    "message": "Järjestäjä"
+  },
+  "calendar.card.tentative": {
+    "message": "Alustava"
+  },
+  "calendar.changed_elsewhere": {
+    "message": "sitä muutettiin tai se poistettiin muualla sillä välin. Kalenteri näyttää sen nyt ajantasaisena."
+  },
+  "calendar.country.australia": {
+    "message": "Australia"
+  },
+  "calendar.country.austria": {
+    "message": "Itävalta"
+  },
+  "calendar.country.brazil": {
+    "message": "Brasilia"
+  },
+  "calendar.country.bulgaria": {
+    "message": "Bulgaria"
+  },
+  "calendar.country.canada": {
+    "message": "Kanada"
+  },
+  "calendar.country.china": {
+    "message": "Kiina"
+  },
+  "calendar.country.croatia": {
+    "message": "Kroatia"
+  },
+  "calendar.country.czechia": {
+    "message": "Tšekki"
+  },
+  "calendar.country.denmark": {
+    "message": "Tanska"
+  },
+  "calendar.country.finland": {
+    "message": "Suomi"
+  },
+  "calendar.country.france": {
+    "message": "Ranska"
+  },
+  "calendar.country.germany": {
+    "message": "Saksa"
+  },
+  "calendar.country.greece": {
+    "message": "Kreikka"
+  },
+  "calendar.country.hungary": {
+    "message": "Unkari"
+  },
+  "calendar.country.india": {
+    "message": "Intia"
+  },
+  "calendar.country.ireland": {
+    "message": "Irlanti"
+  },
+  "calendar.country.italy": {
+    "message": "Italia"
+  },
+  "calendar.country.japan": {
+    "message": "Japani"
+  },
+  "calendar.country.latvia": {
+    "message": "Latvia"
+  },
+  "calendar.country.lithuania": {
+    "message": "Liettua"
+  },
+  "calendar.country.mexico": {
+    "message": "Meksiko"
+  },
+  "calendar.country.netherlands": {
+    "message": "Alankomaat"
+  },
+  "calendar.country.new_zealand": {
+    "message": "Uusi-Seelanti"
+  },
+  "calendar.country.norway": {
+    "message": "Norja"
+  },
+  "calendar.country.poland": {
+    "message": "Puola"
+  },
+  "calendar.country.portugal": {
+    "message": "Portugali"
+  },
+  "calendar.country.romania": {
+    "message": "Romania"
+  },
+  "calendar.country.russia": {
+    "message": "Venäjä"
+  },
+  "calendar.country.slovakia": {
+    "message": "Slovakia"
+  },
+  "calendar.country.slovenia": {
+    "message": "Slovenia"
+  },
+  "calendar.country.spain": {
+    "message": "Espanja"
+  },
+  "calendar.country.sweden": {
+    "message": "Ruotsi"
+  },
+  "calendar.country.switzerland": {
+    "message": "Sveitsi"
+  },
+  "calendar.country.turkey": {
+    "message": "Turkki"
+  },
+  "calendar.country.ukraine": {
+    "message": "Ukraina"
+  },
+  "calendar.country.united_kingdom": {
+    "message": "Iso-Britannia"
+  },
+  "calendar.country.united_states": {
+    "message": "Yhdysvallat"
+  },
+  "calendar.date.agenda": {
+    "message": "%A %-d. %Bta"
+  },
+  "calendar.date.month": {
+    "message": "%B"
+  },
+  "calendar.date.short": {
+    "message": "%a %-d.%-m."
+  },
+  "calendar.date.short_time": {
+    "message": "%a %-d.%-m. %H.%M"
+  },
+  "calendar.date.short_year": {
+    "message": "%a %-d.%-m.%Y"
+  },
+  "calendar.date.weekday": {
+    "message": "%a"
+  },
+  "calendar.delete.button": {
+    "message": "Poista"
+  },
+  "calendar.delete.text": {
+    "message": "Kalenteri ja kaikki sen tapahtumat poistetaan palvelimelta."
+  },
+  "calendar.delete.title": {
+    "message": "Poistetaanko {name}?"
+  },
+  "calendar.dialog.cancel": {
+    "message": "Peruuta"
+  },
+  "calendar.dialog.checking": {
+    "message": "Tarkistetaan linkkiä…"
+  },
+  "calendar.dialog.colour": {
+    "message": "Väri"
+  },
+  "calendar.dialog.country": {
+    "message": "Maa"
+  },
+  "calendar.dialog.edit": {
+    "message": "Muokkaa kalenteria"
+  },
+  "calendar.dialog.holidays": {
+    "message": "Lisää pyhäpäivät"
+  },
+  "calendar.dialog.link": {
+    "message": "Linkki"
+  },
+  "calendar.dialog.link_placeholder": {
+    "message": "https://… tai webcal://…"
+  },
+  "calendar.dialog.name": {
+    "message": "Nimi"
+  },
+  "calendar.dialog.name_or_own": {
+    "message": "Nimi (tyhjänä kalenterin oma)"
+  },
+  "calendar.dialog.new": {
+    "message": "Uusi kalenteri"
+  },
+  "calendar.dialog.no_link": {
+    "message": "Liitä kalenterin linkki."
+  },
+  "calendar.dialog.no_name": {
+    "message": "Anna sille nimi."
+  },
+  "calendar.dialog.not_a_calendar": {
+    "message": "Linkistä ei saatu kalenteria: {reason}"
+  },
+  "calendar.dialog.save": {
+    "message": "Tallenna"
+  },
+  "calendar.dialog.subscribe": {
+    "message": "Tilaa kalenteri"
+  },
+  "calendar.dialog.subscribe_button": {
+    "message": "Tilaa"
+  },
+  "calendar.holidays.name": {
+    "message": "Pyhäpäivät: {country}"
+  },
+  "calendar.import.button": {
+    "message": "Tuo"
+  },
+  "calendar.list.add": {
+    "message": "Lisää kalenteri"
+  },
+  "calendar.list.delete": {
+    "message": "Poista…"
+  },
+  "calendar.list.edit": {
+    "message": "Muokkaa…"
+  },
+  "calendar.list.empty": {
+    "message": "Tällä tilillä ei ole kalentereita."
+  },
+  "calendar.list.export": {
+    "message": "Vie…"
+  },
+  "calendar.list.heading": {
+    "message": "OMAT KALENTERIT"
+  },
+  "calendar.list.holidays": {
+    "message": "Lisää pyhäpäivät…"
+  },
+  "calendar.list.import": {
+    "message": "Tuo tapahtumia…"
+  },
+  "calendar.list.new": {
+    "message": "Uusi kalenteri…"
+  },
+  "calendar.list.subscribe": {
+    "message": "Tilaa kalenteri…"
+  },
+  "calendar.list.unsubscribe": {
+    "message": "Lopeta tilaus…"
+  },
+  "calendar.loading": {
+    "message": "Ladataan…"
+  },
+  "calendar.mini.weekdays": {
+    "message": "ma ti ke to pe la su"
+  },
+  "calendar.month.more": {
+    "message": "{count} lisää"
+  },
+  "calendar.search.none": {
+    "message": "Ei vastaavia tapahtumia"
+  },
+  "calendar.span.agenda": {
+    "message": "Agenda"
+  },
+  "calendar.span.day": {
+    "message": "Päivä"
+  },
+  "calendar.span.month": {
+    "message": "Kuukausi"
+  },
+  "calendar.span.week": {
+    "message": "Viikko"
+  },
+  "calendar.span.work_week": {
+    "message": "Työviikko"
+  },
+  "calendar.span.year": {
+    "message": "Vuosi"
+  },
+  "calendar.subscribe.sample_account": {
+    "message": "Mallitilit eivät säilytä tilauksia. Lisää ensin oma tilisi."
+  },
+  "calendar.subscribed": {
+    "message": "Tilattu"
+  },
+  "calendar.unsubscribe.button": {
+    "message": "Lopeta tilaus"
+  },
+  "calendar.unsubscribe.text": {
+    "message": "Sen tapahtumat poistuvat tämän tilin kalenterista. Lähteessä mikään ei muutu."
+  },
+  "calendar.unsubscribe.title": {
+    "message": "Lopetetaanko kalenterin {name} tilaus?"
+  },
+  "calendar.week_number": {
+    "message": "Vk{week}"
+  },
+  "calendar.when.all_day": {
+    "message": "{day} · Koko päivä"
+  },
+  "calendar.when.all_days": {
+    "message": "{first} – {last} · Koko päivä"
+  },
+  "calendar.when.range": {
+    "message": "{from} – {to}"
+  },
+  "calendar.when.times": {
+    "message": "{day} · {from} – {to}"
+  },
+  "command.ahead": {
+    "message": "Eteenpäin"
+  },
+  "command.back": {
+    "message": "Takaisin"
+  },
+  "command.close_tab": {
+    "message": "Sulje välilehti"
+  },
+  "command.collapse_ribbon": {
+    "message": "Pienennä valintanauha"
+  },
+  "command.delete_folder": {
+    "message": "Poista kansio…"
+  },
+  "command.empty_folder": {
+    "message": "Tyhjennä kansio…"
+  },
+  "command.find": {
+    "message": "Etsi"
+  },
+  "command.import_mail": {
+    "message": "Tuo sähköpostia…"
+  },
+  "command.mark_all_read": {
+    "message": "Merkitse kaikki luetuiksi"
+  },
+  "command.new_contact": {
+    "message": "Uusi yhteystieto"
+  },
+  "command.new_event": {
+    "message": "Uusi tapahtuma"
+  },
+  "command.new_folder": {
+    "message": "Uusi kansio…"
+  },
+  "command.new_mail": {
+    "message": "Uusi sähköposti"
+  },
+  "command.new_note": {
+    "message": "Uusi muistiinpano"
+  },
+  "command.new_task": {
+    "message": "Uusi tehtävä"
+  },
+  "command.next_mail": {
+    "message": "Seuraava viesti"
+  },
+  "command.next_tab": {
+    "message": "Seuraava välilehti"
+  },
+  "command.previous_mail": {
+    "message": "Edellinen viesti"
+  },
+  "command.previous_tab": {
+    "message": "Edellinen välilehti"
+  },
+  "command.quit": {
+    "message": "Lopeta"
+  },
+  "command.rename_folder": {
+    "message": "Nimeä kansio uudelleen…"
+  },
+  "command.select_all": {
+    "message": "Valitse kaikki viestit"
+  },
+  "command.send_receive": {
+    "message": "Tarkista uudet viestit"
+  },
+  "command.settings": {
+    "message": "Asetukset…"
+  },
+  "command.side_pane": {
+    "message": "Sivuruutu"
+  },
+  "command.summarize": {
+    "message": "Tiivistä"
+  },
+  "command.translate": {
+    "message": "Käännä"
+  },
+  "command.zoom_reset": {
+    "message": "Todellinen koko"
+  },
+  "composer.account_gone": {
+    "message": "{address} poistettiin tileistä, joten siitä ei voi lähettää."
+  },
+  "composer.ai": {
+    "message": "AI"
+  },
+  "composer.ai.ask": {
+    "message": "Kysy"
+  },
+  "composer.ai.asking": {
+    "message": "Kysytään…"
+  },
+  "composer.ai.discard": {
+    "message": "Hylkää"
+  },
+  "composer.ai.keep": {
+    "message": "Lisää"
+  },
+  "composer.ai.placeholder": {
+    "message": "Mitä siinä pitäisi lukea? Jos teksti on valittu: miten sitä muutetaan"
+  },
+  "composer.ai.tooltip": {
+    "message": "Kirjoita muistiinpanoista tai muotoile valittu teksti uudelleen"
+  },
+  "composer.attach": {
+    "message": "Liitä tiedosto"
+  },
+  "composer.attach.chooser_failed": {
+    "message": "Tiedostonvalitsinta ei voitu avata: {reason}"
+  },
+  "composer.attach.failed": {
+    "message": "Tiedostoa ”{name}” ei voi liittää: {reason}"
+  },
+  "composer.attach.folder": {
+    "message": "”{name}” on kansio; vain tiedostoja voi liittää."
+  },
+  "composer.attach.prompt": {
+    "message": "Liitä"
+  },
+  "composer.attachment.remove": {
+    "message": "Poista"
+  },
+  "composer.bad_address": {
+    "message": "{field}: ”{wrong}” ei ole sähköpostiosoite."
+  },
+  "composer.cannot_save": {
+    "message": "Luonnosta ei voi tallentaa, koska sen tili tai pääikkuna puuttuu. Kopioi teksti tai hylkää."
+  },
+  "composer.check.no_subject": {
+    "message": "Viestissä ei ole aihetta."
+  },
+  "composer.check.promised_file": {
+    "message": "Viestissä lukee ”{word}”, mutta mitään ei ole liitetty."
+  },
+  "composer.check.send_anyway": {
+    "message": "Lähetetäänkö silti?"
+  },
+  "composer.check.send_untitled": {
+    "message": "Lähetetäänkö ilman aihetta?"
+  },
+  "composer.discard": {
+    "message": "Hylkää"
+  },
+  "composer.discard.text": {
+    "message": "Viestiä ei lähetetä, ja sen luonnos poistetaan."
+  },
+  "composer.discard.title": {
+    "message": "Hylätäänkö tämä viesti?"
+  },
+  "composer.draft_failed": {
+    "message": "Luonnosta ei tallennettu: {reason}"
+  },
+  "composer.field.bcc": {
+    "message": "Piilokopio"
+  },
+  "composer.field.cc": {
+    "message": "Kopio"
+  },
+  "composer.field.from": {
+    "message": "Lähettäjä"
+  },
+  "composer.field.subject": {
+    "message": "Aihe"
+  },
+  "composer.field.to": {
+    "message": "Vastaanottaja"
+  },
+  "composer.format.bold": {
+    "message": "Lihavointi"
+  },
+  "composer.format.bullets": {
+    "message": "Luettelomerkit"
+  },
+  "composer.format.clear": {
+    "message": "Poista muotoilu"
+  },
+  "composer.format.color": {
+    "message": "Tekstin väri"
+  },
+  "composer.format.color.none": {
+    "message": "Ei mitään"
+  },
+  "composer.format.highlight": {
+    "message": "Korostus"
+  },
+  "composer.format.italic": {
+    "message": "Kursivointi"
+  },
+  "composer.format.link": {
+    "message": "Linkki"
+  },
+  "composer.format.link.address": {
+    "message": "Linkin kohde"
+  },
+  "composer.format.link.apply": {
+    "message": "Käytä"
+  },
+  "composer.format.link.remove": {
+    "message": "Poista linkki"
+  },
+  "composer.format.numbers": {
+    "message": "Numerointi"
+  },
+  "composer.format.picture": {
+    "message": "Lisää kuva"
+  },
+  "composer.format.font": {
+    "message": "Fontti"
+  },
+  "composer.format.font.reader": {
+    "message": "Oletusfontti"
+  },
+  "composer.format.size": {
+    "message": "Fonttikoko"
+  },
+  "composer.format.size.reader": {
+    "message": "Oletus"
+  },
+  "composer.format.pasted": {
+    "message": "Liitetty kuva"
+  },
+  "composer.format.picture.not_image": {
+    "message": "{name} ei ole kuva; liitä se sen sijaan."
+  },
+  "composer.format.strike": {
+    "message": "Yliviivaus"
+  },
+  "composer.format.underline": {
+    "message": "Alleviivaus"
+  },
+  "composer.later": {
+    "message": "Lähetä myöhemmin"
+  },
+  "composer.later.pick": {
+    "message": "Valitse päivämäärä ja aika…"
+  },
+  "composer.later.title": {
+    "message": "Lähetysaika"
+  },
+  "composer.main_closed": {
+    "message": "Pääikkuna on suljettu, joten viestiä ei voi lähettää."
+  },
+  "composer.message_not_sent": {
+    "message": "Viestiä ei lähetetty: {reason}"
+  },
+  "composer.new": {
+    "message": "Uusi viesti"
+  },
+  "composer.no_recipient": {
+    "message": "Lisää vähintään yksi vastaanottaja."
+  },
+  "composer.no_sender": {
+    "message": "Mikään tili täällä ei lähetä postia. Ota Posti käyttöön jollekin kohdassa Tilit."
+  },
+  "composer.not_sent": {
+    "message": "Ei lähetetty: {reason}"
+  },
+  "composer.open_failed": {
+    "message": "Uuden viestin ikkunaa ei voitu avata: {reason}"
+  },
+  "composer.receipt": {
+    "message": "Lukukuittaus"
+  },
+  "composer.receipt.tooltip": {
+    "message": "Pyydä ilmoitus, kun viesti on luettu; monet sovellukset ohittavat pyynnön"
+  },
+  "composer.send": {
+    "message": "Lähetä"
+  },
+  "composer.sending": {
+    "message": "Lähetetään…"
+  },
+  "composer.suggestion.group": {
+    "message": "ryhmä · {count, plural, one {# henkilö} other {# henkilöä}}"
+  },
+  "composer.templates": {
+    "message": "Mallit"
+  },
+  "composer.templates.save": {
+    "message": "Tallenna mallina"
+  },
+  "composer.templates.saved": {
+    "message": "Tallennettu malliksi ”{name}”."
+  },
+  "contacts.all": {
+    "message": "Yhteystiedot"
+  },
+  "contacts.bad_address": {
+    "message": "”{address}” ei ole osoite."
+  },
+  "contacts.book.default": {
+    "message": "Omat yhteystiedot"
+  },
+  "contacts.cancel": {
+    "message": "Peruuta"
+  },
+  "contacts.card.birthday": {
+    "message": "Syntymäpäivä"
+  },
+  "contacts.card.email": {
+    "message": "SÄHKÖPOSTI"
+  },
+  "contacts.card.people": {
+    "message": "HENKILÖT"
+  },
+  "contacts.card.phone": {
+    "message": "PUHELIN"
+  },
+  "contacts.delete": {
+    "message": "Poista"
+  },
+  "contacts.delete.button": {
+    "message": "Poista"
+  },
+  "contacts.delete.text": {
+    "message": "Yhteystieto poistetaan tilin osoitteistosta."
+  },
+  "contacts.delete.title": {
+    "message": "Poistetaanko {name}?"
+  },
+  "contacts.directory": {
+    "message": "Hakemisto"
+  },
+  "contacts.edit": {
+    "message": "Muokkaa"
+  },
+  "contacts.edit.title": {
+    "message": "Muokkaa yhteystietoa"
+  },
+  "contacts.exchange.too_many": {
+    "message": "Exchange säilyttää yhteystiedolle kolme osoitetta ja kolme puhelinnumeroa."
+  },
+  "contacts.export.file": {
+    "message": "yhteystiedot"
+  },
+  "contacts.field.email": {
+    "message": "Sähköposti"
+  },
+  "contacts.field.name": {
+    "message": "Nimi"
+  },
+  "contacts.field.one_per_line": {
+    "message": "yksi riviä kohden"
+  },
+  "contacts.field.organization": {
+    "message": "Organisaatio"
+  },
+  "contacts.field.phone": {
+    "message": "Puhelin"
+  },
+  "contacts.field.photo": {
+    "message": "Kuva"
+  },
+  "contacts.group.edit.title": {
+    "message": "Muokkaa ryhmää"
+  },
+  "contacts.group.empty": {
+    "message": "Lisää ryhmään vähintään yksi henkilö."
+  },
+  "contacts.group.members": {
+    "message": "Henkilöt"
+  },
+  "contacts.group.members_hint": {
+    "message": "Yksi riviä kohden: Nimi <osoite>"
+  },
+  "contacts.group.new.title": {
+    "message": "Uusi ryhmä"
+  },
+  "contacts.group.no_card": {
+    "message": "Apple hyväksyy ryhmään vain henkilöt, joilla on yhteystietokortti; lisää ensin kortti näille: {addresses}"
+  },
+  "contacts.group.people": {
+    "message": "{count, plural, one {# henkilö} other {# henkilöä}}"
+  },
+  "contacts.group.unsupported": {
+    "message": "Ryhmiä ei voi luoda eikä muuttaa tällä tilillä."
+  },
+  "contacts.import.button": {
+    "message": "Tuo"
+  },
+  "contacts.loading": {
+    "message": "Ladataan…"
+  },
+  "contacts.missing_name": {
+    "message": "Kirjoita nimi tai osoite."
+  },
+  "contacts.new.title": {
+    "message": "Uusi yhteystieto"
+  },
+  "contacts.none": {
+    "message": "Ei yhteystietoja"
+  },
+  "contacts.none_match": {
+    "message": "Ei vastaavia yhteystietoja"
+  },
+  "contacts.photo.choose": {
+    "message": "Valitse kuva…"
+  },
+  "contacts.photo.not_picture": {
+    "message": "Tiedosto ei ole kuva, jota sovellus pystyy lukemaan."
+  },
+  "contacts.photo.remove": {
+    "message": "Poista"
+  },
+  "contacts.save": {
+    "message": "Tallenna"
+  },
+  "contacts.select": {
+    "message": "Valitse yhteystieto"
+  },
+  "contacts.window_closed": {
+    "message": "Pääikkuna on suljettu."
+  },
+  "contacts.write_to_all": {
+    "message": "Kirjoita kaikille"
+  },
+  "dates.full": {
+    "message": "%A %-d. %Bta %Y"
+  },
+  "dates.month_year": {
+    "message": "%B %Y"
+  },
+  "dates.range": {
+    "message": "{first} – {last}"
+  },
+  "dates.range.date": {
+    "message": "%-d. %Bta %Y"
+  },
+  "dates.range.day_year": {
+    "message": "%-d. %Y"
+  },
+  "dates.range.month_day": {
+    "message": "%-d. %Bta"
+  },
+  "dates.range.month_day_year": {
+    "message": "%-d. %Bta %Y"
+  },
+  "dates.weekday_time": {
+    "message": "%a %H.%M"
+  },
+  "event.add_meeting_link": {
+    "message": "Lisää kokouslinkki"
+  },
+  "event.availability.asking": {
+    "message": "Kysytään…"
+  },
+  "event.availability.day_after": {
+    "message": "Päivä eteenpäin"
+  },
+  "event.availability.day_before": {
+    "message": "Päivä taaksepäin"
+  },
+  "event.availability.free_at": {
+    "message": "Kaikille vapaa klo"
+  },
+  "event.availability.no_free_time": {
+    "message": "Klo 7:00–21:00 välillä ei ole kaikille vapaata aikaa."
+  },
+  "event.availability.unknown": {
+    "message": "ei tiedossa"
+  },
+  "event.calendars_loading": {
+    "message": "Kalentereita ladataan vielä."
+  },
+  "event.cancel": {
+    "message": "Peruuta"
+  },
+  "event.check_availability": {
+    "message": "Tarkista saatavuus"
+  },
+  "event.delete.button": {
+    "message": "Poista"
+  },
+  "event.delete.text": {
+    "message": "Se poistetaan kalenterista palvelimelta."
+  },
+  "event.delete.title": {
+    "message": "Poistetaanko {title}?"
+  },
+  "event.delete.title_untitled": {
+    "message": "Poistetaanko tämä tapahtuma?"
+  },
+  "event.dialog.edit": {
+    "message": "Muokkaa tapahtumaa"
+  },
+  "event.dialog.edit_all": {
+    "message": "Muokkaa kaikkia tapahtumia"
+  },
+  "event.dialog.edit_one": {
+    "message": "Muokkaa tätä tapahtumaa"
+  },
+  "event.dialog.new": {
+    "message": "Uusi tapahtuma"
+  },
+  "event.end_before_start": {
+    "message": "Päättymisaika on ennen alkamisaikaa."
+  },
+  "event.field.all_day": {
+    "message": "Koko päivä"
+  },
+  "event.field.calendar": {
+    "message": "Kalenteri"
+  },
+  "event.field.end": {
+    "message": "Päättyy"
+  },
+  "event.field.every": {
+    "message": "Joka"
+  },
+  "event.field.invite": {
+    "message": "Kutsu"
+  },
+  "event.field.notes": {
+    "message": "Muistiinpanot"
+  },
+  "event.field.place": {
+    "message": "Paikka"
+  },
+  "event.field.private": {
+    "message": "Yksityinen"
+  },
+  "event.field.reminder": {
+    "message": "Muistutus"
+  },
+  "event.field.repeat": {
+    "message": "Toisto"
+  },
+  "event.field.show_as": {
+    "message": "Näytä"
+  },
+  "event.field.start": {
+    "message": "Alkaa"
+  },
+  "event.field.title": {
+    "message": "Nimi"
+  },
+  "event.field.until": {
+    "message": "Päättyy"
+  },
+  "event.field.zone": {
+    "message": "Aikavyöhyke"
+  },
+  "event.invite.bad_addresses": {
+    "message": "Jotkin kutsuttavien osoitteet eivät ole oikein."
+  },
+  "event.invite.none_yet": {
+    "message": "Kirjoita ensin, keitä kutsutaan."
+  },
+  "event.invite.placeholder": {
+    "message": "Kutsuttavien osoitteet, jos niitä on"
+  },
+  "event.main_window_closed": {
+    "message": "Pääikkuna on suljettu."
+  },
+  "event.no_days": {
+    "message": "Valitse päivät."
+  },
+  "event.no_title": {
+    "message": "(Ei otsikkoa)"
+  },
+  "event.no_writable_calendar": {
+    "message": "Tällä tilillä ei ole kalenteria, johon tapahtumia voi lisätä."
+  },
+  "event.reminder.at_start": {
+    "message": "Alkaessa"
+  },
+  "event.reminder.days": {
+    "message": "{count, plural, one {# päivä ennen} other {# päivää ennen}}"
+  },
+  "event.reminder.hours": {
+    "message": "{count, plural, one {# tunti ennen} other {# tuntia ennen}}"
+  },
+  "event.reminder.minutes": {
+    "message": "{count, plural, one {# minuutti ennen} other {# minuuttia ennen}}"
+  },
+  "event.reminder.none": {
+    "message": "Ei mitään"
+  },
+  "event.reminder.weeks": {
+    "message": "{count, plural, one {# viikko ennen} other {# viikkoa ennen}}"
+  },
+  "event.repeat.as_it_is": {
+    "message": "Ennallaan"
+  },
+  "event.repeat.bad_every": {
+    "message": "Toistoväli on 1–99."
+  },
+  "event.repeat.daily": {
+    "message": "Joka päivä"
+  },
+  "event.repeat.every_n": {
+    "message": "{count} {unit} välein"
+  },
+  "event.repeat.monthly": {
+    "message": "Joka kuukausi"
+  },
+  "event.repeat.never": {
+    "message": "Ei koskaan"
+  },
+  "event.repeat.no_end": {
+    "message": "Ei päättymispäivää"
+  },
+  "event.repeat.repeats": {
+    "message": "Toistuu"
+  },
+  "event.repeat.unit.days": {
+    "message": "päivän"
+  },
+  "event.repeat.unit.months": {
+    "message": "kuukauden"
+  },
+  "event.repeat.unit.weeks": {
+    "message": "viikon"
+  },
+  "event.repeat.unit.years": {
+    "message": "vuoden"
+  },
+  "event.repeat.until": {
+    "message": "{day} asti"
+  },
+  "event.repeat.until_before_start": {
+    "message": "Toisto päättyy ennen tapahtuman alkua."
+  },
+  "event.repeat.weekdays": {
+    "message": "Arkipäivisin"
+  },
+  "event.repeat.weekly": {
+    "message": "Joka viikko"
+  },
+  "event.repeat.yearly": {
+    "message": "Joka vuosi"
+  },
+  "event.save": {
+    "message": "Tallenna"
+  },
+  "event.series.all": {
+    "message": "Kaikki tapahtumat"
+  },
+  "event.series.cancel": {
+    "message": "Peruuta"
+  },
+  "event.series.delete.text": {
+    "message": "Poistetaanko vain tämä tapahtuma vai koko sarja?"
+  },
+  "event.series.delete.title": {
+    "message": "Poista toistuva tapahtuma"
+  },
+  "event.series.edit.text": {
+    "message": "Muutetaanko vain tätä tapahtumaa vai koko sarjaa?"
+  },
+  "event.series.edit.title": {
+    "message": "Muokkaa toistuvaa tapahtumaa"
+  },
+  "event.series.move.text": {
+    "message": "Siirretäänkö vain tämä tapahtuma vai koko sarja?"
+  },
+  "event.series.move.title": {
+    "message": "Siirrä toistuva tapahtuma"
+  },
+  "event.series.this": {
+    "message": "Tämä tapahtuma"
+  },
+  "event.show_as.away": {
+    "message": "Poissa"
+  },
+  "event.show_as.busy": {
+    "message": "Varattu"
+  },
+  "event.show_as.free": {
+    "message": "Vapaa"
+  },
+  "event.show_as.tentative": {
+    "message": "Alustava"
+  },
+  "folder.cancel": {
+    "message": "Peruuta"
+  },
+  "folder.connecting": {
+    "message": "Yhdistetään…"
+  },
+  "folder.delete.button": {
+    "message": "Poista"
+  },
+  "folder.delete.label.text": {
+    "message": "Sen viestit säilyvät Kaikki viestit -kansiossa."
+  },
+  "folder.delete.label.title": {
+    "message": "Poistetaanko tunniste {label}?"
+  },
+  "folder.delete.text": {
+    "message": "Kansio, sen alikansiot ja kaikki niiden viestit poistetaan palvelimelta."
+  },
+  "folder.delete.title": {
+    "message": "Poistetaanko {folder} pysyvästi?"
+  },
+  "folder.delete.to_trash.text": {
+    "message": "Kansio ja sen viestit siirretään kansioon {trash}, josta ne voi palauttaa."
+  },
+  "folder.delete.to_trash.title": {
+    "message": "Siirretäänkö {folder} kansioon {trash}?"
+  },
+  "folder.empty.button": {
+    "message": "Tyhjennä"
+  },
+  "folder.empty.text": {
+    "message": "Kaikki sen viestit poistetaan pysyvästi."
+  },
+  "folder.empty.title": {
+    "message": "Tyhjennetäänkö {folder}?"
+  },
+  "folder.failed.create": {
+    "message": "Kansiota ei luotu: {reason}"
+  },
+  "folder.failed.delete": {
+    "message": "Kansiota ei poistettu: {reason}"
+  },
+  "folder.failed.empty": {
+    "message": "Kansiota ei tyhjennetty: {reason}"
+  },
+  "folder.failed.move": {
+    "message": "Kansiota ei siirretty: {reason}"
+  },
+  "folder.failed.rename": {
+    "message": "Kansiota ei nimetty uudelleen: {reason}"
+  },
+  "folder.heading": {
+    "message": "KANSIOT"
+  },
+  "folder.import.button": {
+    "message": "Tuo"
+  },
+  "folder.import.done": {
+    "message": "{count, plural, one {# viesti tuotu.} other {# viestiä tuotu.}}"
+  },
+  "folder.import.failed": {
+    "message": "Sähköpostia ei tuotu: {reason}"
+  },
+  "folder.loading": {
+    "message": "Ladataan…"
+  },
+  "folder.menu.delete": {
+    "message": "Poista kansio"
+  },
+  "folder.menu.empty": {
+    "message": "Tyhjennä kansio"
+  },
+  "folder.menu.import": {
+    "message": "Tuo sähköpostia…"
+  },
+  "folder.menu.new": {
+    "message": "Uusi kansio…"
+  },
+  "folder.menu.rename": {
+    "message": "Nimeä uudelleen…"
+  },
+  "folder.name.missing": {
+    "message": "Anna sille nimi."
+  },
+  "folder.name.placeholder": {
+    "message": "Nimi"
+  },
+  "folder.new.tip": {
+    "message": "Uusi kansio"
+  },
+  "folder.new.title": {
+    "message": "Uusi kansio"
+  },
+  "folder.rename.title": {
+    "message": "Nimeä kansio uudelleen"
+  },
+  "folder.retry": {
+    "message": "Yritä uudelleen"
+  },
+  "folder.role.all": {
+    "message": "Kaikki viestit"
+  },
+  "folder.role.archive": {
+    "message": "Arkisto"
+  },
+  "folder.role.drafts": {
+    "message": "Luonnokset"
+  },
+  "folder.role.flagged": {
+    "message": "Merkityt"
+  },
+  "folder.role.important": {
+    "message": "Tärkeät"
+  },
+  "folder.role.inbox": {
+    "message": "Saapuneet"
+  },
+  "folder.role.junk": {
+    "message": "Roskaposti"
+  },
+  "folder.role.sent": {
+    "message": "Lähetetyt"
+  },
+  "folder.role.trash": {
+    "message": "Poistetut"
+  },
+  "folder.save": {
+    "message": "Tallenna"
+  },
+  "folder.sign_in.browser": {
+    "message": "Sirona Mail avaa selaimessa palvelun {provider}. Kirjaudu siellä ja salli sähköpostin, kalenterin ja yhteystietojen käyttö."
+  },
+  "folder.sign_in.button": {
+    "message": "Kirjaudu"
+  },
+  "folder.sign_in.open_again": {
+    "message": "Avaa {provider} uudelleen"
+  },
+  "folder.sign_in.password": {
+    "message": "Kirjoita tilin salasana. Jotkin palvelut, kuten iCloud, vaativat sovelluskohtaisen salasanan tilin suojausasetuksista."
+  },
+  "folder.sign_in.title": {
+    "message": "Kirjaudu: {address}"
+  },
+  "folder.sign_in.waiting": {
+    "message": "Viimeistele kirjautuminen palvelun {provider} sivulla selaimessa."
+  },
+  "folder.sign_in.with": {
+    "message": "Kirjaudu palvelulla {provider}"
+  },
+  "invitation.accept": {
+    "message": "Hyväksy"
+  },
+  "invitation.answer_failed": {
+    "message": "Kutsuun ei vastattu: {reason}"
+  },
+  "invitation.answering": {
+    "message": "Vastataan…"
+  },
+  "invitation.cancelled": {
+    "message": "Tämä tapahtuma peruutettiin."
+  },
+  "invitation.decline": {
+    "message": "Hylkää"
+  },
+  "invitation.mail.cancel.subject": {
+    "message": "Peruutettu: {title}"
+  },
+  "invitation.mail.cancel.text": {
+    "message": "{who} peruutti tapahtuman {title}, {when}."
+  },
+  "invitation.mail.subject": {
+    "message": "Kutsu: {title}"
+  },
+  "invitation.mail.text": {
+    "message": "{who} kutsuu sinut: {title}, {when}."
+  },
+  "invitation.mail.update.subject": {
+    "message": "Päivitetty: {title}"
+  },
+  "invitation.mail.update.text": {
+    "message": "{who} muutti tapahtumaa {title}. Uusi aika: {when}."
+  },
+  "invitation.organizer": {
+    "message": "Järjestäjä: {who}"
+  },
+  "invitation.remove": {
+    "message": "Poista kalenterista"
+  },
+  "invitation.removed": {
+    "message": "Poistettu kalenteristasi."
+  },
+  "invitation.reply.subject": {
+    "message": "{answer, select, accepted {Hyväksytty} tentative {Alustavasti hyväksytty} other {Hylätty}}: {title}"
+  },
+  "invitation.reply.text": {
+    "message": "{answer, select, accepted {{who} on hyväksynyt kutsun.} tentative {{who} on hyväksynyt kutsun alustavasti.} other {{who} on hylännyt kutsun.}}"
+  },
+  "invitation.sent": {
+    "message": "Kutsut ovat matkalla."
+  },
+  "invitation.tentative": {
+    "message": "Alustava"
+  },
+  "invitation.they_answered": {
+    "message": "{answer, select, accepted {{who} hyväksyi.} tentative {{who} hyväksyi alustavasti.} declined {{who} hylkäsi.} other {{who} vastasi.}}"
+  },
+  "invitation.you_answered": {
+    "message": "{answer, select, accepted {Hyväksyit.} tentative {Hyväksyit alustavasti.} declined {Hylkäsit.} other {Vastasit.}}"
+  },
+  "keys.accounts": {
+    "message": "Vaihda kyseisessä paikassa olevaan tiliin"
+  },
+  "keys.archive": {
+    "message": "Arkistoi valittu viesti"
+  },
+  "keys.close_tab": {
+    "message": "Sulje viestivälilehti"
+  },
+  "keys.delete": {
+    "message": "Poista valittu viesti"
+  },
+  "keys.forward": {
+    "message": "Välitä"
+  },
+  "keys.move": {
+    "message": "Liiku viestiluettelossa"
+  },
+  "keys.new_mail": {
+    "message": "Uusi sähköposti"
+  },
+  "keys.reply": {
+    "message": "Vastaa"
+  },
+  "keys.reply_all": {
+    "message": "Vastaa kaikille"
+  },
+  "keys.search": {
+    "message": "Etsi"
+  },
+  "keys.select_all": {
+    "message": "Valitse kaikki luettelon viestit"
+  },
+  "keys.select_more": {
+    "message": "Valitse lisää viestejä"
+  },
+  "keys.send": {
+    "message": "Lähetä (viestin kirjoituksessa)"
+  },
+  "keys.settings": {
+    "message": "Asetukset"
+  },
+  "keys.spans": {
+    "message": "Päivä, työviikko, viikko, kuukausi, vuosi, agenda"
+  },
+  "keys.step": {
+    "message": "Kalenteri taaksepäin ja eteenpäin"
+  },
+  "keys.switcher": {
+    "message": "Näytä tilit; nuolinäppäimet ja Enter valitsevat, Esc sulkee"
+  },
+  "keys.tabs": {
+    "message": "Seuraava viestivälilehti (Shift: edellinen)"
+  },
+  "keys.title": {
+    "message": "Pikanäppäimet"
+  },
+  "keys.today": {
+    "message": "Kalenteri tähän päivään"
+  },
+  "keys.views": {
+    "message": "Posti, kalenteri, yhteystiedot"
+  },
+  "mail.categories.bad_name": {
+    "message": "”{name}” ei voi olla luokka tässä."
+  },
+  "mail.categories.unsupported": {
+    "message": "Tämä tili ei tallenna luokkia."
+  },
+  "mail.code.copied": {
+    "message": "Kopioitu {code}."
+  },
+  "mail.code.copy": {
+    "message": "Kopioi koodi"
+  },
+  "mail.delete_for_good.button": {
+    "message": "Poista"
+  },
+  "mail.delete_for_good.text": {
+    "message": "Niitä ei voi palauttaa."
+  },
+  "mail.delete_for_good.title": {
+    "message": "{count, plural, =1 {Poistetaanko tämä viesti pysyvästi?} other {Poistetaanko # viestiä pysyvästi?}}"
+  },
+  "mail.done.archived": {
+    "message": "Arkistoitu."
+  },
+  "mail.done.deleted": {
+    "message": "Poistettu."
+  },
+  "mail.done.labelled": {
+    "message": "Lisätty tunniste {label}."
+  },
+  "mail.done.moved": {
+    "message": "Siirretty kansioon {folder}."
+  },
+  "mail.done.to_junk": {
+    "message": "Siirretty Roskapostiin."
+  },
+  "mail.done.to_trash": {
+    "message": "Siirretty roskakoriin."
+  },
+  "mail.done.unlabelled": {
+    "message": "Tunniste {label} poistettu."
+  },
+  "mail.filter": {
+    "message": "Suodata"
+  },
+  "mail.filter.all": {
+    "message": "Kaikki"
+  },
+  "mail.filter.attachments": {
+    "message": "Liitteelliset"
+  },
+  "mail.filter.flagged": {
+    "message": "Merkityt"
+  },
+  "mail.filter.to_me": {
+    "message": "Minulle"
+  },
+  "mail.filter.unread": {
+    "message": "Lukemattomat"
+  },
+  "mail.folder.unknown": {
+    "message": "kansio"
+  },
+  "mail.group.last_week": {
+    "message": "Viime viikko"
+  },
+  "mail.group.today": {
+    "message": "Tänään"
+  },
+  "mail.group.yesterday": {
+    "message": "Eilen"
+  },
+  "mail.labels_gmail_only": {
+    "message": "vain Gmailissa on tunnisteita"
+  },
+  "mail.list.conversations": {
+    "message": "Näytä keskusteluina"
+  },
+  "mail.list.empty": {
+    "message": "Kansiossa {folder} ei ole mitään"
+  },
+  "mail.list.empty.attachments": {
+    "message": "Kansiossa {folder} ei ole liitteellisiä"
+  },
+  "mail.list.empty.flagged": {
+    "message": "Kansiossa {folder} ei ole merkittyjä"
+  },
+  "mail.list.empty.to_me": {
+    "message": "Kansiossa {folder} ei ole sinulle osoitettuja"
+  },
+  "mail.list.empty.unread": {
+    "message": "Kansiossa {folder} ei ole lukemattomia"
+  },
+  "mail.list.loading": {
+    "message": "Ladataan…"
+  },
+  "mail.list.no_results": {
+    "message": "Ei tuloksia"
+  },
+  "mail.list.no_results_in": {
+    "message": "Ei tuloksia kansiossa {folder}"
+  },
+  "mail.list.searching": {
+    "message": "Etsitään…"
+  },
+  "mail.menu.archive": {
+    "message": "Arkistoi"
+  },
+  "mail.menu.block_sender": {
+    "message": "Estä lähettäjä"
+  },
+  "mail.menu.categories": {
+    "message": "Luokat"
+  },
+  "mail.menu.create_rule": {
+    "message": "Luo sääntö…"
+  },
+  "mail.menu.delete": {
+    "message": "Poista"
+  },
+  "mail.menu.flag": {
+    "message": "Merkitse lipulla"
+  },
+  "mail.menu.open_tab": {
+    "message": "Avaa uudessa välilehdessä"
+  },
+  "mail.menu.open_window": {
+    "message": "Avaa uudessa ikkunassa"
+  },
+  "mail.menu.print": {
+    "message": "Tulosta…"
+  },
+  "mail.menu.save_eml": {
+    "message": "Tallenna .eml-muodossa…"
+  },
+  "mail.menu.unflag": {
+    "message": "Poista lippu"
+  },
+  "mail.menu.view_source": {
+    "message": "Näytä lähde"
+  },
+  "mail.missing.all_mail": {
+    "message": "Tällä tilillä ei ole Kaikki viestit -kansiota."
+  },
+  "mail.missing.archive": {
+    "message": "Tällä tilillä ei ole Arkisto-kansiota."
+  },
+  "mail.missing.inbox": {
+    "message": "Tällä tilillä ei ole Saapuneet-kansiota."
+  },
+  "mail.missing.junk": {
+    "message": "Tällä tilillä ei ole Roskaposti-kansiota."
+  },
+  "mail.missing.trash": {
+    "message": "Tällä tilillä ei ole Roskakori-kansiota."
+  },
+  "mail.move_failed": {
+    "message": "Ei siirretty: {reason}"
+  },
+  "mail.new.count": {
+    "message": "{count, plural, one {# uusi viesti} other {# uutta viestiä}}"
+  },
+  "mail.no_subject": {
+    "message": "(Ei aihetta)"
+  },
+  "mail.search.in_all_accounts": {
+    "message": "”{query}” kaikilla tileillä"
+  },
+  "mail.search.in_all_folders": {
+    "message": "”{query}” kaikissa kansioissa"
+  },
+  "mail.search.in_folder": {
+    "message": "”{query}” kansiossa {folder}"
+  },
+  "mail.search.scope.account": {
+    "message": "Kaikki kansiot"
+  },
+  "mail.search.scope.all": {
+    "message": "Kaikki tilit"
+  },
+  "mail.search.scope.folder": {
+    "message": "Tämä kansio"
+  },
+  "mail.sort": {
+    "message": "Lajittelu"
+  },
+  "mail.sort.a_first": {
+    "message": "A ylimmäisenä"
+  },
+  "mail.sort.date": {
+    "message": "Päiväys"
+  },
+  "mail.sort.from": {
+    "message": "Lähettäjä"
+  },
+  "mail.sort.newest_first": {
+    "message": "Uusin ylimpänä"
+  },
+  "mail.sort.oldest_first": {
+    "message": "Vanhin ylimpänä"
+  },
+  "mail.sort.subject": {
+    "message": "Aihe"
+  },
+  "mail.sort.z_first": {
+    "message": "Z ylimmäisenä"
+  },
+  "mail.tab.drop_here": {
+    "message": "Avaa uudessa välilehdessä pudottamalla tähän"
+  },
+  "mail.tab.messages": {
+    "message": "{count, plural, one {# viesti} other {# viestiä}}"
+  },
+  "mail.tab.no_message": {
+    "message": "Ei viestiä"
+  },
+  "mail.undo": {
+    "message": "Kumoa"
+  },
+  "menu.edit": {
+    "message": "Muokkaa"
+  },
+  "menu.file": {
+    "message": "Tiedosto"
+  },
+  "menu.folder": {
+    "message": "Kansio"
+  },
+  "menu.go": {
+    "message": "Siirry"
+  },
+  "menu.help": {
+    "message": "Ohje"
+  },
+  "menu.hide_app": {
+    "message": "Kätke Sirona Mail"
+  },
+  "menu.hide_others": {
+    "message": "Kätke muut"
+  },
+  "menu.message": {
+    "message": "Viesti"
+  },
+  "menu.minimize": {
+    "message": "Pienennä"
+  },
+  "menu.services": {
+    "message": "Palvelut"
+  },
+  "menu.show_all": {
+    "message": "Näytä kaikki"
+  },
+  "menu.tools": {
+    "message": "Työkalut"
+  },
+  "menu.view": {
+    "message": "Katsele"
+  },
+  "menu.zoom": {
+    "message": "Zoomaa"
+  },
+  "notes.change_failed": {
+    "message": "Muistiinpanoa ei voitu tallentaa: {reason}"
+  },
+  "notes.delete": {
+    "message": "Poista muistiinpano"
+  },
+  "notes.empty": {
+    "message": "Ei vielä muistiinpanoja."
+  },
+  "notes.loading": {
+    "message": "Ladataan muistiinpanoja…"
+  },
+  "notes.no_results": {
+    "message": "Ei vastaavia muistiinpanoja."
+  },
+  "notes.none_open": {
+    "message": "Valitse muistiinpano tai kirjoita uusi."
+  },
+  "notify.calendar.not_changed": {
+    "message": "Kalenteria ei muutettu: {reason}"
+  },
+  "notify.calendar_file.failed": {
+    "message": "Kalenteritiedostoa ei käsitelty: {reason}"
+  },
+  "notify.contact.not_changed": {
+    "message": "Yhteystietoa ei muutettu: {reason}"
+  },
+  "notify.contacts_file.failed": {
+    "message": "Yhteystietotiedostoa ei käsitelty: {reason}"
+  },
+  "notify.labels.not_changed": {
+    "message": "Tunnisteita ei muutettu: {reason}"
+  },
+  "notify.reminder.no_title": {
+    "message": "(Ei otsikkoa)"
+  },
+  "notify.reminder.snooze": {
+    "message": "Torkku {minutes} min"
+  },
+  "notify.rule.not_saved": {
+    "message": "Sääntöä ei tallennettu: {reason}"
+  },
+  "outbox.account_gone": {
+    "message": "Tiliä {account} ei enää ole viestin lähettämiseen; viesti on avattu uudelleen."
+  },
+  "outbox.failed": {
+    "message": "”{subject}” ei lähtenyt: {reason}. Se on avattu uudelleen."
+  },
+  "outbox.later": {
+    "message": "Se lähetetään {when}, kun sovellus on käynnissä. Pysäytä avaamalla sen luonnos."
+  },
+  "outbox.save_failed": {
+    "message": "Lähtevät-kansiota ei tallennettu: {reason}"
+  },
+  "outbox.sending": {
+    "message": "Lähetetään…"
+  },
+  "outbox.undo": {
+    "message": "Kumoa"
+  },
+  "outbox.unscheduled": {
+    "message": "Sitä ei lähetetä myöhemmin."
+  },
+  "print.cc": {
+    "message": "Kopio"
+  },
+  "print.date": {
+    "message": "%A %-d. %Bta %Y %H.%M"
+  },
+  "print.date_label": {
+    "message": "Päiväys"
+  },
+  "print.from": {
+    "message": "Lähettäjä"
+  },
+  "print.open_first": {
+    "message": "Avaa viesti ja tulosta se sitten."
+  },
+  "print.to": {
+    "message": "Vastaanottaja"
+  },
+  "print.write_failed": {
+    "message": "Tulostettavaa sivua ei voitu kirjoittaa: {reason}"
+  },
+  "profile.backup.done": {
+    "message": "Profiili varmuuskopioitiin kohteeseen {path}"
+  },
+  "profile.backup.failed": {
+    "message": "Varmuuskopiointi epäonnistui: {reason}"
+  },
+  "profile.backup.here": {
+    "message": "Varmuuskopioi tähän"
+  },
+  "profile.backup.picker_failed": {
+    "message": "Kansionvalitsinta ei voitu avata: {reason}"
+  },
+  "profile.cancel": {
+    "message": "Peruuta"
+  },
+  "profile.change.button": {
+    "message": "Vaihda salasana"
+  },
+  "profile.change.done": {
+    "message": "Pääsalasana vaihdettu."
+  },
+  "profile.change.title": {
+    "message": "Vaihda pääsalasana"
+  },
+  "profile.field.current": {
+    "message": "Nykyinen salasana"
+  },
+  "profile.field.master": {
+    "message": "Pääsalasana"
+  },
+  "profile.field.new": {
+    "message": "Uusi salasana"
+  },
+  "profile.field.repeat": {
+    "message": "Toista salasana"
+  },
+  "profile.forget.button": {
+    "message": "Unohda kirjautumiset"
+  },
+  "profile.forget.text": {
+    "message": "Tilit, viestit ja asetukset säilyvät; kirjaudut jokaiselle tilille uudelleen."
+  },
+  "profile.forget.title": {
+    "message": "Unohdetaanko tallennetut kirjautumiset?"
+  },
+  "profile.forgot": {
+    "message": "Unohdin sen"
+  },
+  "profile.problem.differ": {
+    "message": "Salasanat eivät täsmää."
+  },
+  "profile.problem.not_saved": {
+    "message": "Profiilia ei voitu tallentaa."
+  },
+  "profile.problem.too_short": {
+    "message": "Vähintään 8 merkkiä."
+  },
+  "profile.problem.wrong": {
+    "message": "Se ei ole pääsalasana."
+  },
+  "profile.remove.about": {
+    "message": "Tallennetut kirjautumiset toimivat silloin vain tällä tietokoneella."
+  },
+  "profile.remove.button": {
+    "message": "Poista salasana"
+  },
+  "profile.remove.done": {
+    "message": "Pääsalasana poistettu."
+  },
+  "profile.remove.title": {
+    "message": "Poista pääsalasana"
+  },
+  "profile.set.about": {
+    "message": "Se lukitsee tallennetut kirjautumisesi. Kun palautat profiilin uuteen järjestelmään, kirjoitat sen kerran ja jatkat siitä, mihin jäit. Unohtunutta salasanaa ei voi palauttaa."
+  },
+  "profile.set.button": {
+    "message": "Aseta salasana"
+  },
+  "profile.set.done": {
+    "message": "Pääsalasana asetettu."
+  },
+  "profile.set.title": {
+    "message": "Aseta pääsalasana"
+  },
+  "profile.unlock.about": {
+    "message": "Käytä profiilin tallennettuja kirjautumisia kirjoittamalla sen pääsalasana."
+  },
+  "profile.unlock.button": {
+    "message": "Avaa"
+  },
+  "profile.unlock.done": {
+    "message": "Tallennetut kirjautumiset avattu."
+  },
+  "profile.unlock.title": {
+    "message": "Avaa profiilin lukitus"
+  },
+  "profile.working": {
+    "message": "Käsitellään…"
+  },
+  "rail.accounts": {
+    "message": "Tilit"
+  },
+  "rail.add_account": {
+    "message": "Lisää tili"
+  },
+  "rail.menu.about": {
+    "message": "Tietoja Sirona Mailista"
+  },
+  "rail.menu.accounts": {
+    "message": "Tilit…"
+  },
+  "rail.menu.add_account": {
+    "message": "Lisää tili…"
+  },
+  "rail.menu.rules": {
+    "message": "Säännöt…"
+  },
+  "rail.menu.settings": {
+    "message": "Asetukset…"
+  },
+  "rail.menu.shortcuts": {
+    "message": "Pikanäppäimet"
+  },
+  "rail.narrow": {
+    "message": "Vain kuvakkeet"
+  },
+  "rail.settings": {
+    "message": "Asetukset"
+  },
+  "rail.switcher_keys": {
+    "message": "{key}1…9 vaihtaa · {key}0 avaa"
+  },
+  "rail.wide": {
+    "message": "Näytä nimet kuvakkeiden vieressä"
+  },
+  "reading.add_contact": {
+    "message": "Lisää yhteystietoihin"
+  },
+  "reading.conversation": {
+    "message": "Myös tässä keskustelussa"
+  },
+  "reading.copy": {
+    "message": "Kopioi"
+  },
+  "reading.date": {
+    "message": "%a %-d.%-m.%Y %H.%M"
+  },
+  "reading.edit_draft": {
+    "message": "Muokkaa luonnosta"
+  },
+  "reading.forward": {
+    "message": "Välitä"
+  },
+  "reading.link.open": {
+    "message": "Avaa silti"
+  },
+  "reading.link.text": {
+    "message": "Tekstissä lukee {named}, mutta linkki vie osoitteeseen {url}. Viesti, joka kätkee linkin kohteen, on usein huijaus."
+  },
+  "reading.link.title": {
+    "message": "Tämä linkki avaa osoitteen {url}"
+  },
+  "reading.loading": {
+    "message": "Ladataan…"
+  },
+  "reading.none": {
+    "message": "Valitse luettava kohde"
+  },
+  "reading.pictures.always": {
+    "message": "Aina tältä lähettäjältä"
+  },
+  "reading.pictures.hidden": {
+    "message": "Internetistä haettavat kuvat on piilotettu yksityisyytesi suojaamiseksi."
+  },
+  "reading.pictures.show": {
+    "message": "Näytä kuvat"
+  },
+  "reading.reply": {
+    "message": "Vastaa"
+  },
+  "reading.reply_all": {
+    "message": "Vastaa kaikille"
+  },
+  "reading.selected": {
+    "message": "{count, plural, one {# viesti valittu} other {# viestiä valittu}}"
+  },
+  "reading.to": {
+    "message": "Vastaanottaja: {address}"
+  },
+  "receipts.asked": {
+    "message": "Lähettäjä pyysi ilmoitusta, kun luet tämän."
+  },
+  "receipts.ignore": {
+    "message": "Ohita"
+  },
+  "receipts.send": {
+    "message": "Lähetä kuittaus"
+  },
+  "respond.quote.date": {
+    "message": "%a %-d.%-m.%Y %H.%M"
+  },
+  "respond.quote.header": {
+    "message": "{from} kirjoitti {date}:"
+  },
+  "ribbon.accounts": {
+    "message": "Tilit"
+  },
+  "ribbon.actions": {
+    "message": "Toiminnot"
+  },
+  "ribbon.ai": {
+    "message": "AI"
+  },
+  "ribbon.arrange": {
+    "message": "Järjestä"
+  },
+  "ribbon.clean_up": {
+    "message": "Siivoa"
+  },
+  "ribbon.delete": {
+    "message": "Poista"
+  },
+  "ribbon.go_to": {
+    "message": "Siirry"
+  },
+  "ribbon.home": {
+    "message": "Aloitus"
+  },
+  "ribbon.import": {
+    "message": "Tuo"
+  },
+  "ribbon.mail": {
+    "message": "Posti"
+  },
+  "ribbon.move": {
+    "message": "Siirrä"
+  },
+  "ribbon.new": {
+    "message": "Uusi"
+  },
+  "ribbon.options": {
+    "message": "Valinnat"
+  },
+  "ribbon.reading": {
+    "message": "Lukeminen"
+  },
+  "ribbon.respond": {
+    "message": "Vastaa"
+  },
+  "ribbon.send_receive": {
+    "message": "Lähetä/vastaanota"
+  },
+  "ribbon.share": {
+    "message": "Jaa"
+  },
+  "ribbon.show": {
+    "message": "Näytä"
+  },
+  "ribbon.tags": {
+    "message": "Tunnisteet"
+  },
+  "ribbon.zoom": {
+    "message": "Zoomaa"
+  },
+  "rules.account_read_failed": {
+    "message": "Tilin sääntöjä ei voitu lukea: {reason}"
+  },
+  "rules.attachment": {
+    "message": "Sisältää liitteen"
+  },
+  "rules.bad_forward": {
+    "message": "Edelleenlähetys vaatii sähköpostiosoitteen."
+  },
+  "rules.cancel": {
+    "message": "Peruuta"
+  },
+  "rules.close": {
+    "message": "Sulje"
+  },
+  "rules.delete": {
+    "message": "Poista"
+  },
+  "rules.delete.title": {
+    "message": "Poistetaanko tämä sääntö?"
+  },
+  "rules.dont_move": {
+    "message": "Älä siirrä"
+  },
+  "rules.edit": {
+    "message": "Muokkaa sääntöä"
+  },
+  "rules.empty": {
+    "message": "Ei vielä sääntöjä."
+  },
+  "rules.field.forward": {
+    "message": "Lähetä edelleen"
+  },
+  "rules.field.from": {
+    "message": "Lähettäjä sisältää"
+  },
+  "rules.field.move_to": {
+    "message": "Siirrä kansioon"
+  },
+  "rules.field.name": {
+    "message": "Nimi"
+  },
+  "rules.field.subject": {
+    "message": "Aihe sisältää"
+  },
+  "rules.field.to": {
+    "message": "Vastaanottaja sisältää"
+  },
+  "rules.flag": {
+    "message": "Merkitse lipulla"
+  },
+  "rules.forward.local": {
+    "message": "Edelleenlähetys edellyttää palvelimella olevia sääntöjä; tämän tilin säännöt suoritetaan sovelluksessa."
+  },
+  "rules.heading.then": {
+    "message": "TEE TÄMÄ"
+  },
+  "rules.heading.when": {
+    "message": "KUN UUSI VIESTI SAAPUU"
+  },
+  "rules.local": {
+    "message": "Palvelin ei säilytä sääntöjä, joten Sirona Mail suorittaa ne uusille Saapuneet-viesteille, kun sovellus on auki."
+  },
+  "rules.locked": {
+    "message": "Tekee enemmän kuin tässä näkyy; muuta sitä verkossa."
+  },
+  "rules.main_closed": {
+    "message": "Pääikkuna on suljettu."
+  },
+  "rules.mark_read": {
+    "message": "Merkitse luetuksi"
+  },
+  "rules.need_then": {
+    "message": "Kerro, mitä tehdään: siirrä, merkitse luetuksi tai poista."
+  },
+  "rules.need_when": {
+    "message": "Kerro, mitkä viestit: täytä Lähettäjä, Vastaanottaja tai Aihe."
+  },
+  "rules.new": {
+    "message": "Uusi sääntö"
+  },
+  "rules.off": {
+    "message": "Pois"
+  },
+  "rules.raise": {
+    "message": "Siirrä ylös: se tarkistetaan ennen yläpuolella olevaa"
+  },
+  "rules.read_failed": {
+    "message": "Sääntöjä ei voitu lukea: {reason}"
+  },
+  "rules.reading": {
+    "message": "Luetaan sääntöjä…"
+  },
+  "rules.run": {
+    "message": "Suorita Saapuneet-kansiossa"
+  },
+  "rules.sample": {
+    "message": "Mallitilit eivät säilytä sääntöjä. Lisää ensin oma tilisi."
+  },
+  "rules.save": {
+    "message": "Tallenna"
+  },
+  "rules.still_reading": {
+    "message": "Tilin sääntöjä luetaan vielä; yritä hetken kuluttua uudelleen."
+  },
+  "rules.summary.attachment": {
+    "message": "sisältää liitteen"
+  },
+  "rules.summary.delete": {
+    "message": "poista"
+  },
+  "rules.summary.every": {
+    "message": "Jokainen viesti"
+  },
+  "rules.summary.flag": {
+    "message": "merkitse lipulla"
+  },
+  "rules.summary.forward": {
+    "message": "lähetä edelleen: {to}"
+  },
+  "rules.summary.from": {
+    "message": "Lähettäjä sisältää ”{text}”"
+  },
+  "rules.summary.mark_read": {
+    "message": "merkitse luetuksi"
+  },
+  "rules.summary.move_to": {
+    "message": "siirrä kansioon {folder}"
+  },
+  "rules.summary.subject": {
+    "message": "Aihe sisältää ”{text}”"
+  },
+  "rules.summary.to": {
+    "message": "Vastaanottaja sisältää ”{text}”"
+  },
+  "rules.title": {
+    "message": "Tilin {account} säännöt"
+  },
+  "settings.ai.hint": {
+    "message": "Pois, kunnes otat sen käyttöön. Valitse AI-palvelu ja liitä API-avain sen tililtäsi; mallit näytetään sen jälkeen. Teksti lähetetään vain kyseiseen palveluun. Ollaman tai LM Studion kanssa mitään ei lähde tältä tietokoneelta."
+  },
+  "settings.ai.key": {
+    "message": "API-avain"
+  },
+  "settings.ai.key_saved": {
+    "message": "Tallennettu; kirjoita korvataksesi, tyhjennä poistaaksesi"
+  },
+  "settings.ai.model": {
+    "message": "Malli"
+  },
+  "settings.ai.never": {
+    "message": "Ei lähetetä koskaan: salattu posti, kirjautumiskoodit, salasanan palautukset eikä Roskapostin viestit. Viestistä lähtee enintään 12 000 merkkiä."
+  },
+  "settings.ai.not_allowed": {
+    "message": "Salaamaton http:// on sallittu vain tämän tietokoneen palvelimelle; käytä https://."
+  },
+  "settings.ai.on": {
+    "message": "Käytä AI:ta"
+  },
+  "settings.ai.review": {
+    "message": "Näytä ennen lähettämistä, mitä viestin AI-kirjoitus lähettää"
+  },
+  "settings.ai.review_group": {
+    "message": "Ennen lähettämistä"
+  },
+  "settings.ai.sent": {
+    "message": "Lähetetyt viimeisten 30 päivän aikana"
+  },
+  "settings.ai.sent_hint": {
+    "message": "Jokainen pyyntö täsmälleen lähetetyssä muodossa, säilytetään tällä tietokoneella."
+  },
+  "settings.ai.server": {
+    "message": "Osoite"
+  },
+  "settings.ai.server_group": {
+    "message": "Mallipalvelin"
+  },
+  "settings.apply": {
+    "message": "Käytä"
+  },
+  "settings.autostart": {
+    "message": "Käynnistä järjestelmän mukana"
+  },
+  "settings.autostart.failed": {
+    "message": "Käynnistystä järjestelmän mukana ei voitu asettaa: {reason}"
+  },
+  "settings.badge": {
+    "message": "Sovelluskuvake"
+  },
+  "settings.badge.show": {
+    "message": "Näytä lukemattomien määrä tehtäväpalkin kuvakkeessa"
+  },
+  "settings.blocked": {
+    "message": "Estetyt lähettäjät"
+  },
+  "settings.blocked.list": {
+    "message": "Estetty"
+  },
+  "settings.cancel": {
+    "message": "Peruuta"
+  },
+  "settings.command_bar.ribbon": {
+    "message": "Valintanauha"
+  },
+  "settings.command_bar.simplified": {
+    "message": "Yksinkertaistettu valintanauha"
+  },
+  "settings.command_bar.toolbar": {
+    "message": "Työkalurivi"
+  },
+  "settings.commands": {
+    "message": "Komennot"
+  },
+  "settings.density": {
+    "message": "Tiheys"
+  },
+  "settings.density.compact": {
+    "message": "Tiivis"
+  },
+  "settings.density.normal": {
+    "message": "Normaali"
+  },
+  "settings.density.roomy": {
+    "message": "Väljä"
+  },
+  "settings.directory": {
+    "message": "Yrityksen hakemisto (LDAP)"
+  },
+  "settings.directory.address": {
+    "message": "Palvelin"
+  },
+  "settings.directory.base": {
+    "message": "Hakukanta"
+  },
+  "settings.directory.hint": {
+    "message": "Sieltä löytyviä henkilöitä ehdotetaan, kun kirjoitat osoitetta."
+  },
+  "settings.directory.password": {
+    "message": "Salasana"
+  },
+  "settings.directory.user": {
+    "message": "Käyttäjä"
+  },
+  "settings.empty": {
+    "message": "Roskakori ja roskaposti"
+  },
+  "settings.empty.after": {
+    "message": "Poista viestit roskakorista ja roskapostista, kun on kulunut"
+  },
+  "settings.empty.days": {
+    "message": "päivää"
+  },
+  "settings.empty.hint": {
+    "message": "Lasketaan siitä, kun sovellus näki viestin siellä ensi kerran, sovelluksen ollessa käynnissä."
+  },
+  "settings.first_day": {
+    "message": "Viikon ensimmäinen päivä"
+  },
+  "settings.first_day.monday": {
+    "message": "Maanantai"
+  },
+  "settings.first_day.saturday": {
+    "message": "Lauantai"
+  },
+  "settings.first_day.sunday": {
+    "message": "Sunnuntai"
+  },
+  "settings.forget": {
+    "message": "Unohda"
+  },
+  "settings.language": {
+    "message": "Kieli"
+  },
+  "settings.language.system": {
+    "message": "Järjestelmän mukaan"
+  },
+  "settings.mark_read": {
+    "message": "Luetuksi merkitseminen"
+  },
+  "settings.mark_read.after": {
+    "message": "Merkitse luetuksi, kun on kulunut"
+  },
+  "settings.mark_read.seconds": {
+    "message": "sekuntia"
+  },
+  "settings.master": {
+    "message": "Pääsalasana"
+  },
+  "settings.master.change": {
+    "message": "Vaihda…"
+  },
+  "settings.master.forget_here": {
+    "message": "Unohda tällä tietokoneella"
+  },
+  "settings.master.forgotten": {
+    "message": "Seuraavalla käynnistyksellä pyydetään pääsalasana."
+  },
+  "settings.master.locked": {
+    "message": "Tallennetut kirjautumiset on lukittu. Käytä niitä tällä tietokoneella kirjoittamalla pääsalasana."
+  },
+  "settings.master.none": {
+    "message": "Ilman pääsalasanaa tallennetut kirjautumiset toimivat vain tällä tietokoneella. Uuden järjestelmäasennuksen jälkeen kirjaudut jokaiselle tilille uudelleen."
+  },
+  "settings.master.remove": {
+    "message": "Poista…"
+  },
+  "settings.master.set": {
+    "message": "Tallennetut kirjautumiset on lukittu pääsalasanallasi. Kun palautat profiilin, jatka kirjoittamalla se kerran."
+  },
+  "settings.master.set_button": {
+    "message": "Aseta pääsalasana…"
+  },
+  "settings.master.unlock": {
+    "message": "Avaa…"
+  },
+  "settings.menu_bar": {
+    "message": "Näytä valikkorivi"
+  },
+  "settings.ok": {
+    "message": "OK"
+  },
+  "settings.page.ai": {
+    "message": "AI-avustaja"
+  },
+  "settings.page.appearance": {
+    "message": "Ulkoasu"
+  },
+  "settings.page.calendar": {
+    "message": "Kalenteri"
+  },
+  "settings.page.mail": {
+    "message": "Posti"
+  },
+  "settings.page.profile": {
+    "message": "Profiili"
+  },
+  "settings.pictures": {
+    "message": "Kuvat"
+  },
+  "settings.pictures.always": {
+    "message": "Näytä kuvat aina"
+  },
+  "settings.pictures.hint": {
+    "message": "Internetistä haettavat kuvat voivat kertoa lähettäjälle, että avasit viestin."
+  },
+  "settings.pictures.trusted": {
+    "message": "Näytetään aina lähettäjiltä"
+  },
+  "settings.profile.back_up": {
+    "message": "Varmuuskopioi profiili…"
+  },
+  "settings.profile.folder": {
+    "message": "Profiilikansio"
+  },
+  "settings.profile.move_hint": {
+    "message": "Siirry uuteen tietokoneeseen palauttamalla varmuuskopio sen profiilikansioon."
+  },
+  "settings.templates": {
+    "message": "Mallit"
+  },
+  "settings.templates.remove": {
+    "message": "Poista"
+  },
+  "settings.text_size": {
+    "message": "Tekstin koko"
+  },
+  "settings.text_size.larger": {
+    "message": "Suurempi"
+  },
+  "settings.text_size.largest": {
+    "message": "Suurin"
+  },
+  "settings.text_size.normal": {
+    "message": "Normaali"
+  },
+  "settings.text_size.smaller": {
+    "message": "Pienempi"
+  },
+  "settings.theme": {
+    "message": "Teema"
+  },
+  "settings.theme.dark": {
+    "message": "Tumma"
+  },
+  "settings.theme.light": {
+    "message": "Vaalea"
+  },
+  "settings.theme.system": {
+    "message": "Järjestelmä"
+  },
+  "settings.title": {
+    "message": "Asetukset"
+  },
+  "settings.tray.show": {
+    "message": "Näytä kuvake ilmaisinalueella"
+  },
+  "settings.undo_send": {
+    "message": "Kumoa lähetys"
+  },
+  "settings.undo_send.off": {
+    "message": "Pois"
+  },
+  "settings.undo_send.seconds": {
+    "message": "{seconds} s"
+  },
+  "settings.updates": {
+    "message": "Päivitykset"
+  },
+  "settings.updates.check": {
+    "message": "Ilmoita, kun uusi versio julkaistaan"
+  },
+  "settings.work_hours": {
+    "message": "Työaika"
+  },
+  "settings.zone": {
+    "message": "Toinen aikavyöhyke"
+  },
+  "settings.zone.find": {
+    "message": "Etsi kaupunki"
+  },
+  "settings.zone.none": {
+    "message": "Ei mitään"
+  },
+  "share.choose": {
+    "message": "Valitse siirrettävät tilit."
+  },
+  "share.code_apart": {
+    "message": "Anna koodi erillään tekstistä, esim. suullisesti; pelkkä teksti ei avaa mitään."
+  },
+  "share.copy": {
+    "message": "Kopioi teksti"
+  },
+  "share.how": {
+    "message": "Toisessa laitteessa: Tilit › Lisää toisesta laitteesta ja sitten tämä koodi."
+  },
+  "share.make": {
+    "message": "Luo koodi"
+  },
+  "share.making": {
+    "message": "Luodaan…"
+  },
+  "share.no_oauth": {
+    "message": "Google- ja Microsoft-kirjautumisia ei siirretä: toinen laite kirjautuu itse."
+  },
+  "share.no_qr": {
+    "message": "Liian pitkä QR-koodiksi; siirrä teksti tai tiedosto."
+  },
+  "share.not_saved": {
+    "message": "Ei tallennettu: {reason}"
+  },
+  "share.passwords": {
+    "message": "Salasanoineen"
+  },
+  "share.receive.about": {
+    "message": "Liitä toisesta laitteesta jaettu teksti tai avaa sen tiedosto."
+  },
+  "share.receive.add": {
+    "message": "Lisää tilit"
+  },
+  "share.receive.added": {
+    "message": "{count, plural, =0 {Kaikki nämä tilit ovat jo täällä.} one {# tili lisättiin.} other {# tiliä lisättiin.}}"
+  },
+  "share.receive.code": {
+    "message": "Koodi"
+  },
+  "share.receive.not_added": {
+    "message": "Osoitetta {address} ei lisätty: {reason}"
+  },
+  "share.receive.open": {
+    "message": "Avaa tiedosto…"
+  },
+  "share.receive.opening": {
+    "message": "Avataan…"
+  },
+  "share.receive.title": {
+    "message": "Lisää toisesta laitteesta"
+  },
+  "share.receive.unreadable": {
+    "message": "Tiedostoa ei voitu lukea: {reason}"
+  },
+  "share.save": {
+    "message": "Tallenna tiedostoon…"
+  },
+  "share.saved": {
+    "message": "Tallennettu: {path}."
+  },
+  "share.title": {
+    "message": "Jaa tilejä"
+  },
+  "shared.add": {
+    "message": "Lisää"
+  },
+  "shared.address": {
+    "message": "Osoite"
+  },
+  "shared.asking": {
+    "message": "Kysytään palvelimelta…"
+  },
+  "shared.bad_address": {
+    "message": "Kirjoita yksi sähköpostiosoite."
+  },
+  "shared.exists": {
+    "message": "Tämä osoite on jo avattu täällä."
+  },
+  "shared.intro.address": {
+    "message": "Kirjoita postilaatikon osoite, jonka {owner} saa avata, esim. tiimin jaettu postilaatikko. Kirjautuminen tapahtuu tilinä {owner}."
+  },
+  "shared.intro.listed": {
+    "message": "Muiden tämän tilin kanssa palvelimella jakamat postilaatikot. Valitse yksi:"
+  },
+  "shared.list_failed": {
+    "message": "Jaettuja postilaatikoita ei voitu luetella: {reason}"
+  },
+  "shared.name": {
+    "message": "Nimi"
+  },
+  "shared.none": {
+    "message": "Palvelimella ei ole tämän tilin kanssa jaettuja postilaatikoita."
+  },
+  "shared.note": {
+    "message": "Siitä lähettämäsi posti lähtee tästä osoitteesta; palvelimen on sallittava tämän tilin lähettää sinä osoitteena."
+  },
+  "shared.pick_one": {
+    "message": "Valitse postilaatikko luettelosta."
+  },
+  "shared.title": {
+    "message": "Lisää jaettu postilaatikko"
+  },
+  "shared.unoffered": {
+    "message": "Tämä tili ei voi avata jaettuja postilaatikoita: Gmailissa ja POP3:ssa niitä ei ole."
+  },
+  "snooze.button": {
+    "message": "Torkku"
+  },
+  "snooze.done": {
+    "message": "Torkutettu: {when}."
+  },
+  "snooze.folder_failed": {
+    "message": "Kansiota {folder} ei voitu luoda."
+  },
+  "snooze.later_today": {
+    "message": "Myöhemmin tänään"
+  },
+  "snooze.next_week": {
+    "message": "Ensi viikolla"
+  },
+  "snooze.pick": {
+    "message": "Valitse päivämäärä ja aika…"
+  },
+  "snooze.pick.action": {
+    "message": "Torkku"
+  },
+  "snooze.pick.title": {
+    "message": "Torkuta kunnes"
+  },
+  "snooze.save_failed": {
+    "message": "Torkutuksia ei tallennettu: {reason}"
+  },
+  "snooze.this_weekend": {
+    "message": "Tänä viikonloppuna"
+  },
+  "snooze.tomorrow": {
+    "message": "Huomenna"
+  },
+  "snooze.when": {
+    "message": "%a %-d.%-m. %H.%M"
+  },
+  "tasks.cancel": {
+    "message": "Peruuta"
+  },
+  "tasks.change_failed": {
+    "message": "Tehtävää ei muutettu: {reason}"
+  },
+  "tasks.completed": {
+    "message": "Valmiit ({count})"
+  },
+  "tasks.delete": {
+    "message": "Poista"
+  },
+  "tasks.dialog.edit": {
+    "message": "Muokkaa tehtävää"
+  },
+  "tasks.due": {
+    "message": "Määräpäivä {due}"
+  },
+  "tasks.edit": {
+    "message": "Muokkaa"
+  },
+  "tasks.empty": {
+    "message": "Tässä luettelossa ei ole tehtäviä."
+  },
+  "tasks.field.due": {
+    "message": "Määräpäivä"
+  },
+  "tasks.field.notes": {
+    "message": "Muistiinpanot"
+  },
+  "tasks.field.title": {
+    "message": "Nimi"
+  },
+  "tasks.loading": {
+    "message": "Ladataan…"
+  },
+  "tasks.no_due": {
+    "message": "Ei määräpäivää"
+  },
+  "tasks.no_lists": {
+    "message": "Tällä tilillä ei ole tehtäväluetteloita."
+  },
+  "tasks.no_results": {
+    "message": "Ei vastaavia tehtäviä."
+  },
+  "tasks.save": {
+    "message": "Tallenna"
+  },
+  "tasks.title": {
+    "message": "Tehtävät"
+  },
+  "templates.no_subject": {
+    "message": "(Ei aihetta)"
+  },
+  "time.at": {
+    "message": "Kello"
+  },
+  "time.cancel": {
+    "message": "Peruuta"
+  },
+  "time.in_past": {
+    "message": "Valitse aika, joka on vielä edessäpäin."
+  },
+  "toolbar.archive": {
+    "message": "Arkistoi"
+  },
+  "toolbar.back": {
+    "message": "Takaisin"
+  },
+  "toolbar.delete": {
+    "message": "Poista"
+  },
+  "toolbar.export_contacts": {
+    "message": "Vie…"
+  },
+  "toolbar.export_contacts.tip": {
+    "message": "Tallenna kaikki .vcf-tiedostoon"
+  },
+  "toolbar.flag": {
+    "message": "Lippu"
+  },
+  "toolbar.forward": {
+    "message": "Eteenpäin"
+  },
+  "toolbar.forward_mail": {
+    "message": "Välitä"
+  },
+  "toolbar.icon_size": {
+    "message": "Kuvakkeen koko"
+  },
+  "toolbar.icon_size.default": {
+    "message": "Oletus"
+  },
+  "toolbar.icon_size.huge": {
+    "message": "Valtava (48×48)"
+  },
+  "toolbar.icon_size.large": {
+    "message": "Suuri (32×32)"
+  },
+  "toolbar.icon_size.medium": {
+    "message": "Keskikoko (22×22)"
+  },
+  "toolbar.icon_size.small": {
+    "message": "Pieni (16×16)"
+  },
+  "toolbar.import_contacts": {
+    "message": "Tuo…"
+  },
+  "toolbar.import_contacts.tip": {
+    "message": "Lisää .vcf-tiedoston henkilöt"
+  },
+  "toolbar.label": {
+    "message": "Tunniste"
+  },
+  "toolbar.label.remove": {
+    "message": "Poista ”{name}”"
+  },
+  "toolbar.light_mail": {
+    "message": "Vaalea viesti"
+  },
+  "toolbar.light_mail.off": {
+    "message": "Näytä viesti tummassa tilassa"
+  },
+  "toolbar.light_mail.on": {
+    "message": "Näytä viesti vaaleassa tilassa"
+  },
+  "toolbar.move": {
+    "message": "Siirrä"
+  },
+  "toolbar.new_contact": {
+    "message": "Uusi yhteystieto"
+  },
+  "toolbar.new_event": {
+    "message": "Uusi tapahtuma"
+  },
+  "toolbar.new_group": {
+    "message": "Uusi ryhmä"
+  },
+  "toolbar.new_mail": {
+    "message": "Uusi viesti"
+  },
+  "toolbar.new_note": {
+    "message": "Uusi muistiinpano"
+  },
+  "toolbar.new_task": {
+    "message": "Uusi tehtävä"
+  },
+  "toolbar.not_junk": {
+    "message": "Ei roskaposti"
+  },
+  "toolbar.read_unread": {
+    "message": "Luettu / ei luettu"
+  },
+  "toolbar.reply": {
+    "message": "Vastaa"
+  },
+  "toolbar.reply_all": {
+    "message": "Vastaa kaikille"
+  },
+  "toolbar.report_junk": {
+    "message": "Ilmoita"
+  },
+  "toolbar.side_pane": {
+    "message": "Näytä tai piilota sivuruutu"
+  },
+  "toolbar.style.icons": {
+    "message": "Vain kuvakkeet"
+  },
+  "toolbar.style.icons_text": {
+    "message": "Kuvakkeet ja teksti"
+  },
+  "toolbar.style.text": {
+    "message": "Vain teksti"
+  },
+  "toolbar.style.text_under": {
+    "message": "Teksti kuvakkeiden alla"
+  },
+  "toolbar.tasks": {
+    "message": "Tehtävät"
+  },
+  "toolbar.text_position": {
+    "message": "Tekstin sijainti"
+  },
+  "toolbar.today": {
+    "message": "Tänään"
+  },
+  "tray.new_mail": {
+    "message": "Uusi viesti"
+  },
+  "tray.no_unread": {
+    "message": "Ei lukemattomia viestejä"
+  },
+  "tray.open": {
+    "message": "Avaa Sirona Mail"
+  },
+  "tray.quit": {
+    "message": "Lopeta"
+  },
+  "tray.unread": {
+    "message": "{count} lukematonta"
+  },
+  "unsubscribe.button": {
+    "message": "Peruuta tilaus"
+  },
+  "unsubscribe.done": {
+    "message": "Tilaus peruutettu. Listalla voi mennä muutama päivä."
+  },
+  "unsubscribe.failed": {
+    "message": "Tilausta ei peruutettu: {reason}"
+  },
+  "unsubscribe.list": {
+    "message": "Tämä viesti tulee postituslistalta."
+  },
+  "unsubscribe.text": {
+    "message": "Listalle ilmoitetaan heti; mitään sivua ei avata."
+  },
+  "unsubscribe.title": {
+    "message": "Perutaanko tilaus lähettäjältä {sender}?"
+  },
+  "viewer.status.attachments": {
+    "message": "{count, plural, one {# liite} other {# liitettä}}"
+  },
+  "viewer.status.fitted": {
+    "message": "Sovitettu pienemmäksi ({percent} %)"
+  },
+  "viewer.status.html": {
+    "message": "HTML"
+  },
+  "viewer.status.pictures_blocked": {
+    "message": "Etäkuvat estetty"
+  },
+  "viewer.status.pictures_shown": {
+    "message": "Etäkuvat näkyvissä"
+  },
+  "viewer.status.plain": {
+    "message": "Vain teksti"
+  },
+  "viewer.zoom.in": {
+    "message": "Lähennä"
+  },
+  "viewer.zoom.out": {
+    "message": "Loitonna"
+  },
+  "viewer.zoom.reset": {
+    "message": "Takaisin 100 %:iin"
+  },
+  "common.close": {
+    "message": "Sulje"
+  },
+  "common.more": {
+    "message": "Lisää toimintoja"
+  },
+  "calendar.month.previous": {
+    "message": "Edellinen kuukausi"
+  },
+  "calendar.month.next": {
+    "message": "Seuraava kuukausi"
+  },
+  "settings.ai.key_paste": {
+    "message": "Liitä avain palvelun sivustolta"
+  },
+  "settings.ai.model_choose": {
+    "message": "Valitse malli"
+  },
+  "settings.ai.model_find": {
+    "message": "Etsi malli"
+  },
+  "settings.ai.model_hint": {
+    "message": "Mallin nimi"
+  },
+  "settings.ai.other": {
+    "message": "Muu palvelin…"
+  },
+  "settings.ai.service": {
+    "message": "Palvelu"
+  },
+  "settings.ai.models_failed": {
+    "message": "Palvelu ei antanut malliluetteloa: {reason}"
+  },
+  "ai.translate.asking": {
+    "message": "Käännetään, kohdekieli {to}…"
+  },
+  "ai.translate.done": {
+    "message": "Käännetty: {from} → {to}"
+  },
+  "ai.translate.into": {
+    "message": "Käännös, kohdekieli {to}"
+  },
+  "ai.translate.language": {
+    "message": "Käännä kielelle"
+  },
+  "ai.translate.original": {
+    "message": "Näytä alkuperäinen"
+  },
+  "ai.translate.check": {
+    "message": "Käännöksen teki {model}, joka voi erehtyä; tarkista tärkeät kohdat."
+  },
+  "ai.translate.nothing": {
+    "message": "Tässä viestissä ei ole käännettävää tekstiä."
+  },
+  "mail.group.this_week": {
+    "message": "Tällä viikolla"
+  },
+  "mail.group.this_month": {
+    "message": "Tässä kuussa"
+  },
+  "mail.group.last_month": {
+    "message": "Viime kuussa"
+  },
+  "settings.ai.sent_open": {
+    "message": "{count, plural, =0 {Mitään ei ole lähetetty} one {Näytä # pyyntö…} other {Näytä # pyyntöä…}}"
+  },
+  "attachments.download": {
+    "message": "Lataa"
+  },
+  "attachments.print": {
+    "message": "Tulosta"
+  },
+  "ribbon.reading_pane.right": {
+    "message": "Näytä oikealla"
+  },
+  "ribbon.reading_pane.bottom": {
+    "message": "Näytä alhaalla"
+  },
+  "ribbon.reading_pane.off": {
+    "message": "Täytä näyttö"
+  },
+  "ribbon.reading_pane.popout": {
+    "message": "Vain erillisessä ikkunassa"
+  },
+  "ribbon.density.roomy": {
+    "message": "Väljä"
+  },
+  "ribbon.density.cozy": {
+    "message": "Mukava"
+  },
+  "ribbon.density.compact": {
+    "message": "Tiivis"
+  },
+  "ribbon.view_settings": {
+    "message": "Näkymäasetukset"
+  },
+  "ribbon.conversations": {
+    "message": "Keskustelut"
+  },
+  "ribbon.message_preview": {
+    "message": "Viestin esikatselu"
+  },
+  "ribbon.ribbon": {
+    "message": "Valintanauha"
+  },
+  "ribbon.folder_pane": {
+    "message": "Kansioruutu"
+  },
+  "ribbon.reading_pane": {
+    "message": "Lukuruutu"
+  },
+  "ribbon.density": {
+    "message": "Tiheys"
+  },
+  "ribbon.settings": {
+    "message": "Asetukset"
+  },
+  "ribbon.messages": {
+    "message": "Viestit"
+  },
+  "ribbon.layout": {
+    "message": "Asettelu"
+  },
+  "mail.column.from": {
+    "message": "Lähettäjä"
+  },
+  "mail.column.subject": {
+    "message": "Aihe"
+  },
+  "mail.column.received": {
+    "message": "Vastaanotettu"
+  },
+  "reading.close": {
+    "message": "Sulje"
+  },
+  "reading.previous": {
+    "message": "Edellinen viesti"
+  },
+  "reading.next": {
+    "message": "Seuraava viesti"
+  },
+  "toolbar.block": {
+    "message": "Estä"
+  },
+  "toolbar.meeting": {
+    "message": "Kokous"
+  },
+  "toolbar.meeting.tip": {
+    "message": "Vastaa kokouksella: kaikki viestin osapuolet kutsutaan"
+  },
+  "toolbar.categorize": {
+    "message": "Luokittele"
+  },
+  "toolbar.print": {
+    "message": "Tulosta"
+  },
+  "ribbon.print": {
+    "message": "Tulosta"
+  },
+  "calendar.span.days": {
+    "message": "{count} päivää"
+  },
+  "calendar.span.day_count": {
+    "message": "{count, plural, one {# päivä} other {# päivää}}"
+  },
+  "ribbon.time_scale": {
+    "message": "Aika-asteikko"
+  },
+  "ribbon.time_scale.minutes": {
+    "message": "{minutes} minuuttia"
+  },
+  "ribbon.calendar_settings": {
+    "message": "Kalenteriasetukset"
+  },
+  "settings.time_scale": {
+    "message": "Aika-asteikko"
+  },
+  "settings.week_numbers": {
+    "message": "Näytä viikkonumerot"
+  },
+  "contacts.favourites": {
+    "message": "Suosikit"
+  },
+  "toolbar.email_contact": {
+    "message": "Sähköposti"
+  },
+  "toolbar.share_vcard": {
+    "message": "Jaa vCard-korttina"
+  },
+  "toolbar.favourite": {
+    "message": "Suosikki"
+  },
+  "ribbon.name_order": {
+    "message": "Näytä nimet"
+  },
+  "ribbon.name_order.first": {
+    "message": "Etunimi ensin"
+  },
+  "ribbon.name_order.last": {
+    "message": "Sukunimi ensin"
+  }
+}
