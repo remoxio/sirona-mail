@@ -1,10 +1,9 @@
 // Snooze: mail waits in a "Snoozed" folder on the server; this app moves it back on time.
 use chrono::{DateTime, Local, TimeZone};
 use gpui_kit::assets::IconName;
-use gpui_kit::component::button::Button;
-use gpui_kit::component::menu::{DropdownMenu, PopupMenuItem};
+use gpui_kit::component::WindowExt;
+use gpui_kit::component::menu::PopupMenuItem;
 use gpui_kit::component::notification::Notification;
-use gpui_kit::component::{Disableable, WindowExt};
 use gpui_kit::*;
 use sm_core::snooze::{self, FOLDER, Snoozed};
 use sm_core::t;
@@ -126,23 +125,23 @@ impl MailWindow {
         }
     }
 
-    pub fn snooze_button(&self, look: crate::ribbon::Look, cx: &mut Context<Self>) -> impl IntoElement + use<> {
+    pub fn snooze_tool(&self, look: crate::ribbon::Look, cx: &mut Context<Self>) -> crate::ribbon::Tool {
         let mail = cx.weak_entity();
-        look.button(Button::new("snooze"), IconName::AlarmClock, t!("snooze.button"))
-            .disabled(self.targets().is_none())
-            .dropdown_menu(move |mut menu, _, _| {
-                for (name, at) in snooze::presets(Local::now()) {
-                    let mail = mail.clone();
-                    let label = format!("{name}  ·  {}", shown(at));
-                    menu = menu.item(PopupMenuItem::new(label).on_click(move |_, window, cx| {
-                        let _ = mail.update(cx, |this, cx| this.snooze(at.timestamp(), window, cx));
-                    }));
-                }
+        let fill: crate::ribbon::Fill = std::rc::Rc::new(move |mut menu, _, _| {
+            for (name, at) in snooze::presets(Local::now()) {
                 let mail = mail.clone();
-                menu.separator().item(PopupMenuItem::new(t!("snooze.pick")).on_click(move |_, window, cx| {
-                    let _ = mail.update(cx, |this, cx| this.pick_snooze(window, cx));
-                }))
-            })
+                let label = format!("{name}  ·  {}", shown(at));
+                menu = menu.item(PopupMenuItem::new(label).on_click(move |_, window, cx| {
+                    let _ = mail.update(cx, |this, cx| this.snooze(at.timestamp(), window, cx));
+                }));
+            }
+            let mail = mail.clone();
+            menu.separator().item(PopupMenuItem::new(t!("snooze.pick")).on_click(move |_, window, cx| {
+                let _ = mail.update(cx, |this, cx| this.pick_snooze(window, cx));
+            }))
+        });
+        let enabled = self.targets().is_some();
+        crate::ribbon::dropdown(look, "snooze", IconName::AlarmClock, t!("snooze.button"), enabled, fill)
     }
 
     fn pick_snooze(&mut self, parent: &mut Window, cx: &mut Context<Self>) {

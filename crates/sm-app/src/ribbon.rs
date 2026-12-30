@@ -64,24 +64,87 @@ pub const LOOKS: [Look; 3] = [Look::Large, Look::Simple, Look::Bar { icons: true
 pub struct Group {
     caption: String,
     items: Vec<AnyElement>,
+    // What stands for each item in the toolbar's ⋯ once it no longer fits; None stays on the bar.
+    spills: Vec<Option<Spill>>,
     // Pushed to the toolbar's far end.
     apart: bool,
 }
 
 pub fn group(caption: String, items: impl IntoIterator<Item = AnyElement>) -> Group {
-    Group { caption, items: items.into_iter().collect(), apart: false }
+    tools(caption, items.into_iter().map(|item| (item, None)))
+}
+
+pub fn tools(caption: String, tools: impl IntoIterator<Item = Tool>) -> Group {
+    let (items, spills) = tools.into_iter().unzip();
+    Group { caption, items, spills, apart: false }
+}
+
+pub type Tool = (AnyElement, Option<Spill>);
+pub type Widths = Rc<RefCell<HashMap<(usize, usize, usize, usize), Pixels>>>;
+pub type Fill = Rc<dyn Fn(PopupMenu, &mut Window, &mut Context<PopupMenu>) -> PopupMenu>;
+type Run = Rc<dyn Fn(&mut MailWindow, &mut Window, &mut Context<MailWindow>)>;
+
+#[derive(Clone)]
+pub enum Does {
+    Run(Run),
+    Menu(Fill),
+}
+
+// A toolbar button's line in the overflow menu.
+#[derive(Clone)]
+pub struct Spill {
+    label: String,
+    icon: Icon,
+    enabled: bool,
+    checked: bool,
+    does: Does,
+}
+
+impl Spill {
+    pub fn run(
+        label: String,
+        icon: impl Into<Icon>,
+        enabled: bool,
+        run: impl Fn(&mut MailWindow, &mut Window, &mut Context<MailWindow>) + 'static,
+    ) -> Spill {
+        Spill { label, icon: icon.into(), enabled, checked: false, does: Does::Run(Rc::new(run)) }
+    }
+
+    pub fn checked(self, checked: bool) -> Spill {
+        Spill { checked, ..self }
+    }
+}
+
+// A dropdown button and its menu, which the overflow menu shows as a submenu.
+pub fn dropdown(
+    look: Look,
+    id: &'static str,
+    icon: impl Into<Icon> + Clone,
+    label: String,
+    enabled: bool,
+    fill: Fill,
+) -> Tool {
+    let menu = fill.clone();
+    let button = look.button(Button::new(id), icon.clone(), label.clone()).disabled(!enabled);
+    let spill = Spill { label, icon: icon.into(), enabled, checked: false, does: Does::Menu(fill) };
+    (button.dropdown_menu(move |m, window, cx| menu(m, window, cx)).into_any_element(), Some(spill))
 }
 
 // The ribbon's groups on a card, as Outlook's, captioned under large buttons; `measure` learns the row's width.
 // At the smallest look, what still does not fit goes on to another row.
 pub fn card(groups: Vec<Group>, look: usize, measure: impl IntoElement, cx: &App) -> Div {
-    let (large, wrap) = (look == 0, look == LOOKS.len() - 1);
-    let (border, fill, muted) = (cx.theme().border, cx.theme().title_bar, cx.theme().muted_foreground);
-    let mut row = h_flex().relative().gap_1().items_stretch().child(measure);
-    row = match wrap {
+    let wrap = look == LOOKS.len() - 1;
+    let row = row(groups, look == 0, measure, cx);
+    let row = match wrap {
         true => row.flex_wrap().min_w_0(),
         false => row.flex_none(),
     };
+    frame(div().flex().flex_1().min_w_0().overflow_hidden().child(row), cx)
+}
+
+pub fn row(groups: Vec<Group>, large: bool, measure: impl IntoElement, cx: &App) -> Div {
+    let (border, muted) = (cx.theme().border, cx.theme().muted_foreground);
+    let mut row = h_flex().relative().gap_1().items_stretch().child(measure);
     for (at, group) in groups.into_iter().enumerate() {
         if at > 0 {
             row = row.child(div().w_px().my_1().mx_1().bg(border.opacity(0.6)));
@@ -97,6 +160,12 @@ pub fn card(groups: Vec<Group>, look: usize, measure: impl IntoElement, cx: &App
             false => row.child(h_flex().gap_0p5().children(group.items)),
         };
     }
+    row
+}
+
+// The ribbon's card under its tabs.
+pub fn frame(content: impl IntoElement, cx: &App) -> Div {
+    let (border, fill) = (cx.theme().border, cx.theme().title_bar);
     let card = h_flex()
         .px_2()
         .py_0p5()
@@ -106,8 +175,22 @@ pub fn card(groups: Vec<Group>, look: usize, measure: impl IntoElement, cx: &App
         .border_1()
         .border_color(border)
         .bg(hsla_of(Surfaces::get(cx).panel))
-        .child(div().flex().flex_1().min_w_0().overflow_hidden().child(row));
+        .child(content);
     div().px_2().pt_0p5().pb_1p5().bg(fill).border_b_1().border_color(border).child(card)
+}
+
+// Learns a width while drawing; the next frame lays out with it.
+fn probe(cell: impl Fn(Pixels) -> bool + 'static) -> impl IntoElement {
+    canvas(
+        move |bounds, window, _| {
+            if cell(bounds.size.width) {
+                window.on_next_frame(|window, _| window.refresh());
+            }
+        },
+        |_, _, _, _| {},
+    )
+    .absolute()
+    .size_full()
 }
 
 impl MailWindow {
@@ -120,7 +203,6 @@ impl MailWindow {
         let mail = cx.weak_entity();
         let panel = hsla_of(Surfaces::get(cx).panel);
         let bar = h_flex().px_2().gap_1().bg(panel).border_b_1().border_color(border);
-        let divider = || div().w_px().h(px(20.)).mx_1().bg(border.opacity(0.6));
         // The side pane's button, first in every command bar.
         let pane = Button::new("folder-pane")
             .ghost()
@@ -134,14 +216,13 @@ impl MailWindow {
             }));
         match self.settings.command_bar {
             CommandBar::Toolbar => {
-                let style = self.toolbar_style();
-                let labels = match style {
-                    ToolbarStyle::Icons => false,
-                    ToolbarStyle::IconsAndText | ToolbarStyle::TextUnder => self.roomy(style, window, cx),
-                    ToolbarStyle::Text => true,
+                // Labels while every button has room for one, as KDE's toolbars.
+                let looks: &[Look] = match self.toolbar_style() {
+                    ToolbarStyle::Icons => &[Look::Bar { icons: true, labels: false }],
+                    ToolbarStyle::Text => &[Look::Bar { icons: false, labels: true }],
+                    _ => &[Look::Bar { icons: true, labels: true }, Look::Bar { icons: true, labels: false }],
                 };
-                let look = Look::Bar { icons: style != ToolbarStyle::Text, labels };
-                let mut bar = bar
+                let bar = bar
                     .id("toolbar")
                     .min_h(px(44.))
                     .py(px(3.))
@@ -150,14 +231,8 @@ impl MailWindow {
                         Self::layout_menu(menu, mail.clone(), window, cx)
                     })
                     .child(pane);
-                for group in self.home(look, cx) {
-                    bar = match group.apart {
-                        true => bar.child(div().flex_1()),
-                        false => bar.child(divider()),
-                    };
-                    bar = bar.children(group.items);
-                }
-                bar.child(div().flex_1()).child(search).into_any_element()
+                let area = self.overflowing(looks, 0, true, false, |this, look, cx| this.home(look, cx), cx);
+                bar.child(area).child(search).into_any_element()
             }
             CommandBar::Ribbon | CommandBar::Simplified => {
                 // Home, then the tabs with something to run here: Folder only in Mail.
@@ -170,25 +245,20 @@ impl MailWindow {
                     }))
                     .collect();
                 let open = if shown.contains(&self.ribbon_tab) { self.ribbon_tab } else { 0 };
-                // Narrowed as the window is, as Outlook's: large buttons, small ones, icons alone.
-                let first = if self.settings.command_bar == CommandBar::Ribbon { 0 } else { 1 };
-                let fits = |level: usize| {
-                    let width = self.ribbon_widths.get(&(self.view as usize, open, level));
-                    level == LOOKS.len() - 1 || self.ribbon_room.zip(width).is_none_or(|(room, width)| *width <= room)
-                };
-                let level = (first..LOOKS.len()).find(|level| fits(*level)).unwrap_or(first);
-                let look = LOOKS[level];
-                let groups = match open.checked_sub(1).and_then(|at| RIBBON.get(at)) {
-                    Some(_) if mail_view(open) && self.view == View::Calendar => self.calendar_view_tab(look, cx),
-                    Some(_) if mail_view(open) && self.view == View::People => self.people_view_tab(look, cx),
-                    Some(_) if mail_view(open) => self.mail_view_tab(look, cx),
+                let build = move |this: &Self, look: Look, cx: &mut Context<Self>| match open
+                    .checked_sub(1)
+                    .and_then(|at| RIBBON.get(at))
+                {
+                    Some(_) if mail_view(open) && this.view == View::Calendar => this.calendar_view_tab(look, cx),
+                    Some(_) if mail_view(open) && this.view == View::People => this.people_view_tab(look, cx),
+                    Some(_) if mail_view(open) => this.mail_view_tab(look, cx),
                     Some((_, groups)) => groups
                         .iter()
                         .map(|(caption, list)| {
-                            group(sm_core::l10n::tr(caption), list.iter().map(|c| self.command_button(*c, look, cx)))
+                            tools(sm_core::l10n::tr(caption), list.iter().map(|c| this.command_tool(*c, look, cx)))
                         })
                         .collect(),
-                    None => self.home(look, cx),
+                    None => this.home(look, cx),
                 };
                 let names = shown.iter().map(|at| match at {
                     0 => sm_core::t!("ribbon.home"),
@@ -206,6 +276,7 @@ impl MailWindow {
                             }
                             let again = this.ribbon_peek && this.ribbon_tab == at;
                             this.ribbon_tab = at;
+                            this.ribbon_scroll = px(0.);
                             this.ribbon_peek = this.settings.ribbon_collapsed && !again;
                             cx.notify();
                         }))
@@ -221,7 +292,6 @@ impl MailWindow {
                     .child(div().flex_1())
                     .child(search);
                 let head = head.when(collapsed, |head| head.pb_1().border_b_1().border_color(border));
-                let mail_of_row = mail.clone();
                 let ribbon = v_flex()
                     .id("ribbon")
                     .when(self.ribbon_peek, |ribbon| {
@@ -235,24 +305,15 @@ impl MailWindow {
                 if collapsed && !self.ribbon_peek {
                     return ribbon.into_any_element();
                 }
-                let key = (self.view as usize, open, level);
-                let measure = canvas(
-                    move |bounds, window, cx| {
-                        let room = window.viewport_size().width - bounds.left() - px(56.);
-                        let changed = mail_of_row.update(cx, |this, _| {
-                            let known = this.ribbon_widths.insert(key, bounds.size.width) == Some(bounds.size.width);
-                            !known || this.ribbon_room.replace(room) != Some(room)
-                        });
-                        // A notify while drawing is dropped; the next frame draws the right look.
-                        if changed.unwrap_or(false) {
-                            window.on_next_frame(|window, _| window.refresh());
-                        }
-                    },
-                    |_, _, _, _| {},
-                )
-                .absolute()
-                .size_full();
-                let row = card(groups, level, measure, cx);
+                let row = match self.settings.command_bar {
+                    // As OWA's: small buttons with labels while they fit, then icons, and the rest in ⋯ under captions.
+                    CommandBar::Simplified => {
+                        let looks = [Look::Simple, Look::Bar { icons: true, labels: false }];
+                        frame(self.overflowing(&looks, open, false, true, build, cx), cx)
+                    }
+                    // As OWA's: large buttons always, and scroll buttons at the ends of what does not fit.
+                    _ => self.scrolled(build(self, Look::Large, cx), open, cx),
+                };
                 match self.ribbon_peek {
                     // Over the window's content, as a menu.
                     true => {
@@ -389,106 +450,104 @@ impl MailWindow {
         }
     }
 
-    // The toolbar keeps the everyday buttons, the rest in its ⋯ menu; a ribbon has room for them all.
+    // The toolbar leaves replying and rules to the mail and the menu bar; a ribbon has them all.
     fn mail_home(&self, look: Look, cx: &mut Context<Self>) -> Vec<Group> {
         let t = |key: &str| sm_core::l10n::tr(key);
         let full = self.settings.command_bar != CommandBar::Toolbar;
         let junk = self.targets().and_then(|(folder, _)| self.role_of(&folder)) == Some(FolderRole::Junk);
+        let (shown, body, picked) = (self.shown().is_some(), self.shown_body(), self.targets().is_some());
         let new = look
             .main(Button::new("new-mail"), IconName::SquarePen, t("toolbar.new_mail"))
             .tooltip_with_action(t("toolbar.new_mail"), &NewMail, None)
             .on_click(cx.listener(|this, _, window, cx| this.compose(None, window, cx)));
+        let mut act = |id: &'static str, icon: Icon, label: String, act: Act| -> Tool {
+            let button = self.act_button(look.button(Button::new(id), icon.clone(), label.clone()), act.clone(), cx);
+            (
+                button.into_any_element(),
+                Some(Spill::run(label, icon, picked, move |this, window, cx| this.act(act.clone(), window, cx))),
+            )
+        };
         let report = match junk {
-            true => look.button(Button::new("report"), IconName::ShieldCheck, t("toolbar.not_junk")),
-            false => look.button(Button::new("report"), IconName::ShieldAlert, t("toolbar.report_junk")),
+            true => (IconName::ShieldCheck, t("toolbar.not_junk")),
+            false => (IconName::ShieldAlert, t("toolbar.report_junk")),
         };
         let mut delete = vec![
-            self.act_button(look.button(Button::new("delete"), IconName::Trash, t("toolbar.delete")), Act::Delete, cx)
-                .into_any_element(),
-            self.act_button(
-                look.button(Button::new("archive"), IconName::Archive, t("toolbar.archive")),
-                Act::Archive,
-                cx,
-            )
-            .into_any_element(),
-            self.act_button(report, Act::Junk, cx).into_any_element(),
+            act("delete", IconName::Trash.into(), t("toolbar.delete"), Act::Delete),
+            act("archive", IconName::Archive.into(), t("toolbar.archive"), Act::Archive),
+            act("report", report.0.into(), report.1, Act::Junk),
         ];
-        let block = look
-            .button(Button::new("block"), IconName::Ban, t("toolbar.block"))
-            .tooltip(t("mail.menu.block_sender"))
-            .disabled(self.shown().is_none())
-            .on_click(cx.listener(|this, _, window, cx| {
-                if let Some((folder, message)) = this.shown() {
-                    this.block_sender(&folder, &message, window, cx)
-                }
-            }))
-            .into_any_element();
-        let mut sort =
-            vec![self.move_button(look, cx).into_any_element(), self.snooze_button(look, cx).into_any_element()];
+        let tool = |id: &'static str,
+                    icon: IconName,
+                    label: String,
+                    enabled: bool,
+                    run: fn(&mut MailWindow, &mut Window, &mut Context<MailWindow>)|
+         -> Tool {
+            let button = look
+                .button(Button::new(id), icon, label.clone())
+                .disabled(!enabled)
+                .on_click(cx.listener(move |this, _, window, cx| run(this, window, cx)));
+            (button.into_any_element(), Some(Spill::run(label, icon, enabled, run)))
+        };
+        delete.push(tool("block", IconName::Ban, t("toolbar.block"), shown, |this, window, cx| {
+            if let Some((folder, message)) = this.shown() {
+                this.block_sender(&folder, &message, window, cx)
+            }
+        }));
+        let print = tool("print", IconName::Printer, t("toolbar.print"), body, |this, window, cx| {
+            if let Some((folder, message)) = this.shown() {
+                this.print_message(&folder, &message, window, cx)
+            }
+        });
+        let meeting = tool("meeting", IconName::CalendarPlus, t("toolbar.meeting"), body, |this, window, cx| {
+            this.reply_with_meeting(window, cx)
+        });
+        let mut read =
+            tool("read", IconName::MailOpen, t("toolbar.read_unread"), shown, |this, _, cx| this.toggle_read(cx));
+        read.1 = read.1.map(|spill| spill.checked(false));
+        let flagged = self.all_flagged();
+        let flag = look
+            .button(Button::new("flag"), IconName::Flag, t("toolbar.flag"))
+            .selected(flagged)
+            .disabled(!picked)
+            .on_click(cx.listener(|this, _, _, cx| this.flag(cx)));
+        let flag = (
+            flag.into_any_element(),
+            Some(Spill::run(t("toolbar.flag"), IconName::Flag, picked, |this, _, cx| this.flag(cx)).checked(flagged)),
+        );
+        let mut sort = vec![self.move_tool(look, cx), self.snooze_tool(look, cx)];
         if full {
-            delete.push(block);
-            sort.push(self.command_button(Command::Rules, look, cx));
+            sort.push(self.command_tool(Command::Rules, look, cx));
         }
         if self.labels() {
-            sort.push(self.label_button(look, cx).into_any_element());
+            sort.push(self.label_tool(look, cx));
         }
-        let mut respond = |id: &'static str, icon: IconName, key: &str, respond: Respond| {
-            self.respond_button(look.button(Button::new(id), icon, t(key)), respond, cx).into_any_element()
-        };
-        let mut respond = vec![
-            respond("reply", IconName::Reply, "toolbar.reply", Respond::Reply),
-            respond("reply-all", IconName::ReplyAll, "toolbar.reply_all", Respond::ReplyAll),
-            respond("forward", IconName::Forward, "toolbar.forward_mail", Respond::Forward),
-        ];
-        if full {
-            respond.push(
-                look.button(Button::new("meeting"), IconName::CalendarPlus, t("toolbar.meeting"))
-                    .tooltip(t("toolbar.meeting.tip"))
-                    .disabled(!self.shown_body())
-                    .on_click(cx.listener(|this, _, window, cx| this.reply_with_meeting(window, cx)))
-                    .into_any_element(),
-            );
-        }
-        let mut tags = vec![
-            look.button(Button::new("read"), IconName::MailOpen, t("toolbar.read_unread"))
-                .disabled(self.shown().is_none())
-                .on_click(cx.listener(|this, _, _, cx| this.toggle_read(cx)))
-                .into_any_element(),
-            look.button(Button::new("flag"), IconName::Flag, t("toolbar.flag"))
-                .selected(self.all_flagged())
-                .disabled(self.targets().is_none())
-                .on_click(cx.listener(|this, _, _, cx| this.flag(cx)))
-                .into_any_element(),
-        ];
+        let mut tags = vec![read, flag];
         if !self.labels() {
-            tags.push(self.categorize_button(look, cx));
+            tags.push(self.categorize_tool(look, cx));
         }
-        let print = look
-            .button(Button::new("print"), IconName::Printer, t("toolbar.print"))
-            .disabled(!self.shown_body())
-            .on_click(cx.listener(|this, _, window, cx| {
-                if let Some((folder, message)) = this.shown() {
-                    this.print_message(&folder, &message, window, cx)
-                }
-            }));
         let mut groups = vec![
             group(t("ribbon.new"), [new.into_any_element()]),
-            group(t("ribbon.delete"), delete),
-            group(t("ribbon.move"), sort),
-            group(t("ribbon.tags"), tags),
+            tools(t("ribbon.delete"), delete),
+            tools(t("ribbon.move"), sort),
         ];
-        // The toolbar leaves replying to the reader's own buttons.
         if full {
-            groups.insert(3, group(t("ribbon.respond"), respond));
+            let respond = [
+                ("reply", IconName::Reply, "toolbar.reply", Respond::Reply),
+                ("reply-all", IconName::ReplyAll, "toolbar.reply_all", Respond::ReplyAll),
+                ("forward", IconName::Forward, "toolbar.forward_mail", Respond::Forward),
+            ]
+            .map(|(id, icon, key, respond)| {
+                let button = self.respond_button(look.button(Button::new(id), icon, t(key)), respond, cx);
+                let spill = Spill::run(t(key), icon, body, move |this, window, cx| this.respond(respond, window, cx));
+                (button.into_any_element(), Some(spill))
+            });
+            groups.push(tools(t("ribbon.respond"), respond.into_iter().chain([meeting])));
         }
-        if !full {
-            groups.push(group(t("common.more"), [self.more_button(look, cx)]));
-            return groups;
-        }
-        groups.push(group(t("ribbon.print"), [print.into_any_element()]));
+        groups.push(tools(t("ribbon.tags"), tags));
+        groups.push(tools(t("ribbon.print"), [print]));
         if self.settings.ai.ready() {
-            let ai = [Command::Summarize, Command::Translate].map(|command| self.command_button(command, look, cx));
-            groups.push(group(t("ribbon.ai"), ai));
+            let ai = [Command::Summarize, Command::Translate].map(|command| self.command_tool(command, look, cx));
+            groups.push(tools(t("ribbon.ai"), ai));
         }
         if cx.theme().is_dark() {
             let light = self.settings.light_mail;
@@ -500,86 +559,214 @@ impl MailWindow {
                 .on_click(cx.listener(move |this, _, window, cx| {
                     this.change_settings(window, cx, |settings| settings.light_mail = !light)
                 }));
-            groups.push(group(t("ribbon.reading"), [button.into_any_element()]));
+            let spill = Spill::run(t("toolbar.light_mail"), IconName::Sun, true, move |this, window, cx| {
+                this.change_settings(window, cx, |settings| settings.light_mail = !light)
+            });
+            groups.push(tools(t("ribbon.reading"), [(button.into_any_element(), Some(spill.checked(light)))]));
         }
         groups
     }
 
-    // The toolbar's ⋯: what a ribbon shows beyond its everyday buttons, and the Folder and Tools tabs.
-    fn more_button(&self, look: Look, cx: &mut Context<Self>) -> AnyElement {
-        let t = |key: &str| sm_core::l10n::tr(key);
-        let mail = cx.weak_entity();
-        // An icon alone, unless the toolbar shows text alone.
-        let look = if look == (Look::Bar { icons: false, labels: true }) {
-            look
-        } else {
-            Look::Bar { icons: true, labels: false }
-        };
-        look.button(Button::new("more"), IconName::Ellipsis, t("common.more"))
-            .dropdown_menu(move |menu, _, cx| {
-                let Some(this) = mail.upgrade() else { return menu };
-                let this = this.read(cx);
-                let (shown, body, ai, dark) =
-                    (this.shown().is_some(), this.shown_body(), this.settings.ai.ready(), cx.theme().is_dark());
-                let light = this.settings.light_mail;
-                let act = |run: fn(&mut MailWindow, &mut Window, &mut Context<MailWindow>)| {
-                    let mail = mail.clone();
-                    move |_: &ClickEvent, window: &mut Window, cx: &mut App| {
-                        let _ = mail.update(cx, |this, cx| run(this, window, cx));
-                    }
-                };
-                let item =
-                    |label: String, enabled: bool, run: fn(&mut MailWindow, &mut Window, &mut Context<MailWindow>)| {
-                        PopupMenuItem::new(label).disabled(!enabled).on_click(act(run))
-                    };
-                let mut menu = menu
-                    .item(item(t("mail.menu.block_sender"), shown, |this, window, cx| {
-                        if let Some((folder, message)) = this.shown() {
-                            this.block_sender(&folder, &message, window, cx)
-                        }
-                    }))
-                    .item(item(t("toolbar.meeting.reply"), body, |this, window, cx| {
-                        this.reply_with_meeting(window, cx)
-                    }))
-                    .item(item(t("toolbar.print"), body, |this, window, cx| {
-                        if let Some((folder, message)) = this.shown() {
-                            this.print_message(&folder, &message, window, cx)
-                        }
-                    }));
-                if dark {
-                    let label = if light { t("toolbar.light_mail.off") } else { t("toolbar.light_mail.on") };
-                    menu = menu.item(PopupMenuItem::new(label).on_click(act(|this, window, cx| {
-                        let light = this.settings.light_mail;
-                        this.change_settings(window, cx, |settings| settings.light_mail = !light)
-                    })));
+    // Buttons from the right that do not fit go into a ⋯ menu at the end, as OWA's; `looks` from the roomiest.
+    pub(crate) fn overflowing(
+        &self,
+        looks: &[Look],
+        tab: usize,
+        lead: bool,
+        captions: bool,
+        build: impl Fn(&Self, Look, &mut Context<Self>) -> Vec<Group>,
+        cx: &mut Context<Self>,
+    ) -> Div {
+        const GAP: Pixels = px(4.);
+        const DIVIDER: Pixels = px(13.);
+        let (widths, room) = (self.bar_widths.clone(), self.bar_room.get());
+        let view = self.view as usize;
+        let width_of = |key| widths.borrow().get(&key).copied();
+        // The row's width at a look; None until each button was drawn once.
+        let total = |level: usize, groups: &[Group]| -> Option<Pixels> {
+            let (mut sum, mut at) = (px(0.), 0);
+            for (index, group) in groups.iter().enumerate() {
+                sum += if index > 0 || lead { DIVIDER + GAP } else { px(0.) };
+                for _ in &group.items {
+                    sum += width_of((view, tab, level, at))? + GAP;
+                    at += 1;
                 }
-                let ai: &[Command] = if ai { &[Command::Summarize, Command::Translate] } else { &[] };
-                let lists: [&[Command]; 3] = [
-                    ai,
-                    &[
-                        Command::NewFolder,
-                        Command::RenameFolder,
-                        Command::DeleteFolder,
-                        Command::MarkAllRead,
-                        Command::EmptyFolder,
-                        Command::ImportMail,
-                    ],
-                    &[Command::SendReceive],
-                ];
-                for list in lists.into_iter().filter(|list| !list.is_empty()) {
-                    menu = menu.separator();
-                    for &command in list {
-                        let mail = mail.clone();
-                        menu = menu.item(
-                            PopupMenuItem::new(commands::label(command)).disabled(!this.can(command)).on_click(
-                                move |_, window, cx| drop(mail.update(cx, |this, cx| this.run(command, window, cx))),
-                            ),
-                        );
+            }
+            Some(sum)
+        };
+        let fits =
+            |level: usize, groups: &[Group]| room.zip(total(level, groups)).is_none_or(|(room, total)| total <= room);
+        let mut level = 0;
+        let mut groups = build(self, looks[0], cx);
+        while level + 1 < looks.len() && !fits(level, &groups) {
+            level += 1;
+            groups = build(self, looks[level], cx);
+        }
+        let more = width_of((view, tab, usize::MAX, 0)).unwrap_or(px(28.)) + DIVIDER + GAP * 2.;
+        let hidden_from = room.filter(|_| !fits(level, &groups)).and_then(|room| {
+            let (mut sum, mut at) = (px(0.), 0);
+            for (index, group) in groups.iter().enumerate() {
+                sum += if index > 0 || lead { DIVIDER + GAP } else { px(0.) };
+                for spill in &group.spills {
+                    sum += width_of((view, tab, level, at)).unwrap_or_default() + GAP;
+                    if spill.is_some() && sum + more > room {
+                        return Some(at);
                     }
+                    at += 1;
+                }
+            }
+            None
+        });
+        let measure = move |key| {
+            let widths = widths.clone();
+            probe(move |width| widths.borrow_mut().insert(key, width) != Some(width))
+        };
+        let border = cx.theme().border;
+        let divider = || div().w_px().h(px(20.)).mx_1p5().bg(border.opacity(0.6));
+        let cell = self.bar_room.clone();
+        let mut area = h_flex()
+            .flex_1()
+            .min_w_0()
+            .overflow_hidden()
+            .gap_1()
+            .relative()
+            .child(probe(move |width| cell.replace(Some(width)) != Some(width)));
+        let (mut spilled, mut at, mut first) = (Vec::new(), 0, true);
+        for (index, group) in groups.into_iter().enumerate() {
+            let mut items = Vec::new();
+            for (item, spill) in group.items.into_iter().zip(group.spills) {
+                match spill.filter(|_| hidden_from.is_some_and(|from| at >= from)) {
+                    Some(spill) => spilled.push((index, group.caption.clone(), spill)),
+                    None => items.push(div().relative().child(item).child(measure((view, tab, level, at)))),
+                }
+                at += 1;
+            }
+            if items.is_empty() {
+                continue;
+            }
+            area = match (group.apart, first && !lead) {
+                (true, _) => area.child(div().flex_1()),
+                (false, true) => area,
+                (false, false) => area.child(divider()),
+            };
+            first = false;
+            area = area.children(items);
+        }
+        if spilled.is_empty() {
+            return area;
+        }
+        let look = match looks[level] {
+            look @ Look::Bar { icons: false, .. } => look,
+            _ => Look::Bar { icons: true, labels: false },
+        };
+        let more = self.overflow_button(look, spilled, captions, cx);
+        area.child(divider()).child(div().relative().child(more).child(measure((view, tab, usize::MAX, 0))))
+    }
+
+    fn overflow_button(
+        &self,
+        look: Look,
+        spilled: Vec<(usize, String, Spill)>,
+        captions: bool,
+        cx: &mut Context<Self>,
+    ) -> impl IntoElement + use<> {
+        let mail = cx.weak_entity();
+        look.button(Button::new("more"), IconName::Ellipsis, sm_core::t!("common.more")).dropdown_menu(
+            move |mut menu, window, cx| {
+                let mut last = None;
+                for (index, caption, spill) in &spilled {
+                    if last != Some(*index) {
+                        if last.is_some() {
+                            menu = menu.separator();
+                        }
+                        if captions {
+                            menu = menu.label(caption.clone());
+                        }
+                        last = Some(*index);
+                    }
+                    menu = match (&spill.does, spill.enabled) {
+                        (Does::Menu(fill), true) => {
+                            let fill = fill.clone();
+                            menu.submenu_with_icon(
+                                Some(spill.icon.clone()),
+                                spill.label.clone(),
+                                window,
+                                cx,
+                                move |m, window, cx| fill(m, window, cx),
+                            )
+                        }
+                        (does, enabled) => {
+                            let (mail, does) = (mail.clone(), does.clone());
+                            let item = PopupMenuItem::new(spill.label.clone())
+                                .icon(spill.icon.clone())
+                                .checked(spill.checked)
+                                .disabled(!enabled);
+                            menu.item(item.on_click(move |_, window, cx| {
+                                if let Does::Run(run) = &does {
+                                    let _ = mail.update(cx, |this, cx| run(this, window, cx));
+                                }
+                            }))
+                        }
+                    };
                 }
                 menu
+            },
+        )
+    }
+
+    // The classic ribbon past its room: large buttons still, scrolled by buttons at its ends, as OWA's.
+    fn scrolled(&self, groups: Vec<Group>, tab: usize, cx: &mut Context<Self>) -> Div {
+        let (widths, cell) = (self.bar_widths.clone(), self.bar_room.clone());
+        let key = (self.view as usize, tab, usize::MAX - 1, 0);
+        let width = widths.borrow().get(&key).copied();
+        let room = self.bar_room.get();
+        // Past the end by an arrow's width, so the last button clears the left one's room.
+        let over = room.zip(width).map_or(px(0.), |(room, width)| match width > room {
+            true => width - room + px(28.),
+            false => px(0.),
+        });
+        let scroll = self.ribbon_scroll.min(over);
+        let row = row(groups, true, probe(move |width| widths.borrow_mut().insert(key, width) != Some(width)), cx)
+            .flex_none()
+            .ml(-scroll);
+        let step = room.unwrap_or(px(400.)) * 0.6;
+        let panel = hsla_of(Surfaces::get(cx).panel);
+        let end = |id: &'static str, icon: IconName| {
+            Button::new(id).ghost().xsmall().icon(icon).h_full().bg(panel).absolute().top_0().bottom_0()
+        };
+        let area = div()
+            .relative()
+            .flex()
+            .flex_1()
+            .min_w_0()
+            .overflow_hidden()
+            .child(probe(move |width| cell.replace(Some(width)) != Some(width)))
+            .child(row)
+            .when(scroll > px(0.), |area| {
+                area.child(end("ribbon-left", IconName::ChevronLeft).left_0().on_click(cx.listener(
+                    move |this, _, _, cx| {
+                        this.ribbon_scroll = (scroll - step).max(px(0.));
+                        cx.notify();
+                    },
+                )))
             })
-            .into_any_element()
+            .when(scroll < over, |area| {
+                area.child(end("ribbon-right", IconName::ChevronRight).right_0().on_click(cx.listener(
+                    move |this, _, _, cx| {
+                        this.ribbon_scroll = (scroll + step).min(over);
+                        cx.notify();
+                    },
+                )))
+            });
+        frame(area, cx)
+    }
+
+    fn command_tool(&self, command: Command, look: Look, cx: &mut Context<Self>) -> Tool {
+        let spill =
+            Spill::run(commands::label(command), menus::icon(command), self.can(command), move |this, window, cx| {
+                this.run(command, window, cx)
+            });
+        (self.command_button(command, look, cx), Some(spill.checked(self.checked(command))))
     }
 
     // Day (a menu of one to seven days), Work week, Week, Month, Year, Agenda.
@@ -772,7 +959,7 @@ impl MailWindow {
     }
 
     // Categories to put on the picked mail or take off it.
-    fn categorize_button(&self, look: Look, cx: &mut Context<Self>) -> AnyElement {
+    fn categorize_tool(&self, look: Look, cx: &mut Context<Self>) -> Tool {
         let targets = self.targets();
         let names = self.known_categories();
         let on: Vec<String> = match &targets {
@@ -784,20 +971,18 @@ impl MailWindow {
             None => Vec::new(),
         };
         let mail = cx.weak_entity();
-        look.button(Button::new("categorize"), IconName::Tag, sm_core::t!("toolbar.categorize"))
-            .disabled(targets.is_none())
-            .dropdown_caret(true)
-            .dropdown_menu(move |menu, _, _| {
-                names.iter().fold(menu, |menu, name| {
-                    let (mail, name, targets) = (mail.clone(), name.clone(), targets.clone());
-                    let item = PopupMenuItem::new(name.clone()).checked(on.contains(&name));
-                    menu.item(item.on_click(move |_, _, cx| {
-                        let Some((folder, ids)) = targets.clone() else { return };
-                        let _ = mail.update(cx, |this, cx| this.categorize(folder, ids, name.clone(), cx));
-                    }))
-                })
+        let enabled = targets.is_some();
+        let fill: Fill = Rc::new(move |menu, _, _| {
+            names.iter().fold(menu, |menu, name| {
+                let (mail, name, targets) = (mail.clone(), name.clone(), targets.clone());
+                let item = PopupMenuItem::new(name.clone()).checked(on.contains(&name));
+                menu.item(item.on_click(move |_, _, cx| {
+                    let Some((folder, ids)) = targets.clone() else { return };
+                    let _ = mail.update(cx, |this, cx| this.categorize(folder, ids, name.clone(), cx));
+                }))
             })
-            .into_any_element()
+        });
+        dropdown(look, "categorize", IconName::Tag, sm_core::t!("toolbar.categorize"), enabled, fill)
     }
 
     // Mail's View tab, as Outlook on the web's.

@@ -233,8 +233,10 @@ struct MailWindow {
     // The collapsed ribbon shown for a while.
     ribbon_peek: bool,
     // The ribbon's row by (module, tab, look), and the room it has; measured as drawn.
-    ribbon_widths: HashMap<(usize, usize, usize), Pixels>,
-    ribbon_room: Option<Pixels>,
+    // The toolbar's and ribbon's buttons as last drawn, by view, tab, look and place, and the room they have.
+    bar_widths: ribbon::Widths,
+    bar_room: Rc<Cell<Option<Pixels>>>,
+    ribbon_scroll: Pixels,
     notes: HashMap<usize, Result<Vec<sm_core::Note>, String>>,
     // The note open: its id, empty for a new one.
     note: Option<String>,
@@ -681,8 +683,9 @@ impl MailWindow {
             menu_bar,
             ribbon_tab: 0,
             ribbon_peek: false,
-            ribbon_widths: HashMap::new(),
-            ribbon_room: None,
+            bar_widths: Rc::default(),
+            bar_room: Rc::default(),
+            ribbon_scroll: px(0.),
             notes: HashMap::new(),
             note: None,
             note_editor,
@@ -975,7 +978,7 @@ impl MailWindow {
             sm_core::l10n::set_language(self.settings.language.as_deref());
             _ = cx.global::<spelling::Speller>().reload();
             viewer::relabel();
-            self.ribbon_widths.clear();
+            self.bar_widths.borrow_mut().clear();
             self.relabel(window, cx);
         }
         self.show_badge(cx);

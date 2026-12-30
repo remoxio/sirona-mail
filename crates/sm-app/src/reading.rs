@@ -138,6 +138,7 @@ impl MailWindow {
             let start = Contact { name: sender.name, emails: vec![sender.address], ..Contact::default() };
             Button::new("add-sender")
                 .ghost()
+                .tool_button()
                 .small()
                 .icon(IconName::UserPlus)
                 .tooltip(sm_core::t!("reading.add_contact"))
@@ -220,7 +221,7 @@ impl MailWindow {
                                             ),
                                         ]
                                         .map(|(id, icon, tip, respond)| {
-                                            let button = Button::new(id).ghost().small().icon(icon);
+                                            let button = Button::new(id).ghost().tool_button().small().icon(icon);
                                             let button = if self.header_wide.get() {
                                                 button.label(tip)
                                             } else {

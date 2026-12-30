@@ -7,7 +7,7 @@ impl MailWindow {
         button.disabled(disabled).on_click(cx.listener(move |this, _, window, cx| this.act(act.clone(), window, cx)))
     }
 
-    pub(crate) fn move_button(&self, look: Look, cx: &mut Context<Self>) -> impl IntoElement + use<> {
+    pub(crate) fn move_tool(&self, look: Look, cx: &mut Context<Self>) -> crate::ribbon::Tool {
         let account = self.selected.0;
         let here = self.targets().map(|(folder, _)| folder);
         let rows: Vec<(String, String, usize)> =
@@ -17,23 +17,24 @@ impl MailWindow {
                 .map(|row| (row.folder.id.clone(), row.folder.name.clone(), row.depth))
                 .collect();
         let mail = cx.weak_entity();
-        look.button(Button::new("move"), Icon::default().path("icons/folder-input.svg"), sm_core::t!("toolbar.move"))
-            .disabled(here.is_none())
-            .dropdown_menu(move |mut menu, _, _| {
-                menu = menu.scrollable(true).max_h(px(420.));
-                for (id, name, depth) in &rows {
-                    let (mail, id) = (mail.clone(), id.clone());
-                    let label = format!("{}{name}", "    ".repeat(*depth));
-                    menu = menu.item(PopupMenuItem::new(label).on_click(move |_, window, cx| {
-                        let _ = mail.update(cx, |this, cx| this.act(Act::Move(id.clone()), window, cx));
-                    }));
-                }
-                menu
-            })
+        let enabled = here.is_some();
+        let fill: crate::ribbon::Fill = Rc::new(move |mut menu, _, _| {
+            menu = menu.scrollable(true).max_h(px(420.));
+            for (id, name, depth) in &rows {
+                let (mail, id) = (mail.clone(), id.clone());
+                let label = format!("{}{name}", "    ".repeat(*depth));
+                menu = menu.item(PopupMenuItem::new(label).on_click(move |_, window, cx| {
+                    let _ = mail.update(cx, |this, cx| this.act(Act::Move(id.clone()), window, cx));
+                }));
+            }
+            menu
+        });
+        let icon = Icon::default().path("icons/folder-input.svg");
+        crate::ribbon::dropdown(look, "move", icon, sm_core::t!("toolbar.move"), enabled, fill)
     }
 
     // Gmail: labels to add, and the one shown to take away.
-    pub(crate) fn label_button(&self, look: Look, cx: &mut Context<Self>) -> impl IntoElement + use<> {
+    pub(crate) fn label_tool(&self, look: Look, cx: &mut Context<Self>) -> crate::ribbon::Tool {
         let account = self.selected.0;
         let here = self.targets().map(|(folder, _)| folder);
         let rows: Vec<(String, String, usize)> =
@@ -44,28 +45,29 @@ impl MailWindow {
                 .collect();
         let labelled = here.as_ref().filter(|here| self.role_of(here).is_none()).map(|here| self.folder_name(here));
         let mail = cx.weak_entity();
-        look.button(Button::new("label"), Icon::default().path("icons/tag.svg"), sm_core::t!("toolbar.label"))
-            .disabled(here.is_none())
-            .dropdown_menu(move |mut menu, _, _| {
-                menu = menu.scrollable(true).max_h(px(420.));
-                if let Some(name) = &labelled {
-                    let mail = mail.clone();
-                    let remove = PopupMenuItem::new(sm_core::t!("toolbar.label.remove", name = name))
-                        .icon(Icon::default().path("icons/tag-x.svg"));
-                    menu = menu.item(remove.on_click(move |_, window, cx| {
-                        let _ = mail.update(cx, |this, cx| this.act(Act::Unlabel, window, cx));
-                    }));
-                    menu = menu.separator();
-                }
-                for (id, name, depth) in &rows {
-                    let (mail, id) = (mail.clone(), id.clone());
-                    let label = format!("{}{name}", "    ".repeat(*depth));
-                    menu = menu.item(PopupMenuItem::new(label).on_click(move |_, window, cx| {
-                        let _ = mail.update(cx, |this, cx| this.act(Act::Label(id.clone()), window, cx));
-                    }));
-                }
-                menu
-            })
+        let enabled = here.is_some();
+        let fill: crate::ribbon::Fill = Rc::new(move |mut menu, _, _| {
+            menu = menu.scrollable(true).max_h(px(420.));
+            if let Some(name) = &labelled {
+                let mail = mail.clone();
+                let remove = PopupMenuItem::new(sm_core::t!("toolbar.label.remove", name = name))
+                    .icon(Icon::default().path("icons/tag-x.svg"));
+                menu = menu.item(remove.on_click(move |_, window, cx| {
+                    let _ = mail.update(cx, |this, cx| this.act(Act::Unlabel, window, cx));
+                }));
+                menu = menu.separator();
+            }
+            for (id, name, depth) in &rows {
+                let (mail, id) = (mail.clone(), id.clone());
+                let label = format!("{}{name}", "    ".repeat(*depth));
+                menu = menu.item(PopupMenuItem::new(label).on_click(move |_, window, cx| {
+                    let _ = mail.update(cx, |this, cx| this.act(Act::Label(id.clone()), window, cx));
+                }));
+            }
+            menu
+        });
+        let icon = Icon::default().path("icons/tag.svg");
+        crate::ribbon::dropdown(look, "label", icon, sm_core::t!("toolbar.label"), enabled, fill)
     }
 
     // Waits for the body, which holds the headers and text it needs.
@@ -457,31 +459,6 @@ impl MailWindow {
             false => v_flex().items_center().gap_1().child(settings).child(fold),
         };
         rail.child(div().flex_1()).child(foot)
-    }
-
-    // Labels with the mail buttons when the window has room for them in this language.
-    pub(crate) fn roomy(&self, style: ToolbarStyle, window: &Window, cx: &App) -> bool {
-        let keys = ["toolbar.delete", "toolbar.archive", "toolbar.move", "snooze.button", "toolbar.report_junk"];
-        let keys = keys.iter().chain(&[
-            "toolbar.reply",
-            "toolbar.reply_all",
-            "toolbar.forward_mail",
-            "toolbar.read_unread",
-            "toolbar.flag",
-        ]);
-        // Sized as the Qt style's tool button, where it draws them.
-        let tool = cx.try_global::<gpui_kit::component::ToolkitControls>().and_then(|qt| qt.tool.as_ref());
-        let (icon, inset) = tool.map_or((16., 9.), |tool| (f32::from(tool.icon), f32::from(tool.inset)));
-        // shortcut: about 7 px a letter; the rest of the bar takes 360.
-        let buttons: f32 = keys
-            .map(|key| sm_core::l10n::tr(key).chars().count() as f32 * 7.)
-            .map(|text| match style {
-                ToolbarStyle::TextUnder => text.max(icon),
-                _ => icon + 4. + text,
-            })
-            .map(|width| width + inset * 2. + 4.)
-            .sum();
-        window.viewport_size().width >= px(buttons + 360.)
     }
 
     fn kde() -> bool {
