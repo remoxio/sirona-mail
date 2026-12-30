@@ -3813,6 +3813,22 @@
     "description": "Settings › Appearance",
     "message": "Commands"
   },
+  "settings.tabs": {
+    "description": "Settings › Appearance › Tabs",
+    "message": "Tabs"
+  },
+  "settings.tabs.top": {
+    "description": "Settings › Appearance › Tabs",
+    "message": "Top"
+  },
+  "settings.tabs.bottom": {
+    "description": "Settings › Appearance › Tabs",
+    "message": "Bottom"
+  },
+  "settings.tabs.compose_window": {
+    "description": "Settings › Appearance › Tabs",
+    "message": "Write new messages and replies in a separate window"
+  },
   "settings.density": {
     "description": "Settings group: room around each mail in the list",
     "message": "Density"

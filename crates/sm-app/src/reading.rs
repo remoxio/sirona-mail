@@ -125,6 +125,9 @@ impl MailWindow {
             let picked = sm_core::t!("reading.selected", count = self.selection.len());
             return placeholder(IconName::Mails, picked, muted).into_any_element();
         }
+        if let Some(composer) = self.writing() {
+            return composer.into_any_element();
+        }
         let Some((folder, message)) = self.shown() else {
             return placeholder(IconName::Mail, sm_core::t!("reading.none"), muted).into_any_element();
         };

@@ -2867,6 +2867,18 @@
   "settings.commands": {
     "message": "Komandos"
   },
+  "settings.tabs": {
+    "message": "Kortelės"
+  },
+  "settings.tabs.top": {
+    "message": "Viršuje"
+  },
+  "settings.tabs.bottom": {
+    "message": "Apačioje"
+  },
+  "settings.tabs.compose_window": {
+    "message": "Rašyti naujus laiškus ir atsakymus atskirame lange"
+  },
   "settings.density": {
     "message": "Tankis"
   },

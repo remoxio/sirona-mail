@@ -2867,6 +2867,18 @@
   "settings.commands": {
     "message": "Opdrachten"
   },
+  "settings.tabs": {
+    "message": "Tabbladen"
+  },
+  "settings.tabs.top": {
+    "message": "Boven"
+  },
+  "settings.tabs.bottom": {
+    "message": "Onder"
+  },
+  "settings.tabs.compose_window": {
+    "message": "Nieuwe berichten en antwoorden in een apart venster schrijven"
+  },
   "settings.density": {
     "message": "Dichtheid"
   },

@@ -2867,6 +2867,18 @@
   "settings.commands": {
     "message": "Εντολές"
   },
+  "settings.tabs": {
+    "message": "Καρτέλες"
+  },
+  "settings.tabs.top": {
+    "message": "Επάνω"
+  },
+  "settings.tabs.bottom": {
+    "message": "Κάτω"
+  },
+  "settings.tabs.compose_window": {
+    "message": "Σύνταξη νέων μηνυμάτων και απαντήσεων σε ξεχωριστό παράθυρο"
+  },
   "settings.density": {
     "message": "Πυκνότητα"
   },

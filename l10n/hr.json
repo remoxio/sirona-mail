@@ -2867,6 +2867,18 @@
   "settings.commands": {
     "message": "Naredbe"
   },
+  "settings.tabs": {
+    "message": "Kartice"
+  },
+  "settings.tabs.top": {
+    "message": "Gore"
+  },
+  "settings.tabs.bottom": {
+    "message": "Dolje"
+  },
+  "settings.tabs.compose_window": {
+    "message": "Pisanje novih poruka i odgovora u zasebnom prozoru"
+  },
   "settings.density": {
     "message": "Gustoća"
   },

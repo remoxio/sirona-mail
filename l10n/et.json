@@ -2867,6 +2867,18 @@
   "settings.commands": {
     "message": "Käsud"
   },
+  "settings.tabs": {
+    "message": "Vahekaardid"
+  },
+  "settings.tabs.top": {
+    "message": "Üleval"
+  },
+  "settings.tabs.bottom": {
+    "message": "All"
+  },
+  "settings.tabs.compose_window": {
+    "message": "Kirjuta uued kirjad ja vastused eraldi aknas"
+  },
   "settings.density": {
     "message": "Tihedus"
   },

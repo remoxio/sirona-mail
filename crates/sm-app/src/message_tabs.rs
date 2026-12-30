@@ -14,6 +14,7 @@ use sm_core::MessageSummary;
 use sm_engine::Command;
 
 use crate::MailWindow;
+use crate::composer::Composer;
 use crate::session;
 
 const TAB_WIDTH: f32 = 220.;
@@ -91,6 +92,9 @@ impl MailWindow {
     // Active tab's message and folder.
     pub fn shown(&self) -> Option<(String, MessageSummary)> {
         if let Some(tab) = self.tab.checked_sub(1).and_then(|at| self.tabs.get(at)) {
+            if tab.writing.is_some() {
+                return None;
+            }
             // The list's copy is fresher, when its folder is loaded.
             let list = self.messages.get(&(self.selected.0, tab.folder.clone()));
             let listed = list.and_then(|list| list.iter().find(|message| message.id == tab.id));
@@ -167,6 +171,7 @@ impl MailWindow {
             unread: message.unread,
             reading: 0.,
             attachment: None,
+            writing: None,
         });
         match show {
             true => self.pick_tab(self.tabs.len(), cx),
@@ -190,6 +195,30 @@ impl MailWindow {
         self.pick_tab(self.tabs.len(), cx);
     }
 
+    // The message being written in the shown tab.
+    pub fn writing(&self) -> Option<Entity<Composer>> {
+        self.tab.checked_sub(1).and_then(|at| self.tabs.get(at)?.writing.clone())
+    }
+
+    pub fn write_in_tab(&mut self, composer: Entity<Composer>, cx: &mut Context<Self>) {
+        self.show(session::View::Mail, cx);
+        self.reading_open = true;
+        self.tabs.push(session::Tab { writing: Some(composer), ..session::Tab::default() });
+        self.pick_tab(self.tabs.len(), cx);
+    }
+
+    // Sent, held or discarded: its window or tab goes, without asking.
+    pub fn drop_composer(&mut self, number: u64, cx: &mut Context<Self>) {
+        let Some((handle, composer)) = self.composers.remove(&number) else { return };
+        if let Some(handle) = handle {
+            return cx.defer(move |cx| drop(handle.update(cx, |_, window, _| window.remove_window())));
+        }
+        let at = self.tabs.iter().position(|tab| tab.writing.as_ref().is_some_and(|open| open.downgrade() == composer));
+        if let Some(at) = at {
+            self.remove_tab(at + 1, cx);
+        }
+    }
+
     pub fn pick_tab(&mut self, at: usize, cx: &mut Context<Self>) {
         if at == self.tab || at > self.tabs.len() {
             return;
@@ -211,8 +240,19 @@ impl MailWindow {
         cx.notify();
     }
 
-    // Tab 0 can't be closed.
+    // Tab 0 can't be closed; a message being written is kept in Drafts first.
     pub fn close_tab(&mut self, at: usize, cx: &mut Context<Self>) {
+        let writing = at.checked_sub(1).and_then(|at| self.tabs.get(at)?.writing.clone());
+        if let Some(composer) = writing {
+            if !composer.update(cx, |composer, cx| composer.may_close(cx)) {
+                return;
+            }
+            self.composers.retain(|_, (_, open)| *open != composer.downgrade());
+        }
+        self.remove_tab(at, cx);
+    }
+
+    fn remove_tab(&mut self, at: usize, cx: &mut Context<Self>) {
         if at == 0 || at > self.tabs.len() {
             return;
         }
@@ -259,7 +299,10 @@ impl MailWindow {
         let close_width = drawn.as_ref().map_or(px(20.), |((width, _), _)| *width);
         let first = self.message.as_deref().and_then(|id| self.summary(id));
         let first = first.map_or(sm_core::t!("mail.tab.no_message").into(), |message| subject(&message.subject));
-        let names = std::iter::once(first).chain(self.tabs.iter().map(|tab| subject(&tab.subject)));
+        let names = std::iter::once(first).chain(self.tabs.iter().map(|tab| match &tab.writing {
+            Some(composer) => composer.read(cx).title(cx).into(),
+            None => subject(&tab.subject),
+        }));
         let tabs = names.enumerate().map(|(at, name)| {
             let clicked = cx.listener(move |this, _, _, cx| this.close_tab(at, cx));
             let close = (at > 0).then(|| match drawn.clone() {
@@ -371,12 +414,14 @@ impl MailWindow {
                 .child(Icon::new(IconName::Plus).small())
                 .child(sm_core::t!("mail.tab.drop_here"))
         });
+        let (top, under) = if self.settings.tabs_bottom { (None, bar) } else { (bar, None) };
         v_flex()
             .id("reading-pane")
             .relative()
             .size_full()
-            .children(bar)
+            .children(top)
             .child(div().flex_1().min_h_0().child(content))
+            .children(under)
             .children(strip)
             .drag_over::<DraggedMessage>(move |style, _, _, _| style.bg(primary.opacity(0.04)))
             .on_drop(cx.listener(|this, dragged: &DraggedMessage, _, cx| {

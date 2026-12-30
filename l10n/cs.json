@@ -2867,6 +2867,18 @@
   "settings.commands": {
     "message": "Příkazy"
   },
+  "settings.tabs": {
+    "message": "Karty"
+  },
+  "settings.tabs.top": {
+    "message": "Nahoře"
+  },
+  "settings.tabs.bottom": {
+    "message": "Dole"
+  },
+  "settings.tabs.compose_window": {
+    "message": "Psát nové zprávy a odpovědi v samostatném okně"
+  },
   "settings.density": {
     "message": "Hustota"
   },

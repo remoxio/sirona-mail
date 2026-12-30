@@ -22,6 +22,7 @@ use sm_engine::{Appearance, Command};
 
 use crate::attachments_view::{icon_for, size_text};
 use crate::respond::Draft;
+use crate::ribbon::Look;
 use crate::{MailWindow, folder_tree};
 
 mod ai;
@@ -59,6 +60,8 @@ fn signed(signature: &str) -> String {
 pub struct Composer {
     mail: WeakEntity<MailWindow>,
     number: u64,
+    // In a tab of the main window, not a window of its own.
+    tabbed: bool,
     // Accounts may change meanwhile, so match by address.
     account: String,
     from: Mailbox,
@@ -147,16 +150,27 @@ impl MailWindow {
         };
         let ai = self.settings.ai.ready();
         let font = draft.as_ref().and_then(|draft| draft.font.clone()).unwrap_or_else(|| self.settings.font.clone());
+        // Popped out reading means windows for writing too.
+        let tabbed = !self.settings.compose_in_window && self.settings.reading_pane != sm_engine::ReadingPane::Popout;
+        if tabbed {
+            let composer = cx.new(|cx| Composer {
+                ai,
+                font,
+                ..Composer::new(mail, number, (identities, people), (appearance, true), draft, window, cx)
+            });
+            self.composers.insert(number, (None, composer.downgrade()));
+            return self.write_in_tab(composer, cx);
+        }
         let build = |window: &mut Window, cx: &mut App| {
             cx.new(|cx| Composer {
                 ai,
                 font,
-                ..Composer::new(mail, number, (identities, people), appearance, draft, window, cx)
+                ..Composer::new(mail, number, (identities, people), (appearance, false), draft, window, cx)
             })
         };
         match gpui_kit::open_window(options, cx, build) {
             Ok((handle, composer)) => {
-                self.composers.insert(number, (handle, composer.downgrade()));
+                self.composers.insert(number, (Some(handle), composer.downgrade()));
             }
             Err(error) => {
                 let problem = t!("composer.open_failed", reason = error);
@@ -289,9 +303,7 @@ impl MailWindow {
         }
         let reason = match result {
             Ok(note) => {
-                if let Some((handle, _)) = self.composers.remove(&number) {
-                    let _ = handle.update(cx, |_, window, _| window.remove_window());
-                }
+                self.drop_composer(number, cx);
                 if let Some(note) = note {
                     window.push_notification(Notification::warning(note).autohide(false), cx);
                 }
@@ -323,12 +335,14 @@ impl Composer {
         number: u64,
         // From whom, and to whom it may go.
         (identities, people): (Vec<(String, Identity)>, Vec<Mailbox>),
-        appearance: Appearance,
+        (appearance, tabbed): (Appearance, bool),
         mut draft: Option<Draft>,
         window: &mut Window,
         cx: &mut Context<Self>,
     ) -> Self {
-        crate::restyle(appearance, window, cx);
+        if !tabbed {
+            crate::restyle(appearance, window, cx);
+        }
         let recipients = FIELDS.map(|_| cx.new(|cx| InputState::new(window, cx)));
         let speller = cx.global::<crate::spelling::Speller>().clone();
         let subject = cx.new(|cx| InputState::new(window, cx).spell_checker(speller.clone()));
@@ -423,10 +437,13 @@ impl Composer {
                 },
             ));
         }
-        let composer = cx.weak_entity();
-        window.on_window_should_close(cx, move |window, cx| {
-            composer.update(cx, |composer, cx| composer.may_close(window, cx)).unwrap_or(true)
-        });
+        // A tab is closed by the main window, which asks it first.
+        if !tabbed {
+            let composer = cx.weak_entity();
+            window.on_window_should_close(cx, move |_, cx| {
+                composer.update(cx, |composer, cx| composer.may_close(cx)).unwrap_or(true)
+            });
+        }
         let draft_id = draft.as_ref().and_then(|draft| draft.draft.clone());
         let (bcc, receipt, files) = draft
             .as_mut()
@@ -446,6 +463,7 @@ impl Composer {
         let mut composer = Self {
             mail,
             number,
+            tabbed,
             account,
             from,
             identities,
@@ -530,7 +548,7 @@ impl Composer {
     }
 
     // Closing keeps what was written in Drafts.
-    fn may_close(&mut self, _: &mut Window, cx: &mut Context<Self>) -> bool {
+    pub(crate) fn may_close(&mut self, cx: &mut Context<Self>) -> bool {
         if self.closing || self.sending || self.save_draft(true, cx) {
             return true;
         }
@@ -636,9 +654,27 @@ impl Composer {
         Some(deferred(list).with_priority(1).into_any_element())
     }
 
+    // Its window, or its tab.
+    fn close(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        match self.tabbed {
+            false => window.remove_window(),
+            true => {
+                let number = self.number;
+                let _ = self.mail.update(cx, |mail, cx| mail.drop_composer(number, cx));
+            }
+        }
+    }
+
+    // The tab's title.
+    pub(crate) fn title(&self, cx: &App) -> String {
+        Some(self.subject.read(cx).value().trim().to_string())
+            .filter(|subject| !subject.is_empty())
+            .unwrap_or_else(|| t!("composer.new"))
+    }
+
     fn discard(&mut self, window: &mut Window, cx: &mut Context<Self>) {
         if !self.written(cx) && self.draft.is_none() {
-            return window.remove_window();
+            return self.close(window, cx);
         }
         let composer = cx.weak_entity();
         let (title, text) = (t!("composer.discard.title"), t!("composer.discard.text"));
@@ -648,8 +684,8 @@ impl Composer {
                 if let Some(draft) = composer.draft.take() {
                     composer.to_account(cx, Command::DeleteDraft(draft));
                 }
+                composer.close(window, cx);
             });
-            window.remove_window();
         });
     }
 
@@ -897,13 +933,12 @@ impl Composer {
 impl Render for Composer {
     fn render(&mut self, window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
         let theme = cx.theme();
-        let (border, muted, danger, bar, drop) =
-            (theme.border, theme.muted_foreground, theme.danger, theme.title_bar, theme.drop_target);
-        let subject = self.subject.read(cx).value();
-        let title = Some(subject.trim().to_string())
-            .filter(|subject| !subject.is_empty())
-            .unwrap_or_else(|| t!("composer.new"));
+        let (border, muted, danger, drop) = (theme.border, theme.muted_foreground, theme.danger, theme.drop_target);
+        let title = self.title(cx);
         let sending = self.sending;
+        // The main toolbar's buttons, so both bars are as tall.
+        let look = Look::Bar { icons: true, labels: true };
+        let bar = crate::hsla_of(crate::Surfaces::get(cx).panel);
         let field = |label: String, content: AnyElement| {
             h_flex()
                 .px_3()
@@ -930,7 +965,8 @@ impl Render for Composer {
             )))
         });
         let toolbar = h_flex()
-            .h(px(44.))
+            .min_h(px(44.))
+            .py(px(3.))
             .flex_shrink_0()
             .px_2()
             .gap_1()
@@ -938,33 +974,25 @@ impl Render for Composer {
             .border_b_1()
             .border_color(border)
             .child(
-                Button::new("send")
-                    .primary()
-                    .small()
-                    .icon(IconName::Send)
-                    .label(if sending { t!("composer.sending") } else { t!("composer.send") })
-                    .disabled(sending)
-                    .tooltip_with_action(t!("composer.send"), &SendMail, Some("Composer"))
-                    .on_click(cx.listener(|composer, _, window, cx| composer.send(window, cx))),
+                look.main(
+                    Button::new("send"),
+                    IconName::Send,
+                    if sending { t!("composer.sending") } else { t!("composer.send") },
+                )
+                .disabled(sending)
+                .tooltip_with_action(t!("composer.send"), &SendMail, Some("Composer"))
+                .on_click(cx.listener(|composer, _, window, cx| composer.send(window, cx))),
             )
-            .child(self.later_button(sending, cx))
-            .child(self.templates_button(cx))
+            .child(self.later_button(look, sending, cx))
+            .child(self.templates_button(look, cx))
             .children(self.ai_button(cx))
             .child(
-                Button::new("attach")
-                    .ghost()
-                    .small()
-                    .icon(IconName::Paperclip)
-                    .label(t!("composer.attach"))
+                look.button(Button::new("attach"), IconName::Paperclip, t!("composer.attach"))
                     .disabled(sending)
                     .on_click(cx.listener(|composer, _, window, cx| composer.pick_files(window, cx))),
             )
             .child(
-                Button::new("receipt")
-                    .ghost()
-                    .small()
-                    .icon(IconName::MailCheck)
-                    .label(t!("composer.receipt"))
+                look.button(Button::new("receipt"), IconName::MailCheck, t!("composer.receipt"))
                     .selected(self.receipt)
                     .tooltip(t!("composer.receipt.tooltip"))
                     .on_click(cx.listener(|composer, _, _, cx| {
@@ -974,11 +1002,8 @@ impl Render for Composer {
             )
             .child(div().flex_1())
             .child(
-                Button::new("discard")
-                    .ghost()
-                    .small()
-                    .icon(IconName::Trash)
-                    .tooltip(t!("composer.discard"))
+                Look::Bar { icons: true, labels: false }
+                    .button(Button::new("discard"), IconName::Trash, t!("composer.discard"))
                     .on_click(cx.listener(|composer, _, window, cx| composer.discard(window, cx))),
             );
         v_flex()
@@ -992,7 +1017,7 @@ impl Render for Composer {
             .on_action(cx.listener(|composer, _: &Underline, window, cx| composer.toggle(Mark::Underline, window, cx)))
             .drag_over::<ExternalPaths>(move |style, _, _, _| style.bg(drop))
             .on_drop(cx.listener(|composer, paths: &ExternalPaths, _, cx| composer.attach(paths.paths().to_vec(), cx)))
-            .children(gpui_look::frame::title_bar(title, window, cx))
+            .when(!self.tabbed, |composer| composer.children(gpui_look::frame::title_bar(title, window, cx)))
             .child(toolbar)
             .children(self.writing_row(cx))
             .child(field(t!("composer.field.from"), from))
@@ -1029,9 +1054,9 @@ impl Render for Composer {
 }
 
 impl Composer {
-    fn templates_button(&self, cx: &mut Context<Self>) -> impl IntoElement {
+    fn templates_button(&self, look: Look, cx: &mut Context<Self>) -> impl IntoElement {
         let (composer, mail) = (cx.weak_entity(), self.mail.clone());
-        Button::new("templates").ghost().small().icon(IconName::File).label(t!("composer.templates")).dropdown_menu(
+        look.button(Button::new("templates"), IconName::File, t!("composer.templates")).dropdown_menu(
             move |mut menu, _, cx| {
                 let templates = mail.upgrade().map(|mail| mail.read(cx).settings.templates.clone()).unwrap_or_default();
                 for template in templates {
@@ -1069,15 +1094,10 @@ impl Composer {
         });
     }
 
-    fn later_button(&self, sending: bool, cx: &mut Context<Self>) -> impl IntoElement {
+    fn later_button(&self, look: Look, sending: bool, cx: &mut Context<Self>) -> impl IntoElement {
         let composer = cx.weak_entity();
-        Button::new("send-later")
-            .ghost()
-            .small()
-            .icon(IconName::Clock)
-            .label(t!("composer.later"))
-            .disabled(sending)
-            .dropdown_menu(move |mut menu, _, _| {
+        look.button(Button::new("send-later"), IconName::Clock, t!("composer.later")).disabled(sending).dropdown_menu(
+            move |mut menu, _, _| {
                 for (name, at) in sm_core::snooze::presets(Local::now()) {
                     let composer = composer.clone();
                     let label = format!("{name}  ·  {}", crate::snooze::shown(at));
@@ -1098,7 +1118,8 @@ impl Composer {
                         },
                     );
                 }))
-            })
+            },
+        )
     }
 }
 

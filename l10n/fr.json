@@ -2867,6 +2867,18 @@
   "settings.commands": {
     "message": "Commandes"
   },
+  "settings.tabs": {
+    "message": "Onglets"
+  },
+  "settings.tabs.top": {
+    "message": "En haut"
+  },
+  "settings.tabs.bottom": {
+    "message": "En bas"
+  },
+  "settings.tabs.compose_window": {
+    "message": "Rédiger les nouveaux messages et les réponses dans une fenêtre séparée"
+  },
   "settings.density": {
     "message": "Densité"
   },

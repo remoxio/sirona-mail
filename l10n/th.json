@@ -2867,6 +2867,18 @@
   "settings.commands": {
     "message": "คำสั่ง"
   },
+  "settings.tabs": {
+    "message": "แท็บ"
+  },
+  "settings.tabs.top": {
+    "message": "ด้านบน"
+  },
+  "settings.tabs.bottom": {
+    "message": "ด้านล่าง"
+  },
+  "settings.tabs.compose_window": {
+    "message": "เขียนข้อความใหม่และการตอบกลับในหน้าต่างแยก"
+  },
   "settings.density": {
     "message": "ความหนาแน่น"
   },

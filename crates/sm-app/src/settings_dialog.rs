@@ -483,9 +483,25 @@ impl SettingsDialog {
                 cx.notify();
             }));
         let commands = v_flex().gap_2().child(bars).when(!cfg!(target_os = "macos"), |group| group.child(menu_bar));
+        let places = RadioGroup::horizontal("tab-bar")
+            .children([t!("settings.tabs.top"), t!("settings.tabs.bottom")])
+            .selected_index(Some(usize::from(self.draft.tabs_bottom)))
+            .on_click(cx.listener(|this, at: &usize, _, cx| {
+                this.draft.tabs_bottom = *at == 1;
+                cx.notify();
+            }));
+        let window = Checkbox::new("compose-window")
+            .label(t!("settings.tabs.compose_window"))
+            .checked(self.draft.compose_in_window)
+            .on_click(cx.listener(|this, checked: &bool, _, cx| {
+                this.draft.compose_in_window = *checked;
+                cx.notify();
+            }));
+        let tabs = v_flex().gap_2().child(places).child(window);
         vec![
             group(t!("settings.theme"), themes),
             group(t!("settings.commands"), commands),
+            group(t!("settings.tabs"), tabs),
             group(t!("settings.language"), language),
             group(t!("settings.spelling"), self.spelling(cx)),
         ]

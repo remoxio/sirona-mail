@@ -2867,6 +2867,18 @@
   "settings.commands": {
     "message": "Kommandon"
   },
+  "settings.tabs": {
+    "message": "Flikar"
+  },
+  "settings.tabs.top": {
+    "message": "Överst"
+  },
+  "settings.tabs.bottom": {
+    "message": "Nederst"
+  },
+  "settings.tabs.compose_window": {
+    "message": "Skriv nya meddelanden och svar i ett separat fönster"
+  },
   "settings.density": {
     "message": "Densitet"
   },

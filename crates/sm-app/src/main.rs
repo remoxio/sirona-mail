@@ -276,7 +276,8 @@ struct MailWindow {
     // The form is shared by all accounts: the account the password was typed for.
     typed_for: usize,
     // Composers by number, as engine answers carry it.
-    composers: HashMap<u64, (AnyWindowHandle, WeakEntity<composer::Composer>)>,
+    // Each in its window, or in a tab when none.
+    composers: HashMap<u64, (Option<AnyWindowHandle>, WeakEntity<composer::Composer>)>,
     composed: u64,
     // Mail waiting for Undo or its time, and what is on its way by send number.
     outbox: sm_core::outbox::Outbox,
@@ -1085,12 +1086,13 @@ impl MailWindow {
             }
             None => y,
         };
-        // Attachment tabs aren't kept: the tab after them moves down.
+        // Attachment and writing tabs aren't kept: the tab after them moves down.
+        let passing = |tab: &session::Tab| tab.attachment.is_some() || tab.writing.is_some();
         let tab = match self.tab.checked_sub(1).and_then(|at| tabs.get(at)) {
-            Some(tab) if tab.attachment.is_some() => 0,
-            _ => self.tab - tabs[..self.tab.saturating_sub(1)].iter().filter(|tab| tab.attachment.is_some()).count(),
+            Some(tab) if passing(tab) => 0,
+            _ => self.tab - tabs[..self.tab.saturating_sub(1)].iter().filter(|tab| passing(tab)).count(),
         };
-        tabs.retain(|tab| tab.attachment.is_none());
+        tabs.retain(|tab| !passing(tab));
         Place {
             view: Some(self.view),
             folder: self.current().map(|folder| folder.id.clone()),
@@ -1115,7 +1117,9 @@ impl MailWindow {
             Some(path) => (path, place),
             None => (vec![folder_tree::inbox(&self.accounts[account])], Place::default()),
         };
-        (self.tabs, self.tab) = (Vec::new(), 0);
+        // Messages being written stay open, after the account's own tabs.
+        let writing: Vec<session::Tab> = self.tabs.drain(..).filter(|tab| tab.writing.is_some()).collect();
+        self.tab = 0;
         self.select((account, path), cx);
         self.span = place.span;
         self.week = self.span.first(place.week.unwrap_or_else(|| chrono::Local::now().date_naive()));
@@ -1128,6 +1132,7 @@ impl MailWindow {
             self.html.restore.set(Some(place.reading));
         }
         (self.tabs, self.preview_reading) = (place.tabs, place.reading);
+        self.tabs.extend(writing);
         if let Some(tab) = place.tab.checked_sub(1).and_then(|at| self.tabs.get(at)) {
             let (folder, id, y) = (tab.folder.clone(), tab.id.clone(), tab.reading);
             self.tab = place.tab;
@@ -1356,7 +1361,7 @@ impl MailWindow {
                     }
                     ReadingPane::Off | ReadingPane::Popout => {
                         let over = self.settings.reading_pane == ReadingPane::Off && self.reading_open;
-                        let content = match over && self.shown().is_some() {
+                        let content = match over && (self.shown().is_some() || self.writing().is_some()) {
                             true => self.fill_reader(window, cx),
                             false => self.message_list(window, cx).into_any_element(),
                         };

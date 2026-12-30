@@ -2867,6 +2867,18 @@
   "settings.commands": {
     "message": "Kommandoer"
   },
+  "settings.tabs": {
+    "message": "Faner"
+  },
+  "settings.tabs.top": {
+    "message": "Øverst"
+  },
+  "settings.tabs.bottom": {
+    "message": "Nederst"
+  },
+  "settings.tabs.compose_window": {
+    "message": "Skriv nye beskeder og svar i et separat vindue"
+  },
   "settings.density": {
     "message": "Tæthed"
   },

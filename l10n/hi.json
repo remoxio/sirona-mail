@@ -2867,6 +2867,18 @@
   "settings.commands": {
     "message": "कमांड"
   },
+  "settings.tabs": {
+    "message": "टैब"
+  },
+  "settings.tabs.top": {
+    "message": "ऊपर"
+  },
+  "settings.tabs.bottom": {
+    "message": "नीचे"
+  },
+  "settings.tabs.compose_window": {
+    "message": "नए संदेश और उत्तर अलग विंडो में लिखें"
+  },
   "settings.density": {
     "message": "घनत्व"
   },

@@ -2867,6 +2867,18 @@
   "settings.commands": {
     "message": "Perintah"
   },
+  "settings.tabs": {
+    "message": "Tab"
+  },
+  "settings.tabs.top": {
+    "message": "Atas"
+  },
+  "settings.tabs.bottom": {
+    "message": "Bawah"
+  },
+  "settings.tabs.compose_window": {
+    "message": "Tulis pesan baru dan balasan di jendela terpisah"
+  },
   "settings.density": {
     "message": "Kepadatan"
   },

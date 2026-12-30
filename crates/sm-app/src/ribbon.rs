@@ -32,7 +32,7 @@ impl Look {
     }
 
     // A module's New button: the toolbar's stands out.
-    fn main(self, button: Button, icon: impl Into<Icon>, label: String) -> Button {
+    pub fn main(self, button: Button, icon: impl Into<Icon>, label: String) -> Button {
         match self {
             Look::Bar { .. } => button.primary().tool_button().small().icon(icon.into()).label(label),
             _ => self.button(button, icon, label),

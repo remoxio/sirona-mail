@@ -2867,6 +2867,18 @@
   "settings.commands": {
     "message": "Polecenia"
   },
+  "settings.tabs": {
+    "message": "Karty"
+  },
+  "settings.tabs.top": {
+    "message": "U góry"
+  },
+  "settings.tabs.bottom": {
+    "message": "U dołu"
+  },
+  "settings.tabs.compose_window": {
+    "message": "Pisz nowe wiadomości i odpowiedzi w osobnym oknie"
+  },
   "settings.density": {
     "message": "Gęstość"
   },

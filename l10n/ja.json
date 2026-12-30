@@ -2867,6 +2867,18 @@
   "settings.commands": {
     "message": "コマンド"
   },
+  "settings.tabs": {
+    "message": "タブ"
+  },
+  "settings.tabs.top": {
+    "message": "上"
+  },
+  "settings.tabs.bottom": {
+    "message": "下"
+  },
+  "settings.tabs.compose_window": {
+    "message": "新規メッセージと返信を別ウィンドウで作成する"
+  },
   "settings.density": {
     "message": "表示間隔"
   },

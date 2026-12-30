@@ -29,9 +29,7 @@ impl MailWindow {
         window: &mut Window,
         cx: &mut Context<Self>,
     ) {
-        if let Some((handle, _)) = self.composers.remove(&number) {
-            cx.defer(move |cx| drop(handle.update(cx, |_, window, _| window.remove_window())));
-        }
+        self.drop_composer(number, cx);
         let now = Local::now();
         let undo = self.settings.undo_send;
         let at = later.unwrap_or(now.timestamp() + i64::from(undo));

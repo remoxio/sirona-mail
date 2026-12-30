@@ -2867,6 +2867,18 @@
   "settings.commands": {
     "message": "Comenzi"
   },
+  "settings.tabs": {
+    "message": "File"
+  },
+  "settings.tabs.top": {
+    "message": "Sus"
+  },
+  "settings.tabs.bottom": {
+    "message": "Jos"
+  },
+  "settings.tabs.compose_window": {
+    "message": "Scrie mesajele noi și răspunsurile într-o fereastră separată"
+  },
   "settings.density": {
     "message": "Densitate"
   },

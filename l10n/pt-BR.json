@@ -2867,6 +2867,18 @@
   "settings.commands": {
     "message": "Comandos"
   },
+  "settings.tabs": {
+    "message": "Abas"
+  },
+  "settings.tabs.top": {
+    "message": "Em cima"
+  },
+  "settings.tabs.bottom": {
+    "message": "Embaixo"
+  },
+  "settings.tabs.compose_window": {
+    "message": "Escrever novas mensagens e respostas em uma janela separada"
+  },
   "settings.density": {
     "message": "Densidade"
   },

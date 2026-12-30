@@ -2867,6 +2867,18 @@
   "settings.commands": {
     "message": "Komennot"
   },
+  "settings.tabs": {
+    "message": "Välilehdet"
+  },
+  "settings.tabs.top": {
+    "message": "Ylhäällä"
+  },
+  "settings.tabs.bottom": {
+    "message": "Alhaalla"
+  },
+  "settings.tabs.compose_window": {
+    "message": "Kirjoita uudet viestit ja vastaukset erillisessä ikkunassa"
+  },
   "settings.density": {
     "message": "Tiheys"
   },

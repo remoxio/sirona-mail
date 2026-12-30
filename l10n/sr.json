@@ -2867,6 +2867,18 @@
   "settings.commands": {
     "message": "Команде"
   },
+  "settings.tabs": {
+    "message": "Картице"
+  },
+  "settings.tabs.top": {
+    "message": "Горе"
+  },
+  "settings.tabs.bottom": {
+    "message": "Доле"
+  },
+  "settings.tabs.compose_window": {
+    "message": "Писање нових порука и одговора у засебном прозору"
+  },
   "settings.density": {
     "message": "Густина"
   },

@@ -215,6 +215,10 @@ pub struct Settings {
     pub ribbon_collapsed: bool,
     // The module rail with names beside the icons.
     pub rail_wide: bool,
+    // New messages and replies in a window of their own, not a tab beside the mail.
+    pub compose_in_window: bool,
+    // The reading pane's tabs under it, as Outlook on the web's.
+    pub tabs_bottom: bool,
     // The rail over the desktop, wide and narrow, where the desktop can show through.
     pub rail_backdrop: Backdrop,
     pub narrow_rail_backdrop: Backdrop,
@@ -268,6 +272,8 @@ impl Default for Settings {
             command_bar: CommandBar::default(),
             ribbon_collapsed: false,
             rail_wide: false,
+            compose_in_window: false,
+            tabs_bottom: false,
             rail_backdrop: Backdrop::default(),
             narrow_rail_backdrop: Backdrop::default(),
             toolbar_icons: None,

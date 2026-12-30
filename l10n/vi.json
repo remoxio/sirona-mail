@@ -2867,6 +2867,18 @@
   "settings.commands": {
     "message": "Lệnh"
   },
+  "settings.tabs": {
+    "message": "Thẻ"
+  },
+  "settings.tabs.top": {
+    "message": "Trên cùng"
+  },
+  "settings.tabs.bottom": {
+    "message": "Dưới cùng"
+  },
+  "settings.tabs.compose_window": {
+    "message": "Soạn thư mới và thư trả lời trong cửa sổ riêng"
+  },
   "settings.density": {
     "message": "Mật độ"
   },

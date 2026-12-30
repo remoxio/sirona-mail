@@ -2867,6 +2867,18 @@
   "settings.commands": {
     "message": "Komandas"
   },
+  "settings.tabs": {
+    "message": "Cilnes"
+  },
+  "settings.tabs.top": {
+    "message": "Augšā"
+  },
+  "settings.tabs.bottom": {
+    "message": "Apakšā"
+  },
+  "settings.tabs.compose_window": {
+    "message": "Rakstīt jaunus ziņojumus un atbildes atsevišķā logā"
+  },
   "settings.density": {
     "message": "Blīvums"
   },

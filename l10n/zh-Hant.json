@@ -2867,6 +2867,18 @@
   "settings.commands": {
     "message": "命令"
   },
+  "settings.tabs": {
+    "message": "分頁"
+  },
+  "settings.tabs.top": {
+    "message": "頂端"
+  },
+  "settings.tabs.bottom": {
+    "message": "底部"
+  },
+  "settings.tabs.compose_window": {
+    "message": "在獨立視窗中撰寫新郵件和回覆"
+  },
   "settings.density": {
     "message": "密度"
   },

@@ -2867,6 +2867,18 @@
   "settings.commands": {
     "message": "명령"
   },
+  "settings.tabs": {
+    "message": "탭"
+  },
+  "settings.tabs.top": {
+    "message": "위"
+  },
+  "settings.tabs.bottom": {
+    "message": "아래"
+  },
+  "settings.tabs.compose_window": {
+    "message": "새 메시지와 회신을 별도 창에서 작성"
+  },
   "settings.density": {
     "message": "표시 밀도"
   },

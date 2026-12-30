@@ -2867,6 +2867,18 @@
   "settings.commands": {
     "message": "Команди"
   },
+  "settings.tabs": {
+    "message": "Вкладки"
+  },
+  "settings.tabs.top": {
+    "message": "Угорі"
+  },
+  "settings.tabs.bottom": {
+    "message": "Унизу"
+  },
+  "settings.tabs.compose_window": {
+    "message": "Писати нові листи й відповіді в окремому вікні"
+  },
   "settings.density": {
     "message": "Щільність"
   },

@@ -53,6 +53,9 @@ pub struct Tab {
     // An attachment's tab, never saved.
     #[serde(skip)]
     pub attachment: Option<gpui_kit::Entity<crate::preview_dialog::AttachmentView>>,
+    // A message being written, never saved: it keeps its draft itself.
+    #[serde(skip)]
+    pub writing: Option<gpui_kit::Entity<crate::composer::Composer>>,
 }
 
 // Places keyed by address, so reordering accounts is safe.
