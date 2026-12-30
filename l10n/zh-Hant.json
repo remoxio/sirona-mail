@@ -894,7 +894,7 @@
     "message": "%-m月%-d日 %A"
   },
   "calendar.date.month": {
-    "message": "%B"
+    "message": "%OB"
   },
   "calendar.date.short": {
     "message": "%-m月%-d日 %a"

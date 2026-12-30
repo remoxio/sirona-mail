@@ -1186,7 +1186,7 @@
   },
   "calendar.date.month": {
     "description": "strftime pattern: a month's name in the year view",
-    "message": "%B"
+    "message": "%OB"
   },
   "calendar.date.short": {
     "description": "strftime pattern: a short day without the year, e.g. Tue, Dec 15",
@@ -1979,7 +1979,7 @@
   },
   "dates.month_year": {
     "description": "strftime pattern: a month and year",
-    "message": "%B %Y"
+    "message": "%OB %Y"
   },
   "dates.range": {
     "description": "A range of days in the calendar's heading",

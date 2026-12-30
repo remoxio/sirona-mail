@@ -894,7 +894,7 @@
     "message": "%A, %-d tháng %-m"
   },
   "calendar.date.month": {
-    "message": "%B"
+    "message": "%OB"
   },
   "calendar.date.short": {
     "message": "%a, %-d thg %-m"
@@ -1491,7 +1491,7 @@
     "message": "%A, %-d tháng %-m, %Y"
   },
   "dates.month_year": {
-    "message": "%B %Y"
+    "message": "%OB %Y"
   },
   "dates.range": {
     "message": "{first} – {last}"
