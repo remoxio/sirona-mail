@@ -2903,6 +2903,42 @@
   "settings.language.system": {
     "message": "Prema sustavu"
   },
+  "settings.language.find": {
+    "message": "Pronađi jezik"
+  },
+  "settings.spelling": {
+    "message": "Provjera pravopisa"
+  },
+  "settings.spelling.loading": {
+    "message": "Traženje rječnika…"
+  },
+  "settings.spelling.found": {
+    "message": "Pravopis se provjerava za jezik: {language}."
+  },
+  "settings.spelling.missing": {
+    "message": "Ovo računalo nema rječnik za jezik: {language}."
+  },
+  "settings.spelling.unavailable": {
+    "message": "Pravopis se ne može provjeravati za jezik: {language}."
+  },
+  "settings.spelling.download": {
+    "message": "Preuzmi rječnik"
+  },
+  "settings.spelling.source": {
+    "message": "Iz besplatnih rječnika LibreOfficea."
+  },
+  "settings.spelling.downloading": {
+    "message": "Preuzimanje rječnika…"
+  },
+  "settings.spelling.failed": {
+    "message": "Rječnik se nije mogao preuzeti: {reason}"
+  },
+  "settings.spelling.none": {
+    "message": "Za ovaj jezik nema rječnika za preuzimanje."
+  },
+  "settings.spelling.bad_checksum": {
+    "message": "Preuzeti rječnik nije se podudarao sa svojim kontrolnim zbrojem, pa nije zadržan."
+  },
   "settings.mark_read": {
     "message": "Označavanje pročitanim"
   },

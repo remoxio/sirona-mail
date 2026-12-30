@@ -4,11 +4,11 @@ use std::collections::HashSet;
 use std::ops::Range;
 use std::path::PathBuf;
 use std::rc::Rc;
-use std::sync::{Arc, OnceLock};
+use std::sync::{Arc, RwLock};
 
 use gpui_kit::component::input::SpellChecker;
 use gpui_kit::*;
-use spellbook::Dictionary;
+use spellbook::{Dictionary, ParseDictionaryErrorSource};
 
 // shortcut: Hunspell files only, from the system, LibreOffice or the profile; macOS and Windows' own spell checkers are not asked.
 const FOLDERS: [&str; 3] = ["/usr/share/hunspell", "/usr/share/myspell/dicts", "/usr/share/myspell"];
@@ -30,10 +30,13 @@ fn folders(own: PathBuf) -> Vec<PathBuf> {
 }
 const MOST_GUESSES: usize = 6;
 
+// Each with its language ("pl_PL"); None while loading.
+type Loaded = Option<Vec<(String, Dictionary)>>;
+
 #[derive(Clone)]
 pub struct Speller {
     // Filled once loaded off the UI thread, each with its language; checks nothing until then.
-    dictionaries: Arc<OnceLock<Vec<(String, Dictionary)>>>,
+    dictionaries: Arc<RwLock<Loaded>>,
     learned: Rc<RefCell<HashSet<String>>>,
     file: PathBuf,
 }
@@ -79,36 +82,76 @@ fn load(folders: &[PathBuf], language: &str) -> Option<Dictionary> {
                 regions.into_iter().next()?
             }
         };
-        let aff = std::fs::read_to_string(folder.join(format!("{name}.aff"))).ok()?;
-        let dic = std::fs::read_to_string(folder.join(format!("{name}.dic"))).ok()?;
-        Dictionary::new(&aff, &dic)
-            .map_err(|error| eprintln!("the {language} dictionary could not be read: {error}"))
-            .ok()
+        let aff = std::fs::read(folder.join(format!("{name}.aff"))).ok()?;
+        let dic = std::fs::read(folder.join(format!("{name}.dic"))).ok()?;
+        let (aff, dic) = sm_core::dictionaries::as_text(&aff, &dic)?;
+        lenient(aff, dic).map_err(|error| eprintln!("the {language} dictionary could not be read: {error}")).ok()
     })
+}
+
+// As Hunspell, past a line it can't read (Danish "A/S", Turkish's flag 0): a .aff line is left out,
+// a .dic word kept without its flags.
+fn lenient(mut aff: String, mut dic: String) -> Result<Dictionary, spellbook::ParseDictionaryError> {
+    let mut left = 50;
+    loop {
+        let error = match Dictionary::new(&aff, &dic) {
+            Ok(dictionary) => return Ok(dictionary),
+            Err(error) => error,
+        };
+        let Some(number) = error.line_number.filter(|number| *number > 0 && left > 0) else { return Err(error) };
+        left -= 1;
+        let text = match error.source {
+            ParseDictionaryErrorSource::Aff => &mut aff,
+            ParseDictionaryErrorSource::Dic => &mut dic,
+        };
+        let mut lines: Vec<String> = text.lines().map(str::to_string).collect();
+        let Some(line) = lines.get_mut(number - 1) else { return Err(error) };
+        match (error.source, line.split_once('/')) {
+            (ParseDictionaryErrorSource::Dic, Some((word, _))) if !word.is_empty() => *line = word.to_string(),
+            _ => line.clear(),
+        }
+        *text = lines.join("\n");
+    }
 }
 
 impl Speller {
     // `file` keeps the words learned, one per line.
     pub fn start(file: PathBuf) -> Self {
-        let dictionaries = Arc::new(OnceLock::new());
-        let filling = dictionaries.clone();
-        let own = file.with_file_name("dictionaries");
+        let learned = std::fs::read_to_string(&file).unwrap_or_default().lines().map(str::to_string).collect();
+        let speller = Self { dictionaries: Default::default(), learned: Rc::new(RefCell::new(learned)), file };
+        _ = speller.reload();
+        speller
+    }
+
+    // The profile's own dictionaries, where downloaded ones go.
+    pub fn folder(&self) -> PathBuf {
+        self.file.with_file_name("dictionaries")
+    }
+
+    // Loads the dictionaries again off the UI thread, as after one is downloaded.
+    pub fn reload(&self) -> std::thread::JoinHandle<()> {
+        let filling = self.dictionaries.clone();
+        let own = self.folder();
         std::thread::spawn(move || {
             let folders = folders(own);
             let wanted = languages(sm_core::l10n::language());
-            let _ = filling.set(
-                wanted
-                    .into_iter()
-                    .filter_map(|language| Some((language.clone(), load(&folders, &language)?)))
-                    .collect(),
-            );
-        });
-        let learned = std::fs::read_to_string(&file).unwrap_or_default().lines().map(str::to_string).collect();
-        Self { dictionaries, learned: Rc::new(RefCell::new(learned)), file }
+            let found = wanted.into_iter().filter_map(|language| Some((language.clone(), load(&folders, &language)?)));
+            *filling.write().unwrap() = Some(found.collect());
+        })
+    }
+
+    // Whether the app's language has a dictionary; None while loading.
+    pub fn has_own(&self) -> Option<bool> {
+        let own = sm_core::l10n::language().replace('-', "_");
+        let loaded = self.dictionaries.read().unwrap();
+        loaded
+            .as_ref()
+            .map(|all| all.iter().any(|(language, _)| language == &own || language.starts_with(&format!("{own}_"))))
     }
 
     fn known(&self, word: &str) -> bool {
-        let Some(dictionaries) = self.dictionaries.get() else { return true };
+        let loaded = self.dictionaries.read().unwrap();
+        let Some(dictionaries) = loaded.as_ref() else { return true };
         // Thai, Chinese, Hindi… only by their own dictionary, never flagged by English's.
         let latin = word.chars().all(|c| (c as u32) < 0x530);
         let fit = |language: &str| latin || !language.starts_with("en_");
@@ -164,7 +207,7 @@ impl SpellChecker for Speller {
 
     fn guesses(&self, word: &str, _: &App) -> Vec<SharedString> {
         let mut guesses = Vec::new();
-        for (_, dictionary) in self.dictionaries.get().into_iter().flatten() {
+        for (_, dictionary) in self.dictionaries.read().unwrap().iter().flatten() {
             let mut found = Vec::new();
             dictionary.suggest(word, &mut found);
             guesses.extend(found.into_iter().filter(|guess| !guesses.contains(guess)).collect::<Vec<_>>());
@@ -189,10 +232,18 @@ mod tests {
     use super::{folders, languages, load, words};
 
     #[test]
+    fn reads_past_lines_hunspell_would_skip() {
+        let aff = "SET UTF-8\nFLAG num\nSFX 0 N 1\nSFX 0 0 s .\nSFX 7 N 1\nSFX 7 0 s .\n".to_string();
+        let dic = "3\nA/S\ncat/7\nseven/0,7\n".to_string();
+        let dictionary = super::lenient(aff, dic).unwrap();
+        assert!(dictionary.check("cats") && dictionary.check("seven") && !dictionary.check("sevens"));
+    }
+
+    #[test]
     fn english_leaves_other_scripts_alone() {
         let english = spellbook::Dictionary::new("SET UTF-8\n", "1\nhello\n").unwrap();
         let speller = super::Speller {
-            dictionaries: std::sync::Arc::new(std::sync::OnceLock::from(vec![("en_US".to_string(), english)])),
+            dictionaries: std::sync::Arc::new(std::sync::RwLock::new(Some(vec![("en_US".to_string(), english)]))),
             learned: Default::default(),
             file: Default::default(),
         };

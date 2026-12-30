@@ -2903,6 +2903,42 @@
   "settings.language.system": {
     "message": "A rendszeré"
   },
+  "settings.language.find": {
+    "message": "Nyelv keresése"
+  },
+  "settings.spelling": {
+    "message": "Helyesírás-ellenőrzés"
+  },
+  "settings.spelling.loading": {
+    "message": "Szótárak keresése…"
+  },
+  "settings.spelling.found": {
+    "message": "A helyesírás ellenőrzése nyelve: {language}."
+  },
+  "settings.spelling.missing": {
+    "message": "Ezen a gépen nincs szótár ehhez a nyelvhez: {language}."
+  },
+  "settings.spelling.unavailable": {
+    "message": "Ezen a nyelven nem ellenőrizhető a helyesírás: {language}."
+  },
+  "settings.spelling.download": {
+    "message": "Szótár letöltése"
+  },
+  "settings.spelling.source": {
+    "message": "A LibreOffice szabad szótárai közül."
+  },
+  "settings.spelling.downloading": {
+    "message": "A szótár letöltése…"
+  },
+  "settings.spelling.failed": {
+    "message": "A szótárat nem sikerült letölteni: {reason}"
+  },
+  "settings.spelling.none": {
+    "message": "Ehhez a nyelvhez nincs letölthető szótár."
+  },
+  "settings.spelling.bad_checksum": {
+    "message": "A letöltött szótár ellenőrzőösszege nem egyezett, ezért nem lett elmentve."
+  },
   "settings.mark_read": {
     "message": "Megjelölés olvasottként"
   },

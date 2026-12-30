@@ -17,6 +17,7 @@ pub mod commands;
 pub mod contacts_csv;
 pub mod conversations;
 pub mod dates;
+pub mod dictionaries;
 pub mod folder_tree;
 pub mod import;
 pub mod l10n;

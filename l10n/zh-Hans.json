@@ -2903,6 +2903,42 @@
   "settings.language.system": {
     "message": "跟随系统"
   },
+  "settings.language.find": {
+    "message": "查找语言"
+  },
+  "settings.spelling": {
+    "message": "拼写检查"
+  },
+  "settings.spelling.loading": {
+    "message": "正在查找词典…"
+  },
+  "settings.spelling.found": {
+    "message": "拼写检查语言：{language}。"
+  },
+  "settings.spelling.missing": {
+    "message": "此计算机没有以下语言的词典：{language}。"
+  },
+  "settings.spelling.unavailable": {
+    "message": "无法检查以下语言的拼写：{language}。"
+  },
+  "settings.spelling.download": {
+    "message": "下载词典"
+  },
+  "settings.spelling.source": {
+    "message": "来自 LibreOffice 的免费词典。"
+  },
+  "settings.spelling.downloading": {
+    "message": "正在下载词典…"
+  },
+  "settings.spelling.failed": {
+    "message": "无法下载词典：{reason}"
+  },
+  "settings.spelling.none": {
+    "message": "此语言没有可下载的词典。"
+  },
+  "settings.spelling.bad_checksum": {
+    "message": "下载的词典与其校验和不符，因此未保留。"
+  },
   "settings.mark_read": {
     "message": "标记为已读"
   },

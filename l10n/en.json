@@ -3861,6 +3861,42 @@
     "description": "Language choice: follow the desktop's language",
     "message": "As the system"
   },
+  "settings.language.find": {
+    "message": "Find a language"
+  },
+  "settings.spelling": {
+    "message": "Spell check"
+  },
+  "settings.spelling.loading": {
+    "message": "Looking for dictionaries…"
+  },
+  "settings.spelling.found": {
+    "message": "Spelling is checked in {language}."
+  },
+  "settings.spelling.missing": {
+    "message": "This computer has no {language} dictionary."
+  },
+  "settings.spelling.unavailable": {
+    "message": "Spelling can't be checked in {language}."
+  },
+  "settings.spelling.download": {
+    "message": "Download dictionary"
+  },
+  "settings.spelling.source": {
+    "message": "From LibreOffice's free dictionaries."
+  },
+  "settings.spelling.downloading": {
+    "message": "Downloading the dictionary…"
+  },
+  "settings.spelling.failed": {
+    "message": "The dictionary couldn't be downloaded: {reason}"
+  },
+  "settings.spelling.none": {
+    "message": "There is no dictionary to download for this language."
+  },
+  "settings.spelling.bad_checksum": {
+    "message": "The downloaded dictionary didn't match its checksum, so it wasn't kept."
+  },
   "settings.mark_read": {
     "description": "Settings group",
     "message": "Marking as read"

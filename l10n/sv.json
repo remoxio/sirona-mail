@@ -2903,6 +2903,42 @@
   "settings.language.system": {
     "message": "Som systemet"
   },
+  "settings.language.find": {
+    "message": "Hitta ett språk"
+  },
+  "settings.spelling": {
+    "message": "Stavningskontroll"
+  },
+  "settings.spelling.loading": {
+    "message": "Letar efter ordlistor…"
+  },
+  "settings.spelling.found": {
+    "message": "Stavningen kontrolleras på: {language}."
+  },
+  "settings.spelling.missing": {
+    "message": "Den här datorn har ingen ordlista för: {language}."
+  },
+  "settings.spelling.unavailable": {
+    "message": "Stavningen kan inte kontrolleras på: {language}."
+  },
+  "settings.spelling.download": {
+    "message": "Hämta ordlista"
+  },
+  "settings.spelling.source": {
+    "message": "Från LibreOffices fria ordlistor."
+  },
+  "settings.spelling.downloading": {
+    "message": "Hämtar ordlistan…"
+  },
+  "settings.spelling.failed": {
+    "message": "Ordlistan kunde inte hämtas: {reason}"
+  },
+  "settings.spelling.none": {
+    "message": "Det finns ingen ordlista att hämta för det här språket."
+  },
+  "settings.spelling.bad_checksum": {
+    "message": "Den hämtade ordlistan stämde inte med sin kontrollsumma, så den behölls inte."
+  },
   "settings.mark_read": {
     "message": "Markera som läst"
   },

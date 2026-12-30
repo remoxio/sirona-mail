@@ -2903,6 +2903,42 @@
   "settings.language.system": {
     "message": "Wie das System"
   },
+  "settings.language.find": {
+    "message": "Sprache suchen"
+  },
+  "settings.spelling": {
+    "message": "Rechtschreibprüfung"
+  },
+  "settings.spelling.loading": {
+    "message": "Wörterbücher werden gesucht…"
+  },
+  "settings.spelling.found": {
+    "message": "Die Rechtschreibung wird geprüft in: {language}."
+  },
+  "settings.spelling.missing": {
+    "message": "Auf diesem Computer gibt es kein Wörterbuch für: {language}."
+  },
+  "settings.spelling.unavailable": {
+    "message": "Die Rechtschreibung kann nicht geprüft werden in: {language}."
+  },
+  "settings.spelling.download": {
+    "message": "Wörterbuch herunterladen"
+  },
+  "settings.spelling.source": {
+    "message": "Aus den freien Wörterbüchern von LibreOffice."
+  },
+  "settings.spelling.downloading": {
+    "message": "Wörterbuch wird heruntergeladen…"
+  },
+  "settings.spelling.failed": {
+    "message": "Das Wörterbuch konnte nicht heruntergeladen werden: {reason}"
+  },
+  "settings.spelling.none": {
+    "message": "Für diese Sprache gibt es kein Wörterbuch zum Herunterladen."
+  },
+  "settings.spelling.bad_checksum": {
+    "message": "Das heruntergeladene Wörterbuch passte nicht zu seiner Prüfsumme und wurde daher nicht behalten."
+  },
   "settings.mark_read": {
     "message": "Als gelesen markieren"
   },

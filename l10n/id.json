@@ -2903,6 +2903,42 @@
   "settings.language.system": {
     "message": "Ikuti sistem"
   },
+  "settings.language.find": {
+    "message": "Cari bahasa"
+  },
+  "settings.spelling": {
+    "message": "Pemeriksa ejaan"
+  },
+  "settings.spelling.loading": {
+    "message": "Mencari kamus…"
+  },
+  "settings.spelling.found": {
+    "message": "Ejaan diperiksa dalam bahasa: {language}."
+  },
+  "settings.spelling.missing": {
+    "message": "Komputer ini tidak memiliki kamus untuk bahasa: {language}."
+  },
+  "settings.spelling.unavailable": {
+    "message": "Ejaan tidak dapat diperiksa dalam bahasa: {language}."
+  },
+  "settings.spelling.download": {
+    "message": "Unduh kamus"
+  },
+  "settings.spelling.source": {
+    "message": "Dari kamus gratis LibreOffice."
+  },
+  "settings.spelling.downloading": {
+    "message": "Mengunduh kamus…"
+  },
+  "settings.spelling.failed": {
+    "message": "Kamus tidak dapat diunduh: {reason}"
+  },
+  "settings.spelling.none": {
+    "message": "Tidak ada kamus yang dapat diunduh untuk bahasa ini."
+  },
+  "settings.spelling.bad_checksum": {
+    "message": "Kamus yang diunduh tidak cocok dengan checksum-nya, jadi tidak disimpan."
+  },
   "settings.mark_read": {
     "message": "Penandaan telah dibaca"
   },

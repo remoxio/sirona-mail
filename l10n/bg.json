@@ -2903,6 +2903,42 @@
   "settings.language.system": {
     "message": "Като системата"
   },
+  "settings.language.find": {
+    "message": "Търсене на език"
+  },
+  "settings.spelling": {
+    "message": "Проверка на правописа"
+  },
+  "settings.spelling.loading": {
+    "message": "Търсене на речници…"
+  },
+  "settings.spelling.found": {
+    "message": "Правописът се проверява на език: {language}."
+  },
+  "settings.spelling.missing": {
+    "message": "На този компютър няма речник за език: {language}."
+  },
+  "settings.spelling.unavailable": {
+    "message": "Правописът не може да се проверява на език: {language}."
+  },
+  "settings.spelling.download": {
+    "message": "Изтегляне на речник"
+  },
+  "settings.spelling.source": {
+    "message": "От безплатните речници на LibreOffice."
+  },
+  "settings.spelling.downloading": {
+    "message": "Изтегляне на речника…"
+  },
+  "settings.spelling.failed": {
+    "message": "Речникът не можа да бъде изтеглен: {reason}"
+  },
+  "settings.spelling.none": {
+    "message": "За този език няма речник за изтегляне."
+  },
+  "settings.spelling.bad_checksum": {
+    "message": "Изтегленият речник не съвпадна с контролната си сума, затова не беше запазен."
+  },
   "settings.mark_read": {
     "message": "Маркиране като прочетено"
   },

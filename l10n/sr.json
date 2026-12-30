@@ -2903,6 +2903,42 @@
   "settings.language.system": {
     "message": "Према систему"
   },
+  "settings.language.find": {
+    "message": "Пронађи језик"
+  },
+  "settings.spelling": {
+    "message": "Провера правописа"
+  },
+  "settings.spelling.loading": {
+    "message": "Тражење речника…"
+  },
+  "settings.spelling.found": {
+    "message": "Правопис се проверава за језик: {language}."
+  },
+  "settings.spelling.missing": {
+    "message": "Овај рачунар нема речник за језик: {language}."
+  },
+  "settings.spelling.unavailable": {
+    "message": "Правопис не може да се проверава за језик: {language}."
+  },
+  "settings.spelling.download": {
+    "message": "Преузми речник"
+  },
+  "settings.spelling.source": {
+    "message": "Из слободних речника LibreOffice-а."
+  },
+  "settings.spelling.downloading": {
+    "message": "Преузимање речника…"
+  },
+  "settings.spelling.failed": {
+    "message": "Речник није могао да се преузме: {reason}"
+  },
+  "settings.spelling.none": {
+    "message": "За овај језик нема речника за преузимање."
+  },
+  "settings.spelling.bad_checksum": {
+    "message": "Преузети речник се није подударао са контролним збиром, па није задржан."
+  },
   "settings.mark_read": {
     "message": "Означавање као прочитано"
   },

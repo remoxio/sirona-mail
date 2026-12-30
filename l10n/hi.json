@@ -2903,6 +2903,42 @@
   "settings.language.system": {
     "message": "सिस्टम जैसा"
   },
+  "settings.language.find": {
+    "message": "भाषा खोजें"
+  },
+  "settings.spelling": {
+    "message": "वर्तनी जाँच"
+  },
+  "settings.spelling.loading": {
+    "message": "शब्दकोश खोजे जा रहे हैं…"
+  },
+  "settings.spelling.found": {
+    "message": "इस भाषा में वर्तनी जाँची जाती है: {language}।"
+  },
+  "settings.spelling.missing": {
+    "message": "इस कंप्यूटर में इस भाषा का कोई शब्दकोश नहीं है: {language}।"
+  },
+  "settings.spelling.unavailable": {
+    "message": "इस भाषा में वर्तनी नहीं जाँची जा सकती: {language}।"
+  },
+  "settings.spelling.download": {
+    "message": "शब्दकोश डाउनलोड करें"
+  },
+  "settings.spelling.source": {
+    "message": "LibreOffice के मुफ़्त शब्दकोशों से।"
+  },
+  "settings.spelling.downloading": {
+    "message": "शब्दकोश डाउनलोड हो रहा है…"
+  },
+  "settings.spelling.failed": {
+    "message": "शब्दकोश डाउनलोड नहीं हो सका: {reason}"
+  },
+  "settings.spelling.none": {
+    "message": "इस भाषा के लिए डाउनलोड करने को कोई शब्दकोश नहीं है।"
+  },
+  "settings.spelling.bad_checksum": {
+    "message": "डाउनलोड किया गया शब्दकोश अपने चेकसम से मेल नहीं खाया, इसलिए उसे नहीं रखा गया।"
+  },
   "settings.mark_read": {
     "message": "पढ़ा हुआ चिह्नित करना"
   },

@@ -105,6 +105,10 @@ pub struct SettingsDialog {
     folder: SharedString,
     vault: Arc<Vault>,
     zone: Entity<SelectState<SearchableVec<String>>>,
+    language: Entity<SelectState<SearchableVec<String>>>,
+    downloading: bool,
+    // Why the dictionary couldn't be downloaded.
+    dictionary_problem: Option<String>,
     // The directory's address, base, user and password.
     ldap: [Entity<InputState>; 4],
     // Typed, to go into the vault on apply.
@@ -200,6 +204,27 @@ impl SettingsDialog {
                 this.draft.second_zone = (*zone != no_zone).then(|| zone.clone());
                 cx.notify();
             });
+        let languages = sm_core::l10n::languages();
+        // "Deutsch (German)", so either name finds it.
+        let names: Vec<String> = std::iter::once(t!("settings.language.system"))
+            .chain(languages.iter().map(|language| match language.native == language.name {
+                true => language.native.clone(),
+                false => format!("{} ({})", language.native, language.name),
+            }))
+            .collect();
+        let chosen =
+            settings.language.as_ref().and_then(|tag| languages.iter().position(|language| language.tag == *tag));
+        let language = cx.new(|cx| {
+            let chosen = Some(IndexPath::new(chosen.map_or(0, |at| at + 1)));
+            SelectState::new(SearchableVec::new(names.clone()), chosen, window, cx).searchable(true)
+        });
+        let watch_language =
+            cx.subscribe(&language, move |this: &mut Self, _, event: &SelectEvent<SearchableVec<String>>, cx| {
+                let SelectEvent::Confirm(Some(name)) = event else { return };
+                let at = names.iter().position(|each| each == name).unwrap_or(0);
+                this.draft.language = at.checked_sub(1).map(|at| sm_core::l10n::languages()[at].tag.clone());
+                cx.notify();
+            });
         let directory = settings.directory.clone().unwrap_or_default();
         let ldap = [
             (directory.url, "ldaps://ldap.example.com"),
@@ -209,7 +234,7 @@ impl SettingsDialog {
         ]
         .map(|(value, hint)| cx.new(|cx| InputState::new(window, cx).default_value(value).placeholder(hint)));
         ldap[3].update(cx, |input, cx| input.set_masked(true, window, cx));
-        let mut _watch = vec![watch, watch_days, watch_zone];
+        let mut _watch = vec![watch, watch_days, watch_zone, watch_language];
         for (at, input) in ldap.iter().enumerate() {
             _watch.push(cx.subscribe(input, move |this: &mut Self, input, event: &InputEvent, cx| {
                 let InputEvent::Change = event else { return };
@@ -299,6 +324,9 @@ impl SettingsDialog {
             folder,
             vault,
             zone,
+            language,
+            downloading: false,
+            dictionary_problem: None,
             ldap,
             ldap_password: None,
             ai,
@@ -417,17 +445,7 @@ impl SettingsDialog {
             }));
         let badge =
             v_flex().gap_2().child(badge).when(cfg!(target_os = "linux"), |group| group.child(tray).child(autostart));
-        let languages = sm_core::l10n::languages();
-        let chosen =
-            self.draft.language.as_ref().and_then(|tag| languages.iter().position(|language| language.tag == *tag));
-        let language = RadioGroup::horizontal("language")
-            .child(t!("settings.language.system"))
-            .children(languages.iter().map(|language| language.native.clone()))
-            .selected_index(Some(chosen.map_or(0, |at| at + 1)))
-            .on_click(cx.listener(move |this, at: &usize, _, cx| {
-                this.draft.language = at.checked_sub(1).map(|at| sm_core::l10n::languages()[at].tag.clone());
-                cx.notify();
-            }));
+        let language = Select::new(&self.language).w(px(260.)).search_placeholder(t!("settings.language.find"));
         let menu_bar = Checkbox::new("menu-bar").label(t!("settings.menu_bar")).checked(self.draft.menu_bar).on_click(
             cx.listener(|this, checked: &bool, _, cx| {
                 this.draft.menu_bar = *checked;
@@ -447,11 +465,72 @@ impl SettingsDialog {
             group(t!("settings.theme"), themes),
             group(t!("settings.commands"), commands),
             group(t!("settings.language"), language),
+            group(t!("settings.spelling"), self.spelling(cx)),
             group(t!("settings.text_size"), sizes),
             group(t!("settings.density"), densities),
             group(t!("settings.badge"), badge),
             group(t!("settings.updates"), updates),
         ]
+    }
+
+    // The app's language's dictionary: in use, or one to download.
+    fn spelling(&self, cx: &Context<Self>) -> Div {
+        let language = sm_core::l10n::language();
+        let name = sm_core::l10n::languages().into_iter().find(|each| each.tag == language).map(|each| each.native);
+        let name = name.unwrap_or_else(|| language.to_string());
+        let own = cx.global::<crate::spelling::Speller>().has_own();
+        let offered = sm_core::dictionaries::for_language(language).is_some();
+        let line = match (own, self.downloading) {
+            (_, true) => t!("settings.spelling.downloading"),
+            (None, _) => t!("settings.spelling.loading"),
+            (Some(true), _) => t!("settings.spelling.found", language = name),
+            (Some(false), _) if offered => t!("settings.spelling.missing", language = name),
+            (Some(false), _) => t!("settings.spelling.unavailable", language = name),
+        };
+        let download = Button::new("download-dictionary")
+            .small()
+            .label(t!("settings.spelling.download"))
+            .disabled(self.downloading)
+            .on_click(cx.listener(|this, _, window, cx| this.download_dictionary(window, cx)));
+        v_flex()
+            .gap_2()
+            .child(div().text_sm().child(line))
+            .when(own == Some(false) && offered && !self.downloading, |this| {
+                this.child(
+                    h_flex()
+                        .gap_2()
+                        .child(download)
+                        .child(div().text_sm().opacity(0.7).child(t!("settings.spelling.source"))),
+                )
+            })
+            .when_some(self.dictionary_problem.clone(), |this, problem| {
+                this.child(div().text_sm().text_color(cx.theme().danger).child(problem))
+            })
+    }
+
+    fn download_dictionary(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        let speller = cx.global::<crate::spelling::Speller>().clone();
+        let (language, folder) = (sm_core::l10n::language().to_string(), speller.folder());
+        let Ok(task) = self.mail.update(cx, |mail, _| mail.engine.download_dictionary(language, folder)) else {
+            return;
+        };
+        self.downloading = true;
+        self.dictionary_problem = None;
+        cx.spawn_in(window, async move |this, cx| {
+            let answer = task.await.unwrap_or_else(|error| Err(error.to_string()));
+            if answer.is_ok() {
+                let loading = speller.reload();
+                cx.background_executor().spawn(async move { _ = loading.join() }).await;
+            }
+            this.update(cx, |this, cx| {
+                this.downloading = false;
+                this.dictionary_problem = answer.err().map(|reason| t!("settings.spelling.failed", reason = reason));
+                cx.notify();
+            })
+            .ok();
+        })
+        .detach();
+        cx.notify();
     }
 
     fn mail_page(&self, cx: &Context<Self>) -> Vec<GroupBox> {

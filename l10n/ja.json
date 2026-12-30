@@ -2903,6 +2903,42 @@
   "settings.language.system": {
     "message": "システムに合わせる"
   },
+  "settings.language.find": {
+    "message": "言語を検索"
+  },
+  "settings.spelling": {
+    "message": "スペル チェック"
+  },
+  "settings.spelling.loading": {
+    "message": "辞書を探しています…"
+  },
+  "settings.spelling.found": {
+    "message": "スペルをチェックする言語: {language}"
+  },
+  "settings.spelling.missing": {
+    "message": "このコンピューターには次の言語の辞書がありません: {language}"
+  },
+  "settings.spelling.unavailable": {
+    "message": "次の言語ではスペルをチェックできません: {language}"
+  },
+  "settings.spelling.download": {
+    "message": "辞書をダウンロード"
+  },
+  "settings.spelling.source": {
+    "message": "LibreOffice の無料の辞書から。"
+  },
+  "settings.spelling.downloading": {
+    "message": "辞書をダウンロードしています…"
+  },
+  "settings.spelling.failed": {
+    "message": "辞書をダウンロードできませんでした: {reason}"
+  },
+  "settings.spelling.none": {
+    "message": "この言語にはダウンロードできる辞書がありません。"
+  },
+  "settings.spelling.bad_checksum": {
+    "message": "ダウンロードした辞書がチェックサムと一致しないため、保存しませんでした。"
+  },
   "settings.mark_read": {
     "message": "開封済みにする"
   },

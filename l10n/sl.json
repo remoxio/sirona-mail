@@ -2903,6 +2903,42 @@
   "settings.language.system": {
     "message": "Kot v sistemu"
   },
+  "settings.language.find": {
+    "message": "Poišči jezik"
+  },
+  "settings.spelling": {
+    "message": "Preverjanje črkovanja"
+  },
+  "settings.spelling.loading": {
+    "message": "Iskanje slovarjev…"
+  },
+  "settings.spelling.found": {
+    "message": "Črkovanje se preverja v jeziku: {language}."
+  },
+  "settings.spelling.missing": {
+    "message": "Ta računalnik nima slovarja za jezik: {language}."
+  },
+  "settings.spelling.unavailable": {
+    "message": "Črkovanja ni mogoče preverjati v jeziku: {language}."
+  },
+  "settings.spelling.download": {
+    "message": "Prenesi slovar"
+  },
+  "settings.spelling.source": {
+    "message": "Iz prostih slovarjev LibreOffice."
+  },
+  "settings.spelling.downloading": {
+    "message": "Prenašanje slovarja…"
+  },
+  "settings.spelling.failed": {
+    "message": "Slovarja ni bilo mogoče prenesti: {reason}"
+  },
+  "settings.spelling.none": {
+    "message": "Za ta jezik ni slovarja za prenos."
+  },
+  "settings.spelling.bad_checksum": {
+    "message": "Preneseni slovar se ni ujemal s kontrolno vsoto, zato ni bil shranjen."
+  },
   "settings.mark_read": {
     "message": "Označevanje kot prebrano"
   },

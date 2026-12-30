@@ -2903,6 +2903,42 @@
   "settings.language.system": {
     "message": "Sistemle aynı"
   },
+  "settings.language.find": {
+    "message": "Dil bul"
+  },
+  "settings.spelling": {
+    "message": "Yazım denetimi"
+  },
+  "settings.spelling.loading": {
+    "message": "Sözlükler aranıyor…"
+  },
+  "settings.spelling.found": {
+    "message": "Yazımın denetlendiği dil: {language}."
+  },
+  "settings.spelling.missing": {
+    "message": "Bu bilgisayarda şu dil için sözlük yok: {language}."
+  },
+  "settings.spelling.unavailable": {
+    "message": "Şu dilde yazım denetlenemiyor: {language}."
+  },
+  "settings.spelling.download": {
+    "message": "Sözlüğü indir"
+  },
+  "settings.spelling.source": {
+    "message": "LibreOffice'in ücretsiz sözlüklerinden."
+  },
+  "settings.spelling.downloading": {
+    "message": "Sözlük indiriliyor…"
+  },
+  "settings.spelling.failed": {
+    "message": "Sözlük indirilemedi: {reason}"
+  },
+  "settings.spelling.none": {
+    "message": "Bu dil için indirilecek sözlük yok."
+  },
+  "settings.spelling.bad_checksum": {
+    "message": "İndirilen sözlük sağlama toplamıyla eşleşmediği için saklanmadı."
+  },
   "settings.mark_read": {
     "message": "Okundu olarak işaretleme"
   },

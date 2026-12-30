@@ -19,6 +19,7 @@ pure-rust-locales = "0.8"
 icu_locale_core = "2"
 icu_provider = { version = "2", features = ["sync"] }
 flate2 = "1"
+encoding_rs = "0.8"
 
 [dev-dependencies]
 regex = "1"

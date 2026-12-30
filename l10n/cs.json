@@ -2903,6 +2903,42 @@
   "settings.language.system": {
     "message": "Podle systému"
   },
+  "settings.language.find": {
+    "message": "Najít jazyk"
+  },
+  "settings.spelling": {
+    "message": "Kontrola pravopisu"
+  },
+  "settings.spelling.loading": {
+    "message": "Hledání slovníků…"
+  },
+  "settings.spelling.found": {
+    "message": "Pravopis se kontroluje v jazyce: {language}."
+  },
+  "settings.spelling.missing": {
+    "message": "Tento počítač nemá slovník pro jazyk: {language}."
+  },
+  "settings.spelling.unavailable": {
+    "message": "Pravopis nelze kontrolovat v jazyce: {language}."
+  },
+  "settings.spelling.download": {
+    "message": "Stáhnout slovník"
+  },
+  "settings.spelling.source": {
+    "message": "Ze svobodných slovníků LibreOffice."
+  },
+  "settings.spelling.downloading": {
+    "message": "Stahování slovníku…"
+  },
+  "settings.spelling.failed": {
+    "message": "Slovník se nepodařilo stáhnout: {reason}"
+  },
+  "settings.spelling.none": {
+    "message": "Pro tento jazyk není ke stažení žádný slovník."
+  },
+  "settings.spelling.bad_checksum": {
+    "message": "Stažený slovník neodpovídal kontrolnímu součtu, proto nebyl ponechán."
+  },
   "settings.mark_read": {
     "message": "Označování jako přečtené"
   },

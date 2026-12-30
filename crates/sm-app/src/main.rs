@@ -946,6 +946,7 @@ impl MailWindow {
         }
         if self.settings.language != language {
             sm_core::l10n::set_language(self.settings.language.as_deref());
+            _ = cx.global::<spelling::Speller>().reload();
             viewer::relabel();
             self.ribbon_widths.clear();
             self.relabel(window, cx);

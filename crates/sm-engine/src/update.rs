@@ -73,6 +73,29 @@ pub async fn install(release: Release) -> Result<PathBuf, String> {
         .map_err(|e| e.to_string())?
 }
 
+// A language's Hunspell dictionary into `folder`, kept only when both files match the checksums built in.
+pub async fn download_dictionary(language: String, folder: PathBuf) -> Result<(), String> {
+    use sm_core::dictionaries::{SOURCE, for_language};
+    let wanted = for_language(&language).ok_or_else(|| sm_core::t!("settings.spelling.none"))?;
+    let client = client()?;
+    let mut files = Vec::new();
+    for (end, sum) in [("aff", wanted.aff), ("dic", wanted.dic)] {
+        let data = download(&client, &format!("{SOURCE}/{}.{end}", wanted.path)).await?;
+        let got: String = Sha256::digest(&data).iter().map(|byte| format!("{byte:02x}")).collect();
+        if got != sum {
+            return Err(sm_core::t!("settings.spelling.bad_checksum"));
+        }
+        files.push((folder.join(format!("{}.{end}", wanted.name)), data));
+    }
+    tokio::task::spawn_blocking(move || {
+        std::fs::create_dir_all(&folder)?;
+        files.iter().try_for_each(|(path, data)| crate::write_atomic(path, data, false))
+    })
+    .await
+    .map_err(|error| error.to_string())?
+    .map_err(|error| error.to_string())
+}
+
 fn beside(file: &Path, end: &str) -> PathBuf {
     let mut name = file.file_name().unwrap_or_default().to_os_string();
     name.push(end);

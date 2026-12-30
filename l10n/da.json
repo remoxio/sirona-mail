@@ -2903,6 +2903,42 @@
   "settings.language.system": {
     "message": "Som systemet"
   },
+  "settings.language.find": {
+    "message": "Find et sprog"
+  },
+  "settings.spelling": {
+    "message": "Stavekontrol"
+  },
+  "settings.spelling.loading": {
+    "message": "Leder efter ordbøger…"
+  },
+  "settings.spelling.found": {
+    "message": "Stavningen kontrolleres på: {language}."
+  },
+  "settings.spelling.missing": {
+    "message": "Denne computer har ingen ordbog til: {language}."
+  },
+  "settings.spelling.unavailable": {
+    "message": "Stavningen kan ikke kontrolleres på: {language}."
+  },
+  "settings.spelling.download": {
+    "message": "Hent ordbog"
+  },
+  "settings.spelling.source": {
+    "message": "Fra LibreOffices frie ordbøger."
+  },
+  "settings.spelling.downloading": {
+    "message": "Henter ordbogen…"
+  },
+  "settings.spelling.failed": {
+    "message": "Ordbogen kunne ikke hentes: {reason}"
+  },
+  "settings.spelling.none": {
+    "message": "Der er ingen ordbog at hente til dette sprog."
+  },
+  "settings.spelling.bad_checksum": {
+    "message": "Den hentede ordbog svarede ikke til sin kontrolsum, så den blev ikke gemt."
+  },
   "settings.mark_read": {
     "message": "Markering som læst"
   },

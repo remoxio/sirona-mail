@@ -2903,6 +2903,42 @@
   "settings.language.system": {
     "message": "Як у системі"
   },
+  "settings.language.find": {
+    "message": "Знайти мову"
+  },
+  "settings.spelling": {
+    "message": "Перевірка правопису"
+  },
+  "settings.spelling.loading": {
+    "message": "Пошук словників…"
+  },
+  "settings.spelling.found": {
+    "message": "Правопис перевіряється мовою: {language}."
+  },
+  "settings.spelling.missing": {
+    "message": "На цьому компʼютері немає словника для мови: {language}."
+  },
+  "settings.spelling.unavailable": {
+    "message": "Правопис неможливо перевіряти мовою: {language}."
+  },
+  "settings.spelling.download": {
+    "message": "Завантажити словник"
+  },
+  "settings.spelling.source": {
+    "message": "З вільних словників LibreOffice."
+  },
+  "settings.spelling.downloading": {
+    "message": "Завантаження словника…"
+  },
+  "settings.spelling.failed": {
+    "message": "Не вдалося завантажити словник: {reason}"
+  },
+  "settings.spelling.none": {
+    "message": "Для цієї мови немає словника для завантаження."
+  },
+  "settings.spelling.bad_checksum": {
+    "message": "Завантажений словник не відповідав контрольній сумі, тому його не збережено."
+  },
   "settings.mark_read": {
     "message": "Позначення як прочитаного"
   },

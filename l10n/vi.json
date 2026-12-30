@@ -2903,6 +2903,42 @@
   "settings.language.system": {
     "message": "Theo hệ thống"
   },
+  "settings.language.find": {
+    "message": "Tìm ngôn ngữ"
+  },
+  "settings.spelling": {
+    "message": "Kiểm tra chính tả"
+  },
+  "settings.spelling.loading": {
+    "message": "Đang tìm từ điển…"
+  },
+  "settings.spelling.found": {
+    "message": "Chính tả được kiểm tra bằng: {language}."
+  },
+  "settings.spelling.missing": {
+    "message": "Máy tính này không có từ điển cho: {language}."
+  },
+  "settings.spelling.unavailable": {
+    "message": "Không thể kiểm tra chính tả bằng: {language}."
+  },
+  "settings.spelling.download": {
+    "message": "Tải từ điển về"
+  },
+  "settings.spelling.source": {
+    "message": "Từ các từ điển miễn phí của LibreOffice."
+  },
+  "settings.spelling.downloading": {
+    "message": "Đang tải từ điển về…"
+  },
+  "settings.spelling.failed": {
+    "message": "Không thể tải từ điển về: {reason}"
+  },
+  "settings.spelling.none": {
+    "message": "Không có từ điển nào để tải về cho ngôn ngữ này."
+  },
+  "settings.spelling.bad_checksum": {
+    "message": "Từ điển đã tải về không khớp mã kiểm tra nên không được giữ lại."
+  },
   "settings.mark_read": {
     "message": "Đánh dấu là đã đọc"
   },

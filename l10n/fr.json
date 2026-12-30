@@ -2903,6 +2903,42 @@
   "settings.language.system": {
     "message": "Comme le système"
   },
+  "settings.language.find": {
+    "message": "Rechercher une langue"
+  },
+  "settings.spelling": {
+    "message": "Vérification orthographique"
+  },
+  "settings.spelling.loading": {
+    "message": "Recherche de dictionnaires…"
+  },
+  "settings.spelling.found": {
+    "message": "L’orthographe est vérifiée dans cette langue : {language}."
+  },
+  "settings.spelling.missing": {
+    "message": "Cet ordinateur n’a pas de dictionnaire pour cette langue : {language}."
+  },
+  "settings.spelling.unavailable": {
+    "message": "L’orthographe ne peut pas être vérifiée dans cette langue : {language}."
+  },
+  "settings.spelling.download": {
+    "message": "Télécharger le dictionnaire"
+  },
+  "settings.spelling.source": {
+    "message": "Issu des dictionnaires libres de LibreOffice."
+  },
+  "settings.spelling.downloading": {
+    "message": "Téléchargement du dictionnaire…"
+  },
+  "settings.spelling.failed": {
+    "message": "Le dictionnaire n’a pas pu être téléchargé : {reason}"
+  },
+  "settings.spelling.none": {
+    "message": "Il n’y a pas de dictionnaire à télécharger pour cette langue."
+  },
+  "settings.spelling.bad_checksum": {
+    "message": "Le dictionnaire téléchargé ne correspondait pas à sa somme de contrôle ; il n’a pas été conservé."
+  },
   "settings.mark_read": {
     "message": "Marquage comme lu"
   },

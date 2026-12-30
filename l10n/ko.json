@@ -2903,6 +2903,42 @@
   "settings.language.system": {
     "message": "시스템 설정 따르기"
   },
+  "settings.language.find": {
+    "message": "언어 찾기"
+  },
+  "settings.spelling": {
+    "message": "맞춤법 검사"
+  },
+  "settings.spelling.loading": {
+    "message": "사전을 찾는 중…"
+  },
+  "settings.spelling.found": {
+    "message": "맞춤법 검사 언어: {language}"
+  },
+  "settings.spelling.missing": {
+    "message": "이 컴퓨터에 다음 언어의 사전이 없습니다: {language}"
+  },
+  "settings.spelling.unavailable": {
+    "message": "다음 언어로는 맞춤법을 검사할 수 없습니다: {language}"
+  },
+  "settings.spelling.download": {
+    "message": "사전 다운로드"
+  },
+  "settings.spelling.source": {
+    "message": "LibreOffice의 무료 사전에서 받습니다."
+  },
+  "settings.spelling.downloading": {
+    "message": "사전을 다운로드하는 중…"
+  },
+  "settings.spelling.failed": {
+    "message": "사전을 다운로드하지 못했습니다: {reason}"
+  },
+  "settings.spelling.none": {
+    "message": "이 언어용으로 다운로드할 사전이 없습니다."
+  },
+  "settings.spelling.bad_checksum": {
+    "message": "다운로드한 사전이 체크섬과 일치하지 않아 보관하지 않았습니다."
+  },
   "settings.mark_read": {
     "message": "읽음 표시"
   },

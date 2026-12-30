@@ -2903,6 +2903,42 @@
   "settings.language.system": {
     "message": "Zoals het systeem"
   },
+  "settings.language.find": {
+    "message": "Een taal zoeken"
+  },
+  "settings.spelling": {
+    "message": "Spellingcontrole"
+  },
+  "settings.spelling.loading": {
+    "message": "Woordenlijsten zoeken…"
+  },
+  "settings.spelling.found": {
+    "message": "De spelling wordt gecontroleerd in: {language}."
+  },
+  "settings.spelling.missing": {
+    "message": "Deze computer heeft geen woordenlijst voor: {language}."
+  },
+  "settings.spelling.unavailable": {
+    "message": "De spelling kan niet worden gecontroleerd in: {language}."
+  },
+  "settings.spelling.download": {
+    "message": "Woordenlijst downloaden"
+  },
+  "settings.spelling.source": {
+    "message": "Uit de vrije woordenlijsten van LibreOffice."
+  },
+  "settings.spelling.downloading": {
+    "message": "De woordenlijst wordt gedownload…"
+  },
+  "settings.spelling.failed": {
+    "message": "De woordenlijst kon niet worden gedownload: {reason}"
+  },
+  "settings.spelling.none": {
+    "message": "Er is geen woordenlijst om te downloaden voor deze taal."
+  },
+  "settings.spelling.bad_checksum": {
+    "message": "De gedownloade woordenlijst kwam niet overeen met de controlesom en is daarom niet bewaard."
+  },
   "settings.mark_read": {
     "message": "Markeren als gelezen"
   },

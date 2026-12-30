@@ -2903,6 +2903,42 @@
   "settings.language.system": {
     "message": "Nagu süsteemis"
   },
+  "settings.language.find": {
+    "message": "Otsi keelt"
+  },
+  "settings.spelling": {
+    "message": "Õigekirjakontroll"
+  },
+  "settings.spelling.loading": {
+    "message": "Sõnastike otsimine…"
+  },
+  "settings.spelling.found": {
+    "message": "Õigekirja kontrollitakse keeles: {language}."
+  },
+  "settings.spelling.missing": {
+    "message": "Selles arvutis pole sõnastikku keele jaoks: {language}."
+  },
+  "settings.spelling.unavailable": {
+    "message": "Õigekirja ei saa kontrollida keeles: {language}."
+  },
+  "settings.spelling.download": {
+    "message": "Laadi sõnastik alla"
+  },
+  "settings.spelling.source": {
+    "message": "LibreOffice’i vabadest sõnastikest."
+  },
+  "settings.spelling.downloading": {
+    "message": "Sõnastiku allalaadimine…"
+  },
+  "settings.spelling.failed": {
+    "message": "Sõnastikku ei saanud alla laadida: {reason}"
+  },
+  "settings.spelling.none": {
+    "message": "Selle keele jaoks pole allalaaditavat sõnastikku."
+  },
+  "settings.spelling.bad_checksum": {
+    "message": "Allalaaditud sõnastik ei vastanud kontrollsummale, seega seda ei säilitatud."
+  },
   "settings.mark_read": {
     "message": "Loetuks märkimine"
   },

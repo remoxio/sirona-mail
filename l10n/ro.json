@@ -2903,6 +2903,42 @@
   "settings.language.system": {
     "message": "Conform sistemului"
   },
+  "settings.language.find": {
+    "message": "Găsiți o limbă"
+  },
+  "settings.spelling": {
+    "message": "Verificare ortografică"
+  },
+  "settings.spelling.loading": {
+    "message": "Se caută dicționare…"
+  },
+  "settings.spelling.found": {
+    "message": "Ortografia este verificată în limba: {language}."
+  },
+  "settings.spelling.missing": {
+    "message": "Acest computer nu are dicționar pentru limba: {language}."
+  },
+  "settings.spelling.unavailable": {
+    "message": "Ortografia nu poate fi verificată în limba: {language}."
+  },
+  "settings.spelling.download": {
+    "message": "Descărcați dicționarul"
+  },
+  "settings.spelling.source": {
+    "message": "Din dicționarele libere LibreOffice."
+  },
+  "settings.spelling.downloading": {
+    "message": "Se descarcă dicționarul…"
+  },
+  "settings.spelling.failed": {
+    "message": "Dicționarul nu a putut fi descărcat: {reason}"
+  },
+  "settings.spelling.none": {
+    "message": "Nu există dicționar de descărcat pentru această limbă."
+  },
+  "settings.spelling.bad_checksum": {
+    "message": "Dicționarul descărcat nu corespundea sumei de control, așa că nu a fost păstrat."
+  },
   "settings.mark_read": {
     "message": "Marcare ca citit"
   },

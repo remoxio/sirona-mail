@@ -2903,6 +2903,42 @@
   "settings.language.system": {
     "message": "Όπως το σύστημα"
   },
+  "settings.language.find": {
+    "message": "Εύρεση γλώσσας"
+  },
+  "settings.spelling": {
+    "message": "Ορθογραφικός έλεγχος"
+  },
+  "settings.spelling.loading": {
+    "message": "Αναζήτηση λεξικών…"
+  },
+  "settings.spelling.found": {
+    "message": "Η ορθογραφία ελέγχεται στη γλώσσα: {language}."
+  },
+  "settings.spelling.missing": {
+    "message": "Αυτός ο υπολογιστής δεν έχει λεξικό για τη γλώσσα: {language}."
+  },
+  "settings.spelling.unavailable": {
+    "message": "Η ορθογραφία δεν μπορεί να ελεγχθεί στη γλώσσα: {language}."
+  },
+  "settings.spelling.download": {
+    "message": "Λήψη λεξικού"
+  },
+  "settings.spelling.source": {
+    "message": "Από τα ελεύθερα λεξικά του LibreOffice."
+  },
+  "settings.spelling.downloading": {
+    "message": "Λήψη του λεξικού…"
+  },
+  "settings.spelling.failed": {
+    "message": "Δεν ήταν δυνατή η λήψη του λεξικού: {reason}"
+  },
+  "settings.spelling.none": {
+    "message": "Δεν υπάρχει λεξικό για λήψη για αυτή τη γλώσσα."
+  },
+  "settings.spelling.bad_checksum": {
+    "message": "Το ληφθέν λεξικό δεν συμφωνούσε με το άθροισμα ελέγχου, γι' αυτό δεν κρατήθηκε."
+  },
   "settings.mark_read": {
     "message": "Σήμανση ως αναγνωσμένου"
   },

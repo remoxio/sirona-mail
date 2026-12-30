@@ -2903,6 +2903,42 @@
   "settings.language.system": {
     "message": "ตามระบบ"
   },
+  "settings.language.find": {
+    "message": "ค้นหาภาษา"
+  },
+  "settings.spelling": {
+    "message": "ตรวจการสะกด"
+  },
+  "settings.spelling.loading": {
+    "message": "กำลังค้นหาพจนานุกรม…"
+  },
+  "settings.spelling.found": {
+    "message": "ตรวจการสะกดในภาษา: {language}"
+  },
+  "settings.spelling.missing": {
+    "message": "คอมพิวเตอร์เครื่องนี้ไม่มีพจนานุกรมสำหรับภาษา: {language}"
+  },
+  "settings.spelling.unavailable": {
+    "message": "ไม่สามารถตรวจการสะกดในภาษา: {language}"
+  },
+  "settings.spelling.download": {
+    "message": "ดาวน์โหลดพจนานุกรม"
+  },
+  "settings.spelling.source": {
+    "message": "จากพจนานุกรมฟรีของ LibreOffice"
+  },
+  "settings.spelling.downloading": {
+    "message": "กำลังดาวน์โหลดพจนานุกรม…"
+  },
+  "settings.spelling.failed": {
+    "message": "ดาวน์โหลดพจนานุกรมไม่ได้: {reason}"
+  },
+  "settings.spelling.none": {
+    "message": "ไม่มีพจนานุกรมให้ดาวน์โหลดสำหรับภาษานี้"
+  },
+  "settings.spelling.bad_checksum": {
+    "message": "พจนานุกรมที่ดาวน์โหลดไม่ตรงกับค่าตรวจสอบ จึงไม่ได้เก็บไว้"
+  },
   "settings.mark_read": {
     "message": "การทำเครื่องหมายว่าอ่านแล้ว"
   },

@@ -596,6 +596,14 @@ impl Engine {
         self.runtime.spawn(update::newer_release())
     }
 
+    pub fn download_dictionary(
+        &self,
+        language: String,
+        folder: PathBuf,
+    ) -> tokio::task::JoinHandle<Result<(), String>> {
+        self.runtime.spawn(update::download_dictionary(language, folder))
+    }
+
     pub fn install_release(
         &self,
         release: update::Release,

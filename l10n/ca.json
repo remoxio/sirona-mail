@@ -2903,6 +2903,42 @@
   "settings.language.system": {
     "message": "Com el sistema"
   },
+  "settings.language.find": {
+    "message": "Cerca un idioma"
+  },
+  "settings.spelling": {
+    "message": "Correcció ortogràfica"
+  },
+  "settings.spelling.loading": {
+    "message": "S’estan cercant diccionaris…"
+  },
+  "settings.spelling.found": {
+    "message": "L’ortografia es comprova en aquest idioma: {language}."
+  },
+  "settings.spelling.missing": {
+    "message": "Aquest ordinador no té cap diccionari per a aquest idioma: {language}."
+  },
+  "settings.spelling.unavailable": {
+    "message": "No es pot comprovar l’ortografia en aquest idioma: {language}."
+  },
+  "settings.spelling.download": {
+    "message": "Baixa el diccionari"
+  },
+  "settings.spelling.source": {
+    "message": "Dels diccionaris lliures de LibreOffice."
+  },
+  "settings.spelling.downloading": {
+    "message": "S’està baixant el diccionari…"
+  },
+  "settings.spelling.failed": {
+    "message": "No s’ha pogut baixar el diccionari: {reason}"
+  },
+  "settings.spelling.none": {
+    "message": "No hi ha cap diccionari per baixar per a aquest idioma."
+  },
+  "settings.spelling.bad_checksum": {
+    "message": "El diccionari baixat no coincidia amb la suma de verificació, per això no s’ha conservat."
+  },
   "settings.mark_read": {
     "message": "Marcatge com a llegit"
   },

@@ -2903,6 +2903,42 @@
   "settings.language.system": {
     "message": "Jak w systemie"
   },
+  "settings.language.find": {
+    "message": "Znajdź język"
+  },
+  "settings.spelling": {
+    "message": "Sprawdzanie pisowni"
+  },
+  "settings.spelling.loading": {
+    "message": "Wyszukiwanie słowników…"
+  },
+  "settings.spelling.found": {
+    "message": "Pisownia jest sprawdzana w języku: {language}."
+  },
+  "settings.spelling.missing": {
+    "message": "Na tym komputerze nie ma słownika dla języka: {language}."
+  },
+  "settings.spelling.unavailable": {
+    "message": "Nie można sprawdzać pisowni w języku: {language}."
+  },
+  "settings.spelling.download": {
+    "message": "Pobierz słownik"
+  },
+  "settings.spelling.source": {
+    "message": "Z wolnych słowników LibreOffice."
+  },
+  "settings.spelling.downloading": {
+    "message": "Pobieranie słownika…"
+  },
+  "settings.spelling.failed": {
+    "message": "Nie udało się pobrać słownika: {reason}"
+  },
+  "settings.spelling.none": {
+    "message": "Dla tego języka nie ma słownika do pobrania."
+  },
+  "settings.spelling.bad_checksum": {
+    "message": "Pobrany słownik nie zgadzał się z sumą kontrolną, więc nie został zachowany."
+  },
   "settings.mark_read": {
     "message": "Oznaczanie jako przeczytane"
   },

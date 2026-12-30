@@ -2903,6 +2903,42 @@
   "settings.language.system": {
     "message": "Som systemet"
   },
+  "settings.language.find": {
+    "message": "Finn et språk"
+  },
+  "settings.spelling": {
+    "message": "Stavekontroll"
+  },
+  "settings.spelling.loading": {
+    "message": "Ser etter ordlister…"
+  },
+  "settings.spelling.found": {
+    "message": "Stavingen kontrolleres på: {language}."
+  },
+  "settings.spelling.missing": {
+    "message": "Denne datamaskinen har ingen ordliste for: {language}."
+  },
+  "settings.spelling.unavailable": {
+    "message": "Stavingen kan ikke kontrolleres på: {language}."
+  },
+  "settings.spelling.download": {
+    "message": "Last ned ordliste"
+  },
+  "settings.spelling.source": {
+    "message": "Fra LibreOffices frie ordlister."
+  },
+  "settings.spelling.downloading": {
+    "message": "Laster ned ordlisten…"
+  },
+  "settings.spelling.failed": {
+    "message": "Ordlisten kunne ikke lastes ned: {reason}"
+  },
+  "settings.spelling.none": {
+    "message": "Det finnes ingen ordliste å laste ned for dette språket."
+  },
+  "settings.spelling.bad_checksum": {
+    "message": "Den nedlastede ordlisten stemte ikke med sjekksummen, så den ble ikke beholdt."
+  },
   "settings.mark_read": {
     "message": "Merking som lest"
   },

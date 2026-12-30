@@ -2903,6 +2903,42 @@
   "settings.language.system": {
     "message": "Como el sistema"
   },
+  "settings.language.find": {
+    "message": "Buscar un idioma"
+  },
+  "settings.spelling": {
+    "message": "Revisión ortográfica"
+  },
+  "settings.spelling.loading": {
+    "message": "Buscando diccionarios…"
+  },
+  "settings.spelling.found": {
+    "message": "La ortografía se revisa en este idioma: {language}."
+  },
+  "settings.spelling.missing": {
+    "message": "Este equipo no tiene ningún diccionario para este idioma: {language}."
+  },
+  "settings.spelling.unavailable": {
+    "message": "No se puede revisar la ortografía en este idioma: {language}."
+  },
+  "settings.spelling.download": {
+    "message": "Descargar diccionario"
+  },
+  "settings.spelling.source": {
+    "message": "De los diccionarios libres de LibreOffice."
+  },
+  "settings.spelling.downloading": {
+    "message": "Descargando el diccionario…"
+  },
+  "settings.spelling.failed": {
+    "message": "No se pudo descargar el diccionario: {reason}"
+  },
+  "settings.spelling.none": {
+    "message": "No hay ningún diccionario para descargar para este idioma."
+  },
+  "settings.spelling.bad_checksum": {
+    "message": "El diccionario descargado no coincidía con su suma de comprobación, así que no se conservó."
+  },
   "settings.mark_read": {
     "message": "Marcar como leído"
   },

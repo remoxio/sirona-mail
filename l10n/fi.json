@@ -2903,6 +2903,42 @@
   "settings.language.system": {
     "message": "Järjestelmän mukaan"
   },
+  "settings.language.find": {
+    "message": "Etsi kieli"
+  },
+  "settings.spelling": {
+    "message": "Oikeinkirjoituksen tarkistus"
+  },
+  "settings.spelling.loading": {
+    "message": "Etsitään sanastoja…"
+  },
+  "settings.spelling.found": {
+    "message": "Oikeinkirjoitus tarkistetaan kielellä: {language}."
+  },
+  "settings.spelling.missing": {
+    "message": "Tällä tietokoneella ei ole sanastoa kielelle: {language}."
+  },
+  "settings.spelling.unavailable": {
+    "message": "Oikeinkirjoitusta ei voi tarkistaa kielellä: {language}."
+  },
+  "settings.spelling.download": {
+    "message": "Lataa sanasto"
+  },
+  "settings.spelling.source": {
+    "message": "LibreOfficen vapaista sanastoista."
+  },
+  "settings.spelling.downloading": {
+    "message": "Ladataan sanastoa…"
+  },
+  "settings.spelling.failed": {
+    "message": "Sanastoa ei voitu ladata: {reason}"
+  },
+  "settings.spelling.none": {
+    "message": "Tälle kielelle ei ole ladattavaa sanastoa."
+  },
+  "settings.spelling.bad_checksum": {
+    "message": "Ladattu sanasto ei vastannut tarkistussummaansa, joten sitä ei säilytetty."
+  },
   "settings.mark_read": {
     "message": "Luetuksi merkitseminen"
   },

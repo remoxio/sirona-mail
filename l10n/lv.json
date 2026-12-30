@@ -2903,6 +2903,42 @@
   "settings.language.system": {
     "message": "Kā sistēmā"
   },
+  "settings.language.find": {
+    "message": "Atrast valodu"
+  },
+  "settings.spelling": {
+    "message": "Pareizrakstības pārbaude"
+  },
+  "settings.spelling.loading": {
+    "message": "Meklē vārdnīcas…"
+  },
+  "settings.spelling.found": {
+    "message": "Pareizrakstība tiek pārbaudīta valodā: {language}."
+  },
+  "settings.spelling.missing": {
+    "message": "Šajā datorā nav vārdnīcas valodai: {language}."
+  },
+  "settings.spelling.unavailable": {
+    "message": "Pareizrakstību nevar pārbaudīt valodā: {language}."
+  },
+  "settings.spelling.download": {
+    "message": "Lejupielādēt vārdnīcu"
+  },
+  "settings.spelling.source": {
+    "message": "No LibreOffice brīvajām vārdnīcām."
+  },
+  "settings.spelling.downloading": {
+    "message": "Lejupielādē vārdnīcu…"
+  },
+  "settings.spelling.failed": {
+    "message": "Vārdnīcu neizdevās lejupielādēt: {reason}"
+  },
+  "settings.spelling.none": {
+    "message": "Šai valodai nav lejupielādējamas vārdnīcas."
+  },
+  "settings.spelling.bad_checksum": {
+    "message": "Lejupielādētā vārdnīca neatbilda kontrolsummai, tāpēc tā netika saglabāta."
+  },
   "settings.mark_read": {
     "message": "Atzīmēšana kā lasītu"
   },

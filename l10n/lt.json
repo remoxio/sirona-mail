@@ -2903,6 +2903,42 @@
   "settings.language.system": {
     "message": "Kaip sistemoje"
   },
+  "settings.language.find": {
+    "message": "Rasti kalbą"
+  },
+  "settings.spelling": {
+    "message": "Rašybos tikrinimas"
+  },
+  "settings.spelling.loading": {
+    "message": "Ieškoma žodynų…"
+  },
+  "settings.spelling.found": {
+    "message": "Rašyba tikrinama šia kalba: {language}."
+  },
+  "settings.spelling.missing": {
+    "message": "Šiame kompiuteryje nėra šios kalbos žodyno: {language}."
+  },
+  "settings.spelling.unavailable": {
+    "message": "Šia kalba rašybos patikrinti negalima: {language}."
+  },
+  "settings.spelling.download": {
+    "message": "Atsisiųsti žodyną"
+  },
+  "settings.spelling.source": {
+    "message": "Iš laisvųjų LibreOffice žodynų."
+  },
+  "settings.spelling.downloading": {
+    "message": "Atsisiunčiamas žodynas…"
+  },
+  "settings.spelling.failed": {
+    "message": "Nepavyko atsisiųsti žodyno: {reason}"
+  },
+  "settings.spelling.none": {
+    "message": "Šiai kalbai nėra žodyno, kurį būtų galima atsisiųsti."
+  },
+  "settings.spelling.bad_checksum": {
+    "message": "Atsisiųstas žodynas neatitiko kontrolinės sumos, todėl nebuvo išsaugotas."
+  },
   "settings.mark_read": {
     "message": "Žymėjimas kaip skaitytų"
   },
