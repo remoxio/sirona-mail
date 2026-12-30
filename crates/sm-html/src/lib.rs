@@ -872,6 +872,71 @@ fn fit_rows(document: &mut BaseDocument) -> bool {
     !changes.is_empty()
 }
 
+// Browsers never make a column narrower than what its cells can't break (`width="1%" nowrap` labels);
+// Blitz holds a cell to its set width and lets the next one draw over it.
+// Kept only while the page still fits `room`: a wide block a browser would shrink must not stretch the mail.
+fn fit_cells_to_content(document: &mut BaseDocument, room: f32) {
+    let before = natural_width(document);
+    let cell = |node: &Node| node.element_data().is_some_and(|element| matches!(&*element.name.local, "td" | "th"));
+    // The table and column a cell is in; spanning cells are left alone.
+    let column = |node: &Node| -> Option<(NodeId, usize)> {
+        if node.attr(local_name!("colspan")).is_some_and(|span| span.trim() != "1") {
+            return None;
+        }
+        let row = document.get_node(node.parent?)?;
+        let at = row
+            .children
+            .iter()
+            .filter_map(|id| document.get_node(*id))
+            .filter(|node| cell(node))
+            .position(|sibling| sibling.id == node.id)?;
+        let mut table = row;
+        while table.element_data()?.name.local != local_name!("table") {
+            table = document.get_node(table.parent?)?;
+        }
+        Some((table.id, at))
+    };
+    let mut cells: Vec<(NodeId, (NodeId, usize))> = Vec::new();
+    let mut widest: std::collections::HashMap<(NodeId, usize), f32> = std::collections::HashMap::new();
+    for (id, node) in document.tree().iter().filter(|(_, node)| cell(node)) {
+        let Some(key) = column(node) else { continue };
+        let layout = node.final_layout();
+        // Its overflow covers at least its own box; past it, the content runs out.
+        let right = layout.scrollable_overflow_rect.right();
+        if right > layout.size.width + 1. {
+            let most = widest.entry(key).or_default();
+            *most = most.max((right + layout.padding.right + layout.border.right).ceil());
+        }
+        cells.push((id, key));
+    }
+    let changes: Vec<(NodeId, String, String)> = cells
+        .into_iter()
+        .filter_map(|(id, key)| {
+            let width = widest.get(&key)?;
+            let style = document.get_node(id)?.attr(local_name!("style")).unwrap_or_default();
+            Some((id, style.to_string(), format!("{style};width:{width}px !important;box-sizing:border-box")))
+        })
+        .collect();
+    if changes.is_empty() {
+        return;
+    }
+    let attribute = QualName::new(None, ns!(), local_name!("style"));
+    let mut mutator = document.mutate();
+    for (id, _, style) in &changes {
+        mutator.set_attribute(*id, attribute.clone(), style);
+    }
+    drop(mutator);
+    document.resolve(0.);
+    if natural_width(document) > before.max(room) + 1. {
+        let mut mutator = document.mutate();
+        for (id, style, _) in &changes {
+            mutator.set_attribute(*id, attribute.clone(), style);
+        }
+        drop(mutator);
+        document.resolve(0.);
+    }
+}
+
 // Blitz keeps a cell's or table's height fixed, but in HTML it is a minimum the content grows past.
 fn fix_cell_heights(document: &mut BaseDocument) -> bool {
     let changes: Vec<(NodeId, String)> = document
@@ -965,6 +1030,7 @@ pub fn render(html: &str, options: &Options) -> Page {
     if row_borders(&mut document) | fit_wide_cells(&mut document) | fit_rows(&mut document) {
         document.resolve(0.);
     }
+    fit_cells_to_content(&mut document, options.width / user);
     let (natural, room) = (natural_width(&document), options.width / user);
     let fit = if natural > room + 1. { (room / natural).max(MIN_ZOOM) } else { 1. };
     let zoom = user * fit;
@@ -974,6 +1040,7 @@ pub fn render(html: &str, options: &Options) -> Page {
     }
     if fix_cell_percentages(&mut document) {
         document.resolve(0.);
+        fit_cells_to_content(&mut document, options.width / zoom);
     }
     if fix_cell_heights(&mut document) {
         document.resolve(0.);
@@ -1096,6 +1163,17 @@ mod tests {
         );
         assert_eq!(plain.text.selected(0, plain.text.glyphs.len()), "a < b & c\n\nnext");
         assert_eq!(pixel(&plain, 1, 1), [0x12, 0x34, 0x56, 255]);
+    }
+
+    #[test]
+    fn a_narrow_label_column_takes_its_text_and_the_values_line_up() {
+        let html = r#"<body style="margin:0"><table style="width:100%">
+            <tr><td width="1%" nowrap><b>Incident ID</b></td><td><a href="https://example.com/1">9</a></td></tr>
+            <tr><td width="1%" nowrap><b>Incident name</b></td><td><a href="https://example.com/2">Suspicious</a></td></tr>
+            </table></body>"#;
+        let page = render(html, &Options { width: 600., scale: 1., dark: false, remote: false, zoom: 1. });
+        let [first, second] = [&page.links[0], &page.links[1]];
+        assert!(first.x > 80. && (first.x - second.x).abs() < 1. && first.x < 200., "{:?}", page.links);
     }
 
     #[test]
