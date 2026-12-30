@@ -121,6 +121,8 @@ const CONNECT_WAIT: Duration = Duration::from_secs(30);
 // A connection quiet this long may have died unseen (sleep, network change), which the system notices only after minutes.
 const QUIET: Duration = Duration::from_secs(60);
 const NOOP_WAIT: Duration = Duration::from_secs(if cfg!(test) { 1 } else { 10 });
+// A server silent this long within a command has hung; IDLE may be silent for longer.
+const SILENCE: Duration = Duration::from_secs(if cfg!(test) { 1 } else { 120 });
 
 // A dropped connection is worth another try; a refusal is not.
 fn lost(error: async_imap::error::Error) -> Error {
@@ -147,6 +149,7 @@ impl async_imap::Authenticator for XOAuth2 {
 #[derive(Debug, Default)]
 struct Wire {
     ended: AtomicBool,
+    idle: AtomicBool,
     tail: Mutex<Vec<u8>>,
 }
 
@@ -179,12 +182,23 @@ impl Wire {
 struct Watched {
     inner: Box<dyn Stream>,
     wire: Arc<Wire>,
+    silent: Option<Pin<Box<tokio::time::Sleep>>>,
 }
 
 impl AsyncRead for Watched {
     fn poll_read(mut self: Pin<&mut Self>, cx: &mut Context<'_>, buf: &mut ReadBuf<'_>) -> Poll<io::Result<()>> {
         let (before, room) = (buf.filled().len(), buf.remaining() > 0);
         let read = Pin::new(&mut self.inner).poll_read(cx, buf);
+        if read.is_pending() && !self.wire.idle.load(Ordering::Relaxed) {
+            let silent = self.silent.get_or_insert_with(|| Box::pin(tokio::time::sleep(SILENCE)));
+            if silent.as_mut().poll(cx).is_ready() {
+                self.silent = None;
+                self.wire.ended.store(true, Ordering::Relaxed);
+                return Poll::Ready(Err(io::Error::new(io::ErrorKind::TimedOut, "the server stopped answering")));
+            }
+        } else {
+            self.silent = None;
+        }
         let empty = room && buf.filled().len() == before;
         if matches!(&read, Poll::Ready(Err(_))) || matches!(&read, Poll::Ready(Ok(())) if empty) {
             self.wire.ended.store(true, Ordering::Relaxed);
@@ -247,7 +261,7 @@ async fn sign_in(settings: &ImapSettings, password: &str, wire: Arc<Wire>) -> Re
         true => tls(&settings.host, tcp).await?,
         false => Box::new(tcp),
     };
-    let stream: Box<dyn Stream> = Box::new(Watched { inner: stream, wire });
+    let stream: Box<dyn Stream> = Box::new(Watched { inner: stream, wire, silent: None });
     let mut client = Client::new(stream);
     client
         .read_response()
@@ -972,7 +986,9 @@ impl ImapBackend {
         idle.init().await.map_err(lost)?;
         let (waiting, stop) = idle.wait_with_timeout(most);
         // "still here" resets the wait; bound the total.
+        self.wire.idle.store(true, Ordering::Relaxed);
         let heard = timed(|| format!("{host} IDLE"), tokio::time::timeout(most, waiting)).await;
+        self.wire.idle.store(false, Ordering::Relaxed);
         drop(stop);
         self.session = Some(idle.done().await.map_err(lost)?);
         // IDLE took the news, so the kept count is stale: the next look opens the Inbox afresh.
@@ -1551,6 +1567,21 @@ fn with_role(folders: &[Folder], role: FolderRole) -> Option<&Folder> {
 
 #[cfg(test)]
 mod tests {
+    use tokio::io::AsyncReadExt;
+
+    #[tokio::test]
+    async fn a_silent_server_ends_the_read_unless_idling() {
+        let wire = std::sync::Arc::new(super::Wire::default());
+        let (_server, client) = tokio::io::duplex(64);
+        let mut watched = super::Watched { inner: Box::new(client), wire: wire.clone(), silent: None };
+        let mut byte = [0; 1];
+        let read = tokio::time::timeout(super::SILENCE * 3, watched.read(&mut byte)).await;
+        assert_eq!(read.unwrap().unwrap_err().kind(), std::io::ErrorKind::TimedOut);
+        assert!(wire.ended());
+        wire.idle.store(true, std::sync::atomic::Ordering::Relaxed);
+        assert!(tokio::time::timeout(super::SILENCE * 2, watched.read(&mut byte)).await.is_err());
+    }
+
     #[test]
     fn finds_others_mailboxes_under_the_usual_folders() {
         let names = [
