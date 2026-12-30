@@ -1,13 +1,32 @@
-// The composer's buttons on the main window's ribbon while it is written in a tab, as Outlook on the web's.
+// The composer's own ribbon, classic or simplified as the main window's: Send and Discard beside its tabs.
 use gpui_kit::assets::IconName;
 use gpui_kit::component::button::{Button, ButtonVariants};
-use gpui_kit::component::{Disableable, Selectable, Sizable, h_flex, v_flex};
+use gpui_kit::component::tab::{Tab, TabBar};
+use gpui_kit::component::{ActiveTheme, Disableable, Selectable, Sizable, h_flex, v_flex};
 use gpui_kit::*;
 use sm_core::l10n::tr;
 use sm_core::t;
+use sm_engine::CommandBar;
 
 use super::{Composer, FIELDS, Size};
-use crate::ribbon::Look;
+use crate::ribbon::{LOOKS, Look, card, group};
+
+// Learns a width while drawing; the next frame draws with it.
+fn measured(
+    composer: WeakEntity<Composer>,
+    keep: impl Fn(&mut Composer, Pixels) -> bool + 'static,
+) -> impl IntoElement {
+    canvas(
+        move |bounds, window, cx| {
+            if composer.update(cx, |composer, _| keep(composer, bounds.size.width)).unwrap_or(false) {
+                window.on_next_frame(|window, _| window.refresh());
+            }
+        },
+        |_, _, _, _| {},
+    )
+    .absolute()
+    .size_full()
+}
 
 pub const TABS: [&str; 4] =
     ["composer.tab.message", "composer.tab.insert", "composer.tab.format", "composer.tab.options"];
@@ -69,6 +88,37 @@ impl Composer {
             items.push(self.templates_button(look).into_any_element());
         }
         items
+    }
+
+    // Narrowed as the pane is, as the main ribbon: large buttons, small ones, icons alone.
+    pub(super) fn ribbon_bar(&self, bar: CommandBar, send: Button, discard: Button, cx: &mut Context<Self>) -> Div {
+        let open = self.ribbon_tab.min(TABS.len() - 1);
+        let first = if bar == CommandBar::Ribbon { 0 } else { 1 };
+        let fits = |level: usize| {
+            let width = self.ribbon_widths.get(&(open, level));
+            level == LOOKS.len() - 1 || self.ribbon_room.zip(width).is_none_or(|(room, width)| *width <= room)
+        };
+        let level = (first..LOOKS.len()).find(|level| fits(*level)).unwrap_or(first);
+        let groups =
+            self.ribbon_groups(open, LOOKS[level], cx).into_iter().map(|(caption, items)| group(caption, items));
+        let tabs = TabBar::new("composer-tabs").underline().small().selected_index(open).children(
+            TABS.iter().enumerate().map(|(at, name)| {
+                Tab::new().label(tr(name)).on_click(cx.listener(move |this, _, _, cx| {
+                    this.ribbon_tab = at;
+                    cx.notify();
+                }))
+            }),
+        );
+        let head = h_flex().px_2().pt_1().gap_1().bg(cx.theme().title_bar).child(send).child(discard).child(tabs);
+        let key = (open, level);
+        let row = measured(self.this.clone(), move |this, width| this.ribbon_widths.insert(key, width) != Some(width));
+        // The card's padding and border off the pane's width.
+        let room = measured(self.this.clone(), |this, width| {
+            let room = width - px(36.);
+            this.ribbon_room.replace(room) != Some(room)
+        });
+        let card = card(groups.collect(), level, row, cx).relative().child(room);
+        v_flex().flex_none().child(head).child(card)
     }
 
     // The groups of composer tab `tab`, with their captions.

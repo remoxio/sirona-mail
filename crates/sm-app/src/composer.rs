@@ -114,6 +114,10 @@ pub struct Composer {
     // Chosen with Send later.
     later: Option<i64>,
     problem: Option<SharedString>,
+    // The ribbon's open tab, and its rows' widths at each look, measured, with the room they have.
+    ribbon_tab: usize,
+    ribbon_widths: std::collections::HashMap<(usize, usize), Pixels>,
+    ribbon_room: Option<Pixels>,
     // The model server is set up; its row under the bar.
     ai: bool,
     writing: Option<ai::Writing>,
@@ -511,6 +515,9 @@ impl Composer {
             }),
             problem: None,
             ai: false,
+            ribbon_tab: 0,
+            ribbon_widths: Default::default(),
+            ribbon_room: None,
             writing: None,
             typing: None,
             _subscriptions: subscriptions,
@@ -946,9 +953,9 @@ impl Render for Composer {
         let (border, muted, danger, drop) = (theme.border, theme.muted_foreground, theme.danger, theme.drop_target);
         let title = self.title(cx);
         let sending = self.sending;
-        // In a tab, the main window's ribbon holds the buttons the toolbar and format bar would.
-        let ribbon = self.tabbed
-            && self.mail.upgrade().is_some_and(|mail| mail.read(cx).settings.command_bar != CommandBar::Toolbar);
+        // The bar the main window has: a toolbar, or a ribbon of the composer's own.
+        let command_bar = self.mail.upgrade().map_or(CommandBar::Toolbar, |mail| mail.read(cx).settings.command_bar);
+        let ribbon = command_bar != CommandBar::Toolbar;
         // The main toolbar's buttons, so both bars are as tall.
         let look = Look::Bar { icons: true, labels: true };
         let bar = crate::hsla_of(crate::Surfaces::get(cx).panel);
@@ -977,37 +984,37 @@ impl Render for Composer {
                 },
             )))
         });
-        let toolbar = h_flex()
-            .min_h(px(44.))
-            .py(px(3.))
-            .flex_shrink_0()
-            .px_2()
-            .gap_1()
-            .bg(bar)
-            .border_b_1()
-            .border_color(border)
-            .child(
-                look.main(
-                    Button::new("send"),
-                    IconName::Send,
-                    if sending { t!("composer.sending") } else { t!("composer.send") },
-                )
-                .disabled(sending)
-                .tooltip_with_action(t!("composer.send"), &SendMail, Some("Composer"))
-                .on_click(cx.listener(|composer, _, window, cx| composer.send(window, cx))),
+        let send = look
+            .main(
+                Button::new("send"),
+                IconName::Send,
+                if sending { t!("composer.sending") } else { t!("composer.send") },
             )
-            .when(!ribbon, |bar| {
-                bar.child(self.later_button(look))
-                    .child(self.templates_button(look))
-                    .children(self.ai_button(look))
-                    .child(self.attach_button(look))
-                    .child(self.receipt_button(look))
-            })
-            .child(
-                Look::Bar { icons: true, labels: false }
-                    .button(Button::new("discard"), IconName::Trash, t!("composer.discard"))
-                    .on_click(cx.listener(|composer, _, window, cx| composer.discard(window, cx))),
-            );
+            .disabled(sending)
+            .tooltip_with_action(t!("composer.send"), &SendMail, Some("Composer"))
+            .on_click(cx.listener(|composer, _, window, cx| composer.send(window, cx)));
+        let discard = Look::Bar { icons: true, labels: false }
+            .button(Button::new("discard"), IconName::Trash, t!("composer.discard"))
+            .on_click(cx.listener(|composer, _, window, cx| composer.discard(window, cx)));
+        let toolbar = match ribbon {
+            true => self.ribbon_bar(command_bar, send, discard, cx),
+            false => h_flex()
+                .min_h(px(44.))
+                .py(px(3.))
+                .flex_shrink_0()
+                .px_2()
+                .gap_1()
+                .bg(bar)
+                .border_b_1()
+                .border_color(border)
+                .child(send)
+                .child(self.later_button(look))
+                .child(self.templates_button(look))
+                .children(self.ai_button(look))
+                .child(self.attach_button(look))
+                .child(self.receipt_button(look))
+                .child(discard),
+        };
         v_flex()
             .size_full()
             .bg(cx.theme().background)

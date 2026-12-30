@@ -59,11 +59,7 @@ pub const BARS: [(CommandBar, &str); 3] = [
     (CommandBar::Simplified, "settings.command_bar.simplified"),
 ];
 
-// The first composer tab's number, after the ribbon's own.
-pub const COMPOSE: usize = RIBBON.len() + 1;
-use crate::composer::ribbon_tabs::TABS as COMPOSE_TABS;
-
-const LOOKS: [Look; 3] = [Look::Large, Look::Simple, Look::Bar { icons: true, labels: false }];
+pub const LOOKS: [Look; 3] = [Look::Large, Look::Simple, Look::Bar { icons: true, labels: false }];
 
 pub struct Group {
     caption: String,
@@ -72,8 +68,46 @@ pub struct Group {
     apart: bool,
 }
 
-fn group(caption: String, items: impl IntoIterator<Item = AnyElement>) -> Group {
+pub fn group(caption: String, items: impl IntoIterator<Item = AnyElement>) -> Group {
     Group { caption, items: items.into_iter().collect(), apart: false }
+}
+
+// The ribbon's groups on a card, as Outlook's, captioned under large buttons; `measure` learns the row's width.
+// At the smallest look, what still does not fit goes on to another row.
+pub fn card(groups: Vec<Group>, look: usize, measure: impl IntoElement, cx: &App) -> Div {
+    let (large, wrap) = (look == 0, look == LOOKS.len() - 1);
+    let (border, fill, muted) = (cx.theme().border, cx.theme().title_bar, cx.theme().muted_foreground);
+    let mut row = h_flex().relative().gap_1().items_stretch().child(measure);
+    row = match wrap {
+        true => row.flex_wrap().min_w_0(),
+        false => row.flex_none(),
+    };
+    for (at, group) in groups.into_iter().enumerate() {
+        if at > 0 {
+            row = row.child(div().w_px().my_1().mx_1().bg(border.opacity(0.6)));
+        }
+        row = match large {
+            true => row.child(
+                v_flex()
+                    .items_center()
+                    .justify_between()
+                    .child(h_flex().gap_0p5().items_start().children(group.items))
+                    .child(div().text_size(px(11.)).text_color(muted).child(group.caption)),
+            ),
+            false => row.child(h_flex().gap_0p5().children(group.items)),
+        };
+    }
+    let card = h_flex()
+        .px_2()
+        .py_0p5()
+        .gap_1()
+        .items_stretch()
+        .rounded(cx.theme().radius * 2.)
+        .border_1()
+        .border_color(border)
+        .bg(hsla_of(Surfaces::get(cx).panel))
+        .child(div().flex().flex_1().min_w_0().overflow_hidden().child(row));
+    div().px_2().pt_0p5().pb_1p5().bg(fill).border_b_1().border_color(border).child(card)
 }
 
 impl MailWindow {
@@ -129,15 +163,11 @@ impl MailWindow {
                 // Home, then the tabs with something to run here: Folder only in Mail.
                 let own_view = matches!(self.view, View::Mail | View::Calendar | View::People);
                 let mail_view = |at: usize| own_view && RIBBON[at - 1].0 == "menu.view";
-                // A message written in a tab brings its own tabs after them.
-                let writing = self.writing();
-                let composing = writing.as_ref().map_or(0, |_| COMPOSE_TABS.len());
                 let shown: Vec<usize> = std::iter::once(0)
                     .chain((1..=RIBBON.len()).filter(|at| {
                         mail_view(*at)
                             || RIBBON[at - 1].1.iter().flat_map(|(_, list)| list.iter()).any(|c| self.can(*c))
                     }))
-                    .chain(COMPOSE..COMPOSE + composing)
                     .collect();
                 let open = if shown.contains(&self.ribbon_tab) { self.ribbon_tab } else { 0 };
                 // Narrowed as the window is, as Outlook's: large buttons, small ones, icons alone.
@@ -147,12 +177,8 @@ impl MailWindow {
                     level == LOOKS.len() - 1 || self.ribbon_room.zip(width).is_none_or(|(room, width)| *width <= room)
                 };
                 let level = (first..LOOKS.len()).find(|level| fits(*level)).unwrap_or(first);
-                let (look, large) = (LOOKS[level], level == 0);
+                let look = LOOKS[level];
                 let groups = match open.checked_sub(1).and_then(|at| RIBBON.get(at)) {
-                    _ if open >= COMPOSE => writing.map_or_else(Vec::new, |composer| {
-                        let groups = composer.read(cx).ribbon_groups(open - COMPOSE, look, cx);
-                        groups.into_iter().map(|(caption, items)| group(caption, items)).collect()
-                    }),
                     Some(_) if mail_view(open) && self.view == View::Calendar => self.calendar_view_tab(look, cx),
                     Some(_) if mail_view(open) && self.view == View::People => self.people_view_tab(look, cx),
                     Some(_) if mail_view(open) => self.mail_view_tab(look, cx),
@@ -166,7 +192,6 @@ impl MailWindow {
                 };
                 let names = shown.iter().map(|at| match at {
                     0 => sm_core::t!("ribbon.home"),
-                    at if *at >= COMPOSE => sm_core::l10n::tr(COMPOSE_TABS[at - COMPOSE]),
                     at => sm_core::l10n::tr(RIBBON[at - 1].0),
                 });
                 let tabs = TabBar::new("ribbon-tabs")
@@ -210,7 +235,6 @@ impl MailWindow {
                 if collapsed && !self.ribbon_peek {
                     return ribbon.into_any_element();
                 }
-                let muted = cx.theme().muted_foreground;
                 let key = (self.view as usize, open, level);
                 let measure = canvas(
                     move |bounds, window, cx| {
@@ -228,34 +252,7 @@ impl MailWindow {
                 )
                 .absolute()
                 .size_full();
-                let mut row = h_flex().relative().flex_none().gap_1().items_stretch().child(measure);
-                for (at, group) in groups.into_iter().enumerate() {
-                    if at > 0 {
-                        row = row.child(div().w_px().my_1().mx_1().bg(border.opacity(0.6)));
-                    }
-                    row = match large {
-                        true => row.child(
-                            v_flex()
-                                .items_center()
-                                .justify_between()
-                                .child(h_flex().gap_0p5().items_start().children(group.items))
-                                .child(div().text_size(px(11.)).text_color(muted).child(group.caption)),
-                        ),
-                        false => row.child(h_flex().gap_0p5().children(group.items)),
-                    };
-                }
-                // A card on the bar, as Outlook's.
-                let card = h_flex()
-                    .px_2()
-                    .py_0p5()
-                    .gap_1()
-                    .items_stretch()
-                    .rounded(cx.theme().radius * 2.)
-                    .border_1()
-                    .border_color(border)
-                    .bg(panel)
-                    .child(div().flex().flex_1().min_w_0().overflow_hidden().child(row));
-                let row = div().px_2().pt_0p5().pb_1p5().bg(fill).border_b_1().border_color(border).child(card);
+                let row = card(groups, level, measure, cx);
                 match self.ribbon_peek {
                     // Over the window's content, as a menu.
                     true => {
