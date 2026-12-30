@@ -567,7 +567,8 @@ impl MailWindow {
         groups
     }
 
-    // Buttons from the right that do not fit go into a ⋯ menu at the end, as OWA's; `looks` from the roomiest.
+    // As OWA's: labels go one by one from the right, then buttons from the right into a ⋯ menu at the end.
+    // `looks` is the labelled look and the plain one, or one look alone.
     pub(crate) fn overflowing(
         &self,
         looks: &[Look],
@@ -580,35 +581,38 @@ impl MailWindow {
         const GAP: Pixels = px(4.);
         const DIVIDER: Pixels = px(13.);
         let (widths, room) = (self.bar_widths.clone(), self.bar_room.get());
-        let view = self.view as usize;
-        let width_of = |key| widths.borrow().get(&key).copied();
-        // The row's width at a look; None until each button was drawn once.
-        let total = |level: usize, groups: &[Group]| -> Option<Pixels> {
+        let (view, plain) = (self.view as usize, looks.len() - 1);
+        let groups = build(self, looks[plain], cx);
+        let labelled = (plain > 0).then(|| build(self, looks[0], cx));
+        let count: usize = groups.iter().map(|group| group.items.len()).sum();
+        // A button as last drawn; a plain one not drawn yet is about an icon's width.
+        let width_of = |level: usize, at: usize| {
+            let known = widths.borrow().get(&(view, tab, level, at)).copied();
+            known.or((level == plain && plain > 0).then_some(px(28.)))
+        };
+        let level_of = |at: usize, labels: usize| if at < labels { 0 } else { plain };
+        // The row with the first `labels` buttons labelled; None while one of them was never drawn.
+        let total = |labels: usize| -> Option<Pixels> {
             let (mut sum, mut at) = (px(0.), 0);
             for (index, group) in groups.iter().enumerate() {
                 sum += if index > 0 || lead { DIVIDER + GAP } else { px(0.) };
                 for _ in &group.items {
-                    sum += width_of((view, tab, level, at))? + GAP;
+                    sum += width_of(level_of(at, labels), at)? + GAP;
                     at += 1;
                 }
             }
             Some(sum)
         };
-        let fits =
-            |level: usize, groups: &[Group]| room.zip(total(level, groups)).is_none_or(|(room, total)| total <= room);
-        let mut level = 0;
-        let mut groups = build(self, looks[0], cx);
-        while level + 1 < looks.len() && !fits(level, &groups) {
-            level += 1;
-            groups = build(self, looks[level], cx);
-        }
-        let more = width_of((view, tab, usize::MAX, 0)).unwrap_or(px(28.)) + DIVIDER + GAP * 2.;
-        let hidden_from = room.filter(|_| !fits(level, &groups)).and_then(|room| {
+        let fits = |labels: usize| room.zip(total(labels)).is_none_or(|(room, total)| total <= room);
+        let most = if plain > 0 { count } else { 0 };
+        let labels = (0..=most).rev().find(|labels| fits(*labels));
+        let more = widths.borrow().get(&(view, tab, usize::MAX, 0)).copied().unwrap_or(px(28.)) + DIVIDER + GAP * 2.;
+        let hidden_from = room.filter(|_| labels.is_none()).and_then(|room| {
             let (mut sum, mut at) = (px(0.), 0);
             for (index, group) in groups.iter().enumerate() {
                 sum += if index > 0 || lead { DIVIDER + GAP } else { px(0.) };
                 for spill in &group.spills {
-                    sum += width_of((view, tab, level, at)).unwrap_or_default() + GAP;
+                    sum += width_of(plain, at).unwrap_or_default() + GAP;
                     if spill.is_some() && sum + more > room {
                         return Some(at);
                     }
@@ -617,6 +621,8 @@ impl MailWindow {
             }
             None
         });
+        let labels = labels.unwrap_or(0);
+        let mut labelled = labelled.into_iter().flatten().flat_map(|group| group.items);
         let measure = move |key| {
             let widths = widths.clone();
             probe(move |width| widths.borrow_mut().insert(key, width) != Some(width))
@@ -635,9 +641,14 @@ impl MailWindow {
         for (index, group) in groups.into_iter().enumerate() {
             let mut items = Vec::new();
             for (item, spill) in group.items.into_iter().zip(group.spills) {
+                let with_label = labelled.next().filter(|_| at < labels);
+                let level = level_of(at, labels);
                 match spill.filter(|_| hidden_from.is_some_and(|from| at >= from)) {
                     Some(spill) => spilled.push((index, group.caption.clone(), spill)),
-                    None => items.push(div().relative().child(item).child(measure((view, tab, level, at)))),
+                    None => {
+                        let item = with_label.unwrap_or(item);
+                        items.push(div().relative().child(item).child(measure((view, tab, level, at))))
+                    }
                 }
                 at += 1;
             }
@@ -655,7 +666,7 @@ impl MailWindow {
         if spilled.is_empty() {
             return area;
         }
-        let look = match looks[level] {
+        let look = match looks[plain] {
             look @ Look::Bar { icons: false, .. } => look,
             _ => Look::Bar { icons: true, labels: false },
         };
