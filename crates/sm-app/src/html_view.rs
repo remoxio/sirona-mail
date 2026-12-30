@@ -18,6 +18,9 @@ use sm_html::{Link, Options};
 
 use crate::{MailWindow, glide, loading};
 
+// Room around the mail in the reader.
+const MAIL_INSET: f32 = 6.;
+
 pub type BodyKey = (usize, String, String);
 
 actions!(message, [Copy, SelectAll]);
@@ -538,8 +541,11 @@ pub trait HtmlHost: Sized + 'static {
                     .relative()
                     .flex_1()
                     .min_h_0()
-                    .child(measure.absolute().top_0().left_0().bottom_0().right(px(16.)))
-                    .child(self.smooth_scroll(v_flex().children(banner).child(content), cx)),
+                    // A little room around the mail.
+                    .child(measure.absolute().top_0().left(px(MAIL_INSET)).bottom_0().right(px(16. + MAIL_INSET)))
+                    .child(
+                        self.smooth_scroll(v_flex().children(banner).child(div().p(px(MAIL_INSET)).child(content)), cx),
+                    ),
             )
             .child(self.status_bar(&key, cx))
             // Spark Commander's viewer menu.

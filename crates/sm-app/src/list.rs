@@ -483,8 +483,8 @@ impl MailWindow {
         let theme = cx.theme();
         let (muted, unread, active, hover, border) =
             (theme.muted_foreground, theme.primary, theme.list_active, theme.list_hover, theme.border);
-        // Small text takes the accent made readable; the bar the accent itself.
-        let unread_text = theme.link;
+        // Rows apart by a faint line: the full border reads as a grid.
+        let border = border.opacity(0.55);
         let (folder, elsewhere) = match kind {
             Row::Elsewhere { account, folder, .. } => (folder.to_string(), Some(account)),
             _ => (self.current().map(|folder| folder.id.clone()).unwrap_or_default(), None),
@@ -546,7 +546,7 @@ impl MailWindow {
                     .text_sm()
                     .truncate()
                     .map(|subject| match unread_row {
-                        true => subject.font_semibold().text_color(unread_text),
+                        true => subject.font_semibold().text_color(text),
                         false => subject.text_color(if selected { text } else { muted }),
                     })
                     .child(message.subject.clone()),
@@ -602,15 +602,7 @@ impl MailWindow {
             .gap_1()
             .when(message.attachments, |row| row.child(Icon::new(IconName::Paperclip).xsmall().text_color(muted)))
             .when(flagged_row, |row| row.child(Icon::new(IconName::Flag).xsmall().text_color(theme.danger)))
-            .child(
-                div()
-                    .text_xs()
-                    .map(|time| match unread_row {
-                        true => time.font_semibold().text_color(unread_text),
-                        false => time.text_color(muted),
-                    })
-                    .child(time),
-            );
+            .child(div().text_xs().text_color(muted).child(time));
         let preview = (self.settings.preview && !message.preview.is_empty())
             .then(|| div().text_xs().text_color(muted).truncate().child(message.preview.clone()));
         // The wide list, with no reading pane beside it: sender, subject and time in columns.

@@ -4479,7 +4479,7 @@
   },
   "toolbar.light_mail": {
     "description": "Toolbar button in dark mode: show mail on light background",
-    "message": "Light mail"
+    "message": "Light view"
   },
   "toolbar.light_mail.off": {
     "description": "Tooltip",

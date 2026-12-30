@@ -24,7 +24,9 @@ impl Look {
                 .small()
                 .when(icons, |button| button.icon(icon.into()))
                 .when(labels, |button| button.label(label)),
-            Look::Large => button.stacked(px(24.)).icon(icon.into()).label(label).h(px(62.)).min_w(px(48.)).px_1p5(),
+            Look::Large => {
+                button.stacked(px(20.)).xsmall().icon(icon.into()).label(label).h(px(58.)).min_w(px(44.)).px_1p5()
+            }
             Look::Simple => button.tool_button().small().icon(icon.into()).label(label),
         }
     }
@@ -80,7 +82,7 @@ impl MailWindow {
         let mail = cx.weak_entity();
         let panel = hsla_of(Surfaces::get(cx).panel);
         let bar = h_flex().px_2().gap_1().bg(panel).border_b_1().border_color(border);
-        let divider = || div().w_px().h(px(20.)).mx_1().bg(border);
+        let divider = || div().w_px().h(px(20.)).mx_1().bg(border.opacity(0.6));
         // The side pane's button, first in every command bar.
         let pane = Button::new("folder-pane")
             .ghost()
@@ -216,14 +218,14 @@ impl MailWindow {
                 let mut row = h_flex().relative().flex_none().gap_1().items_stretch().child(measure);
                 for (at, group) in groups.into_iter().enumerate() {
                     if at > 0 {
-                        row = row.child(div().w_px().my_1().mx_1().bg(border));
+                        row = row.child(div().w_px().my_1().mx_1().bg(border.opacity(0.6)));
                     }
                     row = match large {
                         true => row.child(
                             v_flex()
                                 .items_center()
                                 .child(h_flex().gap_0p5().items_start().children(group.items))
-                                .child(div().text_xs().text_color(muted).child(group.caption)),
+                                .child(div().text_size(px(11.)).text_color(muted).child(group.caption)),
                         ),
                         false => row.child(h_flex().gap_0p5().children(group.items)),
                     };
@@ -231,7 +233,7 @@ impl MailWindow {
                 // A card on the bar, as Outlook's.
                 let card = h_flex()
                     .px_2()
-                    .py_1()
+                    .py_0p5()
                     .gap_1()
                     .items_stretch()
                     .rounded(cx.theme().radius * 2.)
