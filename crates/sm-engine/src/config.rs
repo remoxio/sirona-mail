@@ -118,6 +118,20 @@ pub enum ToolbarStyle {
     TextUnder,
 }
 
+// How much a part covers the desktop behind it, in percent, and whether that shows blurred.
+#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Backdrop {
+    pub opacity: u8,
+    pub blur: bool,
+}
+
+impl Default for Backdrop {
+    fn default() -> Self {
+        Self { opacity: 80, blur: true }
+    }
+}
+
 // Room around each mail in the list.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
@@ -201,6 +215,9 @@ pub struct Settings {
     pub ribbon_collapsed: bool,
     // The module rail with names beside the icons.
     pub rail_wide: bool,
+    // The rail over the desktop, wide and narrow, where the desktop can show through.
+    pub rail_backdrop: Backdrop,
+    pub narrow_rail_backdrop: Backdrop,
     // Toolbar icons in px, KDE's; the icon theme's when none.
     pub toolbar_icons: Option<u32>,
     // Its hours shown beside the local ones in the calendar.
@@ -251,6 +268,8 @@ impl Default for Settings {
             command_bar: CommandBar::default(),
             ribbon_collapsed: false,
             rail_wide: false,
+            rail_backdrop: Backdrop::default(),
+            narrow_rail_backdrop: Backdrop::default(),
             toolbar_icons: None,
             second_zone: None,
             language: None,

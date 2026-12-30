@@ -2813,6 +2813,33 @@
   "settings.autostart.failed": {
     "message": "Не вдалося налаштувати запуск разом із системою: {reason}"
   },
+  "settings.backdrop.blur": {
+    "message": "Розмивати стільницю позаду"
+  },
+  "settings.backdrop.clear": {
+    "message": "0%, лише стільниця"
+  },
+  "settings.backdrop.cover": {
+    "message": "Наскільки перекривати стільницю позаду:"
+  },
+  "settings.backdrop.narrow": {
+    "message": "Вузька"
+  },
+  "settings.backdrop.no_blur": {
+    "message": "Цей робочий стіл не розмиває: ефекти прозорості вимкнено, або це сеанс віддаленого робочого стола."
+  },
+  "settings.backdrop.opacity": {
+    "message": "{opacity}%"
+  },
+  "settings.backdrop.solid": {
+    "message": "100%, суцільний"
+  },
+  "settings.backdrop.transparency": {
+    "message": "Прозорість"
+  },
+  "settings.backdrop.wide": {
+    "message": "Широка"
+  },
   "settings.badge": {
     "message": "Значок програми"
   },

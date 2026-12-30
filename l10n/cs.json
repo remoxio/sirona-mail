@@ -2813,6 +2813,33 @@
   "settings.autostart.failed": {
     "message": "Spouštění se systémem se nepodařilo nastavit: {reason}"
   },
+  "settings.backdrop.blur": {
+    "message": "Rozmazat plochu za ním"
+  },
+  "settings.backdrop.clear": {
+    "message": "0 %, jen plocha"
+  },
+  "settings.backdrop.cover": {
+    "message": "Jak moc zakrývá plochu za sebou:"
+  },
+  "settings.backdrop.narrow": {
+    "message": "Úzký"
+  },
+  "settings.backdrop.no_blur": {
+    "message": "Tato plocha nerozmazává: efekty průhlednosti jsou vypnuté, nebo jde o relaci vzdálené plochy."
+  },
+  "settings.backdrop.opacity": {
+    "message": "{opacity} %"
+  },
+  "settings.backdrop.solid": {
+    "message": "100 %, neprůhledné"
+  },
+  "settings.backdrop.transparency": {
+    "message": "Průhlednost"
+  },
+  "settings.backdrop.wide": {
+    "message": "Široký"
+  },
   "settings.badge": {
     "message": "Ikona aplikace"
   },

@@ -2813,6 +2813,33 @@
   "settings.autostart.failed": {
     "message": "Impossibile impostare l’avvio con il sistema: {reason}"
   },
+  "settings.backdrop.blur": {
+    "message": "Sfoca il desktop dietro"
+  },
+  "settings.backdrop.clear": {
+    "message": "0%, solo il desktop"
+  },
+  "settings.backdrop.cover": {
+    "message": "Quanto copre il desktop dietro:"
+  },
+  "settings.backdrop.narrow": {
+    "message": "Stretta"
+  },
+  "settings.backdrop.no_blur": {
+    "message": "Questo desktop non sfoca: gli effetti di trasparenza sono disattivati, oppure è una sessione di Desktop remoto."
+  },
+  "settings.backdrop.opacity": {
+    "message": "{opacity}%"
+  },
+  "settings.backdrop.solid": {
+    "message": "100%, opaco"
+  },
+  "settings.backdrop.transparency": {
+    "message": "Trasparenza"
+  },
+  "settings.backdrop.wide": {
+    "message": "Larga"
+  },
   "settings.badge": {
     "message": "Icona dell’app"
   },

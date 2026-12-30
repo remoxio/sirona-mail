@@ -2813,6 +2813,33 @@
   "settings.autostart.failed": {
     "message": "Sistemle başlatma ayarlanamadı: {reason}"
   },
+  "settings.backdrop.blur": {
+    "message": "Arkasındaki masaüstünü bulanıklaştır"
+  },
+  "settings.backdrop.clear": {
+    "message": "%0, yalnızca masaüstü"
+  },
+  "settings.backdrop.cover": {
+    "message": "Arkasındaki masaüstünü ne kadar örttüğü:"
+  },
+  "settings.backdrop.narrow": {
+    "message": "Dar"
+  },
+  "settings.backdrop.no_blur": {
+    "message": "Bu masaüstü bulanıklaştırmaz: saydamlık efektleri kapalı ya da bu bir Uzak Masaüstü oturumu."
+  },
+  "settings.backdrop.opacity": {
+    "message": "%{opacity}"
+  },
+  "settings.backdrop.solid": {
+    "message": "%100, opak"
+  },
+  "settings.backdrop.transparency": {
+    "message": "Saydamlık"
+  },
+  "settings.backdrop.wide": {
+    "message": "Geniş"
+  },
   "settings.badge": {
     "message": "Uygulama simgesi"
   },

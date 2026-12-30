@@ -2813,6 +2813,33 @@
   "settings.autostart.failed": {
     "message": "無法設定隨系統啟動：{reason}"
   },
+  "settings.backdrop.blur": {
+    "message": "模糊後方的桌面"
+  },
+  "settings.backdrop.clear": {
+    "message": "0%，只顯示桌面"
+  },
+  "settings.backdrop.cover": {
+    "message": "覆蓋後方桌面的程度："
+  },
+  "settings.backdrop.narrow": {
+    "message": "窄"
+  },
+  "settings.backdrop.no_blur": {
+    "message": "此桌面不模糊:透明效果已關閉,或這是遠端桌面工作階段。"
+  },
+  "settings.backdrop.opacity": {
+    "message": "{opacity}%"
+  },
+  "settings.backdrop.solid": {
+    "message": "100%，不透明"
+  },
+  "settings.backdrop.transparency": {
+    "message": "透明度"
+  },
+  "settings.backdrop.wide": {
+    "message": "寬"
+  },
   "settings.badge": {
     "message": "應用程式圖示"
   },

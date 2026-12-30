@@ -2813,6 +2813,33 @@
   "settings.autostart.failed": {
     "message": "No se pudo configurar el inicio con el sistema: {reason}"
   },
+  "settings.backdrop.blur": {
+    "message": "Desenfocar el escritorio de detrás"
+  },
+  "settings.backdrop.clear": {
+    "message": "0%, solo el escritorio"
+  },
+  "settings.backdrop.cover": {
+    "message": "Cuánto cubre el escritorio de detrás:"
+  },
+  "settings.backdrop.narrow": {
+    "message": "Estrecha"
+  },
+  "settings.backdrop.no_blur": {
+    "message": "Este escritorio no desenfoca: los efectos de transparencia están desactivados o es una sesión de Escritorio remoto."
+  },
+  "settings.backdrop.opacity": {
+    "message": "{opacity}%"
+  },
+  "settings.backdrop.solid": {
+    "message": "100%, opaco"
+  },
+  "settings.backdrop.transparency": {
+    "message": "Transparencia"
+  },
+  "settings.backdrop.wide": {
+    "message": "Ancha"
+  },
   "settings.badge": {
     "message": "Icono de la aplicación"
   },

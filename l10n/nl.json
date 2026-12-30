@@ -2813,6 +2813,33 @@
   "settings.autostart.failed": {
     "message": "Starten met het systeem kon niet worden ingesteld: {reason}"
   },
+  "settings.backdrop.blur": {
+    "message": "Het bureaublad erachter vervagen"
+  },
+  "settings.backdrop.clear": {
+    "message": "0%, alleen het bureaublad"
+  },
+  "settings.backdrop.cover": {
+    "message": "Hoeveel het bureaublad erachter wordt bedekt:"
+  },
+  "settings.backdrop.narrow": {
+    "message": "Smal"
+  },
+  "settings.backdrop.no_blur": {
+    "message": "Dit bureaublad vervaagt niet: transparantie-effecten staan uit, of het is een Extern bureaublad-sessie."
+  },
+  "settings.backdrop.opacity": {
+    "message": "{opacity}%"
+  },
+  "settings.backdrop.solid": {
+    "message": "100%, ondoorzichtig"
+  },
+  "settings.backdrop.transparency": {
+    "message": "Transparantie"
+  },
+  "settings.backdrop.wide": {
+    "message": "Breed"
+  },
   "settings.badge": {
     "message": "App-pictogram"
   },

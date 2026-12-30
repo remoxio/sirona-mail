@@ -2813,6 +2813,33 @@
   "settings.autostart.failed": {
     "message": "Süsteemiga käivitamist ei õnnestunud määrata: {reason}"
   },
+  "settings.backdrop.blur": {
+    "message": "Hägusta selle taga olevat töölauda"
+  },
+  "settings.backdrop.clear": {
+    "message": "0%, ainult töölaud"
+  },
+  "settings.backdrop.cover": {
+    "message": "Kui palju see katab enda taga olevat töölauda:"
+  },
+  "settings.backdrop.narrow": {
+    "message": "Kitsas"
+  },
+  "settings.backdrop.no_blur": {
+    "message": "See töölaud ei hägusta: läbipaistvusefektid on välja lülitatud või on see kaugtöölaua seanss."
+  },
+  "settings.backdrop.opacity": {
+    "message": "{opacity}%"
+  },
+  "settings.backdrop.solid": {
+    "message": "100%, läbipaistmatu"
+  },
+  "settings.backdrop.transparency": {
+    "message": "Läbipaistvus"
+  },
+  "settings.backdrop.wide": {
+    "message": "Lai"
+  },
   "settings.badge": {
     "message": "Rakenduse ikoon"
   },

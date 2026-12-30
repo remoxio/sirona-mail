@@ -2813,6 +2813,33 @@
   "settings.autostart.failed": {
     "message": "Nie udało się ustawić uruchamiania z systemem: {reason}"
   },
+  "settings.backdrop.blur": {
+    "message": "Rozmyj pulpit pod spodem"
+  },
+  "settings.backdrop.clear": {
+    "message": "0%, tylko pulpit"
+  },
+  "settings.backdrop.cover": {
+    "message": "Jak bardzo zakrywa pulpit pod spodem:"
+  },
+  "settings.backdrop.narrow": {
+    "message": "Wąski"
+  },
+  "settings.backdrop.no_blur": {
+    "message": "Ten pulpit nie rozmywa: efekty przezroczystości są wyłączone lub jest to sesja pulpitu zdalnego."
+  },
+  "settings.backdrop.opacity": {
+    "message": "{opacity}%"
+  },
+  "settings.backdrop.solid": {
+    "message": "100%, nieprzezroczysty"
+  },
+  "settings.backdrop.transparency": {
+    "message": "Przezroczystość"
+  },
+  "settings.backdrop.wide": {
+    "message": "Szeroki"
+  },
   "settings.badge": {
     "message": "Ikona aplikacji"
   },

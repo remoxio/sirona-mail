@@ -2813,6 +2813,33 @@
   "settings.autostart.failed": {
     "message": "Az automatikus indítás nem állítható be: {reason}"
   },
+  "settings.backdrop.blur": {
+    "message": "A mögötte lévő asztal elmosása"
+  },
+  "settings.backdrop.clear": {
+    "message": "0%, csak az asztal"
+  },
+  "settings.backdrop.cover": {
+    "message": "Mennyire takarja a mögötte lévő asztalt:"
+  },
+  "settings.backdrop.narrow": {
+    "message": "Keskeny"
+  },
+  "settings.backdrop.no_blur": {
+    "message": "Ez az asztal nem homályosít: az átlátszósági effektusok ki vannak kapcsolva, vagy ez egy távoli asztali munkamenet."
+  },
+  "settings.backdrop.opacity": {
+    "message": "{opacity}%"
+  },
+  "settings.backdrop.solid": {
+    "message": "100%, átlátszatlan"
+  },
+  "settings.backdrop.transparency": {
+    "message": "Átlátszóság"
+  },
+  "settings.backdrop.wide": {
+    "message": "Széles"
+  },
   "settings.badge": {
     "message": "Alkalmazásikon"
   },

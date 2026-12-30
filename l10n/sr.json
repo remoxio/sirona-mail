@@ -2813,6 +2813,33 @@
   "settings.autostart.failed": {
     "message": "Покретање са системом није могло да се подеси: {reason}"
   },
+  "settings.backdrop.blur": {
+    "message": "Замагли радну површину иза"
+  },
+  "settings.backdrop.clear": {
+    "message": "0%, само радна површина"
+  },
+  "settings.backdrop.cover": {
+    "message": "Колико прекрива радну површину иза себе:"
+  },
+  "settings.backdrop.narrow": {
+    "message": "Уска"
+  },
+  "settings.backdrop.no_blur": {
+    "message": "Ова радна површина не замућује: ефекти провидности су искључени или је ово сесија удаљене радне површине."
+  },
+  "settings.backdrop.opacity": {
+    "message": "{opacity}%"
+  },
+  "settings.backdrop.solid": {
+    "message": "100%, непровидно"
+  },
+  "settings.backdrop.transparency": {
+    "message": "Провидност"
+  },
+  "settings.backdrop.wide": {
+    "message": "Широка"
+  },
   "settings.badge": {
     "message": "Икона апликације"
   },

@@ -506,6 +506,9 @@ impl MailWindow {
         TEXT_SCALE.store(settings.text_scale, std::sync::atomic::Ordering::Relaxed);
         cx.set_global(Self::toolbar_layout(&settings));
         restyle(settings.appearance, window, cx);
+        // Once the window's root exists.
+        let look = settings.clone();
+        window.defer(cx, move |window, cx| Self::set_backdrop(&look, window, cx));
         let password =
             cx.new(|cx| InputState::new(window, cx).masked(true).placeholder(t!("app.password.placeholder")));
         let search = VIEWS.map(|(view, ..)| cx.new(|cx| InputState::new(window, cx).placeholder(search_hint(view))));
@@ -961,6 +964,7 @@ impl MailWindow {
             dates::set_first_day(self.settings.first_day);
             self.set_span(self.span, cx);
         }
+        Self::set_backdrop(&self.settings, window, cx);
         if let Err(problem) = sm_engine::save_settings(&self.profile, &self.settings) {
             window.push_notification(Notification::error(problem), cx);
         }
@@ -1371,9 +1375,11 @@ impl Render for MailWindow {
         if window.is_window_active() {
             menus::show(self, cx);
         }
+        let background = cx.theme().background;
         v_flex()
             .size_full()
-            .bg(cx.theme().background)
+            // See-through, only the rail shows the desktop: the rest paints its own.
+            .when(Self::rail_tint(&self.settings).is_none(), |this| this.bg(background))
             .text_color(cx.theme().foreground)
             .track_focus(&self.focus)
             .on_action(cx.listener(|this, _: &FocusSearch, window, cx| {
@@ -1429,52 +1435,62 @@ impl Render for MailWindow {
                         cx.stop_propagation();
                     }
                 })
-                .child(div().px_1().border_t_1().border_color(cx.theme().border).child(self.menu_bar.clone()))
+                .child(
+                    div()
+                        .px_1()
+                        .bg(background)
+                        .border_t_1()
+                        .border_color(cx.theme().border)
+                        .child(self.menu_bar.clone()),
+                )
             })
             .child(
                 // A line under the title bar, wall to wall; the accounts over their modules.
                 v_flex().flex_1().min_h_0().border_t_1().border_color(cx.theme().border).child(
                     h_flex().flex_1().min_h_0().child(self.module_rail(cx)).child(
-                        match self.on_rail(self.selected.0) {
-                            false => {
-                                let text = t!("app.no_tabs");
-                                placeholder(IconName::CircleUser, text, cx.theme().muted_foreground).into_any_element()
-                            }
-                            true => v_flex()
-                                .flex_1()
-                                .min_w_0()
-                                .h_full()
-                                .child(self.command_bar(window, cx))
-                                .children(self.banner.clone().map(|text| {
-                                    div()
-                                        .px_3()
-                                        .py_1p5()
-                                        .text_xs()
-                                        .bg(cx.theme().muted)
-                                        .text_color(cx.theme().muted_foreground)
-                                        .child(text)
-                                }))
-                                .child({
-                                    let (count, x, length) = self.entering;
-                                    // Without the 6 px slide a deeper fade reads as a blink.
-                                    let dim = if x == 0. { 0.85 } else { 0.4 };
-                                    let panes = div().relative().size_full().child(self.panes(window, cx));
-                                    let panes = match count == 0 || cx.reduce_motion() {
-                                        true => panes.into_any_element(),
-                                        false => panes
-                                            .with_animation(
-                                                ("entering", count),
-                                                glide::animation(length),
-                                                move |panes, t| {
-                                                    panes.opacity(dim + (1. - dim) * t).left(px(x * (1. - t)))
-                                                },
-                                            )
-                                            .into_any_element(),
-                                    };
-                                    div().flex_1().min_h_0().overflow_hidden().child(panes)
-                                })
-                                .into_any_element(),
-                        },
+                        div().flex().flex_1().min_w_0().h_full().bg(background).child(
+                            match self.on_rail(self.selected.0) {
+                                false => {
+                                    let text = t!("app.no_tabs");
+                                    placeholder(IconName::CircleUser, text, cx.theme().muted_foreground)
+                                        .into_any_element()
+                                }
+                                true => v_flex()
+                                    .flex_1()
+                                    .min_w_0()
+                                    .h_full()
+                                    .child(self.command_bar(window, cx))
+                                    .children(self.banner.clone().map(|text| {
+                                        div()
+                                            .px_3()
+                                            .py_1p5()
+                                            .text_xs()
+                                            .bg(cx.theme().muted)
+                                            .text_color(cx.theme().muted_foreground)
+                                            .child(text)
+                                    }))
+                                    .child({
+                                        let (count, x, length) = self.entering;
+                                        // Without the 6 px slide a deeper fade reads as a blink.
+                                        let dim = if x == 0. { 0.85 } else { 0.4 };
+                                        let panes = div().relative().size_full().child(self.panes(window, cx));
+                                        let panes = match count == 0 || cx.reduce_motion() {
+                                            true => panes.into_any_element(),
+                                            false => panes
+                                                .with_animation(
+                                                    ("entering", count),
+                                                    glide::animation(length),
+                                                    move |panes, t| {
+                                                        panes.opacity(dim + (1. - dim) * t).left(px(x * (1. - t)))
+                                                    },
+                                                )
+                                                .into_any_element(),
+                                        };
+                                        div().flex_1().min_h_0().overflow_hidden().child(panes)
+                                    })
+                                    .into_any_element(),
+                            },
+                        ),
                     ),
                 ),
             )

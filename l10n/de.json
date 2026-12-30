@@ -2813,6 +2813,33 @@
   "settings.autostart.failed": {
     "message": "Der Start mit dem System konnte nicht eingerichtet werden: {reason}"
   },
+  "settings.backdrop.blur": {
+    "message": "Desktop dahinter weichzeichnen"
+  },
+  "settings.backdrop.clear": {
+    "message": "0 %, nur der Desktop"
+  },
+  "settings.backdrop.cover": {
+    "message": "Wie stark es den Desktop dahinter verdeckt:"
+  },
+  "settings.backdrop.narrow": {
+    "message": "Schmal"
+  },
+  "settings.backdrop.no_blur": {
+    "message": "Dieser Desktop zeichnet nicht weich: Transparenzeffekte sind aus, oder es ist eine Remotedesktop-Sitzung."
+  },
+  "settings.backdrop.opacity": {
+    "message": "{opacity} %"
+  },
+  "settings.backdrop.solid": {
+    "message": "100 %, deckend"
+  },
+  "settings.backdrop.transparency": {
+    "message": "Transparenz"
+  },
+  "settings.backdrop.wide": {
+    "message": "Breit"
+  },
   "settings.badge": {
     "message": "App-Symbol"
   },

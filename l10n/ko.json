@@ -2813,6 +2813,33 @@
   "settings.autostart.failed": {
     "message": "시스템 시작 시 실행을 설정하지 못했습니다: {reason}"
   },
+  "settings.backdrop.blur": {
+    "message": "뒤의 데스크톱 흐리게 하기"
+  },
+  "settings.backdrop.clear": {
+    "message": "0%, 데스크톱만 보임"
+  },
+  "settings.backdrop.cover": {
+    "message": "뒤의 데스크톱을 가리는 정도:"
+  },
+  "settings.backdrop.narrow": {
+    "message": "좁게"
+  },
+  "settings.backdrop.no_blur": {
+    "message": "이 데스크톱은 흐리게 하지 않습니다: 투명 효과가 꺼져 있거나 원격 데스크톱 세션입니다."
+  },
+  "settings.backdrop.opacity": {
+    "message": "{opacity}%"
+  },
+  "settings.backdrop.solid": {
+    "message": "100%, 불투명"
+  },
+  "settings.backdrop.transparency": {
+    "message": "투명도"
+  },
+  "settings.backdrop.wide": {
+    "message": "넓게"
+  },
   "settings.badge": {
     "message": "앱 아이콘"
   },

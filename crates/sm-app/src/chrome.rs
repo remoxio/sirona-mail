@@ -310,6 +310,30 @@ impl MailWindow {
         Some(deferred(list).with_priority(2))
     }
 
+    // How much the rail covers the desktop at its width; none when solid or nothing can show through.
+    pub(crate) fn rail_tint(settings: &Settings) -> Option<f32> {
+        desktop_look::theme::backdrop_tint(Self::rail_backdrop(settings).opacity)
+    }
+
+    fn rail_backdrop(settings: &Settings) -> sm_engine::Backdrop {
+        match settings.rail_wide {
+            true => settings.rail_backdrop,
+            false => settings.narrow_rail_backdrop,
+        }
+    }
+
+    // A see-through window loses subpixel text, so only while the rail lets the desktop show.
+    pub(crate) fn set_backdrop(settings: &Settings, window: &mut Window, cx: &mut App) {
+        let see_through = Self::rail_tint(settings).is_some();
+        let blur = Self::rail_backdrop(settings).blur && desktop_look::theme::blurs();
+        window.set_background_appearance(match (see_through, blur) {
+            (false, _) => WindowBackgroundAppearance::Opaque,
+            (true, false) => WindowBackgroundAppearance::Transparent,
+            (true, true) => WindowBackgroundAppearance::Blurred,
+        });
+        window.set_see_through(see_through, cx);
+    }
+
     // The open account's modules, Outlook's app bar: icons with short names, or a wide column with the names beside.
     pub(crate) fn module_rail(&self, cx: &mut Context<Self>) -> impl IntoElement {
         let theme = cx.theme();
@@ -341,7 +365,7 @@ impl MailWindow {
             .py_2()
             .gap_0p5()
             .items_center()
-            .bg(shade)
+            .bg(shade.opacity(Self::rail_tint(&self.settings).unwrap_or(1.)))
             .border_r_1()
             .border_color(border)
             .relative()

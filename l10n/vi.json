@@ -2813,6 +2813,33 @@
   "settings.autostart.failed": {
     "message": "Không đặt được khởi động cùng hệ thống: {reason}"
   },
+  "settings.backdrop.blur": {
+    "message": "Làm mờ màn hình nền phía sau"
+  },
+  "settings.backdrop.clear": {
+    "message": "0%, chỉ màn hình nền"
+  },
+  "settings.backdrop.cover": {
+    "message": "Mức che phủ màn hình nền phía sau:"
+  },
+  "settings.backdrop.narrow": {
+    "message": "Hẹp"
+  },
+  "settings.backdrop.no_blur": {
+    "message": "Màn hình nền này không làm mờ: hiệu ứng trong suốt đang tắt, hoặc đây là phiên Máy tính Từ xa."
+  },
+  "settings.backdrop.opacity": {
+    "message": "{opacity}%"
+  },
+  "settings.backdrop.solid": {
+    "message": "100%, đặc"
+  },
+  "settings.backdrop.transparency": {
+    "message": "Độ trong suốt"
+  },
+  "settings.backdrop.wide": {
+    "message": "Rộng"
+  },
   "settings.badge": {
     "message": "Biểu tượng ứng dụng"
   },

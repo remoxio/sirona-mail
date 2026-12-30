@@ -2813,6 +2813,33 @@
   "settings.autostart.failed": {
     "message": "Käynnistystä järjestelmän mukana ei voitu asettaa: {reason}"
   },
+  "settings.backdrop.blur": {
+    "message": "Sumenna taustalla oleva työpöytä"
+  },
+  "settings.backdrop.clear": {
+    "message": "0 %, vain työpöytä"
+  },
+  "settings.backdrop.cover": {
+    "message": "Kuinka paljon se peittää taustalla olevaa työpöytää:"
+  },
+  "settings.backdrop.narrow": {
+    "message": "Kapea"
+  },
+  "settings.backdrop.no_blur": {
+    "message": "Tämä työpöytä ei sumenna: läpinäkyvyystehosteet ovat pois päältä tai kyseessä on etätyöpöytäistunto."
+  },
+  "settings.backdrop.opacity": {
+    "message": "{opacity} %"
+  },
+  "settings.backdrop.solid": {
+    "message": "100 %, peittävä"
+  },
+  "settings.backdrop.transparency": {
+    "message": "Läpinäkyvyys"
+  },
+  "settings.backdrop.wide": {
+    "message": "Leveä"
+  },
   "settings.badge": {
     "message": "Sovelluskuvake"
   },

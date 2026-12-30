@@ -2813,6 +2813,33 @@
   "settings.autostart.failed": {
     "message": "ตั้งค่าให้เริ่มพร้อมกับระบบไม่ได้: {reason}"
   },
+  "settings.backdrop.blur": {
+    "message": "เบลอเดสก์ท็อปที่อยู่ด้านหลัง"
+  },
+  "settings.backdrop.clear": {
+    "message": "0% เห็นแต่เดสก์ท็อป"
+  },
+  "settings.backdrop.cover": {
+    "message": "ความทึบที่บังเดสก์ท็อปด้านหลัง:"
+  },
+  "settings.backdrop.narrow": {
+    "message": "แบบแคบ"
+  },
+  "settings.backdrop.no_blur": {
+    "message": "เดสก์ท็อปนี้ไม่เบลอ: เอฟเฟกต์ความโปร่งใสปิดอยู่ หรือเป็นเซสชันเดสก์ท็อประยะไกล"
+  },
+  "settings.backdrop.opacity": {
+    "message": "{opacity}%"
+  },
+  "settings.backdrop.solid": {
+    "message": "100% ทึบ"
+  },
+  "settings.backdrop.transparency": {
+    "message": "ความโปร่งใส"
+  },
+  "settings.backdrop.wide": {
+    "message": "แบบกว้าง"
+  },
   "settings.badge": {
     "message": "ไอคอนแอป"
   },

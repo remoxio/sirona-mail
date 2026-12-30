@@ -3741,6 +3741,42 @@
     "description": "Error; {reason} is the system's",
     "message": "Starting with the system could not be set: {reason}"
   },
+  "settings.backdrop.blur": {
+    "description": "Settings › Appearance › Transparency: a check box.",
+    "message": "Blur the desktop behind it"
+  },
+  "settings.backdrop.clear": {
+    "description": "Settings › Appearance › Transparency: beside the slider at 0%, only the desktop shows.",
+    "message": "0%, only the desktop"
+  },
+  "settings.backdrop.cover": {
+    "description": "Settings › Appearance › Transparency: the label over the opacity slider.",
+    "message": "How much it covers the desktop behind it:"
+  },
+  "settings.backdrop.narrow": {
+    "description": "Settings › Appearance › Transparency: beside the slider for the rail of icons only.",
+    "message": "Narrow"
+  },
+  "settings.backdrop.no_blur": {
+    "description": "Settings › Appearance › Transparency: under the disabled blur check box, why it is disabled.",
+    "message": "This desktop does not blur: Transparency effects are off, or it is a Remote Desktop session."
+  },
+  "settings.backdrop.opacity": {
+    "description": "Settings › Appearance › Transparency: beside the slider; opacity = the percentage, e.g. 85.",
+    "message": "{opacity}%"
+  },
+  "settings.backdrop.solid": {
+    "description": "Settings › Appearance › Transparency: beside the slider at 100%, nothing of the desktop shows.",
+    "message": "100%, solid"
+  },
+  "settings.backdrop.transparency": {
+    "description": "Settings › Appearance: the box's title over how much the rail lets the desktop show through, and its blur.",
+    "message": "Transparency"
+  },
+  "settings.backdrop.wide": {
+    "description": "Settings › Appearance › Transparency: beside the slider for the rail with names beside its icons.",
+    "message": "Wide"
+  },
   "settings.badge": {
     "description": "Settings group title",
     "message": "App icon"

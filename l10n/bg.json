@@ -2813,6 +2813,33 @@
   "settings.autostart.failed": {
     "message": "Стартирането със системата не можа да бъде настроено: {reason}"
   },
+  "settings.backdrop.blur": {
+    "message": "Размазване на работния плот отзад"
+  },
+  "settings.backdrop.clear": {
+    "message": "0%, само работният плот"
+  },
+  "settings.backdrop.cover": {
+    "message": "Колко покрива работния плот отзад:"
+  },
+  "settings.backdrop.narrow": {
+    "message": "Тясна"
+  },
+  "settings.backdrop.no_blur": {
+    "message": "Този работен плот не размива: ефектите на прозрачност са изключени или това е сесия на отдалечен работен плот."
+  },
+  "settings.backdrop.opacity": {
+    "message": "{opacity}%"
+  },
+  "settings.backdrop.solid": {
+    "message": "100%, плътно"
+  },
+  "settings.backdrop.transparency": {
+    "message": "Прозрачност"
+  },
+  "settings.backdrop.wide": {
+    "message": "Широка"
+  },
   "settings.badge": {
     "message": "Икона на приложението"
   },

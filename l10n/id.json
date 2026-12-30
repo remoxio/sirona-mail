@@ -2813,6 +2813,33 @@
   "settings.autostart.failed": {
     "message": "Mulai bersama sistem tidak dapat diatur: {reason}"
   },
+  "settings.backdrop.blur": {
+    "message": "Buramkan desktop di belakangnya"
+  },
+  "settings.backdrop.clear": {
+    "message": "0%, hanya desktop"
+  },
+  "settings.backdrop.cover": {
+    "message": "Seberapa banyak menutupi desktop di belakangnya:"
+  },
+  "settings.backdrop.narrow": {
+    "message": "Sempit"
+  },
+  "settings.backdrop.no_blur": {
+    "message": "Desktop ini tidak memburamkan: efek transparansi nonaktif, atau ini sesi Desktop Jarak Jauh."
+  },
+  "settings.backdrop.opacity": {
+    "message": "{opacity}%"
+  },
+  "settings.backdrop.solid": {
+    "message": "100%, padat"
+  },
+  "settings.backdrop.transparency": {
+    "message": "Transparansi"
+  },
+  "settings.backdrop.wide": {
+    "message": "Lebar"
+  },
   "settings.badge": {
     "message": "Ikon aplikasi"
   },

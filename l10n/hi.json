@@ -2813,6 +2813,33 @@
   "settings.autostart.failed": {
     "message": "सिस्टम के साथ शुरू होना सेट नहीं हो सका: {reason}"
   },
+  "settings.backdrop.blur": {
+    "message": "पीछे के डेस्कटॉप को धुंधला करें"
+  },
+  "settings.backdrop.clear": {
+    "message": "0%, सिर्फ़ डेस्कटॉप"
+  },
+  "settings.backdrop.cover": {
+    "message": "यह पीछे के डेस्कटॉप को कितना ढके:"
+  },
+  "settings.backdrop.narrow": {
+    "message": "संकरी"
+  },
+  "settings.backdrop.no_blur": {
+    "message": "यह डेस्कटॉप धुंधला नहीं करता: पारदर्शिता प्रभाव बंद हैं, या यह रिमोट डेस्कटॉप सत्र है।"
+  },
+  "settings.backdrop.opacity": {
+    "message": "{opacity}%"
+  },
+  "settings.backdrop.solid": {
+    "message": "100%, पूरी तरह ठोस"
+  },
+  "settings.backdrop.transparency": {
+    "message": "पारदर्शिता"
+  },
+  "settings.backdrop.wide": {
+    "message": "चौड़ी"
+  },
   "settings.badge": {
     "message": "ऐप आइकन"
   },

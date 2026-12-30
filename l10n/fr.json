@@ -2813,6 +2813,33 @@
   "settings.autostart.failed": {
     "message": "Impossible de configurer le démarrage avec le système : {reason}"
   },
+  "settings.backdrop.blur": {
+    "message": "Flouter le bureau derrière"
+  },
+  "settings.backdrop.clear": {
+    "message": "0 %, uniquement le bureau"
+  },
+  "settings.backdrop.cover": {
+    "message": "Opacité par-dessus le bureau :"
+  },
+  "settings.backdrop.narrow": {
+    "message": "Étroite"
+  },
+  "settings.backdrop.no_blur": {
+    "message": "Ce bureau ne floute pas : les effets de transparence sont désactivés, ou c'est une session Bureau à distance."
+  },
+  "settings.backdrop.opacity": {
+    "message": "{opacity} %"
+  },
+  "settings.backdrop.solid": {
+    "message": "100 %, opaque"
+  },
+  "settings.backdrop.transparency": {
+    "message": "Transparence"
+  },
+  "settings.backdrop.wide": {
+    "message": "Large"
+  },
   "settings.badge": {
     "message": "Icône de l’application"
   },

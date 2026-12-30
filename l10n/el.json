@@ -2813,6 +2813,33 @@
   "settings.autostart.failed": {
     "message": "Δεν ήταν δυνατή η ρύθμιση εκκίνησης με το σύστημα: {reason}"
   },
+  "settings.backdrop.blur": {
+    "message": "Θόλωση της επιφάνειας εργασίας από πίσω"
+  },
+  "settings.backdrop.clear": {
+    "message": "0%, μόνο η επιφάνεια εργασίας"
+  },
+  "settings.backdrop.cover": {
+    "message": "Πόσο καλύπτει την επιφάνεια εργασίας από πίσω:"
+  },
+  "settings.backdrop.narrow": {
+    "message": "Στενή"
+  },
+  "settings.backdrop.no_blur": {
+    "message": "Αυτή η επιφάνεια εργασίας δεν θολώνει: τα εφέ διαφάνειας είναι ανενεργά ή πρόκειται για περίοδο λειτουργίας απομακρυσμένης επιφάνειας εργασίας."
+  },
+  "settings.backdrop.opacity": {
+    "message": "{opacity}%"
+  },
+  "settings.backdrop.solid": {
+    "message": "100%, αδιαφανές"
+  },
+  "settings.backdrop.transparency": {
+    "message": "Διαφάνεια"
+  },
+  "settings.backdrop.wide": {
+    "message": "Φαρδιά"
+  },
   "settings.badge": {
     "message": "Εικονίδιο εφαρμογής"
   },

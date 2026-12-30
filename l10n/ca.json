@@ -2813,6 +2813,33 @@
   "settings.autostart.failed": {
     "message": "No s’ha pogut configurar l’inici amb el sistema: {reason}"
   },
+  "settings.backdrop.blur": {
+    "message": "Difumina l’escriptori del darrere"
+  },
+  "settings.backdrop.clear": {
+    "message": "0%, només l’escriptori"
+  },
+  "settings.backdrop.cover": {
+    "message": "Quant tapa l’escriptori del darrere:"
+  },
+  "settings.backdrop.narrow": {
+    "message": "Estreta"
+  },
+  "settings.backdrop.no_blur": {
+    "message": "Aquest escriptori no difumina: els efectes de transparència estan desactivats o és una sessió d'Escriptori remot."
+  },
+  "settings.backdrop.opacity": {
+    "message": "{opacity}%"
+  },
+  "settings.backdrop.solid": {
+    "message": "100%, opac"
+  },
+  "settings.backdrop.transparency": {
+    "message": "Transparència"
+  },
+  "settings.backdrop.wide": {
+    "message": "Ampla"
+  },
   "settings.badge": {
     "message": "Icona de l’aplicació"
   },

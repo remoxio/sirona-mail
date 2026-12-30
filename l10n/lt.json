@@ -2813,6 +2813,33 @@
   "settings.autostart.failed": {
     "message": "Nepavyko nustatyti paleidimo kartu su sistema: {reason}"
   },
+  "settings.backdrop.blur": {
+    "message": "Sulieti fone esantį darbalaukį"
+  },
+  "settings.backdrop.clear": {
+    "message": "0 %, tik darbalaukis"
+  },
+  "settings.backdrop.cover": {
+    "message": "Kiek uždengiamas fone esantis darbalaukis:"
+  },
+  "settings.backdrop.narrow": {
+    "message": "Siaura"
+  },
+  "settings.backdrop.no_blur": {
+    "message": "Šis darbalaukis nesulieja: skaidrumo efektai išjungti arba tai nuotolinio darbalaukio seansas."
+  },
+  "settings.backdrop.opacity": {
+    "message": "{opacity} %"
+  },
+  "settings.backdrop.solid": {
+    "message": "100 %, nepermatoma"
+  },
+  "settings.backdrop.transparency": {
+    "message": "Skaidrumas"
+  },
+  "settings.backdrop.wide": {
+    "message": "Plati"
+  },
   "settings.badge": {
     "message": "Programos piktograma"
   },

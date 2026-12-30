@@ -2813,6 +2813,33 @@
   "settings.autostart.failed": {
     "message": "无法设置随系统启动：{reason}"
   },
+  "settings.backdrop.blur": {
+    "message": "模糊其后方的桌面"
+  },
+  "settings.backdrop.clear": {
+    "message": "0%，仅显示桌面"
+  },
+  "settings.backdrop.cover": {
+    "message": "对后方桌面的遮盖程度："
+  },
+  "settings.backdrop.narrow": {
+    "message": "窄"
+  },
+  "settings.backdrop.no_blur": {
+    "message": "此桌面不模糊:透明效果已关闭,或这是远程桌面会话。"
+  },
+  "settings.backdrop.opacity": {
+    "message": "{opacity}%"
+  },
+  "settings.backdrop.solid": {
+    "message": "100%，完全不透明"
+  },
+  "settings.backdrop.transparency": {
+    "message": "透明度"
+  },
+  "settings.backdrop.wide": {
+    "message": "宽"
+  },
   "settings.badge": {
     "message": "应用图标"
   },

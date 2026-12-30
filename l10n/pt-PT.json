@@ -2813,6 +2813,33 @@
   "settings.autostart.failed": {
     "message": "Não foi possível definir o início com o sistema: {reason}"
   },
+  "settings.backdrop.blur": {
+    "message": "Desfocar o ambiente de trabalho por trás"
+  },
+  "settings.backdrop.clear": {
+    "message": "0%, só o ambiente de trabalho"
+  },
+  "settings.backdrop.cover": {
+    "message": "Quanto cobre o ambiente de trabalho por trás:"
+  },
+  "settings.backdrop.narrow": {
+    "message": "Estreita"
+  },
+  "settings.backdrop.no_blur": {
+    "message": "Este ambiente de trabalho não desfoca: os efeitos de transparência estão desativados ou é uma sessão de Ambiente de Trabalho Remoto."
+  },
+  "settings.backdrop.opacity": {
+    "message": "{opacity}%"
+  },
+  "settings.backdrop.solid": {
+    "message": "100%, opaco"
+  },
+  "settings.backdrop.transparency": {
+    "message": "Transparência"
+  },
+  "settings.backdrop.wide": {
+    "message": "Larga"
+  },
   "settings.badge": {
     "message": "Ícone da aplicação"
   },

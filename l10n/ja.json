@@ -2813,6 +2813,33 @@
   "settings.autostart.failed": {
     "message": "システム起動時の開始を設定できませんでした: {reason}"
   },
+  "settings.backdrop.blur": {
+    "message": "背後のデスクトップをぼかす"
+  },
+  "settings.backdrop.clear": {
+    "message": "0%（デスクトップのみ）"
+  },
+  "settings.backdrop.cover": {
+    "message": "背後のデスクトップを覆う度合い："
+  },
+  "settings.backdrop.narrow": {
+    "message": "幅狭"
+  },
+  "settings.backdrop.no_blur": {
+    "message": "このデスクトップはぼかしません: 透明効果がオフか、リモート デスクトップ セッションです。"
+  },
+  "settings.backdrop.opacity": {
+    "message": "{opacity}%"
+  },
+  "settings.backdrop.solid": {
+    "message": "100%（不透明）"
+  },
+  "settings.backdrop.transparency": {
+    "message": "透明度"
+  },
+  "settings.backdrop.wide": {
+    "message": "幅広"
+  },
   "settings.badge": {
     "message": "アプリ アイコン"
   },

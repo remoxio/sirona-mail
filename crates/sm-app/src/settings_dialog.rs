@@ -9,6 +9,7 @@ use gpui_kit::component::input::{Input, InputEvent, InputState, NumberInput};
 use gpui_kit::component::notification::Notification;
 use gpui_kit::component::radio::RadioGroup;
 use gpui_kit::component::select::{SearchableVec, Select, SelectEvent, SelectState};
+use gpui_kit::component::slider::{Slider, SliderEvent, SliderState};
 use gpui_kit::component::{
     ActiveTheme, Disableable, Icon, IndexPath, MacControls, Sizable, StyledExt, WindowExt, h_flex, v_flex,
 };
@@ -19,7 +20,7 @@ use gpui_look::dialogs::{Role, edge_scrolled, line_over, lined, ordered};
 use sm_core::ai::{SERVICES, service_of};
 use sm_core::l10n::tr;
 use sm_core::t;
-use sm_engine::{Appearance, Density, Settings, Vault};
+use sm_engine::{Appearance, Backdrop, Density, Settings, Vault};
 
 use crate::MailWindow;
 use crate::profile_view::{self, Ask};
@@ -124,7 +125,17 @@ pub struct SettingsDialog {
     ai_problem: Option<String>,
     // What went to the model server, and the request opened.
     sent: Vec<sm_core::ai::Sent>,
+    // How much the wide and the narrow rail cover the desktop.
+    backdrops: [Entity<SliderState>; 2],
     _watch: Vec<Subscription>,
+}
+
+// The wide or the narrow rail's backdrop.
+fn backdrop(settings: &mut Settings, wide: bool) -> &mut Backdrop {
+    match wide {
+        true => &mut settings.rail_backdrop,
+        false => &mut settings.narrow_rail_backdrop,
+    }
 }
 
 // A list of senders, with a button to forget them all.
@@ -312,6 +323,16 @@ impl SettingsDialog {
             },
         ));
         cx.defer_in(window, |this, window, cx| this.ask_models(window, cx));
+        let backdrops = [true, false].map(|wide| {
+            let opacity = f32::from(if wide { settings.rail_backdrop } else { settings.narrow_rail_backdrop }.opacity);
+            let slider = cx.new(|_| SliderState::new().min(0.).max(100.).step(5.).default_value(opacity));
+            _watch.push(cx.subscribe(&slider, move |this: &mut Self, _, event: &SliderEvent, cx| {
+                let SliderEvent::Change(value) = event else { return };
+                backdrop(&mut this.draft, wide).opacity = value.end().round().clamp(0., 100.) as u8;
+                cx.notify();
+            }));
+            slider
+        });
         let draft = settings.clone();
         Self {
             mail,
@@ -336,6 +357,7 @@ impl SettingsDialog {
             ai_models: Vec::new(),
             ai_problem: None,
             sent,
+            backdrops,
             _watch,
         }
     }
@@ -466,11 +488,60 @@ impl SettingsDialog {
             group(t!("settings.commands"), commands),
             group(t!("settings.language"), language),
             group(t!("settings.spelling"), self.spelling(cx)),
+        ]
+        .into_iter()
+        .chain(
+            desktop_look::theme::see_through().then(|| group(t!("settings.backdrop.transparency"), self.backdrops(cx))),
+        )
+        .chain([
             group(t!("settings.text_size"), sizes),
             group(t!("settings.density"), densities),
             group(t!("settings.badge"), badge),
             group(t!("settings.updates"), updates),
-        ]
+        ])
+        .collect()
+    }
+
+    // The rail over the desktop, wide and narrow: how much it covers it, and whether that is blurred.
+    fn backdrops(&self, cx: &Context<Self>) -> Div {
+        let blurs = desktop_look::theme::blurs();
+        let row = |wide: bool, slider: &Entity<SliderState>| {
+            let look = if wide { self.draft.rail_backdrop } else { self.draft.narrow_rail_backdrop };
+            let shown = match look.opacity {
+                100 => t!("settings.backdrop.solid"),
+                0 => t!("settings.backdrop.clear"),
+                opacity => t!("settings.backdrop.opacity", opacity = opacity),
+            };
+            let name = if wide { t!("settings.backdrop.wide") } else { t!("settings.backdrop.narrow") };
+            let blur = Checkbox::new(if wide { "wide-blur" } else { "narrow-blur" })
+                .label(t!("settings.backdrop.blur"))
+                .checked(look.blur && blurs)
+                .disabled(!blurs)
+                .on_click(cx.listener(move |this, checked: &bool, _, cx| {
+                    backdrop(&mut this.draft, wide).blur = *checked;
+                    cx.notify();
+                }));
+            v_flex()
+                .gap_1()
+                .child(
+                    h_flex()
+                        .gap_3()
+                        .child(div().w(px(90.)).child(name))
+                        .child(div().flex_1().child(Slider::new(slider)))
+                        .child(div().w(px(120.)).child(shown)),
+                )
+                .child(div().pl(px(102.)).child(blur))
+        };
+        v_flex()
+            .gap_2()
+            .child(t!("settings.backdrop.cover"))
+            .child(row(true, &self.backdrops[0]))
+            .child(row(false, &self.backdrops[1]))
+            .when(!blurs, |this| {
+                this.child(
+                    div().text_sm().text_color(cx.theme().muted_foreground).child(t!("settings.backdrop.no_blur")),
+                )
+            })
     }
 
     // The app's language's dictionary: in use, or one to download.

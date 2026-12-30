@@ -2813,6 +2813,33 @@
   "settings.autostart.failed": {
     "message": "Kunne ikke angi start med systemet: {reason}"
   },
+  "settings.backdrop.blur": {
+    "message": "Gjør skrivebordet bak uskarpt"
+  },
+  "settings.backdrop.clear": {
+    "message": "0 %, bare skrivebordet"
+  },
+  "settings.backdrop.cover": {
+    "message": "Hvor mye det dekker skrivebordet bak:"
+  },
+  "settings.backdrop.narrow": {
+    "message": "Smal"
+  },
+  "settings.backdrop.no_blur": {
+    "message": "Dette skrivebordet gjør ikke uskarpt: gjennomsiktighetseffekter er slått av, eller det er en Eksternt skrivebord-økt."
+  },
+  "settings.backdrop.opacity": {
+    "message": "{opacity} %"
+  },
+  "settings.backdrop.solid": {
+    "message": "100 %, heldekkende"
+  },
+  "settings.backdrop.transparency": {
+    "message": "Gjennomsiktighet"
+  },
+  "settings.backdrop.wide": {
+    "message": "Bred"
+  },
   "settings.badge": {
     "message": "Appikon"
   },

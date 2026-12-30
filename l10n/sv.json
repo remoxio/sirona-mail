@@ -2813,6 +2813,33 @@
   "settings.autostart.failed": {
     "message": "Det gick inte att ställa in start med systemet: {reason}"
   },
+  "settings.backdrop.blur": {
+    "message": "Gör skrivbordet bakom suddigt"
+  },
+  "settings.backdrop.clear": {
+    "message": "0 %, bara skrivbordet"
+  },
+  "settings.backdrop.cover": {
+    "message": "Hur mycket den täcker skrivbordet bakom:"
+  },
+  "settings.backdrop.narrow": {
+    "message": "Smal"
+  },
+  "settings.backdrop.no_blur": {
+    "message": "Det här skrivbordet gör inte suddigt: genomskinlighetseffekter är avstängda, eller så är det en fjärrskrivbordssession."
+  },
+  "settings.backdrop.opacity": {
+    "message": "{opacity} %"
+  },
+  "settings.backdrop.solid": {
+    "message": "100 %, heltäckande"
+  },
+  "settings.backdrop.transparency": {
+    "message": "Genomskinlighet"
+  },
+  "settings.backdrop.wide": {
+    "message": "Bred"
+  },
   "settings.badge": {
     "message": "Appikon"
   },

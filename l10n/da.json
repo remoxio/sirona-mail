@@ -2813,6 +2813,33 @@
   "settings.autostart.failed": {
     "message": "Start sammen med systemet kunne ikke angives: {reason}"
   },
+  "settings.backdrop.blur": {
+    "message": "Slør skrivebordet bagved"
+  },
+  "settings.backdrop.clear": {
+    "message": "0 %, kun skrivebordet"
+  },
+  "settings.backdrop.cover": {
+    "message": "Hvor meget det dækker skrivebordet bagved:"
+  },
+  "settings.backdrop.narrow": {
+    "message": "Smal"
+  },
+  "settings.backdrop.no_blur": {
+    "message": "Dette skrivebord slører ikke: gennemsigtighedseffekter er slået fra, eller det er en Fjernskrivebord-session."
+  },
+  "settings.backdrop.opacity": {
+    "message": "{opacity} %"
+  },
+  "settings.backdrop.solid": {
+    "message": "100 %, helt dækkende"
+  },
+  "settings.backdrop.transparency": {
+    "message": "Gennemsigtighed"
+  },
+  "settings.backdrop.wide": {
+    "message": "Bred"
+  },
   "settings.badge": {
     "message": "Appikon"
   },
