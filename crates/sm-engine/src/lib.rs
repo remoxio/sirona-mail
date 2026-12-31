@@ -31,7 +31,7 @@ use sm_core::{
     Rule, SharedMailbox, Task,
 };
 use sm_dav::DavBackend;
-pub use sm_dav::{DavSettings, Invitation, contacts_text, invitation, reply_text};
+pub use sm_dav::{DavSettings, Invitation, contacts_text, file_events, invitation, reply_text};
 use sm_ews::EwsBackend;
 pub use sm_ews::EwsSettings;
 pub use sm_gmail::GmailSettings;
@@ -1182,10 +1182,19 @@ impl<B: CalendarBackend + 'static> Worker for Calendars<B> {
                 if events.is_empty() {
                     return Ok(Event::CalendarFile(Err(format!("{} holds no events", file.display()))));
                 }
+                if let [event] = events.as_slice() {
+                    let kept = self.0.events(&calendar, event.start, event.end.max(event.start + 1)).await?;
+                    if kept.iter().any(|known| (&known.title, known.start) == (&event.title, event.start)) {
+                        return Ok(Event::CalendarFile(Ok("The event is already in the calendar.".into())));
+                    }
+                }
                 for event in &events {
                     let event = CalendarEvent {
                         id: String::new(),
                         version: String::new(),
+                        // Servers would mail an invitation to everyone named in the file.
+                        organizer: None,
+                        attendees: Vec::new(),
                         calendar: calendar.clone(),
                         ..event.clone()
                     };

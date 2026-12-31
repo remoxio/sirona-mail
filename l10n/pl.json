@@ -647,6 +647,12 @@
   "attachments.save_all": {
     "message": "Zapisz wszystkie…"
   },
+  "attachments.add_events": {
+    "message": "Dodaj do kalendarza"
+  },
+  "attachments.show_text": {
+    "message": "Pokaż jako tekst"
+  },
   "attachments.save_dialog_failed": {
     "message": "Nie udało się otworzyć okna zapisywania: {reason}"
   },

@@ -647,6 +647,12 @@
   "attachments.save_all": {
     "message": "Įrašyti visus…"
   },
+  "attachments.add_events": {
+    "message": "Įtraukti į kalendorių"
+  },
+  "attachments.show_text": {
+    "message": "Rodyti kaip tekstą"
+  },
   "attachments.save_dialog_failed": {
     "message": "Nepavyko atidaryti įrašymo dialogo lango: {reason}"
   },

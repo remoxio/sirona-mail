@@ -647,6 +647,12 @@
   "attachments.save_all": {
     "message": "Запази всички…"
   },
+  "attachments.add_events": {
+    "message": "Добавяне към календара"
+  },
+  "attachments.show_text": {
+    "message": "Показване като текст"
+  },
   "attachments.save_dialog_failed": {
     "message": "Диалоговият прозорец за запазване не можа да се отвори: {reason}"
   },

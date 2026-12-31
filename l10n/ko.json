@@ -647,6 +647,12 @@
   "attachments.save_all": {
     "message": "모두 저장…"
   },
+  "attachments.add_events": {
+    "message": "일정에 추가"
+  },
+  "attachments.show_text": {
+    "message": "텍스트로 보기"
+  },
   "attachments.save_dialog_failed": {
     "message": "저장 대화 상자를 열지 못했습니다: {reason}"
   },

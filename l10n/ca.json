@@ -647,6 +647,12 @@
   "attachments.save_all": {
     "message": "Desa-ho tot…"
   },
+  "attachments.add_events": {
+    "message": "Afegeix al calendari"
+  },
+  "attachments.show_text": {
+    "message": "Mostra com a text"
+  },
   "attachments.save_dialog_failed": {
     "message": "No s’ha pogut obrir el quadre de desament: {reason}"
   },

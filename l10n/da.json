@@ -647,6 +647,12 @@
   "attachments.save_all": {
     "message": "Gem alle…"
   },
+  "attachments.add_events": {
+    "message": "Føj til kalender"
+  },
+  "attachments.show_text": {
+    "message": "Vis som tekst"
+  },
   "attachments.save_dialog_failed": {
     "message": "Dialogboksen Gem kunne ikke åbnes: {reason}"
   },

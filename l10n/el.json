@@ -647,6 +647,12 @@
   "attachments.save_all": {
     "message": "Αποθήκευση όλων…"
   },
+  "attachments.add_events": {
+    "message": "Προσθήκη στο ημερολόγιο"
+  },
+  "attachments.show_text": {
+    "message": "Εμφάνιση ως κείμενο"
+  },
   "attachments.save_dialog_failed": {
     "message": "Δεν ήταν δυνατό το άνοιγμα του παραθύρου αποθήκευσης: {reason}"
   },

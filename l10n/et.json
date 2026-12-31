@@ -647,6 +647,12 @@
   "attachments.save_all": {
     "message": "Salvesta kõik…"
   },
+  "attachments.add_events": {
+    "message": "Lisa kalendrisse"
+  },
+  "attachments.show_text": {
+    "message": "Kuva tekstina"
+  },
   "attachments.save_dialog_failed": {
     "message": "Salvestusdialoogi ei õnnestunud avada: {reason}"
   },

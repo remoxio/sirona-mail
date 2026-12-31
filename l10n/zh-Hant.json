@@ -647,6 +647,12 @@
   "attachments.save_all": {
     "message": "全部儲存…"
   },
+  "attachments.add_events": {
+    "message": "新增至行事曆"
+  },
+  "attachments.show_text": {
+    "message": "以文字顯示"
+  },
   "attachments.save_dialog_failed": {
     "message": "無法開啟儲存對話方塊：{reason}"
   },

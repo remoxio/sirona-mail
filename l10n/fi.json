@@ -647,6 +647,12 @@
   "attachments.save_all": {
     "message": "Tallenna kaikki…"
   },
+  "attachments.add_events": {
+    "message": "Lisää kalenteriin"
+  },
+  "attachments.show_text": {
+    "message": "Näytä tekstinä"
+  },
   "attachments.save_dialog_failed": {
     "message": "Tallennusikkunaa ei voitu avata: {reason}"
   },

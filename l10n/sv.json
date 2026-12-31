@@ -647,6 +647,12 @@
   "attachments.save_all": {
     "message": "Spara alla…"
   },
+  "attachments.add_events": {
+    "message": "Lägg till i kalendern"
+  },
+  "attachments.show_text": {
+    "message": "Visa som text"
+  },
   "attachments.save_dialog_failed": {
     "message": "Det gick inte att öppna dialogrutan Spara: {reason}"
   },

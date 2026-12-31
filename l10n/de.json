@@ -647,6 +647,12 @@
   "attachments.save_all": {
     "message": "Alle speichern…"
   },
+  "attachments.add_events": {
+    "message": "Zum Kalender hinzufügen"
+  },
+  "attachments.show_text": {
+    "message": "Als Text anzeigen"
+  },
   "attachments.save_dialog_failed": {
     "message": "Der Speicherdialog konnte nicht geöffnet werden: {reason}"
   },

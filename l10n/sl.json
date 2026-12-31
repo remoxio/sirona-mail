@@ -647,6 +647,12 @@
   "attachments.save_all": {
     "message": "Shrani vse …"
   },
+  "attachments.add_events": {
+    "message": "Dodaj v koledar"
+  },
+  "attachments.show_text": {
+    "message": "Pokaži kot besedilo"
+  },
   "attachments.save_dialog_failed": {
     "message": "Pogovornega okna za shranjevanje ni bilo mogoče odpreti: {reason}"
   },

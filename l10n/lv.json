@@ -647,6 +647,12 @@
   "attachments.save_all": {
     "message": "Saglabāt visus…"
   },
+  "attachments.add_events": {
+    "message": "Pievienot kalendāram"
+  },
+  "attachments.show_text": {
+    "message": "Rādīt kā tekstu"
+  },
   "attachments.save_dialog_failed": {
     "message": "Neizdevās atvērt saglabāšanas dialoglodziņu: {reason}"
   },

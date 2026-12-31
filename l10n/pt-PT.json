@@ -647,6 +647,12 @@
   "attachments.save_all": {
     "message": "Guardar tudo…"
   },
+  "attachments.add_events": {
+    "message": "Adicionar ao calendário"
+  },
+  "attachments.show_text": {
+    "message": "Mostrar como texto"
+  },
   "attachments.save_dialog_failed": {
     "message": "Não foi possível abrir a caixa de diálogo para guardar: {reason}"
   },

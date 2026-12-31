@@ -647,6 +647,12 @@
   "attachments.save_all": {
     "message": "Lưu tất cả…"
   },
+  "attachments.add_events": {
+    "message": "Thêm vào lịch"
+  },
+  "attachments.show_text": {
+    "message": "Hiển thị dạng văn bản"
+  },
   "attachments.save_dialog_failed": {
     "message": "Không mở được hộp thoại lưu: {reason}"
   },

@@ -647,6 +647,12 @@
   "attachments.save_all": {
     "message": "Tümünü kaydet…"
   },
+  "attachments.add_events": {
+    "message": "Takvime ekle"
+  },
+  "attachments.show_text": {
+    "message": "Metin olarak göster"
+  },
   "attachments.save_dialog_failed": {
     "message": "Kaydetme iletişim kutusu açılamadı: {reason}"
   },

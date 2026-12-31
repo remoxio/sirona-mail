@@ -35,9 +35,15 @@ pub fn preview(name: &str, mime: &str) -> Option<Preview> {
         "" if ["image/png", "image/jpeg", "image/gif", "image/webp", "image/bmp"].contains(&mime.as_str()) => {
             Some(Preview::Picture)
         }
-        "" if mime == "text/plain" => Some(Preview::Text),
+        "" if ["text/plain", "text/calendar", "application/ics"].contains(&mime.as_str()) => Some(Preview::Text),
         _ => None,
     }
+}
+
+// Whether a text is a calendar file, whatever its name.
+pub fn calendar(bytes: &[u8]) -> bool {
+    let bytes = bytes.strip_prefix(b"\xEF\xBB\xBF").unwrap_or(bytes).trim_ascii_start();
+    bytes.get(..15).is_some_and(|start| start.eq_ignore_ascii_case(b"BEGIN:VCALENDAR"))
 }
 
 // The text as shown: invalid UTF-8 replaced, cut at TEXT_LIMIT on a character boundary.
@@ -57,6 +63,8 @@ mod tests {
     fn shows_pictures_plain_text_and_pdf() {
         assert_eq!(preview("Scan.JPG", "application/octet-stream"), Some(Preview::Picture));
         assert_eq!(preview("notes.txt", ""), Some(Preview::Text));
+        assert_eq!(preview("invite", "text/calendar"), Some(Preview::Text));
+        assert!(calendar(b"\xEF\xBB\xBF\r\nBEGIN:VCALENDAR\r\n") && !calendar(b"Hello"));
         assert_eq!(preview("image", "image/png"), Some(Preview::Picture));
         assert_eq!(preview("Invoice.PDF", ""), Some(Preview::Pdf));
         assert_eq!(preview("invoice", "application/pdf"), Some(Preview::Pdf));

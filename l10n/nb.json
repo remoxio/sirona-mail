@@ -647,6 +647,12 @@
   "attachments.save_all": {
     "message": "Lagre alle …"
   },
+  "attachments.add_events": {
+    "message": "Legg til i kalenderen"
+  },
+  "attachments.show_text": {
+    "message": "Vis som tekst"
+  },
   "attachments.save_dialog_failed": {
     "message": "Kunne ikke åpne lagringsdialogen: {reason}"
   },

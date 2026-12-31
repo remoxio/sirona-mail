@@ -647,6 +647,12 @@
   "attachments.save_all": {
     "message": "Alles opslaan…"
   },
+  "attachments.add_events": {
+    "message": "Toevoegen aan agenda"
+  },
+  "attachments.show_text": {
+    "message": "Als tekst weergeven"
+  },
   "attachments.save_dialog_failed": {
     "message": "Het opslagvenster kon niet worden geopend: {reason}"
   },

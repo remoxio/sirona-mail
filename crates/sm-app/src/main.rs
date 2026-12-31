@@ -13,6 +13,7 @@ macro_rules! secondary {
 }
 
 mod about_dialog;
+mod add_events_dialog;
 mod ai;
 mod ai_log;
 mod categories_page;

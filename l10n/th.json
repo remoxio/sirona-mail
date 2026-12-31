@@ -647,6 +647,12 @@
   "attachments.save_all": {
     "message": "บันทึกทั้งหมด…"
   },
+  "attachments.add_events": {
+    "message": "เพิ่มลงในปฏิทิน"
+  },
+  "attachments.show_text": {
+    "message": "แสดงเป็นข้อความ"
+  },
   "attachments.save_dialog_failed": {
     "message": "เปิดกล่องโต้ตอบบันทึกไม่ได้: {reason}"
   },

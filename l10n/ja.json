@@ -647,6 +647,12 @@
   "attachments.save_all": {
     "message": "すべて保存…"
   },
+  "attachments.add_events": {
+    "message": "予定表に追加"
+  },
+  "attachments.show_text": {
+    "message": "テキストとして表示"
+  },
   "attachments.save_dialog_failed": {
     "message": "保存ダイアログを開けませんでした: {reason}"
   },

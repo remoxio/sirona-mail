@@ -647,6 +647,12 @@
   "attachments.save_all": {
     "message": "Salvare toate…"
   },
+  "attachments.add_events": {
+    "message": "Adăugare în calendar"
+  },
+  "attachments.show_text": {
+    "message": "Afișare ca text"
+  },
   "attachments.save_dialog_failed": {
     "message": "Caseta de salvare nu a putut fi deschisă: {reason}"
   },

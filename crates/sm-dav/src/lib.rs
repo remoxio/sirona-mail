@@ -455,9 +455,12 @@ fn rule(event: &CalendarEvent) -> Option<ICalendarRecurrenceRule> {
     Some(ICalendarRecurrenceRule { freq, byday, interval, until, ..Default::default() })
 }
 
-// A subscribed feed's events: many UIDs in one file, each event its own id.
-// An `.ics` file's events, each series once, from its first time.
+// An `.ics` file's events, each series once, from its first time; none in a cancellation or a guest's reply.
 pub fn file_events(text: &str) -> Vec<CalendarEvent> {
+    let text = text.trim_start_matches('\u{feff}').trim_start();
+    if text.lines().any(|line| ["METHOD:CANCEL", "METHOD:REPLY"].contains(&line.trim())) {
+        return Vec::new();
+    }
     let Ok(ical) = ICalendar::parse(text) else { return Vec::new() };
     by_uid(&ical).iter().filter_map(|one| expand(one, "", "", "", i64::MIN, i64::MAX, 1).into_iter().next()).collect()
 }
@@ -481,6 +484,7 @@ pub fn file_text(events: &[CalendarEvent]) -> Result<String> {
     Ok(text)
 }
 
+// A subscribed feed's events: many UIDs in one file, each event its own id.
 pub fn feed_events(calendar: &str, text: &str, start: i64, end: i64) -> Vec<CalendarEvent> {
     occurrences(calendar, calendar, "", text, start, end)
 }
@@ -2345,6 +2349,9 @@ END:VCALENDAR
         assert_eq!(text.matches("BEGIN:VEVENT").count(), 2, "{text}");
         let back = file_events(&text);
         let fields = |event: &CalendarEvent| (event.title.clone(), event.start, event.end, event.all_day, event.repeat);
+        assert_eq!(file_events(&format!("\u{feff}{text}")).len(), 2);
+        let cancelled = text.replace("VERSION:2.0\r\n", "VERSION:2.0\r\nMETHOD:CANCEL\r\n");
+        assert!(file_events(&cancelled).is_empty());
         assert_eq!(back.iter().map(fields).collect::<Vec<_>>(), events.iter().map(fields).collect::<Vec<_>>());
     }
 

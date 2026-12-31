@@ -647,6 +647,12 @@
   "attachments.save_all": {
     "message": "सभी सेव करें…"
   },
+  "attachments.add_events": {
+    "message": "कैलेंडर में जोड़ें"
+  },
+  "attachments.show_text": {
+    "message": "टेक्स्ट के रूप में दिखाएँ"
+  },
   "attachments.save_dialog_failed": {
     "message": "सेव डायलॉग नहीं खुल सका: {reason}"
   },

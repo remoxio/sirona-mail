@@ -647,6 +647,12 @@
   "attachments.save_all": {
     "message": "全部保存…"
   },
+  "attachments.add_events": {
+    "message": "添加到日历"
+  },
+  "attachments.show_text": {
+    "message": "以文本显示"
+  },
   "attachments.save_dialog_failed": {
     "message": "无法打开保存对话框：{reason}"
   },

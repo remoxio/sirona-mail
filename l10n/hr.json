@@ -647,6 +647,12 @@
   "attachments.save_all": {
     "message": "Spremi sve…"
   },
+  "attachments.add_events": {
+    "message": "Dodaj u kalendar"
+  },
+  "attachments.show_text": {
+    "message": "Prikaži kao tekst"
+  },
   "attachments.save_dialog_failed": {
     "message": "Dijaloški okvir za spremanje nije se mogao otvoriti: {reason}"
   },

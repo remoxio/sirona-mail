@@ -647,6 +647,12 @@
   "attachments.save_all": {
     "message": "Tout enregistrer…"
   },
+  "attachments.add_events": {
+    "message": "Ajouter au calendrier"
+  },
+  "attachments.show_text": {
+    "message": "Afficher en texte"
+  },
   "attachments.save_dialog_failed": {
     "message": "Impossible d’ouvrir la boîte d’enregistrement : {reason}"
   },

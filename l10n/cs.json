@@ -647,6 +647,12 @@
   "attachments.save_all": {
     "message": "Uložit vše…"
   },
+  "attachments.add_events": {
+    "message": "Přidat do kalendáře"
+  },
+  "attachments.show_text": {
+    "message": "Zobrazit jako text"
+  },
   "attachments.save_dialog_failed": {
     "message": "Dialogové okno pro uložení se nepodařilo otevřít: {reason}"
   },

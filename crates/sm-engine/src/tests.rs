@@ -143,6 +143,7 @@ impl CalendarBackend for Locked {
 
     async fn save_event(&mut self, _: Option<&CalendarEvent>, event: &CalendarEvent, _: bool) -> sm_core::Result<()> {
         match event.version.as_str() {
+            _ if !event.attendees.is_empty() || event.organizer.is_some() => Err(sm_core::other("guests")),
             "old" => Err(sm_core::changed_elsewhere()),
             _ => Ok(()),
         }
@@ -526,6 +527,13 @@ fn exports_a_calendar_to_a_file_and_imports_it_back() {
     engine.send(account, Command::ExportEvents("home".into(), file.clone()));
     assert_eq!(events.blocking_recv(), Some((account, Event::CalendarFile(Ok("1 event was saved.".into())))));
     assert!(std::fs::read_to_string(&file).unwrap().contains("SUMMARY:home"));
+    engine.send(account, Command::ImportEvents("home".into(), file.clone()));
+    let known = Event::CalendarFile(Ok("The event is already in the calendar.".into()));
+    assert_eq!(events.blocking_recv(), Some((account, known)));
+    // The test server takes no guests, as real ones would invite them.
+    let guest = "ORGANIZER:mailto:ada@example.com\r\nATTENDEE:mailto:bob@example.com\r\nEND:VEVENT";
+    let text = std::fs::read_to_string(&file).unwrap().replace("SUMMARY:home", "SUMMARY:Trip");
+    std::fs::write(&file, text.replace("END:VEVENT", guest)).unwrap();
     engine.send(account, Command::ImportEvents("home".into(), file));
     assert_eq!(events.blocking_recv(), Some((account, Event::CalendarFile(Ok("1 event was added.".into())))));
 }

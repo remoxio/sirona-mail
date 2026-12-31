@@ -656,6 +656,12 @@
   "attachments.save_all": {
     "message": "Összes mentése…"
   },
+  "attachments.add_events": {
+    "message": "Hozzáadás a naptárhoz"
+  },
+  "attachments.show_text": {
+    "message": "Megjelenítés szövegként"
+  },
   "attachments.save_dialog_failed": {
     "message": "A mentési ablak nem nyitható meg: {reason}"
   },

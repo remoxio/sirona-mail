@@ -869,6 +869,14 @@
     "description": "Button: save every attachment",
     "message": "Save all…"
   },
+  "attachments.add_events": {
+    "description": "Title and main button of the dialog for an opened .ics attachment",
+    "message": "Add to calendar"
+  },
+  "attachments.show_text": {
+    "description": "Button in the .ics attachment's dialog: show the file as plain text instead",
+    "message": "Show as text"
+  },
   "attachments.save_dialog_failed": {
     "description": "Error notification",
     "message": "The save dialog could not be opened: {reason}"

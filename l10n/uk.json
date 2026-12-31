@@ -647,6 +647,12 @@
   "attachments.save_all": {
     "message": "Зберегти все…"
   },
+  "attachments.add_events": {
+    "message": "Додати до календаря"
+  },
+  "attachments.show_text": {
+    "message": "Показати як текст"
+  },
   "attachments.save_dialog_failed": {
     "message": "Не вдалося відкрити діалогове вікно збереження: {reason}"
   },

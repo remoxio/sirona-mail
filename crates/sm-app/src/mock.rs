@@ -319,10 +319,18 @@ const PEOPLE: [(&str, &str, &str, &str); 6] = [
     ("Sam Okafor", "", "sam.okafor@example.com", "+44 7700 900123"),
 ];
 
-const TRIP: [(&str, &str, &[u8]); 3] = [
+const TRIP: [(&str, &str, &[u8]); 4] = [
     ("Itinerary.txt", "text/plain", b"Vienna\nFlight NW 2041, Friday 07:35\nHotel Sacher, 3 nights\n"),
     ("Boarding pass.pdf", "application/pdf", BOARDING_PASS),
     ("Hotel.png", "image/png", include_bytes!("../../../assets/icons/hicolor/192x192/apps/sirona-mail.png")),
+    (
+        "Spa visit.ics",
+        "text/calendar",
+        b"BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:sample\r\nMETHOD:REQUEST\r\nBEGIN:VEVENT\r\nUID:sample-spa\r\n\
+DTSTAMP:20261201T000000Z\r\nDTSTART:20270105T170000Z\r\nDTEND:20270105T180000Z\r\nSUMMARY:Spa visit\r\n\
+LOCATION:Hotel Sacher\r\nORGANIZER;CN=Hotel:mailto:spa@example.com\r\nATTENDEE;CN=You:mailto:spa@example.com\r\n\
+END:VEVENT\r\nEND:VCALENDAR\r\n",
+    ),
 ];
 
 const BOARDING_PASS: &[u8] = b"%PDF-1.4

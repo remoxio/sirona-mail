@@ -647,6 +647,12 @@
   "attachments.save_all": {
     "message": "Simpan semua…"
   },
+  "attachments.add_events": {
+    "message": "Tambahkan ke kalender"
+  },
+  "attachments.show_text": {
+    "message": "Tampilkan sebagai teks"
+  },
   "attachments.save_dialog_failed": {
     "message": "Dialog simpan tidak dapat dibuka: {reason}"
   },

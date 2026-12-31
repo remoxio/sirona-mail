@@ -495,6 +495,26 @@ impl MailWindow {
             .into_any_element()
     }
 
+    fn show_attachment(
+        &mut self,
+        (account, folder, id, _): AttachmentKey,
+        file: PathBuf,
+        (kind, name, show): (sm_core::preview::Preview, String, Show),
+        text: Option<String>,
+        window: &mut Window,
+        cx: &mut Context<Self>,
+    ) {
+        let view = cx.new(|cx| AttachmentView::new(file, kind, text, cx));
+        match show {
+            Show::Tab => self.open_attachment_tab(folder, id, name, view, cx),
+            Show::Pane => {
+                self.attachment_pane = Some(((account, folder, id), name, view));
+                cx.notify();
+            }
+            _ => crate::preview_dialog::open(name, view, window, cx),
+        }
+    }
+
     pub fn attachment_ready(&mut self, key: AttachmentKey, file: PathBuf, window: &mut Window, cx: &mut Context<Self>) {
         self.fetched.insert(key.clone(), file.clone());
         match self.wanted.remove(&key) {
@@ -503,22 +523,30 @@ impl MailWindow {
             Some(Want::Preview(kind, name, show)) => {
                 let read = file.clone();
                 let text = cx.background_spawn(async move {
-                    (kind == sm_core::preview::Preview::Text)
-                        .then(|| std::fs::read(&read).map(|bytes| sm_core::preview::text(&bytes)).unwrap_or_default())
+                    if kind != sm_core::preview::Preview::Text {
+                        return (None, Vec::new());
+                    }
+                    let bytes = std::fs::read(&read).unwrap_or_default();
+                    let events = match sm_core::preview::calendar(&bytes) {
+                        true => sm_engine::file_events(&String::from_utf8_lossy(&bytes)),
+                        false => Vec::new(),
+                    };
+                    (Some(sm_core::preview::text(&bytes)), events)
                 });
                 cx.spawn_in(window, async move |this, cx| {
-                    let text = text.await;
+                    let (text, events) = text.await;
                     let _ = this.update_in(cx, |this, window, cx| {
-                        let view = cx.new(|cx| AttachmentView::new(file, kind, text, cx));
-                        let (account, folder, id, _) = key;
-                        match show {
-                            Show::Tab => this.open_attachment_tab(folder, id, name, view, cx),
-                            Show::Pane => {
-                                this.attachment_pane = Some(((account, folder, id), name, view));
-                                cx.notify();
-                            }
-                            _ => crate::preview_dialog::open(name, view, window, cx),
+                        let account = key.0;
+                        if events.is_empty() {
+                            return this.show_attachment(key, file, (kind, name, show), text, window, cx);
                         }
+                        let (mail, shown) = (cx.weak_entity(), file.clone());
+                        let show_text = move |window: &mut Window, cx: &mut App| {
+                            let (key, file, text) = (key.clone(), shown.clone(), text.clone());
+                            let what = (kind, name.clone(), show);
+                            let _ = mail.update(cx, |this, cx| this.show_attachment(key, file, what, text, window, cx));
+                        };
+                        this.offer_events(account, events, file, show_text, window, cx);
                     });
                 })
                 .detach();

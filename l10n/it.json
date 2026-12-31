@@ -647,6 +647,12 @@
   "attachments.save_all": {
     "message": "Salva tutto…"
   },
+  "attachments.add_events": {
+    "message": "Aggiungi al calendario"
+  },
+  "attachments.show_text": {
+    "message": "Mostra come testo"
+  },
   "attachments.save_dialog_failed": {
     "message": "Impossibile aprire la finestra di salvataggio: {reason}"
   },
