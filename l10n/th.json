@@ -3736,5 +3736,35 @@
   },
   "ribbon.name_order.last": {
     "message": "นามสกุลขึ้นก่อน"
+  },
+  "settings.page.account": {
+    "message": "บัญชีอีเมล"
+  },
+  "settings.page.shared": {
+    "message": "แชร์กับฉัน"
+  },
+  "settings.page.storage": {
+    "message": "พื้นที่เก็บข้อมูล"
+  },
+  "account.page.addresses": {
+    "message": "ที่อยู่ที่คุณใช้ส่งได้"
+  },
+  "shared.none_open": {
+    "message": "ไม่มีกล่องจดหมายที่แชร์เปิดอยู่กับบัญชีนี้"
+  },
+  "storage.used_of": {
+    "message": "ใช้ไป {used} จาก {limit} ({percent}%)"
+  },
+  "storage.used": {
+    "message": "ใช้ไป {used}"
+  },
+  "storage.no_limit": {
+    "message": "เซิร์ฟเวอร์ไม่ได้บอกว่ากล่องจดหมายใหญ่ได้แค่ไหน"
+  },
+  "storage.other": {
+    "message": "อื่นๆ"
+  },
+  "storage.size": {
+    "message": "ขนาด"
   }
 }

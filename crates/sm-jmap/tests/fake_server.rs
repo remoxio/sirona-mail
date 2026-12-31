@@ -42,6 +42,11 @@ fn answer(call: &Value) -> Value {
         "Email/get" if call[1]["properties"] == json!(["blobId"]) => {
             json!({ "list": [{ "id": "e1", "blobId": "b1" }] })
         }
+        "Quota/get" => json!({ "list": [
+            { "resourceType": "count", "used": 1, "hardLimit": 9, "scope": "account" },
+            { "resourceType": "octets", "used": 700, "hardLimit": 1000, "scope": "account" },
+        ] }),
+        "Email/get" if call[1]["properties"] == json!(["size"]) => json!({ "list": [{ "id": "e1", "size": 640 }] }),
         "Email/get" => json!({ "list": [{
             "id": "e1", "threadId": "t1", "mailboxIds": { "i": true }, "subject": "Plan", "receivedAt": "2026-12-22T10:00:00Z",
             "from": [{ "name": "Ada", "email": "Ada@example.com" }], "keywords": { "$flagged": true },
@@ -129,6 +134,10 @@ async fn reads_marks_and_sends() {
     backend.search_folders(&["s".to_string(), "i".into()], "plan", 200, &mut take).await.unwrap();
     assert_eq!(found, [("s".to_string(), Vec::new()), ("i".into(), vec![rows[0].clone()])]);
     assert_eq!(backend.body("i", "e1").await.unwrap().text.trim(), "The plan.");
+
+    let storage = backend.storage(&["i".to_string()]).await.unwrap();
+    assert_eq!((storage.used, storage.limit), (Some(700), Some(1000)));
+    assert_eq!(storage.folders, [("i".to_string(), 640)]);
 
     backend.set_read("i", "e1", true).await.unwrap();
     let message = Outgoing {

@@ -224,7 +224,14 @@ impl MailWindow {
         });
     }
 
-    fn ask_empty_folder(&mut self, account: usize, id: &str, name: &str, parent: &mut Window, cx: &mut Context<Self>) {
+    pub fn ask_empty_folder(
+        &mut self,
+        account: usize,
+        id: &str,
+        name: &str,
+        parent: &mut Window,
+        cx: &mut Context<Self>,
+    ) {
         let (mail, id, address) = (cx.weak_entity(), id.to_string(), self.address(account));
         let title = sm_core::t!("folder.empty.title", folder = name);
         let text = sm_core::t!("folder.empty.text");
@@ -270,6 +277,9 @@ impl MailWindow {
         }
         self.engine.send(account, Command::Refresh);
         if let FolderChange::Empty { id } = change {
+            if self.storages.contains_key(&account) {
+                self.ask_storage(account);
+            }
             self.engine.send(account, Command::Messages(id));
         }
     }

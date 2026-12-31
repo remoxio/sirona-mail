@@ -3736,5 +3736,35 @@
   },
   "ribbon.name_order.last": {
     "message": "Спочатку прізвище"
+  },
+  "settings.page.account": {
+    "message": "Обліковий запис пошти"
+  },
+  "settings.page.shared": {
+    "message": "Спільні зі мною"
+  },
+  "settings.page.storage": {
+    "message": "Сховище"
+  },
+  "account.page.addresses": {
+    "message": "Адреси, з яких ти можеш надсилати"
+  },
+  "shared.none_open": {
+    "message": "З цим обліковим записом не відкрито жодної спільної скриньки."
+  },
+  "storage.used_of": {
+    "message": "Використано {used} із {limit} ({percent}%)"
+  },
+  "storage.used": {
+    "message": "Використано {used}"
+  },
+  "storage.no_limit": {
+    "message": "Сервер не повідомляє, наскільки може зрости скринька."
+  },
+  "storage.other": {
+    "message": "Інше"
+  },
+  "storage.size": {
+    "message": "Розмір"
   }
 }

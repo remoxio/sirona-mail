@@ -3736,5 +3736,35 @@
   },
   "ribbon.name_order.last": {
     "message": "Prima il cognome"
+  },
+  "settings.page.account": {
+    "message": "Account e-mail"
+  },
+  "settings.page.shared": {
+    "message": "Condivisi con me"
+  },
+  "settings.page.storage": {
+    "message": "Spazio"
+  },
+  "account.page.addresses": {
+    "message": "Indirizzi da cui puoi inviare"
+  },
+  "shared.none_open": {
+    "message": "Nessuna casella condivisa è aperta con questo account."
+  },
+  "storage.used_of": {
+    "message": "{used} usati su {limit} ({percent}%)"
+  },
+  "storage.used": {
+    "message": "{used} usati"
+  },
+  "storage.no_limit": {
+    "message": "Il server non dice quanto può crescere la casella."
+  },
+  "storage.other": {
+    "message": "Altro"
+  },
+  "storage.size": {
+    "message": "Dimensione"
   }
 }

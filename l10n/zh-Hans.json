@@ -3736,5 +3736,35 @@
   },
   "ribbon.name_order.last": {
     "message": "姓在前"
+  },
+  "settings.page.account": {
+    "message": "电子邮件帐户"
+  },
+  "settings.page.shared": {
+    "message": "与我共享"
+  },
+  "settings.page.storage": {
+    "message": "存储空间"
+  },
+  "account.page.addresses": {
+    "message": "可用于发送的地址"
+  },
+  "shared.none_open": {
+    "message": "此帐户没有打开任何共享邮箱。"
+  },
+  "storage.used_of": {
+    "message": "已使用 {used}，共 {limit} ({percent}%)"
+  },
+  "storage.used": {
+    "message": "已使用 {used}"
+  },
+  "storage.no_limit": {
+    "message": "服务器未说明邮箱的大小上限。"
+  },
+  "storage.other": {
+    "message": "其他"
+  },
+  "storage.size": {
+    "message": "大小"
   }
 }

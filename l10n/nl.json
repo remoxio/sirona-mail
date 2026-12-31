@@ -3736,5 +3736,35 @@
   },
   "ribbon.name_order.last": {
     "message": "Achternaam eerst"
+  },
+  "settings.page.account": {
+    "message": "E-mailaccount"
+  },
+  "settings.page.shared": {
+    "message": "Met mij gedeeld"
+  },
+  "settings.page.storage": {
+    "message": "Opslag"
+  },
+  "account.page.addresses": {
+    "message": "Adressen waarvan je kunt verzenden"
+  },
+  "shared.none_open": {
+    "message": "Er is geen gedeelde mailbox geopend met dit account."
+  },
+  "storage.used_of": {
+    "message": "{used} gebruikt van {limit} ({percent}%)"
+  },
+  "storage.used": {
+    "message": "{used} gebruikt"
+  },
+  "storage.no_limit": {
+    "message": "De server meldt niet hoe groot de mailbox mag worden."
+  },
+  "storage.other": {
+    "message": "Overig"
+  },
+  "storage.size": {
+    "message": "Grootte"
   }
 }

@@ -9,7 +9,7 @@ use serde_json::{Map, Value, json};
 use sm_core::wide_search::{Finds, Found};
 use sm_core::{
     AutoReply, Error, Folder, FolderChange, FolderRole, MailBackend, MessageBody, MessageSummary, NewAttachment,
-    Outgoing, Respond, Result, SharedMailbox, mime, other, search,
+    Outgoing, Respond, Result, SharedMailbox, Storage, mime, other, search,
 };
 
 const USING: [&str; 3] = ["urn:ietf:params:jmap:core", "urn:ietf:params:jmap:mail", "urn:ietf:params:jmap:submission"];
@@ -354,6 +354,34 @@ impl JmapBackend {
         Ok(answers.get(1).and_then(|answer| answer["list"].as_array()).cloned().unwrap_or_default())
     }
 
+    async fn size_of(&mut self, folder: &str) -> Result<u64> {
+        const PAGE: usize = 500;
+        let (mut sum, mut position) = (0, 0);
+        loop {
+            let query = json!({
+                "filter": { "inMailbox": folder },
+                "sort": [{ "property": "receivedAt", "isAscending": false }],
+                "position": position,
+                "calculateTotal": true,
+                "limit": PAGE,
+            });
+            let get = json!({
+                "#ids": { "resultOf": "0", "name": "Email/query", "path": "/ids" },
+                "properties": ["size"],
+            });
+            let answers = self.call(vec![("Email/query", query), ("Email/get", get)]).await?;
+            let list = answers.get(1).and_then(|answer| answer["list"].as_array());
+            sum += list.into_iter().flatten().filter_map(|email| email["size"].as_u64()).sum::<u64>();
+            // The server may answer fewer than asked for.
+            let ids = answers.first().and_then(|answer| answer["ids"].as_array()).map_or(0, Vec::len);
+            let total = answers.first().and_then(|answer| answer["total"].as_u64());
+            position += ids;
+            if ids == 0 || total.map_or(ids < PAGE, |total| position as u64 >= total) {
+                return Ok(sum);
+            }
+        }
+    }
+
     async fn keywords(&mut self, ids: &[String], keyword: &str, on: bool) -> Result<()> {
         let patch: Map<String, Value> =
             ids.iter().map(|id| (id.clone(), json!({ format!("keywords/{keyword}"): on.then_some(true) }))).collect();
@@ -419,6 +447,29 @@ impl MailBackend for JmapBackend {
 
     async fn shared_mailboxes(&mut self) -> Result<Vec<SharedMailbox>> {
         Ok(others(&self.session_json().await?))
+    }
+
+    async fn storage(&mut self, folders: &[String]) -> Result<Storage> {
+        let mut storage = Storage::default();
+        // Quotas (RFC 9425) are an extra not every server has.
+        let using = [USING[0], "urn:ietf:params:jmap:quota"];
+        match self.call_using(&using, vec![("Quota/get", json!({ "ids": null }))]).await {
+            Ok(answers) => {
+                let kept = answers.first().and_then(|answer| answer["list"].as_array()).into_iter().flatten();
+                let octets = kept.filter(|quota| quota["resourceType"] == "octets");
+                // The person's own before the domain's.
+                if let Some(quota) = octets.min_by_key(|quota| quota["scope"] != "account") {
+                    storage.used = quota["used"].as_u64();
+                    storage.limit = quota["hardLimit"].as_u64();
+                }
+            }
+            Err(Error::Other(_)) => {}
+            Err(error) => return Err(error),
+        }
+        for folder in folders {
+            storage.folders.push((folder.clone(), self.size_of(folder).await?));
+        }
+        Ok(storage)
     }
 
     async fn auto_reply(&mut self) -> Result<AutoReply> {

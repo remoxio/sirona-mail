@@ -129,6 +129,8 @@ pub enum Command {
     Identities,
     AutoReply,
     SetAutoReply(AutoReply),
+    // The room these folders take.
+    Storage(Vec<String>),
     // Others' mailboxes the server says this sign-in opens.
     SharedMailboxes,
     Rules,
@@ -182,6 +184,7 @@ pub enum Event {
     // Send-as addresses; empty if only its own.
     Identities(Vec<Identity>),
     AutoReply(Result<AutoReply, String>),
+    Storage(Result<sm_core::Storage, String>),
     SharedMailboxes(Result<Vec<SharedMailbox>, String>),
     // Ok(None): the server keeps no rules, so the app runs them.
     // The folder, and how many went in.
@@ -252,9 +255,11 @@ impl Handle {
     fn queue(&self, command: &Command) -> Option<&UnboundedSender<Input>> {
         match command {
             // Downloads run here, not ahead of message opens.
-            Command::Refresh | Command::Attachment(..) | Command::ChangeFolder(_) | Command::Import(..) => {
-                Some(&self.folders)
-            }
+            Command::Refresh
+            | Command::Attachment(..)
+            | Command::ChangeFolder(_)
+            | Command::Import(..)
+            | Command::Storage(_) => Some(&self.folders),
             Command::Search(..) => Some(&self.searches),
             Command::Messages(_)
             | Command::Body(..)
@@ -984,6 +989,7 @@ impl<B: MailBackend + 'static> Worker for Mail<B> {
             Command::Refresh => Event::Folders(self.0.folders().await?),
             Command::Rules => Event::Rules(Ok(self.0.rules().await?)),
             Command::AutoReply => Event::AutoReply(Ok(self.0.auto_reply().await?)),
+            Command::Storage(folders) => Event::Storage(Ok(self.0.storage(&folders).await?)),
             Command::SharedMailboxes => Event::SharedMailboxes(Ok(self.0.shared_mailboxes().await?)),
             Command::Identities => Event::Identities(self.0.identities().await?),
             Command::SetAutoReply(reply) => Event::AutoReply(Ok(self.0.set_auto_reply(&reply).await?)),
@@ -1358,6 +1364,7 @@ fn answer(command: &Command, reason: String) -> Option<Event> {
             Some(Event::Labelled(folder.clone(), ids.clone(), Err(reason)))
         }
         Command::AutoReply | Command::SetAutoReply(_) => Some(Event::AutoReply(Err(reason))),
+        Command::Storage(_) => Some(Event::Storage(Err(reason))),
         Command::SharedMailboxes => Some(Event::SharedMailboxes(Err(reason))),
         Command::Rules => Some(Event::Rules(Err(reason))),
         Command::Import(folder, _) => Some(Event::Imported(folder.clone(), Err(reason))),
@@ -1447,6 +1454,7 @@ fn stored(store: &Store, address: &str, command: &Command) -> sm_store::Result<O
         | Command::Identities
         | Command::AutoReply
         | Command::SetAutoReply(_)
+        | Command::Storage(_)
         | Command::SharedMailboxes
         | Command::Rules
         | Command::Import(..)

@@ -235,6 +235,17 @@ pub fn logo(account: &AccountConfig) -> AnyElement {
     }
 }
 
+// "Microsoft", "Fastmail"; for others the server.
+pub fn service_name(account: &AccountConfig) -> SharedString {
+    let host = account.imap.as_ref().map(|imap| imap.host.clone());
+    let host = host.or_else(|| account.pop3.as_ref().map(|pop3| pop3.host.clone()));
+    let url = account.ews.as_ref().map(|ews| &ews.url).or(account.jmap.as_ref().map(|jmap| &jmap.url));
+    match (Kind::of(account), host.or(url.cloned())) {
+        (Kind::Other, Some(server)) => server.into(),
+        (kind, _) => kind.shown().0,
+    }
+}
+
 #[derive(Clone, Copy)]
 enum Field {
     Address,

@@ -3736,5 +3736,35 @@
   },
   "ribbon.name_order.last": {
     "message": "姓を先に表示"
+  },
+  "settings.page.account": {
+    "message": "メールアカウント"
+  },
+  "settings.page.shared": {
+    "message": "自分と共有"
+  },
+  "settings.page.storage": {
+    "message": "ストレージ"
+  },
+  "account.page.addresses": {
+    "message": "送信に使えるアドレス"
+  },
+  "shared.none_open": {
+    "message": "このアカウントで開いている共有メールボックスはありません。"
+  },
+  "storage.used_of": {
+    "message": "{limit} 中 {used} を使用 ({percent}%)"
+  },
+  "storage.used": {
+    "message": "{used} を使用"
+  },
+  "storage.no_limit": {
+    "message": "サーバーはメールボックスの上限を知らせていません。"
+  },
+  "storage.other": {
+    "message": "その他"
+  },
+  "storage.size": {
+    "message": "サイズ"
   }
 }

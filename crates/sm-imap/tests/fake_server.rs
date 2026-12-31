@@ -81,6 +81,11 @@ fn respond(tag: &str, command: &str) -> String {
         // Two came, one went.
         "NOOP" => format!("* 4 EXISTS\r\n* 1 EXPUNGE\r\n{ok}"),
         "CAPABILITY" => format!("* CAPABILITY IMAP4rev1 IDLE\r\n{ok}"),
+        "CAPABILITY full" => format!("* CAPABILITY IMAP4rev1 QUOTA\r\n{ok}"),
+        "GETQUOTAROOT \"INBOX\"" => {
+            format!("* QUOTAROOT \"INBOX\" \"\"\r\n* QUOTA \"\" (STORAGE 512 1024)\r\n{ok}")
+        }
+        "FETCH 1:* RFC822.SIZE" => format!("* 1 FETCH (RFC822.SIZE 300)\r\n* 2 FETCH (RFC822.SIZE 45)\r\n{ok}"),
         "CAPABILITY mover" => format!("* CAPABILITY IMAP4rev1 IDLE MOVE UIDPLUS\r\n{ok}"),
         "FETCH 2:* (UID FLAGS INTERNALDATE BODY.PEEK[HEADER.FIELDS (FROM TO CC SUBJECT DATE CONTENT-TYPE MESSAGE-ID IN-REPLY-TO REFERENCES)])" =>
         {
@@ -145,7 +150,7 @@ async fn serve(stream: TcpStream, log: Arc<Mutex<Vec<String>>>) {
     writer.write_all(b"* OK fake ready\r\n").await.unwrap();
     let (mut held, mut statuses, mut authenticating) = (String::new(), 0, None);
     let (mut idles, mut idling) = (0, String::new());
-    let (mut mover, mut selected, mut modseq) = (false, String::new(), false);
+    let (mut mover, mut full, mut selected, mut modseq) = (false, false, String::new(), false);
     let (mut stale, mut examined) = (false, 0);
     let (mut unlisted, mut hangup, mut refusing) = (false, false, false);
     while let Ok(Some(mut line)) = lines.next_line().await {
@@ -202,6 +207,7 @@ async fn serve(stream: TcpStream, log: Arc<Mutex<Vec<String>>>) {
             continue;
         }
         mover |= command.starts_with("LOGIN \"mover\"");
+        full |= command.starts_with("LOGIN \"full\"");
         modseq |= command.starts_with("LOGIN \"modseq\"");
         stale |= command.starts_with("LOGIN \"stale\"");
         examined += usize::from(stale && command == "EXAMINE \"INBOX\"");
@@ -219,6 +225,7 @@ async fn serve(stream: TcpStream, log: Arc<Mutex<Vec<String>>>) {
             selected = command.split_once(' ').map(|(_, mailbox)| mailbox.to_string()).unwrap_or_default();
         }
         let reply = match command {
+            "CAPABILITY" if full => respond(tag, "CAPABILITY full"),
             "CAPABILITY" if mover => respond(tag, "CAPABILITY mover"),
             // Mail went away unseen: the count first kept is too high, a fresh look tells the truth.
             "EXAMINE \"INBOX\"" if stale && examined == 1 => {
@@ -584,4 +591,12 @@ async fn imports_each_message_into_the_folder() {
     let messages = vec![b"Subject: one\r\n\r\nhi\r\n".to_vec(), b"Subject: two\r\n\r\nbye\r\n".to_vec()];
     backend.import("Drafts", &messages).await.unwrap();
     assert_eq!(changes(&log), ["EXAMINE \"Drafts\"", "APPEND \"Drafts\"", "APPEND \"Drafts\""]);
+}
+
+#[tokio::test]
+async fn tells_the_quota_and_the_folders_sizes() {
+    let (mut backend, _) = fake_server_as("full").await;
+    let storage = backend.storage(&["INBOX".to_string()]).await.unwrap();
+    assert_eq!((storage.used, storage.limit), (Some(512 * 1024), Some(1024 * 1024)));
+    assert_eq!(storage.folders, [("INBOX".to_string(), 345)]);
 }

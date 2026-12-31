@@ -3736,5 +3736,35 @@
   },
   "ribbon.name_order.last": {
     "message": "Nama belakang dulu"
+  },
+  "settings.page.account": {
+    "message": "Akun email"
+  },
+  "settings.page.shared": {
+    "message": "Dibagikan dengan saya"
+  },
+  "settings.page.storage": {
+    "message": "Penyimpanan"
+  },
+  "account.page.addresses": {
+    "message": "Alamat yang bisa Anda pakai untuk mengirim"
+  },
+  "shared.none_open": {
+    "message": "Tidak ada kotak surat bersama yang dibuka dengan akun ini."
+  },
+  "storage.used_of": {
+    "message": "{used} terpakai dari {limit} ({percent}%)"
+  },
+  "storage.used": {
+    "message": "{used} terpakai"
+  },
+  "storage.no_limit": {
+    "message": "Server tidak memberi tahu seberapa besar kotak surat boleh tumbuh."
+  },
+  "storage.other": {
+    "message": "Lainnya"
+  },
+  "storage.size": {
+    "message": "Ukuran"
   }
 }

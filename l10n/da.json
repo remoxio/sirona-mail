@@ -3736,5 +3736,35 @@
   },
   "ribbon.name_order.last": {
     "message": "Efternavn først"
+  },
+  "settings.page.account": {
+    "message": "Mailkonto"
+  },
+  "settings.page.shared": {
+    "message": "Delt med mig"
+  },
+  "settings.page.storage": {
+    "message": "Lagerplads"
+  },
+  "account.page.addresses": {
+    "message": "Adresser, du kan sende fra"
+  },
+  "shared.none_open": {
+    "message": "Ingen delt postkasse er åben med denne konto."
+  },
+  "storage.used_of": {
+    "message": "{used} brugt af {limit} ({percent} %)"
+  },
+  "storage.used": {
+    "message": "{used} brugt"
+  },
+  "storage.no_limit": {
+    "message": "Serveren oplyser ikke, hvor stor postkassen må blive."
+  },
+  "storage.other": {
+    "message": "Andre"
+  },
+  "storage.size": {
+    "message": "Størrelse"
   }
 }

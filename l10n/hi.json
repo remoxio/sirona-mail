@@ -3736,5 +3736,35 @@
   },
   "ribbon.name_order.last": {
     "message": "उपनाम पहले"
+  },
+  "settings.page.account": {
+    "message": "ईमेल खाता"
+  },
+  "settings.page.shared": {
+    "message": "मेरे साथ साझा"
+  },
+  "settings.page.storage": {
+    "message": "संग्रहण"
+  },
+  "account.page.addresses": {
+    "message": "वे पते जिनसे आप भेज सकते हैं"
+  },
+  "shared.none_open": {
+    "message": "इस खाते से कोई साझा मेलबॉक्स नहीं खुला है।"
+  },
+  "storage.used_of": {
+    "message": "{limit} में से {used} उपयोग में ({percent}%)"
+  },
+  "storage.used": {
+    "message": "{used} उपयोग में"
+  },
+  "storage.no_limit": {
+    "message": "सर्वर नहीं बताता कि मेलबॉक्स कितना बड़ा हो सकता है।"
+  },
+  "storage.other": {
+    "message": "अन्य"
+  },
+  "storage.size": {
+    "message": "आकार"
   }
 }

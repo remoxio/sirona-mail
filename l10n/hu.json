@@ -3748,5 +3748,35 @@
   },
   "ribbon.name_order.last": {
     "message": "Vezetéknév elöl"
+  },
+  "settings.page.account": {
+    "message": "E-mail-fiók"
+  },
+  "settings.page.shared": {
+    "message": "Velem megosztva"
+  },
+  "settings.page.storage": {
+    "message": "Tárhely"
+  },
+  "account.page.addresses": {
+    "message": "Címek, amelyekről küldhetsz"
+  },
+  "shared.none_open": {
+    "message": "Ezzel a fiókkal nincs megnyitva megosztott postafiók."
+  },
+  "storage.used_of": {
+    "message": "{used} foglalt a(z) {limit} tárhelyből ({percent}%)"
+  },
+  "storage.used": {
+    "message": "{used} foglalt"
+  },
+  "storage.no_limit": {
+    "message": "A kiszolgáló nem árulja el, mekkorára nőhet a postafiók."
+  },
+  "storage.other": {
+    "message": "Egyéb"
+  },
+  "storage.size": {
+    "message": "Méret"
   }
 }

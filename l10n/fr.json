@@ -3736,5 +3736,35 @@
   },
   "ribbon.name_order.last": {
     "message": "Nom d’abord"
+  },
+  "settings.page.account": {
+    "message": "Compte de messagerie"
+  },
+  "settings.page.shared": {
+    "message": "Partagé avec moi"
+  },
+  "settings.page.storage": {
+    "message": "Stockage"
+  },
+  "account.page.addresses": {
+    "message": "Adresses depuis lesquelles tu peux envoyer"
+  },
+  "shared.none_open": {
+    "message": "Aucune boîte partagée n'est ouverte avec ce compte."
+  },
+  "storage.used_of": {
+    "message": "{used} utilisés sur {limit} ({percent} %)"
+  },
+  "storage.used": {
+    "message": "{used} utilisés"
+  },
+  "storage.no_limit": {
+    "message": "Le serveur n'indique pas la taille maximale de la boîte."
+  },
+  "storage.other": {
+    "message": "Autres"
+  },
+  "storage.size": {
+    "message": "Taille"
   }
 }

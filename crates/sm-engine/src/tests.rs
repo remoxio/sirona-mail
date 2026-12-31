@@ -34,6 +34,10 @@ impl MailBackend for Locked {
         self.secret = Some(secret);
     }
 
+    async fn storage(&mut self, _: &[String]) -> sm_core::Result<sm_core::Storage> {
+        Ok(sm_core::Storage::default())
+    }
+
     async fn folders(&mut self) -> sm_core::Result<Vec<Folder>> {
         match self.secret.as_deref() {
             Some("stuck") => std::future::pending().await,

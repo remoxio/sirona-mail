@@ -35,11 +35,14 @@ pub mod rich;
 pub mod rules;
 pub mod search;
 pub mod snooze;
+pub mod storage;
 pub mod templates;
 pub mod tnef;
 pub mod translate;
 pub mod wide_search;
 pub mod zoom;
+
+pub use storage::Storage;
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
@@ -112,6 +115,12 @@ pub struct Folder {
     pub unread: u32,
     pub total: u32,
     pub children: Vec<Folder>,
+}
+
+// Gmail: folders are labels on one pile of mail.
+pub fn labels(folders: &[Folder]) -> bool {
+    let has = |role| folder_tree::with_role(folders, role).is_some();
+    !has(FolderRole::Archive) && has(FolderRole::All)
 }
 
 #[derive(Clone, Debug)]
@@ -749,6 +758,8 @@ pub trait MailBackend: Send {
     fn shared_mailboxes(&mut self) -> impl Future<Output = Result<Vec<SharedMailbox>>> + Send {
         async { Ok(Vec::new()) }
     }
+    // The room taken, by these folders each.
+    fn storage(&mut self, folders: &[String]) -> impl Future<Output = Result<Storage>> + Send;
     fn auto_reply(&mut self) -> impl Future<Output = Result<AutoReply>> + Send {
         async { Err(Error::Other("this server takes no automatic replies".into())) }
     }

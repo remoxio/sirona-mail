@@ -408,6 +408,13 @@ fn numbers(ids: &[String]) -> impl Iterator<Item = u32> + '_ {
 impl MailBackend for SampleBackend {
     fn set_secret(&mut self, _: String) {}
 
+    async fn storage(&mut self, folders: &[String]) -> Result<sm_core::Storage> {
+        const MB: u64 = 1024 * 1024;
+        let folders: Vec<_> =
+            folders.iter().zip([3370, 2990, 945, 226, 90, 12, 2]).map(|(id, mb)| (id.clone(), mb * MB)).collect();
+        Ok(sm_core::Storage { used: Some(7680 * MB), limit: Some(99 * 1024 * MB), folders })
+    }
+
     async fn folders(&mut self) -> Result<Vec<Folder>> {
         Ok(self.folders.lock().unwrap().clone())
     }

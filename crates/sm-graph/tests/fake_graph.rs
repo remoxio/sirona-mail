@@ -725,3 +725,14 @@ async fn tells_how_an_invitation_stands() {
     assert_eq!((standing.answer, standing.at), (Reply::Waiting, None));
     assert!(seen.lock().unwrap().last().unwrap().target.contains("iCalUId"));
 }
+
+#[tokio::test]
+async fn tells_the_folders_sizes() {
+    let sizes = r#"{"responses":[
+        {"id":"1","status":404,"body":{"error":{"code":"ErrorItemNotFound"}}},
+        {"id":"0","status":200,"body":{"id":"f1","singleValueExtendedProperties":[{"id":"Long 0xe08","value":"4096"}]}}]}"#;
+    let (base, seen) = graph(vec![("POST", "/v1.0/$batch", 200, sizes)]).await;
+    let storage = backend(&base).storage(&["f1".into(), "gone".into()]).await.unwrap();
+    assert_eq!((storage.used, storage.folders), (None, vec![("f1".to_string(), 4096)]));
+    assert!(seen.lock().unwrap()[0].body.contains("Long%200x0E08"));
+}

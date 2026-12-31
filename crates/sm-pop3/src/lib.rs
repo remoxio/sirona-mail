@@ -6,7 +6,7 @@ use std::time::{Duration, SystemTime, UNIX_EPOCH};
 use serde::{Deserialize, Serialize};
 use sm_core::{
     Error, Folder, FolderChange, FolderRole, MailBackend, MessageBody, MessageSummary, NewAttachment, Outgoing, Result,
-    mime, other,
+    Storage, mime, other,
 };
 use sm_imap::Stream;
 use sm_smtp::SmtpSettings;
@@ -301,6 +301,15 @@ impl MailBackend for Pop3Backend {
     }
 
     // shortcut: POP3 keeps no drafts; the composer's autosave is taken and dropped.
+    async fn storage(&mut self, _: &[String]) -> Result<Storage> {
+        let mut session = self.session().await?;
+        // "+OK count bytes"
+        let told = session.command("STAT").await?;
+        session.quit().await?;
+        let size = told.split_whitespace().nth(1).and_then(|size| size.parse().ok()).unwrap_or(0);
+        Ok(Storage { used: Some(size), limit: None, folders: vec![(INBOX.into(), size)] })
+    }
+
     async fn save_draft(&mut self, _: &Outgoing, _: &[NewAttachment]) -> Result<String> {
         Ok("unsaved".into())
     }

@@ -3736,5 +3736,35 @@
   },
   "ribbon.name_order.last": {
     "message": "Nejprve příjmení"
+  },
+  "settings.page.account": {
+    "message": "E-mailový účet"
+  },
+  "settings.page.shared": {
+    "message": "Sdílené se mnou"
+  },
+  "settings.page.storage": {
+    "message": "Úložiště"
+  },
+  "account.page.addresses": {
+    "message": "Adresy, ze kterých můžete odesílat"
+  },
+  "shared.none_open": {
+    "message": "S tímto účtem není otevřena žádná sdílená schránka."
+  },
+  "storage.used_of": {
+    "message": "Využito {used} z {limit} ({percent} %)"
+  },
+  "storage.used": {
+    "message": "Využito {used}"
+  },
+  "storage.no_limit": {
+    "message": "Server neuvádí, jak velká může schránka být."
+  },
+  "storage.other": {
+    "message": "Ostatní"
+  },
+  "storage.size": {
+    "message": "Velikost"
   }
 }

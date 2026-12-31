@@ -3736,5 +3736,35 @@
   },
   "ribbon.name_order.last": {
     "message": "Önce soyadı"
+  },
+  "settings.page.account": {
+    "message": "E-posta hesabı"
+  },
+  "settings.page.shared": {
+    "message": "Benimle paylaşılanlar"
+  },
+  "settings.page.storage": {
+    "message": "Depolama"
+  },
+  "account.page.addresses": {
+    "message": "Gönderebileceğin adresler"
+  },
+  "shared.none_open": {
+    "message": "Bu hesapla açık paylaşılan posta kutusu yok."
+  },
+  "storage.used_of": {
+    "message": "{limit} alanın {used} kadarı kullanılıyor (%{percent})"
+  },
+  "storage.used": {
+    "message": "{used} kullanılıyor"
+  },
+  "storage.no_limit": {
+    "message": "Sunucu, posta kutusunun ne kadar büyüyebileceğini bildirmiyor."
+  },
+  "storage.other": {
+    "message": "Diğer"
+  },
+  "storage.size": {
+    "message": "Boyut"
   }
 }

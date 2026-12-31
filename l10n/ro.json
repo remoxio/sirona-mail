@@ -3736,5 +3736,35 @@
   },
   "ribbon.name_order.last": {
     "message": "Numele de familie primul"
+  },
+  "settings.page.account": {
+    "message": "Cont de e-mail"
+  },
+  "settings.page.shared": {
+    "message": "Partajate cu mine"
+  },
+  "settings.page.storage": {
+    "message": "Stocare"
+  },
+  "account.page.addresses": {
+    "message": "Adrese de la care poți trimite"
+  },
+  "shared.none_open": {
+    "message": "Nicio cutie partajată nu este deschisă cu acest cont."
+  },
+  "storage.used_of": {
+    "message": "{used} folosiți din {limit} ({percent}%)"
+  },
+  "storage.used": {
+    "message": "{used} folosiți"
+  },
+  "storage.no_limit": {
+    "message": "Serverul nu spune cât poate crește cutia poștală."
+  },
+  "storage.other": {
+    "message": "Altele"
+  },
+  "storage.size": {
+    "message": "Dimensiune"
   }
 }

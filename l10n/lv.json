@@ -3736,5 +3736,35 @@
   },
   "ribbon.name_order.last": {
     "message": "Vispirms uzvārds"
+  },
+  "settings.page.account": {
+    "message": "E-pasta konts"
+  },
+  "settings.page.shared": {
+    "message": "Kopīgots ar mani"
+  },
+  "settings.page.storage": {
+    "message": "Krātuve"
+  },
+  "account.page.addresses": {
+    "message": "Adreses, no kurām vari sūtīt"
+  },
+  "shared.none_open": {
+    "message": "Ar šo kontu nav atvērta neviena koplietota pastkaste."
+  },
+  "storage.used_of": {
+    "message": "Izmantoti {used} no {limit} ({percent}%)"
+  },
+  "storage.used": {
+    "message": "Izmantoti {used}"
+  },
+  "storage.no_limit": {
+    "message": "Serveris nenorāda, cik liela pastkaste drīkst kļūt."
+  },
+  "storage.other": {
+    "message": "Citi"
+  },
+  "storage.size": {
+    "message": "Izmērs"
   }
 }

@@ -17,8 +17,8 @@ use serde::{Deserialize, Serialize};
 use sm_core::{
     Attendee, AutoReply, Busy, Calendar, CalendarBackend, CalendarEvent, Contact, ContactBackend, Error, Folder,
     FolderChange, FolderRole, MailBackend, Mailbox, MessageBody, MessageSummary, NewAttachment, Note, Outgoing, Repeat,
-    Reply, Respond, Result, Rule, ShowAs, Standing, Task, TaskList, changed_elsewhere, meeting_link, mime, other,
-    search, timed,
+    Reply, Respond, Result, Rule, ShowAs, Standing, Storage, Task, TaskList, changed_elsewhere, meeting_link, mime,
+    other, search, timed,
 };
 
 const NTLM: &str = "the server wants a sign-in other than Basic or NTLM, which Sirona Mail doesn't speak";
@@ -1230,6 +1230,25 @@ impl MailBackend for EwsBackend {
             self.create(r#"MessageDisposition="SaveOnly""#, &folder(folder_id), &items).await?;
         }
         Ok(())
+    }
+
+    // Exchange Web Services tell no quota.
+    async fn storage(&mut self, folders: &[String]) -> Result<Storage> {
+        if folders.is_empty() {
+            return Ok(Storage::default());
+        }
+        let ids: String = folders.iter().map(|id| folder(id)).collect();
+        let field = r#"<t:ExtendedFieldURI PropertyTag="0x0E08" PropertyType="Long"/>"#;
+        let body = format!(
+            "<m:GetFolder><m:FolderShape><t:BaseShape>IdOnly</t:BaseShape><t:AdditionalProperties>{field}</t:AdditionalProperties></m:FolderShape><m:FolderIds>{ids}</m:FolderIds></m:GetFolder>"
+        );
+        let text = self.soap("GetFolder", &body).await?;
+        let doc = parse(&text)?;
+        // One answer per folder, in the order asked; a folder gone since has none.
+        let sizes = found(&doc, "GetFolderResponseMessage")
+            .map(|answer| found_in(answer, "Value").next()?.text()?.parse().ok());
+        let folders = folders.iter().zip(sizes).filter_map(|(id, size)| Some((id.clone(), size?))).collect();
+        Ok(Storage { folders, ..Storage::default() })
     }
 
     async fn auto_reply(&mut self) -> Result<AutoReply> {

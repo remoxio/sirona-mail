@@ -14,8 +14,8 @@ use sm_core::wide_search::{Finds, search_each};
 use sm_core::{
     Attendee, AutoReply, Busy, Calendar, CalendarBackend, CalendarEvent, Contact, ContactBackend, Error, Folder,
     FolderChange, FolderRole, Headers, Identity, MailBackend, Mailbox, MessageBody, MessageSummary, NewAttachment,
-    Outgoing, Repeat, Reply, Respond, Result, Rule, ShowAs, Standing, Task, TaskList, changed_elsewhere, ics_uid,
-    meeting_link, other, timed,
+    Outgoing, Repeat, Reply, Respond, Result, Rule, ShowAs, Standing, Storage, Task, TaskList, changed_elsewhere,
+    ics_uid, meeting_link, other, timed,
 };
 
 pub const GRAPH: &str = "https://graph.microsoft.com/v1.0";
@@ -1277,6 +1277,9 @@ impl GraphBackend {
     }
 }
 
+// PidTagMessageSizeExtended.
+const SIZE_FIELD: &str = "singleValueExtendedProperties($filter=id eq 'Long 0x0E08')";
+
 fn folder_query() -> [(&'static str, &'static str); 2] {
     [("$select", FOLDER_FIELDS), ("$top", "250")]
 }
@@ -1493,6 +1496,29 @@ impl MailBackend for GraphBackend {
     async fn identities(&mut self) -> Result<Vec<Identity>> {
         let me: Value = self.get(self.url(&["me"], &[("$select", "displayName,mail")])?, None).await?;
         Ok(main_address(&me))
+    }
+
+    // Graph tells no quota.
+    async fn storage(&mut self, folders: &[String]) -> Result<Storage> {
+        let query = [("$select", "id"), ("$expand", SIZE_FIELD)];
+        let mut storage = Storage::default();
+        for chunk in folders.chunks(BATCH) {
+            let requests = chunk.iter().enumerate().map(|(at, folder)| {
+                let mut url = Url::parse("https://graph/").expect("a valid address");
+                url.set_path(&relative(&["me", "mailFolders", folder]));
+                url.query_pairs_mut().extend_pairs(query);
+                let query = url.query().unwrap_or_default().replace('+', "%20");
+                json!({ "id": at.to_string(), "method": "GET", "url": format!("{}?{query}", url.path()) })
+            });
+            for reply in self.batch(requests.collect()).await? {
+                let folder = reply.id.parse().ok().and_then(|at: usize| chunk.get(at));
+                let size = reply.body["singleValueExtendedProperties"][0]["value"].as_str();
+                if let (Some(folder), Some(size)) = (folder, size.and_then(|size| size.parse().ok())) {
+                    storage.folders.push((folder.clone(), size));
+                }
+            }
+        }
+        Ok(storage)
     }
 
     async fn auto_reply(&mut self) -> Result<AutoReply> {

@@ -3736,5 +3736,35 @@
   },
   "ribbon.name_order.last": {
     "message": "Najprej priimek"
+  },
+  "settings.page.account": {
+    "message": "E-poštni račun"
+  },
+  "settings.page.shared": {
+    "message": "V skupni rabi z mano"
+  },
+  "settings.page.storage": {
+    "message": "Shramba"
+  },
+  "account.page.addresses": {
+    "message": "Naslovi, s katerih lahko pošiljaš"
+  },
+  "shared.none_open": {
+    "message": "S tem računom ni odprt noben skupni nabiralnik."
+  },
+  "storage.used_of": {
+    "message": "Zasedeno {used} od {limit} ({percent} %)"
+  },
+  "storage.used": {
+    "message": "Zasedeno {used}"
+  },
+  "storage.no_limit": {
+    "message": "Strežnik ne pove, kako velik sme postati nabiralnik."
+  },
+  "storage.other": {
+    "message": "Drugo"
+  },
+  "storage.size": {
+    "message": "Velikost"
   }
 }

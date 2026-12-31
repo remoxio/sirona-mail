@@ -3736,5 +3736,35 @@
   },
   "ribbon.name_order.last": {
     "message": "Sukunimi ensin"
+  },
+  "settings.page.account": {
+    "message": "Sähköpostitili"
+  },
+  "settings.page.shared": {
+    "message": "Jaettu minulle"
+  },
+  "settings.page.storage": {
+    "message": "Tallennustila"
+  },
+  "account.page.addresses": {
+    "message": "Osoitteet, joista voit lähettää"
+  },
+  "shared.none_open": {
+    "message": "Tällä tilillä ei ole avoinna jaettuja postilaatikoita."
+  },
+  "storage.used_of": {
+    "message": "Käytössä {used} / {limit} ({percent} %)"
+  },
+  "storage.used": {
+    "message": "Käytössä {used}"
+  },
+  "storage.no_limit": {
+    "message": "Palvelin ei kerro, kuinka suureksi postilaatikko voi kasvaa."
+  },
+  "storage.other": {
+    "message": "Muut"
+  },
+  "storage.size": {
+    "message": "Koko"
   }
 }

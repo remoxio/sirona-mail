@@ -23,6 +23,7 @@ use sm_core::t;
 use sm_engine::{Appearance, Backdrop, Density, Settings, Vault};
 
 use crate::MailWindow;
+use crate::account_pages::{AccountPage, AccountPages};
 use crate::profile_view::{self, Ask};
 
 const APPEARANCES: [(Appearance, &str); 3] = [
@@ -36,6 +37,12 @@ const PAGES: [(&str, IconName); 5] = [
     ("settings.page.calendar", IconName::Calendar),
     ("settings.page.ai", IconName::Sparkles),
     ("settings.page.profile", IconName::UserCog),
+];
+// After PAGES; the rail shows them first.
+const ACCOUNT_PAGES: [(AccountPage, &str, IconName); 3] = [
+    (AccountPage::Account, "settings.page.account", IconName::Mail),
+    (AccountPage::Shared, "settings.page.shared", IconName::Users),
+    (AccountPage::Storage, "settings.page.storage", IconName::HardDrive),
 ];
 const TEXT_SCALES: [(u32, &str); 4] = [
     (90, "settings.text_size.smaller"),
@@ -51,8 +58,8 @@ const DENSITIES: [(Density, &str); 3] = [
 const FIRST_DAYS: [(u8, &str); 3] =
     [(0, "settings.first_day.monday"), (6, "settings.first_day.sunday"), (5, "settings.first_day.saturday")];
 const WORK_HOURS: [(u32, u32); 5] = [(7, 15), (8, 16), (8, 17), (9, 17), (9, 18)];
-const WIDTH: f32 = 680.;
-const BODY_HEIGHT: f32 = 380.;
+const WIDTH: f32 = 860.;
+const BODY_HEIGHT: f32 = 480.;
 const HEIGHT: f32 = BODY_HEIGHT + 56.;
 
 // GNOME applies changes instantly, no buttons.
@@ -67,12 +74,14 @@ fn group(title: String, content: impl IntoElement) -> GroupBox {
 impl MailWindow {
     pub fn open_settings(&mut self, window: &mut Window, cx: &mut Context<Self>) {
         let mail = cx.weak_entity();
-        let (settings, page, vault) =
-            (self.settings.clone(), self.settings_page.min(PAGES.len() - 1), self.vault.clone());
+        let account = self.accounts.get(self.selected.0).map(|account| account.address.clone());
+        let last = PAGES.len() + account.as_ref().map_or(0, |_| ACCOUNT_PAGES.len()) - 1;
+        let (settings, page, vault) = (self.settings.clone(), self.settings_page.min(last), self.vault.clone());
         let folder: SharedString = self.profile.dir().display().to_string().into();
         let sent = crate::ai::log(self);
         let build = move |owner: Option<Main>, window: &mut Window, cx: &mut App| {
-            cx.new(|cx| SettingsDialog::new(mail, owner, settings, page, folder, vault, sent, window, cx))
+            let account = account.map(|address| cx.new(|cx| AccountPages::new(mail.clone(), address, cx)));
+            cx.new(|cx| SettingsDialog::new(mail, owner, settings, (page, account), folder, vault, sent, window, cx))
         };
         if dialog_window::separate() {
             let size = size(px(WIDTH), px(HEIGHT + 76.));
@@ -101,6 +110,7 @@ pub struct SettingsDialog {
     draft: Settings,
     saved: Settings,
     page: usize,
+    account: Option<Entity<AccountPages>>,
     seconds: Entity<InputState>,
     days: Entity<InputState>,
     folder: SharedString,
@@ -170,7 +180,7 @@ impl SettingsDialog {
         mail: WeakEntity<MailWindow>,
         owner: Option<Main>,
         settings: Settings,
-        page: usize,
+        (page, account): (usize, Option<Entity<AccountPages>>),
         folder: SharedString,
         vault: Arc<Vault>,
         sent: Vec<sm_core::ai::Sent>,
@@ -322,7 +332,11 @@ impl SettingsDialog {
                 cx.notify();
             },
         ));
-        cx.defer_in(window, |this, window, cx| this.ask_models(window, cx));
+        cx.defer_in(window, move |this, window, cx| {
+            this.ask_models(window, cx);
+            this.show_page(page, cx);
+        });
+        _watch.extend(account.iter().map(|pages| cx.observe(pages, |_, _, cx| cx.notify())));
         let backdrops = [true, false].map(|wide| {
             let opacity = f32::from(if wide { settings.rail_backdrop } else { settings.narrow_rail_backdrop }.opacity);
             let slider = cx.new(|_| SliderState::new().min(0.).max(100.).step(5.).default_value(opacity));
@@ -340,6 +354,7 @@ impl SettingsDialog {
             draft,
             saved: settings,
             page,
+            account,
             seconds,
             days,
             folder,
@@ -891,41 +906,74 @@ impl SettingsDialog {
         vec![group(t!("settings.profile.folder"), folder), group(t!("settings.master"), master)]
     }
 
-    fn rail(&self, cx: &Context<Self>) -> impl IntoElement {
-        let theme = cx.theme();
-        let (selected, on_selected, hover) = (theme.primary, theme.primary_foreground, theme.foreground.opacity(0.06));
-        v_flex().w(px(172.)).flex_none().h_full().gap(px(2.)).p(px(6.)).bg(theme.muted).rounded(px(8.)).children(
-            PAGES.iter().enumerate().map(|(index, (label, icon))| {
-                h_flex()
-                    .id(("settings-page", index))
-                    .h(px(34.))
-                    .px_2()
-                    .gap_2()
-                    .rounded(px(6.))
-                    .cursor_pointer()
-                    .child(Icon::new(*icon).size_4())
-                    .child(tr(label))
-                    .map(|row| match index == self.page {
-                        true => row.bg(selected).text_color(on_selected),
-                        false => row.hover(|style| style.bg(hover)),
-                    })
-                    .on_click(cx.listener(move |this, _, _, cx| {
-                        this.page = index;
-                        let _ = this.mail.update(cx, |mail, _| mail.settings_page = index);
-                        cx.notify();
-                    }))
-            }),
-        )
+    fn show_page(&mut self, page: usize, cx: &mut Context<Self>) {
+        self.page = page;
+        let _ = self.mail.update(cx, |mail, _| mail.settings_page = page);
+        if let (Some(pages), Some((page, ..))) =
+            (&self.account, page.checked_sub(PAGES.len()).map(|at| ACCOUNT_PAGES[at]))
+        {
+            pages.update(cx, |pages, cx| pages.opened(page, cx));
+        }
+        cx.notify();
     }
 
-    fn page(&self, cx: &Context<Self>) -> impl IntoElement {
+    fn rail(&self, cx: &Context<Self>) -> impl IntoElement + use<> {
+        let theme = cx.theme();
+        let (selected, on_selected, hover) = (theme.primary, theme.primary_foreground, theme.foreground.opacity(0.06));
+        let (muted, border) = (theme.muted_foreground, theme.border);
+        let row = |index: usize, label: &'static str, icon: IconName| {
+            h_flex()
+                .id(("settings-page", index))
+                .h(px(34.))
+                .flex_none()
+                .px_2()
+                .gap_2()
+                .rounded(px(6.))
+                .cursor_pointer()
+                .child(Icon::new(icon).size_4().flex_none())
+                .child(div().min_w_0().truncate().child(tr(label)))
+                .map(|row| match index == self.page {
+                    true => row.bg(selected).text_color(on_selected),
+                    false => row.hover(|style| style.bg(hover)),
+                })
+                .on_click(cx.listener(move |this, _, _, cx| this.show_page(index, cx)))
+        };
+        let account = self.account.as_ref().map(|pages| pages.read(cx).address.clone());
+        v_flex()
+            .id("settings-rail")
+            .w(px(200.))
+            .flex_none()
+            .h_full()
+            .overflow_y_scroll()
+            .gap(px(2.))
+            .p(px(6.))
+            .bg(theme.muted)
+            .rounded(px(8.))
+            .when_some(account, |rail, address| {
+                rail.child(div().px_2().py_1().text_xs().text_color(muted).truncate().child(address))
+                    .children(
+                        ACCOUNT_PAGES
+                            .iter()
+                            .enumerate()
+                            .map(|(at, (_, label, icon))| row(PAGES.len() + at, label, *icon)),
+                    )
+                    .child(div().h(px(1.)).flex_none().my_1().bg(border))
+            })
+            .children(PAGES.iter().enumerate().map(|(index, (label, icon))| row(index, label, *icon)))
+    }
+
+    fn page(&self, cx: &mut Context<Self>) -> impl IntoElement + use<> {
+        let account = self.page.checked_sub(PAGES.len()).map(|at| ACCOUNT_PAGES[at]);
         let groups = match self.page {
             0 => self.appearance_page(cx),
             1 => self.mail_page(cx),
             2 => self.calendar_page(cx),
             3 => self.ai_page(cx),
-            _ => self.profile_page(cx),
+            4 => self.profile_page(cx),
+            _ => Vec::new(),
         };
+        let of_account = account.zip(self.account.as_ref());
+        let of_account = of_account.map(|((page, ..), pages)| pages.update(cx, |pages, cx| pages.page(page, cx)));
         let lined = lined(cx);
         let body = edge_scrolled(
             v_flex()
@@ -935,7 +983,8 @@ impl SettingsDialog {
                 .gap_3()
                 .pt_3()
                 .when(lined, |el| el.pb_4())
-                .children(groups),
+                .children(groups)
+                .children(of_account),
         )
         .when(lined, |el| el.mb(px(-16.)));
         let (mac, fluent) = (cx.has_global::<MacControls>(), control_style() == Some(ControlStyle::Fluent));
@@ -952,7 +1001,7 @@ impl SettingsDialog {
                         _ if fluent => el.text_xl().font_semibold(),
                         _ => el.text_lg().font_semibold(),
                     })
-                    .child(tr(PAGES[self.page].0)),
+                    .child(tr(account.map_or_else(|| PAGES[self.page].0, |(_, label, _)| label))),
             )
             .when(lined, |page| page.child(div().h(px(1.)).mr(px(-16.)).bg(cx.theme().border)))
             .child(body)

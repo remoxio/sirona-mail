@@ -4976,5 +4976,45 @@
   "ribbon.name_order.last": {
     "description": "Contacts",
     "message": "Last name first"
+  },
+  "settings.page.account": {
+    "description": "Settings page about the account in use",
+    "message": "Email account"
+  },
+  "settings.page.shared": {
+    "description": "Settings page listing mailboxes others shared",
+    "message": "Shared with me"
+  },
+  "settings.page.storage": {
+    "description": "Settings page showing how full the mailbox is",
+    "message": "Storage"
+  },
+  "account.page.addresses": {
+    "description": "Above the list of the account's own addresses",
+    "message": "Addresses you can send from"
+  },
+  "shared.none_open": {
+    "description": "Settings, when no shared mailbox was added",
+    "message": "No shared mailbox is open with this account."
+  },
+  "storage.used_of": {
+    "description": "How full the mailbox is; {used} and {limit} are sizes such as 7.50 GB",
+    "message": "{used} used of {limit} ({percent}%)"
+  },
+  "storage.used": {
+    "description": "Space the mailbox takes; {used} is a size such as 7.50 GB",
+    "message": "{used} used"
+  },
+  "storage.no_limit": {
+    "description": "Below the used space, when the size limit is unknown",
+    "message": "The server doesn't tell how large the mailbox may grow."
+  },
+  "storage.other": {
+    "description": "The remaining folders together, in the storage bar",
+    "message": "Other"
+  },
+  "storage.size": {
+    "description": "Column: how much space a folder takes",
+    "message": "Size"
   }
 }

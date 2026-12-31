@@ -215,6 +215,10 @@ async fn mail<B: MailBackend>(report: &mut Report, kind: &str, backend: &mut B, 
         }
         _ => println!("SKIP {kind} rules: the app runs its own"),
     }
+    let filled: Vec<String> = [Some(inbox.clone()), trash.clone()].into_iter().flatten().collect();
+    if let Some(storage) = report.note(&step("storage"), backend.storage(&filled).await) {
+        report.check(&step("folder sizes"), storage.folders.iter().any(|(_, size)| *size > 0), format!("{storage:?}"));
+    }
     match backend.auto_reply().await {
         Err(error) if kind == "IMAP" => println!("SKIP {kind} auto reply: {error}"),
         read => {

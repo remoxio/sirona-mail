@@ -3736,5 +3736,35 @@
   },
   "ribbon.name_order.last": {
     "message": "Họ trước"
+  },
+  "settings.page.account": {
+    "message": "Tài khoản email"
+  },
+  "settings.page.shared": {
+    "message": "Được chia sẻ với tôi"
+  },
+  "settings.page.storage": {
+    "message": "Dung lượng"
+  },
+  "account.page.addresses": {
+    "message": "Các địa chỉ bạn có thể dùng để gửi"
+  },
+  "shared.none_open": {
+    "message": "Không có hộp thư chia sẻ nào được mở bằng tài khoản này."
+  },
+  "storage.used_of": {
+    "message": "Đã dùng {used} trên {limit} ({percent}%)"
+  },
+  "storage.used": {
+    "message": "Đã dùng {used}"
+  },
+  "storage.no_limit": {
+    "message": "Máy chủ không cho biết hộp thư có thể lớn đến đâu."
+  },
+  "storage.other": {
+    "message": "Khác"
+  },
+  "storage.size": {
+    "message": "Kích thước"
   }
 }

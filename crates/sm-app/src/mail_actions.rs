@@ -104,7 +104,7 @@ impl MailWindow {
 
     // Gmail: All Mail and labels, no Archive folder.
     pub fn labels(&self) -> bool {
-        self.with_role(FolderRole::Archive).is_none() && self.with_role(FolderRole::All).is_some()
+        self.accounts.get(self.selected.0).is_some_and(|account| sm_core::labels(&account.folders))
     }
 
     pub fn act(&mut self, act: Act, window: &mut Window, cx: &mut Context<Self>) {

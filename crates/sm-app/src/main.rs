@@ -27,6 +27,7 @@ use sm_core::{conversations, dates, folder_tree, list_filter, respond, t, wide_s
 mod account_dialog;
 mod account_icon;
 mod account_manager;
+mod account_pages;
 mod attachments_view;
 mod auto_reply_dialog;
 mod badge;
@@ -303,6 +304,7 @@ struct MailWindow {
     identities: HashMap<usize, Vec<Identity>>,
     // Last auto-reply answer, numbered so dialogs spot new ones.
     auto_replies: HashMap<usize, (u64, Result<AutoReply, String>)>,
+    storages: HashMap<usize, Result<sm_core::Storage, String>>,
     shared_found: HashMap<usize, (u64, Result<Vec<sm_core::SharedMailbox>, String>)>,
     rules: HashMap<usize, rules::Asked>,
     _subscriptions: Vec<Subscription>,
@@ -741,6 +743,7 @@ impl MailWindow {
             home: Main::of(window),
             identities: HashMap::new(),
             auto_replies: HashMap::new(),
+            storages: HashMap::new(),
             shared_found: HashMap::new(),
             rules: HashMap::new(),
             _subscriptions: subscriptions,

@@ -15,7 +15,7 @@ use async_imap::imap_proto::{
     BodyContentCommon, BodyStructure, ContentEncoding, MailboxDatum, MessageSection, Response, SectionPath,
     StatusAttribute,
 };
-use async_imap::types::{Fetch, Flag, Name, NameAttribute, UnsolicitedResponse};
+use async_imap::types::{Fetch, Flag, Name, NameAttribute, QuotaResourceName, UnsolicitedResponse};
 use async_imap::{Client, Session};
 use futures::TryStreamExt;
 use mail_parser::decoders::base64::base64_decode;
@@ -27,7 +27,7 @@ use serde::Deserialize;
 use sm_core::mime::{headers, read, thread};
 use sm_core::{
     Attachment, AutoReply, Error, Folder, FolderChange, FolderRole, MailBackend, MessageBody, MessageSummary,
-    NewAttachment, Outgoing, Respond, Result, Rule, SharedMailbox, other, timed,
+    NewAttachment, Outgoing, Respond, Result, Rule, SharedMailbox, Storage, other, timed,
 };
 use sm_smtp::SmtpSettings;
 use tokio::io::{AsyncRead, AsyncWrite, ReadBuf};
@@ -1265,6 +1265,45 @@ impl ImapBackend {
         Ok(())
     }
 
+    // shortcut: the library cannot read STATUS's SIZE, so each message's size is asked; use it once it can.
+    async fn sizes(&mut self, folders: &[String]) -> Result<Storage> {
+        let mut storage = Storage::default();
+        let session = self.session().await?;
+        if session.capabilities().await.map_err(lost)?.has_str("QUOTA") {
+            // Some servers offer it and refuse; the sizes are still worth showing.
+            match session.get_quota_root("INBOX").await.map_err(lost) {
+                Ok((_, quotas)) => {
+                    let kept = quotas.into_iter().flat_map(|quota| quota.resources);
+                    let kept = kept.into_iter().find(|kept| kept.name == QuotaResourceName::Storage);
+                    storage.used = kept.as_ref().map(|kept| kept.usage * 1024);
+                    storage.limit = kept.map(|kept| kept.limit * 1024).filter(|limit| *limit > 0);
+                }
+                Err(Error::Other(_)) => {}
+                Err(error) => return Err(error),
+            }
+        }
+        for folder in folders {
+            self.open_folder(folder, false).await?;
+            if self.exists == 0 {
+                storage.folders.push((folder.clone(), 0));
+                continue;
+            }
+            let host = self.settings.host.clone();
+            let session = self.session().await?;
+            let sizes = async {
+                let mut found = session.fetch("1:*", "RFC822.SIZE").await?;
+                let mut sum = 0;
+                while let Some(message) = found.try_next().await? {
+                    sum += u64::from(message.size.unwrap_or(0));
+                }
+                Ok(sum)
+            };
+            let sum = timed(|| format!("{host} sizes in {folder}"), sizes).await.map_err(lost)?;
+            storage.folders.push((folder.clone(), sum));
+        }
+        Ok(storage)
+    }
+
     async fn sieve(&mut self) -> Result<Option<sieve::Sieve<Box<dyn Stream>>>> {
         // Gmail's filters go through its API instead; the login's script isn't a shared mailbox's.
         if self.settings.oauth || self.settings.root.is_some() {
@@ -1513,6 +1552,10 @@ impl MailBackend for ImapBackend {
         let names: Vec<(String, Option<String>)> =
             names.iter().map(|name| (name.name().to_string(), name.delimiter().map(str::to_string))).collect();
         Ok(shared_roots(&names))
+    }
+
+    async fn storage(&mut self, folders: &[String]) -> Result<Storage> {
+        read!(self, self.sizes(folders).await)
     }
 
     async fn auto_reply(&mut self) -> Result<AutoReply> {

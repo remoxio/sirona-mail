@@ -3736,5 +3736,35 @@
   },
   "ribbon.name_order.last": {
     "message": "Najpierw nazwisko"
+  },
+  "settings.page.account": {
+    "message": "Konto e-mail"
+  },
+  "settings.page.shared": {
+    "message": "Udostępnione mi"
+  },
+  "settings.page.storage": {
+    "message": "Miejsce"
+  },
+  "account.page.addresses": {
+    "message": "Adresy, z których możesz wysyłać"
+  },
+  "shared.none_open": {
+    "message": "Z tym kontem nie otwarto żadnej udostępnionej skrzynki."
+  },
+  "storage.used_of": {
+    "message": "Zajęte {used} z {limit} ({percent}%)"
+  },
+  "storage.used": {
+    "message": "Zajęte {used}"
+  },
+  "storage.no_limit": {
+    "message": "Serwer nie podaje, jak duża może być skrzynka."
+  },
+  "storage.other": {
+    "message": "Inne"
+  },
+  "storage.size": {
+    "message": "Rozmiar"
   }
 }

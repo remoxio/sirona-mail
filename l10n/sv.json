@@ -3736,5 +3736,35 @@
   },
   "ribbon.name_order.last": {
     "message": "Efternamn först"
+  },
+  "settings.page.account": {
+    "message": "E-postkonto"
+  },
+  "settings.page.shared": {
+    "message": "Delat med mig"
+  },
+  "settings.page.storage": {
+    "message": "Lagring"
+  },
+  "account.page.addresses": {
+    "message": "Adresser du kan skicka från"
+  },
+  "shared.none_open": {
+    "message": "Ingen delad brevlåda är öppen med det här kontot."
+  },
+  "storage.used_of": {
+    "message": "{used} använt av {limit} ({percent} %)"
+  },
+  "storage.used": {
+    "message": "{used} använt"
+  },
+  "storage.no_limit": {
+    "message": "Servern talar inte om hur stor brevlådan får bli."
+  },
+  "storage.other": {
+    "message": "Övrigt"
+  },
+  "storage.size": {
+    "message": "Storlek"
   }
 }

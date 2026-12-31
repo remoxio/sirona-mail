@@ -3736,5 +3736,35 @@
   },
   "ribbon.name_order.last": {
     "message": "Najprije prezime"
+  },
+  "settings.page.account": {
+    "message": "Račun e-pošte"
+  },
+  "settings.page.shared": {
+    "message": "Podijeljeno sa mnom"
+  },
+  "settings.page.storage": {
+    "message": "Pohrana"
+  },
+  "account.page.addresses": {
+    "message": "Adrese s kojih možeš slati"
+  },
+  "shared.none_open": {
+    "message": "S ovim računom nije otvoren nijedan dijeljeni sandučić."
+  },
+  "storage.used_of": {
+    "message": "Iskorišteno {used} od {limit} ({percent} %)"
+  },
+  "storage.used": {
+    "message": "Iskorišteno {used}"
+  },
+  "storage.no_limit": {
+    "message": "Poslužitelj ne navodi koliko sandučić smije narasti."
+  },
+  "storage.other": {
+    "message": "Ostalo"
+  },
+  "storage.size": {
+    "message": "Veličina"
   }
 }

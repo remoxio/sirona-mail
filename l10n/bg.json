@@ -3736,5 +3736,35 @@
   },
   "ribbon.name_order.last": {
     "message": "Първо фамилията"
+  },
+  "settings.page.account": {
+    "message": "Имейл акаунт"
+  },
+  "settings.page.shared": {
+    "message": "Споделени с мен"
+  },
+  "settings.page.storage": {
+    "message": "Място"
+  },
+  "account.page.addresses": {
+    "message": "Адреси, от които можеш да изпращаш"
+  },
+  "shared.none_open": {
+    "message": "С този акаунт не е отворена споделена кутия."
+  },
+  "storage.used_of": {
+    "message": "Заети {used} от {limit} ({percent}%)"
+  },
+  "storage.used": {
+    "message": "Заети {used}"
+  },
+  "storage.no_limit": {
+    "message": "Сървърът не казва колко може да нарасне кутията."
+  },
+  "storage.other": {
+    "message": "Други"
+  },
+  "storage.size": {
+    "message": "Размер"
   }
 }
