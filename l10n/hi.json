@@ -644,9 +644,6 @@
   "attachments.preview.close": {
     "message": "बंद करें"
   },
-  "attachments.preview.open": {
-    "message": "दूसरे ऐप में खोलें"
-  },
   "attachments.save": {
     "message": "सेव करें…"
   },

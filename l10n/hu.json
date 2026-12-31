@@ -653,9 +653,6 @@
   "attachments.preview.close": {
     "message": "Bezárás"
   },
-  "attachments.preview.open": {
-    "message": "Megnyitás más alkalmazásban"
-  },
   "attachments.save": {
     "message": "Mentés…"
   },

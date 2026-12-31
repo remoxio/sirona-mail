@@ -644,9 +644,6 @@
   "attachments.preview.close": {
     "message": "Затвори"
   },
-  "attachments.preview.open": {
-    "message": "Отвори у другој апликацији"
-  },
   "attachments.save": {
     "message": "Сачувај…"
   },

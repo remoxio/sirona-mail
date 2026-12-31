@@ -4,8 +4,7 @@ use gpui_kit::assets::IconName;
 use gpui_kit::component::button::{Button, ButtonVariants};
 use gpui_kit::component::menu::{ContextMenuExt, DropdownMenu, PopupMenu, PopupMenuItem};
 use gpui_kit::component::notification::Notification;
-use gpui_kit::component::{ActiveTheme, Icon, Sizable, WindowExt, h_flex, v_flex};
-use gpui_kit::prelude::FluentBuilder;
+use gpui_kit::component::{ActiveTheme, Icon, Sizable, StyledExt, WindowExt, h_flex, v_flex};
 use gpui_kit::*;
 use sm_core::{Attachment, MessageSummary};
 use sm_engine::Command;
@@ -13,6 +12,7 @@ use sm_engine::Command;
 use crate::MailWindow;
 use crate::html_view::HtmlHost;
 use crate::preview_dialog::AttachmentView;
+use crate::ribbon::Look;
 
 // Account, folder, message and attachment id.
 pub type AttachmentKey = (usize, String, String, String);
@@ -425,7 +425,7 @@ impl MailWindow {
         .detach();
     }
 
-    // The file over the mail's body, a little in from its edges; in a tab it fills it.
+    // The file over the whole mail, or in a tab: its name and where it opens, then its commands.
     pub fn attachment_frame(
         &self,
         name: String,
@@ -435,24 +435,19 @@ impl MailWindow {
     ) -> AnyElement {
         let file = view.read(cx).file.clone();
         let moved = view.clone();
-        let tool =
-            |id: &'static str, icon: IconName, tip: String| Button::new(id).ghost().small().icon(icon).tooltip(tip);
+        let tool = |id: &'static str, icon: IconName, tip: String| {
+            Button::new(id).ghost().tool_button().small().icon(icon).tooltip(tip)
+        };
         let download = {
             let (file, name) = (file.clone(), name.clone());
-            Button::new("attachment-download")
-                .ghost()
-                .small()
-                .icon(IconName::Download)
-                .label(sm_core::t!("attachments.download"))
+            Look::Bar { icons: true, labels: true }
+                .button(Button::new("attachment-download"), IconName::Download, sm_core::t!("attachments.download"))
                 .on_click(cx.listener(move |_, _, window, cx| save_copy(file.clone(), &name, window, cx)))
         };
         let print = {
             let file = file.clone();
-            Button::new("attachment-print")
-                .ghost()
-                .small()
-                .icon(IconName::Printer)
-                .label(sm_core::t!("attachments.print"))
+            Look::Bar { icons: true, labels: true }
+                .button(Button::new("attachment-print"), IconName::Printer, sm_core::t!("attachments.print"))
                 .on_click(move |_, window, cx| crate::printing::print_file(&file, window, cx))
         };
         let tab = in_pane.then(|| {
@@ -464,7 +459,7 @@ impl MailWindow {
                 },
             ))
         });
-        let external = tool("attachment-external", IconName::ExternalLink, sm_core::t!("attachments.preview.open"))
+        let external = tool("attachment-external", IconName::ExternalLink, sm_core::t!("attachments.open_external"))
             .on_click(move |_, _, cx| cx.open_with_system(&file));
         let close = in_pane.then(|| {
             tool("attachment-close", IconName::Close, sm_core::t!("attachments.preview.close")).on_click(cx.listener(
@@ -475,36 +470,23 @@ impl MailWindow {
             ))
         });
         let theme = cx.theme();
-        let bar = h_flex()
+        let bar = || h_flex().flex_none().gap_1().border_b_1().border_color(theme.border);
+        let title = bar()
+            // As the mail list's header beside it.
+            .h(px(52.))
             .pl_3()
-            .pr_1()
-            .py_1()
-            .gap_1()
-            .border_b_1()
-            .border_color(theme.border)
-            .child(div().max_w(px(320.)).min_w_0().text_sm().truncate().child(name))
-            .child(download)
-            .child(print)
-            .child(div().flex_1())
+            .pr_2()
+            .child(div().flex_1().min_w_0().text_sm().font_semibold().truncate().child(name))
             .children(tab)
             .child(external)
             .children(close);
-        let frame = v_flex()
+        let tools = bar().px_2().py_1().bg(theme.title_bar).child(download).child(print);
+        v_flex()
             .size_full()
-            .rounded(theme.radius)
-            .border_1()
-            .border_color(theme.border)
             .bg(theme.background)
-            .shadow_lg()
-            .overflow_hidden()
-            .child(bar)
-            .child(div().flex_1().min_h_0().child(view));
-        div()
-            .flex_1()
-            .min_h_0()
-            .size_full()
-            .when(in_pane, |area| area.px_4().pt_2().pb_4())
-            .child(frame)
+            .child(title)
+            .child(tools)
+            .child(div().flex_1().min_h_0().child(view))
             .into_any_element()
     }
 

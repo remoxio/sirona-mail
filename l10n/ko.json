@@ -644,9 +644,6 @@
   "attachments.preview.close": {
     "message": "닫기"
   },
-  "attachments.preview.open": {
-    "message": "다른 앱에서 열기"
-  },
   "attachments.save": {
     "message": "저장…"
   },

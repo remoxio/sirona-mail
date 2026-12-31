@@ -644,9 +644,6 @@
   "attachments.preview.close": {
     "message": "Sulje"
   },
-  "attachments.preview.open": {
-    "message": "Avaa toisessa sovelluksessa"
-  },
   "attachments.save": {
     "message": "Tallenna…"
   },

@@ -644,9 +644,6 @@
   "attachments.preview.close": {
     "message": "Fermer"
   },
-  "attachments.preview.open": {
-    "message": "Ouvrir dans une autre application"
-  },
   "attachments.save": {
     "message": "Enregistrer…"
   },

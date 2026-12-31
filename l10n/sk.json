@@ -644,9 +644,6 @@
   "attachments.preview.close": {
     "message": "Zavrieť"
   },
-  "attachments.preview.open": {
-    "message": "Otvoriť v inej aplikácii"
-  },
   "attachments.save": {
     "message": "Uložiť…"
   },

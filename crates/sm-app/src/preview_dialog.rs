@@ -1,4 +1,4 @@
-// An attachment's picture, text, PDF or video and sound, with a way to open it in another app.
+// An attachment's picture, text, PDF or video and sound, with a way to open it in its default app.
 
 use std::path::PathBuf;
 
@@ -71,7 +71,7 @@ impl Render for PreviewDialog {
     fn render(&mut self, _: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
         let file = self.view.read(cx).file.clone();
         let tall = self.view.read(cx).kind == Preview::Pdf;
-        let open = Button::new("preview-open").outline().label(sm_core::t!("attachments.preview.open")).on_click(
+        let open = Button::new("preview-open").outline().label(sm_core::t!("attachments.open_external")).on_click(
             move |_, window, cx| {
                 cx.open_with_system(&file);
                 dialog_window::close(window, cx);

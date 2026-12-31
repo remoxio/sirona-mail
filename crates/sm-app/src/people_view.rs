@@ -54,10 +54,17 @@ impl MailWindow {
         let account = self.selected.0;
         let theme = cx.theme();
         let (border, muted) = (theme.border, theme.muted_foreground);
-        let header = v_flex().h(px(52.)).flex_none().px_3().justify_center().border_b_1().border_color(border).child(
-            div().text_base().font_semibold().child(self.book.clone().unwrap_or_else(|| sm_core::t!("contacts.all"))),
+        let header = h_flex().h(px(52.)).flex_none().px_3().border_b_1().border_color(border).child(
+            div()
+                .flex_1()
+                .min_w_0()
+                .truncate()
+                .text_base()
+                .font_semibold()
+                .child(self.book.clone().unwrap_or_else(|| sm_core::t!("contacts.all"))),
         );
-        let pane = v_flex().size_full().child(header);
+        let header = header.child(self.search_button(crate::Look::ICON, cx));
+        let pane = v_flex().size_full().child(header).children(self.search_row(cx));
         let Some(contacts) = self.contacts.get(&account) else {
             let text = if matches!(self.status[account], Status::Failed(_) | Status::SignIn(_) | Status::Browser) {
                 String::new()

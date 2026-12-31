@@ -644,9 +644,6 @@
   "attachments.preview.close": {
     "message": "Затваряне"
   },
-  "attachments.preview.open": {
-    "message": "Отваряне в друго приложение"
-  },
   "attachments.save": {
     "message": "Запази…"
   },

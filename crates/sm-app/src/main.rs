@@ -58,6 +58,7 @@ mod profile_view;
 mod receipts;
 mod reminders;
 mod rules;
+mod search_row;
 mod session;
 mod settings_dialog;
 mod share_dialog;
@@ -85,7 +86,6 @@ use chrono::NaiveDate;
 use gpui_kit::assets::{AllAssets, IconName};
 use gpui_kit::component::button::{Button, ButtonVariants};
 use gpui_kit::component::input::{Input, InputEvent, InputState};
-use gpui_kit::component::kbd::Kbd;
 use gpui_kit::component::menu::{ContextMenuExt, DropdownMenu, PopupMenu, PopupMenuItem};
 use gpui_kit::component::notification::Notification;
 use gpui_kit::component::scroll::ScrollableElement;
@@ -257,6 +257,8 @@ struct MailWindow {
     query: [String; VIEWS.len()],
     found: Option<((usize, String, String), Vec<MessageSummary>)>,
     scope: wide_search::Scope,
+    // The search row, by module.
+    search_open: [bool; VIEWS.len()],
     // A wider search's query and scope, and each account's folders and results as they come.
     found_wide: Option<((String, wide_search::Scope), wide_search::Results)>,
     // All inboxes in one list.
@@ -372,6 +374,7 @@ actions!(
     sironamail,
     [
         FocusSearch,
+        CloseSearch,
         NewMail,
         CloseTab,
         NextTab,
@@ -705,6 +708,7 @@ impl MailWindow {
             query: Default::default(),
             found: None,
             scope: wide_search::Scope::Folder,
+            search_open: [false; VIEWS.len()],
             found_wide: None,
             typing: None,
             settings,
@@ -1456,9 +1460,7 @@ impl Render for MailWindow {
             .when(Self::rail_tint(&self.settings).is_none(), |this| this.bg(background))
             .text_color(cx.theme().foreground)
             .track_focus(&self.focus)
-            .on_action(cx.listener(|this, _: &FocusSearch, window, cx| {
-                this.search[this.view as usize].update(cx, |input, cx| input.focus(window, cx))
-            }))
+            .on_action(cx.listener(|this, _: &FocusSearch, window, cx| this.open_search(window, cx)))
             .on_action(cx.listener(|this, _: &NewMail, window, cx| this.compose(None, window, cx)))
             .on_action(cx.listener(|this, _: &ShowMail, _, cx| this.show_offered(View::Mail, cx)))
             .on_action(cx.listener(|this, _: &ShowCalendar, _, cx| this.show_offered(View::Calendar, cx)))
@@ -1532,7 +1534,7 @@ impl Render for MailWindow {
                                     .flex_1()
                                     .min_w_0()
                                     .min_h_0()
-                                    .child(self.command_bar(window, cx))
+                                    .child(self.command_bar(cx))
                                     .children(self.banner.clone().map(|text| {
                                         div()
                                             .px_3()
@@ -1731,6 +1733,7 @@ fn main() {
             KeyBinding::new(secondary!("c"), html_view::Copy, Some("Message")),
             KeyBinding::new(secondary!("a"), html_view::SelectAll, Some("Message")),
             KeyBinding::new(secondary!("k"), FocusSearch, None),
+            KeyBinding::new("escape", CloseSearch, Some("SearchRow")),
             KeyBinding::new(module!("1"), ShowMail, None),
             KeyBinding::new(module!("2"), ShowCalendar, None),
             KeyBinding::new(module!("3"), ShowContacts, None),

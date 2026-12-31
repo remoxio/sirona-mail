@@ -568,17 +568,15 @@ impl MailWindow {
     }
 
     pub fn week_view(&self, cx: &mut Context<Self>) -> AnyElement {
-        if self.query[1].is_empty() && self.span == dates::Span::Agenda {
-            self.agenda(cx).into_any_element()
-        } else if self.query[1].is_empty() && self.span == dates::Span::Year {
-            self.year_view(cx).into_any_element()
-        } else if self.query[1].is_empty() && self.span == dates::Span::Month {
-            self.month_grid(cx).into_any_element()
-        } else if self.query[1].is_empty() {
-            self.week_grid(cx).into_any_element()
-        } else {
-            self.event_results(cx).into_any_element()
-        }
+        let content = match self.span {
+            _ if !self.query[1].is_empty() => self.event_results(cx).into_any_element(),
+            dates::Span::Agenda => self.agenda(cx).into_any_element(),
+            dates::Span::Year => self.year_view(cx).into_any_element(),
+            dates::Span::Month => self.month_grid(cx).into_any_element(),
+            _ => self.week_grid(cx).into_any_element(),
+        };
+        let content = div().flex_1().min_h_0().child(content);
+        v_flex().size_full().children(self.search_row(cx)).child(content).into_any_element()
     }
 
     fn waiting(&self) -> String {
@@ -589,8 +587,7 @@ impl MailWindow {
     }
 
     fn open_event(&mut self, day: NaiveDate, window: &mut Window, cx: &mut Context<Self>) {
-        self.search[1].update(cx, |input, cx| input.set_value("", window, cx));
-        self.query[1].clear();
+        self.close_search(window, cx);
         self.move_week(day, cx);
     }
 

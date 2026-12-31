@@ -644,9 +644,6 @@
   "attachments.preview.close": {
     "message": "Đóng"
   },
-  "attachments.preview.open": {
-    "message": "Mở bằng ứng dụng khác"
-  },
   "attachments.save": {
     "message": "Lưu…"
   },

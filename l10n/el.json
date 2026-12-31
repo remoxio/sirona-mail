@@ -644,9 +644,6 @@
   "attachments.preview.close": {
     "message": "Κλείσιμο"
   },
-  "attachments.preview.open": {
-    "message": "Άνοιγμα σε άλλη εφαρμογή"
-  },
   "attachments.save": {
     "message": "Αποθήκευση…"
   },

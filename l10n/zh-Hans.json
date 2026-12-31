@@ -644,9 +644,6 @@
   "attachments.preview.close": {
     "message": "关闭"
   },
-  "attachments.preview.open": {
-    "message": "用其他应用打开"
-  },
   "attachments.save": {
     "message": "保存…"
   },

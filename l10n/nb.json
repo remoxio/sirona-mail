@@ -644,9 +644,6 @@
   "attachments.preview.close": {
     "message": "Lukk"
   },
-  "attachments.preview.open": {
-    "message": "Åpne i en annen app"
-  },
   "attachments.save": {
     "message": "Lagre …"
   },

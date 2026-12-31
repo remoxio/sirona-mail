@@ -644,9 +644,6 @@
   "attachments.preview.close": {
     "message": "ปิด"
   },
-  "attachments.preview.open": {
-    "message": "เปิดในแอปอื่น"
-  },
   "attachments.save": {
     "message": "บันทึก…"
   },

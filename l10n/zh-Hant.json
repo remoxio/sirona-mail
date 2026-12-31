@@ -644,9 +644,6 @@
   "attachments.preview.close": {
     "message": "關閉"
   },
-  "attachments.preview.open": {
-    "message": "以其他應用程式開啟"
-  },
   "attachments.save": {
     "message": "儲存…"
   },

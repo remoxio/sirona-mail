@@ -113,7 +113,15 @@ impl MailWindow {
         let theme = cx.theme();
         let (muted, hover, active, border) =
             (theme.muted_foreground, theme.list_hover, theme.list_active, theme.border);
-        let pane = v_flex().size_full();
+        let header = h_flex()
+            .h(px(52.))
+            .flex_none()
+            .px_3()
+            .border_b_1()
+            .border_color(border)
+            .child(div().flex_1().text_base().font_semibold().child(crate::view_title(View::Notes)))
+            .child(self.search_button(crate::Look::ICON, cx));
+        let pane = v_flex().size_full().child(header).children(self.search_row(cx));
         let notes = match self.notes.get(&self.selected.0) {
             None => {
                 return pane.child(loading("notes-loading", IconName::StickyNote, sm_core::t!("notes.loading"), muted));

@@ -121,24 +121,7 @@ impl MailWindow {
             .border_b_1()
             .border_color(border)
             .child(div().flex_1().min_w_0().text_base().font_semibold().truncate().child(title))
-            .when(!query.is_empty(), |header| {
-                let (mail, scope) = (cx.weak_entity(), self.scope);
-                header.child(Button::new("scope").ghost().small().label(scope_name(scope)).dropdown_menu(
-                    move |menu, _, _| {
-                        wide_search::SCOPES.iter().fold(menu, |menu, &(of, _)| {
-                            let mail = mail.clone();
-                            menu.item(PopupMenuItem::new(scope_name(of)).checked(of == scope).on_click(
-                                move |_, _, cx| {
-                                    let _ = mail.update(cx, |mail, cx| {
-                                        mail.scope = of;
-                                        mail.search_mail(cx);
-                                    });
-                                },
-                            ))
-                        })
-                    },
-                ))
-            })
+            .child(self.search_button(Look::ICON, cx))
             .child({
                 let (mail, sort, reversed) = (cx.weak_entity(), self.settings.sort, self.settings.sort_reversed);
                 let sorts = [
@@ -148,6 +131,7 @@ impl MailWindow {
                 ];
                 let button = Button::new("sort")
                     .ghost()
+                    .tool_button()
                     .small()
                     .icon(IconName::ChevronsUpDown)
                     .tooltip(sm_core::t!("mail.sort"));
@@ -184,8 +168,12 @@ impl MailWindow {
             })
             .child({
                 let (mail, chosen, threads) = (cx.weak_entity(), self.filter, self.settings.conversations);
-                let button =
-                    Button::new("filter").ghost().small().icon(IconName::Funnel).tooltip(sm_core::t!("mail.filter"));
+                let button = Button::new("filter")
+                    .ghost()
+                    .tool_button()
+                    .small()
+                    .icon(IconName::Funnel)
+                    .tooltip(sm_core::t!("mail.filter"));
                 let button = match chosen {
                     list_filter::Filter::All => button,
                     _ => button.label(list_filter::name(chosen)).selected(true),
@@ -232,6 +220,7 @@ impl MailWindow {
             .track_focus(&self.list_focus)
             .key_context("MessageList")
             .child(header)
+            .children(self.search_row(cx))
             .children(columns);
         if self.wide() {
             return pane.child(self.wide_results(cx));
@@ -776,13 +765,5 @@ impl MailWindow {
                 .any(|contact| contact.emails.iter().any(|email| email.eq_ignore_ascii_case(&sender.address)))
         });
         (self.offers(account, View::People) && !known && !sender.address.is_empty()).then_some(sender)
-    }
-}
-
-fn scope_name(scope: wide_search::Scope) -> String {
-    match scope {
-        wide_search::Scope::Folder => sm_core::t!("mail.search.scope.folder"),
-        wide_search::Scope::Account => sm_core::t!("mail.search.scope.account"),
-        wide_search::Scope::All => sm_core::t!("mail.search.scope.all"),
     }
 }

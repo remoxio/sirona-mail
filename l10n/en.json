@@ -850,7 +850,7 @@
     "message": "Open in…"
   },
   "attachments.open_external": {
-    "description": "Attachment menu: open in the system's default app",
+    "description": "Attachment menu and buttons: open in the system's default app",
     "message": "Open in default app"
   },
   "attachments.open_preview": {
@@ -864,10 +864,6 @@
   "attachments.preview.close": {
     "description": "Attachment preview button",
     "message": "Close"
-  },
-  "attachments.preview.open": {
-    "description": "Attachment preview button",
-    "message": "Open in another app"
   },
   "attachments.save": {
     "description": "Button tooltip on an attachment",

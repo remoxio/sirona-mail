@@ -266,11 +266,10 @@ impl MailWindow {
                 Some(_) => self.html_body(key.clone(), cx).into_any_element(),
                 None => loading("body-loading", IconName::Mail, sm_core::t!("reading.loading"), muted),
             })
-            // An opened attachment over the whole mail, the mail dimmed around it.
+            // An opened attachment covers the whole mail.
             .relative()
             .when_some(self.attachment_pane.as_ref().filter(|(shown, _, _)| *shown == key), |pane, (_, name, view)| {
-                let backdrop = cx.theme().overlay;
-                pane.child(div().absolute().inset_0().bg(backdrop).occlude().child(self.attachment_frame(
+                pane.child(div().absolute().inset_0().occlude().child(self.attachment_frame(
                     name.clone(),
                     view.clone(),
                     true,

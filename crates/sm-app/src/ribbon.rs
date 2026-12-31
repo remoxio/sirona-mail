@@ -16,6 +16,8 @@ pub enum Look {
 }
 
 impl Look {
+    pub const ICON: Look = Look::Bar { icons: true, labels: false };
+
     pub fn button(self, button: Button, icon: impl Into<Icon>, label: String) -> Button {
         let button = button.ghost().tooltip(label.clone());
         match self {
@@ -194,11 +196,7 @@ fn probe(cell: impl Fn(Pixels) -> bool + 'static) -> impl IntoElement {
 }
 
 impl MailWindow {
-    pub(crate) fn command_bar(&self, window: &Window, cx: &mut Context<Self>) -> AnyElement {
-        let search = Input::new(&self.search[self.view as usize])
-            .prefix(Icon::new(IconName::Search).small())
-            .when_some(Kbd::global_binding_for_action(&FocusSearch, window), Input::suffix);
-        let search = div().w(px(400.)).min_w(px(160.)).child(search);
+    pub(crate) fn command_bar(&self, cx: &mut Context<Self>) -> AnyElement {
         let (border, fill) = (cx.theme().border, cx.theme().title_bar);
         let mail = cx.weak_entity();
         let panel = hsla_of(Surfaces::get(cx).panel);
@@ -232,7 +230,7 @@ impl MailWindow {
                     })
                     .child(pane);
                 let area = self.overflowing(looks, 0, true, false, |this, look, cx| this.home(look, cx), cx);
-                bar.child(area).child(search).into_any_element()
+                bar.child(area).into_any_element()
             }
             CommandBar::Ribbon | CommandBar::Simplified => {
                 // Home, then the tabs with something to run here: Folder only in Mail.
@@ -282,15 +280,7 @@ impl MailWindow {
                         }))
                     }));
                 let collapsed = self.settings.ribbon_collapsed;
-                let head = h_flex()
-                    .px_2()
-                    .pt_0p5()
-                    .gap_2()
-                    .bg(fill)
-                    .child(pane)
-                    .child(tabs)
-                    .child(div().flex_1())
-                    .child(search);
+                let head = h_flex().px_2().pt_0p5().gap_2().bg(fill).child(pane).child(tabs);
                 let head = head.when(collapsed, |head| head.pb_1().border_b_1().border_color(border));
                 let ribbon = v_flex()
                     .id("ribbon")
@@ -413,7 +403,7 @@ impl MailWindow {
                     group(t("ribbon.new"), [new.into_any_element()]),
                     group(t("ribbon.go_to"), go),
                     Group { apart: true, ..group(t("ribbon.arrange"), spans) },
-                    group(t("ribbon.show"), [tasks]),
+                    group(t("ribbon.show"), [self.search_button(look, cx).into_any_element(), tasks]),
                 ]
             }
             View::People => {

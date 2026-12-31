@@ -224,7 +224,8 @@ impl MailWindow {
             .px_3()
             .border_b_1()
             .border_color(border)
-            .child(div().flex_1().text_base().font_semibold().child(name));
+            .child(div().flex_1().text_base().font_semibold().child(name))
+            .child(self.search_button(crate::Look::ICON, cx));
         let query = &self.query[View::Tasks as usize];
         let shown: Vec<&Task> = tasks
             .iter()
@@ -247,7 +248,10 @@ impl MailWindow {
             }
             false => div().id("task-rows").flex_1().min_h_0().overflow_y_scroll().child(rows).into_any_element(),
         };
-        pane.child(header).child(div().p_2().child(Input::new(&self.new_task))).child(body)
+        pane.child(header)
+            .children(self.search_row(cx))
+            .child(div().p_2().child(Input::new(&self.new_task)))
+            .child(body)
     }
 
     pub fn task_entered(&mut self, window: &mut Window, cx: &mut Context<Self>) {
