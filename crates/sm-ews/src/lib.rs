@@ -16,9 +16,9 @@ use roxmltree::{Document, Node};
 use serde::{Deserialize, Serialize};
 use sm_core::{
     Attendee, AutoReply, Busy, Calendar, CalendarBackend, CalendarEvent, Contact, ContactBackend, Error, Folder,
-    FolderChange, FolderRole, MailBackend, Mailbox, MessageBody, MessageSummary, NewAttachment, Note, Outgoing, Repeat,
-    Reply, Respond, Result, Rule, ShowAs, Standing, Storage, Task, TaskList, changed_elsewhere, meeting_link, mime,
-    other, search, timed,
+    FolderChange, FolderRole, Identity, MailBackend, Mailbox, MessageBody, MessageSummary, NewAttachment, Note,
+    Outgoing, Repeat, Reply, Respond, Result, Rule, ShowAs, Standing, Storage, Task, TaskList, changed_elsewhere,
+    meeting_link, mime, other, search, timed,
 };
 
 const NTLM: &str = "the server wants a sign-in other than Basic or NTLM, which Sirona Mail doesn't speak";
@@ -772,6 +772,33 @@ fn contact(item: Node) -> Option<Contact> {
 }
 
 impl EwsBackend {
+    fn options_name(&self, prefix: &str) -> String {
+        let root = self.distinguished("root");
+        format!(r#"<{prefix}:UserConfigurationName Name="OWA.UserOptions">{root}</{prefix}:UserConfigurationName>"#)
+    }
+
+    // Outlook on the web's settings: name, value and the whole entry; empty before their first use, None where there are none.
+    async fn web_options(&self) -> Result<Option<Vec<(String, String, String)>>> {
+        let body = format!(
+            "<m:GetUserConfiguration>{}<m:UserConfigurationProperties>Dictionary</m:UserConfigurationProperties></m:GetUserConfiguration>",
+            self.options_name("m")
+        );
+        let answer = self.soap("GetUserConfiguration", &body).await?;
+        let doc = parse(&answer)?;
+        if found(&doc, "ResponseCode").next().and_then(|code| code.text()) == Some("ErrorItemNotFound") {
+            return Ok(Some(Vec::new()));
+        }
+        // grommunio takes them, keeps nothing, and answers without a dictionary.
+        if refused(&doc).is_err() || found(&doc, "Dictionary").next().is_none() {
+            return Ok(None);
+        }
+        let part = |entry: Node, name: &str| child(entry, name).map(|part| text(part, "Value")).unwrap_or_default();
+        let options = found(&doc, "DictionaryEntry");
+        let options =
+            options.map(|entry| (part(entry, "DictionaryKey"), part(entry, "DictionaryValue"), reprinted(entry, 0)));
+        Ok(Some(options.collect()))
+    }
+
     fn distinguished(&self, name: &str) -> String {
         distinguished_in(name, self.settings.mailbox.as_deref())
     }
@@ -1249,6 +1276,40 @@ impl MailBackend for EwsBackend {
             .map(|answer| found_in(answer, "Value").next()?.text()?.parse().ok());
         let folders = folders.iter().zip(sizes).filter_map(|(id, size)| Some((id.clone(), size?))).collect();
         Ok(Storage { folders, ..Storage::default() })
+    }
+
+    // Exchange keeps one signature, Outlook on the web's, and tells no address here.
+    async fn identities(&mut self) -> Result<Vec<Identity>> {
+        let signature = self.web_options().await?.map(|options| {
+            let html = options.into_iter().find(|(name, ..)| name == "signaturehtml");
+            html.map(|(_, html, _)| html).unwrap_or_default()
+        });
+        Ok(vec![Identity { address: String::new(), name: String::new(), signature, default: true }])
+    }
+
+    async fn set_signature(&mut self, _: &str, html: &str) -> Result<()> {
+        let known = self.web_options().await?.ok_or_else(|| other("this server keeps no signatures"))?;
+        let text = mime::text_of_html(html);
+        let on = if html.is_empty() { "false" } else { "true" };
+        let new = [
+            ("signaturehtml", "String", html),
+            ("signaturetext", "String", &text),
+            ("autoaddsignature", "Boolean", on),
+        ];
+        let kept = known.iter().filter(|(name, ..)| new.iter().all(|(changed, ..)| changed != name));
+        let mut entries: String = kept.map(|(.., entry)| entry.as_str()).collect();
+        for (name, kind, value) in new {
+            entries += &format!(
+                "<t:DictionaryEntry><t:DictionaryKey><t:Type>String</t:Type><t:Value>{name}</t:Value></t:DictionaryKey><t:DictionaryValue><t:Type>{kind}</t:Type><t:Value>{}</t:Value></t:DictionaryValue></t:DictionaryEntry>",
+                escape(value)
+            );
+        }
+        let operation = if known.is_empty() { "CreateUserConfiguration" } else { "UpdateUserConfiguration" };
+        let body = format!(
+            "<m:{operation}><m:UserConfiguration>{}<t:Dictionary>{entries}</t:Dictionary></m:UserConfiguration></m:{operation}>",
+            self.options_name("t")
+        );
+        self.call(operation, &body).await.map(drop)
     }
 
     async fn auto_reply(&mut self) -> Result<AutoReply> {

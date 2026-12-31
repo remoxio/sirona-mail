@@ -185,9 +185,6 @@
   "account.field.sender.placeholder": {
     "message": "Vaše ime"
   },
-  "account.field.signature": {
-    "message": "Potpis"
-  },
   "account.field.smtp": {
     "message": "SMTP poslužitelj"
   },
@@ -3772,5 +3769,68 @@
   },
   "rich.picture_too_large": {
     "message": "Slika je prevelika; može imati do {size}."
+  },
+  "signatures.title": {
+    "message": "Potpisi"
+  },
+  "signatures.first": {
+    "message": "Potpis"
+  },
+  "signatures.name": {
+    "message": "Naziv"
+  },
+  "signatures.add": {
+    "message": "Novi potpis"
+  },
+  "signatures.edit": {
+    "message": "Uredi"
+  },
+  "signatures.remove": {
+    "message": "Izbriši"
+  },
+  "signatures.remove.title": {
+    "message": "Izbrisati „{name}“?"
+  },
+  "signatures.remove.text": {
+    "message": "Već napisane poruke ga zadržavaju."
+  },
+  "signatures.on_server": {
+    "message": "Na poslužitelju"
+  },
+  "signatures.in_app": {
+    "message": "U ovoj aplikaciji"
+  },
+  "signatures.server": {
+    "message": "Potpis s poslužitelja"
+  },
+  "signatures.none": {
+    "message": "Bez potpisa"
+  },
+  "signatures.for_new": {
+    "message": "Za nove poruke"
+  },
+  "signatures.for_replies": {
+    "message": "Za odgovore i prosljeđivanja"
+  },
+  "signatures.no_name": {
+    "message": "Dajte potpisu naziv."
+  },
+  "signatures.same_name": {
+    "message": "Već postoji potpis s nazivom „{name}“."
+  },
+  "signatures.save_failed": {
+    "message": "Potpis se nije mogao spremiti: {reason}"
+  },
+  "signatures.note.app": {
+    "message": "Poslužitelj ovog računa nema mjesto za potpise koje bi aplikacije mogle koristiti, pa se čuvaju u ovoj aplikaciji."
+  },
+  "signatures.note.server": {
+    "message": "Potpis s poslužitelja koriste i vaše druge aplikacije za poštu i web. Ostali se čuvaju u ovoj aplikaciji."
+  },
+  "composer.signature": {
+    "message": "Potpis"
+  },
+  "composer.signature.edit": {
+    "message": "Uredi potpise…"
   }
 }

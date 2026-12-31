@@ -34,6 +34,7 @@ pub mod respond;
 pub mod rich;
 pub mod rules;
 pub mod search;
+pub mod signatures;
 pub mod snooze;
 pub mod storage;
 pub mod templates;
@@ -588,7 +589,8 @@ pub fn topic(subject: &str) -> &str {
 pub struct Identity {
     pub address: String,
     pub name: String,
-    pub signature: String,
+    // HTML; None where the server keeps none.
+    pub signature: Option<String>,
     pub default: bool,
 }
 
@@ -767,6 +769,10 @@ pub trait MailBackend: Send {
     // The addresses to send from that the server keeps, the main one marked default.
     fn identities(&mut self) -> impl Future<Output = Result<Vec<Identity>>> + Send {
         async { Ok(Vec::new()) }
+    }
+    // The one the server keeps for an own address; empty takes it away.
+    fn set_signature(&mut self, _address: &str, _html: &str) -> impl Future<Output = Result<()>> + Send {
+        async { Err(Error::Other("this server keeps no signatures".into())) }
     }
     // Others' mailboxes this sign-in can open that the server can tell; Exchange and Graph tell none.
     fn shared_mailboxes(&mut self) -> impl Future<Output = Result<Vec<SharedMailbox>>> + Send {

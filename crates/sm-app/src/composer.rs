@@ -1,4 +1,6 @@
+use crate::account_pages::AccountPage;
 use crate::respond::shown;
+use crate::signatures_page;
 use std::path::PathBuf;
 
 use chrono::Local;
@@ -14,6 +16,7 @@ use gpui_kit::prelude::FluentBuilder;
 use gpui_kit::*;
 use gpui_look::dialogs::window::question;
 use sm_core::l10n::tr;
+use sm_core::signatures::{Pick, Signatures};
 use sm_core::t;
 use sm_core::templates::{self, Template};
 use sm_core::{Attachment, FolderRole, Identity, Mailbox, MessageSummary, Original, Outgoing, Respond};
@@ -55,7 +58,7 @@ fn mailbox(identity: &Identity) -> Mailbox {
 fn signed(signature: &str) -> String {
     match signature.is_empty() {
         true => String::new(),
-        false => format!("\n\n-- \n{signature}"),
+        false => format!("\n\n-- \n{}", sm_core::mime::text_of_html(signature)),
     }
 }
 
@@ -71,8 +74,10 @@ pub struct Composer {
     // The addresses to send from, each with its account's address.
     identities: Vec<(String, Identity)>,
     choice: Option<Choice>,
-    // Signature last inserted, swapped while still present.
+    // Signature last inserted, as HTML, swapped while still present; and which one that is.
     signature: String,
+    signatures: Signatures,
+    pick: Pick,
     // The original as plain quoted text, for the AI to read.
     quote: String,
     original: Option<Original>,
@@ -141,6 +146,7 @@ impl MailWindow {
         }
         self.composers.retain(|_, (_, composer)| composer.upgrade().is_some());
         self.composed += 1;
+        let signatures = self.signatures_of(&self.accounts[account].address);
         let (number, mail, appearance) = (self.composed, cx.weak_entity(), self.settings.appearance);
         let app = cx.try_global::<gpui_look::frame::AppWindow>().cloned();
         let options = WindowOptions {
@@ -158,7 +164,15 @@ impl MailWindow {
         if tabbed {
             let composer = cx.new(|cx| Composer {
                 ai,
-                ..Composer::new(mail, number, (identities, people), (appearance, true, font), draft, window, cx)
+                ..Composer::new(
+                    mail,
+                    number,
+                    (identities, people, signatures),
+                    (appearance, true, font),
+                    draft,
+                    window,
+                    cx,
+                )
             });
             self.composers.insert(number, (None, composer.downgrade()));
             return self.write_in_tab(composer, cx);
@@ -166,7 +180,15 @@ impl MailWindow {
         let build = |window: &mut Window, cx: &mut App| {
             cx.new(|cx| Composer {
                 ai,
-                ..Composer::new(mail, number, (identities, people), (appearance, false, font), draft, window, cx)
+                ..Composer::new(
+                    mail,
+                    number,
+                    (identities, people, signatures),
+                    (appearance, false, font),
+                    draft,
+                    window,
+                    cx,
+                )
             })
         };
         match gpui_kit::open_window(options, cx, build) {
@@ -180,7 +202,7 @@ impl MailWindow {
         }
     }
 
-    // The account's own addresses, its signature on each: accounts are kept apart.
+    // The account's own addresses: accounts are kept apart.
     pub fn senders(&self, account: usize) -> Vec<(usize, Identity)> {
         let Some(own) = self.engine.sender(account).filter(|_| self.offers(account, crate::session::View::Mail)) else {
             return Vec::new();
@@ -189,15 +211,21 @@ impl MailWindow {
         let mut found = self.identities.get(&account).cloned().unwrap_or_default();
         if found.is_empty() {
             let (address, name) = (own.address.clone(), own.name.clone());
-            found.push(Identity { address, name, signature: String::new(), default: true });
+            found.push(Identity { address, name, signature: None, default: true });
         }
+        for identity in &mut found {
+            let given = config.and_then(|config| config.sender.clone());
+            if let Some(name) = given.filter(|_| identity.address.eq_ignore_ascii_case(&own.address)) {
+                identity.name = name;
+            } else if identity.name.is_empty() {
+                identity.name = own.name.clone();
+            }
+        }
+        let signature = found.iter().find(|identity| identity.default).and_then(|main| main.signature.clone());
         let aliases = config.into_iter().flat_map(|config| &config.aliases);
         for mailbox in aliases.flat_map(|alias| sm_core::parse_addresses(alias).unwrap_or_default()) {
             let name = if mailbox.name.is_empty() { own.name.clone() } else { mailbox.name };
-            found.push(Identity { address: mailbox.address, name, signature: String::new(), default: false });
-        }
-        if let Some(signature) = config.map(|config| &config.signature).filter(|signature| !signature.is_empty()) {
-            found.iter_mut().for_each(|identity| identity.signature = signature.clone());
+            found.push(Identity { address: mailbox.address, name, signature: signature.clone(), default: false });
         }
         found.into_iter().map(|identity| (account, identity)).collect()
     }
@@ -321,7 +349,7 @@ impl Composer {
         mail: WeakEntity<MailWindow>,
         number: u64,
         // From whom, and to whom it may go.
-        (identities, people): (Vec<(String, Identity)>, Vec<Mailbox>),
+        (identities, people, signatures): (Vec<(String, Identity)>, Vec<Mailbox>, Signatures),
         (appearance, tabbed, font): (Appearance, bool, sm_core::rich::Font),
         mut draft: Option<Draft>,
         window: &mut Window,
@@ -341,7 +369,10 @@ impl Composer {
             .or_else(|| identities.iter().position(|(_, identity)| identity.default))
             .unwrap_or(0);
         let (account, identity) = identities[chosen].clone();
-        let (from, mut signature) = (mailbox(&identity), signed(&identity.signature));
+        let answers = draft.as_ref().is_some_and(|draft| draft.original.is_some());
+        let pick = signatures_page::pick(&signatures, answers).clone();
+        let mut signature = signatures.html(&pick, identity.signature.as_deref()).to_string();
+        let from = mailbox(&identity);
         // A saved draft has its signature already.
         if draft.as_ref().is_some_and(|draft| draft.signed) {
             signature.clear();
@@ -350,19 +381,21 @@ impl Composer {
             draft.as_ref().map_or_else(Default::default, |draft| (draft.text.clone(), draft.quote.clone()));
         // A message taken up again as it was; a new one as text, signature and the original, an HTML one as it looked.
         let lines = sm_core::rich::paragraphs;
-        let sign = signature.trim_start();
-        let mut own = match sign.is_empty() {
+        let mut own = match signature.is_empty() {
             true => lines(&written),
-            false => lines(&format!("{written}\n")) + &sm_core::rich::signature(sign),
+            false => lines(&format!("{written}\n")) + &sm_core::rich::signature(&signature),
         };
         let quoted = draft.as_ref().and_then(|draft| draft.quoted.clone());
         if quoted.is_none() && !quote.is_empty() {
-            own += &lines(quote.strip_prefix('\n').unwrap_or(&quote));
+            own += &sm_core::rich::original(quote.strip_prefix('\n').unwrap_or(&quote));
         }
         let taken_up = draft.as_ref().and_then(|draft| draft.html.as_deref()).map(sm_core::rich::unwrapped);
         let opening = page::Opening { own, quoted, draft: taken_up };
-        let pictures = page::Pictures::new(draft.as_ref().is_some_and(|draft| draft.remote));
-        let page = page::Page::new(opening, format!("{written}{signature}{quote}"));
+        let pictures = page::Pictures::new(draft.as_ref().is_some_and(|draft| draft.remote), {
+            let server = identities.iter().filter_map(|(_, identity)| identity.signature.as_deref());
+            signatures.list.iter().map(|signature| signature.html.as_str()).chain(server).collect()
+        });
+        let page = page::Page::new(opening, format!("{written}{}{quote}", signed(&signature)));
         if let Some(draft) = &draft {
             let list = |list: &[Mailbox]| list.iter().map(shown).collect::<Vec<_>>().join(", ");
             let filled = [list(&draft.to), list(&draft.cc), list(&draft.bcc)];
@@ -467,6 +500,8 @@ impl Composer {
             identities,
             choice,
             signature,
+            signatures,
+            pick,
             quote,
             original,
             forwarded,
@@ -554,15 +589,54 @@ impl Composer {
 
     fn pick(&mut self, at: usize, cx: &mut Context<Self>) {
         let Some((account, identity)) = self.identities.get(at).cloned() else { return };
-        let (from, signature) = (mailbox(&identity), signed(&identity.signature));
+        let signature = self.signatures.html(&self.pick, identity.signature.as_deref()).to_string();
         self.account = account;
-        let [old, new] = [&self.signature, &signature]
-            .map(|text| text.trim_start())
-            .map(|text| if text.is_empty() { String::new() } else { sm_core::rich::paragraphs(text) });
+        self.from = mailbox(&identity);
+        let [old, new] = [&self.signature, &signature].map(|html| sm_core::rich::signature(html));
         self.script(&crate::web::call!("sign", old, new, !self.written(cx)), cx);
         self.signature = signature;
-        self.from = from;
         cx.notify();
+    }
+
+    fn sign_with(&mut self, pick: Pick, window: &mut Window, cx: &mut Context<Self>) {
+        let own = self.identities.iter().find(|(_, identity)| identity.address == self.from.address);
+        let server = own.and_then(|(_, identity)| identity.signature.as_deref());
+        self.signature = self.signatures.html(&pick, server).to_string();
+        self.pick = pick;
+        self.command(crate::web::call!("place", sm_core::rich::signature(&self.signature)), window, cx);
+    }
+
+    // As the settings have them now.
+    pub(crate) fn signature_button(&self, look: Look) -> impl IntoElement + use<> {
+        let (composer, mail, address) = (self.this.clone(), self.mail.clone(), self.account.clone());
+        let pick = self.pick.clone();
+        let server = self.identities.iter().any(|(_, identity)| identity.signature.is_some());
+        look.button(Button::new("signature"), IconName::Signature, t!("composer.signature")).dropdown_menu(
+            move |menu, _, cx| {
+                let all = mail.upgrade().map(|mail| mail.read(cx).signatures_of(&address)).unwrap_or_default();
+                let menu = signatures_page::choices(&all, server).into_iter().fold(menu, |menu, (label, choice)| {
+                    let (composer, all, on) = (composer.clone(), all.clone(), choice == pick);
+                    menu.item(PopupMenuItem::new(label).checked(on).on_click(move |_, window, cx| {
+                        let _ = composer.update(cx, |this, cx| {
+                            this.signatures = all.clone();
+                            this.sign_with(choice.clone(), window, cx)
+                        });
+                    }))
+                });
+                let (mail, address) = (mail.clone(), address.clone());
+                menu.separator().item(PopupMenuItem::new(t!("composer.signature.edit")).on_click(move |_, _, cx| {
+                    let (mail, address) = (mail.clone(), address.clone());
+                    let Ok(home) = mail.read_with(cx, |mail, _| mail.home) else { return };
+                    home.run(cx, move |window, cx| {
+                        let _ = mail.update(cx, |mail, cx| {
+                            if let Some(account) = mail.account_of(&address) {
+                                mail.open_account_page(account, AccountPage::Signatures, window, cx);
+                            }
+                        });
+                    });
+                }))
+            },
+        )
     }
 
     // Closing keeps what was written in Drafts; false when it closes itself a moment later.
@@ -1029,22 +1103,7 @@ impl Render for Composer {
             .on_click(cx.listener(|composer, _, window, cx| composer.discard(window, cx)));
         let toolbar = match ribbon {
             true => self.ribbon_bar(command_bar, send, discard, cx),
-            false => h_flex()
-                .min_h(px(44.))
-                .py(px(3.))
-                .flex_shrink_0()
-                .px_2()
-                .gap_1()
-                .bg(bar)
-                .border_b_1()
-                .border_color(border)
-                .child(send)
-                .child(self.later_button(look))
-                .child(self.templates_button(look))
-                .children(self.ai_button(look))
-                .child(self.attach_button(look))
-                .child(self.receipt_button(look))
-                .child(discard),
+            false => self.plain_bar(send, discard).bg(bar).border_b_1().border_color(border),
         };
         v_flex()
             .size_full()

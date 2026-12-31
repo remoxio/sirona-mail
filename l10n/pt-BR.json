@@ -185,9 +185,6 @@
   "account.field.sender.placeholder": {
     "message": "Seu nome"
   },
-  "account.field.signature": {
-    "message": "Assinatura"
-  },
   "account.field.smtp": {
     "message": "Servidor SMTP"
   },
@@ -3772,5 +3769,68 @@
   },
   "rich.picture_too_large": {
     "message": "A imagem é grande demais; pode ter até {size}."
+  },
+  "signatures.title": {
+    "message": "Assinaturas"
+  },
+  "signatures.first": {
+    "message": "Assinatura"
+  },
+  "signatures.name": {
+    "message": "Nome"
+  },
+  "signatures.add": {
+    "message": "Nova assinatura"
+  },
+  "signatures.edit": {
+    "message": "Editar"
+  },
+  "signatures.remove": {
+    "message": "Excluir"
+  },
+  "signatures.remove.title": {
+    "message": "Excluir “{name}”?"
+  },
+  "signatures.remove.text": {
+    "message": "As mensagens já escritas a mantêm."
+  },
+  "signatures.on_server": {
+    "message": "No servidor"
+  },
+  "signatures.in_app": {
+    "message": "Neste aplicativo"
+  },
+  "signatures.server": {
+    "message": "A assinatura do servidor"
+  },
+  "signatures.none": {
+    "message": "Sem assinatura"
+  },
+  "signatures.for_new": {
+    "message": "Para novas mensagens"
+  },
+  "signatures.for_replies": {
+    "message": "Para respostas e encaminhamentos"
+  },
+  "signatures.no_name": {
+    "message": "Dê um nome à assinatura."
+  },
+  "signatures.same_name": {
+    "message": "Já existe uma assinatura chamada “{name}”."
+  },
+  "signatures.save_failed": {
+    "message": "Não foi possível salvar a assinatura: {reason}"
+  },
+  "signatures.note.app": {
+    "message": "O servidor desta conta não tem um lugar para assinaturas que os aplicativos possam usar, por isso elas ficam neste aplicativo."
+  },
+  "signatures.note.server": {
+    "message": "A assinatura do servidor também é usada pelos seus outros aplicativos de email e na Web. As demais ficam neste aplicativo."
+  },
+  "composer.signature": {
+    "message": "Assinatura"
+  },
+  "composer.signature.edit": {
+    "message": "Editar assinaturas…"
   }
 }

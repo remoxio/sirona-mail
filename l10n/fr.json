@@ -185,9 +185,6 @@
   "account.field.sender.placeholder": {
     "message": "Votre nom"
   },
-  "account.field.signature": {
-    "message": "Signature"
-  },
   "account.field.smtp": {
     "message": "Serveur SMTP"
   },
@@ -3772,5 +3769,68 @@
   },
   "rich.picture_too_large": {
     "message": "L’image est trop grande ; elle peut faire jusqu’à {size}."
+  },
+  "signatures.title": {
+    "message": "Signatures"
+  },
+  "signatures.first": {
+    "message": "Signature"
+  },
+  "signatures.name": {
+    "message": "Nom"
+  },
+  "signatures.add": {
+    "message": "Nouvelle signature"
+  },
+  "signatures.edit": {
+    "message": "Modifier"
+  },
+  "signatures.remove": {
+    "message": "Supprimer"
+  },
+  "signatures.remove.title": {
+    "message": "Supprimer « {name} » ?"
+  },
+  "signatures.remove.text": {
+    "message": "Les messages déjà écrits la conservent."
+  },
+  "signatures.on_server": {
+    "message": "Sur le serveur"
+  },
+  "signatures.in_app": {
+    "message": "Dans cette application"
+  },
+  "signatures.server": {
+    "message": "La signature du serveur"
+  },
+  "signatures.none": {
+    "message": "Aucune signature"
+  },
+  "signatures.for_new": {
+    "message": "Pour les nouveaux messages"
+  },
+  "signatures.for_replies": {
+    "message": "Pour les réponses et les transferts"
+  },
+  "signatures.no_name": {
+    "message": "Donnez un nom à la signature."
+  },
+  "signatures.same_name": {
+    "message": "Il existe déjà une signature nommée « {name} »."
+  },
+  "signatures.save_failed": {
+    "message": "La signature n’a pas pu être enregistrée : {reason}"
+  },
+  "signatures.note.app": {
+    "message": "Le serveur de ce compte n’offre pas aux applications de place pour les signatures ; elles sont donc conservées dans cette application."
+  },
+  "signatures.note.server": {
+    "message": "La signature du serveur sert aussi à vos autres applications de messagerie et sur le Web. Les autres sont conservées dans cette application."
+  },
+  "composer.signature": {
+    "message": "Signature"
+  },
+  "composer.signature.edit": {
+    "message": "Modifier les signatures…"
   }
 }

@@ -185,9 +185,6 @@
   "account.field.sender.placeholder": {
     "message": "Sinu nimi"
   },
-  "account.field.signature": {
-    "message": "Allkiri"
-  },
   "account.field.smtp": {
     "message": "SMTP-server"
   },
@@ -3772,5 +3769,68 @@
   },
   "rich.picture_too_large": {
     "message": "Pilt on liiga suur; lubatud on kuni {size}."
+  },
+  "signatures.title": {
+    "message": "Allkirjad"
+  },
+  "signatures.first": {
+    "message": "Allkiri"
+  },
+  "signatures.name": {
+    "message": "Nimi"
+  },
+  "signatures.add": {
+    "message": "Uus allkiri"
+  },
+  "signatures.edit": {
+    "message": "Muuda"
+  },
+  "signatures.remove": {
+    "message": "Kustuta"
+  },
+  "signatures.remove.title": {
+    "message": "Kas kustutada „{name}“?"
+  },
+  "signatures.remove.text": {
+    "message": "Juba kirjutatud kirjades jääb see alles."
+  },
+  "signatures.on_server": {
+    "message": "Serveris"
+  },
+  "signatures.in_app": {
+    "message": "Selles rakenduses"
+  },
+  "signatures.server": {
+    "message": "Serveri allkiri"
+  },
+  "signatures.none": {
+    "message": "Allkirjata"
+  },
+  "signatures.for_new": {
+    "message": "Uutele kirjadele"
+  },
+  "signatures.for_replies": {
+    "message": "Vastustele ja edastustele"
+  },
+  "signatures.no_name": {
+    "message": "Anna allkirjale nimi."
+  },
+  "signatures.same_name": {
+    "message": "Allkiri nimega „{name}“ on juba olemas."
+  },
+  "signatures.save_failed": {
+    "message": "Allkirja ei saanud salvestada: {reason}"
+  },
+  "signatures.note.app": {
+    "message": "Selle konto serveris pole rakendustele kasutatavat kohta allkirjade jaoks, seega hoitakse neid selles rakenduses."
+  },
+  "signatures.note.server": {
+    "message": "Serveri allkirja kasutavad ka sinu teised meilirakendused ja veeb. Teisi hoitakse selles rakenduses."
+  },
+  "composer.signature": {
+    "message": "Allkiri"
+  },
+  "composer.signature.edit": {
+    "message": "Muuda allkirju…"
   }
 }

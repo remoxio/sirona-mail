@@ -185,9 +185,6 @@
   "account.field.sender.placeholder": {
     "message": "내 이름"
   },
-  "account.field.signature": {
-    "message": "서명"
-  },
   "account.field.smtp": {
     "message": "SMTP 서버"
   },
@@ -3772,5 +3769,68 @@
   },
   "rich.picture_too_large": {
     "message": "그림이 너무 큽니다. 최대 {size}까지 가능합니다."
+  },
+  "signatures.title": {
+    "message": "서명"
+  },
+  "signatures.first": {
+    "message": "서명"
+  },
+  "signatures.name": {
+    "message": "이름"
+  },
+  "signatures.add": {
+    "message": "새 서명"
+  },
+  "signatures.edit": {
+    "message": "편집"
+  },
+  "signatures.remove": {
+    "message": "삭제"
+  },
+  "signatures.remove.title": {
+    "message": "“{name}”을(를) 삭제할까요?"
+  },
+  "signatures.remove.text": {
+    "message": "이미 작성한 메시지에는 남아 있습니다."
+  },
+  "signatures.on_server": {
+    "message": "서버에 있음"
+  },
+  "signatures.in_app": {
+    "message": "이 앱에 있음"
+  },
+  "signatures.server": {
+    "message": "서버의 서명"
+  },
+  "signatures.none": {
+    "message": "서명 없음"
+  },
+  "signatures.for_new": {
+    "message": "새 메시지용"
+  },
+  "signatures.for_replies": {
+    "message": "회신 및 전달용"
+  },
+  "signatures.no_name": {
+    "message": "서명의 이름을 입력하세요."
+  },
+  "signatures.same_name": {
+    "message": "이름이 “{name}”인 서명이 이미 있습니다."
+  },
+  "signatures.save_failed": {
+    "message": "서명을 저장할 수 없습니다: {reason}"
+  },
+  "signatures.note.app": {
+    "message": "이 계정의 서버에는 앱이 사용할 수 있는 서명 보관 장소가 없어 이 앱에 보관합니다."
+  },
+  "signatures.note.server": {
+    "message": "서버의 서명은 다른 메일 앱과 웹에서도 사용됩니다. 나머지는 이 앱에 보관합니다."
+  },
+  "composer.signature": {
+    "message": "서명"
+  },
+  "composer.signature.edit": {
+    "message": "서명 편집…"
   }
 }

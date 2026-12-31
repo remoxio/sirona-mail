@@ -1,7 +1,7 @@
 use gpui_kit::assets::IconName;
 use gpui_kit::component::button::{Button, ButtonVariants};
 use gpui_kit::component::checkbox::Checkbox;
-use gpui_kit::component::input::{Input, InputEvent, InputState, Textarea, TextareaState};
+use gpui_kit::component::input::{Input, InputEvent, InputState};
 use gpui_kit::component::notification::Notification;
 use gpui_kit::component::radio::{Radio, RadioGroup};
 use gpui_kit::component::{ActiveTheme, Disableable, Icon, Sizable, StyledExt, WindowExt, h_flex, v_flex};
@@ -358,7 +358,10 @@ impl MailWindow {
             return window.push_notification(note, cx);
         }
         match sm_engine::remove_account(&self.profile, &address) {
-            Ok(()) => self.reload(Some(address), window, cx),
+            Ok(()) => {
+                self.forget_signatures(&address);
+                self.reload(Some(address), window, cx)
+            }
             Err(problem) => window.push_notification(Notification::error(problem), cx),
         }
     }
@@ -388,7 +391,6 @@ pub struct AccountDialog {
     incoming: Incoming,
     // Keeps Enter working on pages without inputs.
     focus: FocusHandle,
-    signature: Entity<TextareaState>,
     // Up to three letters as the icon, and how a picture or site icon went.
     letters: Entity<InputState>,
     icon_note: Option<SharedString>,
@@ -496,9 +498,6 @@ impl AccountDialog {
         };
         let step = if account.is_some() { CONNECT } else { PROVIDER };
         let focus = cx.focus_handle();
-        let signature = cx.new(|cx| TextareaState::new(window, cx));
-        let written = account.map(|account| account.signature.clone()).unwrap_or_default();
-        signature.update(cx, |signature, cx| signature.set_value(written, window, cx));
         let typed = account_icon::letters(&icon).unwrap_or_default().to_string();
         let letters = cx.new(|cx| InputState::new(window, cx).placeholder("Aa").default_value(typed));
         let _letters = cx.subscribe(&letters, |this: &mut Self, letters, event: &InputEvent, cx| {
@@ -529,7 +528,6 @@ impl AccountDialog {
             smtp_user: None,
             incoming: protocol,
             focus,
-            signature,
             letters,
             icon_note: None,
             _letters,
@@ -717,7 +715,6 @@ impl AccountDialog {
                     self.editing.as_ref().map_or((true, true), |before| (before.calendar, before.contacts));
             }
         }
-        account.signature = self.signature.read(cx).value().trim_end().to_string();
         account.aliases = match sm_core::parse_addresses(&self.text(Field::Aliases, cx)) {
             Ok(list) => list.iter().map(crate::respond::shown).collect(),
             Err(problem) => return Err((FINISH, t!("account.problem.aliases", reason = problem))),
@@ -728,7 +725,7 @@ impl AccountDialog {
         let looks_only = self.editing.as_ref().is_some_and(|before| {
             let mut same = before.clone();
             (same.name, same.color, same.icon) = (account.name.clone(), account.color, account.icon.clone());
-            (same.signature, same.aliases) = (account.signature.clone(), account.aliases.clone());
+            same.aliases = account.aliases.clone();
             same == account
         });
         Ok((account, password.clone(), !looks_only || !password.is_empty()))
@@ -1315,13 +1312,6 @@ impl AccountDialog {
             .child(row(t!("account.field.colour"), self.swatches(cx)))
             .child(row(t!("account.field.icon"), self.icons(cx)))
             .child(self.field(t!("account.field.aliases"), Field::Aliases))
-            .child(
-                h_flex()
-                    .items_start()
-                    .gap_3()
-                    .child(div().w(px(LABEL)).flex_none().pt_1().child(t!("account.field.signature")))
-                    .child(div().flex_1().min_w_0().h(px(72.)).child(Textarea::new(&self.signature).h_full())),
-            )
             .when(self.editing.is_none(), |page| {
                 page.child(row("", div().pt_2().text_xs().text_color(muted).whitespace_normal().child(note)))
             })

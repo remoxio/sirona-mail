@@ -185,9 +185,6 @@
   "account.field.sender.placeholder": {
     "message": "Tên của bạn"
   },
-  "account.field.signature": {
-    "message": "Chữ ký"
-  },
   "account.field.smtp": {
     "message": "Máy chủ SMTP"
   },
@@ -3772,5 +3769,68 @@
   },
   "rich.picture_too_large": {
     "message": "Ảnh quá lớn; tối đa là {size}."
+  },
+  "signatures.title": {
+    "message": "Chữ ký"
+  },
+  "signatures.first": {
+    "message": "Chữ ký"
+  },
+  "signatures.name": {
+    "message": "Tên"
+  },
+  "signatures.add": {
+    "message": "Chữ ký mới"
+  },
+  "signatures.edit": {
+    "message": "Sửa"
+  },
+  "signatures.remove": {
+    "message": "Xóa"
+  },
+  "signatures.remove.title": {
+    "message": "Xóa “{name}”?"
+  },
+  "signatures.remove.text": {
+    "message": "Thư đã viết vẫn giữ chữ ký này."
+  },
+  "signatures.on_server": {
+    "message": "Trên máy chủ"
+  },
+  "signatures.in_app": {
+    "message": "Trong ứng dụng này"
+  },
+  "signatures.server": {
+    "message": "Chữ ký của máy chủ"
+  },
+  "signatures.none": {
+    "message": "Không có chữ ký"
+  },
+  "signatures.for_new": {
+    "message": "Cho thư mới"
+  },
+  "signatures.for_replies": {
+    "message": "Cho thư trả lời và chuyển tiếp"
+  },
+  "signatures.no_name": {
+    "message": "Hãy đặt tên cho chữ ký."
+  },
+  "signatures.same_name": {
+    "message": "Đã có chữ ký tên “{name}”."
+  },
+  "signatures.save_failed": {
+    "message": "Không lưu được chữ ký: {reason}"
+  },
+  "signatures.note.app": {
+    "message": "Máy chủ của tài khoản này không có chỗ cho chữ ký mà ứng dụng dùng được, nên chúng được giữ trong ứng dụng này."
+  },
+  "signatures.note.server": {
+    "message": "Chữ ký của máy chủ cũng được các ứng dụng thư khác của bạn và trên web sử dụng. Các chữ ký khác được giữ trong ứng dụng này."
+  },
+  "composer.signature": {
+    "message": "Chữ ký"
+  },
+  "composer.signature.edit": {
+    "message": "Sửa chữ ký…"
   }
 }

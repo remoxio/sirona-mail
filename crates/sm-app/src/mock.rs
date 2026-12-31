@@ -343,6 +343,7 @@ fn attachment(name: &str, mime: &str, size: usize) -> Attachment {
 
 #[derive(Clone)]
 struct SampleBackend {
+    signature: Arc<Mutex<String>>,
     folders: Arc<Mutex<Vec<Folder>>>,
     inbox: &'static [Message],
     read: Arc<Mutex<HashMap<u32, bool>>>,
@@ -407,6 +408,16 @@ fn numbers(ids: &[String]) -> impl Iterator<Item = u32> + '_ {
 
 impl MailBackend for SampleBackend {
     fn set_secret(&mut self, _: String) {}
+
+    async fn identities(&mut self) -> Result<Vec<sm_core::Identity>> {
+        let signature = Some(self.signature.lock().unwrap().clone());
+        Ok(vec![sm_core::Identity { address: String::new(), name: String::new(), signature, default: true }])
+    }
+
+    async fn set_signature(&mut self, _: &str, html: &str) -> Result<()> {
+        *self.signature.lock().unwrap() = html.to_string();
+        Ok(())
+    }
 
     async fn auto_reply(&mut self) -> Result<sm_core::AutoReply> {
         let html = "I'm on vacation until <b>January 3</b> and will reply when I'm back.".to_string();
@@ -877,6 +888,7 @@ pub fn start(engine: &mut Engine) -> Vec<Account> {
             let own = inbox.iter().zip(1..).filter(|(message, _)| message.from == "You");
             let moved = own.filter_map(|(_, number)| Some((number, sent.clone()?))).collect();
             let sample = SampleBackend {
+                signature: Arc::new(Mutex::new("<div><b>You</b> | Example Ltd.</div>".into())),
                 folders: Arc::new(Mutex::new(folders)),
                 inbox,
                 read: Arc::default(),
@@ -901,7 +913,8 @@ pub fn start(engine: &mut Engine) -> Vec<Account> {
                 settings: None,
                 subscriptions: Vec::new(),
             };
-            engine.add(backends, Some(account.address.clone()));
+            let index = engine.add(backends, Some(account.address.clone()));
+            engine.send(index, sm_engine::Command::Identities);
             account
         })
         .collect()

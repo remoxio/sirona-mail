@@ -185,9 +185,6 @@
   "account.field.sender.placeholder": {
     "message": "您的姓名"
   },
-  "account.field.signature": {
-    "message": "签名"
-  },
   "account.field.smtp": {
     "message": "SMTP 服务器"
   },
@@ -3772,5 +3769,68 @@
   },
   "rich.picture_too_large": {
     "message": "图片太大，最大为 {size}。"
+  },
+  "signatures.title": {
+    "message": "签名"
+  },
+  "signatures.first": {
+    "message": "签名"
+  },
+  "signatures.name": {
+    "message": "名称"
+  },
+  "signatures.add": {
+    "message": "新建签名"
+  },
+  "signatures.edit": {
+    "message": "编辑"
+  },
+  "signatures.remove": {
+    "message": "删除"
+  },
+  "signatures.remove.title": {
+    "message": "删除“{name}”？"
+  },
+  "signatures.remove.text": {
+    "message": "已写好的邮件会保留它。"
+  },
+  "signatures.on_server": {
+    "message": "在服务器上"
+  },
+  "signatures.in_app": {
+    "message": "在此应用中"
+  },
+  "signatures.server": {
+    "message": "服务器的签名"
+  },
+  "signatures.none": {
+    "message": "无签名"
+  },
+  "signatures.for_new": {
+    "message": "用于新邮件"
+  },
+  "signatures.for_replies": {
+    "message": "用于答复和转发"
+  },
+  "signatures.no_name": {
+    "message": "请为签名命名。"
+  },
+  "signatures.same_name": {
+    "message": "已有名为“{name}”的签名。"
+  },
+  "signatures.save_failed": {
+    "message": "无法保存签名：{reason}"
+  },
+  "signatures.note.app": {
+    "message": "此帐户的服务器没有可供应用使用的签名存放位置，因此签名保存在此应用中。"
+  },
+  "signatures.note.server": {
+    "message": "服务器的签名也用于您的其他邮件应用和网页版。其他签名保存在此应用中。"
+  },
+  "composer.signature": {
+    "message": "签名"
+  },
+  "composer.signature.edit": {
+    "message": "编辑签名…"
   }
 }

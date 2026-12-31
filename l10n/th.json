@@ -185,9 +185,6 @@
   "account.field.sender.placeholder": {
     "message": "ชื่อของคุณ"
   },
-  "account.field.signature": {
-    "message": "ลายเซ็น"
-  },
   "account.field.smtp": {
     "message": "เซิร์ฟเวอร์ SMTP"
   },
@@ -3772,5 +3769,68 @@
   },
   "rich.picture_too_large": {
     "message": "รูปภาพใหญ่เกินไป มีขนาดได้ไม่เกิน {size}"
+  },
+  "signatures.title": {
+    "message": "ลายเซ็น"
+  },
+  "signatures.first": {
+    "message": "ลายเซ็น"
+  },
+  "signatures.name": {
+    "message": "ชื่อ"
+  },
+  "signatures.add": {
+    "message": "ลายเซ็นใหม่"
+  },
+  "signatures.edit": {
+    "message": "แก้ไข"
+  },
+  "signatures.remove": {
+    "message": "ลบ"
+  },
+  "signatures.remove.title": {
+    "message": "ลบ “{name}” หรือไม่"
+  },
+  "signatures.remove.text": {
+    "message": "ข้อความที่เขียนไว้แล้วจะยังมีลายเซ็นนี้อยู่"
+  },
+  "signatures.on_server": {
+    "message": "บนเซิร์ฟเวอร์"
+  },
+  "signatures.in_app": {
+    "message": "ในแอปนี้"
+  },
+  "signatures.server": {
+    "message": "ลายเซ็นของเซิร์ฟเวอร์"
+  },
+  "signatures.none": {
+    "message": "ไม่มีลายเซ็น"
+  },
+  "signatures.for_new": {
+    "message": "สำหรับข้อความใหม่"
+  },
+  "signatures.for_replies": {
+    "message": "สำหรับการตอบกลับและส่งต่อ"
+  },
+  "signatures.no_name": {
+    "message": "ตั้งชื่อลายเซ็น"
+  },
+  "signatures.same_name": {
+    "message": "มีลายเซ็นชื่อ “{name}” อยู่แล้ว"
+  },
+  "signatures.save_failed": {
+    "message": "บันทึกลายเซ็นไม่ได้: {reason}"
+  },
+  "signatures.note.app": {
+    "message": "เซิร์ฟเวอร์ของบัญชีนี้ไม่มีที่เก็บลายเซ็นให้แอปใช้ จึงเก็บไว้ในแอปนี้"
+  },
+  "signatures.note.server": {
+    "message": "ลายเซ็นของเซิร์ฟเวอร์ใช้ในแอปอีเมลอื่นและบนเว็บด้วย ส่วนลายเซ็นอื่นเก็บไว้ในแอปนี้"
+  },
+  "composer.signature": {
+    "message": "ลายเซ็น"
+  },
+  "composer.signature.edit": {
+    "message": "แก้ไขลายเซ็น…"
   }
 }

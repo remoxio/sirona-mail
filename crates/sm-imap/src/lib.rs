@@ -506,12 +506,24 @@ fn labelled(label: &str, add: bool) -> String {
 }
 
 async fn statuses(session: &mut ImapSession, mailboxes: &[&str]) -> Result<HashMap<String, (u32, u32)>> {
-    for mailbox in mailboxes {
-        session.run_command(format!("STATUS {} (MESSAGES UNSEEN)", quote(mailbox))).await.map_err(lost)?;
-    }
     let mut counts = HashMap::new();
+    // One write each: Exchange garbles many small ones and hangs up.
+    for some in mailboxes.chunks(20) {
+        let asked = some.iter().enumerate();
+        let asked = asked.map(|(at, mailbox)| format!("S{at} STATUS {} (MESSAGES UNSEEN)", quote(mailbox)));
+        session.run_command_untagged(asked.collect::<Vec<_>>().join("\r\n")).await.map_err(lost)?;
+        count_answers(session, some.len(), &mut counts).await?;
+    }
+    Ok(counts)
+}
+
+async fn count_answers(
+    session: &mut ImapSession,
+    asked: usize,
+    counts: &mut HashMap<String, (u32, u32)>,
+) -> Result<()> {
     let mut done = 0;
-    while done < mailboxes.len() {
+    while done < asked {
         let response = session.read_response().await.map_err(|error| Error::Offline(error.to_string()))?;
         let response = response.ok_or_else(|| other("the server closed the connection"))?;
         match response.parsed() {
@@ -530,7 +542,7 @@ async fn statuses(session: &mut ImapSession, mailboxes: &[&str]) -> Result<HashM
             _ => {}
         }
     }
-    Ok(counts)
+    Ok(())
 }
 
 const MAX_INLINE: u32 = 5 * 1024 * 1024;

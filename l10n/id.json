@@ -185,9 +185,6 @@
   "account.field.sender.placeholder": {
     "message": "Nama Anda"
   },
-  "account.field.signature": {
-    "message": "Tanda tangan"
-  },
   "account.field.smtp": {
     "message": "Server SMTP"
   },
@@ -3772,5 +3769,68 @@
   },
   "rich.picture_too_large": {
     "message": "Gambar terlalu besar; ukurannya boleh sampai {size}."
+  },
+  "signatures.title": {
+    "message": "Tanda tangan"
+  },
+  "signatures.first": {
+    "message": "Tanda tangan"
+  },
+  "signatures.name": {
+    "message": "Nama"
+  },
+  "signatures.add": {
+    "message": "Tanda tangan baru"
+  },
+  "signatures.edit": {
+    "message": "Edit"
+  },
+  "signatures.remove": {
+    "message": "Hapus"
+  },
+  "signatures.remove.title": {
+    "message": "Hapus “{name}”?"
+  },
+  "signatures.remove.text": {
+    "message": "Pesan yang sudah ditulis tetap memuatnya."
+  },
+  "signatures.on_server": {
+    "message": "Di server"
+  },
+  "signatures.in_app": {
+    "message": "Di aplikasi ini"
+  },
+  "signatures.server": {
+    "message": "Tanda tangan server"
+  },
+  "signatures.none": {
+    "message": "Tanpa tanda tangan"
+  },
+  "signatures.for_new": {
+    "message": "Untuk pesan baru"
+  },
+  "signatures.for_replies": {
+    "message": "Untuk balasan dan terusan"
+  },
+  "signatures.no_name": {
+    "message": "Beri nama tanda tangan ini."
+  },
+  "signatures.same_name": {
+    "message": "Sudah ada tanda tangan bernama “{name}”."
+  },
+  "signatures.save_failed": {
+    "message": "Tanda tangan tidak dapat disimpan: {reason}"
+  },
+  "signatures.note.app": {
+    "message": "Server akun ini tidak punya tempat tanda tangan yang dapat dipakai aplikasi, jadi disimpan di aplikasi ini."
+  },
+  "signatures.note.server": {
+    "message": "Tanda tangan server juga dipakai aplikasi email Anda yang lain dan di web. Yang lain disimpan di aplikasi ini."
+  },
+  "composer.signature": {
+    "message": "Tanda tangan"
+  },
+  "composer.signature.edit": {
+    "message": "Edit tanda tangan…"
   }
 }

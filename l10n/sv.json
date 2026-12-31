@@ -185,9 +185,6 @@
   "account.field.sender.placeholder": {
     "message": "Ditt namn"
   },
-  "account.field.signature": {
-    "message": "Signatur"
-  },
   "account.field.smtp": {
     "message": "SMTP-server"
   },
@@ -3772,5 +3769,68 @@
   },
   "rich.picture_too_large": {
     "message": "Bilden är för stor; den får vara högst {size}."
+  },
+  "signatures.title": {
+    "message": "Signaturer"
+  },
+  "signatures.first": {
+    "message": "Signatur"
+  },
+  "signatures.name": {
+    "message": "Namn"
+  },
+  "signatures.add": {
+    "message": "Ny signatur"
+  },
+  "signatures.edit": {
+    "message": "Redigera"
+  },
+  "signatures.remove": {
+    "message": "Ta bort"
+  },
+  "signatures.remove.title": {
+    "message": "Ta bort ”{name}”?"
+  },
+  "signatures.remove.text": {
+    "message": "Meddelanden som redan är skrivna behåller den."
+  },
+  "signatures.on_server": {
+    "message": "På servern"
+  },
+  "signatures.in_app": {
+    "message": "I den här appen"
+  },
+  "signatures.server": {
+    "message": "Serverns signatur"
+  },
+  "signatures.none": {
+    "message": "Ingen signatur"
+  },
+  "signatures.for_new": {
+    "message": "För nya meddelanden"
+  },
+  "signatures.for_replies": {
+    "message": "För svar och vidarebefordran"
+  },
+  "signatures.no_name": {
+    "message": "Ge signaturen ett namn."
+  },
+  "signatures.same_name": {
+    "message": "Det finns redan en signatur med namnet ”{name}”."
+  },
+  "signatures.save_failed": {
+    "message": "Signaturen kunde inte sparas: {reason}"
+  },
+  "signatures.note.app": {
+    "message": "Kontots server har ingen plats för signaturer som appar kan använda, så de sparas i den här appen."
+  },
+  "signatures.note.server": {
+    "message": "Serverns signatur används också av dina andra e-postappar och på webben. De andra sparas i den här appen."
+  },
+  "composer.signature": {
+    "message": "Signatur"
+  },
+  "composer.signature.edit": {
+    "message": "Redigera signaturer…"
   }
 }

@@ -185,9 +185,6 @@
   "account.field.sender.placeholder": {
     "message": "El teu nom"
   },
-  "account.field.signature": {
-    "message": "Signatura"
-  },
   "account.field.smtp": {
     "message": "Servidor SMTP"
   },
@@ -3772,5 +3769,68 @@
   },
   "rich.picture_too_large": {
     "message": "La imatge és massa gran; pot tenir fins a {size}."
+  },
+  "signatures.title": {
+    "message": "Signatures"
+  },
+  "signatures.first": {
+    "message": "Signatura"
+  },
+  "signatures.name": {
+    "message": "Nom"
+  },
+  "signatures.add": {
+    "message": "Signatura nova"
+  },
+  "signatures.edit": {
+    "message": "Edita"
+  },
+  "signatures.remove": {
+    "message": "Suprimeix"
+  },
+  "signatures.remove.title": {
+    "message": "Vols suprimir «{name}»?"
+  },
+  "signatures.remove.text": {
+    "message": "Els missatges ja escrits la conserven."
+  },
+  "signatures.on_server": {
+    "message": "Al servidor"
+  },
+  "signatures.in_app": {
+    "message": "En aquesta aplicació"
+  },
+  "signatures.server": {
+    "message": "La signatura del servidor"
+  },
+  "signatures.none": {
+    "message": "Sense signatura"
+  },
+  "signatures.for_new": {
+    "message": "Per a missatges nous"
+  },
+  "signatures.for_replies": {
+    "message": "Per a respostes i reenviaments"
+  },
+  "signatures.no_name": {
+    "message": "Posa un nom a la signatura."
+  },
+  "signatures.same_name": {
+    "message": "Ja hi ha una signatura anomenada «{name}»."
+  },
+  "signatures.save_failed": {
+    "message": "No s’ha pogut desar la signatura: {reason}"
+  },
+  "signatures.note.app": {
+    "message": "El servidor d’aquest compte no té cap lloc per a signatures que les aplicacions puguin fer servir, així que es desen en aquesta aplicació."
+  },
+  "signatures.note.server": {
+    "message": "La signatura del servidor també la fan servir les teves altres aplicacions de correu i el web. Les altres es desen en aquesta aplicació."
+  },
+  "composer.signature": {
+    "message": "Signatura"
+  },
+  "composer.signature.edit": {
+    "message": "Edita les signatures…"
   }
 }

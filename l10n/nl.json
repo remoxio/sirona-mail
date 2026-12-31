@@ -185,9 +185,6 @@
   "account.field.sender.placeholder": {
     "message": "Uw naam"
   },
-  "account.field.signature": {
-    "message": "Handtekening"
-  },
   "account.field.smtp": {
     "message": "SMTP-server"
   },
@@ -3772,5 +3769,68 @@
   },
   "rich.picture_too_large": {
     "message": "De afbeelding is te groot; maximaal {size} is toegestaan."
+  },
+  "signatures.title": {
+    "message": "Handtekeningen"
+  },
+  "signatures.first": {
+    "message": "Handtekening"
+  },
+  "signatures.name": {
+    "message": "Naam"
+  },
+  "signatures.add": {
+    "message": "Nieuwe handtekening"
+  },
+  "signatures.edit": {
+    "message": "Bewerken"
+  },
+  "signatures.remove": {
+    "message": "Verwijderen"
+  },
+  "signatures.remove.title": {
+    "message": "“{name}” verwijderen?"
+  },
+  "signatures.remove.text": {
+    "message": "Berichten die al geschreven zijn, houden deze."
+  },
+  "signatures.on_server": {
+    "message": "Op de server"
+  },
+  "signatures.in_app": {
+    "message": "In deze app"
+  },
+  "signatures.server": {
+    "message": "De handtekening van de server"
+  },
+  "signatures.none": {
+    "message": "Geen handtekening"
+  },
+  "signatures.for_new": {
+    "message": "Voor nieuwe berichten"
+  },
+  "signatures.for_replies": {
+    "message": "Voor antwoorden en doorsturen"
+  },
+  "signatures.no_name": {
+    "message": "Geef de handtekening een naam."
+  },
+  "signatures.same_name": {
+    "message": "Er is al een handtekening met de naam “{name}”."
+  },
+  "signatures.save_failed": {
+    "message": "De handtekening kon niet worden opgeslagen: {reason}"
+  },
+  "signatures.note.app": {
+    "message": "De server van dit account heeft geen plek voor handtekeningen die apps kunnen gebruiken; daarom worden ze in deze app bewaard."
+  },
+  "signatures.note.server": {
+    "message": "De handtekening van de server wordt ook gebruikt door je andere mailapps en op het web. De andere worden in deze app bewaard."
+  },
+  "composer.signature": {
+    "message": "Handtekening"
+  },
+  "composer.signature.edit": {
+    "message": "Handtekeningen bewerken…"
   }
 }

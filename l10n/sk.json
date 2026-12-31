@@ -185,9 +185,6 @@
   "account.field.sender.placeholder": {
     "message": "Vaše meno"
   },
-  "account.field.signature": {
-    "message": "Podpis"
-  },
   "account.field.smtp": {
     "message": "Server SMTP"
   },
@@ -3772,5 +3769,68 @@
   },
   "rich.picture_too_large": {
     "message": "Obrázok je príliš veľký; môže mať najviac {size}."
+  },
+  "signatures.title": {
+    "message": "Podpisy"
+  },
+  "signatures.first": {
+    "message": "Podpis"
+  },
+  "signatures.name": {
+    "message": "Názov"
+  },
+  "signatures.add": {
+    "message": "Nový podpis"
+  },
+  "signatures.edit": {
+    "message": "Upraviť"
+  },
+  "signatures.remove": {
+    "message": "Odstrániť"
+  },
+  "signatures.remove.title": {
+    "message": "Odstrániť „{name}“?"
+  },
+  "signatures.remove.text": {
+    "message": "Už napísané správy si ho ponechajú."
+  },
+  "signatures.on_server": {
+    "message": "Na serveri"
+  },
+  "signatures.in_app": {
+    "message": "V tejto aplikácii"
+  },
+  "signatures.server": {
+    "message": "Podpis zo servera"
+  },
+  "signatures.none": {
+    "message": "Bez podpisu"
+  },
+  "signatures.for_new": {
+    "message": "Pre nové správy"
+  },
+  "signatures.for_replies": {
+    "message": "Pre odpovede a preposielanie"
+  },
+  "signatures.no_name": {
+    "message": "Pomenujte podpis."
+  },
+  "signatures.same_name": {
+    "message": "Podpis s názvom „{name}“ už existuje."
+  },
+  "signatures.save_failed": {
+    "message": "Podpis sa nepodarilo uložiť: {reason}"
+  },
+  "signatures.note.app": {
+    "message": "Server tohto účtu nemá miesto na podpisy, ktoré by aplikácie mohli používať, preto sa ukladajú v tejto aplikácii."
+  },
+  "signatures.note.server": {
+    "message": "Podpis zo servera používajú aj vaše ostatné poštové aplikácie a web. Ostatné sa ukladajú v tejto aplikácii."
+  },
+  "composer.signature": {
+    "message": "Podpis"
+  },
+  "composer.signature.edit": {
+    "message": "Upraviť podpisy…"
   }
 }

@@ -1961,7 +1961,7 @@ impl ContactBackend for GraphBackend {
 fn main_address(me: &Value) -> Vec<Identity> {
     let Some(mail) = me["mail"].as_str().filter(|mail| mail.contains('@')) else { return Vec::new() };
     let name = me["displayName"].as_str().unwrap_or_default().to_string();
-    vec![Identity { address: mail.to_string(), name, signature: String::new(), default: true }]
+    vec![Identity { address: mail.to_string(), name, signature: None, default: true }]
 }
 
 fn auto_reply(found: &Value) -> AutoReply {

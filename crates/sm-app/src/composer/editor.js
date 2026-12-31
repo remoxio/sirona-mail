@@ -207,18 +207,22 @@ window.sirona = (() => {
         insert(element.outerHTML);
     };
 
-    const normal = html => {
-        const element = document.createElement('div');
-        element.innerHTML = html;
-        return element.innerHTML;
-    };
-    // Another sender's signature in place of one still as inserted; a first one only over an untouched text.
-    const sign = (old, next, untouched) => {
-        const element = editor.querySelector('.signature');
-        const html = next && `<div class="signature">${next}</div>`;
-        if (old && element && element.innerHTML === normal(old)) element.outerHTML = html;
-        else if (!old && untouched && next) editor.insertAdjacentHTML('afterbegin', LINE + LINE + html);
+    const normal = html => clean(html).body.innerHTML;
+    // This message's own, not one in what it answers.
+    const signature = () => [...editor.querySelectorAll('.signature')]
+        .find(e => !e.closest('blockquote, .original' + (scope && `, .${scope}`)));
+    const quoted = () => header?.previousElementSibling
+        ?? [...editor.children].find(e => e.matches('blockquote[type=cite], .original'));
+    const place = html => {
+        const old = signature(), next = normal(html), above = quoted();
+        if (old) old.outerHTML = next;
+        else if (next && above) above.insertAdjacentHTML('beforebegin', LINE + next);
+        else if (next) editor.insertAdjacentHTML('beforeend', LINE + next);
         body({ settled: true });
+    };
+    // Another sender's in place of one still as inserted; a first one only over an untouched text.
+    const sign = (old, next, untouched) => {
+        if (old ? signature()?.outerHTML === normal(old) : untouched) place(next);
     };
 
     const top = () => {
@@ -234,7 +238,7 @@ window.sirona = (() => {
             if (css.trim()) show(css);
             editor.append(...body.childNodes);
         } else {
-            editor.innerHTML = own;
+            editor.append(...clean(own).body.childNodes);
             if (quoted) editor.append(quote(quoted));
         }
         if (!editor.firstChild) editor.innerHTML = LINE;
@@ -267,7 +271,7 @@ window.sirona = (() => {
     });
 
     return {
-        open, exec, insert, link, sign, spell, mark,
+        open, exec, insert, link, place, sign, spell, mark,
         // A moment for the keys still on their way.
         read: () => setTimeout(() => body({ asked: true }), 50),
         prepend: html => {

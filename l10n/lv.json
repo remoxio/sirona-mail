@@ -185,9 +185,6 @@
   "account.field.sender.placeholder": {
     "message": "Jūsu vārds"
   },
-  "account.field.signature": {
-    "message": "Paraksts"
-  },
   "account.field.smtp": {
     "message": "SMTP serveris"
   },
@@ -3772,5 +3769,68 @@
   },
   "rich.picture_too_large": {
     "message": "Attēls ir pārāk liels; tas var būt līdz {size}."
+  },
+  "signatures.title": {
+    "message": "Paraksti"
+  },
+  "signatures.first": {
+    "message": "Paraksts"
+  },
+  "signatures.name": {
+    "message": "Nosaukums"
+  },
+  "signatures.add": {
+    "message": "Jauns paraksts"
+  },
+  "signatures.edit": {
+    "message": "Rediģēt"
+  },
+  "signatures.remove": {
+    "message": "Dzēst"
+  },
+  "signatures.remove.title": {
+    "message": "Vai dzēst “{name}”?"
+  },
+  "signatures.remove.text": {
+    "message": "Jau uzrakstītajās vēstulēs tas paliek."
+  },
+  "signatures.on_server": {
+    "message": "Serverī"
+  },
+  "signatures.in_app": {
+    "message": "Šajā lietotnē"
+  },
+  "signatures.server": {
+    "message": "Servera paraksts"
+  },
+  "signatures.none": {
+    "message": "Bez paraksta"
+  },
+  "signatures.for_new": {
+    "message": "Jaunām vēstulēm"
+  },
+  "signatures.for_replies": {
+    "message": "Atbildēm un pārsūtīšanai"
+  },
+  "signatures.no_name": {
+    "message": "Dodiet parakstam nosaukumu."
+  },
+  "signatures.same_name": {
+    "message": "Paraksts ar nosaukumu “{name}” jau ir."
+  },
+  "signatures.save_failed": {
+    "message": "Parakstu neizdevās saglabāt: {reason}"
+  },
+  "signatures.note.app": {
+    "message": "Šī konta serverī nav lietotnēm pieejamas vietas parakstiem, tāpēc tie tiek glabāti šajā lietotnē."
+  },
+  "signatures.note.server": {
+    "message": "Servera parakstu izmanto arī citas jūsu pasta lietotnes un tīmeklis. Pārējie tiek glabāti šajā lietotnē."
+  },
+  "composer.signature": {
+    "message": "Paraksts"
+  },
+  "composer.signature.edit": {
+    "message": "Rediģēt parakstus…"
   }
 }

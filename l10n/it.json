@@ -185,9 +185,6 @@
   "account.field.sender.placeholder": {
     "message": "Il tuo nome"
   },
-  "account.field.signature": {
-    "message": "Firma"
-  },
   "account.field.smtp": {
     "message": "Server SMTP"
   },
@@ -3772,5 +3769,68 @@
   },
   "rich.picture_too_large": {
     "message": "L’immagine è troppo grande; può avere al massimo {size}."
+  },
+  "signatures.title": {
+    "message": "Firme"
+  },
+  "signatures.first": {
+    "message": "Firma"
+  },
+  "signatures.name": {
+    "message": "Nome"
+  },
+  "signatures.add": {
+    "message": "Nuova firma"
+  },
+  "signatures.edit": {
+    "message": "Modifica"
+  },
+  "signatures.remove": {
+    "message": "Elimina"
+  },
+  "signatures.remove.title": {
+    "message": "Eliminare “{name}”?"
+  },
+  "signatures.remove.text": {
+    "message": "I messaggi già scritti la conservano."
+  },
+  "signatures.on_server": {
+    "message": "Sul server"
+  },
+  "signatures.in_app": {
+    "message": "In questa app"
+  },
+  "signatures.server": {
+    "message": "La firma del server"
+  },
+  "signatures.none": {
+    "message": "Nessuna firma"
+  },
+  "signatures.for_new": {
+    "message": "Per i nuovi messaggi"
+  },
+  "signatures.for_replies": {
+    "message": "Per risposte e inoltri"
+  },
+  "signatures.no_name": {
+    "message": "Dai un nome alla firma."
+  },
+  "signatures.same_name": {
+    "message": "Esiste già una firma chiamata “{name}”."
+  },
+  "signatures.save_failed": {
+    "message": "Impossibile salvare la firma: {reason}"
+  },
+  "signatures.note.app": {
+    "message": "Il server di questo account non offre alle app un posto per le firme, quindi sono conservate in questa app."
+  },
+  "signatures.note.server": {
+    "message": "La firma del server è usata anche dalle altre tue app di posta e sul web. Le altre sono conservate in questa app."
+  },
+  "composer.signature": {
+    "message": "Firma"
+  },
+  "composer.signature.edit": {
+    "message": "Modifica firme…"
   }
 }

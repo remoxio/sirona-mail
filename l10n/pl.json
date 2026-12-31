@@ -185,9 +185,6 @@
   "account.field.sender.placeholder": {
     "message": "Twoje imię i nazwisko"
   },
-  "account.field.signature": {
-    "message": "Podpis"
-  },
   "account.field.smtp": {
     "message": "Serwer SMTP"
   },
@@ -3772,5 +3769,68 @@
   },
   "rich.picture_too_large": {
     "message": "Obraz jest za duży; może mieć najwyżej {size}."
+  },
+  "signatures.title": {
+    "message": "Podpisy"
+  },
+  "signatures.first": {
+    "message": "Podpis"
+  },
+  "signatures.name": {
+    "message": "Nazwa"
+  },
+  "signatures.add": {
+    "message": "Nowy podpis"
+  },
+  "signatures.edit": {
+    "message": "Edytuj"
+  },
+  "signatures.remove": {
+    "message": "Usuń"
+  },
+  "signatures.remove.title": {
+    "message": "Usunąć „{name}”?"
+  },
+  "signatures.remove.text": {
+    "message": "Napisane już wiadomości go zachowają."
+  },
+  "signatures.on_server": {
+    "message": "Na serwerze"
+  },
+  "signatures.in_app": {
+    "message": "W tej aplikacji"
+  },
+  "signatures.server": {
+    "message": "Podpis z serwera"
+  },
+  "signatures.none": {
+    "message": "Bez podpisu"
+  },
+  "signatures.for_new": {
+    "message": "Do nowych wiadomości"
+  },
+  "signatures.for_replies": {
+    "message": "Do odpowiedzi i przekazywania"
+  },
+  "signatures.no_name": {
+    "message": "Nadaj podpisowi nazwę."
+  },
+  "signatures.same_name": {
+    "message": "Podpis o nazwie „{name}” już istnieje."
+  },
+  "signatures.save_failed": {
+    "message": "Nie udało się zapisać podpisu: {reason}"
+  },
+  "signatures.note.app": {
+    "message": "Serwer tego konta nie ma miejsca na podpisy dostępnego dla aplikacji, więc są przechowywane w tej aplikacji."
+  },
+  "signatures.note.server": {
+    "message": "Podpisu z serwera używają też inne Twoje aplikacje pocztowe i strona WWW. Pozostałe są przechowywane w tej aplikacji."
+  },
+  "composer.signature": {
+    "message": "Podpis"
+  },
+  "composer.signature.edit": {
+    "message": "Edytuj podpisy…"
   }
 }

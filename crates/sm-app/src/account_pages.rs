@@ -10,6 +10,7 @@ use sm_engine::Command;
 
 use crate::attachments_view::size_text;
 use crate::auto_reply_page::AutoReplyPage;
+use crate::signatures_page::SignaturesPage;
 use crate::{MailWindow, account_dialog, role_icon, shared_dialog};
 
 #[derive(Clone, Copy, PartialEq)]
@@ -17,6 +18,7 @@ pub enum AccountPage {
     Account,
     Shared,
     AutoReply,
+    Signatures,
     Storage,
 }
 
@@ -28,6 +30,7 @@ pub struct AccountPages {
     mail: WeakEntity<MailWindow>,
     pub address: String,
     auto_reply: Option<Entity<AutoReplyPage>>,
+    signatures: Option<Entity<SignaturesPage>>,
     _mail: Option<Subscription>,
 }
 
@@ -49,7 +52,7 @@ fn boxed(border: Hsla) -> Div {
 impl AccountPages {
     pub fn new(mail: WeakEntity<MailWindow>, address: String, cx: &mut Context<Self>) -> Self {
         let watch = mail.upgrade().map(|mail| cx.observe(&mail, |_, _, cx| cx.notify()));
-        Self { mail, address, auto_reply: None, _mail: watch }
+        Self { mail, address, auto_reply: None, signatures: None, _mail: watch }
     }
 
     // Asked each time the page is opened: it changes elsewhere too.
@@ -59,11 +62,16 @@ impl AccountPages {
             self.auto_reply = self.mail.upgrade().map(page);
             return;
         }
+        if page == AccountPage::Signatures {
+            let page = |mail| cx.new(|cx| SignaturesPage::new(&mail, self.address.clone(), window, cx));
+            self.signatures = self.mail.upgrade().map(page);
+            return;
+        }
         let _ = self.mail.update(cx, |mail, _| {
             let Some(account) = mail.account_of(&self.address) else { return };
             match page {
                 AccountPage::Account => mail.engine.send(account, Command::Identities),
-                AccountPage::Shared | AccountPage::AutoReply => {}
+                AccountPage::Shared | AccountPage::AutoReply | AccountPage::Signatures => {}
                 AccountPage::Storage => {
                     mail.storages.remove(&account);
                     mail.ask_storage(account);
@@ -90,6 +98,7 @@ impl AccountPages {
             AccountPage::Account => self.account(cx).into_any_element(),
             AccountPage::Shared => self.shared(cx).into_any_element(),
             AccountPage::AutoReply => div().children(self.auto_reply.clone()).into_any_element(),
+            AccountPage::Signatures => div().children(self.signatures.clone()).into_any_element(),
             AccountPage::Storage => self.storage(cx).into_any_element(),
         }
     }

@@ -13,13 +13,14 @@ use crate::web::{self, Caret, EditorReport, call, css};
 
 type Then = Box<dyn FnOnce(&mut Composer, &mut Window, &mut Context<Composer>)>;
 
-// Pictures sent with the message, by Content-ID, shown from their files; a quote's from the web when let in.
+// Pictures sent with the message, by Content-ID, shown from their files; a quote's from the web when let in,
+// the account's own signatures' always.
 #[derive(Clone, Default)]
-pub(super) struct Pictures(Arc<RwLock<HashMap<String, PathBuf>>>, bool);
+pub(super) struct Pictures(Arc<RwLock<HashMap<String, PathBuf>>>, bool, String);
 
 impl Pictures {
-    pub(super) fn new(remote: bool) -> Self {
-        Self(Default::default(), remote)
+    pub(super) fn new(remote: bool, signatures: String) -> Self {
+        Self(Default::default(), remote, signatures)
     }
 
     pub(super) fn add(&self, name: &str, path: &Path) {
@@ -32,7 +33,7 @@ impl Pictures {
             let mime = mime_guess::from_path(&path).first_or_octet_stream();
             return Some((mime.essence_str().to_string(), std::fs::read(path).ok()?));
         }
-        self.1.then(|| web::picture(url)).flatten()
+        (self.1 || self.2.contains(&rich::escape(url))).then(|| web::picture(url)).flatten()
     }
 }
 

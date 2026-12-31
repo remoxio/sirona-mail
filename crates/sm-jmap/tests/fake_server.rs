@@ -54,7 +54,11 @@ fn answer(call: &Value) -> Value {
         }] }),
         "Email/set" => json!({ "updated": { "e1": null } }),
         "Email/import" => json!({ "created": { "m": { "id": "new" } } }),
-        "Identity/get" => json!({ "list": [{ "id": "id1", "email": "me@example.com" }] }),
+        "Identity/get" => json!({ "list": [
+            { "id": "id0", "email": "*@example.com" },
+            { "id": "id1", "email": "me@example.com", "name": "Me", "textSignature": "Me\nHere" },
+        ] }),
+        "Identity/set" => json!({ "updated": { "id1": null } }),
         "EmailSubmission/set" => json!({ "created": { "s": { "id": "sub" } } }),
         _ => return json!(["error", { "type": "unknownMethod" }, tag]),
     };
@@ -135,6 +139,16 @@ async fn reads_marks_and_sends() {
     assert_eq!(found, [("s".to_string(), Vec::new()), ("i".into(), vec![rows[0].clone()])]);
     assert_eq!(backend.body("i", "e1").await.unwrap().text.trim(), "The plan.");
 
+    let known = backend.identities().await.unwrap();
+    assert_eq!((known.len(), known[0].signature.as_deref()), (1, Some("Me<br>Here")));
+    backend.set_signature("ME@example.com", "<b>Me</b>").await.unwrap();
+    let written = log
+        .lock()
+        .unwrap()
+        .iter()
+        .any(|asked| asked.contains(r#""id1":{"htmlSignature":"<b>Me</b>","textSignature":"Me"}"#));
+    assert!(written);
+    assert!(backend.set_signature("who@example.com", "").await.is_err());
     let storage = backend.storage(&["i".to_string()]).await.unwrap();
     assert_eq!((storage.used, storage.limit), (Some(700), Some(1000)));
     assert_eq!(storage.folders, [("i".to_string(), 640)]);

@@ -185,9 +185,6 @@
   "account.field.sender.placeholder": {
     "message": "名前"
   },
-  "account.field.signature": {
-    "message": "署名"
-  },
   "account.field.smtp": {
     "message": "SMTP サーバー"
   },
@@ -3772,5 +3769,68 @@
   },
   "rich.picture_too_large": {
     "message": "画像が大きすぎます。上限は {size} です。"
+  },
+  "signatures.title": {
+    "message": "署名"
+  },
+  "signatures.first": {
+    "message": "署名"
+  },
+  "signatures.name": {
+    "message": "名前"
+  },
+  "signatures.add": {
+    "message": "新しい署名"
+  },
+  "signatures.edit": {
+    "message": "編集"
+  },
+  "signatures.remove": {
+    "message": "削除"
+  },
+  "signatures.remove.title": {
+    "message": "「{name}」を削除しますか?"
+  },
+  "signatures.remove.text": {
+    "message": "作成済みのメッセージには残ります。"
+  },
+  "signatures.on_server": {
+    "message": "サーバー上"
+  },
+  "signatures.in_app": {
+    "message": "このアプリ内"
+  },
+  "signatures.server": {
+    "message": "サーバーの署名"
+  },
+  "signatures.none": {
+    "message": "署名なし"
+  },
+  "signatures.for_new": {
+    "message": "新しいメッセージ用"
+  },
+  "signatures.for_replies": {
+    "message": "返信と転送用"
+  },
+  "signatures.no_name": {
+    "message": "署名に名前を付けてください。"
+  },
+  "signatures.same_name": {
+    "message": "「{name}」という署名は既にあります。"
+  },
+  "signatures.save_failed": {
+    "message": "署名を保存できませんでした: {reason}"
+  },
+  "signatures.note.app": {
+    "message": "このアカウントのサーバーにはアプリが使える署名の保存場所がないため、このアプリに保存されます。"
+  },
+  "signatures.note.server": {
+    "message": "サーバーの署名は、ほかのメールアプリや Web でも使われます。それ以外はこのアプリに保存されます。"
+  },
+  "composer.signature": {
+    "message": "署名"
+  },
+  "composer.signature.edit": {
+    "message": "署名を編集…"
   }
 }

@@ -66,6 +66,7 @@ mod settings_dialog;
 mod share_dialog;
 mod shared_dialog;
 mod shortcuts_dialog;
+mod signatures_page;
 mod snooze;
 mod spelling;
 mod task_dialog;
@@ -306,6 +307,9 @@ struct MailWindow {
     // Last auto-reply answer, numbered so dialogs spot new ones.
     auto_replies: HashMap<usize, (u64, Result<AutoReply, String>)>,
     storages: HashMap<usize, Result<sm_core::Storage, String>>,
+    // The last answer per account, numbered.
+    signature_saves: HashMap<usize, (u64, Result<(), String>)>,
+    signatures: signatures_page::Kept,
     shared_found: HashMap<usize, (u64, Result<Vec<sm_core::SharedMailbox>, String>)>,
     rules: HashMap<usize, rules::Asked>,
     _subscriptions: Vec<Subscription>,
@@ -737,6 +741,7 @@ impl MailWindow {
             composers: HashMap::new(),
             composed: 0,
             outbox: sm_engine::load_state(&profile, outbox::OUTBOX),
+            signatures: sm_engine::load_state(&profile, signatures_page::SIGNATURES),
             collected: sm_engine::load_state(&profile, outbox::COLLECTED),
             going: HashMap::new(),
             profile,
@@ -745,6 +750,7 @@ impl MailWindow {
             identities: HashMap::new(),
             auto_replies: HashMap::new(),
             storages: HashMap::new(),
+            signature_saves: HashMap::new(),
             shared_found: HashMap::new(),
             rules: HashMap::new(),
             _subscriptions: subscriptions,

@@ -189,12 +189,23 @@ impl MailWindow {
                 }
             }
             Event::Failed(reason) => *status = Status::Failed(reason),
-            Event::Identities(found) => {
+            Event::Identities(mut found) => {
+                // Exchange doesn't say which address it is.
+                for identity in found.iter_mut().filter(|identity| identity.address.is_empty()) {
+                    identity.address = self.accounts[account].address.clone();
+                }
                 self.identities.insert(account, found);
             }
             Event::AutoReply(result) => {
                 let number = self.auto_replies.get(&account).map_or(1, |(number, _)| number + 1);
                 self.auto_replies.insert(account, (number, result));
+            }
+            Event::SignatureSaved(result) => {
+                if result.is_ok() {
+                    self.engine.send(account, Command::Identities);
+                }
+                let number = self.signature_saves.get(&account).map_or(1, |(number, _)| number + 1);
+                self.signature_saves.insert(account, (number, result));
             }
             Event::Storage(result) => {
                 self.storages.insert(account, result);

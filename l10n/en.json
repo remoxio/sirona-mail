@@ -259,10 +259,6 @@
     "description": "Placeholder of the sender name field",
     "message": "Your name"
   },
-  "account.field.signature": {
-    "description": "Add or edit account dialog",
-    "message": "Signature"
-  },
   "account.field.smtp": {
     "description": "Add or edit account dialog",
     "message": "SMTP server"
@@ -5024,5 +5020,89 @@
   "rich.picture_too_large": {
     "description": "{size} is such as 512 KB",
     "message": "The picture is too large; it may have up to {size}."
+  },
+  "signatures.title": {
+    "description": "Settings page",
+    "message": "Signatures"
+  },
+  "signatures.first": {
+    "description": "Name given to the one signature an account had before",
+    "message": "Signature"
+  },
+  "signatures.name": {
+    "description": "Field",
+    "message": "Name"
+  },
+  "signatures.add": {
+    "description": "Button",
+    "message": "New signature"
+  },
+  "signatures.edit": {
+    "description": "Tooltip",
+    "message": "Edit"
+  },
+  "signatures.remove": {
+    "description": "Tooltip and button",
+    "message": "Delete"
+  },
+  "signatures.remove.title": {
+    "description": "Question",
+    "message": "Delete “{name}”?"
+  },
+  "signatures.remove.text": {
+    "description": "Under the question",
+    "message": "Messages already written keep it."
+  },
+  "signatures.on_server": {
+    "description": "Beside a signature",
+    "message": "On the server"
+  },
+  "signatures.in_app": {
+    "description": "Beside a signature",
+    "message": "In this app"
+  },
+  "signatures.server": {
+    "description": "Choice of signature",
+    "message": "The server’s signature"
+  },
+  "signatures.none": {
+    "description": "Choice of signature",
+    "message": "No signature"
+  },
+  "signatures.for_new": {
+    "description": "Beside a choice of signature",
+    "message": "For new messages"
+  },
+  "signatures.for_replies": {
+    "description": "Beside a choice of signature",
+    "message": "For replies and forwards"
+  },
+  "signatures.no_name": {
+    "description": "Problem",
+    "message": "Give the signature a name."
+  },
+  "signatures.same_name": {
+    "description": "Problem",
+    "message": "There is already a signature named “{name}”."
+  },
+  "signatures.save_failed": {
+    "description": "Problem",
+    "message": "The signature could not be saved: {reason}"
+  },
+  "signatures.note.app": {
+    "description": "Top of the page",
+    "message": "This account’s server has no place for signatures that apps can use, so they are kept in this app."
+  },
+  "signatures.note.server": {
+    "description": "Top of the page",
+    "message": "The server’s signature is also used by your other mail apps and on the web. The others are kept in this app."
+  },
+  "composer.signature": {
+    "description": "Button in the composer",
+    "message": "Signature"
+  },
+  "composer.signature.edit": {
+    "description": "Menu item opening the settings",
+    "message": "Edit signatures…"
   }
 }

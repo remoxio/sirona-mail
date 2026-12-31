@@ -185,9 +185,6 @@
   "account.field.sender.placeholder": {
     "message": "Navnet ditt"
   },
-  "account.field.signature": {
-    "message": "Signatur"
-  },
   "account.field.smtp": {
     "message": "SMTP-server"
   },
@@ -3772,5 +3769,68 @@
   },
   "rich.picture_too_large": {
     "message": "Bildet er for stort; det kan være opptil {size}."
+  },
+  "signatures.title": {
+    "message": "Signaturer"
+  },
+  "signatures.first": {
+    "message": "Signatur"
+  },
+  "signatures.name": {
+    "message": "Navn"
+  },
+  "signatures.add": {
+    "message": "Ny signatur"
+  },
+  "signatures.edit": {
+    "message": "Rediger"
+  },
+  "signatures.remove": {
+    "message": "Slett"
+  },
+  "signatures.remove.title": {
+    "message": "Slette «{name}»?"
+  },
+  "signatures.remove.text": {
+    "message": "Meldinger som alt er skrevet, beholder den."
+  },
+  "signatures.on_server": {
+    "message": "På serveren"
+  },
+  "signatures.in_app": {
+    "message": "I denne appen"
+  },
+  "signatures.server": {
+    "message": "Serverens signatur"
+  },
+  "signatures.none": {
+    "message": "Ingen signatur"
+  },
+  "signatures.for_new": {
+    "message": "For nye meldinger"
+  },
+  "signatures.for_replies": {
+    "message": "For svar og videresendinger"
+  },
+  "signatures.no_name": {
+    "message": "Gi signaturen et navn."
+  },
+  "signatures.same_name": {
+    "message": "Det finnes alt en signatur med navnet «{name}»."
+  },
+  "signatures.save_failed": {
+    "message": "Signaturen kunne ikke lagres: {reason}"
+  },
+  "signatures.note.app": {
+    "message": "Serveren til denne kontoen har ingen plass til signaturer som apper kan bruke, så de lagres i denne appen."
+  },
+  "signatures.note.server": {
+    "message": "Serverens signatur brukes også av de andre e-postappene dine og på nettet. De andre lagres i denne appen."
+  },
+  "composer.signature": {
+    "message": "Signatur"
+  },
+  "composer.signature.edit": {
+    "message": "Rediger signaturer…"
   }
 }

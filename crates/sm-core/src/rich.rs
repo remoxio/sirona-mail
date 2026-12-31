@@ -72,14 +72,27 @@ pub fn paragraphs(text: &str) -> String {
         .collect()
 }
 
-// Marked, so that another sender's can take its place.
-pub fn signature(text: &str) -> String {
-    format!("<div class=\"signature\">{}</div>", paragraphs(text))
+// The "-- " mail programs know a signature by.
+const MARK: &str = "<div class=\"mark\">-- </div>";
+
+const ORIGINAL: &str = "<div class=\"original\">";
+
+// A quoted original of plain text, which a signature goes above.
+pub fn original(text: &str) -> String {
+    format!("{ORIGINAL}{}</div>", paragraphs(text))
+}
+
+// Marked, so that another can take its place.
+pub fn signature(html: &str) -> String {
+    match html.is_empty() {
+        true => String::new(),
+        false => format!("<div class=\"signature\">{MARK}{html}</div>"),
+    }
 }
 
 // The editor's HTML as a message: its styles in the head, wrapped in its font; None when nothing but text was written.
 pub fn message_html(fragment: &str, font: &Font) -> Option<String> {
-    let text = ["<div>", "<div class=\"signature\">", "</div>", "<br>"];
+    let text = [MARK, ORIGINAL, "<div>", "<div class=\"signature\">", "</div>", "<br>"];
     let plain = text.iter().fold(fragment.to_string(), |html, tag| html.replace(tag, ""));
     if !plain.contains('<') && font.is_reader() {
         return None;
@@ -213,7 +226,7 @@ mod tests {
 
     #[test]
     fn plain_text_stays_plain_and_the_font_wraps_the_rest() {
-        let text = paragraphs("hi\n") + &signature("-- \nAda");
+        let text = paragraphs("hi\n") + &signature("<div>Ada</div>");
         assert_eq!(message_html(&text, &Font::default()), None);
         let styled = message_html("<style>.q p{color:red}</style><div><b>hi</b></div>", &Font::default()).unwrap();
         assert_eq!(styled, "<html><head><style>.q p{color:red}</style></head><body><div><b>hi</b></div></body></html>");

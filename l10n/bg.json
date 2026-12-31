@@ -185,9 +185,6 @@
   "account.field.sender.placeholder": {
     "message": "Вашето име"
   },
-  "account.field.signature": {
-    "message": "Подпис"
-  },
   "account.field.smtp": {
     "message": "SMTP сървър"
   },
@@ -3772,5 +3769,68 @@
   },
   "rich.picture_too_large": {
     "message": "Картината е твърде голяма; може да е до {size}."
+  },
+  "signatures.title": {
+    "message": "Подписи"
+  },
+  "signatures.first": {
+    "message": "Подпис"
+  },
+  "signatures.name": {
+    "message": "Име"
+  },
+  "signatures.add": {
+    "message": "Нов подпис"
+  },
+  "signatures.edit": {
+    "message": "Редактиране"
+  },
+  "signatures.remove": {
+    "message": "Изтриване"
+  },
+  "signatures.remove.title": {
+    "message": "Да се изтрие ли „{name}“?"
+  },
+  "signatures.remove.text": {
+    "message": "Вече написаните съобщения го запазват."
+  },
+  "signatures.on_server": {
+    "message": "На сървъра"
+  },
+  "signatures.in_app": {
+    "message": "В това приложение"
+  },
+  "signatures.server": {
+    "message": "Подписът от сървъра"
+  },
+  "signatures.none": {
+    "message": "Без подпис"
+  },
+  "signatures.for_new": {
+    "message": "За нови съобщения"
+  },
+  "signatures.for_replies": {
+    "message": "За отговори и препращане"
+  },
+  "signatures.no_name": {
+    "message": "Дай име на подписа."
+  },
+  "signatures.same_name": {
+    "message": "Вече има подпис с име „{name}“."
+  },
+  "signatures.save_failed": {
+    "message": "Подписът не можа да се запази: {reason}"
+  },
+  "signatures.note.app": {
+    "message": "Сървърът на този акаунт няма място за подписи, достъпно за приложения, затова те се пазят в това приложение."
+  },
+  "signatures.note.server": {
+    "message": "Подписът от сървъра се използва и от другите ти пощенски приложения и в уеб. Останалите се пазят в това приложение."
+  },
+  "composer.signature": {
+    "message": "Подпис"
+  },
+  "composer.signature.edit": {
+    "message": "Редактиране на подписите…"
   }
 }

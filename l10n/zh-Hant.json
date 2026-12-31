@@ -185,9 +185,6 @@
   "account.field.sender.placeholder": {
     "message": "您的姓名"
   },
-  "account.field.signature": {
-    "message": "簽名"
-  },
   "account.field.smtp": {
     "message": "SMTP 伺服器"
   },
@@ -3772,5 +3769,68 @@
   },
   "rich.picture_too_large": {
     "message": "圖片太大，最大為 {size}。"
+  },
+  "signatures.title": {
+    "message": "簽名"
+  },
+  "signatures.first": {
+    "message": "簽名"
+  },
+  "signatures.name": {
+    "message": "名稱"
+  },
+  "signatures.add": {
+    "message": "新增簽名"
+  },
+  "signatures.edit": {
+    "message": "編輯"
+  },
+  "signatures.remove": {
+    "message": "刪除"
+  },
+  "signatures.remove.title": {
+    "message": "刪除「{name}」？"
+  },
+  "signatures.remove.text": {
+    "message": "已寫好的郵件會保留它。"
+  },
+  "signatures.on_server": {
+    "message": "在伺服器上"
+  },
+  "signatures.in_app": {
+    "message": "在此應用程式中"
+  },
+  "signatures.server": {
+    "message": "伺服器的簽名"
+  },
+  "signatures.none": {
+    "message": "無簽名"
+  },
+  "signatures.for_new": {
+    "message": "用於新郵件"
+  },
+  "signatures.for_replies": {
+    "message": "用於回覆和轉寄"
+  },
+  "signatures.no_name": {
+    "message": "請為簽名命名。"
+  },
+  "signatures.same_name": {
+    "message": "已有名為「{name}」的簽名。"
+  },
+  "signatures.save_failed": {
+    "message": "無法儲存簽名：{reason}"
+  },
+  "signatures.note.app": {
+    "message": "此帳戶的伺服器沒有可供應用程式使用的簽名存放位置，因此簽名儲存在此應用程式中。"
+  },
+  "signatures.note.server": {
+    "message": "伺服器的簽名也用於您的其他郵件應用程式和網頁版。其他簽名儲存在此應用程式中。"
+  },
+  "composer.signature": {
+    "message": "簽名"
+  },
+  "composer.signature.edit": {
+    "message": "編輯簽名…"
   }
 }

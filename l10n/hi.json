@@ -185,9 +185,6 @@
   "account.field.sender.placeholder": {
     "message": "आपका नाम"
   },
-  "account.field.signature": {
-    "message": "हस्ताक्षर"
-  },
   "account.field.smtp": {
     "message": "SMTP सर्वर"
   },
@@ -3772,5 +3769,68 @@
   },
   "rich.picture_too_large": {
     "message": "चित्र बहुत बड़ा है; यह {size} तक हो सकता है।"
+  },
+  "signatures.title": {
+    "message": "हस्ताक्षर"
+  },
+  "signatures.first": {
+    "message": "हस्ताक्षर"
+  },
+  "signatures.name": {
+    "message": "नाम"
+  },
+  "signatures.add": {
+    "message": "नया हस्ताक्षर"
+  },
+  "signatures.edit": {
+    "message": "संपादित करें"
+  },
+  "signatures.remove": {
+    "message": "हटाएँ"
+  },
+  "signatures.remove.title": {
+    "message": "“{name}” हटाएँ?"
+  },
+  "signatures.remove.text": {
+    "message": "पहले से लिखे संदेशों में यह बना रहेगा।"
+  },
+  "signatures.on_server": {
+    "message": "सर्वर पर"
+  },
+  "signatures.in_app": {
+    "message": "इस ऐप में"
+  },
+  "signatures.server": {
+    "message": "सर्वर का हस्ताक्षर"
+  },
+  "signatures.none": {
+    "message": "कोई हस्ताक्षर नहीं"
+  },
+  "signatures.for_new": {
+    "message": "नए संदेशों के लिए"
+  },
+  "signatures.for_replies": {
+    "message": "उत्तर और अग्रेषण के लिए"
+  },
+  "signatures.no_name": {
+    "message": "हस्ताक्षर को नाम दें।"
+  },
+  "signatures.same_name": {
+    "message": "“{name}” नाम का हस्ताक्षर पहले से है।"
+  },
+  "signatures.save_failed": {
+    "message": "हस्ताक्षर सहेजा नहीं जा सका: {reason}"
+  },
+  "signatures.note.app": {
+    "message": "इस खाते के सर्वर में हस्ताक्षरों के लिए ऐसी जगह नहीं है जिसे ऐप इस्तेमाल कर सकें, इसलिए वे इसी ऐप में रखे जाते हैं।"
+  },
+  "signatures.note.server": {
+    "message": "सर्वर का हस्ताक्षर आपके दूसरे मेल ऐप और वेब पर भी उपयोग होता है। बाकी इस ऐप में रखे जाते हैं।"
+  },
+  "composer.signature": {
+    "message": "हस्ताक्षर"
+  },
+  "composer.signature.edit": {
+    "message": "हस्ताक्षर संपादित करें…"
   }
 }

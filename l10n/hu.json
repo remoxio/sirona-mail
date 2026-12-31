@@ -194,9 +194,6 @@
   "account.field.sender.placeholder": {
     "message": "A neved"
   },
-  "account.field.signature": {
-    "message": "Aláírás"
-  },
   "account.field.smtp": {
     "message": "SMTP-kiszolgáló"
   },
@@ -3784,5 +3781,68 @@
   },
   "rich.picture_too_large": {
     "message": "A kép túl nagy; legfeljebb {size} lehet."
+  },
+  "signatures.title": {
+    "message": "Aláírások"
+  },
+  "signatures.first": {
+    "message": "Aláírás"
+  },
+  "signatures.name": {
+    "message": "Név"
+  },
+  "signatures.add": {
+    "message": "Új aláírás"
+  },
+  "signatures.edit": {
+    "message": "Szerkesztés"
+  },
+  "signatures.remove": {
+    "message": "Törlés"
+  },
+  "signatures.remove.title": {
+    "message": "Törli ezt: „{name}”?"
+  },
+  "signatures.remove.text": {
+    "message": "A már megírt levelekben megmarad."
+  },
+  "signatures.on_server": {
+    "message": "A kiszolgálón"
+  },
+  "signatures.in_app": {
+    "message": "Ebben az alkalmazásban"
+  },
+  "signatures.server": {
+    "message": "A kiszolgáló aláírása"
+  },
+  "signatures.none": {
+    "message": "Nincs aláírás"
+  },
+  "signatures.for_new": {
+    "message": "Új üzenetekhez"
+  },
+  "signatures.for_replies": {
+    "message": "Válaszokhoz és továbbításokhoz"
+  },
+  "signatures.no_name": {
+    "message": "Adjon nevet az aláírásnak."
+  },
+  "signatures.same_name": {
+    "message": "Már van „{name}” nevű aláírás."
+  },
+  "signatures.save_failed": {
+    "message": "Az aláírást nem sikerült menteni: {reason}"
+  },
+  "signatures.note.app": {
+    "message": "A fiók kiszolgálóján nincs az alkalmazások által használható hely az aláírásoknak, ezért ebben az alkalmazásban tároljuk őket."
+  },
+  "signatures.note.server": {
+    "message": "A kiszolgáló aláírását a többi levelezőalkalmazás és a webes felület is használja. A többit ebben az alkalmazásban tároljuk."
+  },
+  "composer.signature": {
+    "message": "Aláírás"
+  },
+  "composer.signature.edit": {
+    "message": "Aláírások szerkesztése…"
   }
 }

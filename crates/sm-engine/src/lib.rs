@@ -127,6 +127,8 @@ pub enum Command {
     DeleteDraft(String),
     ChangeFolder(FolderChange),
     Identities,
+    // An own address and the HTML its server keeps for it.
+    SetSignature(String, String),
     AutoReply,
     SetAutoReply(AutoReply),
     // The room these folders take.
@@ -183,6 +185,7 @@ pub enum Event {
     Changed,
     // Send-as addresses; empty if only its own.
     Identities(Vec<Identity>),
+    SignatureSaved(Result<(), String>),
     AutoReply(Result<AutoReply, String>),
     Storage(Result<sm_core::Storage, String>),
     SharedMailboxes(Result<Vec<SharedMailbox>, String>),
@@ -294,7 +297,7 @@ impl Handle {
             | Command::Directory(_)
             | Command::ImportContacts(_)
             | Command::ExportContacts(_) => self.contacts.as_ref(),
-            Command::Identities => self.settings.as_ref().or(Some(&self.messages)),
+            Command::Identities | Command::SetSignature(..) => self.settings.as_ref().or(Some(&self.messages)),
             Command::SharedMailboxes => Some(&self.messages),
             // Gmail's filters and vacation are in its API; other servers keep them beside the mail.
             Command::Rules
@@ -395,7 +398,11 @@ impl Engine {
                 subscriptions: account.subscriptions.clone(),
             };
             let (address, sender) = (Some(account.address.clone()), account.sender.clone());
-            return self.start(backends, address, sender, Some(user), login, account.mail);
+            let index = self.start(backends, address, sender, Some(user), login, account.mail);
+            if account.mail {
+                self.send(index, Command::Identities);
+            }
+            return index;
         }
         let graph = || GraphBackend::shared(shared.then(|| account.address.clone()));
         let imap = match &account.imap {
@@ -462,7 +469,12 @@ impl Engine {
             subscriptions: account.subscriptions.clone(),
         };
         let user = account.owner.clone().unwrap_or_else(|| account.address.clone());
-        self.start(backends, Some(account.address.clone()), account.sender.clone(), Some(user), login, account.mail)
+        let (address, sender) = (Some(account.address.clone()), account.sender.clone());
+        let index = self.start(backends, address, sender, Some(user), login, account.mail);
+        if account.mail {
+            self.send(index, Command::Identities);
+        }
+        index
     }
 
     fn start<M, C, P>(
@@ -992,6 +1004,10 @@ impl<B: MailBackend + 'static> Worker for Mail<B> {
             Command::Storage(folders) => Event::Storage(Ok(self.0.storage(&folders).await?)),
             Command::SharedMailboxes => Event::SharedMailboxes(Ok(self.0.shared_mailboxes().await?)),
             Command::Identities => Event::Identities(self.0.identities().await?),
+            Command::SetSignature(address, html) => {
+                self.0.set_signature(&address, &html).await?;
+                Event::SignatureSaved(Ok(()))
+            }
             Command::SetAutoReply(reply) => Event::AutoReply(Ok(self.0.set_auto_reply(&reply).await?)),
             Command::Import(folder, files) => {
                 let read = tokio::task::spawn_blocking(move || {
@@ -1326,6 +1342,10 @@ impl Worker for GmailWorker {
             Command::Identities => {
                 Event::Identities(self.gmail.identities(self.sender.as_deref(), &self.fallback).await?)
             }
+            Command::SetSignature(address, html) => {
+                self.gmail.set_signature(&address, &html).await?;
+                Event::SignatureSaved(Ok(()))
+            }
             Command::AutoReply => Event::AutoReply(Ok(self.gmail.auto_reply().await?)),
             Command::SetAutoReply(reply) => Event::AutoReply(Ok(self.gmail.set_auto_reply(&reply).await?)),
             Command::Rules => Event::Rules(Ok(Some(self.gmail.rules().await?))),
@@ -1388,6 +1408,7 @@ fn answer(command: &Command, reason: String) -> Option<Event> {
         Command::Standing(text, ..) => Some(Event::Standing(text.clone(), None)),
         // The composer falls back to the account's address.
         Command::Identities => Some(Event::Identities(Vec::new())),
+        Command::SetSignature(..) => Some(Event::SignatureSaved(Err(reason))),
         _ => None,
     }
 }
@@ -1452,6 +1473,7 @@ fn stored(store: &Store, address: &str, command: &Command) -> sm_store::Result<O
         | Command::ChangeFolder(_)
         | Command::Search(..)
         | Command::Identities
+        | Command::SetSignature(..)
         | Command::AutoReply
         | Command::SetAutoReply(_)
         | Command::Storage(_)

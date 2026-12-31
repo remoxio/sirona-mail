@@ -71,3 +71,14 @@ async fn saves_the_automatic_reply_and_asks_for_a_new_sign_in_when_the_old_one_c
     assert!(asked[1].contains(r#""responseBodyPlainText":"Back on Monday""#) && !asked[1].contains("responseBodyHtml"));
     assert!(asked[1].contains(r#""endTime":"1796203800000""#) && !asked[1].contains("startTime"));
 }
+
+#[tokio::test]
+async fn writes_the_signature_of_one_address() {
+    let (base, serving) = gmail(vec![(200, r#"{"sendAsEmail":"me@x.example"}"#)]).await;
+    let mut settings = GmailSettings::at(base);
+    settings.set_secret("tok".into());
+    assert_eq!(settings.set_signature("me@x.example", "<b>Me</b>").await, Ok(()));
+    let asked = serving.await.unwrap();
+    assert!(asked[0].starts_with("PATCH /gmail/v1/users/me/settings/sendAs/me@x.example "), "{}", asked[0]);
+    assert!(asked[0].contains(r#"{"signature":"<b>Me</b>"}"#), "{}", asked[0]);
+}

@@ -86,8 +86,35 @@ impl Composer {
             vec![self.attach_button(look).into_any_element(), link.into_any_element(), picture.into_any_element()];
         if templates {
             items.push(self.templates_button(look).into_any_element());
+            items.push(self.signature_button(look).into_any_element());
         }
         items
+    }
+
+    // The toolbar: labels while they fit, then icons alone.
+    pub(super) fn plain_bar(&self, send: Button, discard: Button) -> Div {
+        const KEY: (usize, usize) = (TABS.len(), 0);
+        let labels = self.ribbon_room.zip(self.ribbon_widths.get(&KEY)).is_none_or(|(room, width)| *width <= room);
+        let look = Look::Bar { icons: true, labels };
+        let width = measured(self.this.clone(), move |this, width| {
+            labels && this.ribbon_widths.insert(KEY, width) != Some(width)
+        });
+        let room = measured(self.this.clone(), |this, width| this.ribbon_room.replace(width) != Some(width));
+        let row = h_flex()
+            .relative()
+            .flex_none()
+            .px_2()
+            .gap_1()
+            .child(width)
+            .child(send)
+            .child(self.later_button(look))
+            .child(self.templates_button(look))
+            .child(self.signature_button(look))
+            .children(self.ai_button(look))
+            .child(self.attach_button(look))
+            .child(self.receipt_button(look))
+            .child(discard);
+        h_flex().relative().overflow_hidden().min_h(px(44.)).py(px(3.)).flex_shrink_0().child(room).child(row)
     }
 
     // Narrowed as the pane is, as the main ribbon: large buttons, small ones, icons alone.

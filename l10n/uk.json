@@ -185,9 +185,6 @@
   "account.field.sender.placeholder": {
     "message": "Ваше імʼя"
   },
-  "account.field.signature": {
-    "message": "Підпис"
-  },
   "account.field.smtp": {
     "message": "SMTP-сервер"
   },
@@ -3772,5 +3769,68 @@
   },
   "rich.picture_too_large": {
     "message": "Зображення завелике; дозволено до {size}."
+  },
+  "signatures.title": {
+    "message": "Підписи"
+  },
+  "signatures.first": {
+    "message": "Підпис"
+  },
+  "signatures.name": {
+    "message": "Назва"
+  },
+  "signatures.add": {
+    "message": "Новий підпис"
+  },
+  "signatures.edit": {
+    "message": "Редагувати"
+  },
+  "signatures.remove": {
+    "message": "Видалити"
+  },
+  "signatures.remove.title": {
+    "message": "Видалити «{name}»?"
+  },
+  "signatures.remove.text": {
+    "message": "Уже написані листи його збережуть."
+  },
+  "signatures.on_server": {
+    "message": "На сервері"
+  },
+  "signatures.in_app": {
+    "message": "У цій програмі"
+  },
+  "signatures.server": {
+    "message": "Підпис із сервера"
+  },
+  "signatures.none": {
+    "message": "Без підпису"
+  },
+  "signatures.for_new": {
+    "message": "Для нових листів"
+  },
+  "signatures.for_replies": {
+    "message": "Для відповідей і пересилання"
+  },
+  "signatures.no_name": {
+    "message": "Дайте підпису назву."
+  },
+  "signatures.same_name": {
+    "message": "Підпис із назвою «{name}» уже є."
+  },
+  "signatures.save_failed": {
+    "message": "Не вдалося зберегти підпис: {reason}"
+  },
+  "signatures.note.app": {
+    "message": "Сервер цього облікового запису не має місця для підписів, доступного програмам, тому вони зберігаються в цій програмі."
+  },
+  "signatures.note.server": {
+    "message": "Підпис із сервера використовують також інші ваші поштові програми та вебверсія. Решта зберігається в цій програмі."
+  },
+  "composer.signature": {
+    "message": "Підпис"
+  },
+  "composer.signature.edit": {
+    "message": "Редагувати підписи…"
   }
 }

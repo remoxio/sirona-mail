@@ -8,8 +8,8 @@ use serde::{Deserialize, Serialize};
 use serde_json::{Map, Value, json};
 use sm_core::wide_search::{Finds, Found};
 use sm_core::{
-    AutoReply, Error, Folder, FolderChange, FolderRole, MailBackend, MessageBody, MessageSummary, NewAttachment,
-    Outgoing, Respond, Result, SharedMailbox, Storage, mime, other, search,
+    AutoReply, Error, Folder, FolderChange, FolderRole, Identity, MailBackend, MessageBody, MessageSummary,
+    NewAttachment, Outgoing, Respond, Result, SharedMailbox, Storage, mime, other, search,
 };
 
 const USING: [&str; 3] = ["urn:ietf:params:jmap:core", "urn:ietf:params:jmap:mail", "urn:ietf:params:jmap:submission"];
@@ -412,6 +412,32 @@ impl JmapBackend {
     }
 }
 
+// "*@example.com" is any address there, none to pick.
+fn identities(answer: &Value, username: &str) -> Vec<Identity> {
+    let text = |found: &Value, field: &str| found[field].as_str().unwrap_or_default().to_string();
+    let mut found: Vec<Identity> = answer["list"]
+        .as_array()
+        .into_iter()
+        .flatten()
+        .filter(|found| found["email"].as_str().is_some_and(|email| !email.starts_with('*')))
+        .map(|found| Identity {
+            address: text(found, "email"),
+            name: text(found, "name"),
+            signature: Some(match text(found, "htmlSignature") {
+                html if html.is_empty() => mime::html_of_text(&text(found, "textSignature")),
+                html => html,
+            }),
+            default: found["email"].as_str().is_some_and(|email| email.eq_ignore_ascii_case(username)),
+        })
+        .collect();
+    if !found.iter().any(|identity| identity.default)
+        && let Some(first) = found.first_mut()
+    {
+        first.default = true;
+    }
+    found
+}
+
 fn auto_reply(found: &Value) -> AutoReply {
     let time = |key: &str| {
         found[key].as_str().and_then(|at| DateTime::parse_from_rfc3339(at).ok()).map(|at| at.timestamp_millis())
@@ -448,6 +474,22 @@ fn vacation(reply: &AutoReply) -> Value {
 impl MailBackend for JmapBackend {
     fn set_secret(&mut self, secret: String) {
         self.secret = Some(secret);
+    }
+
+    async fn identities(&mut self) -> Result<Vec<Identity>> {
+        let answer = self.one("Identity/get", json!({ "ids": null })).await?;
+        Ok(identities(&answer, &self.settings.username))
+    }
+
+    async fn set_signature(&mut self, address: &str, html: &str) -> Result<()> {
+        let answer = self.one("Identity/get", json!({ "ids": null })).await?;
+        let known = answer["list"].as_array().into_iter().flatten();
+        let mut known =
+            known.filter(|known| known["email"].as_str().is_some_and(|it| it.eq_ignore_ascii_case(address)));
+        let id = known.next().and_then(|known| known["id"].as_str());
+        let id = id.ok_or_else(|| other("the server knows no such address to send from"))?;
+        let signature = json!({ "htmlSignature": html, "textSignature": mime::text_of_html(html) });
+        self.set("Identity/set", json!({ "update": { id: signature } })).await.map(drop)
     }
 
     async fn shared_mailboxes(&mut self) -> Result<Vec<SharedMailbox>> {
@@ -694,6 +736,20 @@ mod tests {
                 place: "s1".into()
             }]
         );
+    }
+
+    #[test]
+    fn reads_the_addresses_with_their_signatures() {
+        let answer = json!({ "list": [
+            { "email": "*@x.com" },
+            { "email": "help@x.com", "name": "Help", "textSignature": "Help\n<desk>" },
+            { "email": "Ada@x.com", "htmlSignature": "<b>Ada</b>" },
+        ] });
+        let found = identities(&answer, "ada@x.com");
+        let shown: Vec<_> = found.iter().map(|it| (it.address.as_str(), it.signature.as_deref(), it.default)).collect();
+        let help = Some("Help<br>&lt;desk&gt;");
+        assert_eq!(shown, [("help@x.com", help, false), ("Ada@x.com", Some("<b>Ada</b>"), true)]);
+        assert!(identities(&answer, "other")[0].default);
     }
 
     #[test]

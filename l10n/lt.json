@@ -185,9 +185,6 @@
   "account.field.sender.placeholder": {
     "message": "Jūsų vardas"
   },
-  "account.field.signature": {
-    "message": "Parašas"
-  },
   "account.field.smtp": {
     "message": "SMTP serveris"
   },
@@ -3772,5 +3769,68 @@
   },
   "rich.picture_too_large": {
     "message": "Paveikslėlis per didelis; gali būti iki {size}."
+  },
+  "signatures.title": {
+    "message": "Parašai"
+  },
+  "signatures.first": {
+    "message": "Parašas"
+  },
+  "signatures.name": {
+    "message": "Pavadinimas"
+  },
+  "signatures.add": {
+    "message": "Naujas parašas"
+  },
+  "signatures.edit": {
+    "message": "Redaguoti"
+  },
+  "signatures.remove": {
+    "message": "Ištrinti"
+  },
+  "signatures.remove.title": {
+    "message": "Ištrinti „{name}“?"
+  },
+  "signatures.remove.text": {
+    "message": "Jau parašytuose laiškuose jis liks."
+  },
+  "signatures.on_server": {
+    "message": "Serveryje"
+  },
+  "signatures.in_app": {
+    "message": "Šioje programoje"
+  },
+  "signatures.server": {
+    "message": "Serverio parašas"
+  },
+  "signatures.none": {
+    "message": "Be parašo"
+  },
+  "signatures.for_new": {
+    "message": "Naujiems laiškams"
+  },
+  "signatures.for_replies": {
+    "message": "Atsakymams ir persiuntimams"
+  },
+  "signatures.no_name": {
+    "message": "Suteikite parašui pavadinimą."
+  },
+  "signatures.same_name": {
+    "message": "Parašas pavadinimu „{name}“ jau yra."
+  },
+  "signatures.save_failed": {
+    "message": "Nepavyko įrašyti parašo: {reason}"
+  },
+  "signatures.note.app": {
+    "message": "Šios paskyros serveryje nėra vietos parašams, kuria galėtų naudotis programos, todėl jie laikomi šioje programoje."
+  },
+  "signatures.note.server": {
+    "message": "Serverio parašą naudoja ir kitos jūsų pašto programos bei žiniatinklis. Kiti laikomi šioje programoje."
+  },
+  "composer.signature": {
+    "message": "Parašas"
+  },
+  "composer.signature.edit": {
+    "message": "Redaguoti parašus…"
   }
 }

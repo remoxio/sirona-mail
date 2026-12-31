@@ -185,9 +185,6 @@
   "account.field.sender.placeholder": {
     "message": "Nimesi"
   },
-  "account.field.signature": {
-    "message": "Allekirjoitus"
-  },
   "account.field.smtp": {
     "message": "SMTP-palvelin"
   },
@@ -3772,5 +3769,68 @@
   },
   "rich.picture_too_large": {
     "message": "Kuva on liian suuri; enimmäiskoko on {size}."
+  },
+  "signatures.title": {
+    "message": "Allekirjoitukset"
+  },
+  "signatures.first": {
+    "message": "Allekirjoitus"
+  },
+  "signatures.name": {
+    "message": "Nimi"
+  },
+  "signatures.add": {
+    "message": "Uusi allekirjoitus"
+  },
+  "signatures.edit": {
+    "message": "Muokkaa"
+  },
+  "signatures.remove": {
+    "message": "Poista"
+  },
+  "signatures.remove.title": {
+    "message": "Poistetaanko ”{name}”?"
+  },
+  "signatures.remove.text": {
+    "message": "Jo kirjoitetut viestit säilyttävät sen."
+  },
+  "signatures.on_server": {
+    "message": "Palvelimella"
+  },
+  "signatures.in_app": {
+    "message": "Tässä sovelluksessa"
+  },
+  "signatures.server": {
+    "message": "Palvelimen allekirjoitus"
+  },
+  "signatures.none": {
+    "message": "Ei allekirjoitusta"
+  },
+  "signatures.for_new": {
+    "message": "Uusiin viesteihin"
+  },
+  "signatures.for_replies": {
+    "message": "Vastauksiin ja välityksiin"
+  },
+  "signatures.no_name": {
+    "message": "Anna allekirjoitukselle nimi."
+  },
+  "signatures.same_name": {
+    "message": "Allekirjoitus nimeltä ”{name}” on jo olemassa."
+  },
+  "signatures.save_failed": {
+    "message": "Allekirjoitusta ei voitu tallentaa: {reason}"
+  },
+  "signatures.note.app": {
+    "message": "Tämän tilin palvelimella ei ole sovellusten käytettävissä olevaa paikkaa allekirjoituksille, joten ne säilytetään tässä sovelluksessa."
+  },
+  "signatures.note.server": {
+    "message": "Palvelimen allekirjoitusta käyttävät myös muut sähköpostisovelluksesi ja verkkosivu. Muut säilytetään tässä sovelluksessa."
+  },
+  "composer.signature": {
+    "message": "Allekirjoitus"
+  },
+  "composer.signature.edit": {
+    "message": "Muokkaa allekirjoituksia…"
   }
 }

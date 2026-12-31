@@ -185,9 +185,6 @@
   "account.field.sender.placeholder": {
     "message": "Numele dvs."
   },
-  "account.field.signature": {
-    "message": "Semnătură"
-  },
   "account.field.smtp": {
     "message": "Server SMTP"
   },
@@ -3772,5 +3769,68 @@
   },
   "rich.picture_too_large": {
     "message": "Imaginea este prea mare; poate avea cel mult {size}."
+  },
+  "signatures.title": {
+    "message": "Semnături"
+  },
+  "signatures.first": {
+    "message": "Semnătură"
+  },
+  "signatures.name": {
+    "message": "Nume"
+  },
+  "signatures.add": {
+    "message": "Semnătură nouă"
+  },
+  "signatures.edit": {
+    "message": "Editează"
+  },
+  "signatures.remove": {
+    "message": "Șterge"
+  },
+  "signatures.remove.title": {
+    "message": "Ștergeți „{name}”?"
+  },
+  "signatures.remove.text": {
+    "message": "Mesajele deja scrise o păstrează."
+  },
+  "signatures.on_server": {
+    "message": "Pe server"
+  },
+  "signatures.in_app": {
+    "message": "În această aplicație"
+  },
+  "signatures.server": {
+    "message": "Semnătura de pe server"
+  },
+  "signatures.none": {
+    "message": "Fără semnătură"
+  },
+  "signatures.for_new": {
+    "message": "Pentru mesaje noi"
+  },
+  "signatures.for_replies": {
+    "message": "Pentru răspunsuri și redirecționări"
+  },
+  "signatures.no_name": {
+    "message": "Dați un nume semnăturii."
+  },
+  "signatures.same_name": {
+    "message": "Există deja o semnătură numită „{name}”."
+  },
+  "signatures.save_failed": {
+    "message": "Semnătura nu a putut fi salvată: {reason}"
+  },
+  "signatures.note.app": {
+    "message": "Serverul acestui cont nu are un loc pentru semnături pe care aplicațiile să îl poată folosi, așa că sunt păstrate în această aplicație."
+  },
+  "signatures.note.server": {
+    "message": "Semnătura de pe server este folosită și de celelalte aplicații de e-mail și pe web. Celelalte sunt păstrate în această aplicație."
+  },
+  "composer.signature": {
+    "message": "Semnătură"
+  },
+  "composer.signature.edit": {
+    "message": "Editează semnăturile…"
   }
 }

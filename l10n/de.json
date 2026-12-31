@@ -185,9 +185,6 @@
   "account.field.sender.placeholder": {
     "message": "Ihr Name"
   },
-  "account.field.signature": {
-    "message": "Signatur"
-  },
   "account.field.smtp": {
     "message": "SMTP-Server"
   },
@@ -3772,5 +3769,68 @@
   },
   "rich.picture_too_large": {
     "message": "Das Bild ist zu groß; erlaubt sind bis zu {size}."
+  },
+  "signatures.title": {
+    "message": "Signaturen"
+  },
+  "signatures.first": {
+    "message": "Signatur"
+  },
+  "signatures.name": {
+    "message": "Name"
+  },
+  "signatures.add": {
+    "message": "Neue Signatur"
+  },
+  "signatures.edit": {
+    "message": "Bearbeiten"
+  },
+  "signatures.remove": {
+    "message": "Löschen"
+  },
+  "signatures.remove.title": {
+    "message": "„{name}“ löschen?"
+  },
+  "signatures.remove.text": {
+    "message": "Bereits geschriebene Nachrichten behalten sie."
+  },
+  "signatures.on_server": {
+    "message": "Auf dem Server"
+  },
+  "signatures.in_app": {
+    "message": "In dieser App"
+  },
+  "signatures.server": {
+    "message": "Die Signatur des Servers"
+  },
+  "signatures.none": {
+    "message": "Keine Signatur"
+  },
+  "signatures.for_new": {
+    "message": "Für neue Nachrichten"
+  },
+  "signatures.for_replies": {
+    "message": "Für Antworten und Weiterleitungen"
+  },
+  "signatures.no_name": {
+    "message": "Bitte einen Namen für die Signatur angeben."
+  },
+  "signatures.same_name": {
+    "message": "Es gibt schon eine Signatur namens „{name}“."
+  },
+  "signatures.save_failed": {
+    "message": "Die Signatur konnte nicht gespeichert werden: {reason}"
+  },
+  "signatures.note.app": {
+    "message": "Der Server dieses Kontos bietet Apps keinen Platz für Signaturen, daher werden sie in dieser App gespeichert."
+  },
+  "signatures.note.server": {
+    "message": "Die Signatur des Servers gilt auch in anderen Mail-Apps und im Web. Die übrigen werden in dieser App gespeichert."
+  },
+  "composer.signature": {
+    "message": "Signatur"
+  },
+  "composer.signature.edit": {
+    "message": "Signaturen bearbeiten…"
   }
 }

@@ -185,9 +185,6 @@
   "account.field.sender.placeholder": {
     "message": "Vaše ime"
   },
-  "account.field.signature": {
-    "message": "Podpis"
-  },
   "account.field.smtp": {
     "message": "Strežnik SMTP"
   },
@@ -3772,5 +3769,68 @@
   },
   "rich.picture_too_large": {
     "message": "Slika je prevelika; dovoljeno je do {size}."
+  },
+  "signatures.title": {
+    "message": "Podpisi"
+  },
+  "signatures.first": {
+    "message": "Podpis"
+  },
+  "signatures.name": {
+    "message": "Ime"
+  },
+  "signatures.add": {
+    "message": "Nov podpis"
+  },
+  "signatures.edit": {
+    "message": "Uredi"
+  },
+  "signatures.remove": {
+    "message": "Izbriši"
+  },
+  "signatures.remove.title": {
+    "message": "Želite izbrisati »{name}«?"
+  },
+  "signatures.remove.text": {
+    "message": "Že napisana sporočila ga obdržijo."
+  },
+  "signatures.on_server": {
+    "message": "V strežniku"
+  },
+  "signatures.in_app": {
+    "message": "V tem programu"
+  },
+  "signatures.server": {
+    "message": "Podpis iz strežnika"
+  },
+  "signatures.none": {
+    "message": "Brez podpisa"
+  },
+  "signatures.for_new": {
+    "message": "Za nova sporočila"
+  },
+  "signatures.for_replies": {
+    "message": "Za odgovore in posredovanja"
+  },
+  "signatures.no_name": {
+    "message": "Poimenujte podpis."
+  },
+  "signatures.same_name": {
+    "message": "Podpis z imenom »{name}« že obstaja."
+  },
+  "signatures.save_failed": {
+    "message": "Podpisa ni bilo mogoče shraniti: {reason}"
+  },
+  "signatures.note.app": {
+    "message": "Strežnik tega računa nima prostora za podpise, ki bi ga programi lahko uporabljali, zato so shranjeni v tem programu."
+  },
+  "signatures.note.server": {
+    "message": "Podpis iz strežnika uporabljajo tudi vaši drugi poštni programi in splet. Drugi so shranjeni v tem programu."
+  },
+  "composer.signature": {
+    "message": "Podpis"
+  },
+  "composer.signature.edit": {
+    "message": "Uredi podpise…"
   }
 }

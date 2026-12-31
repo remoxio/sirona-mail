@@ -185,9 +185,6 @@
   "account.field.sender.placeholder": {
     "message": "Το όνομά σας"
   },
-  "account.field.signature": {
-    "message": "Υπογραφή"
-  },
   "account.field.smtp": {
     "message": "Διακομιστής SMTP"
   },
@@ -3772,5 +3769,68 @@
   },
   "rich.picture_too_large": {
     "message": "Η εικόνα είναι πολύ μεγάλη· επιτρέπονται έως {size}."
+  },
+  "signatures.title": {
+    "message": "Υπογραφές"
+  },
+  "signatures.first": {
+    "message": "Υπογραφή"
+  },
+  "signatures.name": {
+    "message": "Όνομα"
+  },
+  "signatures.add": {
+    "message": "Νέα υπογραφή"
+  },
+  "signatures.edit": {
+    "message": "Επεξεργασία"
+  },
+  "signatures.remove": {
+    "message": "Διαγραφή"
+  },
+  "signatures.remove.title": {
+    "message": "Διαγραφή του «{name}»;"
+  },
+  "signatures.remove.text": {
+    "message": "Τα ήδη γραμμένα μηνύματα τη διατηρούν."
+  },
+  "signatures.on_server": {
+    "message": "Στον διακομιστή"
+  },
+  "signatures.in_app": {
+    "message": "Σε αυτήν την εφαρμογή"
+  },
+  "signatures.server": {
+    "message": "Η υπογραφή του διακομιστή"
+  },
+  "signatures.none": {
+    "message": "Χωρίς υπογραφή"
+  },
+  "signatures.for_new": {
+    "message": "Για νέα μηνύματα"
+  },
+  "signatures.for_replies": {
+    "message": "Για απαντήσεις και προωθήσεις"
+  },
+  "signatures.no_name": {
+    "message": "Δώστε όνομα στην υπογραφή."
+  },
+  "signatures.same_name": {
+    "message": "Υπάρχει ήδη υπογραφή με όνομα «{name}»."
+  },
+  "signatures.save_failed": {
+    "message": "Δεν ήταν δυνατή η αποθήκευση της υπογραφής: {reason}"
+  },
+  "signatures.note.app": {
+    "message": "Ο διακομιστής αυτού του λογαριασμού δεν έχει χώρο για υπογραφές που να μπορούν να χρησιμοποιούν οι εφαρμογές, γι’ αυτό φυλάσσονται σε αυτήν την εφαρμογή."
+  },
+  "signatures.note.server": {
+    "message": "Η υπογραφή του διακομιστή χρησιμοποιείται και από τις άλλες εφαρμογές αλληλογραφίας σας και στον ιστό. Οι υπόλοιπες φυλάσσονται σε αυτήν την εφαρμογή."
+  },
+  "composer.signature": {
+    "message": "Υπογραφή"
+  },
+  "composer.signature.edit": {
+    "message": "Επεξεργασία υπογραφών…"
   }
 }

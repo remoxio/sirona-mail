@@ -185,9 +185,6 @@
   "account.field.sender.placeholder": {
     "message": "Adınız"
   },
-  "account.field.signature": {
-    "message": "İmza"
-  },
   "account.field.smtp": {
     "message": "SMTP sunucusu"
   },
@@ -3772,5 +3769,68 @@
   },
   "rich.picture_too_large": {
     "message": "Resim çok büyük; en fazla {size} olabilir."
+  },
+  "signatures.title": {
+    "message": "İmzalar"
+  },
+  "signatures.first": {
+    "message": "İmza"
+  },
+  "signatures.name": {
+    "message": "Ad"
+  },
+  "signatures.add": {
+    "message": "Yeni imza"
+  },
+  "signatures.edit": {
+    "message": "Düzenle"
+  },
+  "signatures.remove": {
+    "message": "Sil"
+  },
+  "signatures.remove.title": {
+    "message": "“{name}” silinsin mi?"
+  },
+  "signatures.remove.text": {
+    "message": "Yazılmış iletilerde kalır."
+  },
+  "signatures.on_server": {
+    "message": "Sunucuda"
+  },
+  "signatures.in_app": {
+    "message": "Bu uygulamada"
+  },
+  "signatures.server": {
+    "message": "Sunucunun imzası"
+  },
+  "signatures.none": {
+    "message": "İmza yok"
+  },
+  "signatures.for_new": {
+    "message": "Yeni iletiler için"
+  },
+  "signatures.for_replies": {
+    "message": "Yanıtlar ve iletmeler için"
+  },
+  "signatures.no_name": {
+    "message": "İmzaya bir ad verin."
+  },
+  "signatures.same_name": {
+    "message": "“{name}” adlı bir imza zaten var."
+  },
+  "signatures.save_failed": {
+    "message": "İmza kaydedilemedi: {reason}"
+  },
+  "signatures.note.app": {
+    "message": "Bu hesabın sunucusunda uygulamaların kullanabileceği bir imza yeri yok, bu yüzden imzalar bu uygulamada tutulur."
+  },
+  "signatures.note.server": {
+    "message": "Sunucunun imzası diğer posta uygulamalarınızda ve web’de de kullanılır. Ötekiler bu uygulamada tutulur."
+  },
+  "composer.signature": {
+    "message": "İmza"
+  },
+  "composer.signature.edit": {
+    "message": "İmzaları düzenle…"
   }
 }

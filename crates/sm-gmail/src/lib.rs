@@ -89,7 +89,7 @@ fn identities(list: SendAsList, sender: Option<&str>, fallback: &str) -> Vec<Ide
             };
             Identity {
                 name: name.unwrap_or(fallback).to_string(),
-                signature: text(&found.signature),
+                signature: Some(found.signature),
                 default: found.is_default,
                 address: found.send_as_email,
             }
@@ -286,6 +286,11 @@ impl GmailSettings {
         self.call::<Value>(Method::DELETE, &format!("filters/{}", rule.id), None).await.map(drop)
     }
 
+    pub async fn set_signature(&self, address: &str, html: &str) -> Result<()> {
+        let body = serde_json::json!({ "signature": html }).to_string();
+        self.call::<Value>(Method::PATCH, &format!("sendAs/{address}"), Some(body)).await.map(drop)
+    }
+
     pub async fn set_auto_reply(&self, reply: &AutoReply) -> Result<AutoReply> {
         let time = |time: Option<i64>| time.map(|time| time.to_string());
         let vacation = Vacation {
@@ -328,8 +333,7 @@ mod tests {
                 ("me@home.example", "Ada", false)
             ]
         );
-        assert!(found[1].signature.starts_with("Shop team"), "{:?}", found[1].signature);
-        assert!(found[1].signature.contains("+36 1 234") && !found[1].signature.contains('<'));
+        assert_eq!(found[1].signature.as_deref(), Some("<div>Shop <b>team</b><br>+36 1 234</div>"));
     }
 
     #[test]

@@ -185,9 +185,6 @@
   "account.field.sender.placeholder": {
     "message": "Su nombre"
   },
-  "account.field.signature": {
-    "message": "Firma"
-  },
   "account.field.smtp": {
     "message": "Servidor SMTP"
   },
@@ -3772,5 +3769,68 @@
   },
   "rich.picture_too_large": {
     "message": "La imagen es demasiado grande; puede tener hasta {size}."
+  },
+  "signatures.title": {
+    "message": "Firmas"
+  },
+  "signatures.first": {
+    "message": "Firma"
+  },
+  "signatures.name": {
+    "message": "Nombre"
+  },
+  "signatures.add": {
+    "message": "Nueva firma"
+  },
+  "signatures.edit": {
+    "message": "Editar"
+  },
+  "signatures.remove": {
+    "message": "Eliminar"
+  },
+  "signatures.remove.title": {
+    "message": "¿Eliminar «{name}»?"
+  },
+  "signatures.remove.text": {
+    "message": "Los mensajes ya escritos la conservan."
+  },
+  "signatures.on_server": {
+    "message": "En el servidor"
+  },
+  "signatures.in_app": {
+    "message": "En esta aplicación"
+  },
+  "signatures.server": {
+    "message": "La firma del servidor"
+  },
+  "signatures.none": {
+    "message": "Sin firma"
+  },
+  "signatures.for_new": {
+    "message": "Para mensajes nuevos"
+  },
+  "signatures.for_replies": {
+    "message": "Para respuestas y reenvíos"
+  },
+  "signatures.no_name": {
+    "message": "Ponga un nombre a la firma."
+  },
+  "signatures.same_name": {
+    "message": "Ya hay una firma llamada «{name}»."
+  },
+  "signatures.save_failed": {
+    "message": "No se pudo guardar la firma: {reason}"
+  },
+  "signatures.note.app": {
+    "message": "El servidor de esta cuenta no ofrece a las aplicaciones un lugar para firmas, así que se guardan en esta aplicación."
+  },
+  "signatures.note.server": {
+    "message": "La firma del servidor también la usan sus otras aplicaciones de correo y la web. Las demás se guardan en esta aplicación."
+  },
+  "composer.signature": {
+    "message": "Firma"
+  },
+  "composer.signature.edit": {
+    "message": "Editar firmas…"
   }
 }

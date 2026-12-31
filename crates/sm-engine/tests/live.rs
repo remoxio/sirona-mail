@@ -219,6 +219,21 @@ async fn mail<B: MailBackend>(report: &mut Report, kind: &str, backend: &mut B, 
     if let Some(storage) = report.note(&step("storage"), backend.storage(&filled).await) {
         report.check(&step("folder sizes"), storage.folders.iter().any(|(_, size)| *size > 0), format!("{storage:?}"));
     }
+    let known = report.note(&step("addresses"), backend.identities().await).unwrap_or_default();
+    match known.first().and_then(|first| Some((first.address.clone(), first.signature.clone()?))) {
+        None => println!("SKIP {kind} signature: the server keeps none"),
+        Some((address, before)) => {
+            println!("     {kind} signature was {before:?}");
+            let html = "<div>Ada <b>Test</b> &amp; Co</div>";
+            report.note(&step("signature"), backend.set_signature(&address, html).await);
+            let now = backend.identities().await;
+            let kept = now
+                .as_ref()
+                .is_ok_and(|now| now[0].signature.as_ref().is_some_and(|now| now.contains("<b>Test</b> &amp; Co")));
+            report.check(&step("signature read back"), kept, format!("{now:?}"));
+            report.note(&step("signature as before"), backend.set_signature(&address, &before).await);
+        }
+    }
     match backend.auto_reply().await {
         Err(error) if kind == "IMAP" => println!("SKIP {kind} auto reply: {error}"),
         read => {
