@@ -21,7 +21,7 @@ file-viewer.workspace = true
 file-viewer-gpui.workspace = true
 sm-core.workspace = true
 sm-engine.workspace = true
-sm-html.workspace = true
+sm-pictures.workspace = true
 whoami = "2"
 image = { version = "0.25", default-features = false, features = ["png", "jpeg", "gif", "webp", "bmp"] }
 chrono = { version = "0.4", default-features = false, features = ["clock", "serde"] }

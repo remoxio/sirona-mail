@@ -14,9 +14,6 @@
   "about.part.async_imap": {
     "message": "Обмінюється даними з IMAP-серверами."
   },
-  "about.part.blitz": {
-    "message": "Показує HTML-листи."
-  },
   "about.part.calcard": {
     "message": "Читає та записує календарі й картки контактів."
   },
@@ -70,9 +67,6 @@
   },
   "about.part.tokio": {
     "message": "Виконує мережеву роботу."
-  },
-  "about.part.vello": {
-    "message": "Відмальовує HTML-листи та компонує їхній текст."
   },
   "about.part.zbus": {
     "message": "Взаємодіє зі стільницею Linux."

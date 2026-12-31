@@ -14,9 +14,6 @@
   "about.part.async_imap": {
     "message": "IMAP सर्वर से संचार करता है।"
   },
-  "about.part.blitz": {
-    "message": "HTML मेल दिखाता है।"
-  },
   "about.part.calcard": {
     "message": "कैलेंडर और संपर्क कार्ड पढ़ता और लिखता है।"
   },
@@ -70,9 +67,6 @@
   },
   "about.part.tokio": {
     "message": "नेटवर्क का काम चलाता है।"
-  },
-  "about.part.vello": {
-    "message": "HTML मेल को पेंट करता है और उसका टेक्स्ट जमाता है।"
   },
   "about.part.zbus": {
     "message": "Linux डेस्कटॉप से संचार करता है।"

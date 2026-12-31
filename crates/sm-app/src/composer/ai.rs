@@ -9,8 +9,9 @@ use gpui_kit::*;
 use sm_core::ai::{self, Task};
 use sm_core::t;
 
-use super::{Composer, page::call};
+use super::Composer;
 use crate::ribbon::Look;
+use crate::web::call;
 
 pub struct Writing {
     input: Entity<InputState>,

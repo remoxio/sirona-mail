@@ -14,9 +14,6 @@
   "about.part.async_imap": {
     "message": "Suhtleb IMAP-serveritega."
   },
-  "about.part.blitz": {
-    "message": "Kuvab HTML-meili."
-  },
   "about.part.calcard": {
     "message": "Loeb ja kirjutab kalendreid ja kontaktikaarte."
   },
@@ -70,9 +67,6 @@
   },
   "about.part.tokio": {
     "message": "Käitab võrgutööd."
-  },
-  "about.part.vello": {
-    "message": "Joonistab HTML-meili ja paigutab selle teksti."
   },
   "about.part.zbus": {
     "message": "Suhtleb Linuxi töölauaga."

@@ -15,6 +15,7 @@ use sm_engine::Command;
 
 use crate::MailWindow;
 use crate::composer::Composer;
+use crate::html_view::HtmlHost;
 use crate::session;
 
 const TAB_WIDTH: f32 = 220.;
@@ -118,7 +119,7 @@ impl MailWindow {
         if !self.mail_shown() {
             return;
         }
-        let y = f32::from(self.html.scroll.offset().y);
+        let y = self.html.top;
         match self.tab.checked_sub(1) {
             None => self.preview_reading = y,
             Some(at) => {
@@ -130,12 +131,11 @@ impl MailWindow {
     }
 
     // Now if drawn, else when its page arrives.
-    pub fn reveal(&self, y: f32) {
-        self.html.target.set(None);
+    pub fn reveal(&self, y: f32, cx: &App) {
         match self.mail_shown() {
             true => {
                 self.html.restore.set(None);
-                self.html.scroll.set_offset(point(px(0.), px(y)));
+                self.scroll_to(y, cx);
             }
             false => self.html.restore.set(Some(y)),
         }
@@ -234,7 +234,7 @@ impl MailWindow {
         if let Some((folder, message)) = self.shown() {
             self.want_body(&folder, &message.id);
         }
-        self.reveal(y);
+        self.reveal(y, cx);
         self.tab_scroll.scroll_to_item(self.tab);
         self.schedule_read(cx);
         cx.notify();

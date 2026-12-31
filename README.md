@@ -11,7 +11,7 @@ cargo run
 
 Without an accounts file the window shows sample accounts.
 
-Mail is written in Chromium, off-screen (gpui-helper's gpui-web, on CEF). Building needs CMake and Ninja; the first build downloads Chromium into `target/cef`. On macOS it runs only from an app bundle: `packaging/macos/package.sh` builds `target/release/Sirona Mail.app`. On Windows copy the files of `target/cef/*/cef_windows_x86_64` (or gpui-web's `slim.sh` of them) beside `sironamail.exe`.
+Mail is read, written and printed in Chromium, off-screen (gpui-helper's gpui-web, on CEF). Building needs CMake and Ninja; the first build downloads Chromium into `target/cef`. On macOS it runs only from an app bundle: `packaging/macos/package.sh` builds `target/release/Sirona Mail.app`. On Windows copy the files of `target/cef/*/cef_windows_x86_64` (or gpui-web's `slim.sh` of them) beside `sironamail.exe`.
 
 The app icon is in `assets/icons` (Linux hicolor sizes, Windows `.ico`, macOS `.icns`). On Linux the desktop finds it through a `.desktop` entry named after the app id `sironamail`; for a development build:
 
@@ -90,7 +90,7 @@ Folders, message lists, opened messages, calendar weeks and contacts are kept in
 
 Deleting the file is safe; it is filled again on the next start.
 
-HTML mail is drawn by the Blitz engine inside the window: no scripts run, and pictures from the internet stay hidden until "Show pictures" is clicked (images embedded in the message are shown).
+HTML mail is drawn by Chromium inside the window, cut off from the network: no scripts of a mail run, and pictures from the internet stay hidden until "Show pictures" is clicked (images embedded in the message are shown).
 
 Everything is read only for now: messages stay unread on the server when opened here, and calendars and contacts are not changed.
 

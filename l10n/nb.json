@@ -14,9 +14,6 @@
   "about.part.async_imap": {
     "message": "Snakker med IMAP-servere."
   },
-  "about.part.blitz": {
-    "message": "Viser HTML-e-post."
-  },
   "about.part.calcard": {
     "message": "Leser og skriver kalendere og kontaktkort."
   },
@@ -70,9 +67,6 @@
   },
   "about.part.tokio": {
     "message": "Kjører nettverksarbeidet."
-  },
-  "about.part.vello": {
-    "message": "Tegner HTML-e-post og setter teksten."
   },
   "about.part.zbus": {
     "message": "Snakker med Linux-skrivebordet."

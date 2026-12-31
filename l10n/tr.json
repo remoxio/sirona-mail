@@ -14,9 +14,6 @@
   "about.part.async_imap": {
     "message": "IMAP sunucularıyla iletişim kurar."
   },
-  "about.part.blitz": {
-    "message": "HTML postaları gösterir."
-  },
   "about.part.calcard": {
     "message": "Takvimleri ve kişi kartlarını okur ve yazar."
   },
@@ -70,9 +67,6 @@
   },
   "about.part.tokio": {
     "message": "Ağ işlerini yürütür."
-  },
-  "about.part.vello": {
-    "message": "HTML postaları çizer ve metinlerini yerleştirir."
   },
   "about.part.zbus": {
     "message": "Linux masaüstüyle iletişim kurar."

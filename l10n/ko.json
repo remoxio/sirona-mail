@@ -14,9 +14,6 @@
   "about.part.async_imap": {
     "message": "IMAP 서버와 통신합니다."
   },
-  "about.part.blitz": {
-    "message": "HTML 메일을 표시합니다."
-  },
   "about.part.calcard": {
     "message": "일정과 연락처 카드를 읽고 씁니다."
   },
@@ -70,9 +67,6 @@
   },
   "about.part.tokio": {
     "message": "네트워크 작업을 실행합니다."
-  },
-  "about.part.vello": {
-    "message": "HTML 메일을 그리고 텍스트를 배치합니다."
   },
   "about.part.zbus": {
     "message": "Linux 데스크톱과 통신합니다."

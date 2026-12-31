@@ -1,35 +1,28 @@
+// A mail as a page in Chromium (html_view/page.html, page.js), in the reading pane and in a window of its own.
 use std::cell::Cell;
-use std::rc::Rc;
-use std::sync::Arc;
-use std::time::{Duration, Instant};
 
 use gpui_kit::assets::IconName;
 use gpui_kit::component::button::{Button, ButtonVariants};
 use gpui_kit::component::menu::ContextMenuExt;
-use gpui_kit::component::scroll::ScrollableElement;
 use gpui_kit::component::{ActiveTheme, Disableable, Icon, Sizable, h_flex, v_flex};
 use gpui_kit::prelude::FluentBuilder;
 use gpui_kit::*;
 use gpui_look::dialogs::window::question;
-use image::{Frame, RgbaImage};
+use gpui_web::{WebView, WebViewEvent};
+use serde::Deserialize;
 use sm_core::MessageBody;
 use sm_engine::Settings;
-use sm_html::{Link, Options};
 
-use crate::{MailWindow, glide, loading};
-
-// Room around the mail in the reader.
-const MAIL_INSET: f32 = 6.;
+use crate::web::{self, call};
+use crate::{MailWindow, loading};
 
 pub type BodyKey = (usize, String, String);
 
 actions!(message, [Copy, SelectAll]);
 
 #[derive(Clone, PartialEq)]
-pub struct Spec {
+struct Spec {
     key: BodyKey,
-    width: u32,
-    scale: f32,
     dark: bool,
     remote: bool,
     zoom: u32,
@@ -37,70 +30,74 @@ pub struct Spec {
     translated: Option<String>,
 }
 
-pub struct HtmlPage {
-    spec: Spec,
-    width: f32,
-    height: f32,
-    tiles: Vec<(Arc<RenderImage>, f32)>,
-    links: Vec<Link>,
-    text: sm_html::Text,
-    blocked: bool,
-    fit: f32,
+struct Page {
+    view: Entity<WebView>,
+    loaded: bool,
+    _events: Subscription,
 }
 
 #[derive(Default)]
 pub struct HtmlState {
-    page: Option<HtmlPage>,
+    // One that never gets a web picture and one that does, so no late request of a mail's slips through as
+    // another's is let in. Each opened when first needed.
+    pages: [Option<Page>; 2],
+    // Chromium did not start: mails are shown as text.
+    failed: bool,
+    // The mail whose page ended Chromium's process last; those that did it twice are shown as text.
+    crashed: Option<BodyKey>,
+    broken: std::collections::HashSet<BodyKey>,
     wanted: Option<Spec>,
-    task: Option<Task<()>>,
-    width: Rc<Cell<f32>>,
-    pub(crate) remote: std::collections::HashSet<BodyKey>,
-    pub scroll: ScrollHandle,
-    pub target: Cell<Option<f32>>,
-    pub restore: Cell<Option<f32>>,
-    tick: Cell<Option<Instant>>,
-    speed: Cell<f32>,
-    selection: Option<(usize, usize)>,
-    origin: Rc<Cell<Point<Pixels>>>,
+    shown: Option<Spec>,
+    // Counts the mails written into a page; reports of earlier ones are late.
+    mail: u64,
+    blocked: bool,
+    fit: f32,
+    width: f32,
+    selected: bool,
     // The link under the pointer, shown at the viewer's foot.
     hovered: Option<SharedString>,
+    pub(crate) remote: std::collections::HashSet<BodyKey>,
+    pub top: f32,
+    pub restore: Cell<Option<f32>>,
 }
 
-fn prepare(spec: Spec, page: sm_html::Page) -> HtmlPage {
-    let tiles = page
-        .tiles
-        .into_iter()
-        .filter_map(|tile| {
-            let mut bgra = tile.rgba;
-            bgra.as_chunks_mut::<4>().0.iter_mut().for_each(|pixel| pixel.swap(0, 2));
-            let image = RgbaImage::from_raw(page.width, tile.height, bgra)?;
-            Some((Arc::new(RenderImage::new(vec![Frame::new(image)])), tile.height as f32 / page.scale))
-        })
-        .collect();
-    HtmlPage {
-        width: page.width as f32 / page.scale,
-        height: page.height as f32 / page.scale,
-        spec,
-        tiles,
-        links: page.links,
-        text: page.text,
-        blocked: page.blocked,
-        fit: page.fit,
-    }
+#[derive(Deserialize)]
+pub struct Report {
+    mail: u64,
+    #[serde(flatten)]
+    pub what: What,
 }
 
-// A critically damped spring: eases in and out, and notches in a row run into one glide.
-const STIFFNESS: f32 = 22.;
+#[derive(Deserialize)]
+#[serde(tag = "kind", rename_all = "lowercase")]
+pub enum What {
+    Shown,
+    Loaded,
+    Blocked,
+    Fit { fit: f32, width: f32 },
+    Scroll { top: f32 },
+    Selected { some: bool },
+    Hover { url: Option<String> },
+    Link { url: String, text: String },
+    Zoom { up: bool },
+}
 
-// One frame of the spring, in small steps so a slow frame stays steady.
-fn spring(mut at: f32, mut speed: f32, target: f32, elapsed: f32) -> (f32, f32) {
-    let steps = (elapsed / 0.004).ceil().max(1.);
-    let dt = elapsed / steps;
-    for _ in 0..steps as u32 {
-        speed += (STIFFNESS * STIFFNESS * (target - at) - 2. * STIFFNESS * speed) * dt;
-        at += speed * dt;
-    }
-    (at, speed)
+pub const SCRIPT: &str = include_str!("html_view/page.js");
+
+pub fn template(remote: bool, background: Hsla) -> String {
+    include_str!("html_view/page.html")
+        .replace("IMAGES", if remote { "data: http: https:" } else { "data:" })
+        .replace("BACKGROUND", &web::css(background))
+}
+
+pub fn pictures(remote: bool) -> gpui_web::Pictures {
+    if remote { std::sync::Arc::new(web::picture) } else { web::no_pictures() }
+}
+
+// Only what a mail may lead to; the address is the sender's.
+fn openable(url: &str) -> bool {
+    let url = url.to_ascii_lowercase();
+    ["http://", "https://", "mailto:"].iter().any(|scheme| url.starts_with(scheme))
 }
 
 fn zoom_step<T: HtmlHost>(
@@ -137,74 +134,16 @@ pub trait HtmlHost: Sized + 'static {
         None
     }
 
-    fn scroll_to_top(&self) {
-        self.html().target.set(None);
-        self.html().speed.set(0.);
-        self.html().restore.set(None);
-        self.html().scroll.set_offset(point(px(0.), px(0.)));
-    }
-
-    fn wheel(&mut self, event: &ScrollEvent, window: &mut Window, cx: &mut Context<Self>) {
-        if event.modifiers.secondary(cx) {
-            let up = event.delta.pixel_delta(window.line_height()).y > px(0.);
-            self.set_zoom(sm_core::zoom::step(self.settings().mail_zoom, if up { 1 } else { -1 }), cx);
-            cx.stop_propagation();
-            return;
-        }
-        let ScrollDelta::Lines(lines) = event.delta else {
-            self.html().target.set(None);
-            self.html().speed.set(0.);
-            return;
-        };
-        if cx.reduce_motion() {
-            return;
-        }
-        let max = f32::from(self.html().scroll.max_offset().y);
-        let from = self.html().target.get().unwrap_or_else(|| f32::from(self.html().scroll.offset().y));
-        self.html().target.set(Some((from + lines.y * f32::from(window.line_height())).clamp(-max, 0.)));
-        cx.stop_propagation();
-        cx.notify();
-    }
-
-    fn step_scroll(&self, window: &Window) {
-        let Some(target) = self.html().target.get() else { return };
-        let now = Instant::now();
-        let elapsed = self.html().tick.replace(Some(now)).map_or(1. / 60., |last| (now - last).as_secs_f32()).min(0.05);
-        let offset = self.html().scroll.offset();
-        let (next, speed) = spring(f32::from(offset.y), self.html().speed.get(), target, elapsed);
-        let done = (target - next).abs() < 0.5 && speed.abs() < 20.;
-        self.html().scroll.set_offset(point(offset.x, px(if done { target } else { next })));
-        self.html().speed.set(if done { 0. } else { speed });
-        if done {
-            self.html().target.set(None);
-            self.html().tick.set(None);
-        } else {
-            window.request_animation_frame();
-        }
-    }
-
-    fn smooth_scroll(&self, content: impl IntoElement, cx: &mut Context<Self>) -> impl IntoElement {
-        let wheel = cx.listener(|this, event: &ScrollEvent, window, cx| this.wheel(event, window, cx));
-        div()
-            .relative()
-            .size_full()
-            .child(
-                div()
-                    .id("message-scroll")
-                    .size_full()
-                    .overflow_y_scroll()
-                    .track_scroll(&self.html().scroll)
-                    .child(div().w_full().on_scroll(wheel).child(content)),
-            )
-            .vertical_scrollbar(&self.html().scroll)
-    }
-
     fn forced_light(&self, cx: &App) -> bool {
         self.settings().light_mail && cx.theme().is_dark()
     }
 
+    fn text_only(&self, key: &BodyKey) -> bool {
+        self.html().failed || self.html().broken.contains(key)
+    }
+
     fn laid_out(&self, key: &BodyKey) -> bool {
-        self.html().page.as_ref().is_some_and(|page| page.spec.key == *key)
+        self.text_only(key) || self.html().shown.as_ref().is_some_and(|page| page.key == *key)
     }
 
     // Web pictures shown: for all mail, this one, or its sender.
@@ -219,182 +158,169 @@ pub trait HtmlHost: Sized + 'static {
         from.map(|from| from.address.clone()).unwrap_or_default()
     }
 
-    fn sync_html(&mut self, window: &Window, cx: &mut Context<Self>) {
-        let Some(key) = self.open_key() else { return };
-        let width = self.html().width.get().round() as u32;
-        if width < 80 {
-            return;
-        }
-        let spec = Spec {
+    // Writes the open mail into its page, once that is there; the pages not in use rest.
+    fn sync_html(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        let wanted = self.open_key().map(|key| Spec {
             remote: self.remote_pictures(&key),
-            key,
-            width,
-            scale: window.scale_factor(),
             dark: cx.theme().is_dark() && !self.settings().light_mail,
             zoom: self.settings().mail_zoom,
-            translated: None,
+            translated: self.translated(&key).map(|(to, _, _)| to),
+            key,
+        });
+        let used = |at: usize| {
+            let spec = |spec: &Option<Spec>| spec.as_ref().is_some_and(|spec| usize::from(spec.remote) == at);
+            wanted.is_some() && (spec(&wanted) || spec(&self.html().shown))
         };
-        let translated = self.translated(&spec.key);
-        let spec = Spec { translated: translated.as_ref().map(|(to, _, _)| to.clone()), ..spec };
-        if self.html().wanted.as_ref() == Some(&spec) {
+        for (at, page) in self.html().pages.iter().enumerate() {
+            if let Some(page) = page {
+                page.view.read(cx).hide(!used(at));
+            }
+        }
+        let Some(spec) = wanted else { return };
+        if self.text_only(&spec.key) || self.html().wanted.as_ref() == Some(&spec) {
             return;
         }
-        let Some(body) = self.body(&spec.key) else { return };
-        let (html, text) = match translated {
+        let at = usize::from(spec.remote);
+        let Some(page) = &self.html().pages[at] else { return self.open_page(spec.remote, window, cx) };
+        if !page.loaded {
+            return;
+        }
+        let view = page.view.clone();
+        let zoom = spec.zoom as f32 / 100.;
+        let before = self.html().wanted.as_ref().filter(|before| before.key == spec.key);
+        if before.is_some_and(|before| Spec { zoom: spec.zoom, ..before.clone() } == spec) {
+            view.read(cx).run(&call!("zoom", zoom));
+            self.html_mut().wanted = Some(spec.clone());
+            self.html_mut().shown = self.html().shown.is_some().then_some(spec);
+            return;
+        }
+        let Some(html) = self.page_html(&spec.key, cx) else { return };
+        // Shown another way, it stays where it was read.
+        let top = match before {
+            Some(_) => self.html().top,
+            // Sessions of older versions kept it below zero.
+            None => self.html().restore.take().unwrap_or_default().abs(),
+        };
+        let state = self.html_mut();
+        state.mail += 1;
+        (state.top, state.blocked, state.fit) = (top, false, 1.);
+        let look = serde_json::json!({ "dark": spec.dark, "zoom": zoom, "top": top });
+        state.wanted = Some(spec);
+        let script = call!("open", state.mail, html, look);
+        view.read(cx).run(&script);
+    }
+
+    fn page_html(&self, key: &BodyKey, cx: &App) -> Option<String> {
+        let body = self.body(key)?;
+        let (html, text) = match self.translated(key) {
             Some((_, html, text)) => (html, text),
             None => (body.html.clone(), body.text.clone()),
         };
-        let html = html.unwrap_or_else(|| {
+        Some(html.unwrap_or_else(|| {
             let theme = cx.theme();
-            let css = |color: Hsla| {
-                format!("hsla({}, {}%, {}%, {})", color.h * 360., color.s * 100., color.l * 100., color.a)
-            };
             let (color, background) = match self.forced_light(cx) {
-                true => (css(black()), css(white())),
-                false => (css(theme.foreground), css(theme.background)),
+                true => (black(), white()),
+                false => (theme.foreground, theme.background),
             };
-            sm_html::plain(&text, &theme.font_family, &color, &background)
-        });
-        self.html_mut().wanted = Some(spec.clone());
-        let resizing = self.html().page.as_ref().is_some_and(|page| page.spec.key == spec.key);
-        self.html_mut().task = Some(cx.spawn(async move |this, cx| {
-            if resizing {
-                cx.background_executor().timer(Duration::from_millis(150)).await;
-            }
-            let zoom = spec.zoom as f32 / 100.;
-            let options =
-                Options { width: spec.width as f32, scale: spec.scale, dark: spec.dark, remote: spec.remote, zoom };
-            let (page, loading) = cx
-                .background_spawn(async move {
-                    let page = sm_html::render(&html, &options);
-                    let loading = page.loading;
-                    (prepare(spec, page), loading)
-                })
-                .await;
-            let _ = this.update(cx, |this, cx| {
-                let first = this.html_mut().page.as_ref().is_none_or(|old| old.spec.key != page.spec.key);
-                if first {
-                    this.html_mut().selection = None;
-                    this.html_mut().hovered = None;
-                }
-                if let Some(old) = this.html_mut().page.replace(page) {
-                    old.tiles.into_iter().for_each(|(image, _)| cx.drop_image(image, None));
-                }
-                if first {
-                    if let Some(y) = this.html_mut().restore.take() {
-                        this.html_mut().scroll.set_offset(point(px(0.), px(y)));
-                    }
-                    this.page_shown(cx);
+            sm_core::mime::page_of_text(&text, &theme.font_family, &web::css(color), &web::css(background))
+        }))
+    }
+
+    fn open_page(&mut self, remote: bool, window: &mut Window, cx: &mut Context<Self>) {
+        let Some(view) = web::open(&template(remote, cx.theme().background), pictures(remote), cx) else {
+            self.html_mut().failed = true;
+            return cx.notify();
+        };
+        let at = usize::from(remote);
+        let events = cx.subscribe_in(&view, window, move |this, view, event: &WebViewEvent, window, cx| match event {
+            WebViewEvent::Loaded => {
+                view.read(cx).run(SCRIPT);
+                if let Some(page) = &mut this.html_mut().pages[at] {
+                    page.loaded = true;
                 }
                 cx.notify();
-            });
-            if let Some(drawn) = loading {
-                cx.background_executor().timer(Duration::from_millis(400)).await;
-                cx.background_spawn(async move { sm_html::wait_for_pictures(drawn, Duration::from_secs(20)) }).await;
-                let _ = this.update(cx, |this, cx| {
-                    this.html_mut().wanted = None;
-                    cx.notify();
-                });
             }
-        }));
+            WebViewEvent::Message(message) => match serde_json::from_str::<Report>(message) {
+                Ok(report) if report.mail == this.html().mail => this.told(report.what, window, cx),
+                Ok(_) => {}
+                Err(error) => eprintln!("the reader's page answered something else: {error}"),
+            },
+            WebViewEvent::Crashed => {
+                let state = this.html_mut();
+                (state.pages[at], state.shown) = (None, None);
+                let key = state.wanted.take().map(|spec| spec.key);
+                if state.crashed == key {
+                    state.broken.extend(key.clone());
+                }
+                state.crashed = key;
+                cx.notify();
+            }
+            // Links are told by the page, with their text; anything else here a mail tried by itself.
+            WebViewEvent::Link(_) | WebViewEvent::PastedImage(_) | WebViewEvent::Printed(_) => {}
+        });
+        self.html_mut().pages[at] = Some(Page { view, loaded: false, _events: events });
     }
 
-    fn caret(&self, position: Point<Pixels>) -> Option<usize> {
-        let at = position - self.html().origin.get();
-        Some(self.html().page.as_ref()?.text.caret(f32::from(at.x), f32::from(at.y)))
+    fn told(&mut self, what: What, window: &mut Window, cx: &mut Context<Self>) {
+        let state = self.html_mut();
+        match what {
+            What::Shown => {
+                let first = state.shown.as_ref().map(|spec| &spec.key) != state.wanted.as_ref().map(|spec| &spec.key);
+                state.shown = state.wanted.clone();
+                (state.selected, state.hovered) = (false, None);
+                if first {
+                    self.page_shown(cx);
+                }
+            }
+            What::Loaded => return,
+            What::Blocked => state.blocked = true,
+            What::Fit { fit, width } => (state.fit, state.width) = (fit, width),
+            What::Scroll { top } => {
+                state.top = top;
+                return;
+            }
+            What::Selected { some } => state.selected = some,
+            What::Hover { url } => state.hovered = url.map(|url| sm_core::links::cleaned(&url).into()),
+            What::Link { url, text } => return self.follow(&url, &text, window, cx),
+            What::Zoom { up } => {
+                return self.set_zoom(sm_core::zoom::step(self.settings().mail_zoom, if up { 1 } else { -1 }), cx);
+            }
+        }
+        cx.notify();
     }
 
-    fn word(&self, position: Point<Pixels>) -> Option<(usize, usize)> {
-        let at = position - self.html().origin.get();
-        Some(self.html().page.as_ref()?.text.word(f32::from(at.x), f32::from(at.y)))
+    fn follow(&self, url: &str, text: &str, window: &mut Window, cx: &mut Context<Self>) {
+        let url = sm_core::links::cleaned(url);
+        if !openable(&url) {
+            return;
+        }
+        let Some((named, real)) = sm_core::links::misleading(text, &url) else { return cx.open_url(&url) };
+        let title = sm_core::t!("reading.link.title", url = real);
+        let text = sm_core::t!("reading.link.text", named = named, url = real);
+        question(title, text, sm_core::t!("reading.link.open"), true, window, cx, move |_, cx| cx.open_url(&url));
+    }
+
+    fn page_in_view(&self) -> Option<&Entity<WebView>> {
+        let shown = self.html().shown.as_ref().or(self.html().wanted.as_ref())?;
+        self.html().pages[usize::from(shown.remote)].as_ref().map(|page| &page.view)
+    }
+
+    fn scroll_to(&self, top: f32, cx: &App) {
+        if let Some(view) = self.page_in_view() {
+            view.read(cx).run(&call!("scroll", top));
+        }
     }
 
     fn copy(&mut self, _: &Copy, _: &mut Window, cx: &mut Context<Self>) {
-        let Some(((from, to), page)) = self.html().selection.zip(self.html().page.as_ref()) else { return };
-        let text = page.text.selected(from, to);
-        if !text.is_empty() {
-            cx.write_to_clipboard(ClipboardItem::new_string(text));
+        if let Some(view) = self.page_in_view() {
+            view.read(cx).copy();
         }
     }
 
     fn select_all(&mut self, _: &SelectAll, _: &mut Window, cx: &mut Context<Self>) {
-        let all = self.html().page.as_ref().map(|page| (0, page.text.glyphs.len()));
-        self.html_mut().selection = all;
-        cx.notify();
-    }
-
-    fn page_view(&self, page: &HtmlPage, cx: &mut Context<Self>) -> Div {
-        let tiles = page.tiles.iter().map(|(image, height)| img(image.clone()).w(px(page.width)).h(px(*height)));
-        let shade = cx.theme().selection.opacity(0.5);
-        let marks = self.html().selection.map(|(from, to)| page.text.marks(from, to)).unwrap_or_default();
-        let marks = marks.into_iter().map(move |mark| {
-            div().absolute().left(px(mark.x)).top(px(mark.y)).w(px(mark.width)).h(px(mark.height)).bg(shade)
-        });
-        let origin = self.html().origin.clone();
-        let links = page.links.iter().enumerate().map(|(index, link)| {
-            let url = sm_core::links::cleaned(&link.url);
-            let misleading = sm_core::links::misleading(&link.text, &url);
-            let tip = SharedString::from(url.clone());
-            div()
-                .id(("link", index))
-                .absolute()
-                .left(px(link.x))
-                .top(px(link.y))
-                .w(px(link.width))
-                .h(px(link.height))
-                .cursor_pointer()
-                .on_hover(cx.listener(move |this, inside: &bool, _, cx| {
-                    if *inside {
-                        this.html_mut().hovered = Some(tip.clone());
-                    } else if this.html_mut().hovered.as_ref() == Some(&tip) {
-                        this.html_mut().hovered = None;
-                    }
-                    cx.notify();
-                }))
-                .on_click(cx.listener(move |this, _, window, cx| {
-                    if this.html_mut().selection.is_some_and(|(from, to)| from != to) {
-                        return;
-                    }
-                    let Some((named, real)) = misleading.clone() else { return cx.open_url(&url) };
-                    let (title, url) = (sm_core::t!("reading.link.title", url = real), url.clone());
-                    let text = sm_core::t!("reading.link.text", named = named, url = real);
-                    question(title, text, sm_core::t!("reading.link.open"), true, window, cx, move |_, cx| {
-                        cx.open_url(&url)
-                    });
-                }))
-        });
-        div()
-            .relative()
-            .flex_none()
-            .w(px(page.width))
-            .h(px(page.height))
-            .cursor(CursorStyle::IBeam)
-            .on_mouse_down(
-                MouseButton::Left,
-                cx.listener(|this, event: &MouseDownEvent, window, cx| {
-                    this.html_mut().selection = match event.click_count {
-                        2 => this.word(event.position),
-                        _ => this.caret(event.position).map(|caret| (caret, caret)),
-                    };
-                    window.focus(&this.reading().clone(), cx);
-                    cx.notify();
-                }),
-            )
-            .on_mouse_move(cx.listener(|this, event: &MouseMoveEvent, _, cx| {
-                let Some((anchor, _)) =
-                    this.html_mut().selection.filter(|_| event.pressed_button == Some(MouseButton::Left))
-                else {
-                    return;
-                };
-                if let Some(caret) = this.caret(event.position) {
-                    this.html_mut().selection = Some((anchor, caret));
-                    cx.notify();
-                }
-            }))
-            .child(canvas(move |bounds, _, _| origin.set(bounds.origin), |_, _, _, _| {}).absolute().size_full())
-            .child(v_flex().children(tiles))
-            .children(marks)
-            .children(links)
+        if let Some(view) = self.page_in_view() {
+            view.read(cx).run("document.execCommand('selectAll')");
+        }
     }
 
     // The link under the pointer, or what the mail is; the zoom on the right.
@@ -405,7 +331,7 @@ pub trait HtmlHost: Sized + 'static {
         let left = match self.html().hovered.clone() {
             Some(url) => {
                 // About 6.5px a character at the small size, so it fits beside the zoom.
-                let fits = ((self.html().width.get() - 220.) / 6.5).max(20.) as usize;
+                let fits = ((self.html().width - 220.) / 6.5).max(20.) as usize;
                 h_flex()
                     .gap_1()
                     .min_w_0()
@@ -414,7 +340,7 @@ pub trait HtmlHost: Sized + 'static {
             }
             None => {
                 let body = self.body(key);
-                let page = self.html().page.as_ref().filter(|page| page.spec.key == *key);
+                let page = self.html().shown.as_ref().filter(|page| page.key == *key);
                 let mut facts = Vec::new();
                 if let Some(body) = body {
                     facts.push(match body.html {
@@ -426,13 +352,16 @@ pub trait HtmlHost: Sized + 'static {
                     }
                 }
                 if let Some(page) = page {
-                    if page.blocked && !page.spec.remote {
+                    if self.html().blocked && !page.remote {
                         facts.push(sm_core::t!("viewer.status.pictures_blocked"));
-                    } else if page.spec.remote && body.is_some_and(|body| body.html.is_some()) {
+                    } else if page.remote && body.is_some_and(|body| body.html.is_some()) {
                         facts.push(sm_core::t!("viewer.status.pictures_shown"));
                     }
-                    if page.fit < 0.99 {
-                        facts.push(sm_core::t!("viewer.status.fitted", percent = (page.fit * 100.).round() as u32));
+                    if self.html().fit < 0.99 {
+                        facts.push(sm_core::t!(
+                            "viewer.status.fitted",
+                            percent = (self.html().fit * 100.).round() as u32
+                        ));
                     }
                 }
                 h_flex().min_w_0().text_color(muted).child(div().truncate().child(facts.join("  ·  ")))
@@ -472,13 +401,14 @@ pub trait HtmlHost: Sized + 'static {
     fn html_body(&self, key: BodyKey, cx: &mut Context<Self>) -> impl IntoElement {
         let theme = cx.theme();
         let (muted, panel) = (theme.muted_foreground, theme.muted);
-        let page = self.html().page.as_ref().filter(|page| page.spec.key == key);
-        let banner = page.filter(|page| page.blocked && !page.spec.remote).map(|_| {
+        let page = self.html().shown.as_ref().filter(|page| page.key == key);
+        let banner = page.filter(|page| self.html().blocked && !page.remote).map(|_| {
             h_flex()
                 .flex_none()
                 .gap_2()
                 .px_3()
                 .py_2()
+                .mr(px(16.))
                 .mb_2()
                 .rounded(theme.radius)
                 .bg(panel)
@@ -503,30 +433,27 @@ pub trait HtmlHost: Sized + 'static {
                     )
                 }))
         });
-        let content = match page {
-            Some(page) => div()
+        let (pane, light) = (cx.theme().background, self.forced_light(cx));
+        // One being opened or written lies under the one shown until it is drawn.
+        let shown = self.html().shown.as_ref().map_or(0, |spec| usize::from(spec.remote));
+        let pages = [1 - shown, shown].into_iter().filter_map(|at| self.html().pages[at].as_ref());
+        let pages: Vec<_> = pages.map(|page| div().absolute().inset_0().child(page.view.clone())).collect();
+        let content = match self.text_only(&key) {
+            true => {
+                let text = self.body(&key).map(|body| body.text.clone()).unwrap_or_default();
+                div().id("message-text").size_full().overflow_y_scroll().p_4().child(text).into_any_element()
+            }
+            false => div()
+                .relative()
                 .size_full()
-                .child(self.page_view(page, cx))
-                .with_animation("body-in", glide::animation(glide::ARRIVE), |body, t| body.opacity(t))
+                .children(pages)
+                .when(!self.laid_out(&key), |area| {
+                    let waiting = loading("body-loading", IconName::Mail, sm_core::t!("reading.loading"), muted);
+                    area.child(div().absolute().inset_0().occlude().bg(pane).child(waiting))
+                })
                 .into_any_element(),
-            None => loading("body-loading", IconName::Mail, sm_core::t!("reading.loading"), muted),
         };
-        let measured = self.html().width.clone();
-        let entity = cx.entity().downgrade();
-        let measure = canvas(
-            move |bounds, _, cx| {
-                let width = f32::from(bounds.size.width);
-                if (measured.get() - width).abs() >= 1. {
-                    measured.set(width);
-                    cx.defer(move |cx| {
-                        let _ = entity.update(cx, |_, cx| cx.notify());
-                    });
-                }
-            },
-            |_, _, _, _| {},
-        );
         let (mail, reading) = (cx.entity().downgrade(), self.reading().clone());
-        let light = self.forced_light(cx);
         v_flex()
             .id("message")
             .relative()
@@ -539,27 +466,16 @@ pub trait HtmlHost: Sized + 'static {
             .track_focus(self.reading())
             .on_action(cx.listener(Self::copy))
             .on_action(cx.listener(Self::select_all))
-            // Fill the whole area, not just the mail's height.
-            .when(light, |area| area.bg(white()))
-            .child(
-                div()
-                    .relative()
-                    .flex_1()
-                    .min_h_0()
-                    // A little room around the mail.
-                    .child(measure.absolute().top_0().left(px(MAIL_INSET)).bottom_0().right(px(16. + MAIL_INSET)))
-                    .child(
-                        self.smooth_scroll(v_flex().children(banner).child(div().p(px(MAIL_INSET)).child(content)), cx),
-                    ),
-            )
+            .children(banner)
+            .child(div().flex_1().min_h_0().when(light, |area| area.bg(white())).child(content))
             .child(self.status_bar(&key, cx))
             // Spark Commander's viewer menu.
             .context_menu(move |menu, _, cx| {
-                let none = mail.read_with(cx, |this, _| this.html().selection.is_none_or(|(from, to)| from == to));
+                let some = mail.read_with(cx, |this, _| this.html().selected).unwrap_or(false);
                 menu.action_context(reading.clone()).menu_with_disabled(
                     sm_core::t!("reading.copy"),
                     Box::new(Copy),
-                    none.unwrap_or(true),
+                    !some,
                 )
             })
     }
@@ -621,15 +537,26 @@ impl MailWindow {
 
 #[cfg(test)]
 mod tests {
+    use super::{Report, What, openable, pictures, template};
+    use gpui_kit::black;
+
     #[test]
-    fn the_spring_settles_on_the_target_without_overshoot() {
-        let (mut at, mut speed, mut most) = (0., 0., 0f32);
-        for _ in 0..30 {
-            (at, speed) = super::spring(at, speed, -60., 1. / 60.);
-            most = most.min(at);
-        }
-        assert!((at + 60.).abs() < 0.5 && most >= -60.01, "{at} {most}");
-        let (first, _) = super::spring(0., 0., -60., 1. / 60.);
-        assert!(first > -10., "starts gently: {first}");
+    fn a_page_gets_web_pictures_only_when_let_in() {
+        assert!(template(false, black()).contains("img-src data:;"));
+        assert!(template(true, black()).contains("img-src data: http: https:;"));
+        assert!(pictures(false)("https://tracker.example/pixel.gif").is_none());
+    }
+
+    #[test]
+    fn opens_only_web_and_mail_addresses() {
+        assert!(openable("https://example.com") && openable("MAILTO:a@example.com"));
+        assert!(!openable("file:///etc/passwd") && !openable("javascript:alert(1)") && !openable("smb://host/share"));
+    }
+
+    #[test]
+    fn reads_what_the_page_tells() {
+        let report: Report =
+            serde_json::from_str(r#"{"kind":"link","mail":3,"url":"https://x.org","text":"X"}"#).unwrap();
+        assert!(report.mail == 3 && matches!(report.what, What::Link { url, .. } if url == "https://x.org"));
     }
 }

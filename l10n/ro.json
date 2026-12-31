@@ -14,9 +14,6 @@
   "about.part.async_imap": {
     "message": "Comunică cu serverele IMAP."
   },
-  "about.part.blitz": {
-    "message": "Afișează e-mailurile HTML."
-  },
   "about.part.calcard": {
     "message": "Citește și scrie calendare și cărți de vizită."
   },
@@ -70,9 +67,6 @@
   },
   "about.part.tokio": {
     "message": "Rulează operațiunile de rețea."
-  },
-  "about.part.vello": {
-    "message": "Desenează e-mailurile HTML și le așază textul în pagină."
   },
   "about.part.zbus": {
     "message": "Comunică cu desktopul Linux."

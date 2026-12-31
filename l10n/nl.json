@@ -14,9 +14,6 @@
   "about.part.async_imap": {
     "message": "Communiceert met IMAP-servers."
   },
-  "about.part.blitz": {
-    "message": "Geeft HTML-e-mail weer."
-  },
   "about.part.calcard": {
     "message": "Leest en schrijft agenda's en contactkaarten."
   },
@@ -70,9 +67,6 @@
   },
   "about.part.tokio": {
     "message": "Voert het netwerkwerk uit."
-  },
-  "about.part.vello": {
-    "message": "Tekent HTML-e-mail en maakt de tekst ervan op."
   },
   "about.part.zbus": {
     "message": "Communiceert met het Linux-bureaublad."

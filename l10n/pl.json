@@ -14,9 +14,6 @@
   "about.part.async_imap": {
     "message": "Komunikuje się z serwerami IMAP."
   },
-  "about.part.blitz": {
-    "message": "Wyświetla pocztę HTML."
-  },
   "about.part.calcard": {
     "message": "Odczytuje i zapisuje kalendarze oraz wizytówki kontaktów."
   },
@@ -70,9 +67,6 @@
   },
   "about.part.tokio": {
     "message": "Wykonuje operacje sieciowe."
-  },
-  "about.part.vello": {
-    "message": "Maluje pocztę HTML i układa jej tekst."
   },
   "about.part.zbus": {
     "message": "Komunikuje się z pulpitem systemu Linux."

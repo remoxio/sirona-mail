@@ -14,9 +14,6 @@
   "about.part.async_imap": {
     "message": "Sazinās ar IMAP serveriem."
   },
-  "about.part.blitz": {
-    "message": "Rāda HTML pastu."
-  },
   "about.part.calcard": {
     "message": "Lasa un raksta kalendārus un kontaktkartītes."
   },
@@ -70,9 +67,6 @@
   },
   "about.part.tokio": {
     "message": "Veic tīkla darbu."
-  },
-  "about.part.vello": {
-    "message": "Zīmē HTML pastu un izkārto tā tekstu."
   },
   "about.part.zbus": {
     "message": "Sazinās ar Linux darbvirsmu."

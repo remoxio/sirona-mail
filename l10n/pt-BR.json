@@ -14,9 +14,6 @@
   "about.part.async_imap": {
     "message": "Comunica-se com servidores IMAP."
   },
-  "about.part.blitz": {
-    "message": "Exibe e-mails em HTML."
-  },
   "about.part.calcard": {
     "message": "Lê e grava calendários e cartões de contato."
   },
@@ -70,9 +67,6 @@
   },
   "about.part.tokio": {
     "message": "Executa o trabalho de rede."
-  },
-  "about.part.vello": {
-    "message": "Desenha os e-mails HTML e diagrama o texto."
   },
   "about.part.zbus": {
     "message": "Comunica-se com a área de trabalho do Linux."

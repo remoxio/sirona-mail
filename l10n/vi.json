@@ -14,9 +14,6 @@
   "about.part.async_imap": {
     "message": "Giao tiếp với máy chủ IMAP."
   },
-  "about.part.blitz": {
-    "message": "Hiển thị thư HTML."
-  },
   "about.part.calcard": {
     "message": "Đọc và ghi lịch và danh thiếp liên hệ."
   },
@@ -70,9 +67,6 @@
   },
   "about.part.tokio": {
     "message": "Chạy các tác vụ mạng."
-  },
-  "about.part.vello": {
-    "message": "Vẽ thư HTML và dàn trang văn bản."
   },
   "about.part.zbus": {
     "message": "Giao tiếp với màn hình nền Linux."

@@ -11,6 +11,7 @@ use sm_core::{Attachment, MessageSummary};
 use sm_engine::Command;
 
 use crate::MailWindow;
+use crate::html_view::HtmlHost;
 use crate::preview_dialog::AttachmentView;
 
 // Account, folder, message and attachment id.
@@ -314,12 +315,12 @@ impl MailWindow {
             return window.push_notification(Notification::info(sm_core::t!("print.open_first")), cx);
         };
         if cfg!(target_os = "linux") {
-            let remote = self.settings.show_pictures || self.html.remote.contains(&key);
+            let remote = self.remote_pictures(&key);
             return crate::printing::print_mail(message, body, remote, dir.to_path_buf(), window, cx);
         }
         use std::hash::BuildHasher;
         let nonce = std::collections::hash_map::RandomState::new().hash_one(message.date);
-        let page = sm_core::print::page(message, body, nonce);
+        let page = sm_core::print::page(message, body, Some(nonce));
         let file = dir.join(format!("print-{nonce:x}.html"));
         let written =
             cx.background_spawn({

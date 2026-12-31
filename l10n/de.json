@@ -14,9 +14,6 @@
   "about.part.async_imap": {
     "message": "Kommuniziert mit IMAP-Servern."
   },
-  "about.part.blitz": {
-    "message": "Zeigt HTML-E-Mails an."
-  },
   "about.part.calcard": {
     "message": "Liest und schreibt Kalender und Kontaktkarten."
   },
@@ -70,9 +67,6 @@
   },
   "about.part.tokio": {
     "message": "Führt die Netzwerkarbeit aus."
-  },
-  "about.part.vello": {
-    "message": "Stellt HTML-E-Mails dar und setzt deren Text."
   },
   "about.part.zbus": {
     "message": "Kommuniziert mit dem Linux-Desktop."

@@ -14,9 +14,6 @@
   "about.part.async_imap": {
     "message": "Komunicira s IMAP poslužiteljima."
   },
-  "about.part.blitz": {
-    "message": "Prikazuje HTML poruke."
-  },
   "about.part.calcard": {
     "message": "Čita i zapisuje kalendare i kartice kontakata."
   },
@@ -70,9 +67,6 @@
   },
   "about.part.tokio": {
     "message": "Obavlja mrežni posao."
-  },
-  "about.part.vello": {
-    "message": "Iscrtava HTML poštu i slaže njezin tekst."
   },
   "about.part.zbus": {
     "message": "Komunicira s Linux radnom površinom."

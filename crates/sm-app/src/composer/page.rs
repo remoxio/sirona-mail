@@ -10,6 +10,8 @@ use serde::Deserialize;
 use sm_core::respond::Quoted;
 use sm_core::rich;
 
+use crate::web::{self, call, css};
+
 type Then = Box<dyn FnOnce(&mut Composer, &mut Window, &mut Context<Composer>)>;
 
 // Pictures sent with the message, by Content-ID, shown from their files; a quote's from the web when let in.
@@ -31,9 +33,7 @@ impl Pictures {
             let mime = mime_guess::from_path(&path).first_or_octet_stream();
             return Some((mime.essence_str().to_string(), std::fs::read(path).ok()?));
         }
-        let bytes = self.1.then(|| sm_html::picture(url)).flatten()?;
-        let kind = image::guess_format(&bytes).map_or("image/svg+xml", |format| format.to_mime_type());
-        Some((kind.to_string(), bytes))
+        self.1.then(|| web::picture(url)).flatten()
     }
 }
 
@@ -100,23 +100,6 @@ impl Page {
         let html = opening.draft.clone().unwrap_or_else(|| format!("{}{quoted}", opening.own));
         Self { opening, html, text, ..Self::default() }
     }
-}
-
-// A script's call with its values as JSON.
-macro_rules! call {
-    ($name:literal $(, $value:expr)*) => {
-{
-        let values: &[String] = &[$(serde_json::json!($value).to_string()),*];
-        format!(concat!("sirona.", $name, "({})"), values.join(","))
-    }
-    };
-}
-pub(super) use call;
-
-fn css(color: Hsla) -> String {
-    let color = color.to_rgb();
-    let part = |part: f32| (part * 255.).round() as u8;
-    format!("rgb({},{},{})", part(color.r), part(color.g), part(color.b))
 }
 
 // Bytes to JavaScript's UTF-16 units.
@@ -199,9 +182,8 @@ impl Composer {
         let html = include_str!("editor.html")
             .replace("BACKGROUND", &css(background))
             .replace("THEME", if dark { "dark" } else { "" });
-        let Ok(folder) = self.mail.read_with(cx, |mail, _| mail.profile.file("cache").join("chromium")) else { return };
         let pictures = self.pictures.clone();
-        let view = WebView::open(&html, &folder, Arc::new(move |url: &str| pictures.load(url)), cx);
+        let view = web::open(&html, Arc::new(move |url: &str| pictures.load(url)), cx);
         self.page.failed = view.is_none();
         let Some(view) = view else { return };
         let events = cx.subscribe_in(&view, window, |this, _, event: &WebViewEvent, window, cx| match event {
@@ -211,7 +193,7 @@ impl Composer {
                 Err(error) => eprintln!("the editor's page answered something else: {error}"),
             },
             WebViewEvent::PastedImage(image) => this.paste_picture(image, window, cx),
-            WebViewEvent::Link(_) => {}
+            WebViewEvent::Link(_) | WebViewEvent::Printed(_) => {}
             // Opened again with what it last told.
             WebViewEvent::Crashed => {
                 this.page.opening = Opening { draft: Some(this.page.html.clone()), ..Opening::default() };
@@ -301,12 +283,5 @@ mod tests {
     #[test]
     fn counts_as_javascript_does() {
         assert_eq!(super::units("ő😀 wrng", 7..11), [4, 8]);
-    }
-
-    #[test]
-    fn calls_with_json() {
-        assert_eq!(call!("exec", "bold"), "sirona.exec(\"bold\")");
-        assert_eq!(call!("theme", true, "a\"b"), "sirona.theme(true,\"a\\\"b\")");
-        assert_eq!(call!("read"), "sirona.read()");
     }
 }

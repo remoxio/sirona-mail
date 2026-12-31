@@ -182,6 +182,14 @@ pub fn html_of_text(text: &str) -> String {
     escaped.lines().collect::<Vec<_>>().join("<br>")
 }
 
+// A plain mail as a page in the app's font and colours.
+pub fn page_of_text(text: &str, font: &str, color: &str, background: &str) -> String {
+    let text = text.replace('&', "&amp;").replace('<', "&lt;").replace('>', "&gt;");
+    format!(
+        "<html style=\"background:{background}\"><body style=\"margin:12px 24px;color:{color};font:14px/20px '{font}',sans-serif;white-space:pre-wrap;overflow-wrap:anywhere\">{text}</body></html>"
+    )
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

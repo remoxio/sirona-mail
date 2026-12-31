@@ -559,7 +559,7 @@ impl Composer {
         let [old, new] = [&self.signature, &signature]
             .map(|text| text.trim_start())
             .map(|text| if text.is_empty() { String::new() } else { sm_core::rich::paragraphs(text) });
-        self.script(&page::call!("sign", old, new, !self.written(cx)), cx);
+        self.script(&crate::web::call!("sign", old, new, !self.written(cx)), cx);
         self.signature = signature;
         self.from = from;
         cx.notify();
@@ -1107,7 +1107,7 @@ impl Composer {
         let (subject, _) = templates::applied(template, &self.subject.read(cx).value(), "");
         self.subject.update(cx, |input, cx| input.set_value(subject, window, cx));
         let html = sm_core::rich::paragraphs(template.text.trim_end());
-        self.command(page::call!("prepend", html), window, cx);
+        self.command(crate::web::call!("prepend", html), window, cx);
     }
 
     fn save_template(&mut self, cx: &mut Context<Self>) {

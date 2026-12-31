@@ -14,9 +14,6 @@
   "about.part.async_imap": {
     "message": "Berkomunikasi dengan server IMAP."
   },
-  "about.part.blitz": {
-    "message": "Menampilkan email HTML."
-  },
   "about.part.calcard": {
     "message": "Membaca dan menulis kalender serta kartu kontak."
   },
@@ -70,9 +67,6 @@
   },
   "about.part.tokio": {
     "message": "Menjalankan pekerjaan jaringan."
-  },
-  "about.part.vello": {
-    "message": "Melukis email HTML dan menata teksnya."
   },
   "about.part.zbus": {
     "message": "Berkomunikasi dengan desktop Linux."

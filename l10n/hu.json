@@ -14,11 +14,17 @@
   "about.part.async_imap": {
     "message": "Kommunikál az IMAP-kiszolgálókkal."
   },
-  "about.part.blitz": {
-    "message": "Megjeleníti a HTML-leveleket."
-  },
   "about.part.calcard": {
     "message": "Beolvassa és megírja a naptárakat és a névjegykártyákat."
+  },
+  "about.part.cef": {
+    "message": "Beépíti a Chromiumot az alkalmazásba."
+  },
+  "about.part.cef_rs": {
+    "message": "Összeköti a Chromiumot a Rusttal."
+  },
+  "about.part.chromium": {
+    "message": "Megjeleníti, szerkeszti és kinyomtatja a leveleket."
   },
   "about.part.chrono": {
     "message": "Dátumok és időzónák."
@@ -70,9 +76,6 @@
   },
   "about.part.tokio": {
     "message": "Futtatja a hálózati munkát."
-  },
-  "about.part.vello": {
-    "message": "Kirajzolja a HTML-leveleket, és tördeli a szövegüket."
   },
   "about.part.zbus": {
     "message": "Kommunikál a Linux asztali környezettel."

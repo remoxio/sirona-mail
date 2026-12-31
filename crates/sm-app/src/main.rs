@@ -72,6 +72,7 @@ mod tray;
 mod unsubscribe;
 mod updates;
 mod viewer;
+mod web;
 mod window_place;
 
 use std::borrow::Cow;
@@ -1092,7 +1093,7 @@ impl MailWindow {
     }
 
     fn place_here(&self, cx: &App) -> Place {
-        let (y, mut tabs) = (f32::from(self.html.scroll.offset().y), self.tabs.clone());
+        let (y, mut tabs) = (self.html.top, self.tabs.clone());
         let reading = match self.tab.checked_sub(1).and_then(|at| tabs.get_mut(at)) {
             Some(tab) => {
                 tab.reading = y;
@@ -1310,8 +1311,8 @@ impl MailWindow {
         }
         self.message = Some(id);
         match (same, back) {
-            (false, _) => self.scroll_to_top(),
-            (true, true) => self.reveal(self.preview_reading),
+            (false, _) => self.html.restore.set(None),
+            (true, true) => self.reveal(self.preview_reading, cx),
             (true, false) => {}
         }
         self.schedule_read(cx);
@@ -1433,14 +1434,16 @@ impl Render for MailWindow {
         if !self.settings.compose_in_window && self.settings.reading_pane != ReadingPane::Popout {
             let (tab, from) = (self.tab, self.tabs.len() + 1);
             let count = reopen.len();
+            // Each opened shows itself, which must not lose the place the mail was read to.
+            let reading = self.html.restore.get();
             reopen.into_iter().for_each(|draft| self.compose(Some(draft), window, cx));
+            self.html.restore.set(reading);
             self.tab = match self.reopen_tab.take().filter(|at| *at < count && self.tabs.len() + 1 >= from + count) {
                 Some(at) => from + at,
                 None => tab,
             };
         }
         self.sync_html(window, cx);
-        self.step_scroll(window);
         #[cfg(target_os = "macos")]
         if window.is_window_active() {
             menus::show(self, cx);
@@ -1694,8 +1697,9 @@ fn main() {
     let settings = sm_engine::load_settings(&profile);
     // Before the sample banner is worded.
     sm_core::l10n::set_language(settings.as_ref().ok().and_then(|settings| settings.language.as_deref()));
-    sm_html::keep_pictures_in(profile.file("pictures"));
+    sm_pictures::keep_in(profile.file("pictures"));
     viewer::init(profile.file("cache"));
+    let chromium = profile.file("cache").join("chromium");
     account_icon::keep_pictures_in(profile.file("icons"));
     let words = profile.file("words.txt");
     let (engine, events, accounts, configs, banner) = start_accounts(&profile, vault.clone());
@@ -1722,6 +1726,7 @@ fn main() {
             cx.set_global(gpui_kit::component::dialog::MainButtonFirst);
         }
         gpui_web::init(cx);
+        cx.set_global(web::Folder(chromium));
         cx.bind_keys([
             KeyBinding::new(secondary!("c"), html_view::Copy, Some("Message")),
             KeyBinding::new(secondary!("a"), html_view::SelectAll, Some("Message")),

@@ -14,9 +14,6 @@
   "about.part.async_imap": {
     "message": "Επικοινωνεί με διακομιστές IMAP."
   },
-  "about.part.blitz": {
-    "message": "Εμφανίζει αλληλογραφία HTML."
-  },
   "about.part.calcard": {
     "message": "Διαβάζει και γράφει ημερολόγια και κάρτες επαφών."
   },
@@ -70,9 +67,6 @@
   },
   "about.part.tokio": {
     "message": "Εκτελεί τις εργασίες δικτύου."
-  },
-  "about.part.vello": {
-    "message": "Αποδίδει την αλληλογραφία HTML και διατάσσει το κείμενό της."
   },
   "about.part.zbus": {
     "message": "Επικοινωνεί με την επιφάνεια εργασίας Linux."

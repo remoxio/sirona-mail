@@ -14,9 +14,6 @@
   "about.part.async_imap": {
     "message": "與 IMAP 伺服器通訊。"
   },
-  "about.part.blitz": {
-    "message": "顯示 HTML 郵件。"
-  },
   "about.part.calcard": {
     "message": "讀寫行事曆和連絡人名片。"
   },
@@ -70,9 +67,6 @@
   },
   "about.part.tokio": {
     "message": "執行網路工作。"
-  },
-  "about.part.vello": {
-    "message": "繪製 HTML 郵件並排版其文字。"
   },
   "about.part.zbus": {
     "message": "與 Linux 桌面通訊。"

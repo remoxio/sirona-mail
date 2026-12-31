@@ -71,8 +71,9 @@ pub const SHIPPED: &[Part] = &[
 pub const LIBRARIES: &[Part] = &[
     part("GPUI", "about.part.gpui", "Apache 2.0", "https://github.com/zed-industries/zed"),
     part("GPUI Kit", "about.part.gpui_kit", "Apache 2.0", "https://github.com/longbridge/gpui-component"),
-    part("Blitz", "about.part.blitz", "MIT or Apache 2.0", "https://github.com/DioxusLabs/blitz"),
-    part("Vello CPU, Parley", "about.part.vello", "MIT or Apache 2.0", "https://github.com/linebender"),
+    part("Chromium", "about.part.chromium", "BSD and others", "https://www.chromium.org"),
+    part("Chromium Embedded Framework", "about.part.cef", "BSD", "https://github.com/chromiumembedded/cef"),
+    part("cef-rs", "about.part.cef_rs", "MIT or Apache 2.0", "https://github.com/tauri-apps/cef-rs"),
     part("async-imap", "about.part.async_imap", "MIT or Apache 2.0", "https://github.com/chatmail/async-imap"),
     part("lettre", "about.part.lettre", "MIT", "https://github.com/lettre/lettre"),
     part(

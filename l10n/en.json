@@ -19,13 +19,21 @@
     "description": "What this project does in the app",
     "message": "Talks to IMAP servers."
   },
-  "about.part.blitz": {
-    "description": "What this project does in the app",
-    "message": "Shows HTML mail."
-  },
   "about.part.calcard": {
     "description": "What this project does in the app",
     "message": "Reads and writes calendars and contact cards."
+  },
+  "about.part.cef": {
+    "description": "What this project does in the app",
+    "message": "Puts Chromium into the app."
+  },
+  "about.part.cef_rs": {
+    "description": "What this project does in the app",
+    "message": "Speaks to Chromium from Rust."
+  },
+  "about.part.chromium": {
+    "description": "What this project does in the app",
+    "message": "Shows, edits and prints mail."
   },
   "about.part.chrono": {
     "description": "What this project does in the app",
@@ -94,10 +102,6 @@
   "about.part.tokio": {
     "description": "What this project does in the app",
     "message": "Runs the network work."
-  },
-  "about.part.vello": {
-    "description": "What this project does in the app",
-    "message": "Paints HTML mail and lays out its text."
   },
   "about.part.zbus": {
     "description": "What this project does in the app",

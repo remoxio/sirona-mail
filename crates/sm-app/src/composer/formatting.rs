@@ -1,7 +1,7 @@
 // The formatting buttons, and the links and pictures they put into the body.
 
-use super::page::call;
 use super::*;
+use crate::web::call;
 
 use sm_core::rich;
 

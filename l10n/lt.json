@@ -14,9 +14,6 @@
   "about.part.async_imap": {
     "message": "Ryšys su IMAP serveriais."
   },
-  "about.part.blitz": {
-    "message": "Rodo HTML laiškus."
-  },
   "about.part.calcard": {
     "message": "Skaito ir rašo kalendorius ir kontaktų korteles."
   },
@@ -70,9 +67,6 @@
   },
   "about.part.tokio": {
     "message": "Vykdo tinklo darbus."
-  },
-  "about.part.vello": {
-    "message": "Piešia HTML laiškus ir išdėsto jų tekstą."
   },
   "about.part.zbus": {
     "message": "Ryšys su Linux darbalaukiu."

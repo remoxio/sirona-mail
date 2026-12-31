@@ -14,9 +14,6 @@
   "about.part.async_imap": {
     "message": "IMAP サーバーと通信します。"
   },
-  "about.part.blitz": {
-    "message": "HTML メールを表示します。"
-  },
   "about.part.calcard": {
     "message": "予定表と連絡先カードを読み書きします。"
   },
@@ -70,9 +67,6 @@
   },
   "about.part.tokio": {
     "message": "ネットワーク処理を実行します。"
-  },
-  "about.part.vello": {
-    "message": "HTML メールを描画し、テキストをレイアウトします。"
   },
   "about.part.zbus": {
     "message": "Linux デスクトップと通信します。"

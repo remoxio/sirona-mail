@@ -14,9 +14,6 @@
   "about.part.async_imap": {
     "message": "สื่อสารกับเซิร์ฟเวอร์ IMAP"
   },
-  "about.part.blitz": {
-    "message": "แสดงเมล HTML"
-  },
   "about.part.calcard": {
     "message": "อ่านและเขียนปฏิทินและนามบัตรผู้ติดต่อ"
   },
@@ -70,9 +67,6 @@
   },
   "about.part.tokio": {
     "message": "ทำงานด้านเครือข่าย"
-  },
-  "about.part.vello": {
-    "message": "วาดเมล HTML และจัดวางข้อความ"
   },
   "about.part.zbus": {
     "message": "สื่อสารกับเดสก์ท็อป Linux"

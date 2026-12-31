@@ -124,7 +124,6 @@ impl HtmlHost for MessageWindow {
 impl Render for MessageWindow {
     fn render(&mut self, window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
         self.sync_html(window, cx);
-        self.step_scroll(window);
         let theme = cx.theme();
         let (muted, border) = (theme.muted_foreground, theme.border);
         let message = &self.message;

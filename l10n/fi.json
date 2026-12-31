@@ -14,9 +14,6 @@
   "about.part.async_imap": {
     "message": "Keskustelee IMAP-palvelinten kanssa."
   },
-  "about.part.blitz": {
-    "message": "Näyttää HTML-viestit."
-  },
   "about.part.calcard": {
     "message": "Lukee ja kirjoittaa kalentereita ja yhteystietokortteja."
   },
@@ -70,9 +67,6 @@
   },
   "about.part.tokio": {
     "message": "Hoitaa verkkoliikenteen."
-  },
-  "about.part.vello": {
-    "message": "Piirtää HTML-viestit ja asettelee niiden tekstin."
   },
   "about.part.zbus": {
     "message": "Keskustelee Linux-työpöydän kanssa."

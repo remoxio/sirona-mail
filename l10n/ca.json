@@ -14,9 +14,6 @@
   "about.part.async_imap": {
     "message": "Es comunica amb els servidors IMAP."
   },
-  "about.part.blitz": {
-    "message": "Mostra el correu HTML."
-  },
   "about.part.calcard": {
     "message": "Llegeix i escriu calendaris i fitxes de contacte."
   },
@@ -70,9 +67,6 @@
   },
   "about.part.tokio": {
     "message": "Executa les tasques de xarxa."
-  },
-  "about.part.vello": {
-    "message": "Pinta el correu HTML i en compon el text."
   },
   "about.part.zbus": {
     "message": "Es comunica amb l’escriptori Linux."
