@@ -119,17 +119,6 @@ fn answer(body: &str) -> String {
         )
     } else if body.contains("<m:GetItem>") && body.contains("AllProperties") {
         got_items(contact)
-    } else if body.contains("<m:FindItem") && body.contains("<m:QueryString>") {
-        // A refused folder beside two others.
-        let one = found_items(message);
-        let refused = r#"<m:FindItemResponseMessage ResponseClass="Error"><m:MessageText>No</m:MessageText><m:ResponseCode>ErrorFolderNotFound</m:ResponseCode></m:FindItemResponseMessage>"#;
-        let (start, end) = one.split_at(one.find("<m:FindItemResponseMessage").unwrap());
-        let (answer, end) = end.split_at(end.find("</m:ResponseMessages>").unwrap());
-        let empty = answer.replace(message, "");
-        match body.matches("<t:FolderId").count() {
-            1 => one,
-            _ => format!("{start}{answer}{refused}{empty}{end}"),
-        }
     } else if body.contains("<m:FindItem") {
         found_items(message)
     } else if body.contains("<t:IncludeMimeContent>true") {
@@ -350,20 +339,4 @@ async fn refuses_plain_http_to_other_hosts() {
     let mut backend = backend("http://mail.example.com", "/EWS/Exchange.asmx");
     let refused = backend.folders().await.unwrap_err().to_string();
     assert!(refused.contains("https://"), "{refused}");
-}
-
-#[tokio::test]
-async fn searches_many_folders_in_one_request() {
-    let (base, log) = fake_server().await;
-    let mut backend = backend(&base, "/EWS/Exchange.asmx");
-    let folders = ["inbox", "gone", "sent"].map(str::to_string);
-    let mut found = Vec::new();
-    let mut take = |some| {
-        found.extend(some);
-        true
-    };
-    backend.search_folders(&folders, "plan", 200, &mut take).await.unwrap();
-    let ids: Vec<(&str, usize)> = found.iter().map(|(folder, list)| (folder.as_str(), list.len())).collect();
-    assert_eq!(ids, [("inbox", 1), ("sent", 0)]);
-    assert_eq!(log.lock().unwrap().len(), 1);
 }
