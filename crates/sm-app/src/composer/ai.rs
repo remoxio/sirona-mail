@@ -9,15 +9,12 @@ use gpui_kit::*;
 use sm_core::ai::{self, Task};
 use sm_core::t;
 
-use gpui_rich::prelude::RichCommand;
-
-use super::Composer;
+use super::{Composer, page::call};
 use crate::ribbon::Look;
 
 pub struct Writing {
     input: Entity<InputState>,
-    // The range asked about and the body then.
-    asked: Option<(Option<gpui_rich::prelude::DocumentSelection>, String)>,
+    asked: bool,
     answer: Option<Result<String, String>>,
     _enter: Subscription,
 }
@@ -44,7 +41,7 @@ impl Composer {
             }
         });
         input.update(cx, |input, cx| input.focus(window, cx));
-        self.writing = Some(Writing { input, asked: None, answer: None, _enter: enter });
+        self.writing = Some(Writing { input, asked: false, answer: None, _enter: enter });
         cx.notify();
     }
 
@@ -56,12 +53,10 @@ impl Composer {
     fn ask_ai(&mut self, window: &mut Window, cx: &mut Context<Self>) {
         let Some(writing) = &self.writing else { return };
         let typed = writing.input.read(cx).value().trim().to_string();
-        if typed.is_empty() || writing.asked.is_some() && writing.answer.is_none() {
+        if typed.is_empty() || writing.asked && writing.answer.is_none() {
             return;
         }
-        let (body, editor) = (self.text(cx), self.body.read(cx));
-        let range = editor.query(gpui_rich::model::query::SelectionState).selection;
-        let selected = editor.query(gpui_rich::model::query::SelectedPlainText).unwrap_or_default();
+        let selected = self.page.caret.selected.clone();
         let (task, text) = match selected.trim().is_empty() {
             true => (Task::Write(typed), self.quote.clone()),
             false => (Task::Rewrite(typed), selected),
@@ -76,8 +71,9 @@ impl Composer {
             let started = composer.clone();
             let start = move |cx: &mut App| {
                 let _ = started.update(cx, |this, cx| {
+                    this.script(&call!("hold"), cx);
                     if let Some(writing) = &mut this.writing {
-                        (writing.asked, writing.answer) = (Some((range, body)), None);
+                        (writing.asked, writing.answer) = (true, None);
                     }
                     cx.notify();
                 });
@@ -94,21 +90,21 @@ impl Composer {
         });
     }
 
-    // In place of what was asked about, or at the cursor when the body changed meanwhile.
+    // In place of what was asked about.
     fn keep_ai(&mut self, window: &mut Window, cx: &mut Context<Self>) {
-        let Some(writing) = self.writing.take() else { return };
-        let (Some((range, then)), Some(Ok(answer))) = (writing.asked, writing.answer) else { return };
-        if self.text(cx) == then {
-            let select = RichCommand::SetSelection(range.map(Box::new));
-            self.body.update(cx, |body, cx| body.dispatch_programmatic_command(select, cx));
-        }
-        self.command(RichCommand::PasteText(answer), window, cx);
+        let Some(Ok(answer)) = self.writing.take().and_then(|writing| writing.answer) else { return };
+        // One line goes into the line it was asked in.
+        let html = match answer.trim().contains('\n') {
+            true => sm_core::rich::paragraphs(answer.trim()),
+            false => sm_core::rich::escape(answer.trim()),
+        };
+        self.command(call!("insertHeld", html), window, cx);
     }
 
     pub(super) fn writing_row(&self, cx: &mut Context<Self>) -> Option<Div> {
         let writing = self.writing.as_ref()?;
         let theme = cx.theme();
-        let waiting = writing.asked.is_some() && writing.answer.is_none();
+        let waiting = writing.asked && writing.answer.is_none();
         let ask = Button::new("ai-ask")
             .primary()
             .small()

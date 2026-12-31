@@ -11,6 +11,8 @@ cargo run
 
 Without an accounts file the window shows sample accounts.
 
+Mail is written in Chromium, off-screen (gpui-helper's gpui-web, on CEF). Building needs CMake and Ninja; the first build downloads Chromium into `target/cef`. On macOS it runs only from an app bundle: `packaging/macos/package.sh` builds `target/release/Sirona Mail.app`. On Windows copy the files of `target/cef/*/cef_windows_x86_64` (or gpui-web's `slim.sh` of them) beside `sironamail.exe`.
+
 The app icon is in `assets/icons` (Linux hicolor sizes, Windows `.ico`, macOS `.icns`). On Linux the desktop finds it through a `.desktop` entry named after the app id `sironamail`; for a development build:
 
 ```sh

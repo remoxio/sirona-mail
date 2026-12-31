@@ -1,6 +1,7 @@
 [workspace]
 resolver = "3"
-members = ["crates/sm-core", "crates/sm-auth", "crates/sm-imap", "crates/sm-pop3", "crates/sm-jmap", "crates/sm-smtp", "crates/sm-dav", "crates/sm-graph", "crates/sm-ews", "crates/sm-gmail", "crates/sm-ldap", "crates/sm-store", "crates/sm-html", "crates/sm-engine", "crates/sm-app"]
+members = ["crates/sm-core", "crates/sm-auth", "crates/sm-imap", "crates/sm-pop3", "crates/sm-jmap", "crates/sm-smtp", "crates/sm-dav", "crates/sm-graph", "crates/sm-ews", "crates/sm-gmail", "crates/sm-ldap", "crates/sm-store", "crates/sm-html", "crates/sm-engine", "crates/sm-app", "crates/sm-chromium-helper"]
+default-members = ["crates/sm-app"]
 
 [workspace.package]
 version = "0.1.0"
@@ -23,23 +24,27 @@ sm-store = { path = "crates/sm-store" }
 sm-html = { path = "crates/sm-html" }
 sm-engine = { path = "crates/sm-engine" }
 tokio = { version = "1", features = ["rt-multi-thread", "net", "sync", "macros", "time"] }
-desktop-look = { git = "https://github.com/remoxio/gpui-helper", rev = "22209608d8b63d0d910d1de3a3f1ef21abc4ef7a" }
-gpui-look = { git = "https://github.com/remoxio/gpui-helper", rev = "22209608d8b63d0d910d1de3a3f1ef21abc4ef7a" }
-gpui-rich = { git = "https://github.com/remoxio/gpui-helper", rev = "22209608d8b63d0d910d1de3a3f1ef21abc4ef7a" }
+desktop-look = { git = "https://github.com/remoxio/gpui-helper", rev = "e0eeb7fbc3e7eea6b5b4ddd095761b255240cf2b" }
+gpui-look = { git = "https://github.com/remoxio/gpui-helper", rev = "e0eeb7fbc3e7eea6b5b4ddd095761b255240cf2b" }
+gpui-web = { git = "https://github.com/remoxio/gpui-helper", rev = "e0eeb7fbc3e7eea6b5b4ddd095761b255240cf2b" }
 file-icons = { git = "https://github.com/remoxio/remoxio-shared", rev = "b7186336f767e0565d92a045953cc53981779def" }
 file-viewer = { git = "https://github.com/remoxio/remoxio-shared", rev = "b7186336f767e0565d92a045953cc53981779def" }
 file-viewer-gpui = { git = "https://github.com/remoxio/remoxio-shared", rev = "b7186336f767e0565d92a045953cc53981779def" }
 
 [patch.crates-io]
-gpui-component = { git = "https://github.com/remoxio/gpui-helper", rev = "22209608d8b63d0d910d1de3a3f1ef21abc4ef7a" }
-gpui-base = { git = "https://github.com/remoxio/gpui-helper", rev = "22209608d8b63d0d910d1de3a3f1ef21abc4ef7a" }
-gpui-pre-linux = { git = "https://github.com/remoxio/gpui-helper", rev = "22209608d8b63d0d910d1de3a3f1ef21abc4ef7a" }
+gpui-component = { git = "https://github.com/remoxio/gpui-helper", rev = "e0eeb7fbc3e7eea6b5b4ddd095761b255240cf2b" }
+gpui-base = { git = "https://github.com/remoxio/gpui-helper", rev = "e0eeb7fbc3e7eea6b5b4ddd095761b255240cf2b" }
+gpui-pre-linux = { git = "https://github.com/remoxio/gpui-helper", rev = "e0eeb7fbc3e7eea6b5b4ddd095761b255240cf2b" }
 
 [profile.dev.package.argon2]
 opt-level = 3
 
 [profile.dev.package.blake2]
 opt-level = 3
+
+# It adds negative syllable counts (Hungarian) by wrapping around, right in a release and a panic here.
+[profile.dev.package.spellbook]
+overflow-checks = false
 
 # Keep target/debug small: line tables are enough for backtraces, deps need no debuginfo
 [profile.dev]

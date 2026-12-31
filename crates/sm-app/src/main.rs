@@ -1680,6 +1680,8 @@ fn start_accounts(
 }
 
 fn main() {
+    // Chromium starts this program again for its own processes.
+    gpui_web::run_subprocess();
     let args: Vec<String> = std::env::args().collect();
     let profile = match Profile::open(&args) {
         Ok(profile) => Arc::new(profile),
@@ -1719,7 +1721,7 @@ fn main() {
         if desktop_look::theme::button_order() != desktop_look::theme::ButtonOrder::MainLast {
             cx.set_global(gpui_kit::component::dialog::MainButtonFirst);
         }
-        gpui_rich::prelude::register_default_keybindings(cx);
+        gpui_web::init(cx);
         cx.bind_keys([
             KeyBinding::new(secondary!("c"), html_view::Copy, Some("Message")),
             KeyBinding::new(secondary!("a"), html_view::SelectAll, Some("Message")),
@@ -1779,7 +1781,7 @@ fn main() {
             KeyBinding::new(secondary!("enter"), composer::SendMail, Some("Composer")),
             // After the input's and the editor's own Ctrl+Enter, so this one wins.
             KeyBinding::new(secondary!("enter"), composer::SendMail, Some("Composer > Input")),
-            KeyBinding::new(secondary!("enter"), composer::SendMail, Some("Composer > RichDocument")),
+            KeyBinding::new(secondary!("enter"), composer::SendMail, Some("Composer > WebView")),
         ]);
         cx.on_window_closed(|cx, _| {
             if cx.windows().is_empty() {

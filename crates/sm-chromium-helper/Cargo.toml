@@ -1,0 +1,9 @@
+[package]
+name = "sm-chromium-helper"
+description = "Chromium's helper processes in Sirona Mail's macOS bundle"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+gpui-web.workspace = true

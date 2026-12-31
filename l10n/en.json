@@ -1800,6 +1800,10 @@
     "description": "Problem",
     "message": "Add at least one recipient."
   },
+  "composer.no_editor": {
+    "description": "In place of the text to write, when the browser engine is missing",
+    "message": "The editor could not start: its Chromium files are missing beside the program."
+  },
   "composer.no_sender": {
     "description": "Warning",
     "message": "No account here sends mail. Turn Mail on for one in Accounts."

@@ -49,13 +49,13 @@ impl Composer {
     }
 
     // Font and size over the marks, as Office's small buttons.
-    fn text_group(&self, look: Look, cx: &App) -> Vec<AnyElement> {
+    fn text_group(&self, look: Look) -> Vec<AnyElement> {
         // Two rows as tall as one large button.
         let size: Size = match look {
             Look::Large => |button| button.ghost().tool_button().xsmall(),
             _ => |button| button.ghost().tool_button().small(),
         };
-        let (fonts, marks) = (self.font_buttons(size), self.mark_buttons(size, cx));
+        let (fonts, marks) = (self.font_buttons(size), self.mark_buttons(size));
         match look {
             Look::Large => vec![
                 v_flex()
@@ -70,13 +70,13 @@ impl Composer {
         }
     }
 
-    fn paragraph_group(&self, cx: &App) -> Vec<AnyElement> {
+    fn paragraph_group(&self) -> Vec<AnyElement> {
         let size: Size = |button| button.ghost().tool_button().small();
-        self.list_buttons(size, cx).into_iter().map(IntoElement::into_any_element).collect()
+        self.list_buttons(size).into_iter().map(IntoElement::into_any_element).collect()
     }
 
-    fn include_group(&self, look: Look, templates: bool, cx: &App) -> Vec<AnyElement> {
-        let link = self.link_button(look.button(Button::new("link"), IconName::Link, t!("composer.format.link")), cx);
+    fn include_group(&self, look: Look, templates: bool) -> Vec<AnyElement> {
+        let link = self.link_button(look.button(Button::new("link"), IconName::Link, t!("composer.format.link")));
         let picture = self.picture_button(look.button(
             Button::new("picture"),
             IconName::ImagePlus,
@@ -99,8 +99,7 @@ impl Composer {
             level == LOOKS.len() - 1 || self.ribbon_room.zip(width).is_none_or(|(room, width)| *width <= room)
         };
         let level = (first..LOOKS.len()).find(|level| fits(*level)).unwrap_or(first);
-        let groups =
-            self.ribbon_groups(open, LOOKS[level], cx).into_iter().map(|(caption, items)| group(caption, items));
+        let groups = self.ribbon_groups(open, LOOKS[level]).into_iter().map(|(caption, items)| group(caption, items));
         let tabs = TabBar::new("composer-tabs").underline().small().selected_index(open).children(
             TABS.iter().enumerate().map(|(at, name)| {
                 Tab::new().label(tr(name)).on_click(cx.listener(move |this, _, _, cx| {
@@ -130,12 +129,12 @@ impl Composer {
     }
 
     // The groups of composer tab `tab`, with their captions.
-    pub(crate) fn ribbon_groups(&self, tab: usize, look: Look, cx: &App) -> Vec<(String, Vec<AnyElement>)> {
-        let text = || (t!("composer.group.text"), self.text_group(look, cx));
-        let paragraph = || (t!("composer.group.paragraph"), self.paragraph_group(cx));
+    pub(crate) fn ribbon_groups(&self, tab: usize, look: Look) -> Vec<(String, Vec<AnyElement>)> {
+        let text = || (t!("composer.group.text"), self.text_group(look));
+        let paragraph = || (t!("composer.group.paragraph"), self.paragraph_group());
         match tab {
-            0 => vec![text(), paragraph(), (t!("composer.group.include"), self.include_group(look, false, cx))],
-            1 => vec![(t!("composer.group.include"), self.include_group(look, true, cx))],
+            0 => vec![text(), paragraph(), (t!("composer.group.include"), self.include_group(look, false))],
+            1 => vec![(t!("composer.group.include"), self.include_group(look, true))],
             2 => vec![text(), paragraph()],
             _ => {
                 let bcc = look

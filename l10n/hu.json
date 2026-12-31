@@ -1355,6 +1355,9 @@
   "composer.no_recipient": {
     "message": "Adj meg legalább egy címzettet."
   },
+  "composer.no_editor": {
+    "message": "A szerkesztő nem indult el: hiányoznak a Chromium fájljai a program mellől."
+  },
   "composer.no_sender": {
     "message": "Egyik fiók sem küld itt e-mailt. Kapcsold be a Leveleket valamelyiknél a Fiókoknál."
   },

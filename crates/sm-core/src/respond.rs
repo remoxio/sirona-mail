@@ -33,10 +33,18 @@ pub struct Draft {
     pub html: Option<String>,
     // Its own font; new messages take the last one picked.
     pub font: Option<crate::rich::Font>,
-    // An HTML original's quote as HTML, for the editor in place of `quote`.
-    pub quoted: Option<String>,
+    // An HTML original, for the editor in place of `quote`.
+    pub quoted: Option<Quoted>,
     // The original's web pictures were let in, so its quote shows them too.
     pub remote: bool,
+}
+
+// An HTML original as it came, under its header lines; a reply's in a quote bar.
+#[derive(Clone, Debug, Default, PartialEq, serde::Serialize, serde::Deserialize)]
+pub struct Quoted {
+    pub header: Vec<String>,
+    pub html: String,
+    pub cite: bool,
 }
 
 // Each `<tag>…</tag>` taken out.
@@ -54,34 +62,6 @@ fn without(html: &str, tag: &str) -> String {
 // Text as read: styles, scripts and the head left out.
 pub fn readable(html: &str) -> String {
     html_to_text(&without(&without(&without(html, "head"), "style"), "script"))
-}
-
-// What goes inside another message's body: the original's, with the styles of its head.
-fn body_of(html: &str) -> String {
-    let lower = html.to_ascii_lowercase();
-    let start = lower.find("<body").and_then(|at| lower[at..].find('>').map(|end| at + end + 1)).unwrap_or(0);
-    let end = lower.rfind("</body").filter(|end| *end >= start).unwrap_or(html.len());
-    let mut styles = String::new();
-    let mut head = &html[..start];
-    while let Some(at) = head.to_ascii_lowercase().find("<style") {
-        let end = head.to_ascii_lowercase()[at..].find("</style>").map_or(head.len(), |end| at + end + 8);
-        styles.push_str(&head[at..end]);
-        head = &head[end..];
-    }
-    styles + &html[start..end]
-}
-
-// The original under its header lines; a reply's in a quote bar.
-pub fn quote_html(header: &[String], original: &str, cite: bool) -> String {
-    let header: Vec<String> = header.iter().map(|line| crate::rich::escape(line)).collect();
-    let inner = body_of(original);
-    let inner = match cite {
-        true => format!(
-            "<blockquote type=\"cite\" style=\"margin:0 0 0 .8ex;border-left:1px solid #ccc;padding-left:1ex\">{inner}</blockquote>"
-        ),
-        false => inner,
-    };
-    format!("<div><br><div>{}</div><br>{inner}</div>", header.join("<br>"))
 }
 
 // Each address once, none in `skip`, which grows with them.
@@ -176,7 +156,7 @@ pub fn draft(respond: Respond, folder: &str, message: &MessageSummary, body: &Me
         references: headers.references.clone(),
         attachments: if respond == Respond::Forward { body.attachments.clone() } else { Vec::new() },
     };
-    let quoted = body.html.as_deref().map(|html| quote_html(&header, html, respond != Respond::Forward));
+    let quoted = body.html.clone().map(|html| Quoted { header, html, cite: respond != Respond::Forward });
     Draft { to, cc, subject, quote, quoted, original: Some(original), came_to, ..Draft::default() }
 }
 
@@ -326,9 +306,9 @@ mod tests {
         );
         let reply = draft(Respond::Reply, "INBOX", &message, &body, &[]);
         assert!(reply.quote.contains("> Hi & bye") && !reply.quote.contains("display"), "{}", reply.quote);
-        let quote = reply.quoted.unwrap();
-        assert!(quote.contains("<style>p{color:red}</style>") && quote.contains("<blockquote"), "{quote}");
-        assert!(!quote.contains("<html") && !quote.contains("</body>"), "{quote}");
+        let quoted = reply.quoted.unwrap();
+        assert!(quoted.cite && quoted.header[0].contains("Ada <ada@example.com>"), "{quoted:?}");
+        assert_eq!(Some(quoted.html), body.html);
     }
 
     #[test]

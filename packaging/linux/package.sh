@@ -35,6 +35,11 @@ for helper in desktop-look-qt:Qt6Widgets desktop-look-gtk:gtk+-3.0 desktop-look-
         echo "No $name (no ${helper#*:} development files): the app draws those controls itself." >&2
     fi
 done
+# Chromium for writing mail, without what the app doesn't need.
+WEB=$(cargo metadata --format-version 1 | grep -o '"manifest_path":"[^"]*/gpui-web/Cargo.toml"' | head -1 | cut -d'"' -f4)
+CEF=$(find target/cef/ -type d -name "cef_linux_$ARCH" | sort | tail -1)
+[ -n "$CEF" ] || { echo "No Chromium for $ARCH in target/cef: the build puts it there" >&2; exit 1; }
+"${WEB%/Cargo.toml}/slim.sh" "$CEF" "$DIR/chromium"
 # PDF previews: vendor/pdfium/fetch.sh; without it PDFs open in the system's app.
 if [ -e "vendor/pdfium/linux-$ARCH/libpdfium.so" ]; then
     cp -R "vendor/pdfium/linux-$ARCH" "$DIR/pdfium"

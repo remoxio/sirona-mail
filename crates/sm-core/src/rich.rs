@@ -29,7 +29,7 @@ impl Font {
         self.family.is_none() && self.size.is_none()
     }
 
-    fn css(&self) -> String {
+    pub fn css(&self) -> String {
         let family = self.family.as_deref().and_then(|name| FONTS.iter().find(|(known, _)| *known == name));
         let family = family.map(|(_, stack)| format!("font-family:{stack}"));
         let size = self.size.map(|size| format!("font-size:{size}pt"));
@@ -37,11 +37,12 @@ impl Font {
     }
 }
 
-// The font `html_for` wrapped its message in.
+// What a message's own font is on, so that a draft's is known again.
+const WRAPPER: &str = "<body><div class=\"message\" style=\"";
+
+// The font `message_html` wrapped its message in.
 pub fn font_of(html: &str) -> Font {
-    let Some(css) =
-        html.split_once("<body><div style=\"").and_then(|(_, rest)| rest.split_once('"')).map(|(css, _)| css)
-    else {
+    let Some(css) = html.split_once(WRAPPER).and_then(|(_, rest)| rest.split_once('"')).map(|(css, _)| css) else {
         return Font::default();
     };
     let css = unescape(css);
@@ -61,35 +62,42 @@ pub fn font_of(html: &str) -> Font {
 pub const TEXT_COLORS: [u32; 8] = [0xC00000, 0xE36C09, 0x00A651, 0x0070C0, 0x002060, 0x7030A0, 0x7F7F7F, 0x000000];
 pub const HIGHLIGHTS: [u32; 5] = [0xFFFF00, 0x92D050, 0x00B0F0, 0xFF99CC, 0xFFC000];
 
-const QUOTE_BAR: &str = "<blockquote style=\"margin:0 0 0 .8ex;border-left:1px solid #ccc;padding-left:1ex\">";
-
-// Plain text as the editor's paragraphs.
+// Plain text as the editor's lines.
 pub fn paragraphs(text: &str) -> String {
     text.split('\n')
         .map(|line| match line.is_empty() {
-            true => "<p><br></p>".to_string(),
-            false => format!("<p>{}</p>", escape(line)),
+            true => "<div><br></div>".to_string(),
+            false => format!("<div>{}</div>", escape(line)),
         })
         .collect()
 }
 
-// The editor's HTML as a message: wrapped in its font, quotes with a bar; None when nothing but text was written.
+// Marked, so that another sender's can take its place.
+pub fn signature(text: &str) -> String {
+    format!("<div class=\"signature\">{}</div>", paragraphs(text))
+}
+
+// The editor's HTML as a message: its styles in the head, wrapped in its font; None when nothing but text was written.
 pub fn message_html(fragment: &str, font: &Font) -> Option<String> {
-    let plain = ["<p>", "</p>", "<br>"].iter().fold(fragment.to_string(), |html, tag| html.replace(tag, ""));
+    let text = ["<div>", "<div class=\"signature\">", "</div>", "<br>"];
+    let plain = text.iter().fold(fragment.to_string(), |html, tag| html.replace(tag, ""));
     if !plain.contains('<') && font.is_reader() {
         return None;
     }
-    let body = fragment.replace("<blockquote>", QUOTE_BAR);
+    let (styles, body) = match fragment.strip_prefix("<style>").and_then(|rest| rest.split_once("</style>")) {
+        Some((styles, body)) => (format!("<head><style>{styles}</style></head>"), body),
+        None => (String::new(), fragment),
+    };
     Some(match font.is_reader() {
-        true => format!("<html><body>{body}</body></html>"),
-        false => format!("<html><body><div style=\"{}\">{body}</div></body></html>", escape(&font.css())),
+        true => format!("<html>{styles}<body>{body}</body></html>"),
+        false => format!("<html>{styles}{WRAPPER}{}\">{body}</div></body></html>", escape(&font.css())),
     })
 }
 
 // A message written here back in the editor: without the font wrapper, which `font_of` reads.
 pub fn unwrapped(html: &str) -> String {
     let Some((before, rest)) =
-        html.split_once("<body><div style=\"").and_then(|(before, rest)| Some((before, rest.split_once("\">")?.1)))
+        html.split_once(WRAPPER).and_then(|(before, rest)| Some((before, rest.split_once("\">")?.1)))
     else {
         return html.to_string();
     };
@@ -97,6 +105,38 @@ pub fn unwrapped(html: &str) -> String {
         Some(end) => format!("{before}<body>{}{}", &rest[..end], &rest[end + 6..]),
         None => format!("{before}<body>{rest}"),
     }
+}
+
+// Pictures written into the HTML itself, which Gmail and Outlook don't show, as files sent with the message:
+// each one's name and content once, and the HTML pointing at them.
+pub fn pictures_out(html: &str) -> (String, Vec<(String, Vec<u8>)>) {
+    const START: &str = "\"data:image/";
+    let (mut out, mut rest) = (String::new(), html);
+    let mut files: Vec<(String, Vec<u8>)> = Vec::new();
+    while let Some(at) = rest.find(START) {
+        let (before, found) = rest.split_at(at);
+        out.push_str(before);
+        let end = found[1..].find('"').map_or(found.len(), |end| end + 2);
+        let (whole, after) = found.split_at(end);
+        rest = after;
+        let picture = whole[START.len()..].trim_end_matches('"').split_once(";base64,").and_then(|(kind, data)| {
+            let bytes = mail_parser::decoders::base64::base64_decode(data.as_bytes())?;
+            let kind = kind.split(['+', ';']).next().filter(|kind| kind.chars().all(|c| c.is_ascii_alphanumeric()))?;
+            let mut hasher = std::hash::DefaultHasher::new();
+            std::hash::Hash::hash(&bytes, &mut hasher);
+            Some((format!("image-{:x}.{kind}", std::hash::Hasher::finish(&hasher)), bytes))
+        });
+        match picture {
+            Some((name, bytes)) => {
+                out.push_str(&format!("\"{}\"", picture_src(&name)));
+                if files.iter().all(|(known, _)| *known != name) {
+                    files.push((name, bytes));
+                }
+            }
+            None => out.push_str(whole),
+        }
+    }
+    (out + rest, files)
 }
 
 // A picture's Content-ID: its file name in characters a URL keeps.
@@ -167,25 +207,33 @@ mod tests {
 
     #[test]
     fn plain_text_stays_plain_and_the_font_wraps_the_rest() {
-        assert_eq!(message_html("<p>hi</p><p><br></p>", &Font::default()), None);
-        let bold = message_html("<p><strong>hi</strong></p><blockquote><p>q</p></blockquote>", &Font::default());
-        assert_eq!(bold.as_deref().map(|html| html.contains(QUOTE_BAR)), Some(true));
+        let text = paragraphs("hi\n") + &signature("-- \nAda");
+        assert_eq!(message_html(&text, &Font::default()), None);
+        let styled = message_html("<style>.q p{color:red}</style><div><b>hi</b></div>", &Font::default()).unwrap();
+        assert_eq!(styled, "<html><head><style>.q p{color:red}</style></head><body><div><b>hi</b></div></body></html>");
         let font = Font { family: Some("Courier New".into()), size: Some(14) };
-        let html = message_html("<p>plain</p>", &font).unwrap();
-        assert!(
-            html.contains(
-                "<body><div style=\"font-family:'Courier New', Courier, 'Liberation Mono', monospace;font-size:14pt\">"
-            ),
-            "{html}"
-        );
+        let html = message_html("<div>plain</div>", &font).unwrap();
+        let css = "style=\"font-family:'Courier New', Courier, 'Liberation Mono', monospace;font-size:14pt\">";
+        assert!(html.contains(css), "{html}");
         assert_eq!(font_of(&html), font);
-        assert_eq!(unwrapped(&html), "<html><body><p>plain</p></body></html>");
-        assert_eq!(font_of("<html><body><p>x</p></body></html>"), Font::default());
+        assert_eq!(unwrapped(&html), "<html><body><div>plain</div></body></html>");
+        // Someone's own styled line is not the wrapper.
+        let own = "<html><body><div style=\"font-size:9pt\">x</div></body></html>";
+        assert_eq!((font_of(own), unwrapped(own).as_str()), (Font::default(), own));
     }
 
     #[test]
-    fn text_becomes_paragraphs() {
-        assert_eq!(paragraphs("a<b\n\nc"), "<p>a&lt;b</p><p><br></p><p>c</p>");
+    fn text_becomes_lines() {
+        assert_eq!(paragraphs("a<b\n\nc"), "<div>a&lt;b</div><div><br></div><div>c</div>");
+    }
+
+    #[test]
+    fn pictures_in_the_html_go_along_as_files() {
+        let html =
+            "<img src=\"data:image/png;base64,aGk=\"><img src=\"data:image/png;base64,aGk=\"><i>\"data:image/x\"</i>";
+        let (html, files) = pictures_out(html);
+        assert_eq!((files.len(), files[0].1.as_slice()), (1, b"hi".as_slice()));
+        assert!(shows(Some(&html), &files[0].0) && html.ends_with("<i>\"data:image/x\"</i>"), "{html}");
     }
 
     #[test]

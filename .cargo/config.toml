@@ -1,1 +1,5 @@
 include = [{ path = "local.toml", optional = true }]
+
+# Chromium (CEF), downloaded once by the first build and kept there.
+[env]
+CEF_PATH = { value = "target/cef", relative = true }

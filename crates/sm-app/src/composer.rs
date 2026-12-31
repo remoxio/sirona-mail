@@ -13,7 +13,6 @@ use gpui_kit::component::{ActiveTheme, Disableable, IndexPath, Selectable, Sizab
 use gpui_kit::prelude::FluentBuilder;
 use gpui_kit::*;
 use gpui_look::dialogs::window::question;
-use gpui_rich::prelude::{Affinity, DocPos, DocumentSelection, RichCommand, RichDocumentView};
 use sm_core::l10n::tr;
 use sm_core::t;
 use sm_core::templates::{self, Template};
@@ -27,6 +26,7 @@ use crate::{MailWindow, folder_tree};
 
 mod ai;
 mod formatting;
+mod page;
 pub mod ribbon_tabs;
 
 actions!(composer, [SendMail]);
@@ -83,10 +83,8 @@ pub struct Composer {
     font: sm_core::rich::Font,
     recipients: [Entity<InputState>; 3],
     subject: Entity<InputState>,
-    body: Entity<RichDocumentView>,
-    pictures: formatting::Pictures,
-    // What the formatting buttons show, as last seen at the caret.
-    styles: Option<gpui_rich::model::query::FormattingSnapshot>,
+    page: page::Page,
+    pictures: page::Pictures,
     // A link being written for the selection.
     linking: Option<Entity<InputState>>,
     _link: Option<Subscription>,
@@ -118,7 +116,6 @@ pub struct Composer {
     ribbon_tab: usize,
     ribbon_widths: std::collections::HashMap<(usize, usize), Pixels>,
     ribbon_room: Option<Pixels>,
-    light: std::cell::Cell<bool>,
     // The model server is set up; its row under the bar.
     ai: bool,
     writing: Option<ai::Writing>,
@@ -351,16 +348,21 @@ impl Composer {
         }
         let (written, quote) =
             draft.as_ref().map_or_else(Default::default, |draft| (draft.text.clone(), draft.quote.clone()));
-        // A message taken up again as it was; a new one as text, signature and the original, HTML ones as they looked.
-        let opening = match draft.as_ref().and_then(|draft| draft.html.as_deref()) {
-            Some(html) => sm_core::rich::unwrapped(html),
-            None => match draft.as_ref().and_then(|draft| draft.quoted.as_deref()) {
-                Some(quoted) => sm_core::rich::paragraphs(&format!("{written}{signature}")) + quoted,
-                None => sm_core::rich::paragraphs(&format!("{written}{signature}{quote}")),
-            },
+        // A message taken up again as it was; a new one as text, signature and the original, an HTML one as it looked.
+        let lines = sm_core::rich::paragraphs;
+        let sign = signature.trim_start();
+        let mut own = match sign.is_empty() {
+            true => lines(&written),
+            false => lines(&format!("{written}\n")) + &sm_core::rich::signature(sign),
         };
-        let pictures = formatting::Pictures(Default::default(), draft.as_ref().is_some_and(|draft| draft.remote));
-        let (body, follow) = Self::editor(&opening, &font, pictures.clone(), cx);
+        let quoted = draft.as_ref().and_then(|draft| draft.quoted.clone());
+        if quoted.is_none() && !quote.is_empty() {
+            own += &lines(quote.strip_prefix('\n').unwrap_or(&quote));
+        }
+        let taken_up = draft.as_ref().and_then(|draft| draft.html.as_deref()).map(sm_core::rich::unwrapped);
+        let opening = page::Opening { own, quoted, draft: taken_up };
+        let pictures = page::Pictures::new(draft.as_ref().is_some_and(|draft| draft.remote));
+        let page = page::Page::new(opening, format!("{written}{signature}{quote}"));
         if let Some(draft) = &draft {
             let list = |list: &[Mailbox]| list.iter().map(shown).collect::<Vec<_>>().join(", ");
             let filled = [list(&draft.to), list(&draft.cc), list(&draft.bcc)];
@@ -395,7 +397,6 @@ impl Composer {
                 }
             }),
         ];
-        subscriptions.push(follow);
         // The directory answers after the typing; its people join the suggestions then.
         if let Some(main) = mail.upgrade() {
             subscriptions.push(cx.observe(&main, |this: &mut Self, main, cx| {
@@ -451,13 +452,9 @@ impl Composer {
             Some(original) => (Some(original.clone()), original.attachments),
             None => (None, Vec::new()),
         };
+        let mut reply = false;
         match original.as_ref().filter(|original| original.respond != Respond::Forward) {
-            Some(_) => body.update(cx, |body, cx| {
-                let start = body.document().blocks().first().map(|block| DocPos::top_level(block.id(), 0));
-                let caret = start.map(|start| Box::new(DocumentSelection::caret(start, Affinity::Downstream)));
-                body.dispatch_programmatic_command(RichCommand::SetSelection(caret), cx);
-                window.focus(&body.focus_handle(cx), cx);
-            }),
+            Some(_) => reply = true,
             None => recipients[0].update(cx, |input, cx| input.focus(window, cx)),
         }
         let mut composer = Self {
@@ -478,9 +475,8 @@ impl Composer {
             font,
             recipients,
             subject,
-            body,
+            page,
             pictures,
-            styles: None,
             linking: None,
             _link: None,
             painting: None,
@@ -509,13 +505,15 @@ impl Composer {
             ribbon_tab: 0,
             ribbon_widths: Default::default(),
             ribbon_room: None,
-            light: Default::default(),
             writing: None,
             typing: None,
             _subscriptions: subscriptions,
         };
         (composer.bcc, composer.receipt) = (bcc, receipt);
         composer.attach(files, cx);
+        if reply {
+            composer.focus_body(window, cx);
+        }
         composer.untouched = composer.snapshot(cx);
         composer.saved = composer.untouched.clone();
         composer
@@ -532,8 +530,8 @@ impl Composer {
             cc,
             bcc,
             subject: self.subject.read(cx).value().to_string(),
-            text: self.text(cx),
-            html: Some(self.fragment(cx)),
+            text: self.page.text.clone(),
+            html: Some(self.page.html.clone()),
             original: self.original.clone(),
             came_to: Some(self.from.address.clone()),
             draft: self.draft.clone(),
@@ -547,7 +545,7 @@ impl Composer {
 
     fn snapshot(&self, cx: &App) -> String {
         let fields = self.recipients.iter().chain([&self.subject]).map(|input| input.read(cx).value().to_string());
-        fields.chain([self.fragment(cx)]).collect::<Vec<_>>().join("\u{1}")
+        fields.chain([self.page.html.clone()]).collect::<Vec<_>>().join("\u{1}")
     }
 
     fn written(&self, cx: &App) -> bool {
@@ -558,29 +556,24 @@ impl Composer {
         let Some((account, identity)) = self.identities.get(at).cloned() else { return };
         let (from, signature) = (mailbox(&identity), signed(&identity.signature));
         self.account = account;
-        let (html, fresh) = (self.fragment(cx), !self.written(cx));
-        let [old, new] =
-            [&self.signature, &signature].map(|signature| sm_core::rich::paragraphs(signature.trim_start()));
-        // Swapped while still as inserted; a first one goes on top of what is still untouched.
-        let swapped = match self.signature.is_empty() {
-            false if html.contains(&old) => Some(html.replacen(&old, &new, 1)),
-            true if fresh => Some(sm_core::rich::paragraphs(&signature) + &html),
-            _ => None,
-        };
-        if let Some(html) = swapped {
-            self.set_body(&html, cx);
-            self.signature = signature;
-        }
-        if fresh {
-            self.untouched = self.snapshot(cx);
-        }
+        let [old, new] = [&self.signature, &signature]
+            .map(|text| text.trim_start())
+            .map(|text| if text.is_empty() { String::new() } else { sm_core::rich::paragraphs(text) });
+        self.script(&page::call!("sign", old, new, !self.written(cx)), cx);
+        self.signature = signature;
         self.from = from;
         cx.notify();
     }
 
-    // Closing keeps what was written in Drafts.
+    // Closing keeps what was written in Drafts; false when it closes itself a moment later.
     pub(crate) fn may_close(&mut self, cx: &mut Context<Self>) -> bool {
-        if self.closing || self.sending || self.save_draft(true, cx) {
+        if self.closing || self.sending {
+            return true;
+        }
+        if self.close_when_read(cx) {
+            return false;
+        }
+        if self.save_draft(true, cx) {
             return true;
         }
         self.problem = Some(t!("composer.cannot_save").into());
@@ -722,15 +715,30 @@ impl Composer {
 
     // Recipients as far as they read; a draft keeps what it can.
     fn message(&self, [to, cc, bcc]: [Vec<Mailbox>; 3], cx: &App) -> Outgoing {
+        let mut files: Vec<PathBuf> = self.files.iter().map(|(path, _)| path.clone()).collect();
+        let html = self.html().map(|html| {
+            let (pointing, pictures) = sm_core::rich::pictures_out(&html);
+            let kept = pictures.iter().map(|(name, bytes)| formatting::kept_picture(name, bytes));
+            match kept.collect::<Result<Vec<_>, _>>() {
+                Ok(paths) => {
+                    files.extend(paths);
+                    pointing
+                }
+                Err(error) => {
+                    eprintln!("a quoted picture stays in the text: {error}");
+                    html
+                }
+            }
+        });
         Outgoing {
             from: self.from.clone(),
             to,
             cc,
             bcc,
             subject: self.subject.read(cx).value().trim().to_string(),
-            text: self.text(cx),
-            html: self.html(cx),
-            files: self.files.iter().map(|(path, _)| path.clone()).collect(),
+            text: self.page.text.clone(),
+            html,
+            files,
             original: self
                 .original
                 .clone()
@@ -802,6 +810,12 @@ impl Composer {
     }
 
     fn send_checked(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        if !self.sending {
+            self.when_read(window, cx, Self::send_read);
+        }
+    }
+
+    fn send_read(&mut self, window: &mut Window, cx: &mut Context<Self>) {
         if self.sending {
             return;
         }
@@ -965,6 +979,7 @@ impl Composer {
 
 impl Render for Composer {
     fn render(&mut self, window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
+        let body = self.body_view(window, cx).into_any_element();
         let theme = cx.theme();
         let (border, muted, danger, drop) = (theme.border, theme.muted_foreground, theme.danger, theme.drop_target);
         let title = self.title(cx);
@@ -1055,7 +1070,7 @@ impl Render for Composer {
                 div().px_3().py_1p5().text_sm().text_color(danger).border_b_1().border_color(border).child(problem)
             }))
             .child(self.format_bar(!ribbon, cx))
-            .child(self.body_view(cx))
+            .child(body)
     }
 }
 
@@ -1091,12 +1106,12 @@ impl Composer {
     fn use_template(&mut self, template: &Template, window: &mut Window, cx: &mut Context<Self>) {
         let (subject, _) = templates::applied(template, &self.subject.read(cx).value(), "");
         self.subject.update(cx, |input, cx| input.set_value(subject, window, cx));
-        let html = sm_core::rich::paragraphs(template.text.trim_end()) + &self.fragment(cx);
-        self.set_body(&html, cx);
+        let html = sm_core::rich::paragraphs(template.text.trim_end());
+        self.command(page::call!("prepend", html), window, cx);
     }
 
     fn save_template(&mut self, cx: &mut Context<Self>) {
-        let template = Template::of(&self.subject.read(cx).value(), &self.text(cx));
+        let template = Template::of(&self.subject.read(cx).value(), &self.page.text);
         let note = t!("composer.templates.saved", name = template.label());
         let mail = self.mail.clone();
         let Ok(home) = mail.read_with(cx, |mail, _| mail.home) else { return };

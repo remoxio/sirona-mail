@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: http: https: cid:; style-src 'unsafe-inline'">
+<style>
+html, body { margin: 0; background: BACKGROUND }
+html { color-scheme: light; scrollbar-width: thin; scrollbar-color: #9a9a9a transparent }
+#editor { box-sizing: border-box; min-height: 100vh; padding: 8px 12px; outline: none; overflow-wrap: break-word; font: 14.5px/1.35 Arial, sans-serif; color: #000 }
+#editor .signature { white-space: pre-wrap }
+/* A dark theme turns the page's lightness around, not its colours; pictures turn back. */
+.dark #editor, .dark #editor img { filter: invert(.93) hue-rotate(180deg) }
+::highlight(misspelled) { text-decoration: underline wavy #e03030 }
+</style>
+</head>
+<body class="THEME"><div id="editor" contenteditable="true" spellcheck="false"></div></body>
+</html>
