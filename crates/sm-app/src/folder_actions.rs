@@ -1,6 +1,6 @@
 // Folders made, renamed, moved, deleted and emptied from the folder pane.
 use gpui_kit::assets::IconName;
-use gpui_kit::component::button::{Button, ButtonVariants};
+use gpui_kit::component::button::ButtonVariants;
 use gpui_kit::component::input::{Input, InputEvent, InputState};
 use gpui_kit::component::menu::{PopupMenu, PopupMenuItem};
 use gpui_kit::component::notification::Notification;
@@ -346,7 +346,7 @@ impl Render for FolderDialog {
                 [
                     (
                         Role::Main,
-                        Button::new("folder-save")
+                        crate::ribbon::sized("folder-save")
                             .primary()
                             .label(sm_core::t!("folder.save"))
                             .min_w(px(80.))
@@ -354,7 +354,7 @@ impl Render for FolderDialog {
                     ),
                     (
                         Role::Dismiss,
-                        Button::new("folder-cancel")
+                        crate::ribbon::sized("folder-cancel")
                             .outline()
                             .label(sm_core::t!("folder.cancel"))
                             .min_w(px(80.))

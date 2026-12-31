@@ -2,7 +2,7 @@ use std::rc::Rc;
 
 use chrono::{Datelike, Days, Local, NaiveDate, NaiveDateTime, NaiveTime, TimeDelta, TimeZone, Timelike};
 use gpui_kit::assets::IconName;
-use gpui_kit::component::button::{Button, ButtonVariants};
+use gpui_kit::component::button::ButtonVariants;
 use gpui_kit::component::calendar::Date;
 use gpui_kit::component::checkbox::Checkbox;
 use gpui_kit::component::date_picker::{DatePicker, DatePickerEvent, DatePickerState};
@@ -183,9 +183,9 @@ impl EventDialog {
             h_flex().gap_2().child(div().w(px(150.)).flex_none().text_xs().truncate().child(address.clone())).child(bar)
         });
         let step = |id: &'static str, icon: IconName, tip: String, days: i64| {
-            Button::new(id)
+            crate::ribbon::sized(id)
                 .ghost()
-                .xsmall()
+                .small()
                 .icon(icon)
                 .tooltip(tip)
                 .on_click(cx.listener(move |this, _, window, cx| this.step_day(days, window, cx)))
@@ -209,12 +209,14 @@ impl EventDialog {
             });
         let free = free.children(starts.into_iter().map(|start| {
             let at = self.clock(start).time();
-            Button::new(("free-at", start as u64)).outline().xsmall().label(at.format("%H:%M").to_string()).on_click(
-                cx.listener(move |this, _, window, cx| {
+            crate::ribbon::sized(("free-at", start as u64))
+                .outline()
+                .small()
+                .label(at.format("%H:%M").to_string())
+                .on_click(cx.listener(move |this, _, window, cx| {
                     this.start_time.update(cx, |field, cx| field.set_time(kit_time(at), window, cx));
                     this.start_moved(window, cx);
-                }),
-            )
+                }))
         }));
         Some(row("", v_flex().gap_1().children(bars).child(hours).child(free)))
     }
@@ -850,7 +852,7 @@ impl Render for EventDialog {
             .child(row(
                 sm_core::t!("event.field.place"),
                 h_flex().gap_2().child(div().flex_1().min_w_0().child(Input::new(&self.location))).child(
-                    Button::new("meeting-link")
+                    crate::ribbon::sized("meeting-link")
                         .outline()
                         .small()
                         .icon(IconName::Video)
@@ -862,7 +864,7 @@ impl Render for EventDialog {
                 row(
                     sm_core::t!("event.field.invite"),
                     h_flex().gap_2().child(div().flex_1().min_w_0().child(Input::new(invite))).child(
-                        Button::new("free-busy")
+                        crate::ribbon::sized("free-busy")
                             .outline()
                             .small()
                             .icon(IconName::CalendarSearch)
@@ -890,7 +892,7 @@ impl Render for EventDialog {
                 [
                     (
                         Role::Main,
-                        Button::new("event-save")
+                        crate::ribbon::sized("event-save")
                             .primary()
                             .label(sm_core::t!("event.save"))
                             .min_w(px(80.))
@@ -898,7 +900,7 @@ impl Render for EventDialog {
                     ),
                     (
                         Role::Dismiss,
-                        Button::new("event-cancel")
+                        crate::ribbon::sized("event-cancel")
                             .outline()
                             .label(sm_core::t!("event.cancel"))
                             .min_w(px(80.))

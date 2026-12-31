@@ -1,6 +1,5 @@
 // The "Unsubscribe" bar over mail from a list.
 use gpui_kit::assets::IconName;
-use gpui_kit::component::button::Button;
 use gpui_kit::component::notification::Notification;
 use gpui_kit::component::{ActiveTheme, Icon, Sizable, WindowExt, h_flex};
 use gpui_kit::*;
@@ -31,7 +30,7 @@ impl MailWindow {
             .text_color(theme.muted_foreground)
             .child(Icon::new(IconName::MailMinus).small())
             .child(div().flex_1().child(t!("unsubscribe.list")))
-            .child(Button::new("unsubscribe").small().label(t!("unsubscribe.button")).on_click(
+            .child(crate::ribbon::sized("unsubscribe").small().label(t!("unsubscribe.button")).on_click(
                 cx.listener(move |this, _, window, cx| this.unsubscribe(way.clone(), key.clone(), &sender, window, cx)),
             ));
         Some(bar.into_any_element())

@@ -1,5 +1,5 @@
 use gpui_kit::assets::IconName;
-use gpui_kit::component::button::{Button, ButtonVariants};
+use gpui_kit::component::button::ButtonVariants;
 use gpui_kit::component::checkbox::Checkbox;
 use gpui_kit::component::menu::{DropdownMenu, PopupMenu, PopupMenuItem};
 use gpui_kit::component::tooltip::Tooltip;
@@ -212,7 +212,7 @@ impl AccountManager {
                     cell.tooltip(move |window, cx| Tooltip::new(why.clone()).build(window, cx))
                 });
             let (owner, manager, menu_address) = (self.mail.clone(), cx.weak_entity(), address.clone());
-            let more = Button::new(("account-more", at))
+            let more = crate::ribbon::sized(("account-more", at))
                 .ghost()
                 .small()
                 .icon(IconName::EllipsisVertical)
@@ -300,12 +300,12 @@ impl Render for AccountManager {
         let table =
             v_flex().border_1().border_color(line).rounded(px(6.)).overflow_hidden().child(self.header(cx)).child(body);
         let button = |id: &'static str, icon: IconName, label: String| {
-            Button::new(id).outline().icon(icon).label(label).disabled(at.is_none())
+            crate::ribbon::sized(id).outline().icon(icon).label(label).disabled(at.is_none())
         };
         let (picked_edit, picked_remove) = (picked.clone(), picked.clone());
         let (up, down) = (picked.clone(), picked.clone());
         let step = |id, icon, label: String, address: Option<String>, down: bool, allowed: bool| {
-            Button::new(id).outline().icon(icon).tooltip(label).disabled(!allowed).on_click(cx.listener(
+            crate::ribbon::sized(id).outline().icon(icon).tooltip(label).disabled(!allowed).on_click(cx.listener(
                 move |this, _, window, cx| {
                     let Some(address) = address.clone() else { return };
                     this.change(window, cx, move |mail, window, cx| mail.move_account(&address, down, window, cx));
@@ -314,11 +314,15 @@ impl Render for AccountManager {
         };
         let buttons = h_flex()
             .gap_2()
-            .child(Button::new("add-account").primary().icon(IconName::Plus).label(t!("account.manager.add")).on_click(
-                cx.listener(|this, _, window, cx| {
-                    let _ = this.mail.update(cx, |mail, cx| mail.edit_account(None, window, cx));
-                }),
-            ))
+            .child(
+                crate::ribbon::sized("add-account")
+                    .primary()
+                    .icon(IconName::Plus)
+                    .label(t!("account.manager.add"))
+                    .on_click(cx.listener(|this, _, window, cx| {
+                        let _ = this.mail.update(cx, |mail, cx| mail.edit_account(None, window, cx));
+                    })),
+            )
             .child(button("edit-account", IconName::Pencil, t!("account.manager.edit")).on_click(cx.listener(
                 move |this, _, window, cx| {
                     if let Some(address) = &picked_edit {
@@ -352,20 +356,22 @@ impl Render for AccountManager {
             ))
             .child(div().w_px().h(px(20.)).mx_1().bg(line))
             .child(
-                Button::new("share-accounts").outline().label(t!("account.manager.share")).disabled(samples).on_click(
-                    cx.listener(|this, _, window, cx| {
+                crate::ribbon::sized("share-accounts")
+                    .outline()
+                    .label(t!("account.manager.share"))
+                    .disabled(samples)
+                    .on_click(cx.listener(|this, _, window, cx| {
                         let _ = this.mail.update(cx, |mail, cx| mail.share_accounts(window, cx));
-                    }),
-                ),
+                    })),
             )
-            .child(Button::new("receive-accounts").outline().label(t!("account.manager.receive")).on_click(
+            .child(crate::ribbon::sized("receive-accounts").outline().label(t!("account.manager.receive")).on_click(
                 cx.listener(|this, _, window, cx| {
                     let _ = this.mail.update(cx, |mail, cx| mail.receive_accounts(window, cx));
                 }),
             ))
             .child(div().flex_1())
             .child(
-                Button::new("accounts-close")
+                crate::ribbon::sized("accounts-close")
                     .outline()
                     .label(t!("account.manager.close"))
                     .min_w(px(80.))

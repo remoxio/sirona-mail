@@ -2,7 +2,7 @@
 use std::collections::BTreeMap;
 use std::sync::Arc;
 
-use gpui_kit::component::button::{Button, ButtonVariants};
+use gpui_kit::component::button::ButtonVariants;
 use gpui_kit::component::checkbox::Checkbox;
 use gpui_kit::component::input::{Input, InputState, Textarea, TextareaState};
 use gpui_kit::component::notification::Notification;
@@ -159,7 +159,7 @@ impl Render for ShareDialog {
                 .child(div().flex_1())
                 .child(
                     h_flex().justify_end().child(
-                        Button::new("share-make")
+                        crate::ribbon::sized("share-make")
                             .primary()
                             .label(if self.working { t!("share.making") } else { t!("share.make") })
                             .disabled(none || self.working)
@@ -184,11 +184,13 @@ impl Render for ShareDialog {
                 h_flex()
                     .gap_2()
                     .justify_end()
-                    .child(Button::new("share-copy").outline().label(t!("share.copy")).on_click(move |_, _, cx| {
-                        cx.write_to_clipboard(ClipboardItem::new_string(line.clone()));
-                    }))
+                    .child(crate::ribbon::sized("share-copy").outline().label(t!("share.copy")).on_click(
+                        move |_, _, cx| {
+                            cx.write_to_clipboard(ClipboardItem::new_string(line.clone()));
+                        },
+                    ))
                     .child(
-                        Button::new("share-save")
+                        crate::ribbon::sized("share-save")
                             .outline()
                             .label(t!("share.save"))
                             .on_click(cx.listener(|this, _, _, cx| this.save(cx))),
@@ -268,7 +270,7 @@ impl Render for ReceiveDialog {
             .child(div().h(px(140.)).child(Textarea::new(&self.text).h_full()))
             .child(
                 h_flex().child(
-                    Button::new("receive-file")
+                    crate::ribbon::sized("receive-file")
                         .outline()
                         .small()
                         .label(t!("share.receive.open"))
@@ -282,7 +284,7 @@ impl Render for ReceiveDialog {
             .child(div().flex_1())
             .child(
                 h_flex().justify_end().child(
-                    Button::new("receive-add")
+                    crate::ribbon::sized("receive-add")
                         .primary()
                         .label(if self.working { t!("share.receive.opening") } else { t!("share.receive.add") })
                         .disabled(self.working)

@@ -121,9 +121,8 @@ impl MailWindow {
                     (Sort::From, sm_core::t!("mail.sort.from")),
                     (Sort::Subject, sm_core::t!("mail.sort.subject")),
                 ];
-                let button = Button::new("sort")
+                let button = crate::ribbon::sized("sort")
                     .ghost()
-                    .tool_button()
                     .small()
                     .icon(IconName::ChevronsUpDown)
                     .tooltip(sm_core::t!("mail.sort"));
@@ -160,9 +159,8 @@ impl MailWindow {
             })
             .child({
                 let (mail, chosen, threads) = (cx.weak_entity(), self.filter, self.settings.conversations);
-                let button = Button::new("filter")
+                let button = crate::ribbon::sized("filter")
                     .ghost()
-                    .tool_button()
                     .small()
                     .icon(IconName::Funnel)
                     .tooltip(sm_core::t!("mail.filter"));
@@ -547,9 +545,10 @@ impl MailWindow {
                     .child(name.clone())
             }))
             .when_some(sm_core::checks::one_time_code(&message.subject, &message.preview), |line, code| {
+                #[allow(clippy::disallowed_methods)] // A chip in the subject's line.
+                let chip = Button::new(SharedString::from(format!("code-{id}")));
                 line.child(
-                    Button::new(SharedString::from(format!("code-{id}")))
-                        .xsmall()
+                    chip.xsmall()
                         .outline()
                         .icon(IconName::Copy)
                         .label(code.clone())

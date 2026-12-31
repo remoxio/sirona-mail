@@ -148,7 +148,7 @@ impl Composer {
         ]
         .into_iter()
         .map(|(id, icon, command, on, tip)| {
-            size(Button::new(id))
+            size(crate::ribbon::sized(id))
                 .icon(icon)
                 .selected(on)
                 .tooltip(tip)
@@ -160,15 +160,15 @@ impl Composer {
                 (Paint::Highlight, "highlight", IconName::Highlighter, t!("composer.format.highlight")),
             ]
             .map(|(paint, id, icon, tip)| {
-                size(Button::new(id)).icon(icon).selected(self.painting == Some(paint)).tooltip(tip).on_click(self.act(
-                    move |this, _, cx| {
+                size(crate::ribbon::sized(id)).icon(icon).selected(self.painting == Some(paint)).tooltip(tip).on_click(
+                    self.act(move |this, _, cx| {
                         this.painting = if this.painting == Some(paint) { None } else { Some(paint) };
                         cx.notify();
-                    },
-                ))
+                    }),
+                )
             }),
         )
-        .chain([size(Button::new("plain"))
+        .chain([size(crate::ribbon::sized("plain"))
             .icon(IconName::RemoveFormatting)
             .tooltip(t!("composer.format.clear"))
             .on_click(self.act(|this, window, cx| this.exec("removeFormat", None, window, cx)))])
@@ -182,7 +182,7 @@ impl Composer {
             ("insertOrderedList", now.numbers, "numbers", IconName::ListOrdered, t!("composer.format.numbers")),
         ]
         .map(|(command, on, id, icon, tip)| {
-            size(Button::new(id))
+            size(crate::ribbon::sized(id))
                 .icon(icon)
                 .selected(on)
                 .tooltip(tip)
@@ -209,7 +209,7 @@ impl Composer {
             }
         };
         let font = self.font.clone();
-        let families = size(Button::new("font"))
+        let families = size(crate::ribbon::sized("font"))
             .label(font.family.clone().unwrap_or_else(|| t!("composer.format.font.reader")))
             .tooltip(t!("composer.format.font"))
             .dropdown_menu({
@@ -233,7 +233,7 @@ impl Composer {
                     })
                 }
             });
-        let sizes = size(Button::new("font-size"))
+        let sizes = size(crate::ribbon::sized("font-size"))
             .label(font.size.map_or_else(|| t!("composer.format.size.reader"), |size| size.to_string()))
             .tooltip(t!("composer.format.size"))
             .dropdown_menu(move |menu, _, _| {
@@ -258,36 +258,40 @@ impl Composer {
     // The bar over the body, left out while the main window's ribbon holds its buttons; the link and colour rows stay.
     pub(super) fn format_bar(&self, bar: bool, cx: &mut Context<Self>) -> impl IntoElement {
         let border = cx.theme().border;
-        let size: Size = |button| button.ghost().xsmall();
+        let size: Size = |button| button.ghost().small();
         let line = || div().w(px(1.)).h(px(16.)).mx_1().bg(border).into_any_element();
         let mut marks = self.mark_buttons(size);
         let mut paints = marks.split_off(4);
         let clear = paints.pop();
-        let bar =
-            bar.then(|| {
-                h_flex()
-                    .px_2()
-                    .py_1()
-                    .gap_0p5()
-                    .border_b_1()
-                    .border_color(border)
-                    .children(self.font_buttons(size))
-                    .child(line())
-                    .children(marks)
-                    .child(line())
-                    .children(self.list_buttons(size))
-                    .child(line())
-                    .child(self.link_button(
-                        size(Button::new("link")).icon(IconName::Link).tooltip(t!("composer.format.link")),
-                    ))
-                    .child(line())
-                    .children(paints)
-                    .child(line())
-                    .child(self.picture_button(
-                        size(Button::new("picture")).icon(IconName::ImagePlus).tooltip(t!("composer.format.picture")),
-                    ))
-                    .children(clear)
-            });
+        let bar = bar.then(|| {
+            h_flex()
+                .flex_wrap()
+                .px_2()
+                .py_1()
+                .gap_0p5()
+                .border_b_1()
+                .border_color(border)
+                .children(self.font_buttons(size))
+                .child(line())
+                .children(marks)
+                .child(line())
+                .children(self.list_buttons(size))
+                .child(line())
+                .child(self.link_button(
+                    size(crate::ribbon::sized("link")).icon(IconName::Link).tooltip(t!("composer.format.link")),
+                ))
+                .child(line())
+                .children(paints)
+                .child(line())
+                .child(
+                    self.picture_button(
+                        size(crate::ribbon::sized("picture"))
+                            .icon(IconName::ImagePlus)
+                            .tooltip(t!("composer.format.picture")),
+                    ),
+                )
+                .children(clear)
+        });
         let linking = self.linking.as_ref().map(|input| {
             h_flex()
                 .px_3()
@@ -296,25 +300,25 @@ impl Composer {
                 .border_b_1()
                 .border_color(border)
                 .child(div().text_sm().child(t!("composer.format.link.address")))
-                .child(div().flex_1().child(Input::new(input).small()))
+                .child(div().flex_1().child(Input::new(input)))
                 .child(
-                    Button::new("link-apply")
+                    crate::ribbon::sized("link-apply")
                         .primary()
-                        .xsmall()
+                        .small()
                         .label(t!("composer.format.link.apply"))
                         .on_click(cx.listener(|this, _, window, cx| this.finish_link(true, window, cx))),
                 )
                 .child(
-                    Button::new("link-remove")
+                    crate::ribbon::sized("link-remove")
                         .ghost()
-                        .xsmall()
+                        .small()
                         .label(t!("composer.format.link.remove"))
                         .on_click(cx.listener(|this, _, window, cx| this.finish_link(false, window, cx))),
                 )
                 .child(
-                    Button::new("link-cancel")
+                    crate::ribbon::sized("link-cancel")
                         .ghost()
-                        .xsmall()
+                        .small()
                         .icon(IconName::Close)
                         .tooltip(t!("common.close"))
                         .on_click(cx.listener(|this, _, _, cx| {
@@ -346,9 +350,9 @@ impl Composer {
                         .on_click(cx.listener(move |this, _, window, cx| this.paint(paint, Some(color), window, cx)))
                 }))
                 .child(
-                    Button::new("no-color")
+                    crate::ribbon::sized("no-color")
                         .ghost()
-                        .xsmall()
+                        .small()
                         .icon(IconName::Ban)
                         .label(t!("composer.format.color.none"))
                         .on_click(cx.listener(move |this, _, window, cx| this.paint(paint, None, window, cx))),

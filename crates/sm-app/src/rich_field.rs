@@ -4,7 +4,7 @@ use std::path::Path;
 use std::sync::Arc;
 
 use gpui_kit::assets::IconName;
-use gpui_kit::component::button::{Button, ButtonVariants};
+use gpui_kit::component::button::ButtonVariants;
 use gpui_kit::component::input::{Input, InputEvent, InputState};
 use gpui_kit::component::{ActiveTheme, Selectable, Sizable, h_flex, v_flex};
 use gpui_kit::prelude::FluentBuilder;
@@ -188,9 +188,8 @@ impl RichField {
     fn bar(&self, cx: &Context<Self>) -> Div {
         let now = &self.caret;
         let mark = |id: &'static str, icon: IconName, command: &'static str, on: bool, tip: String| {
-            Button::new(id)
+            crate::ribbon::sized(id)
                 .ghost()
-                .tool_button()
                 .small()
                 .icon(icon)
                 .selected(on)
@@ -229,9 +228,8 @@ impl RichField {
                 t!("composer.format.numbers"),
             ))
             .child(
-                Button::new("rich-link")
+                crate::ribbon::sized("rich-link")
                     .ghost()
-                    .tool_button()
                     .small()
                     .icon(IconName::Link)
                     .selected(now.link.is_some())
@@ -239,9 +237,8 @@ impl RichField {
                     .on_click(cx.listener(|this, _, window, cx| this.start_link(window, cx))),
             )
             .child(
-                Button::new("rich-picture")
+                crate::ribbon::sized("rich-picture")
                     .ghost()
-                    .tool_button()
                     .small()
                     .icon(IconName::ImagePlus)
                     .tooltip(t!("composer.format.picture"))
@@ -268,7 +265,7 @@ impl Render for RichField {
                 .child(t!("composer.format.link.address"))
                 .child(div().flex_1().child(Input::new(input)))
                 .child(
-                    Button::new("rich-link-apply")
+                    crate::ribbon::sized("rich-link-apply")
                         .primary()
                         .label(t!("composer.format.link.apply"))
                         .on_click(cx.listener(|this, _, _, cx| this.finish_link(cx))),

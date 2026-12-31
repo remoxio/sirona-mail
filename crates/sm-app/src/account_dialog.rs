@@ -1,5 +1,5 @@
 use gpui_kit::assets::IconName;
-use gpui_kit::component::button::{Button, ButtonVariants};
+use gpui_kit::component::button::ButtonVariants;
 use gpui_kit::component::checkbox::Checkbox;
 use gpui_kit::component::input::{Input, InputEvent, InputState};
 use gpui_kit::component::notification::Notification;
@@ -1042,17 +1042,17 @@ impl AccountDialog {
                     .w(px(64.))
                     .rounded(px(6.))
                     .when(typed, |slot| slot.border_2().border_color(rgb(self.color)))
-                    .child(Input::new(&self.letters).small()),
+                    .child(Input::new(&self.letters)),
             )
             .child(
-                Button::new("icon-picture")
+                crate::ribbon::sized("icon-picture")
                     .small()
                     .outline()
                     .label(t!("account.icon.picture"))
                     .on_click(cx.listener(|this, _, window, cx| this.pick_picture(window, cx))),
             )
             .child(
-                Button::new("icon-site")
+                crate::ribbon::sized("icon-site")
                     .small()
                     .outline()
                     .label(t!("account.icon.site"))
@@ -1062,7 +1062,7 @@ impl AccountDialog {
         let signs_in = self.editing.as_ref().is_some_and(|account| account.oauth.is_some());
         let own = own.when(signs_in, |own| {
             own.child(
-                Button::new("icon-photo")
+                crate::ribbon::sized("icon-photo")
                     .small()
                     .outline()
                     .label(t!("account.icon.photo"))
@@ -1325,14 +1325,14 @@ impl Render for AccountDialog {
             self.problem.clone().map(|problem| div().text_color(cx.theme().danger).whitespace_normal().child(problem));
         let note =
             self.note.clone().map(|note| div().text_color(cx.theme().muted_foreground).whitespace_normal().child(note));
-        let cancel = Button::new("account-cancel")
+        let cancel = crate::ribbon::sized("account-cancel")
             .outline()
             .label(t!("account.button.cancel"))
             .min_w(px(80.))
             .on_click(|_, window, cx| dialog_window::close(window, cx));
         if self.editing.is_some() {
             let line = || div().h_px().my_1().bg(cx.theme().border);
-            let save = Button::new("account-save")
+            let save = crate::ribbon::sized("account-save")
                 .primary()
                 .label(t!("account.button.save"))
                 .min_w(px(80.))
@@ -1364,13 +1364,13 @@ impl Render for AccountDialog {
             SERVICES => self.services_page(cx).into_any_element(),
             _ => self.finish_page(cx).into_any_element(),
         };
-        let back = Button::new("account-back")
+        let back = crate::ribbon::sized("account-back")
             .outline()
             .label(t!("account.button.back"))
             .min_w(px(80.))
             .disabled(self.step == PROVIDER)
             .on_click(cx.listener(|this, _, window, cx| this.go(this.step.saturating_sub(1), window, cx)));
-        let next = Button::new("account-next")
+        let next = crate::ribbon::sized("account-next")
             .primary()
             .label(if self.step == FINISH { t!("account.button.finish") } else { t!("account.button.next") })
             .min_w(px(80.))

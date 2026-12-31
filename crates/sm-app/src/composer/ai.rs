@@ -23,7 +23,7 @@ pub struct Writing {
 impl Composer {
     pub(crate) fn ai_button(&self, look: Look) -> Option<Button> {
         self.ai.then(|| {
-            look.button(Button::new("ai-write"), IconName::Sparkles, t!("composer.ai"))
+            look.button(crate::ribbon::sized("ai-write"), IconName::Sparkles, t!("composer.ai"))
                 .selected(self.writing.is_some())
                 .disabled(self.sending)
                 .tooltip(t!("composer.ai.tooltip"))
@@ -106,20 +106,19 @@ impl Composer {
         let writing = self.writing.as_ref()?;
         let theme = cx.theme();
         let waiting = writing.asked && writing.answer.is_none();
-        let ask = Button::new("ai-ask")
+        let ask = crate::ribbon::sized("ai-ask")
             .primary()
             .small()
             .label(if waiting { t!("composer.ai.asking") } else { t!("composer.ai.ask") })
             .disabled(waiting)
             .on_click(cx.listener(|this, _, window, cx| this.ask_ai(window, cx)));
-        let close = Button::new("ai-close")
+        let close = crate::ribbon::sized("ai-close")
             .ghost()
             .small()
             .icon(IconName::Close)
             .tooltip(t!("common.close"))
             .on_click(cx.listener(|this, _, _, cx| this.close_writing(cx)));
-        let prompt =
-            h_flex().gap_2().child(div().flex_1().child(Input::new(&writing.input).small())).child(ask).child(close);
+        let prompt = h_flex().gap_2().child(div().flex_1().child(Input::new(&writing.input))).child(ask).child(close);
         let answer = writing.answer.as_ref().map(|answer| match answer {
             Ok(text) => v_flex()
                 .gap_2()
@@ -128,14 +127,14 @@ impl Composer {
                     h_flex()
                         .gap_2()
                         .child(
-                            Button::new("ai-keep")
+                            crate::ribbon::sized("ai-keep")
                                 .primary()
                                 .small()
                                 .label(t!("composer.ai.keep"))
                                 .on_click(cx.listener(|this, _, window, cx| this.keep_ai(window, cx))),
                         )
                         .child(
-                            Button::new("ai-discard")
+                            crate::ribbon::sized("ai-discard")
                                 .outline()
                                 .small()
                                 .label(t!("composer.ai.discard"))

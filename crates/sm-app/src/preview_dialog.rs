@@ -3,7 +3,7 @@
 use std::path::PathBuf;
 
 use file_viewer_gpui::{media_view::MediaView, pdf_view::PdfView};
-use gpui_kit::component::button::{Button, ButtonVariants};
+use gpui_kit::component::button::ButtonVariants;
 use gpui_kit::component::{StyledExt, h_flex, v_flex};
 use gpui_kit::*;
 use gpui_look::dialogs::footer;
@@ -71,13 +71,14 @@ impl Render for PreviewDialog {
     fn render(&mut self, _: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
         let file = self.view.read(cx).file.clone();
         let tall = self.view.read(cx).kind == Preview::Pdf;
-        let open = Button::new("preview-open").outline().label(sm_core::t!("attachments.open_external")).on_click(
-            move |_, window, cx| {
+        let open = crate::ribbon::sized("preview-open")
+            .outline()
+            .label(sm_core::t!("attachments.open_external"))
+            .on_click(move |_, window, cx| {
                 cx.open_with_system(&file);
                 dialog_window::close(window, cx);
-            },
-        );
-        let close = Button::new("preview-close")
+            });
+        let close = crate::ribbon::sized("preview-close")
             .primary()
             .label(sm_core::t!("attachments.preview.close"))
             .min_w(px(80.))

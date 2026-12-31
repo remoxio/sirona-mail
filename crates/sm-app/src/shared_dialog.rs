@@ -1,6 +1,6 @@
 // Another's or a shared mailbox, opened with an account's own sign-in: Exchange and Microsoft 365 by its
 // address, IMAP and JMAP servers from the ones they list.
-use gpui_kit::component::button::{Button, ButtonVariants};
+use gpui_kit::component::button::ButtonVariants;
 use gpui_kit::component::input::{Input, InputState};
 use gpui_kit::component::{ActiveTheme, Disableable, h_flex, v_flex};
 use gpui_kit::prelude::FluentBuilder;
@@ -240,7 +240,7 @@ impl Render for SharedDialog {
                 [
                     (
                         Role::Main,
-                        Button::new("shared-add")
+                        crate::ribbon::sized("shared-add")
                             .primary()
                             .label(t!("shared.add"))
                             .min_w(px(80.))
@@ -249,7 +249,7 @@ impl Render for SharedDialog {
                     ),
                     (
                         Role::Dismiss,
-                        Button::new("shared-cancel")
+                        crate::ribbon::sized("shared-cancel")
                             .outline()
                             .label(t!("auto_reply.cancel"))
                             .min_w(px(80.))

@@ -2,7 +2,7 @@
 use std::time::Duration;
 
 use chrono::{Local, TimeZone};
-use gpui_kit::component::button::{Button, ButtonVariants};
+use gpui_kit::component::button::ButtonVariants;
 use gpui_kit::component::notification::Notification;
 use gpui_kit::component::{Sizable, WindowExt};
 use gpui_kit::*;
@@ -43,7 +43,7 @@ impl MailWindow {
         let mail = cx.weak_entity();
         let toast = Notification::info(t!("outbox.sending")).id1::<Scheduled>(id as u64).action(move |_, _, _| {
             let mail = mail.clone();
-            Button::new("undo-send").ghost().small().label(t!("outbox.undo")).on_click(move |_, window, cx| {
+            crate::ribbon::sized("undo-send").ghost().small().label(t!("outbox.undo")).on_click(move |_, window, cx| {
                 window.remove_notification1::<Scheduled>(id as u64, cx);
                 let _ = mail.update(cx, |this, cx| this.undo_send(id, window, cx));
             })

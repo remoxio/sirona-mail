@@ -1,6 +1,5 @@
 // What went to the model server in the last days, in a window of its own: it can grow long.
 use gpui_kit::assets::IconName;
-use gpui_kit::component::button::Button;
 use gpui_kit::component::scroll::ScrollableElement;
 use gpui_kit::component::{ActiveTheme, Icon, Sizable, h_flex, v_flex};
 use gpui_kit::prelude::FluentBuilder;
@@ -48,14 +47,14 @@ impl Render for AiLog {
                 .child(row)
                 .when(open, |el| el.child(div().p_2().child(crate::ai::selectable("ai-sent-text", &sent.text))))
         });
-        let forget = Button::new("ai-forget").outline().small().label(t!("settings.forget")).on_click(cx.listener(
-            |this, _, _, cx| {
+        let forget = crate::ribbon::sized("ai-forget").outline().small().label(t!("settings.forget")).on_click(
+            cx.listener(|this, _, _, cx| {
                 let _ = this.mail.update(cx, |mail, _| crate::ai::forget_log(mail));
                 this.sent.clear();
                 this.open = None;
                 cx.notify();
-            },
-        ));
+            }),
+        );
         v_flex()
             .size_full()
             .gap_2()

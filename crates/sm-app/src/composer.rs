@@ -611,7 +611,7 @@ impl Composer {
         let (composer, mail, address) = (self.this.clone(), self.mail.clone(), self.account.clone());
         let pick = self.pick.clone();
         let server = self.identities.iter().any(|(_, identity)| identity.signature.is_some());
-        look.button(Button::new("signature"), IconName::Signature, t!("composer.signature")).dropdown_menu(
+        look.button(crate::ribbon::sized("signature"), IconName::Signature, t!("composer.signature")).dropdown_menu(
             move |menu, _, cx| {
                 let all = mail.upgrade().map(|mail| mail.read(cx).signatures_of(&address)).unwrap_or_default();
                 let menu = signatures_page::choices(&all, server).into_iter().fold(menu, |menu, (label, choice)| {
@@ -1032,9 +1032,9 @@ impl Composer {
                             .child(div().text_xs().text_color(muted).child(size_text(file.size))),
                     )
                     .child(
-                        Button::new((if original { "remove-forwarded" } else { "remove-file" }, at))
+                        crate::ribbon::sized((if original { "remove-forwarded" } else { "remove-file" }, at))
                             .ghost()
-                            .xsmall()
+                            .small()
                             .icon(IconName::Close)
                             .tooltip(t!("composer.attachment.remove"))
                             .disabled(self.sending)
@@ -1082,7 +1082,7 @@ impl Render for Composer {
             None => div().pl(px(10.)).text_sm().truncate().child(shown(&self.from)).into_any_element(),
         };
         let to = h_flex().child(div().flex_1().min_w_0().child(line(&self.recipients[0]))).when(!self.bcc, |row| {
-            row.child(Button::new("show-bcc").ghost().xsmall().label(tr(FIELDS[2])).on_click(cx.listener(
+            row.child(crate::ribbon::sized("show-bcc").ghost().small().label(tr(FIELDS[2])).on_click(cx.listener(
                 |composer, _, _, cx| {
                     composer.bcc = true;
                     cx.notify();
@@ -1091,7 +1091,7 @@ impl Render for Composer {
         });
         let send = look
             .main(
-                Button::new("send"),
+                crate::ribbon::sized("send"),
                 IconName::Send,
                 if sending { t!("composer.sending") } else { t!("composer.send") },
             )
@@ -1099,7 +1099,7 @@ impl Render for Composer {
             .tooltip_with_action(t!("composer.send"), &SendMail, Some("Composer"))
             .on_click(cx.listener(|composer, _, window, cx| composer.send(window, cx)));
         let discard = Look::Bar { icons: true, labels: false }
-            .button(Button::new("discard"), IconName::Trash, t!("composer.discard"))
+            .button(crate::ribbon::sized("discard"), IconName::Trash, t!("composer.discard"))
             .on_click(cx.listener(|composer, _, window, cx| composer.discard(window, cx)));
         let toolbar = match ribbon {
             true => self.ribbon_bar(command_bar, send, discard, cx),
@@ -1145,7 +1145,7 @@ impl Composer {
 
     pub(crate) fn templates_button(&self, look: Look) -> impl IntoElement + use<> {
         let (composer, mail) = (self.this.clone(), self.mail.clone());
-        look.button(Button::new("templates"), IconName::File, t!("composer.templates")).dropdown_menu(
+        look.button(crate::ribbon::sized("templates"), IconName::File, t!("composer.templates")).dropdown_menu(
             move |mut menu, _, cx| {
                 let templates = mail.upgrade().map(|mail| mail.read(cx).settings.templates.clone()).unwrap_or_default();
                 for template in templates {
@@ -1184,8 +1184,9 @@ impl Composer {
 
     pub(crate) fn later_button(&self, look: Look) -> impl IntoElement + use<> {
         let (composer, sending) = (self.this.clone(), self.sending);
-        look.button(Button::new("send-later"), IconName::Clock, t!("composer.later")).disabled(sending).dropdown_menu(
-            move |mut menu, _, _| {
+        look.button(crate::ribbon::sized("send-later"), IconName::Clock, t!("composer.later"))
+            .disabled(sending)
+            .dropdown_menu(move |mut menu, _, _| {
                 for (name, at) in sm_core::snooze::presets(Local::now()) {
                     let composer = composer.clone();
                     let label = format!("{name}  ·  {}", crate::snooze::shown(at));
@@ -1206,8 +1207,7 @@ impl Composer {
                         },
                     );
                 }))
-            },
-        )
+            })
     }
 }
 

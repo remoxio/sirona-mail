@@ -242,16 +242,16 @@ impl MailWindow {
                 })
                 .on_click(cx.listener(move |this, _, window, cx| this.pick_account(at, window, cx)))
         });
-        let manage = Button::new("switcher-manage")
+        let manage = crate::ribbon::sized("switcher-manage")
             .ghost()
-            .xsmall()
+            .small()
             .icon(IconName::Settings)
             .tooltip(sm_core::t!("rail.menu.accounts"))
             .on_click(cx.listener(|this, _, window, cx| {
                 this.close_switcher(window, cx);
                 this.manage_accounts(window, cx)
             }));
-        let add = Button::new("switcher-add")
+        let add = crate::ribbon::sized("switcher-add")
             .ghost()
             .small()
             .icon(IconName::Plus)
@@ -430,7 +430,7 @@ impl MailWindow {
             );
         }
         let focus = self.focus.clone();
-        let settings = Button::new("rail-settings").ghost().icon(IconName::Settings);
+        let settings = crate::ribbon::sized("rail-settings").ghost().icon(IconName::Settings);
         let settings = match wide {
             true => settings.label(sm_core::t!("rail.settings")),
             false => settings.tooltip(sm_core::t!("rail.settings")),
@@ -446,7 +446,7 @@ impl MailWindow {
                 .menu(sm_core::t!("rail.menu.shortcuts"), Box::new(ShowShortcuts))
                 .menu(sm_core::t!("rail.menu.about"), Box::new(AboutApp))
         });
-        let fold = Button::new("rail-wide")
+        let fold = crate::ribbon::sized("rail-wide")
             .ghost()
             .small()
             .icon(if wide { IconName::PanelLeftClose } else { IconName::PanelLeftOpen })

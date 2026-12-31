@@ -59,7 +59,7 @@ impl MessageWindow {
         cx: &mut Context<Self>,
     ) -> Button {
         let (key, message) = (self.key.clone(), self.message.clone());
-        let button = Button::new(id).ghost().tool_button().small().icon(icon);
+        let button = crate::ribbon::sized(id).ghost().small().icon(icon);
         let button = if self.wide.get() { button.label(tip) } else { button.tooltip(tip) };
         button.disabled(self.body.is_none()).on_click(cx.listener(move |this, _, window, cx| {
             let _ = this.main.update(cx, |main, cx| main.respond_to(respond, key.0, &key.1, &message, window, cx));

@@ -1,6 +1,6 @@
 // The keyboard shortcuts, listed; the bindings themselves are in main.rs.
 
-use gpui_kit::component::button::{Button, ButtonVariants};
+use gpui_kit::component::button::ButtonVariants;
 use gpui_kit::component::{ActiveTheme, h_flex, v_flex};
 use gpui_kit::*;
 use gpui_look::dialogs::footer;
@@ -59,7 +59,7 @@ impl Render for Shortcuts {
                 )
                 .child(div().text_sm().text_color(muted).child(tr(what)))
         });
-        let close = Button::new("keys-close")
+        let close = crate::ribbon::sized("keys-close")
             .primary()
             .label(t!("about.close"))
             .min_w(px(80.))

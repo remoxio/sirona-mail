@@ -1,6 +1,6 @@
 use std::time::Duration;
 
-use gpui_kit::component::button::{Button, ButtonVariants};
+use gpui_kit::component::button::ButtonVariants;
 use gpui_kit::component::notification::Notification;
 use gpui_kit::component::{Sizable, WindowExt};
 use gpui_kit::*;
@@ -232,10 +232,12 @@ impl MailWindow {
         let mail = cx.weak_entity();
         let toast = Notification::info(note).id1::<Pending>(number).action(move |_, _, _| {
             let mail = mail.clone();
-            Button::new("undo").ghost().small().label(sm_core::t!("mail.undo")).on_click(move |_, window, cx| {
-                let _ = mail.update(cx, |this, cx| this.undo(number, cx));
-                window.remove_notification1::<Pending>(number, cx);
-            })
+            crate::ribbon::sized("undo").ghost().small().label(sm_core::t!("mail.undo")).on_click(
+                move |_, window, cx| {
+                    let _ = mail.update(cx, |this, cx| this.undo(number, cx));
+                    window.remove_notification1::<Pending>(number, cx);
+                },
+            )
         });
         window.push_notification(toast, cx);
         cx.spawn_in(window, async move |this, cx| {

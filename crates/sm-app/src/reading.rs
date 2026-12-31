@@ -82,8 +82,9 @@ impl MailWindow {
 
     // The reading pane off: the opened mail over the list, with Close and the mails before and after it.
     pub(crate) fn fill_reader(&self, window: &Window, cx: &mut Context<Self>) -> AnyElement {
-        let tool =
-            |id: &'static str, icon: IconName, tip: String| Button::new(id).ghost().small().icon(icon).tooltip(tip);
+        let tool = |id: &'static str, icon: IconName, tip: String| {
+            crate::ribbon::sized(id).ghost().small().icon(icon).tooltip(tip)
+        };
         let bar = h_flex()
             .flex_none()
             .px_2()
@@ -136,9 +137,8 @@ impl MailWindow {
     fn add_sender_button(&self, account: usize, body: Option<&MessageBody>, cx: &mut Context<Self>) -> Option<Button> {
         self.unknown_sender(account, body).map(|sender| {
             let start = Contact { name: sender.name, emails: vec![sender.address], ..Contact::default() };
-            Button::new("add-sender")
+            crate::ribbon::sized("add-sender")
                 .ghost()
-                .tool_button()
                 .small()
                 .icon(IconName::UserPlus)
                 .tooltip(sm_core::t!("reading.add_contact"))
@@ -151,7 +151,7 @@ impl MailWindow {
     // What else can be done with the mail read.
     fn more_button(&self, folder: &str, message: &MessageSummary, cx: &mut Context<Self>) -> impl IntoElement {
         let (mail, folder, message) = (cx.weak_entity(), folder.to_string(), message.clone());
-        let button = Button::new("pane-more").ghost().tool_button().small().icon(IconName::Ellipsis);
+        let button = crate::ribbon::sized("pane-more").ghost().small().icon(IconName::Ellipsis);
         button.tooltip(sm_core::t!("common.more")).dropdown_menu(move |menu, _, _| {
             let menu = menu.item(crate::list::window_item(&mail, &folder, &message)).separator();
             crate::list::file_items(&mail, &folder, &message).into_iter().fold(menu, PopupMenu::item)
@@ -230,7 +230,7 @@ impl MailWindow {
                                             ),
                                         ]
                                         .map(|(id, icon, tip, respond)| {
-                                            let button = Button::new(id).ghost().tool_button().small().icon(icon);
+                                            let button = crate::ribbon::sized(id).ghost().small().icon(icon);
                                             let button = if self.header_wide.get() {
                                                 button.label(tip)
                                             } else {
@@ -253,7 +253,7 @@ impl MailWindow {
                 let (folder, message) = (key.1.clone(), message.clone());
                 pane.child(
                     div().child(
-                        Button::new("edit-draft")
+                        crate::ribbon::sized("edit-draft")
                             .small()
                             .outline()
                             .icon(IconName::Pencil)

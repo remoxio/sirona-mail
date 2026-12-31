@@ -1,6 +1,6 @@
 use std::sync::atomic::{AtomicBool, Ordering};
 
-use gpui_kit::component::button::{Button, ButtonVariants};
+use gpui_kit::component::button::ButtonVariants;
 use gpui_kit::component::notification::Notification;
 use gpui_kit::component::{Sizable, WindowExt};
 use gpui_kit::*;
@@ -28,7 +28,7 @@ impl MailWindow {
                         .action(move |_, _, _| match release.files.is_some() {
                             true => {
                                 let (release, this) = (release.clone(), this.clone());
-                                Button::new("update-install")
+                                crate::ribbon::sized("update-install")
                                     .primary()
                                     .small()
                                     .label(t!("app.update.install"))
@@ -39,7 +39,7 @@ impl MailWindow {
                             }
                             false => {
                                 let page = release.page.clone();
-                                Button::new("update-page")
+                                crate::ribbon::sized("update-page")
                                     .ghost()
                                     .small()
                                     .label(t!("app.update.whats_new"))
@@ -64,12 +64,14 @@ impl MailWindow {
                         .autohide(false)
                         .action(move |_, _, _| {
                             let exe = exe.clone();
-                            Button::new("update-restart").primary().small().label(t!("app.update.restart")).on_click(
-                                move |_, _, cx| {
+                            crate::ribbon::sized("update-restart")
+                                .primary()
+                                .small()
+                                .label(t!("app.update.restart"))
+                                .on_click(move |_, _, cx| {
                                     cx.set_restart_path(exe.clone());
                                     cx.restart();
-                                },
-                            )
+                                })
                         }),
                 };
                 window.push_notification(note, cx);

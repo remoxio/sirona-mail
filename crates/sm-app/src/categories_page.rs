@@ -2,7 +2,7 @@
 use std::collections::BTreeMap;
 
 use gpui_kit::assets::IconName;
-use gpui_kit::component::button::{Button, ButtonVariants};
+use gpui_kit::component::button::ButtonVariants;
 use gpui_kit::component::input::{Input, InputState};
 use gpui_kit::component::{ActiveTheme, Disableable, StyledExt, h_flex, v_flex};
 use gpui_kit::prelude::FluentBuilder;
@@ -224,14 +224,14 @@ impl CategoriesPage {
                 h_flex()
                     .gap_2()
                     .child(
-                        Button::new("category-save")
+                        crate::ribbon::sized("category-save")
                             .primary()
                             .label(t!("auto_reply.save"))
                             .min_w(px(80.))
                             .disabled(self.saving)
                             .on_click(cx.listener(|this, _, _, cx| this.save(cx))),
                     )
-                    .child(Button::new("category-cancel").outline().label(t!("auto_reply.cancel")).on_click(
+                    .child(crate::ribbon::sized("category-cancel").outline().label(t!("auto_reply.cancel")).on_click(
                         cx.listener(|this, _, _, cx| {
                             this.editing = None;
                             cx.notify();
@@ -265,14 +265,14 @@ impl Render for CategoriesPage {
                 .child(dot(&category))
                 .child(div().flex_1().min_w_0().truncate().child(category.name.clone()))
                 .child(
-                    Button::new(("category-edit", at))
+                    crate::ribbon::sized(("category-edit", at))
                         .ghost()
                         .icon(IconName::Pencil)
                         .tooltip(t!("categories.edit"))
                         .on_click(cx.listener(move |this, _, window, cx| this.edit(Some(changed.clone()), window, cx))),
                 )
                 .child(
-                    Button::new(("category-remove", at))
+                    crate::ribbon::sized(("category-remove", at))
                         .ghost()
                         .icon(IconName::Trash)
                         .tooltip(t!("signatures.remove"))
@@ -285,7 +285,7 @@ impl Render for CategoriesPage {
             .child(say(if server { t!("categories.note.server") } else { t!("categories.note.app") }))
             .child(
                 h_flex().child(
-                    Button::new("category-add")
+                    crate::ribbon::sized("category-add")
                         .outline()
                         .icon(IconName::Plus)
                         .label(t!("categories.add"))

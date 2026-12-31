@@ -1,7 +1,7 @@
 use std::path::{Path, PathBuf};
 
 use gpui_kit::assets::IconName;
-use gpui_kit::component::button::{Button, ButtonVariants};
+use gpui_kit::component::button::ButtonVariants;
 use gpui_kit::component::menu::{ContextMenuExt, DropdownMenu, PopupMenu, PopupMenuItem};
 use gpui_kit::component::notification::Notification;
 use gpui_kit::component::{ActiveTheme, Icon, Sizable, StyledExt, WindowExt, h_flex, v_flex};
@@ -172,7 +172,7 @@ impl MailWindow {
         let (border, muted, hover, radius) = (theme.border, theme.muted_foreground, theme.secondary, theme.radius);
         let all = (attachments.len() > 1).then(|| {
             let (key, attachments) = (key.clone(), attachments.to_vec());
-            Button::new("save-all")
+            crate::ribbon::sized("save-all")
                 .ghost()
                 .small()
                 .icon(IconName::Download)
@@ -239,9 +239,9 @@ impl MailWindow {
                             .child(div().text_xs().text_color(muted).child(size_text(attachment.size))),
                     )
                     .child(
-                        Button::new(("attachment-more", at))
+                        crate::ribbon::sized(("attachment-more", at))
                             .ghost()
-                            .xsmall()
+                            .small()
                             .icon(IconName::ChevronDown)
                             .tooltip(sm_core::t!("attachments.open_as"))
                             .on_click(|_, _, cx| cx.stop_propagation())
@@ -250,9 +250,9 @@ impl MailWindow {
                             }),
                     )
                     .child(
-                        Button::new(("save-attachment", at))
+                        crate::ribbon::sized(("save-attachment", at))
                             .ghost()
-                            .xsmall()
+                            .small()
                             .icon(IconName::Download)
                             .tooltip(sm_core::t!("attachments.save"))
                             .on_click(cx.listener(move |this, _, window, cx| {
@@ -437,18 +437,22 @@ impl MailWindow {
         let file = view.read(cx).file.clone();
         let moved = view.clone();
         let tool = |id: &'static str, icon: IconName, tip: String| {
-            Button::new(id).ghost().tool_button().small().icon(icon).tooltip(tip)
+            crate::ribbon::sized(id).ghost().small().icon(icon).tooltip(tip)
         };
         let download = {
             let (file, name) = (file.clone(), name.clone());
             Look::Bar { icons: true, labels: true }
-                .button(Button::new("attachment-download"), IconName::Download, sm_core::t!("attachments.download"))
+                .button(
+                    crate::ribbon::sized("attachment-download"),
+                    IconName::Download,
+                    sm_core::t!("attachments.download"),
+                )
                 .on_click(cx.listener(move |_, _, window, cx| save_copy(file.clone(), &name, window, cx)))
         };
         let print = {
             let file = file.clone();
             Look::Bar { icons: true, labels: true }
-                .button(Button::new("attachment-print"), IconName::Printer, sm_core::t!("attachments.print"))
+                .button(crate::ribbon::sized("attachment-print"), IconName::Printer, sm_core::t!("attachments.print"))
                 .on_click(move |_, window, cx| crate::printing::print_file(&file, window, cx))
         };
         let tab = in_pane.then(|| {

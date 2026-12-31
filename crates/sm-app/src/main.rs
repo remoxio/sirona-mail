@@ -1605,7 +1605,7 @@ impl Render for Notice {
             .child(
                 h_flex()
                     .justify_end()
-                    .child(Button::new("quit").primary().label(t!("app.quit")).on_click(|_, _, cx| cx.quit())),
+                    .child(crate::ribbon::sized("quit").primary().label(t!("app.quit")).on_click(|_, _, cx| cx.quit())),
             )
     }
 }

@@ -3,7 +3,7 @@ use std::rc::Rc;
 
 use chrono::{DateTime, Datelike, Days, Local, Months, NaiveDate, NaiveTime, TimeZone, Timelike};
 use gpui_kit::assets::IconName;
-use gpui_kit::component::button::{Button, ButtonVariants};
+use gpui_kit::component::button::ButtonVariants;
 use gpui_kit::component::menu::{ContextMenuExt, DropdownMenu, PopupMenuItem};
 use gpui_kit::component::popover::{Popover, PopoverState};
 use gpui_kit::component::scroll::ScrollableElement;
@@ -173,7 +173,7 @@ fn detail_row(icon: IconName, muted: Hsla, content: impl IntoElement) -> Div {
 fn card_actions(event: &CalendarEvent, mail: WeakEntity<MailWindow>, card: Entity<PopoverState>) -> Div {
     let button = |id: &'static str, icon: IconName, label: String, delete: bool| {
         let (event, mail, card) = (event.clone(), mail.clone(), card.clone());
-        Button::new(id).small().ghost().icon(icon).label(label).on_click(move |_, window, cx| {
+        crate::ribbon::sized(id).small().ghost().icon(icon).label(label).on_click(move |_, window, cx| {
             card.update(cx, |card, cx| card.dismiss(window, cx));
             let event = event.clone();
             let _ = mail.update(cx, |mail, cx| mail.change_event(event, delete, window, cx));
@@ -214,7 +214,7 @@ fn event_card(
             h_flex()
                 .gap_2()
                 .child(
-                    Button::new("join")
+                    crate::ribbon::sized("join")
                         .primary()
                         .small()
                         .icon(IconName::Video)
@@ -376,9 +376,9 @@ impl MailWindow {
                 .text_color(muted)
                 .child(sm_core::t!("calendar.list.heading"))
                 .child(
-                    Button::new("new-calendar")
+                    crate::ribbon::sized("new-calendar")
                         .ghost()
-                        .xsmall()
+                        .small()
                         .icon(IconName::Plus)
                         .tooltip(sm_core::t!("calendar.list.add"))
                         .dropdown_menu({
@@ -977,10 +977,12 @@ impl MailWindow {
         let turn = |id: &'static str, icon: IconName, to: NaiveDate| {
             let tip =
                 sm_core::l10n::tr(if id == "mini-back" { "calendar.month.previous" } else { "calendar.month.next" });
-            Button::new(id).ghost().xsmall().icon(icon).tooltip(tip).on_click(cx.listener(move |this, _, _, cx| {
-                this.mini = Some(to);
-                cx.notify();
-            }))
+            crate::ribbon::sized(id).ghost().small().icon(icon).tooltip(tip).on_click(cx.listener(
+                move |this, _, _, cx| {
+                    this.mini = Some(to);
+                    cx.notify();
+                },
+            ))
         };
         let heading = h_flex()
             .pl_2()

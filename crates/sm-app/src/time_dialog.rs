@@ -2,7 +2,7 @@
 use std::rc::Rc;
 
 use chrono::{Local, NaiveDate, NaiveTime, TimeZone};
-use gpui_kit::component::button::{Button, ButtonVariants};
+use gpui_kit::component::button::ButtonVariants;
 use gpui_kit::component::calendar::{Calendar, CalendarState, Date, Matcher};
 use gpui_kit::component::time_field::{TimeField, TimeFieldState, TimePrecision};
 use gpui_kit::component::{ActiveTheme, h_flex, v_flex};
@@ -104,7 +104,7 @@ impl Render for TimeDialog {
                 [
                     (
                         Role::Main,
-                        Button::new("time-ok")
+                        crate::ribbon::sized("time-ok")
                             .primary()
                             .label(self.action.clone())
                             .min_w(px(80.))
@@ -112,7 +112,7 @@ impl Render for TimeDialog {
                     ),
                     (
                         Role::Dismiss,
-                        Button::new("time-cancel")
+                        crate::ribbon::sized("time-cancel")
                             .outline()
                             .label(sm_core::t!("time.cancel"))
                             .min_w(px(80.))

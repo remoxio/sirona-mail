@@ -1,6 +1,6 @@
 // Meeting mail (iMIP): the event and Accept / Tentative / Decline; a cancellation's Remove.
 use gpui_kit::assets::IconName;
-use gpui_kit::component::button::{Button, ButtonVariants};
+use gpui_kit::component::button::ButtonVariants;
 use gpui_kit::component::notification::Notification;
 use gpui_kit::component::tooltip::Tooltip;
 use gpui_kit::component::{ActiveTheme, Disableable, Icon, Sizable, StyledExt, WindowExt, h_flex, v_flex};
@@ -128,7 +128,7 @@ impl MailWindow {
                 for (answer, id, label, _) in ANSWERS {
                     let text = text.to_string();
                     let chosen = state.is_some_and(|(given, _)| given == Some(answer));
-                    let button = Button::new(id)
+                    let button = crate::ribbon::sized(id)
                         .small()
                         .label(sm_core::l10n::tr(label))
                         .disabled(state.is_some_and(|(_, done)| !done));
@@ -154,7 +154,7 @@ impl MailWindow {
                 let text = text.to_string();
                 let done = state.is_some_and(|(_, done)| done);
                 actions = actions.child(
-                    Button::new("invitation-remove")
+                    crate::ribbon::sized("invitation-remove")
                         .small()
                         .outline()
                         .label(sm_core::t!("invitation.remove"))

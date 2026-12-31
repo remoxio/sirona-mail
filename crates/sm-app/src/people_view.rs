@@ -1,6 +1,6 @@
 use gpui_kit::assets::IconName;
 use gpui_kit::component::avatar::Avatar;
-use gpui_kit::component::button::{Button, ButtonVariants};
+use gpui_kit::component::button::ButtonVariants;
 use gpui_kit::component::scroll::Scrollbar;
 use gpui_kit::component::{ActiveTheme, Icon, Sizable, StyledExt, h_flex, v_flex, v_virtual_list};
 use gpui_kit::prelude::FluentBuilder;
@@ -276,7 +276,7 @@ impl MailWindow {
             .gap_1()
             .when(group, |actions| {
                 actions.child(
-                    Button::new("write-group")
+                    crate::ribbon::sized("write-group")
                         .ghost()
                         .small()
                         .icon(IconName::Mail)
@@ -289,7 +289,7 @@ impl MailWindow {
             })
             .when(!group || self.writes_groups(account), |actions| {
                 actions.child(
-                    Button::new("edit-contact")
+                    crate::ribbon::sized("edit-contact")
                         .ghost()
                         .small()
                         .icon(IconName::Pencil)
@@ -300,7 +300,7 @@ impl MailWindow {
                 )
             })
             .child(
-                Button::new("delete-contact")
+                crate::ribbon::sized("delete-contact")
                     .ghost()
                     .small()
                     .icon(IconName::Trash)

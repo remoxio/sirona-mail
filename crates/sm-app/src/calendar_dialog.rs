@@ -1,5 +1,5 @@
 use gpui_kit::component::WindowExt;
-use gpui_kit::component::button::{Button, ButtonVariants};
+use gpui_kit::component::button::ButtonVariants;
 use gpui_kit::component::input::{Input, InputEvent, InputState};
 use gpui_kit::component::notification::Notification;
 use gpui_kit::component::select::{Select, SelectState};
@@ -401,7 +401,7 @@ impl Render for CalendarDialog {
                 [
                     (
                         Role::Main,
-                        Button::new("calendar-save")
+                        crate::ribbon::sized("calendar-save")
                             .primary()
                             .label(label)
                             .min_w(px(80.))
@@ -410,7 +410,7 @@ impl Render for CalendarDialog {
                     ),
                     (
                         Role::Dismiss,
-                        Button::new("calendar-cancel")
+                        crate::ribbon::sized("calendar-cancel")
                             .outline()
                             .label(sm_core::t!("calendar.dialog.cancel"))
                             .min_w(px(80.))

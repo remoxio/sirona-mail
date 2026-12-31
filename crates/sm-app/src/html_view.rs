@@ -109,9 +109,9 @@ fn zoom_step<T: HtmlHost>(
     cx: &mut Context<T>,
 ) -> Button {
     let to = sm_core::zoom::step(zoom, steps);
-    Button::new(id)
+    crate::ribbon::sized(id)
         .ghost()
-        .xsmall()
+        .small()
         .icon(icon)
         .tooltip(tip)
         .disabled(to == zoom)
@@ -386,9 +386,9 @@ pub trait HtmlHost: Sized + 'static {
                     .gap_0p5()
                     .child(zoom_step("zoom-out", IconName::Minus, sm_core::t!("viewer.zoom.out"), -1, zoom, cx))
                     .child(
-                        Button::new("zoom-reset")
+                        crate::ribbon::sized("zoom-reset")
                             .ghost()
-                            .xsmall()
+                            .small()
                             .min_w(px(44.))
                             .label(format!("{zoom}%"))
                             .tooltip(sm_core::t!("viewer.zoom.reset"))
@@ -416,21 +416,24 @@ pub trait HtmlHost: Sized + 'static {
                 .text_color(muted)
                 .child(Icon::new(IconName::ImageOff).small())
                 .child(div().flex_1().min_w_0().whitespace_normal().child(sm_core::t!("reading.pictures.hidden")))
-                .child(Button::new("show-pictures").small().label(sm_core::t!("reading.pictures.show")).on_click(
-                    cx.listener({
-                        let key = key.clone();
-                        move |this, _, _, cx| {
-                            this.html_mut().remote.insert(key.clone());
-                            cx.notify();
-                        }
-                    }),
-                ))
-                .children(Some(self.sender_of(&key)).filter(|sender| !sender.is_empty()).map(|sender| {
-                    Button::new("always-pictures").small().label(sm_core::t!("reading.pictures.always")).on_click(
-                        cx.listener(move |this, _, window, cx| {
-                            this.always_pictures(sender.to_lowercase(), window, cx);
+                .child(
+                    crate::ribbon::sized("show-pictures").small().label(sm_core::t!("reading.pictures.show")).on_click(
+                        cx.listener({
+                            let key = key.clone();
+                            move |this, _, _, cx| {
+                                this.html_mut().remote.insert(key.clone());
+                                cx.notify();
+                            }
                         }),
-                    )
+                    ),
+                )
+                .children(Some(self.sender_of(&key)).filter(|sender| !sender.is_empty()).map(|sender| {
+                    crate::ribbon::sized("always-pictures")
+                        .small()
+                        .label(sm_core::t!("reading.pictures.always"))
+                        .on_click(cx.listener(move |this, _, window, cx| {
+                            this.always_pictures(sender.to_lowercase(), window, cx);
+                        }))
                 }))
         });
         let (pane, light) = (cx.theme().background, self.forced_light(cx));

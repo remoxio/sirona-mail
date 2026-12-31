@@ -33,13 +33,13 @@ pub const TABS: [&str; 4] =
 
 impl Composer {
     pub(crate) fn attach_button(&self, look: Look) -> Button {
-        look.button(Button::new("attach"), IconName::Paperclip, t!("composer.attach"))
+        look.button(crate::ribbon::sized("attach"), IconName::Paperclip, t!("composer.attach"))
             .disabled(self.sending)
             .on_click(self.act(|this, window, cx| this.pick_files(window, cx)))
     }
 
     pub(crate) fn receipt_button(&self, look: Look) -> Button {
-        look.button(Button::new("receipt"), IconName::MailCheck, t!("composer.receipt"))
+        look.button(crate::ribbon::sized("receipt"), IconName::MailCheck, t!("composer.receipt"))
             .selected(self.receipt)
             .tooltip(t!("composer.receipt.tooltip"))
             .on_click(self.act(|this, _, cx| {
@@ -52,8 +52,8 @@ impl Composer {
     fn text_group(&self, look: Look) -> Vec<AnyElement> {
         // Two rows as tall as one large button.
         let size: Size = match look {
-            Look::Large => |button| button.ghost().tool_button().xsmall(),
-            _ => |button| button.ghost().tool_button().small(),
+            Look::Large => |button| button.ghost().xsmall(),
+            _ => |button| button.ghost().small(),
         };
         let (fonts, marks) = (self.font_buttons(size), self.mark_buttons(size));
         match look {
@@ -71,14 +71,15 @@ impl Composer {
     }
 
     fn paragraph_group(&self) -> Vec<AnyElement> {
-        let size: Size = |button| button.ghost().tool_button().small();
+        let size: Size = |button| button.ghost().small();
         self.list_buttons(size).into_iter().map(IntoElement::into_any_element).collect()
     }
 
     fn include_group(&self, look: Look, templates: bool) -> Vec<AnyElement> {
-        let link = self.link_button(look.button(Button::new("link"), IconName::Link, t!("composer.format.link")));
+        let link =
+            self.link_button(look.button(crate::ribbon::sized("link"), IconName::Link, t!("composer.format.link")));
         let picture = self.picture_button(look.button(
-            Button::new("picture"),
+            crate::ribbon::sized("picture"),
             IconName::ImagePlus,
             t!("composer.format.picture"),
         ));
@@ -165,17 +166,17 @@ impl Composer {
             2 => vec![text(), paragraph()],
             _ => {
                 let bcc = look
-                    .button(Button::new("show-bcc-field"), IconName::Eye, tr(FIELDS[2]))
+                    .button(crate::ribbon::sized("show-bcc-field"), IconName::Eye, tr(FIELDS[2]))
                     .selected(self.bcc)
                     .on_click(self.act(|this, _, cx| {
                         this.bcc = !this.bcc;
                         cx.notify();
                     }));
-                let save = look.button(Button::new("save-draft"), IconName::Save, t!("composer.save_draft")).on_click(
-                    self.act(|this, _, cx| {
+                let save = look
+                    .button(crate::ribbon::sized("save-draft"), IconName::Save, t!("composer.save_draft"))
+                    .on_click(self.act(|this, _, cx| {
                         this.save_draft(false, cx);
-                    }),
-                );
+                    }));
                 let mut groups = vec![
                     (t!("composer.group.fields"), vec![bcc.into_any_element()]),
                     (t!("composer.group.tracking"), vec![self.receipt_button(look).into_any_element()]),

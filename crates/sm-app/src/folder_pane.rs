@@ -98,7 +98,7 @@ impl MailWindow {
             None => sm_core::t!("folder.sign_in.password"),
         };
         let button = match provider {
-            Some(provider) => Button::new("sign-in")
+            Some(provider) => crate::ribbon::sized("sign-in")
                 .primary()
                 .small()
                 .label(match waiting {
@@ -109,7 +109,7 @@ impl MailWindow {
                     this.engine.authorize(index);
                     cx.notify();
                 })),
-            None => Button::new("sign-in")
+            None => crate::ribbon::sized("sign-in")
                 .primary()
                 .small()
                 .label(sm_core::t!("folder.sign_in.button"))
@@ -151,7 +151,7 @@ impl MailWindow {
                     .border_color(theme.border)
                     .child(div().text_xs().text_color(theme.danger).child(reason.clone()))
                     .child(
-                        Button::new("retry")
+                        crate::ribbon::sized("retry")
                             .small()
                             .icon(IconName::RefreshCw)
                             .label(sm_core::t!("folder.retry"))
@@ -285,9 +285,9 @@ impl MailWindow {
                     .child(sm_core::t!("folder.heading"))
                     .when(mine, |heading| {
                         heading.child(
-                            Button::new("new-folder")
+                            crate::ribbon::sized("new-folder")
                                 .ghost()
-                                .xsmall()
+                                .small()
                                 .icon(IconName::Plus)
                                 .tooltip(sm_core::t!("folder.new.tip"))
                                 .on_click(cx.listener(|this, _, window, cx| this.new_top_folder(window, cx))),

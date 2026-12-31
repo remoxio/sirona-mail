@@ -2,7 +2,7 @@ use std::sync::Arc;
 
 use desktop_look::theme::{ControlStyle, control_style};
 use gpui_kit::assets::IconName;
-use gpui_kit::component::button::{Button, ButtonVariants};
+use gpui_kit::component::button::ButtonVariants;
 use gpui_kit::component::checkbox::Checkbox;
 use gpui_kit::component::group_box::{GroupBox, GroupBoxVariants};
 use gpui_kit::component::input::{Input, InputEvent, InputState, NumberInput};
@@ -181,7 +181,7 @@ fn forgettable(
             .text_xs()
             .child(div().flex_1().whitespace_normal().child(format!("{label}: {}", list.join(", "))))
             .child(
-                Button::new(SharedString::from(format!("forget-{id}")))
+                crate::ribbon::sized(SharedString::from(format!("forget-{id}")))
                     .outline()
                     .small()
                     .label(t!("settings.forget"))
@@ -608,7 +608,7 @@ impl SettingsDialog {
             (Some(false), _) if offered => t!("settings.spelling.missing", language = name),
             (Some(false), _) => t!("settings.spelling.unavailable", language = name),
         };
-        let download = Button::new("download-dictionary")
+        let download = crate::ribbon::sized("download-dictionary")
             .small()
             .label(t!("settings.spelling.download"))
             .disabled(self.downloading)
@@ -740,12 +740,14 @@ impl SettingsDialog {
         groups.push(group(t!("settings.directory"), directory));
         let templates = self.draft.templates.iter().enumerate().map(|(at, template)| {
             h_flex().gap_2().text_xs().child(div().flex_1().child(template.label())).child(
-                Button::new(("remove-template", at)).outline().small().label(t!("settings.templates.remove")).on_click(
-                    cx.listener(move |this, _, _, cx| {
+                crate::ribbon::sized(("remove-template", at))
+                    .outline()
+                    .small()
+                    .label(t!("settings.templates.remove"))
+                    .on_click(cx.listener(move |this, _, _, cx| {
                         this.draft.templates.remove(at);
                         cx.notify();
-                    }),
-                ),
+                    })),
             )
         });
         if !self.draft.templates.is_empty() {
@@ -850,7 +852,7 @@ impl SettingsDialog {
         let review = v_flex().gap_1().child(review).child(hint("settings.ai.never"));
         let count = self.sent.len();
         let log =
-            Button::new("ai-log")
+            crate::ribbon::sized("ai-log")
                 .outline()
                 .small()
                 .label(t!("settings.ai.sent_open", count = count))
@@ -869,7 +871,7 @@ impl SettingsDialog {
     fn profile_page(&self, cx: &Context<Self>) -> Vec<GroupBox> {
         let muted = cx.theme().muted_foreground;
         let (mail, owner) = (self.mail.clone(), self.owner);
-        let back_up = Button::new("back-up").outline().small().label(t!("settings.profile.back_up")).on_click(
+        let back_up = crate::ribbon::sized("back-up").outline().small().label(t!("settings.profile.back_up")).on_click(
             move |_, window, cx| {
                 let mail = mail.clone();
                 dialog_window::answer(owner, window, cx, move |window, cx| {
@@ -885,7 +887,7 @@ impl SettingsDialog {
         let this = cx.weak_entity();
         let ask = |id: &'static str, label: String, what: Ask| {
             let (this, vault) = (this.clone(), self.vault.clone());
-            Button::new(id).outline().small().label(label).on_click(move |_, window, cx| {
+            crate::ribbon::sized(id).outline().small().label(label).on_click(move |_, window, cx| {
                 let this = this.clone();
                 profile_view::ask(what, vault.clone(), window, cx, move |_, cx| {
                     let _ = this.update(cx, |_, cx| cx.notify());
@@ -898,13 +900,14 @@ impl SettingsDialog {
             }
             (true, false) => {
                 let vault = self.vault.clone();
-                let forget_here =
-                    Button::new("forget-here").outline().small().label(t!("settings.master.forget_here")).on_click(
-                        move |_, window, cx| {
-                            vault.forget_on_this_computer();
-                            window.push_notification(Notification::info(t!("settings.master.forgotten")), cx);
-                        },
-                    );
+                let forget_here = crate::ribbon::sized("forget-here")
+                    .outline()
+                    .small()
+                    .label(t!("settings.master.forget_here"))
+                    .on_click(move |_, window, cx| {
+                        vault.forget_on_this_computer();
+                        window.push_notification(Notification::info(t!("settings.master.forgotten")), cx);
+                    });
                 (
                     t!("settings.master.set"),
                     vec![
@@ -1033,7 +1036,7 @@ impl Render for SettingsDialog {
             if self.draft != self.saved {
                 cx.defer_in(window, |this, window, cx| this.apply(window, cx));
             }
-            let close = Button::new("settings-close")
+            let close = crate::ribbon::sized("settings-close")
                 .ghost()
                 .small()
                 .icon(IconName::Close)
@@ -1082,7 +1085,7 @@ fn buttons(view: &Entity<SettingsDialog>, changed: bool) -> impl IntoElement {
     h_flex().gap_2().justify_end().children(ordered([
         (
             Role::Main,
-            Button::new("settings-ok").primary().label(t!("settings.ok")).min_w(px(80.)).on_click(
+            crate::ribbon::sized("settings-ok").primary().label(t!("settings.ok")).min_w(px(80.)).on_click(
                 move |_, window, cx| {
                     ok.update(cx, |this, cx| this.apply(window, cx));
                     dialog_window::close(window, cx);
@@ -1091,7 +1094,7 @@ fn buttons(view: &Entity<SettingsDialog>, changed: bool) -> impl IntoElement {
         ),
         (
             Role::Dismiss,
-            Button::new("settings-cancel")
+            crate::ribbon::sized("settings-cancel")
                 .outline()
                 .label(t!("settings.cancel"))
                 .min_w(px(80.))
@@ -1099,7 +1102,7 @@ fn buttons(view: &Entity<SettingsDialog>, changed: bool) -> impl IntoElement {
         ),
         (
             Role::Apply,
-            Button::new("settings-apply")
+            crate::ribbon::sized("settings-apply")
                 .outline()
                 .label(t!("settings.apply"))
                 .min_w(px(80.))

@@ -2,7 +2,7 @@
 use std::collections::BTreeMap;
 
 use gpui_kit::assets::IconName;
-use gpui_kit::component::button::{Button, ButtonVariants};
+use gpui_kit::component::button::ButtonVariants;
 use gpui_kit::component::input::{Input, InputState};
 use gpui_kit::component::menu::{DropdownMenu, PopupMenuItem};
 use gpui_kit::component::{ActiveTheme, Disableable, StyledExt, h_flex, v_flex};
@@ -223,16 +223,17 @@ impl SignaturesPage {
         };
         let this = cx.weak_entity();
         let all = all.clone();
-        let button = Button::new(id).outline().label(shown).dropdown_caret(true).dropdown_menu(move |menu, _, _| {
-            choices(&all, server).into_iter().fold(menu, |menu, (label, choice)| {
-                let (this, all, on) = (this.clone(), all.clone(), choice == now);
-                menu.item(PopupMenuItem::new(label).checked(on).on_click(move |_, _, cx| {
-                    let mut all = all.clone();
-                    *(if answers { &mut all.reply } else { &mut all.new }) = choice.clone();
-                    let _ = this.update(cx, |this, cx| this.keep(all, cx));
-                }))
-            })
-        });
+        let button =
+            crate::ribbon::sized(id).outline().label(shown).dropdown_caret(true).dropdown_menu(move |menu, _, _| {
+                choices(&all, server).into_iter().fold(menu, |menu, (label, choice)| {
+                    let (this, all, on) = (this.clone(), all.clone(), choice == now);
+                    menu.item(PopupMenuItem::new(label).checked(on).on_click(move |_, _, cx| {
+                        let mut all = all.clone();
+                        *(if answers { &mut all.reply } else { &mut all.new }) = choice.clone();
+                        let _ = this.update(cx, |this, cx| this.keep(all, cx));
+                    }))
+                })
+            });
         h_flex().gap_3().child(div().w(px(180.)).flex_none().child(label)).child(button)
     }
 }
@@ -265,7 +266,7 @@ impl Render for SignaturesPage {
                 let on = self.editing.as_ref().is_some_and(|editing| editing.of == of);
                 let remove = matches!(of, Of::App(_)).then(|| {
                     let name = name.clone();
-                    Button::new(("signature-remove", at))
+                    crate::ribbon::sized(("signature-remove", at))
                         .ghost()
                         .icon(IconName::Trash)
                         .tooltip(t!("signatures.remove"))
@@ -280,7 +281,7 @@ impl Render for SignaturesPage {
                     .child(div().flex_1().min_w_0().truncate().child(name))
                     .child(div().text_xs().text_color(muted).child(place))
                     .child(
-                        Button::new(("signature-edit", at))
+                        crate::ribbon::sized(("signature-edit", at))
                             .ghost()
                             .icon(IconName::Pencil)
                             .tooltip(t!("signatures.edit"))
@@ -309,7 +310,7 @@ impl Render for SignaturesPage {
                     h_flex()
                         .gap_3()
                         .child(
-                            Button::new("signature-save")
+                            crate::ribbon::sized("signature-save")
                                 .primary()
                                 .label(t!("auto_reply.save"))
                                 .min_w(px(80.))
@@ -328,9 +329,13 @@ impl Render for SignaturesPage {
             })
             .child(
                 h_flex().child(
-                    Button::new("signature-add").outline().icon(IconName::Plus).label(t!("signatures.add")).on_click(
-                        cx.listener(|this, _, window, cx| this.edit(Of::App(None), String::new(), window, cx)),
-                    ),
+                    crate::ribbon::sized("signature-add")
+                        .outline()
+                        .icon(IconName::Plus)
+                        .label(t!("signatures.add"))
+                        .on_click(
+                            cx.listener(|this, _, window, cx| this.edit(Of::App(None), String::new(), window, cx)),
+                        ),
                 ),
             )
             .children(editor)

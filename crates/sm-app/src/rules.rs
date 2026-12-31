@@ -1,7 +1,7 @@
 use std::collections::HashSet;
 
 use gpui_kit::assets::IconName;
-use gpui_kit::component::button::{Button, ButtonVariants};
+use gpui_kit::component::button::ButtonVariants;
 use gpui_kit::component::checkbox::Checkbox;
 use gpui_kit::component::input::{Input, InputState};
 use gpui_kit::component::notification::Notification;
@@ -290,7 +290,7 @@ impl Render for RulesDialog {
                 )
                 .when(ordered && at > 0, |row| {
                     row.child(
-                        Button::new(("raise-rule", at))
+                        crate::ribbon::sized(("raise-rule", at))
                             .ghost()
                             .small()
                             .icon(IconName::ArrowUp)
@@ -302,7 +302,7 @@ impl Render for RulesDialog {
                     )
                 })
                 .child(
-                    Button::new(("edit-rule", at))
+                    crate::ribbon::sized(("edit-rule", at))
                         .ghost()
                         .small()
                         .icon(IconName::Pencil)
@@ -311,7 +311,7 @@ impl Render for RulesDialog {
                         .on_click(cx.listener(move |this, _, window, cx| this.edit(Some(edited.clone()), window, cx))),
                 )
                 .child(
-                    Button::new(("delete-rule", at))
+                    crate::ribbon::sized(("delete-rule", at))
                         .ghost()
                         .small()
                         .icon(IconName::Trash)
@@ -357,7 +357,7 @@ impl Render for RulesDialog {
                 h_flex()
                     .gap_2()
                     .child(
-                        Button::new("new-rule")
+                        crate::ribbon::sized("new-rule")
                             .outline()
                             .icon(IconName::Plus)
                             .label(t!("rules.new"))
@@ -365,8 +365,8 @@ impl Render for RulesDialog {
                             .on_click(cx.listener(|this, _, window, cx| this.edit(None, window, cx))),
                     )
                     .when(app_run, |row| {
-                        row.child(Button::new("run-rules").outline().label(t!("rules.run")).on_click(cx.listener(
-                            |this, _, _, cx| {
+                        row.child(crate::ribbon::sized("run-rules").outline().label(t!("rules.run")).on_click(
+                            cx.listener(|this, _, _, cx| {
                                 let account = this.account;
                                 let _ = this.mail.update(cx, |mail, _| {
                                     let inbox =
@@ -378,12 +378,12 @@ impl Render for RulesDialog {
                                         mail.run_rules(account, &inbox, &list, true);
                                     }
                                 });
-                            },
-                        )))
+                            }),
+                        ))
                     })
                     .child(div().flex_1())
                     .child(
-                        Button::new("rules-close")
+                        crate::ribbon::sized("rules-close")
                             .primary()
                             .label(t!("rules.close"))
                             .min_w(px(80.))
@@ -563,7 +563,7 @@ impl Render for RuleDialog {
                 [
                     (
                         Role::Main,
-                        Button::new("rule-save")
+                        crate::ribbon::sized("rule-save")
                             .primary()
                             .label(t!("rules.save"))
                             .min_w(px(80.))
@@ -571,7 +571,7 @@ impl Render for RuleDialog {
                     ),
                     (
                         Role::Dismiss,
-                        Button::new("rule-cancel")
+                        crate::ribbon::sized("rule-cancel")
                             .outline()
                             .label(t!("rules.cancel"))
                             .min_w(px(80.))

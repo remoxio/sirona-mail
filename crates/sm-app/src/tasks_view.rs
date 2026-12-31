@@ -1,7 +1,7 @@
 // The account's tasks, as a module and beside the calendar: CalDAV, Microsoft To Do or Exchange.
 
 use gpui_kit::assets::IconName;
-use gpui_kit::component::button::{Button, ButtonVariants};
+use gpui_kit::component::button::ButtonVariants;
 use gpui_kit::component::checkbox::Checkbox;
 use gpui_kit::component::input::Input;
 use gpui_kit::component::notification::Notification;
@@ -95,7 +95,7 @@ impl MailWindow {
             .px_3()
             .py_1()
             .gap_2()
-            .items_start()
+            .items_center()
             .hover(|row| row.bg(hover))
             .child(Checkbox::new(("task-done", at)).checked(task.done).on_click(cx.listener(
                 move |this, done: &bool, _, cx| {
@@ -123,17 +123,17 @@ impl MailWindow {
                     })),
             )
             .child(
-                Button::new(("edit-task", at))
+                crate::ribbon::sized(("edit-task", at))
                     .ghost()
-                    .xsmall()
+                    .small()
                     .icon(IconName::Pencil)
                     .tooltip(sm_core::t!("tasks.edit"))
                     .on_click(cx.listener(move |this, _, window, cx| this.edit_task(edited.clone(), window, cx))),
             )
             .child(
-                Button::new(("delete-task", at))
+                crate::ribbon::sized(("delete-task", at))
                     .ghost()
-                    .xsmall()
+                    .small()
                     .icon(IconName::Trash)
                     .tooltip(sm_core::t!("tasks.delete"))
                     .on_click(cx.listener(move |this, _, _, cx| this.change_task(deleted.clone(), None, cx))),
@@ -163,9 +163,9 @@ impl MailWindow {
         };
         let picker = h_flex().flex_wrap().gap_1().px_2().pt_2().children(lists.iter().map(|list| {
             let id = list.id.clone();
-            Button::new(SharedString::from(format!("task-list-{}", list.id)))
+            crate::ribbon::sized(SharedString::from(format!("task-list-{}", list.id)))
                 .ghost()
-                .xsmall()
+                .small()
                 .label(list.name.clone())
                 .selected(list.id == chosen)
                 .on_click(cx.listener(move |this, _, _, cx| this.pick_list(id.clone(), cx)))

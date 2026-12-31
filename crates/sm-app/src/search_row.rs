@@ -3,7 +3,7 @@ use crate::*;
 
 impl MailWindow {
     pub(crate) fn search_button(&self, look: Look, cx: &mut Context<Self>) -> Button {
-        look.button(Button::new("search"), IconName::Search, search_hint(self.view))
+        look.button(crate::ribbon::sized("search"), IconName::Search, search_hint(self.view))
             .tooltip_with_action(search_hint(self.view), &FocusSearch, None)
             .selected(self.search_open[self.view as usize])
             .on_click(cx.listener(|this, _, window, cx| match this.search_open[this.view as usize] {
@@ -57,7 +57,7 @@ impl MailWindow {
     // Where a mail search looks.
     fn scope_button(&self, cx: &mut Context<Self>) -> impl IntoElement {
         let (mail, scope) = (cx.weak_entity(), self.scope);
-        Button::new("scope").ghost().tool_button().small().label(scope_name(scope)).dropdown_caret(true).dropdown_menu(
+        crate::ribbon::sized("scope").ghost().small().label(scope_name(scope)).dropdown_caret(true).dropdown_menu(
             move |menu, _, _| {
                 wide_search::SCOPES.iter().fold(menu, |menu, &of| {
                     let mail = mail.clone();

@@ -1,5 +1,5 @@
 use gpui_kit::component::avatar::Avatar;
-use gpui_kit::component::button::{Button, ButtonVariants};
+use gpui_kit::component::button::ButtonVariants;
 use gpui_kit::component::input::{Input, InputState, Textarea, TextareaState};
 use gpui_kit::component::{ActiveTheme, Sizable, h_flex, v_flex};
 use gpui_kit::prelude::FluentBuilder;
@@ -293,7 +293,7 @@ impl Render for ContactDialog {
                             None => Avatar::new().name(self.name.read(cx).value().to_string()),
                         })
                         .child(
-                            Button::new("contact-photo")
+                            crate::ribbon::sized("contact-photo")
                                 .outline()
                                 .small()
                                 .label(sm_core::t!("contacts.photo.choose"))
@@ -301,7 +301,7 @@ impl Render for ContactDialog {
                         )
                         .when(!self.photo.is_empty(), |row| {
                             row.child(
-                                Button::new("contact-photo-remove")
+                                crate::ribbon::sized("contact-photo-remove")
                                     .ghost()
                                     .small()
                                     .label(sm_core::t!("contacts.photo.remove"))
@@ -349,7 +349,7 @@ impl Render for ContactDialog {
                 [
                     (
                         Role::Main,
-                        Button::new("contact-save")
+                        crate::ribbon::sized("contact-save")
                             .primary()
                             .label(sm_core::t!("contacts.save"))
                             .min_w(px(80.))
@@ -357,7 +357,7 @@ impl Render for ContactDialog {
                     ),
                     (
                         Role::Dismiss,
-                        Button::new("contact-cancel")
+                        crate::ribbon::sized("contact-cancel")
                             .outline()
                             .label(sm_core::t!("contacts.cancel"))
                             .min_w(px(80.))

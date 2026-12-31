@@ -1,7 +1,7 @@
 use std::rc::Rc;
 use std::sync::Arc;
 
-use gpui_kit::component::button::{Button, ButtonVariants};
+use gpui_kit::component::button::ButtonVariants;
 use gpui_kit::component::input::{Input, InputState};
 use gpui_kit::component::notification::Notification;
 use gpui_kit::component::{ActiveTheme, Disableable, WindowExt, h_flex, v_flex};
@@ -191,13 +191,13 @@ impl Render for MasterDialog {
                 .child(div().flex_1().child(Input::new(input)))
         };
         let label = if self.working { t!("profile.working") } else { self.what.button() };
-        let ok = Button::new("master-ok")
+        let ok = crate::ribbon::sized("master-ok")
             .primary()
             .label(label)
             .min_w(px(80.))
             .on_click(cx.listener(|this, _, window, cx| this.finish(window, cx)));
         let forget = (self.what == Ask::Unlock).then(|| {
-            let button = Button::new("master-forgot")
+            let button = crate::ribbon::sized("master-forgot")
                 .outline()
                 .label(t!("profile.forgot"))
                 .min_w(px(80.))
@@ -205,7 +205,7 @@ impl Render for MasterDialog {
                 .on_click(cx.listener(|this, _, window, cx| this.forget(window, cx)));
             (Role::Other, button)
         });
-        let cancel = Button::new("master-cancel")
+        let cancel = crate::ribbon::sized("master-cancel")
             .outline()
             .label(t!("profile.cancel"))
             .min_w(px(80.))

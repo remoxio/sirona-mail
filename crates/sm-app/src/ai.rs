@@ -1,6 +1,6 @@
 // The model server the user chose: a request reviewed, logged and sent; a summary or translation over the mail.
 use gpui_kit::assets::IconName;
-use gpui_kit::component::button::{Button, ButtonVariants};
+use gpui_kit::component::button::ButtonVariants;
 use gpui_kit::component::menu::{DropdownMenu, PopupMenuItem};
 use gpui_kit::component::notification::Notification;
 use gpui_kit::component::text::TextView;
@@ -248,7 +248,7 @@ impl MailWindow {
         // Kept to come back without asking again; the banner goes with it.
         let hide = |id: &'static str, key: &(usize, String, String)| {
             let key = key.clone();
-            Button::new(id).on_click(cx.listener(move |this, _, _, cx| {
+            crate::ribbon::sized(id).on_click(cx.listener(move |this, _, _, cx| {
                 if let Some(translation) = this.translations.get_mut(&key) {
                     translation.original = true;
                 }
@@ -351,22 +351,24 @@ impl MailWindow {
     pub(crate) fn ai_bar(&self, key: &(usize, String, String), cx: &mut Context<Self>) -> Option<Div> {
         let note = self.ai_note.as_ref().filter(|note| note.key == *key && !note.hidden)?;
         let copy = note.answer.clone().and_then(Result::ok).map(|text| {
-            Button::new("ai-copy")
+            crate::ribbon::sized("ai-copy")
                 .ghost()
-                .xsmall()
+                .small()
                 .icon(IconName::Copy)
                 .tooltip(t!("ai.copy"))
                 .on_click(move |_, _, cx| cx.write_to_clipboard(ClipboardItem::new_string(text.clone())))
         });
-        let close =
-            Button::new("ai-close").ghost().xsmall().icon(IconName::Close).tooltip(t!("common.close")).on_click(
-                cx.listener(|this, _, _, cx| {
-                    if let Some(note) = this.ai_note.as_mut() {
-                        note.hidden = true;
-                    }
-                    cx.notify();
-                }),
-            );
+        let close = crate::ribbon::sized("ai-close")
+            .ghost()
+            .small()
+            .icon(IconName::Close)
+            .tooltip(t!("common.close"))
+            .on_click(cx.listener(|this, _, _, cx| {
+                if let Some(note) = this.ai_note.as_mut() {
+                    note.hidden = true;
+                }
+                cx.notify();
+            }));
         let languages = language_button("summary-in", &note.language, cx, |this, language, window, cx| {
             this.change_settings(window, cx, |settings| settings.ai.summary_in = language.clone());
             this.summarize(Some(language), window, cx);
@@ -412,7 +414,7 @@ fn language_button(
 ) -> impl IntoElement + use<> {
     let mail = cx.weak_entity();
     let chosen = chosen.to_string();
-    Button::new(id).outline().small().label(own_name(&chosen)).icon(IconName::ChevronDown).dropdown_menu(
+    crate::ribbon::sized(id).outline().small().label(own_name(&chosen)).icon(IconName::ChevronDown).dropdown_menu(
         move |menu, _, _| {
             LANGUAGES.iter().fold(menu, |menu, (english, own)| {
                 let mail = mail.clone();

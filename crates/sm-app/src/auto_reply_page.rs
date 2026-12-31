@@ -1,6 +1,6 @@
 // Automatic replies as the account's server has them, a page of the settings.
 use chrono::{DateTime, Local, NaiveTime, TimeZone};
-use gpui_kit::component::button::{Button, ButtonVariants};
+use gpui_kit::component::button::ButtonVariants;
 use gpui_kit::component::calendar::Date;
 use gpui_kit::component::checkbox::Checkbox;
 use gpui_kit::component::date_picker::{DatePicker, DatePickerState};
@@ -282,7 +282,7 @@ impl Render for AutoReplyPage {
                 h_flex()
                     .gap_3()
                     .child(
-                        Button::new("auto-reply-save")
+                        crate::ribbon::sized("auto-reply-save")
                             .primary()
                             .label(t!("auto_reply.save"))
                             .min_w(px(80.))

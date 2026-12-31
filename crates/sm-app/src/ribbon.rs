@@ -5,6 +5,12 @@ use sm_engine::{CommandBar, Density, ReadingPane};
 
 use crate::*;
 
+// Every button of the app starts here: as tall as the main toolbar's. clippy.toml refuses `Button::new` elsewhere.
+#[allow(clippy::disallowed_methods)]
+pub fn sized(id: impl Into<ElementId>) -> Button {
+    Button::new(id).tool_button()
+}
+
 // How a command bar's button is drawn.
 #[derive(Clone, Copy, PartialEq)]
 pub enum Look {
@@ -21,22 +27,20 @@ impl Look {
     pub fn button(self, button: Button, icon: impl Into<Icon>, label: String) -> Button {
         let button = button.ghost().tooltip(label.clone());
         match self {
-            Look::Bar { icons, labels } => button
-                .tool_button()
-                .small()
-                .when(icons, |button| button.icon(icon.into()))
-                .when(labels, |button| button.label(label)),
+            Look::Bar { icons, labels } => {
+                button.small().when(icons, |button| button.icon(icon.into())).when(labels, |button| button.label(label))
+            }
             Look::Large => {
                 button.stacked(px(20.)).xsmall().icon(icon.into()).label(label).h(px(58.)).min_w(px(44.)).px_1p5()
             }
-            Look::Simple => button.tool_button().small().icon(icon.into()).label(label),
+            Look::Simple => button.small().icon(icon.into()).label(label),
         }
     }
 
     // A module's New button: the toolbar's stands out.
     pub fn main(self, button: Button, icon: impl Into<Icon>, label: String) -> Button {
         match self {
-            Look::Bar { .. } => button.primary().tool_button().small().icon(icon.into()).label(label),
+            Look::Bar { .. } => button.primary().small().icon(icon.into()).label(label),
             _ => self.button(button, icon, label),
         }
     }
@@ -127,7 +131,7 @@ pub fn dropdown(
     fill: Fill,
 ) -> Tool {
     let menu = fill.clone();
-    let button = look.button(Button::new(id), icon.clone(), label.clone()).disabled(!enabled);
+    let button = look.button(sized(id), icon.clone(), label.clone()).disabled(!enabled);
     let spill = Spill { label, icon: icon.into(), enabled, checked: false, does: Does::Menu(fill) };
     (button.dropdown_menu(move |m, window, cx| menu(m, window, cx)).into_any_element(), Some(spill))
 }
@@ -202,9 +206,8 @@ impl MailWindow {
         let panel = hsla_of(Surfaces::get(cx).panel);
         let bar = h_flex().px_2().gap_1().bg(panel).border_b_1().border_color(border);
         // The side pane's button, first in every command bar.
-        let pane = Button::new("folder-pane")
+        let pane = sized("folder-pane")
             .ghost()
-            .tool_button()
             .small()
             .icon(IconName::Menu)
             .tooltip(sm_core::t!("toolbar.side_pane"))
@@ -345,7 +348,7 @@ impl MailWindow {
     }
 
     fn command_button(&self, command: Command, look: Look, cx: &mut Context<Self>) -> AnyElement {
-        let button = Button::new(("command", command as usize));
+        let button = sized(("command", command as usize));
         // Menus mark a dialog with "…", buttons don't.
         let label = commands::label(command).trim_end_matches('…').to_string();
         look.button(button, menus::icon(command), label)
@@ -362,7 +365,7 @@ impl MailWindow {
             View::Notes => vec![group(
                 t("ribbon.new"),
                 [look
-                    .main(Button::new("new-note"), IconName::Plus, t("toolbar.new_note"))
+                    .main(sized("new-note"), IconName::Plus, t("toolbar.new_note"))
                     .on_click(cx.listener(|this, _, window, cx| this.new_note(window, cx)))
                     .into_any_element()],
             )],
@@ -371,7 +374,7 @@ impl MailWindow {
                 vec![group(
                     t("ribbon.new"),
                     [look
-                        .main(Button::new("new-task"), IconName::Plus, t("toolbar.new_task"))
+                        .main(sized("new-task"), IconName::Plus, t("toolbar.new_task"))
                         .on_click(move |_, window, cx| input.update(cx, |input, cx| input.focus(window, cx)))
                         .into_any_element()],
                 )]
@@ -379,7 +382,7 @@ impl MailWindow {
             View::Calendar => {
                 let week = self.week;
                 let step = |id: &'static str, icon: IconName, tip: String, target: NaiveDate| {
-                    look.button(Button::new(id), icon, tip)
+                    look.button(sized(id), icon, tip)
                         .on_click(cx.listener(move |this, _, _, cx| this.move_week(target, cx)))
                         .into_any_element()
                 };
@@ -392,12 +395,12 @@ impl MailWindow {
                 ];
                 let spans = self.span_buttons(look, cx);
                 let tasks = look
-                    .button(Button::new("tasks"), IconName::ListTodo, t("toolbar.tasks"))
+                    .button(sized("tasks"), IconName::ListTodo, t("toolbar.tasks"))
                     .selected(self.tasks_shown)
                     .on_click(cx.listener(|this, _, _, cx| this.toggle_tasks(cx)))
                     .into_any_element();
                 let new = look
-                    .main(Button::new("new-event"), IconName::CalendarPlus, t("toolbar.new_event"))
+                    .main(sized("new-event"), IconName::CalendarPlus, t("toolbar.new_event"))
                     .on_click(cx.listener(|this, _, window, cx| this.new_event(window, cx)));
                 vec![
                     group(t("ribbon.new"), [new.into_any_element()]),
@@ -408,14 +411,14 @@ impl MailWindow {
             }
             View::People => {
                 let account = self.selected.0;
-                let new = look.main(Button::new("new-contact"), IconName::UserPlus, t("toolbar.new_contact")).on_click(
+                let new = look.main(sized("new-contact"), IconName::UserPlus, t("toolbar.new_contact")).on_click(
                     cx.listener(move |this, _, window, cx| {
                         let book = this.book.clone().unwrap_or_default();
                         this.edit_contact(account, None, Contact { book, ..Contact::default() }, window, cx)
                     }),
                 );
                 let group_button = self.writes_groups(account).then(|| {
-                    look.button(Button::new("new-group"), IconName::Users, t("toolbar.new_group"))
+                    look.button(sized("new-group"), IconName::Users, t("toolbar.new_group"))
                         .on_click(cx.listener(move |this, _, window, cx| {
                             let book = this.book.clone().unwrap_or_default();
                             this.new_group(account, book, window, cx)
@@ -423,11 +426,11 @@ impl MailWindow {
                         .into_any_element()
                 });
                 let import = look
-                    .button(Button::new("import-contacts"), IconName::FolderOpen, t("toolbar.import_contacts"))
+                    .button(sized("import-contacts"), IconName::FolderOpen, t("toolbar.import_contacts"))
                     .tooltip(t("toolbar.import_contacts.tip"))
                     .on_click(cx.listener(|this, _, window, cx| this.contacts_file(false, window, cx)));
                 let export = look
-                    .button(Button::new("export-contacts"), IconName::Download, t("toolbar.export_contacts"))
+                    .button(sized("export-contacts"), IconName::Download, t("toolbar.export_contacts"))
                     .tooltip(t("toolbar.export_contacts.tip"))
                     .on_click(cx.listener(|this, _, window, cx| this.contacts_file(true, window, cx)));
                 vec![
@@ -447,11 +450,11 @@ impl MailWindow {
         let junk = self.targets().and_then(|(folder, _)| self.role_of(&folder)) == Some(FolderRole::Junk);
         let (shown, body, picked) = (self.shown().is_some(), self.shown_body(), self.targets().is_some());
         let new = look
-            .main(Button::new("new-mail"), IconName::SquarePen, t("toolbar.new_mail"))
+            .main(sized("new-mail"), IconName::SquarePen, t("toolbar.new_mail"))
             .tooltip_with_action(t("toolbar.new_mail"), &NewMail, None)
             .on_click(cx.listener(|this, _, window, cx| this.compose(None, window, cx)));
         let mut act = |id: &'static str, icon: Icon, label: String, act: Act| -> Tool {
-            let button = self.act_button(look.button(Button::new(id), icon.clone(), label.clone()), act.clone(), cx);
+            let button = self.act_button(look.button(sized(id), icon.clone(), label.clone()), act.clone(), cx);
             (
                 button.into_any_element(),
                 Some(Spill::run(label, icon, picked, move |this, window, cx| this.act(act.clone(), window, cx))),
@@ -473,7 +476,7 @@ impl MailWindow {
                     run: fn(&mut MailWindow, &mut Window, &mut Context<MailWindow>)|
          -> Tool {
             let button = look
-                .button(Button::new(id), icon, label.clone())
+                .button(sized(id), icon, label.clone())
                 .disabled(!enabled)
                 .on_click(cx.listener(move |this, _, window, cx| run(this, window, cx)));
             (button.into_any_element(), Some(Spill::run(label, icon, enabled, run)))
@@ -496,7 +499,7 @@ impl MailWindow {
         read.1 = read.1.map(|spill| spill.checked(false));
         let flagged = self.all_flagged();
         let flag = look
-            .button(Button::new("flag"), IconName::Flag, t("toolbar.flag"))
+            .button(sized("flag"), IconName::Flag, t("toolbar.flag"))
             .selected(flagged)
             .disabled(!picked)
             .on_click(cx.listener(|this, _, _, cx| this.flag(cx)));
@@ -527,7 +530,7 @@ impl MailWindow {
                 ("forward", IconName::Forward, "toolbar.forward_mail", Respond::Forward),
             ]
             .map(|(id, icon, key, respond)| {
-                let button = self.respond_button(look.button(Button::new(id), icon, t(key)), respond, cx);
+                let button = self.respond_button(look.button(sized(id), icon, t(key)), respond, cx);
                 let spill = Spill::run(t(key), icon, body, move |this, window, cx| this.respond(respond, window, cx));
                 (button.into_any_element(), Some(spill))
             });
@@ -543,7 +546,7 @@ impl MailWindow {
             let light = self.settings.light_mail;
             let tip = if light { t("toolbar.light_mail.off") } else { t("toolbar.light_mail.on") };
             let button = look
-                .button(Button::new("light-mail"), IconName::Sun, t("toolbar.light_mail"))
+                .button(sized("light-mail"), IconName::Sun, t("toolbar.light_mail"))
                 .selected(light)
                 .tooltip(tip)
                 .on_click(cx.listener(move |this, _, window, cx| {
@@ -672,7 +675,7 @@ impl MailWindow {
         cx: &mut Context<Self>,
     ) -> impl IntoElement + use<> {
         let mail = cx.weak_entity();
-        look.button(Button::new("more"), IconName::Ellipsis, sm_core::t!("common.more")).dropdown_menu(
+        look.button(sized("more"), IconName::Ellipsis, sm_core::t!("common.more")).dropdown_menu(
             move |mut menu, window, cx| {
                 let mut last = None;
                 for (index, caption, spill) in &spilled {
@@ -733,7 +736,9 @@ impl MailWindow {
         let step = room.unwrap_or(px(400.)) * 0.6;
         let panel = hsla_of(Surfaces::get(cx).panel);
         let end = |id: &'static str, icon: IconName| {
-            Button::new(id).ghost().xsmall().icon(icon).h_full().bg(panel).absolute().top_0().bottom_0()
+            #[allow(clippy::disallowed_methods)] // As tall as the ribbon.
+            let end = Button::new(id);
+            end.ghost().xsmall().icon(icon).h_full().bg(panel).absolute().top_0().bottom_0()
         };
         let area = div()
             .relative()
@@ -780,7 +785,7 @@ impl MailWindow {
                 Span::Day => {
                     let label = if matches!(current, Span::Days(_)) { current.title() } else { span.title() };
                     let mail = cx.weak_entity();
-                    look.button(Button::new(span.name()), IconName::Calendar, label)
+                    look.button(sized(span.name()), IconName::Calendar, label)
                         .selected(matches!(current, Span::Day | Span::Days(_)))
                         .dropdown_caret(true)
                         .dropdown_menu(move |menu, _, _| {
@@ -798,7 +803,7 @@ impl MailWindow {
                         .into_any_element()
                 }
                 span => look
-                    .button(Button::new(span.name()), IconName::Calendar, span.title())
+                    .button(sized(span.name()), IconName::Calendar, span.title())
                     .selected(current == span)
                     .on_click(cx.listener(move |this, _, _, cx| this.set_span(span, cx)))
                     .into_any_element(),
@@ -812,7 +817,7 @@ impl MailWindow {
         let scale = self.time_scale();
         let mail = cx.weak_entity();
         let scales = look
-            .button(Button::new("time-scale"), IconName::Clock, t("ribbon.time_scale"))
+            .button(sized("time-scale"), IconName::Clock, t("ribbon.time_scale"))
             .dropdown_caret(true)
             .dropdown_menu(move |menu, _, _| {
                 calendar_view::TIME_SCALES.iter().fold(menu, |menu, &minutes| {
@@ -827,17 +832,13 @@ impl MailWindow {
             });
         let numbers = self.settings.week_numbers;
         let numbers = look
-            .button(
-                Button::new("week-numbers"),
-                Icon::default().path("icons/list-ordered.svg"),
-                t("settings.week_numbers"),
-            )
+            .button(sized("week-numbers"), Icon::default().path("icons/list-ordered.svg"), t("settings.week_numbers"))
             .selected(numbers)
             .on_click(cx.listener(move |this, _, window, cx| {
                 this.change_settings(window, cx, |settings| settings.week_numbers = !numbers)
             }));
         let settings = look
-            .button(Button::new("calendar-settings"), IconName::Settings, t("ribbon.calendar_settings"))
+            .button(sized("calendar-settings"), IconName::Settings, t("ribbon.calendar_settings"))
             .on_click(cx.listener(|this, _, window, cx| {
                 this.settings_page = 2;
                 this.run(Command::Settings, window, cx)
@@ -866,21 +867,21 @@ impl MailWindow {
             })
         };
         vec![
-            look.button(Button::new("contact-edit"), IconName::Pencil, t("contacts.edit"))
+            look.button(sized("contact-edit"), IconName::Pencil, t("contacts.edit"))
                 .disabled(none || (group && !self.writes_groups(account)))
                 .on_click(with(|this, contact, window, cx| {
                     let account = this.selected.0;
                     this.edit_contact(account, Some(contact.clone()), contact, window, cx)
                 }))
                 .into_any_element(),
-            look.button(Button::new("contact-delete"), IconName::Trash, t("contacts.delete"))
+            look.button(sized("contact-delete"), IconName::Trash, t("contacts.delete"))
                 .disabled(none)
                 .on_click(with(|this, contact, window, cx| {
                     let account = this.selected.0;
                     this.ask_delete_contact(account, contact, window, cx)
                 }))
                 .into_any_element(),
-            look.button(Button::new("contact-email"), IconName::Mail, t("toolbar.email_contact"))
+            look.button(sized("contact-email"), IconName::Mail, t("toolbar.email_contact"))
                 .disabled(contact.as_ref().is_none_or(|c| c.emails.is_empty() && c.members.is_empty()))
                 .on_click(with(|this, contact, window, cx| {
                     let to = match contact.members.is_empty() {
@@ -895,11 +896,11 @@ impl MailWindow {
                     this.compose(Some(sm_core::respond::Draft { to, ..Default::default() }), window, cx)
                 }))
                 .into_any_element(),
-            look.button(Button::new("contact-share"), IconName::Send, t("toolbar.share_vcard"))
+            look.button(sized("contact-share"), IconName::Send, t("toolbar.share_vcard"))
                 .disabled(none)
                 .on_click(with(|this, contact, window, cx| this.share_contact(&contact, window, cx)))
                 .into_any_element(),
-            look.button(Button::new("contact-favourite"), IconName::Star, t("toolbar.favourite"))
+            look.button(sized("contact-favourite"), IconName::Star, t("toolbar.favourite"))
                 .selected(favourite)
                 .disabled(none)
                 .on_click(with(|this, contact, window, cx| this.toggle_favourite(contact.id, window, cx)))
@@ -913,7 +914,7 @@ impl MailWindow {
         let last = self.settings.last_name_first;
         let mail = cx.weak_entity();
         let names = look
-            .button(Button::new("name-order"), IconName::User, t("ribbon.name_order"))
+            .button(sized("name-order"), IconName::User, t("ribbon.name_order"))
             .dropdown_caret(true)
             .dropdown_menu({
                 let mail = mail.clone();
@@ -942,7 +943,7 @@ impl MailWindow {
     fn density_button(&self, look: Look, cx: &mut Context<Self>) -> AnyElement {
         let t = |key: &str| sm_core::l10n::tr(key);
         let (density, mail) = (self.settings.density, cx.weak_entity());
-        look.button(Button::new("view-density"), Icon::default().path("icons/rows-3.svg"), t("ribbon.density"))
+        look.button(sized("view-density"), Icon::default().path("icons/rows-3.svg"), t("ribbon.density"))
             .dropdown_caret(true)
             .dropdown_menu(move |menu, _, _| {
                 DENSITIES.iter().fold(menu, |menu, &(chosen, label)| {
@@ -990,21 +991,21 @@ impl MailWindow {
     fn mail_view_tab(&self, look: Look, cx: &mut Context<Self>) -> Vec<Group> {
         let t = |key: &str| sm_core::l10n::tr(key);
         let svg = |path: &'static str| Icon::default().path(path);
-        let settings = look
-            .button(Button::new("view-settings"), IconName::Settings, t("ribbon.view_settings"))
-            .on_click(cx.listener(|this, _, window, cx| {
+        let settings = look.button(sized("view-settings"), IconName::Settings, t("ribbon.view_settings")).on_click(
+            cx.listener(|this, _, window, cx| {
                 this.settings_page = 1;
                 this.run(Command::Settings, window, cx)
-            }));
+            }),
+        );
         let (threads, preview) = (self.settings.conversations, self.settings.preview);
         let conversations = look
-            .button(Button::new("view-conversations"), svg("icons/messages-square.svg"), t("ribbon.conversations"))
+            .button(sized("view-conversations"), svg("icons/messages-square.svg"), t("ribbon.conversations"))
             .selected(threads)
             .on_click(cx.listener(move |this, _, window, cx| {
                 this.change_settings(window, cx, |settings| settings.conversations = !threads)
             }));
         let preview = look
-            .button(Button::new("view-preview"), svg("icons/text-quote.svg"), t("ribbon.message_preview"))
+            .button(sized("view-preview"), svg("icons/text-quote.svg"), t("ribbon.message_preview"))
             .selected(preview)
             .on_click(cx.listener(move |this, _, window, cx| {
                 this.change_settings(window, cx, |settings| settings.preview = !preview)
@@ -1012,14 +1013,14 @@ impl MailWindow {
         let zoom = [Command::ZoomIn, Command::ZoomOut, Command::ZoomReset].map(|c| self.command_button(c, look, cx));
         let mail = cx.weak_entity();
         let ribbon = look
-            .button(Button::new("view-ribbon"), svg("icons/panel-top.svg"), t("ribbon.ribbon"))
+            .button(sized("view-ribbon"), svg("icons/panel-top.svg"), t("ribbon.ribbon"))
             .dropdown_caret(true)
             .dropdown_menu({
                 let mail = mail.clone();
                 move |menu, window, cx| Self::layout_menu(menu, mail.clone(), window, cx)
             });
         let folders = look
-            .button(Button::new("view-folders"), IconName::PanelLeft, t("ribbon.folder_pane"))
+            .button(sized("view-folders"), IconName::PanelLeft, t("ribbon.folder_pane"))
             .selected(self.folder_pane)
             .on_click(cx.listener(|this, _, _, cx| {
                 this.folder_pane = !this.folder_pane;
@@ -1028,7 +1029,7 @@ impl MailWindow {
         let current = self.settings.reading_pane;
         let pane_icon = PANES.iter().find(|(pane, ..)| *pane == current).map_or(PANES[0].2, |(.., icon)| *icon);
         let reading = look
-            .button(Button::new("view-reading"), svg(pane_icon), t("ribbon.reading_pane"))
+            .button(sized("view-reading"), svg(pane_icon), t("ribbon.reading_pane"))
             .dropdown_caret(true)
             .dropdown_menu({
                 let mail = mail.clone();

@@ -326,6 +326,7 @@ impl MailWindow {
                     .on_click(clicked)
                     .into_any_element(),
                 None => {
+                    #[allow(clippy::disallowed_methods)] // A tab's own cross.
                     let button = Button::new(("reading-tab-close", at)).ghost().xsmall();
                     let button = match () {
                         _ if mac => button.icon(IconName::Close).rounded(px(8.)),

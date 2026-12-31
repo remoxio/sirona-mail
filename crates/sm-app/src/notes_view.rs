@@ -1,7 +1,7 @@
 // Outlook's sticky notes (Exchange, grommunio): the list at the side, the open one in an editor.
 
 use gpui_kit::assets::IconName;
-use gpui_kit::component::button::{Button, ButtonVariants};
+use gpui_kit::component::button::ButtonVariants;
 use gpui_kit::component::input::Textarea;
 use gpui_kit::component::notification::Notification;
 use gpui_kit::component::{ActiveTheme, Sizable, StyledExt, WindowExt, h_flex, v_flex};
@@ -172,9 +172,9 @@ impl MailWindow {
                         .child(div().text_xs().text_color(muted).truncate().child(rest.to_string())),
                 )
                 .child(
-                    Button::new(("delete-note", at))
+                    crate::ribbon::sized(("delete-note", at))
                         .ghost()
-                        .xsmall()
+                        .small()
                         .icon(IconName::Trash)
                         .tooltip(sm_core::t!("notes.delete"))
                         .on_click(cx.listener(move |this, _, _, cx| {

@@ -1,6 +1,6 @@
 // The settings of the account in use, as its server has them.
 use gpui_kit::assets::IconName;
-use gpui_kit::component::button::{Button, ButtonVariants};
+use gpui_kit::component::button::ButtonVariants;
 use gpui_kit::component::{ActiveTheme, Disableable, Icon, StyledExt, h_flex, v_flex};
 use gpui_kit::prelude::FluentBuilder;
 use gpui_kit::*;
@@ -141,19 +141,21 @@ impl AccountPages {
                             })),
                     )
                     .child(
-                        Button::new("account-rules")
+                        crate::ribbon::sized("account-rules")
                             .outline()
                             .label(t!("account.manager.rules"))
                             .on_click(cx.listener(|this, _, window, cx| this.over(window, cx, MailWindow::edit_rules))),
                     )
                     .when(config.is_some(), |row| {
-                        row.child(Button::new("account-edit").outline().label(t!("account.manager.edit")).on_click(
-                            cx.listener(|this, _, window, cx| {
-                                this.over(window, cx, |mail, account, window, cx| {
-                                    mail.edit_account(Some(account), window, cx)
-                                })
-                            }),
-                        ))
+                        row.child(
+                            crate::ribbon::sized("account-edit").outline().label(t!("account.manager.edit")).on_click(
+                                cx.listener(|this, _, window, cx| {
+                                    this.over(window, cx, |mail, account, window, cx| {
+                                        mail.edit_account(Some(account), window, cx)
+                                    })
+                                }),
+                            ),
+                        )
                     }),
             )
             .when(!addresses.is_empty(), |page| {
@@ -179,7 +181,7 @@ impl AccountPages {
             .enumerate()
             .map(|(at, config)| {
                 let address = config.address.clone();
-                let remove = Button::new(("shared-remove", at)).ghost().icon(IconName::Trash);
+                let remove = crate::ribbon::sized(("shared-remove", at)).ghost().icon(IconName::Trash);
                 line(border)
                     .when(at == 0, |row| row.border_t_0())
                     .child(Icon::new(IconName::Users).size_4().text_color(muted))
@@ -206,7 +208,7 @@ impl AccountPages {
             .gap_3()
             .child(
                 h_flex().justify_end().child(
-                    Button::new("shared-add")
+                    crate::ribbon::sized("shared-add")
                         .primary()
                         .icon(IconName::Plus)
                         .label(t!("account.manager.add_shared"))
@@ -297,7 +299,7 @@ impl AccountPages {
             .child(div().w(px(SIZE)).text_right().child(row.total.to_string()))
             .child(
                 h_flex().w(px(EMPTY)).justify_end().child(
-                    Button::new(("storage-empty", at))
+                    crate::ribbon::sized(("storage-empty", at))
                         .ghost()
                         .label(t!("folder.empty.button"))
                         .disabled(row.total == 0)

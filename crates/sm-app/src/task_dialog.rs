@@ -1,7 +1,7 @@
 // A task's title, due day and notes.
 
 use chrono::NaiveDate;
-use gpui_kit::component::button::{Button, ButtonVariants};
+use gpui_kit::component::button::ButtonVariants;
 use gpui_kit::component::calendar::Date;
 use gpui_kit::component::date_picker::{DatePicker, DatePickerState};
 use gpui_kit::component::input::{Input, InputState, Textarea, TextareaState};
@@ -87,7 +87,7 @@ impl Render for TaskDialog {
                 [
                     (
                         Role::Main,
-                        Button::new("task-save")
+                        crate::ribbon::sized("task-save")
                             .primary()
                             .label(sm_core::t!("tasks.save"))
                             .min_w(px(80.))
@@ -95,7 +95,7 @@ impl Render for TaskDialog {
                     ),
                     (
                         Role::Dismiss,
-                        Button::new("task-cancel")
+                        crate::ribbon::sized("task-cancel")
                             .outline()
                             .label(sm_core::t!("tasks.cancel"))
                             .min_w(px(80.))

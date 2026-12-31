@@ -24,7 +24,7 @@ struct About;
 
 impl Render for About {
     fn render(&mut self, _: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
-        let close = Button::new("about-close")
+        let close = crate::ribbon::sized("about-close")
             .primary()
             .label(t!("about.close"))
             .min_w(px(80.))
@@ -46,7 +46,7 @@ fn icon() -> Option<Arc<RenderImage>> {
 }
 
 fn link(id: impl Into<ElementId>, label: impl Into<SharedString>, url: &'static str) -> Button {
-    Button::new(id).link().label(label).on_click(move |_, _, cx| cx.open_url(url))
+    crate::ribbon::sized(id).link().label(label).on_click(move |_, _, cx| cx.open_url(url))
 }
 
 fn content(cx: &App) -> impl IntoElement + use<> {
