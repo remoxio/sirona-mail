@@ -483,6 +483,12 @@ impl MailBackend for SampleBackend {
         let address = sender_address(message.from);
         let headers = Headers {
             from: vec![Mailbox { name: message.from.into(), address }],
+            to: vec![Mailbox { name: "Me".into(), address: "me@example.com".into() }],
+            cc: if northwind {
+                vec![Mailbox { name: "Ada Weber".into(), address: "ada@example.com".into() }]
+            } else {
+                Vec::new()
+            },
             message_id: format!("sample-{id}@example.com"),
             receipt_to: if message.from == "Fabrikam Billing" { "billing@example.com".into() } else { String::new() },
             unsubscribe: if northwind {

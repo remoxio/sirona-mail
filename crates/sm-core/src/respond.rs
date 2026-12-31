@@ -10,6 +10,22 @@ pub fn shown(mailbox: &Mailbox) -> String {
     }
 }
 
+impl crate::Headers {
+    // The To and Cc lines to read; none for a mail that names nobody.
+    pub fn recipients(&self) -> Vec<String> {
+        let people = |list: &[Mailbox]| {
+            let one = |person: &Mailbox| match person.name.eq_ignore_ascii_case(&person.address) {
+                true => person.address.clone(),
+                false => shown(person),
+            };
+            list.iter().map(one).collect::<Vec<_>>().join(", ")
+        };
+        let to = (!self.to.is_empty()).then(|| crate::t!("reading.to", address = people(&self.to)));
+        let cc = (!self.cc.is_empty()).then(|| format!("{}: {}", crate::t!("print.cc"), people(&self.cc)));
+        to.into_iter().chain(cc).collect()
+    }
+}
+
 #[derive(Clone, Debug, Default, PartialEq, serde::Serialize, serde::Deserialize)]
 #[serde(default)]
 pub struct Draft {
@@ -234,6 +250,17 @@ mod tests {
 
     fn at(name: &str, address: &str) -> Mailbox {
         Mailbox { name: name.into(), address: address.into() }
+    }
+
+    #[test]
+    fn names_the_recipients_of_the_mail() {
+        let headers = Headers {
+            to: vec![at("Me", "me@example.com"), at("bob@example.com", "Bob@example.com")],
+            cc: vec![at("", "cy@example.com")],
+            ..Headers::default()
+        };
+        assert_eq!(headers.recipients(), ["To: Me <me@example.com>, Bob@example.com", "Cc: cy@example.com"]);
+        assert!(Headers::default().recipients().is_empty());
     }
 
     fn sample(from: Mailbox) -> (MessageSummary, MessageBody) {

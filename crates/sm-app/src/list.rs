@@ -200,15 +200,17 @@ impl MailWindow {
                 .child(div().flex_1().child(t("mail.column.subject")))
                 .child(div().child(t("mail.column.received")))
         });
+        // The search box stays outside the list, whose one-letter keys archive and delete.
+        let outer = v_flex().size_full().child(header).children(self.search_row(cx));
         let pane = v_flex()
-            .size_full()
+            .w_full()
+            .flex_1()
+            .min_h_0()
             .track_focus(&self.list_focus)
             .key_context("MessageList")
-            .child(header)
-            .children(self.search_row(cx))
             .children(columns);
         if self.wide() {
-            return pane.child(self.wide_results(cx));
+            return outer.child(pane.child(self.wide_results(cx)));
         }
         let Some(messages) = messages else {
             let text = match (folder, query.is_empty()) {
@@ -216,7 +218,7 @@ impl MailWindow {
                 (_, true) => sm_core::t!("mail.list.loading"),
                 (_, false) => sm_core::t!("mail.list.searching"),
             };
-            return pane.child(loading("list-loading", IconName::Inbox, text, muted));
+            return outer.child(pane.child(loading("list-loading", IconName::Inbox, text, muted)));
         };
         if messages.is_empty() {
             let text = match (query.is_empty(), self.filter) {
@@ -227,7 +229,7 @@ impl MailWindow {
                 (true, list_filter::Filter::ToMe) => sm_core::t!("mail.list.empty.to_me", folder = name),
                 (false, _) => sm_core::t!("mail.list.no_results_in", folder = name),
             };
-            return pane.child(placeholder(IconName::Inbox, text, muted));
+            return outer.child(pane.child(placeholder(IconName::Inbox, text, muted)));
         }
         let now = chrono::Local::now();
         let moving = self
@@ -371,7 +373,9 @@ impl MailWindow {
             .size_full()
             .overflow_y_scroll()
             .track_scroll(&self.list_scroll);
-        pane.child(div().relative().flex_1().min_h_0().child(scrolled).vertical_scrollbar(&self.list_scroll))
+        outer.child(
+            pane.child(div().relative().flex_1().min_h_0().child(scrolled).vertical_scrollbar(&self.list_scroll)),
+        )
     }
 
     // Every folder's results, newest first, each opening in a tab.
@@ -677,38 +681,10 @@ impl MailWindow {
                         let _ = mail.update(cx, |this, cx| this.open_tab(menu.folder.clone(), &menu.message, true, cx));
                     }
                 });
-            let open_window =
-                PopupMenuItem::new(sm_core::t!("mail.menu.open_window")).icon(IconName::AppWindow).on_click({
-                    let (mail, menu) = (mail.clone(), menu.clone());
-                    move |_, window, cx| {
-                        let (folder, message) = (menu.folder.clone(), menu.message.clone());
-                        let _ = mail.update(cx, |this, cx| this.open_window(folder, message, window, cx));
-                    }
-                });
             let rule = PopupMenuItem::new(sm_core::t!("mail.menu.create_rule")).icon(IconName::ListFilter).on_click({
                 let (mail, message) = (mail.clone(), menu.message.clone());
                 move |_, window, cx| {
                     let _ = mail.update(cx, |this, cx| this.rule_from(this.selected.0, &message, window, cx));
-                }
-            });
-            let source = PopupMenuItem::new(sm_core::t!("mail.menu.view_source")).icon(IconName::FileCode).on_click({
-                let (mail, menu) = (mail.clone(), menu.clone());
-                move |_, window, cx| {
-                    let (folder, id) = (menu.folder.clone(), menu.message.id.clone());
-                    let _ = mail.update(cx, |this, cx| this.view_source(folder, id, window, cx));
-                }
-            });
-            let save = PopupMenuItem::new(sm_core::t!("mail.menu.save_eml")).icon(IconName::Download).on_click({
-                let (mail, menu) = (mail.clone(), menu.clone());
-                move |_, window, cx| {
-                    let _ =
-                        mail.update(cx, |this, cx| this.save_message(menu.folder.clone(), &menu.message, window, cx));
-                }
-            });
-            let print = PopupMenuItem::new(sm_core::t!("mail.menu.print")).icon(IconName::Printer).on_click({
-                let (mail, menu) = (mail.clone(), menu.clone());
-                move |_, window, cx| {
-                    let _ = mail.update(cx, |this, cx| this.print_message(&menu.folder, &menu.message, window, cx));
                 }
             });
             let block = PopupMenuItem::new(sm_core::t!("mail.menu.block_sender")).icon(IconName::Ban).on_click({
@@ -718,7 +694,9 @@ impl MailWindow {
                 }
             });
             popup
-                .when(single, |popup| popup.item(open).item(open_window).separator())
+                .when(single, |popup| {
+                    popup.item(open).item(window_item(&mail, &menu.folder, &menu.message)).separator()
+                })
                 .item(item(
                     if flagged { sm_core::t!("mail.menu.unflag") } else { sm_core::t!("mail.menu.flag") },
                     IconName::Flag,
@@ -735,7 +713,10 @@ impl MailWindow {
                         categories,
                     )
                 })
-                .when(single, |popup| popup.separator().item(rule).item(block).item(print).item(save).item(source))
+                .when(single, |popup| {
+                    let popup = popup.separator().item(rule).item(block);
+                    file_items(&mail, &menu.folder, &menu.message).into_iter().fold(popup, PopupMenu::item)
+                })
         })
         .into_any_element()
     }
@@ -750,4 +731,45 @@ impl MailWindow {
         });
         (self.offers(account, View::People) && !known && !sender.address.is_empty()).then_some(sender)
     }
+}
+
+// One message in a menu: what to do, with its folder.
+fn message_item(
+    label: String,
+    icon: IconName,
+    (mail, folder, message): (&WeakEntity<MailWindow>, &str, &MessageSummary),
+    act: fn(&mut MailWindow, String, MessageSummary, &mut Window, &mut Context<MailWindow>),
+) -> PopupMenuItem {
+    let (mail, folder, message) = (mail.clone(), folder.to_string(), message.clone());
+    PopupMenuItem::new(label).icon(icon).on_click(move |_, window, cx| {
+        let _ = mail.update(cx, |this, cx| act(this, folder.clone(), message.clone(), window, cx));
+    })
+}
+
+pub(crate) fn window_item(mail: &WeakEntity<MailWindow>, folder: &str, message: &MessageSummary) -> PopupMenuItem {
+    message_item(
+        sm_core::t!("mail.menu.open_window"),
+        IconName::AppWindow,
+        (mail, folder, message),
+        |this, folder, message, window, cx| this.open_window(folder, message, window, cx),
+    )
+}
+
+// Print, save and view source.
+pub(crate) fn file_items(mail: &WeakEntity<MailWindow>, folder: &str, message: &MessageSummary) -> [PopupMenuItem; 3] {
+    let of = (mail, folder, message);
+    [
+        message_item(sm_core::t!("mail.menu.print"), IconName::Printer, of, |this, folder, message, window, cx| {
+            this.print_message(&folder, &message, window, cx)
+        }),
+        message_item(sm_core::t!("mail.menu.save_eml"), IconName::Download, of, |this, folder, message, window, cx| {
+            this.save_message(folder, &message, window, cx)
+        }),
+        message_item(
+            sm_core::t!("mail.menu.view_source"),
+            IconName::FileCode,
+            of,
+            |this, folder, message, window, cx| this.view_source(folder, message.id, window, cx),
+        ),
+    ]
 }

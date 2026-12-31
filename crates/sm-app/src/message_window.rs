@@ -8,7 +8,6 @@ pub struct MessageWindow {
     main: WeakEntity<MailWindow>,
     key: BodyKey,
     message: MessageSummary,
-    to: String,
     body: Option<MessageBody>,
     settings: Settings,
     html: HtmlState,
@@ -39,7 +38,6 @@ impl MessageWindow {
             }
         });
         Self {
-            to: mail.accounts.get(key.0).map(|account| account.address.clone()).unwrap_or_default(),
             body: mail.bodies.get(&key).cloned(),
             settings: mail.settings.clone(),
             main: main.downgrade(),
@@ -157,12 +155,7 @@ impl Render for MessageWindow {
                                     .flex_1()
                                     .min_w_0()
                                     .child(div().text_sm().font_semibold().child(message.from.clone()))
-                                    .child(
-                                        div()
-                                            .text_xs()
-                                            .text_color(muted)
-                                            .child(sm_core::t!("reading.to", address = self.to.clone())),
-                                    ),
+                                    .children(crate::reading::recipients(self.body.as_ref(), muted)),
                             )
                             .relative()
                             .child(crate::reading::header_probe(self.wide.clone()))

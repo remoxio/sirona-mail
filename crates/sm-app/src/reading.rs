@@ -148,6 +148,16 @@ impl MailWindow {
         })
     }
 
+    // What else can be done with the mail read.
+    fn more_button(&self, folder: &str, message: &MessageSummary, cx: &mut Context<Self>) -> impl IntoElement {
+        let (mail, folder, message) = (cx.weak_entity(), folder.to_string(), message.clone());
+        let button = Button::new("pane-more").ghost().tool_button().small().icon(IconName::Ellipsis);
+        button.tooltip(sm_core::t!("common.more")).dropdown_menu(move |menu, _, _| {
+            let menu = menu.item(crate::list::window_item(&mail, &folder, &message)).separator();
+            crate::list::file_items(&mail, &folder, &message).into_iter().fold(menu, PopupMenu::item)
+        })
+    }
+
     pub(crate) fn message_view(&self, cx: &mut Context<Self>) -> AnyElement {
         let muted = cx.theme().muted_foreground;
         let account = self.selected.0;
@@ -168,7 +178,6 @@ impl MailWindow {
         let (folder, message) = self.held(folder, message, cx);
         let key = (account, folder, message.id.clone());
         let body = self.bodies.get(&key);
-        let to = sm_core::t!("reading.to", address = self.accounts[account].address);
         let date = chrono::DateTime::from_timestamp(message.date, 0)
             .map(|date| {
                 sm_core::dates::at(date.with_timezone(&chrono::Local).naive_local(), &sm_core::t!("reading.date"))
@@ -189,7 +198,7 @@ impl MailWindow {
                             .flex_1()
                             .min_w_0()
                             .child(div().text_sm().font_semibold().child(message.from.clone()))
-                            .child(div().text_xs().text_color(muted).child(to)),
+                            .children(recipients(body, muted)),
                     )
                     .relative()
                     .child(header_probe(self.header_wide.clone()))
@@ -230,7 +239,8 @@ impl MailWindow {
                                             self.respond_button(button, respond, cx)
                                         }),
                                     )
-                                    .children(self.add_sender_button(account, body, cx)),
+                                    .children(self.add_sender_button(account, body, cx))
+                                    .child(self.more_button(&key.1, &message, cx)),
                             )
                             .child(div().text_xs().text_color(muted).child(date)),
                     ),
@@ -278,4 +288,23 @@ impl MailWindow {
             })
             .into_any_element()
     }
+}
+
+// The To and Cc lines, as the mail names them; the whole list on hover.
+pub(crate) fn recipients(body: Option<&MessageBody>, muted: Hsla) -> Vec<AnyElement> {
+    // Keeps its height until the mail is here.
+    let lines = body.map_or_else(|| vec![" ".to_string()], |body| body.headers.recipients());
+    let line = |(at, line): (usize, String)| {
+        let whole = SharedString::from(line);
+        let shown = whole.clone();
+        div()
+            .id(("recipients", at))
+            .text_xs()
+            .text_color(muted)
+            .truncate()
+            .child(shown)
+            .tooltip(move |window, cx| Tooltip::new(whole.clone()).build(window, cx))
+            .into_any_element()
+    };
+    lines.into_iter().enumerate().map(line).collect()
 }
