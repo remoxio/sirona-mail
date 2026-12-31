@@ -255,12 +255,10 @@ struct MailWindow {
     banner: Option<SharedString>,
     search: [Entity<InputState>; VIEWS.len()],
     query: [String; VIEWS.len()],
-    found: Option<((usize, String, String), Vec<MessageSummary>)>,
+    found: Option<wide_search::Search>,
     scope: wide_search::Scope,
     // The search row, by module.
     search_open: [bool; VIEWS.len()],
-    // A wider search's query and scope, and each account's folders and results as they come.
-    found_wide: Option<((String, wide_search::Scope), wide_search::Results)>,
     // All inboxes in one list.
     typing: Option<Task<()>>,
     settings: Settings,
@@ -709,7 +707,6 @@ impl MailWindow {
             found: None,
             scope: wide_search::Scope::Folder,
             search_open: [false; VIEWS.len()],
-            found_wide: None,
             typing: None,
             settings,
             marking: None,
@@ -1053,9 +1050,8 @@ impl MailWindow {
 
     fn set_read(&mut self, folder: &str, id: &str, read: bool, cx: &mut Context<Self>) {
         let account = self.selected.0;
-        let found = self.found.as_mut().filter(|((searched, open, _), _)| *searched == account && open == folder);
-        let lists =
-            self.messages.get_mut(&(account, folder.to_string())).into_iter().chain(found.map(|(_, list)| list));
+        let found = self.found.as_mut().and_then(|found| found.list_mut(account, folder));
+        let lists = self.messages.get_mut(&(account, folder.to_string())).into_iter().chain(found);
         let mut changed = false;
         for message in lists.flat_map(|list| list.iter_mut()).filter(|message| message.id == id) {
             changed |= message.unread == read;

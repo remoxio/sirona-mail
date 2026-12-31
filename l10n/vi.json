@@ -2207,9 +2207,6 @@
   "mail.no_subject": {
     "message": "(Không có chủ đề)"
   },
-  "mail.search.in_all_accounts": {
-    "message": "“{query}” trong mọi tài khoản"
-  },
   "mail.search.in_all_folders": {
     "message": "“{query}” trong mọi thư mục"
   },
@@ -2218,9 +2215,6 @@
   },
   "mail.search.scope.account": {
     "message": "Tất cả thư mục"
-  },
-  "mail.search.scope.all": {
-    "message": "Tất cả tài khoản"
   },
   "mail.search.scope.folder": {
     "message": "Thư mục này"

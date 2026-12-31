@@ -2207,9 +2207,6 @@
   "mail.no_subject": {
     "message": "(Sem assunto)"
   },
-  "mail.search.in_all_accounts": {
-    "message": "“{query}” em todas as contas"
-  },
   "mail.search.in_all_folders": {
     "message": "“{query}” em todas as pastas"
   },
@@ -2218,9 +2215,6 @@
   },
   "mail.search.scope.account": {
     "message": "Todas as pastas"
-  },
-  "mail.search.scope.all": {
-    "message": "Todas as contas"
   },
   "mail.search.scope.folder": {
     "message": "Esta pasta"

@@ -4,6 +4,7 @@ mod autoconfig;
 mod config;
 mod files;
 mod profile;
+mod searches;
 mod share;
 mod site_icon;
 pub mod update;
@@ -105,9 +106,8 @@ pub enum Command {
     DeleteContact(Contact),
     // People in the organization's directory.
     Directory(String),
-    Search(String, String),
-    // The query in each of these folders.
-    SearchFolders(Vec<String>, String),
+    // The folders and the query.
+    Search(Vec<String>, String),
     SetRead(String, String, bool),
     Flag(String, Vec<String>, bool),
     Move(String, Vec<String>, String),
@@ -157,9 +157,10 @@ pub enum Event {
     ContactChanged(Result<(), String>),
     // The query, the people found.
     Directory(String, Result<Vec<Contact>, String>),
-    Found(String, String, Vec<MessageSummary>),
-    // The query and what each folder had.
-    FoundIn(String, Vec<(String, MessageSummary)>),
+    // The query and what some folders have.
+    Found(String, sm_core::wide_search::Found),
+    // No more comes for these folders and the query.
+    Searched(Vec<String>, String),
     Read(String, String, bool),
     Flagged(String, Vec<String>, bool),
     // Moved or deleted out of the folder.
@@ -211,6 +212,8 @@ enum Input {
 pub struct Backends<M, C, P> {
     pub folders: M,
     pub messages: M,
+    // A long search holds up nothing else.
+    pub searches: M,
     pub outbox: M,
     pub calendar: Option<C>,
     pub contacts: Option<P>,
@@ -226,6 +229,9 @@ struct Handle {
     from: Mailbox,
     folders: UnboundedSender<Input>,
     messages: UnboundedSender<Input>,
+    searches: UnboundedSender<Input>,
+    wanted: searches::Wanted,
+    shared: Shared,
     // A large upload holds up nothing else.
     outbox: UnboundedSender<Input>,
     calendar: Option<UnboundedSender<Input>>,
@@ -241,15 +247,13 @@ struct Handle {
 impl Handle {
     fn queue(&self, command: &Command) -> Option<&UnboundedSender<Input>> {
         match command {
-            // Downloads and long searches run here, not ahead of message opens.
-            Command::Refresh
-            | Command::Attachment(..)
-            | Command::ChangeFolder(_)
-            | Command::SearchFolders(..)
-            | Command::Import(..) => Some(&self.folders),
+            // Downloads run here, not ahead of message opens.
+            Command::Refresh | Command::Attachment(..) | Command::ChangeFolder(_) | Command::Import(..) => {
+                Some(&self.folders)
+            }
+            Command::Search(..) => Some(&self.searches),
             Command::Messages(_)
             | Command::Body(..)
-            | Command::Search(..)
             | Command::SetRead(..)
             | Command::Flag(..)
             | Command::Move(..)
@@ -372,6 +376,7 @@ impl Engine {
             let backends = Backends {
                 folders: ews(),
                 messages: ews(),
+                searches: ews(),
                 outbox: ews(),
                 calendar: account.calendar_server().then(ews),
                 contacts: account.contacts.then(ews),
@@ -389,6 +394,7 @@ impl Engine {
                 let backends = Backends {
                     folders: graph(),
                     messages: graph(),
+                    searches: graph(),
                     outbox: graph(),
                     calendar: account.calendar_server().then(graph),
                     contacts: account.contacts.then(graph),
@@ -415,6 +421,7 @@ impl Engine {
         let backends = Backends {
             folders: ImapBackend::new(imap.clone()),
             messages: ImapBackend::new(imap.clone()),
+            searches: ImapBackend::new(imap.clone()),
             outbox: ImapBackend::new(imap.clone()).with_smtp(smtp),
             calendar: dav(&account.caldav, account.calendar_server()),
             contacts: dav(&account.carddav, account.contacts),
@@ -436,6 +443,7 @@ impl Engine {
         let backends = Backends {
             folders: backend(),
             messages: backend(),
+            searches: backend(),
             outbox: backend(),
             calendar: dav(&account.caldav, account.calendar_server()),
             contacts: dav(&account.carddav, account.contacts),
@@ -477,11 +485,17 @@ impl Engine {
         let files = self.files.clone().zip(address.clone());
         let name = sender.clone().unwrap_or_else(|| whoami::realname().unwrap_or_default());
         let fallback = whoami::realname().unwrap_or_default();
+        let wanted = searches::Wanted::default();
+        let searches =
+            searches::Searches { backend: backends.searches, wanted: wanted.clone(), shared: shared.clone() };
         let handle = Handle {
             from: Mailbox { name, address: address.clone().unwrap_or_default() },
             address,
             folders: self.spawn(Mail(backends.folders, files), &shared, Duty::SavesSecret),
             messages: self.spawn(Mail(backends.messages, None), &shared, Duty::KeepsChanges),
+            searches: self.spawn(searches, &shared, Duty::Plain),
+            wanted,
+            shared: shared.clone(),
             outbox: self.spawn(Mail(backends.outbox, None), &shared, Duty::Plain),
             calendar: backends.calendar.map(|calendar| {
                 self.spawn(Calendars(calendar, backends.subscriptions, HashMap::new()), &shared, Duty::KeepsTasks)
@@ -681,6 +695,11 @@ impl Engine {
         if !handle.mail && !calendar && !contacts && !matches!(command, Command::Send(..)) {
             return;
         }
+        if let Command::Search(..) = command {
+            let (wanted, shared) = (handle.wanted.clone(), handle.shared.clone());
+            self.runtime.spawn(searches::begin(command, wanted, shared, handle.searches.clone()));
+            return;
+        }
         if let (Command::Attachment(folder, id, attachment), Some(files), Some(address)) =
             (&command, &self.files, &handle.address)
         {
@@ -752,6 +771,7 @@ impl Engine {
         let queues = [
             Some(&handle.folders),
             Some(&handle.messages),
+            Some(&handle.searches),
             Some(&handle.outbox),
             handle.calendar.as_ref(),
             handle.contacts.as_ref(),
@@ -994,30 +1014,6 @@ impl<B: MailBackend + 'static> Worker for Mail<B> {
             Command::Body(folder, id) => {
                 let body = self.0.body(&folder, &id).await?;
                 Event::Body(folder, id, Box::new(body))
-            }
-            Command::Search(folder, query) => {
-                let mut found = self.0.search(&folder, &query, LIMIT).await?;
-                let wanted = sm_core::search::parse(&query);
-                found.retain(|message| wanted.keeps(message));
-                Event::Found(folder, query, found)
-            }
-            Command::SearchFolders(folders, query) => {
-                // A folder that fails is left out, unless all do.
-                let (mut found, mut failed) = (Vec::new(), None);
-                for folder in &folders {
-                    match self.0.search(folder, &query, LIMIT).await {
-                        Ok(list) => found.extend(
-                            list.into_iter()
-                                .filter(|message| sm_core::search::parse(&query).keeps(message))
-                                .map(|message| (folder.clone(), message)),
-                        ),
-                        Err(error) => failed = Some(error),
-                    }
-                }
-                match failed {
-                    Some(error) if found.is_empty() => return Err(error),
-                    _ => Event::FoundIn(query, found),
-                }
             }
             Command::SetRead(folder, id, read) => {
                 self.0.set_read(&folder, &id, read).await?;
@@ -1405,16 +1401,6 @@ fn stored(store: &Store, address: &str, command: &Command) -> sm_store::Result<O
         Command::Contacts => store.contacts(address)?.map(Event::Contacts),
         Command::Tasks => store.tasks(address)?.map(|tasks| Event::Tasks(Ok(tasks))),
         Command::Notes => store.notes(address)?.map(|notes| Event::Notes(Ok(notes))),
-        // What is kept here shows at once, and stays when the server can't be reached.
-        Command::Search(folder, query) => {
-            let found = store.search(address, std::slice::from_ref(folder), &sm_core::search::parse(query))?;
-            let found: Vec<MessageSummary> = found.into_iter().map(|(_, message)| message).collect();
-            (!found.is_empty()).then(|| Event::Found(folder.clone(), query.clone(), found))
-        }
-        Command::SearchFolders(folders, query) => {
-            let found = store.search(address, folders, &sm_core::search::parse(query))?;
-            (!found.is_empty()).then(|| Event::FoundIn(query.clone(), found))
-        }
         Command::SaveContact(..)
         | Command::DeleteContact(_)
         | Command::SaveEvent(..)
@@ -1445,6 +1431,7 @@ fn stored(store: &Store, address: &str, command: &Command) -> sm_store::Result<O
         | Command::SaveDraft(..)
         | Command::DeleteDraft(_)
         | Command::ChangeFolder(_)
+        | Command::Search(..)
         | Command::Identities
         | Command::AutoReply
         | Command::SetAutoReply(_)

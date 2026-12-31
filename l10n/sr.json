@@ -2207,9 +2207,6 @@
   "mail.no_subject": {
     "message": "(Без теме)"
   },
-  "mail.search.in_all_accounts": {
-    "message": "„{query}” на свим налозима"
-  },
   "mail.search.in_all_folders": {
     "message": "„{query}” у свим фасциклама"
   },
@@ -2218,9 +2215,6 @@
   },
   "mail.search.scope.account": {
     "message": "Све фасцикле"
-  },
-  "mail.search.scope.all": {
-    "message": "Сви налози"
   },
   "mail.search.scope.folder": {
     "message": "Ова фасцикла"

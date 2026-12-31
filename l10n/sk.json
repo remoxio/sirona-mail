@@ -2207,9 +2207,6 @@
   "mail.no_subject": {
     "message": "(Bez predmetu)"
   },
-  "mail.search.in_all_accounts": {
-    "message": "„{query}“ vo všetkých kontách"
-  },
   "mail.search.in_all_folders": {
     "message": "„{query}“ vo všetkých priečinkoch"
   },
@@ -2218,9 +2215,6 @@
   },
   "mail.search.scope.account": {
     "message": "Všetky priečinky"
-  },
-  "mail.search.scope.all": {
-    "message": "Všetky kontá"
   },
   "mail.search.scope.folder": {
     "message": "Tento priečinok"

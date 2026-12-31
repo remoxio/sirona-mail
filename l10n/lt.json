@@ -2207,9 +2207,6 @@
   "mail.no_subject": {
     "message": "(Nėra temos)"
   },
-  "mail.search.in_all_accounts": {
-    "message": "„{query}“ visose paskyrose"
-  },
   "mail.search.in_all_folders": {
     "message": "„{query}“ visuose aplankuose"
   },
@@ -2218,9 +2215,6 @@
   },
   "mail.search.scope.account": {
     "message": "Visi aplankai"
-  },
-  "mail.search.scope.all": {
-    "message": "Visos paskyros"
   },
   "mail.search.scope.folder": {
     "message": "Šis aplankas"

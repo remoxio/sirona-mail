@@ -2949,10 +2949,6 @@
     "description": "Shown for a mail without a subject",
     "message": "(No subject)"
   },
-  "mail.search.in_all_accounts": {
-    "description": "Mail list title while searching every account",
-    "message": "“{query}” in all accounts"
-  },
   "mail.search.in_all_folders": {
     "description": "Mail list title while searching the account",
     "message": "“{query}” in all folders"
@@ -2964,10 +2960,6 @@
   "mail.search.scope.account": {
     "description": "Search scope menu",
     "message": "All folders"
-  },
-  "mail.search.scope.all": {
-    "description": "Search scope menu",
-    "message": "All accounts"
   },
   "mail.search.scope.folder": {
     "description": "Search scope menu",

@@ -661,3 +661,37 @@ async fn makes_renames_moves_deletes_and_empties_folders() {
     assert_eq!(batch, json!({"requests": [delete("0", "m1"), delete("1", "m2")]}));
     assert!(seen[5].target.contains("%24top=1000"));
 }
+
+#[tokio::test]
+async fn searches_the_whole_mailbox_page_by_page() {
+    let (base, _) = graph(vec![
+        (
+            "GET",
+            "skip=1",
+            200,
+            r#"{"value":[{"id":"m3","receivedDateTime":"2026-10-01T00:00:00Z","parentFolderId":"f-inbox"}]}"#,
+        ),
+        (
+            "GET",
+            "/me/messages?",
+            200,
+            r#"{"value":[
+                {"id":"m1","receivedDateTime":"2026-12-01T00:00:00Z","parentFolderId":"f-inbox"},
+                {"id":"m2","receivedDateTime":"2026-11-01T00:00:00Z","parentFolderId":"f-trash"}],
+                "@odata.nextLink":"{base}/me/messages?skip=1"}"#,
+        ),
+    ])
+    .await;
+    let mut graph = backend(&base);
+    let folders = ["f-inbox", "f-sent"].map(str::to_string);
+    let mut answers = Vec::new();
+    let mut take = |some: Vec<(String, Vec<sm_core::MessageSummary>)>| {
+        let ids = |list: Vec<sm_core::MessageSummary>| list.into_iter().map(|message| message.id).collect::<Vec<_>>();
+        answers.push(some.into_iter().map(|(folder, list)| (folder, ids(list))).collect::<Vec<_>>());
+        true
+    };
+    graph.search_folders(&folders, "plan", 200, &mut take).await.unwrap();
+    let inbox = |ids: &[&str]| ("f-inbox".to_string(), ids.iter().map(|id| id.to_string()).collect::<Vec<_>>());
+    assert_eq!(answers[0], [inbox(&["m1"])]);
+    assert_eq!(answers.last().unwrap()[..], [inbox(&["m1", "m3"]), ("f-sent".into(), Vec::new())]);
+}

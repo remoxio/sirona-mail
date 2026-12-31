@@ -2207,9 +2207,6 @@
   "mail.no_subject": {
     "message": "(Teema puudub)"
   },
-  "mail.search.in_all_accounts": {
-    "message": "„{query}“ kõigil kontodel"
-  },
   "mail.search.in_all_folders": {
     "message": "„{query}“ kõigis kaustades"
   },
@@ -2218,9 +2215,6 @@
   },
   "mail.search.scope.account": {
     "message": "Kõik kaustad"
-  },
-  "mail.search.scope.all": {
-    "message": "Kõik kontod"
   },
   "mail.search.scope.folder": {
     "message": "See kaust"

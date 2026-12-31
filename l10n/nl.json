@@ -2207,9 +2207,6 @@
   "mail.no_subject": {
     "message": "(Geen onderwerp)"
   },
-  "mail.search.in_all_accounts": {
-    "message": "‘{query}’ in alle accounts"
-  },
   "mail.search.in_all_folders": {
     "message": "‘{query}’ in alle mappen"
   },
@@ -2218,9 +2215,6 @@
   },
   "mail.search.scope.account": {
     "message": "Alle mappen"
-  },
-  "mail.search.scope.all": {
-    "message": "Alle accounts"
   },
   "mail.search.scope.folder": {
     "message": "Deze map"

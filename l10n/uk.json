@@ -2207,9 +2207,6 @@
   "mail.no_subject": {
     "message": "(Без теми)"
   },
-  "mail.search.in_all_accounts": {
-    "message": "«{query}» в усіх облікових записах"
-  },
   "mail.search.in_all_folders": {
     "message": "«{query}» в усіх папках"
   },
@@ -2218,9 +2215,6 @@
   },
   "mail.search.scope.account": {
     "message": "Усі папки"
-  },
-  "mail.search.scope.all": {
-    "message": "Усі облікові записи"
   },
   "mail.search.scope.folder": {
     "message": "Ця папка"

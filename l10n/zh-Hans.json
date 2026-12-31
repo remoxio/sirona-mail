@@ -2207,9 +2207,6 @@
   "mail.no_subject": {
     "message": "（无主题）"
   },
-  "mail.search.in_all_accounts": {
-    "message": "所有帐户中的“{query}”"
-  },
   "mail.search.in_all_folders": {
     "message": "所有文件夹中的“{query}”"
   },
@@ -2218,9 +2215,6 @@
   },
   "mail.search.scope.account": {
     "message": "所有文件夹"
-  },
-  "mail.search.scope.all": {
-    "message": "所有帐户"
   },
   "mail.search.scope.folder": {
     "message": "此文件夹"

@@ -14,6 +14,7 @@ use reqwest::tls::TlsInfo;
 use reqwest::{Client, Response, StatusCode, Url};
 use roxmltree::{Document, Node};
 use serde::{Deserialize, Serialize};
+use sm_core::wide_search::{Finds, search_each};
 use sm_core::{
     Attendee, AutoReply, Busy, Calendar, CalendarBackend, CalendarEvent, Contact, ContactBackend, Error, Folder,
     FolderChange, FolderRole, MailBackend, Mailbox, MessageBody, MessageSummary, NewAttachment, Note, Outgoing, Repeat,
@@ -33,6 +34,7 @@ const WELL_KNOWN: [(&str, Option<FolderRole>); 7] = [
 ];
 const ORDER: [FolderRole; 6] =
     [FolderRole::Inbox, FolderRole::Drafts, FolderRole::Sent, FolderRole::Archive, FolderRole::Junk, FolderRole::Trash];
+const SEARCHED_AT_ONCE: usize = 10;
 const SUMMARY: [&str; 9] = [
     "item:Subject",
     "item:DateTimeReceived",
@@ -351,6 +353,14 @@ fn tree(rows: &[Row], parent: &str, roles: &HashMap<FolderRole, String>) -> Vec<
 
 // The search words as Exchange's AQS; a quote would end a phrase.
 // AQS has no read or flag terms; the engine checks those on the results.
+fn find_item(parents: &str, limit: u32, query: Option<&str>) -> String {
+    let query = query.map(|query| format!("<m:QueryString>{}</m:QueryString>", escape(query))).unwrap_or_default();
+    format!(
+        r#"<m:FindItem Traversal="Shallow"><m:ItemShape>{}</m:ItemShape><m:IndexedPageItemView MaxEntriesReturned="{limit}" Offset="0" BasePoint="Beginning"/><m:SortOrder><t:FieldOrder Order="Descending"><t:FieldURI FieldURI="item:DateTimeReceived"/></t:FieldOrder></m:SortOrder><m:ParentFolderIds>{parents}</m:ParentFolderIds>{query}</m:FindItem>"#,
+        shape("IdOnly", &SUMMARY)
+    )
+}
+
 fn aqs(query: &str) -> String {
     let query = search::parse(query);
     let quoted = |text: &str| format!("\"{}\"", text.replace(['"', '\\'], " ").trim());
@@ -940,13 +950,21 @@ impl EwsBackend {
     }
 
     async fn find_items(&self, parent: &str, limit: u32, query: Option<&str>) -> Result<Vec<MessageSummary>> {
-        let query = query.map(|query| format!("<m:QueryString>{}</m:QueryString>", escape(query))).unwrap_or_default();
-        let body = format!(
-            r#"<m:FindItem Traversal="Shallow"><m:ItemShape>{}</m:ItemShape><m:IndexedPageItemView MaxEntriesReturned="{limit}" Offset="0" BasePoint="Beginning"/><m:SortOrder><t:FieldOrder Order="Descending"><t:FieldURI FieldURI="item:DateTimeReceived"/></t:FieldOrder></m:SortOrder><m:ParentFolderIds>{parent}</m:ParentFolderIds>{query}</m:FindItem>"#,
-            shape("IdOnly", &SUMMARY)
-        );
-        let text = self.call("FindItem", &body).await?;
+        let text = self.call("FindItem", &find_item(parent, limit, query)).await?;
         Ok(listed(&parse(&text)?).filter_map(summary).collect())
+    }
+
+    // Each folder's list in the order asked; None where refused.
+    async fn find_in(&self, folders: &[String], limit: u32, query: &str) -> Result<Vec<Option<Vec<MessageSummary>>>> {
+        let parents: String = folders.iter().map(|id| folder(id)).collect();
+        let text = self.soap("FindItem", &find_item(&parents, limit, Some(query))).await?;
+        let doc = parse(&text)?;
+        fault(&doc)?;
+        let answers = found(&doc, "FindItemResponseMessage").map(|answer| {
+            let items = found_in(answer, "Items").flat_map(elements).filter_map(summary);
+            (answer.attribute("ResponseClass") != Some("Error")).then(|| items.collect())
+        });
+        Ok(answers.collect())
     }
 
     async fn raw(&self, id: &str) -> Result<Vec<u8>> {
@@ -1172,6 +1190,31 @@ impl MailBackend for EwsBackend {
 
     async fn search(&mut self, folder_id: &str, query: &str, limit: u32) -> Result<Vec<MessageSummary>> {
         self.find_items(&folder(folder_id), limit, Some(&aqs(query))).await
+    }
+
+    // Many folders to a request.
+    async fn search_folders(
+        &mut self,
+        folders: &[String],
+        query: &str,
+        limit: u32,
+        found: &mut Finds<'_>,
+    ) -> Result<()> {
+        for some in folders.chunks(SEARCHED_AT_ONCE) {
+            let answers = match self.find_in(some, limit, &aqs(query)).await {
+                Err(Error::Other(_)) => Vec::new(),
+                answers => answers?,
+            };
+            if answers.len() != some.len() || answers.iter().all(Option::is_none) {
+                search_each(self, some, query, limit, found).await?;
+                continue;
+            }
+            let lists = some.iter().cloned().zip(answers);
+            if !found(lists.filter_map(|(folder, list)| Some((folder, list?))).collect()) {
+                break;
+            }
+        }
+        Ok(())
     }
 
     // Each item's list read and written whole, as Exchange keeps it.

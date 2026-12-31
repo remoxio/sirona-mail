@@ -43,7 +43,7 @@ fn answer(call: &Value) -> Value {
             json!({ "list": [{ "id": "e1", "blobId": "b1" }] })
         }
         "Email/get" => json!({ "list": [{
-            "id": "e1", "threadId": "t1", "subject": "Plan", "receivedAt": "2026-12-22T10:00:00Z",
+            "id": "e1", "threadId": "t1", "mailboxIds": { "i": true }, "subject": "Plan", "receivedAt": "2026-12-22T10:00:00Z",
             "from": [{ "name": "Ada", "email": "Ada@example.com" }], "keywords": { "$flagged": true },
             "preview": "The plan.", "hasAttachment": false,
         }] }),
@@ -121,6 +121,13 @@ async fn reads_marks_and_sends() {
     );
     let rows = backend.messages("i", 50).await.unwrap();
     assert_eq!((rows[0].from_address.as_str(), rows[0].unread, rows[0].flagged), ("ada@example.com", true, true));
+    let mut found = Vec::new();
+    let mut take = |some| {
+        found.extend(some);
+        true
+    };
+    backend.search_folders(&["s".to_string(), "i".into()], "plan", 200, &mut take).await.unwrap();
+    assert_eq!(found, [("s".to_string(), Vec::new()), ("i".into(), vec![rows[0].clone()])]);
     assert_eq!(backend.body("i", "e1").await.unwrap().text.trim(), "The plan.");
 
     backend.set_read("i", "e1", true).await.unwrap();

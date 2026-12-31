@@ -71,8 +71,8 @@ impl MailWindow {
 
     pub fn known(&self, folder: &str, id: &str) -> Option<MessageSummary> {
         let account = self.selected.0;
-        let found = self.found.as_ref().filter(|((at, open, _), _)| *at == account && open == folder);
-        let lists = self.messages.get(&(account, folder.to_string())).into_iter().chain(found.map(|(_, list)| list));
+        let found = self.found.as_ref().and_then(|found| found.list(account, folder));
+        let lists = self.messages.get(&(account, folder.to_string())).into_iter().chain(found);
         let listed = lists.flatten().find(|message| message.id == id).cloned();
         listed.or_else(|| {
             let tab = self.tabs.iter().find(|tab| tab.folder == folder && tab.id == id);
@@ -268,10 +268,7 @@ impl MailWindow {
             }
             self.messages.insert(key.clone(), after);
         }
-        if let Some(((at, open, _), list)) = self.found.as_mut()
-            && *at == account
-            && open == folder
-        {
+        if let Some(list) = self.found.as_mut().and_then(|found| found.list_mut(account, folder)) {
             *list = changed(list);
         }
     }
@@ -396,8 +393,8 @@ impl MailWindow {
     pub fn flag_on(&mut self, folder: String, ids: Vec<String>, cx: &mut Context<Self>) {
         let flagged = !ids.iter().all(|id| self.known(&folder, id).is_some_and(|message| message.flagged));
         let account = self.selected.0;
-        let found = self.found.as_mut().filter(|((at, open, _), _)| *at == account && *open == folder);
-        let lists = self.messages.get_mut(&(account, folder.clone())).into_iter().chain(found.map(|(_, list)| list));
+        let found = self.found.as_mut().and_then(|found| found.list_mut(account, &folder));
+        let lists = self.messages.get_mut(&(account, folder.clone())).into_iter().chain(found);
         for message in lists.flatten().filter(|message| ids.contains(&message.id)) {
             message.flagged = flagged;
         }
@@ -421,8 +418,8 @@ impl MailWindow {
         let add =
             !ids.iter().all(|id| self.known(&folder, id).is_some_and(|message| message.categories.contains(&name)));
         let account = self.selected.0;
-        let found = self.found.as_mut().filter(|((at, open, _), _)| *at == account && *open == folder);
-        let lists = self.messages.get_mut(&(account, folder.clone())).into_iter().chain(found.map(|(_, list)| list));
+        let found = self.found.as_mut().and_then(|found| found.list_mut(account, &folder));
+        let lists = self.messages.get_mut(&(account, folder.clone())).into_iter().chain(found);
         for message in lists.flatten().filter(|message| ids.contains(&message.id)) {
             message.categories.retain(|kept| *kept != name);
             if add {

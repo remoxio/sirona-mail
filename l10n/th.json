@@ -2207,9 +2207,6 @@
   "mail.no_subject": {
     "message": "(ไม่มีเรื่อง)"
   },
-  "mail.search.in_all_accounts": {
-    "message": "“{query}” ในทุกบัญชี"
-  },
   "mail.search.in_all_folders": {
     "message": "“{query}” ในทุกโฟลเดอร์"
   },
@@ -2218,9 +2215,6 @@
   },
   "mail.search.scope.account": {
     "message": "ทุกโฟลเดอร์"
-  },
-  "mail.search.scope.all": {
-    "message": "ทุกบัญชี"
   },
   "mail.search.scope.folder": {
     "message": "โฟลเดอร์นี้"

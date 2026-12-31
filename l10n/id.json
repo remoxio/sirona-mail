@@ -2207,9 +2207,6 @@
   "mail.no_subject": {
     "message": "(Tanpa subjek)"
   },
-  "mail.search.in_all_accounts": {
-    "message": "“{query}” di semua akun"
-  },
   "mail.search.in_all_folders": {
     "message": "“{query}” di semua folder"
   },
@@ -2218,9 +2215,6 @@
   },
   "mail.search.scope.account": {
     "message": "Semua folder"
-  },
-  "mail.search.scope.all": {
-    "message": "Semua akun"
   },
   "mail.search.scope.folder": {
     "message": "Folder ini"

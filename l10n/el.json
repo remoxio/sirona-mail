@@ -2207,9 +2207,6 @@
   "mail.no_subject": {
     "message": "(Χωρίς θέμα)"
   },
-  "mail.search.in_all_accounts": {
-    "message": "«{query}» σε όλους τους λογαριασμούς"
-  },
   "mail.search.in_all_folders": {
     "message": "«{query}» σε όλους τους φακέλους"
   },
@@ -2218,9 +2215,6 @@
   },
   "mail.search.scope.account": {
     "message": "Όλοι οι φάκελοι"
-  },
-  "mail.search.scope.all": {
-    "message": "Όλοι οι λογαριασμοί"
   },
   "mail.search.scope.folder": {
     "message": "Αυτός ο φάκελος"

@@ -6,6 +6,7 @@ use chrono::DateTime;
 use reqwest::{Client, RequestBuilder, StatusCode};
 use serde::{Deserialize, Serialize};
 use serde_json::{Map, Value, json};
+use sm_core::wide_search::{Finds, Found};
 use sm_core::{
     AutoReply, Error, Folder, FolderChange, FolderRole, MailBackend, MessageBody, MessageSummary, NewAttachment,
     Outgoing, Respond, Result, SharedMailbox, mime, other, search,
@@ -18,6 +19,8 @@ const MAIL: &str = "urn:ietf:params:jmap:mail";
 // Asked for only when needed: a server without it refuses the whole request.
 const VACATION: [&str; 3] =
     ["urn:ietf:params:jmap:core", "urn:ietf:params:jmap:mail", "urn:ietf:params:jmap:vacationresponse"];
+// Every server hands out this many at once (RFC 8620).
+const MOST_FOUND: u32 = 500;
 const SUMMARY: [&str; 10] =
     ["id", "threadId", "from", "to", "cc", "subject", "receivedAt", "preview", "keywords", "hasAttachment"];
 
@@ -178,9 +181,10 @@ fn summary(email: &Value) -> Option<MessageSummary> {
     })
 }
 
-// The search words as a JMAP filter, within `folder`.
-fn filter(folder: &str, query: &search::Query) -> Value {
-    let mut all = vec![json!({ "inMailbox": folder })];
+// The search words as a JMAP filter, within `folders`.
+fn filter(folders: &[String], query: &search::Query) -> Value {
+    let places: Vec<Value> = folders.iter().map(|folder| json!({ "inMailbox": folder })).collect();
+    let mut all = vec![json!({ "operator": "OR", "conditions": places })];
     let day = |date: chrono::NaiveDate| format!("{date}T00:00:00Z");
     all.extend(query.words.iter().map(|word| json!({ "text": word })));
     all.extend(query.from.iter().map(|from| json!({ "from": from })));
@@ -336,15 +340,18 @@ impl JmapBackend {
     }
 
     async fn listed(&mut self, filter: Value, limit: u32) -> Result<Vec<MessageSummary>> {
+        Ok(self.emails(filter, limit, &SUMMARY).await?.iter().filter_map(summary).collect())
+    }
+
+    async fn emails(&mut self, filter: Value, limit: u32, properties: &[&str]) -> Result<Vec<Value>> {
         let query =
             json!({ "filter": filter, "sort": [{ "property": "receivedAt", "isAscending": false }], "limit": limit });
         let get = json!({
             "#ids": { "resultOf": "0", "name": "Email/query", "path": "/ids" },
-            "properties": SUMMARY,
+            "properties": properties,
         });
         let answers = self.call(vec![("Email/query", query), ("Email/get", get)]).await?;
-        let list = answers.get(1).and_then(|answer| answer["list"].as_array()).cloned().unwrap_or_default();
-        Ok(list.iter().filter_map(summary).collect())
+        Ok(answers.get(1).and_then(|answer| answer["list"].as_array()).cloned().unwrap_or_default())
     }
 
     async fn keywords(&mut self, ids: &[String], keyword: &str, on: bool) -> Result<()> {
@@ -570,7 +577,22 @@ impl MailBackend for JmapBackend {
     }
 
     async fn search(&mut self, folder: &str, query: &str, limit: u32) -> Result<Vec<MessageSummary>> {
-        self.listed(filter(folder, &search::parse(query)), limit).await
+        self.listed(filter(&[folder.to_string()], &search::parse(query)), limit).await
+    }
+
+    // One request for all of them.
+    async fn search_folders(&mut self, folders: &[String], query: &str, _: u32, found: &mut Finds<'_>) -> Result<()> {
+        let properties = [&SUMMARY[..], &["mailboxIds"]].concat();
+        let emails = self.emails(filter(folders, &search::parse(query)), MOST_FOUND, &properties).await?;
+        let mut by: Found = folders.iter().map(|folder| (folder.clone(), Vec::new())).collect();
+        for email in &emails {
+            let place = by.iter_mut().find(|(folder, _)| email["mailboxIds"][folder].as_bool() == Some(true));
+            if let (Some((_, list)), Some(message)) = (place, summary(email)) {
+                list.push(message);
+            }
+        }
+        found(by);
+        Ok(())
     }
 
     async fn import(&mut self, folder: &str, messages: &[Vec<u8>]) -> Result<()> {
@@ -659,9 +681,10 @@ mod tests {
 
     #[test]
     fn turns_search_words_into_a_filter() {
-        let found = filter("i", &search::parse("plan from:ada is:unread has:attachment after:2026-12-01"));
+        let found =
+            filter(&["i".to_string()], &search::parse("plan from:ada is:unread has:attachment after:2026-12-01"));
         let conditions = found["conditions"].as_array().unwrap();
-        assert_eq!(conditions[0], json!({ "inMailbox": "i" }));
+        assert_eq!(conditions[0], json!({ "operator": "OR", "conditions": [{ "inMailbox": "i" }] }));
         assert!(conditions.contains(&json!({ "text": "plan" })));
         assert!(conditions.contains(&json!({ "from": "ada" })));
         assert!(conditions.contains(&json!({ "notKeyword": "$seen" })));

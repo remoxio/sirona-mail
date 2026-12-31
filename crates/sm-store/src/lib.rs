@@ -644,29 +644,36 @@ impl Store {
         Ok(Some(messages))
     }
 
-    // The mail kept here in `folders` (all when none) that `query` matches, the opened bodies too.
-    // shortcut: scans every kept message; an FTS5 index when the kept mail grows past tens of thousands.
+    // The mail kept here in `folders` that `query` matches, newest first, the opened bodies too.
+    // shortcut: scans the folders' kept messages (10,000 take under 0.1 s); an FTS5 index when far more are kept.
     pub fn search(
         &self,
         address: &str,
         folders: &[String],
         query: &sm_core::search::Query,
-    ) -> Result<Vec<(String, MessageSummary)>> {
-        let connection = self.lock();
-        let account = account(&connection, address)?;
+    ) -> Result<sm_core::wide_search::Found> {
         let sql = format!(
-            "SELECT {MESSAGE_COLUMNS}, message.folder, coalesce(message_body.text, '') FROM message
+            "SELECT {MESSAGE_COLUMNS}, coalesce(message_body.text, '') FROM message
              LEFT JOIN message_body USING (account_id, folder, id)
-             WHERE account_id = ?1 ORDER BY date DESC, message.rowid"
+             WHERE account_id = ?1 AND folder = ?2"
         );
         let mut found = Vec::new();
-        let mut statement = connection.prepare(&sql)?;
-        let rows =
-            statement.query_map([account], |row| Ok((summary(row)?, row.get::<_, String>(12)?, row.get(13)?)))?;
-        for row in rows {
-            let (message, folder, body): (MessageSummary, String, String) = row?;
-            if (folders.is_empty() || folders.contains(&folder)) && query.matches_in(&message, &body) {
-                found.push((folder, message));
+        for folder in folders {
+            // Locked by folder: the window reads the store too.
+            let connection = self.lock();
+            let account = account(&connection, address)?;
+            let mut statement = connection.prepare_cached(&sql)?;
+            let mut rows = statement.query(params![account, folder])?;
+            let mut list = Vec::new();
+            while let Some(row) = rows.next()? {
+                let message = summary(row)?;
+                if query.matches_in(&message, row.get_ref(12)?.as_str()?) {
+                    list.push(message);
+                }
+            }
+            if !list.is_empty() {
+                list.sort_by_key(|message| std::cmp::Reverse(message.date));
+                found.push((folder.clone(), list));
             }
         }
         Ok(found)
@@ -1327,12 +1334,16 @@ mod tests {
         store.set_body("a@x", "INBOX", "2", &body).unwrap();
         let ids = |folders: &[String], query: &str| -> Vec<String> {
             let found = store.search("a@x", folders, &sm_core::search::parse(query)).unwrap();
-            found.into_iter().map(|(folder, message)| format!("{folder}/{}", message.id)).collect()
+            let ids = |(folder, list): (String, Vec<MessageSummary>)| {
+                list.into_iter().map(move |message| format!("{folder}/{}", message.id))
+            };
+            found.into_iter().flat_map(ids).collect()
         };
-        assert_eq!(ids(&[], "invoice"), ["INBOX/1", "Archive/3"]);
+        let both = ["INBOX".to_string(), "Archive".into()];
+        assert_eq!(ids(&both, "invoice"), ["INBOX/1", "Archive/3"]);
         assert_eq!(ids(&["INBOX".into()], "invoice"), ["INBOX/1"]);
-        assert_eq!(ids(&[], "4711 from:ada"), ["INBOX/2"]);
-        assert!(ids(&[], "from:bob").is_empty());
+        assert_eq!(ids(&both, "4711 from:ada"), ["INBOX/2"]);
+        assert!(ids(&both, "from:bob").is_empty());
     }
 
     #[test]

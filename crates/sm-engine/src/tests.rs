@@ -15,6 +15,7 @@ fn backends(secret: Option<&str>) -> Backends<Locked, Locked, Locked> {
     Backends {
         folders: locked.clone(),
         messages: locked.clone(),
+        searches: locked.clone(),
         outbox: locked.clone(),
         calendar: Some(locked.clone()),
         contacts: Some(locked),
@@ -263,9 +264,8 @@ fn keeps_changes_while_offline_and_sends_them_in_order() {
     let kinds = |store: &Store| store.waiting("a@x").unwrap().into_iter().map(|kept| kept.kind).collect::<Vec<_>>();
     assert_eq!(kinds(&store), ["move", "read"]);
     engine.sign_in(account, "right".into());
-    engine.send(account, Command::Search("INBOX".into(), "x".into()));
+    engine.send(account, Command::Categorize("INBOX".into(), vec!["7".into()], "Work".into(), true));
     assert_eq!(events.blocking_recv(), Some((account, Event::Changed)));
-    assert_eq!(events.blocking_recv(), Some((account, Event::Found("INBOX".into(), "x".into(), Vec::new()))));
     assert!(kinds(&store).is_empty());
 }
 
@@ -308,13 +308,15 @@ fn asks_for_secret_then_retries() {
     );
     engine.send(account, Command::Messages("Spam".into()));
     assert_eq!(events.blocking_recv(), Some((account, Event::Failed("no Spam".into()))));
-    engine.send(account, Command::Search("INBOX".into(), "café".into()));
-    assert_eq!(events.blocking_recv(), Some((account, Event::Found("INBOX".into(), "café".into(), Vec::new()))));
     // A folder that fails leaves the others' results.
-    engine.send(account, Command::SearchFolders(vec!["Spam".into(), "INBOX".into()], "plan".into()));
-    let found = vec![("INBOX".to_string(), MessageSummary { id: "7".into(), ..MessageSummary::default() })];
-    assert_eq!(events.blocking_recv(), Some((account, Event::FoundIn("plan".into(), found))));
-    engine.send(account, Command::SearchFolders(vec!["Spam".into()], "plan".into()));
+    let places = vec!["Spam".to_string(), "INBOX".into()];
+    engine.send(account, Command::Search(places.clone(), "plan".into()));
+    let found = vec![("INBOX".to_string(), vec![MessageSummary { id: "7".into(), ..MessageSummary::default() }])];
+    assert_eq!(events.blocking_recv(), Some((account, Event::Found("plan".into(), found))));
+    assert_eq!(events.blocking_recv(), Some((account, Event::Searched(places, "plan".into()))));
+    let spam = vec!["Spam".to_string()];
+    engine.send(account, Command::Search(spam.clone(), "plan".into()));
+    assert_eq!(events.blocking_recv(), Some((account, Event::Searched(spam, "plan".into()))));
     assert_eq!(events.blocking_recv(), Some((account, Event::Failed("no Spam".into()))));
     engine.send(account, Command::SetRead("INBOX".into(), "7".into(), true));
     assert_eq!(events.blocking_recv(), Some((account, Event::Read("INBOX".into(), "7".into(), true))));
@@ -546,4 +548,25 @@ fn tells_when_the_mail_server_cannot_be_reached() {
     let (engine, _events) = Engine::new(None, test_vault()).unwrap();
     let checked = engine.runtime.block_on(engine.check_account(account, "secret".into())).unwrap();
     assert!(checked.unwrap_err().starts_with("The mail server could not be reached"));
+}
+
+#[test]
+fn searches_what_is_kept_first_and_asks_the_server_only_the_last_query() {
+    let store = Store::in_memory().unwrap();
+    let kept = MessageSummary { id: "1".into(), subject: "The plan".into(), ..MessageSummary::default() };
+    store.set_messages("a@x", "INBOX", std::slice::from_ref(&kept)).unwrap();
+    let (mut engine, mut events) = Engine::new(Some(store), test_vault()).unwrap();
+    let account = engine.add(backends(Some("right")), Some("a@x".into()));
+    while !matches!(events.blocking_recv(), Some((_, Event::Folders(_)))) {}
+    let inbox = vec!["INBOX".to_string()];
+    engine.send(account, Command::Search(inbox.clone(), "pla".into()));
+    std::thread::sleep(Duration::from_millis(50));
+    engine.send(account, Command::Search(inbox.clone(), "plan".into()));
+    let found = |query: &str, message: MessageSummary| {
+        Some((account, Event::Found(query.into(), vec![("INBOX".into(), vec![message])])))
+    };
+    assert_eq!(events.blocking_recv(), found("pla", kept.clone()));
+    assert_eq!(events.blocking_recv(), found("plan", kept));
+    assert_eq!(events.blocking_recv(), found("plan", MessageSummary { id: "7".into(), ..MessageSummary::default() }));
+    assert_eq!(events.blocking_recv(), Some((account, Event::Searched(inbox, "plan".into()))));
 }

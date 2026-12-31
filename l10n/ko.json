@@ -2207,9 +2207,6 @@
   "mail.no_subject": {
     "message": "(제목 없음)"
   },
-  "mail.search.in_all_accounts": {
-    "message": "모든 계정의 “{query}”"
-  },
   "mail.search.in_all_folders": {
     "message": "모든 폴더의 “{query}”"
   },
@@ -2218,9 +2215,6 @@
   },
   "mail.search.scope.account": {
     "message": "모든 폴더"
-  },
-  "mail.search.scope.all": {
-    "message": "모든 계정"
   },
   "mail.search.scope.folder": {
     "message": "현재 폴더"

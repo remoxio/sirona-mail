@@ -2207,9 +2207,6 @@
   "mail.no_subject": {
     "message": "(Bez predmeta)"
   },
-  "mail.search.in_all_accounts": {
-    "message": "„{query}” u svim računima"
-  },
   "mail.search.in_all_folders": {
     "message": "„{query}” u svim mapama"
   },
@@ -2218,9 +2215,6 @@
   },
   "mail.search.scope.account": {
     "message": "Sve mape"
-  },
-  "mail.search.scope.all": {
-    "message": "Svi računi"
   },
   "mail.search.scope.folder": {
     "message": "Ova mapa"

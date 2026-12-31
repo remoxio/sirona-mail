@@ -10,6 +10,7 @@ use reqwest::{Client, Method, RequestBuilder, Response, StatusCode, Url};
 use serde::Deserialize;
 use serde::de::DeserializeOwned;
 use serde_json::{Value, json};
+use sm_core::wide_search::{Finds, search_each};
 use sm_core::{
     Attendee, AutoReply, Busy, Calendar, CalendarBackend, CalendarEvent, Contact, ContactBackend, Error, Folder,
     FolderChange, FolderRole, Headers, Identity, MailBackend, Mailbox, MessageBody, MessageSummary, NewAttachment,
@@ -26,6 +27,8 @@ isReminderOn,reminderMinutesBeforeStart,showAs,sensitivity";
 const FOLDER_FIELDS: &str = "id,displayName,childFolderCount,unreadItemCount,totalItemCount";
 const MESSAGE_FIELDS: &str = "id,subject,from,receivedDateTime,bodyPreview,isRead,flag,hasAttachments,toRecipients,ccRecipients,conversationId,categories";
 const PAGE: u32 = 250;
+// Graph searches find at most 1,000.
+const SEARCH_PAGES: usize = 4;
 const RETRIES: usize = 3;
 // Graph's most requests in one $batch.
 const BATCH: usize = 20;
@@ -129,6 +132,9 @@ struct GraphMessage {
     conversation_id: String,
     #[serde(default)]
     categories: Vec<String>,
+    // Only asked for by searches.
+    #[serde(default)]
+    parent_folder_id: String,
 }
 
 #[derive(Deserialize)]
@@ -1519,6 +1525,46 @@ impl MailBackend for GraphBackend {
         let mut found: Vec<MessageSummary> = page.value.into_iter().map(summary).collect();
         found.sort_by_key(|message| std::cmp::Reverse(message.date));
         Ok(found)
+    }
+
+    // The whole mailbox in one search, a page at a time.
+    async fn search_folders(
+        &mut self,
+        folders: &[String],
+        query: &str,
+        limit: u32,
+        found: &mut Finds<'_>,
+    ) -> Result<()> {
+        if folders.len() < 2 {
+            return search_each(self, folders, query, limit, found).await;
+        }
+        let (top, search) = (PAGE.to_string(), kql(query));
+        let fields = format!("{MESSAGE_FIELDS},parentFolderId");
+        let asked = [("$select", fields.as_str()), ("$search", search.as_str()), ("$top", top.as_str())];
+        let mut next = Some(self.url(&["me", "messages"], &asked)?);
+        let mut by: HashMap<String, Vec<MessageSummary>> = HashMap::new();
+        for page in 0..SEARCH_PAGES {
+            let Some(url) = next.take() else { break };
+            let answer: Page<GraphMessage> = match self.get(url, None).await {
+                // Some shares give only their folders.
+                Err(Error::Other(_)) if page == 0 => return search_each(self, folders, query, limit, found).await,
+                answer => answer?,
+            };
+            for message in answer.value {
+                if folders.contains(&message.parent_folder_id) {
+                    by.entry(message.parent_folder_id.clone()).or_default().push(summary(message));
+                }
+            }
+            by.values_mut().for_each(|list| list.sort_by_key(|message| std::cmp::Reverse(message.date)));
+            next = answer.next.map(|link| Url::parse(&link).map_err(other)).transpose()?;
+            if !found(by.clone().into_iter().collect()) {
+                return Ok(());
+            }
+        }
+        if next.is_none() {
+            found(folders.iter().map(|id| (id.clone(), by.remove(id).unwrap_or_default())).collect());
+        }
+        Ok(())
     }
 }
 

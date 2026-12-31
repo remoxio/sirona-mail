@@ -2207,9 +2207,6 @@
   "mail.no_subject": {
     "message": "（無主旨）"
   },
-  "mail.search.in_all_accounts": {
-    "message": "所有帳戶中的「{query}」"
-  },
   "mail.search.in_all_folders": {
     "message": "所有資料夾中的「{query}」"
   },
@@ -2218,9 +2215,6 @@
   },
   "mail.search.scope.account": {
     "message": "所有資料夾"
-  },
-  "mail.search.scope.all": {
-    "message": "所有帳戶"
   },
   "mail.search.scope.folder": {
     "message": "此資料夾"

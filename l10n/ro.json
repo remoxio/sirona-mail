@@ -2207,9 +2207,6 @@
   "mail.no_subject": {
     "message": "(Fără subiect)"
   },
-  "mail.search.in_all_accounts": {
-    "message": "„{query}” în toate conturile"
-  },
   "mail.search.in_all_folders": {
     "message": "„{query}” în toate folderele"
   },
@@ -2218,9 +2215,6 @@
   },
   "mail.search.scope.account": {
     "message": "Toate folderele"
-  },
-  "mail.search.scope.all": {
-    "message": "Toate conturile"
   },
   "mail.search.scope.folder": {
     "message": "Acest folder"

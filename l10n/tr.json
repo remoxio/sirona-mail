@@ -2207,9 +2207,6 @@
   "mail.no_subject": {
     "message": "(Konu yok)"
   },
-  "mail.search.in_all_accounts": {
-    "message": "Tüm hesaplarda “{query}”"
-  },
   "mail.search.in_all_folders": {
     "message": "Tüm klasörlerde “{query}”"
   },
@@ -2218,9 +2215,6 @@
   },
   "mail.search.scope.account": {
     "message": "Tüm klasörler"
-  },
-  "mail.search.scope.all": {
-    "message": "Tüm hesaplar"
   },
   "mail.search.scope.folder": {
     "message": "Bu klasör"

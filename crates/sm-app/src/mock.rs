@@ -855,6 +855,7 @@ pub fn start(engine: &mut Engine) -> Vec<Account> {
             let backends = Backends {
                 folders: sample.clone(),
                 messages: sample.clone(),
+                searches: sample.clone(),
                 outbox: sample.clone(),
                 calendar: Some(sample.clone()),
                 contacts: Some(sample),

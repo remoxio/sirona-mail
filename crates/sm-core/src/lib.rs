@@ -702,6 +702,16 @@ pub trait MailBackend: Send {
         query: &str,
         limit: u32,
     ) -> impl Future<Output = Result<Vec<MessageSummary>>> + Send;
+    // The same in many folders, answered as they come.
+    fn search_folders(
+        &mut self,
+        folders: &[String],
+        query: &str,
+        limit: u32,
+        found: &mut wide_search::Finds<'_>,
+    ) -> impl Future<Output = Result<()>> + Send {
+        wide_search::search_each(self, folders, query, limit, found)
+    }
     // Whole messages as received, put into a folder as read.
     fn import(&mut self, _folder: &str, _messages: &[Vec<u8>]) -> impl Future<Output = Result<()>> + Send {
         async { Err(other("this account cannot take imported mail")) }

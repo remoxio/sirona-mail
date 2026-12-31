@@ -2207,9 +2207,6 @@
   "mail.no_subject": {
     "message": "(Без тема)"
   },
-  "mail.search.in_all_accounts": {
-    "message": "„{query}“ във всички акаунти"
-  },
   "mail.search.in_all_folders": {
     "message": "„{query}“ във всички папки"
   },
@@ -2218,9 +2215,6 @@
   },
   "mail.search.scope.account": {
     "message": "Всички папки"
-  },
-  "mail.search.scope.all": {
-    "message": "Всички акаунти"
   },
   "mail.search.scope.folder": {
     "message": "Тази папка"

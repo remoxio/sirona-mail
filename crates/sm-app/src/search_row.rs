@@ -59,7 +59,7 @@ impl MailWindow {
         let (mail, scope) = (cx.weak_entity(), self.scope);
         Button::new("scope").ghost().tool_button().small().label(scope_name(scope)).dropdown_caret(true).dropdown_menu(
             move |menu, _, _| {
-                wide_search::SCOPES.iter().fold(menu, |menu, &(of, _)| {
+                wide_search::SCOPES.iter().fold(menu, |menu, &of| {
                     let mail = mail.clone();
                     menu.item(PopupMenuItem::new(scope_name(of)).checked(of == scope).on_click(move |_, _, cx| {
                         let _ = mail.update(cx, |mail, cx| {
@@ -77,6 +77,5 @@ fn scope_name(scope: wide_search::Scope) -> String {
     match scope {
         wide_search::Scope::Folder => sm_core::t!("mail.search.scope.folder"),
         wide_search::Scope::Account => sm_core::t!("mail.search.scope.account"),
-        wide_search::Scope::All => sm_core::t!("mail.search.scope.all"),
     }
 }

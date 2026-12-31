@@ -2207,9 +2207,6 @@
   "mail.no_subject": {
     "message": "(Sans objet)"
   },
-  "mail.search.in_all_accounts": {
-    "message": "« {query} » dans tous les comptes"
-  },
   "mail.search.in_all_folders": {
     "message": "« {query} » dans tous les dossiers"
   },
@@ -2218,9 +2215,6 @@
   },
   "mail.search.scope.account": {
     "message": "Tous les dossiers"
-  },
-  "mail.search.scope.all": {
-    "message": "Tous les comptes"
   },
   "mail.search.scope.folder": {
     "message": "Ce dossier"

@@ -8,10 +8,7 @@ impl MailWindow {
     pub(crate) fn typed(&mut self, index: usize, query: String, cx: &mut Context<Self>) {
         self.query[index] = query;
         if index == 0 {
-            self.typing = Some(cx.spawn(async move |this, cx| {
-                cx.background_executor().timer(std::time::Duration::from_millis(400)).await;
-                let _ = this.update(cx, |this, cx| this.search_mail(cx));
-            }));
+            self.search_mail(cx);
         }
         if index == 2 {
             self.typing = Some(cx.spawn(async move |this, cx| {
@@ -30,29 +27,19 @@ impl MailWindow {
 
     pub(crate) fn search_mail(&mut self, cx: &mut Context<Self>) {
         let (account, query) = (self.selected.0, self.query[0].clone());
-        if self.scope != wide_search::Scope::Folder {
-            let key = (query.clone(), self.scope);
-            if !query.is_empty() && self.found_wide.as_ref().is_none_or(|(searched, _)| *searched != key) {
-                self.found_wide = Some((key, HashMap::new()));
-                let accounts = match self.scope {
-                    wide_search::Scope::All => {
-                        (0..self.accounts.len()).filter(|at| self.offers(*at, View::Mail)).collect()
-                    }
-                    _ => vec![account],
-                };
-                for at in accounts {
-                    let folders = wide_search::folders(&self.accounts[at].folders);
-                    self.engine.send(at, Command::SearchFolders(folders, query.clone()));
-                }
+        let folders = match self.scope {
+            wide_search::Scope::Folder => self.current().map(|folder| vec![folder.id.clone()]).unwrap_or_default(),
+            wide_search::Scope::Account => {
+                self.accounts.get(account).map(|account| wide_search::folders(&account.folders)).unwrap_or_default()
             }
-            cx.notify();
-            return;
-        }
-        if let Some(folder) = self.current().map(|folder| folder.id.clone())
-            && !query.is_empty()
-            && self.found.as_ref().is_none_or(|(key, _)| *key != (account, folder.clone(), query.clone()))
+        };
+        if !query.is_empty()
+            && !folders.is_empty()
+            && !self.found.as_ref().is_some_and(|found| found.is(account, &folders, &query))
         {
-            self.engine.send(account, Command::Search(folder, query));
+            let last = self.found.take();
+            self.found = Some(wide_search::Search::next(last, account, folders.clone(), query.clone()));
+            self.engine.send(account, Command::Search(folders, query));
         }
         cx.notify();
     }
@@ -63,8 +50,7 @@ impl MailWindow {
         if self.query[0].is_empty() {
             return self.messages.get(&key);
         }
-        let searched = (key.0, key.1, self.query[0].clone());
-        self.found.as_ref().filter(|(found, _)| *found == searched).map(|(_, messages)| messages)
+        self.found.as_ref()?.list(key.0, &key.1)
     }
 
     // Conversations only in the newest-first list, as in Outlook.
@@ -109,7 +95,6 @@ impl MailWindow {
             _ if query.is_empty() => name.clone(),
             wide_search::Scope::Folder => sm_core::t!("mail.search.in_folder", query = query, folder = name),
             wide_search::Scope::Account => sm_core::t!("mail.search.in_all_folders", query = query),
-            wide_search::Scope::All => sm_core::t!("mail.search.in_all_accounts", query = query),
         };
         let theme = cx.theme();
         let (border, muted) = (theme.border, theme.muted_foreground);
@@ -389,22 +374,21 @@ impl MailWindow {
         pane.child(div().relative().flex_1().min_h_0().child(scrolled).vertical_scrollbar(&self.list_scroll))
     }
 
-    // Every account's results, newest first, each opening in a tab.
+    // Every folder's results, newest first, each opening in a tab.
     pub(crate) fn wide_results(&self, cx: &mut Context<Self>) -> AnyElement {
         let muted = cx.theme().muted_foreground;
-        let wanted = (self.query[0].clone(), self.scope);
-        let by = self.found_wide.as_ref().filter(|(searched, by)| *searched == wanted && !by.is_empty());
-        let Some((_, by)) = by else {
-            return placeholder(IconName::Search, sm_core::t!("mail.list.searching"), muted).into_any_element();
-        };
-        let mut rows: Vec<(usize, &str, &MessageSummary)> = by
-            .iter()
-            .flat_map(|(account, list)| list.iter().map(move |(folder, message)| (*account, folder.as_str(), message)))
-            .collect();
+        let account = self.selected.0;
+        let found = self.found.as_ref().filter(|found| found.account == account);
+        let mut rows = found.map(|found| found.rows()).unwrap_or_default();
         if rows.is_empty() {
-            return placeholder(IconName::Search, sm_core::t!("mail.list.no_results"), muted).into_any_element();
+            return match found.is_some_and(|found| found.done) {
+                true => placeholder(IconName::Search, sm_core::t!("mail.list.no_results"), muted).into_any_element(),
+                false => loading("wide-loading", IconName::Search, sm_core::t!("mail.list.searching"), muted),
+            };
         }
-        rows.sort_by_key(|(_, _, message)| std::cmp::Reverse(message.date));
+        // shortcut: the newest 500 are drawn; a virtual list when more are wanted.
+        rows.truncate(500);
+        let rows: Vec<_> = rows.into_iter().map(|(folder, message)| (account, folder, message)).collect();
         self.elsewhere_list(&rows, cx)
     }
 

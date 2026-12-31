@@ -2207,9 +2207,6 @@
   "mail.no_subject": {
     "message": "(Sense assumpte)"
   },
-  "mail.search.in_all_accounts": {
-    "message": "«{query}» a tots els comptes"
-  },
   "mail.search.in_all_folders": {
     "message": "«{query}» a totes les carpetes"
   },
@@ -2218,9 +2215,6 @@
   },
   "mail.search.scope.account": {
     "message": "Totes les carpetes"
-  },
-  "mail.search.scope.all": {
-    "message": "Tots els comptes"
   },
   "mail.search.scope.folder": {
     "message": "Aquesta carpeta"

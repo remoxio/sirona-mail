@@ -2207,9 +2207,6 @@
   "mail.no_subject": {
     "message": "(Uten emne)"
   },
-  "mail.search.in_all_accounts": {
-    "message": "«{query}» i alle kontoer"
-  },
   "mail.search.in_all_folders": {
     "message": "«{query}» i alle mapper"
   },
@@ -2218,9 +2215,6 @@
   },
   "mail.search.scope.account": {
     "message": "Alle mapper"
-  },
-  "mail.search.scope.all": {
-    "message": "Alle kontoer"
   },
   "mail.search.scope.folder": {
     "message": "Denne mappen"

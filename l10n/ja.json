@@ -2207,9 +2207,6 @@
   "mail.no_subject": {
     "message": "(件名なし)"
   },
-  "mail.search.in_all_accounts": {
-    "message": "すべてのアカウントで “{query}”"
-  },
   "mail.search.in_all_folders": {
     "message": "すべてのフォルダーで “{query}”"
   },
@@ -2218,9 +2215,6 @@
   },
   "mail.search.scope.account": {
     "message": "すべてのフォルダー"
-  },
-  "mail.search.scope.all": {
-    "message": "すべてのアカウント"
   },
   "mail.search.scope.folder": {
     "message": "このフォルダー"

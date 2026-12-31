@@ -157,6 +157,17 @@ async fn mail<B: MailBackend>(report: &mut Report, kind: &str, backend: &mut B, 
         found.is_some_and(|found| found.iter().any(|m| m.subject == subject)),
         &subject,
     );
+    let everywhere = wide_search::folders(&folders);
+    let (mut answers, mut found) = (0, false);
+    let mut take = |some: wide_search::Found| {
+        answers += 1;
+        found |= some.iter().any(|(folder, list)| *folder == inbox && list.iter().any(|m| m.subject == subject));
+        true
+    };
+    let started = std::time::Instant::now();
+    report.note(&step("search all folders"), backend.search_folders(&everywhere, &subject, 20, &mut take).await);
+    let detail = format!("{} folders, {answers} answers, {:?}", everywhere.len(), started.elapsed());
+    report.check(&step("search all folders finds it"), found, detail);
     report.note(&step("categorize"), backend.categorize(&inbox, std::slice::from_ref(&message.id), "Live", true).await);
 
     let draft = Outgoing { subject: format!("{subject} draft"), ..outgoing.clone() };

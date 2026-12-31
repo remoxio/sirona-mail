@@ -2207,9 +2207,6 @@
   "mail.no_subject": {
     "message": "(कोई विषय नहीं)"
   },
-  "mail.search.in_all_accounts": {
-    "message": "सभी खातों में “{query}”"
-  },
   "mail.search.in_all_folders": {
     "message": "सभी फ़ोल्डरों में “{query}”"
   },
@@ -2218,9 +2215,6 @@
   },
   "mail.search.scope.account": {
     "message": "सभी फ़ोल्डर"
-  },
-  "mail.search.scope.all": {
-    "message": "सभी खाते"
   },
   "mail.search.scope.folder": {
     "message": "यह फ़ोल्डर"

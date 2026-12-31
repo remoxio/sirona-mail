@@ -2207,9 +2207,6 @@
   "mail.no_subject": {
     "message": "(Nav tēmas)"
   },
-  "mail.search.in_all_accounts": {
-    "message": "“{query}” visos kontos"
-  },
   "mail.search.in_all_folders": {
     "message": "“{query}” visās mapēs"
   },
@@ -2218,9 +2215,6 @@
   },
   "mail.search.scope.account": {
     "message": "Visas mapes"
-  },
-  "mail.search.scope.all": {
-    "message": "Visi konti"
   },
   "mail.search.scope.folder": {
     "message": "Šī mape"

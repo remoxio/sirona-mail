@@ -2207,9 +2207,6 @@
   "mail.no_subject": {
     "message": "(Ei aihetta)"
   },
-  "mail.search.in_all_accounts": {
-    "message": "”{query}” kaikilla tileillä"
-  },
   "mail.search.in_all_folders": {
     "message": "”{query}” kaikissa kansioissa"
   },
@@ -2218,9 +2215,6 @@
   },
   "mail.search.scope.account": {
     "message": "Kaikki kansiot"
-  },
-  "mail.search.scope.all": {
-    "message": "Kaikki tilit"
   },
   "mail.search.scope.folder": {
     "message": "Tämä kansio"

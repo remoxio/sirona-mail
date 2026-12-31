@@ -2207,9 +2207,6 @@
   "mail.no_subject": {
     "message": "(Inget ämne)"
   },
-  "mail.search.in_all_accounts": {
-    "message": "”{query}” i alla konton"
-  },
   "mail.search.in_all_folders": {
     "message": "”{query}” i alla mappar"
   },
@@ -2218,9 +2215,6 @@
   },
   "mail.search.scope.account": {
     "message": "Alla mappar"
-  },
-  "mail.search.scope.all": {
-    "message": "Alla konton"
   },
   "mail.search.scope.folder": {
     "message": "Den här mappen"

@@ -2207,9 +2207,6 @@
   "mail.no_subject": {
     "message": "(Brak tematu)"
   },
-  "mail.search.in_all_accounts": {
-    "message": "„{query}” na wszystkich kontach"
-  },
   "mail.search.in_all_folders": {
     "message": "„{query}” we wszystkich folderach"
   },
@@ -2218,9 +2215,6 @@
   },
   "mail.search.scope.account": {
     "message": "Wszystkie foldery"
-  },
-  "mail.search.scope.all": {
-    "message": "Wszystkie konta"
   },
   "mail.search.scope.folder": {
     "message": "Ten folder"
