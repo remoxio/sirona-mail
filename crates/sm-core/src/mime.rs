@@ -1,4 +1,5 @@
 // Reading whole messages and their headers, for backends that get raw MIME.
+use base64::Engine as _;
 use mail_parser::{MessageParser, MimeHeaders, PartType};
 
 use crate::{Attachment, Headers, Mailbox, MessageBody, MessageSummary, Result};
@@ -106,20 +107,40 @@ pub fn summary(id: &str, raw: &[u8], date: i64) -> Option<MessageSummary> {
     })
 }
 
-// Its body with the attachments listed, each by its place among them.
+fn mime_of(part: &mail_parser::MessagePart) -> String {
+    part.content_type()
+        .map(|kind| format!("{}/{}", kind.ctype(), kind.subtype().unwrap_or("octet-stream")))
+        .unwrap_or_else(|| "application/octet-stream".into())
+}
+
+// Its body with the pictures it shows put in, and the other attachments listed, each by its place among all.
 pub fn read_whole(raw: &[u8]) -> Result<MessageBody> {
     let mut body = read(raw)?;
     let message = MessageParser::default().parse(raw).ok_or_else(|| crate::other("the message could not be read"))?;
+    let mut shown = Vec::new();
+    if let Some(page) = body.html.as_mut().filter(|page| page.contains("cid:")) {
+        let named =
+            |(at, part)| Some((at, part, format!("cid:{}", MimeHeaders::content_id(part)?.trim_matches(['<', '>']))));
+        let mut pictures: Vec<(usize, &mail_parser::MessagePart, String)> =
+            message.attachments().enumerate().filter_map(named).collect();
+        // Longest first: "cid:a" is also how "cid:a1" starts.
+        pictures.sort_by_key(|(_, _, cid)| std::cmp::Reverse(cid.len()));
+        for (at, part, cid) in pictures.into_iter().filter(|(_, _, cid)| cid.len() > 4) {
+            if page.contains(&cid) {
+                let data = base64::engine::general_purpose::STANDARD.encode(part.contents());
+                *page = page.replace(&cid, &format!("data:{};base64,{data}", mime_of(part)));
+                shown.push(at);
+            }
+        }
+    }
     body.attachments = message
         .attachments()
         .enumerate()
+        .filter(|(at, _)| !shown.contains(at))
         .map(|(at, part)| Attachment {
             id: at.to_string(),
             name: part.attachment_name().unwrap_or("attachment").to_string(),
-            mime: part
-                .content_type()
-                .map(|kind| format!("{}/{}", kind.ctype(), kind.subtype().unwrap_or("octet-stream")))
-                .unwrap_or_else(|| "application/octet-stream".into()),
+            mime: mime_of(part),
             size: part.contents().len() as u64,
         })
         .collect();
@@ -203,5 +224,24 @@ mod tests {
             ("plan.pdf", "application/pdf")
         );
         assert_eq!(attachment(MAIL, "0").as_deref(), Some(&b"%PDF"[..]));
+    }
+
+    #[test]
+    fn puts_the_pictures_a_mail_shows_into_it() {
+        let part =
+            |id: &str, data: &str| format!("--b\r\nContent-Type: image/png\r\nContent-ID: <{id}>\r\n\r\n{data}\r\n");
+        let raw = format!(
+            "Content-Type: multipart/related; boundary=b\r\n\r\n--b\r\nContent-Type: text/html\r\n\r\n<img src=\"cid:p1\"><img src=\"cid:p10\">\r\n{}{}{}--b--\r\n",
+            part("p1", "one"),
+            part("p10", "ten"),
+            part("other", "x")
+        );
+        let body = read_whole(raw.as_bytes()).unwrap();
+        let html = body.html.unwrap();
+        assert!(
+            html.contains("data:image/png;base64,b25l\"") && html.contains("data:image/png;base64,dGVu\""),
+            "{html}"
+        );
+        assert_eq!((body.attachments.len(), body.attachments[0].id.as_str()), (1, "2"));
     }
 }

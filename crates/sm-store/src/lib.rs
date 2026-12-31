@@ -295,6 +295,14 @@ CREATE TABLE note (
 PRAGMA user_version = 24;
 COMMIT;";
 
+// Mails kept without the pictures inside them are fetched again.
+const INLINE_PICTURES: &str = "BEGIN;
+DELETE FROM attachment WHERE EXISTS (SELECT 1 FROM message_body AS body WHERE body.account_id = attachment.account_id
+    AND body.folder = attachment.folder AND body.id = attachment.message_id AND body.html LIKE '%cid:%');
+DELETE FROM message_body WHERE html LIKE '%cid:%';
+PRAGMA user_version = 25;
+COMMIT;";
+
 const REPEATS: [Repeat; 7] =
     [Repeat::Never, Repeat::Daily, Repeat::Weekdays, Repeat::Weekly, Repeat::Monthly, Repeat::Yearly, Repeat::Other];
 
@@ -548,6 +556,9 @@ impl Store {
         }
         if version < 24 {
             connection.execute_batch(NOTES)?;
+        }
+        if version < 25 {
+            connection.execute_batch(INLINE_PICTURES)?;
         }
         Ok(Self { connection: Mutex::new(connection) })
     }
@@ -1171,6 +1182,27 @@ mod tests {
         let store = Store::with(connection).unwrap();
         assert_eq!(store.messages("a@x", "INBOX").unwrap().unwrap()[0].id, "42");
         assert_eq!(store.body("a@x", "INBOX", "42").unwrap(), None, "fetched again to list its attachments");
+    }
+
+    #[test]
+    fn fetches_mails_without_their_pictures_again() {
+        let store = Store::in_memory().unwrap();
+        store.set_messages("a@x", "INBOX", &[message("1", 100), message("2", 200)]).unwrap();
+        let file = Attachment { id: "0".into(), name: "a.png".into(), mime: "image/png".into(), size: 1 };
+        let body = |html: &str| MessageBody {
+            html: Some(html.into()),
+            attachments: vec![file.clone()],
+            ..MessageBody::plain("text")
+        };
+        store.set_body("a@x", "INBOX", "1", &body("<img src='cid:a'>")).unwrap();
+        store.set_body("a@x", "INBOX", "2", &body("<p>hi</p>")).unwrap();
+        let connection = store.connection.into_inner().unwrap();
+        connection.pragma_update(None, "user_version", 24).unwrap();
+        let store = Store::with(connection).unwrap();
+        assert_eq!(store.body("a@x", "INBOX", "1").unwrap(), None);
+        assert_eq!(store.body("a@x", "INBOX", "2").unwrap(), Some(body("<p>hi</p>")));
+        let left: i64 = store.lock().query_row("SELECT COUNT(*) FROM attachment", [], |row| row.get(0)).unwrap();
+        assert_eq!(left, 1);
     }
 
     #[test]
