@@ -2,12 +2,14 @@
 use gpui_kit::assets::IconName;
 use gpui_kit::component::button::{Button, ButtonVariants};
 use gpui_kit::component::notification::Notification;
+use gpui_kit::component::tooltip::Tooltip;
 use gpui_kit::component::{ActiveTheme, Disableable, Icon, Sizable, StyledExt, WindowExt, h_flex, v_flex};
 use gpui_kit::prelude::FluentBuilder;
 use gpui_kit::*;
-use sm_core::{Mailbox, Outgoing, Reply, ics_uid};
+use sm_core::{Mailbox, Outgoing, Reply, Standing, ics_uid};
 use sm_engine::{Command, Invitation};
 
+use crate::html_view::HtmlHost;
 use crate::{MailWindow, calendar_view};
 
 // The reply, its button's id and label key, and its word for the messages' selects.
@@ -73,6 +75,40 @@ impl MailWindow {
         Mailbox { name, address }
     }
 
+    fn invitation_key(&self, account: usize, uid: String) -> (String, String) {
+        (self.accounts[account].address.clone(), uid)
+    }
+
+    // Each time an invitation is opened: it may have been answered elsewhere.
+    pub fn ask_standing(&mut self) {
+        let key = self.open_key();
+        if key == self.standing_of {
+            return;
+        }
+        self.standing_of = key.clone();
+        let Some((account, folder, id)) = key else { return };
+        let body = self.bodies.get(&(account, folder, id.clone()));
+        let Some(text) = body.and_then(|body| body.invitation.clone()) else { return };
+        if sm_engine::invitation(&text).is_some_and(|found| found.method == "REQUEST") {
+            let me = self.me(account);
+            self.engine.send(account, Command::Standing(text, id, me));
+        }
+    }
+
+    pub fn stands(&mut self, account: usize, text: &str, standing: Option<Standing>) {
+        let (Some(uid), Some(standing)) = (ics_uid(text), standing) else { return };
+        let key = self.invitation_key(account, uid);
+        // An answer on its way is newer.
+        if self.answers.get(&key).is_some_and(|(_, done)| !done) {
+            return;
+        }
+        match standing.answer {
+            Reply::Waiting => self.answers.remove(&key),
+            answer => self.answers.insert(key.clone(), (Some(answer), true)),
+        };
+        self.standings.insert(key, standing);
+    }
+
     pub fn invitation_card(&self, account: usize, text: &str, cx: &mut Context<Self>) -> Option<AnyElement> {
         let Invitation { method, uid, event } = sm_engine::invitation(text)?;
         let theme = cx.theme();
@@ -82,7 +118,9 @@ impl MailWindow {
             true => organizer.address.clone(),
             false => organizer.name.clone(),
         });
-        let state = self.answers.get(&uid).copied();
+        let key = self.invitation_key(account, uid);
+        let state = self.answers.get(&key).copied();
+        let standing = self.standings.get(&key);
         let line = |text: String| div().text_xs().text_color(muted).child(text);
         let mut actions = h_flex().gap_2().flex_wrap();
         let note = match method.as_str() {
@@ -100,7 +138,14 @@ impl MailWindow {
                     })));
                 }
                 match state {
-                    Some((Some(answer), true)) => Some(sm_core::t!("invitation.you_answered", answer = said(answer))),
+                    Some((Some(answer), true)) => {
+                        let told = sm_core::t!("invitation.you_answered", answer = said(answer));
+                        let at = standing.and_then(|standing| chrono::DateTime::from_timestamp(standing.at?, 0));
+                        Some(match at.map(|at| at.with_timezone(&chrono::Local).naive_local()) {
+                            Some(at) => format!("{told} {}", sm_core::dates::at(at, &sm_core::t!("reading.date"))),
+                            None => told,
+                        })
+                    }
                     Some((_, false)) => Some(sm_core::t!("invitation.answering")),
                     _ => None,
                 }
@@ -152,6 +197,7 @@ impl MailWindow {
                                 .filter(|_| method != "REPLY")
                                 .map(|who| line(sm_core::t!("invitation.organizer", who = who))),
                         )
+                        .children(standing.and_then(|standing| others(standing, muted)))
                         .children(note.map(|note| div().pt_1().text_sm().child(note)))
                         .when(method == "REQUEST" || method == "CANCEL", |card| {
                             card.child(div().pt_1().child(actions))
@@ -163,7 +209,8 @@ impl MailWindow {
 
     fn answer_invitation(&mut self, account: usize, text: String, answer: Option<Reply>, cx: &mut Context<Self>) {
         let Some(uid) = ics_uid(&text) else { return };
-        self.answers.insert(uid, (answer, false));
+        let key = self.invitation_key(account, uid);
+        self.answers.insert(key, (answer, false));
         let me = self.me(account);
         self.engine.send(account, Command::AnswerInvitation(text, answer, me));
         cx.notify();
@@ -178,16 +225,17 @@ impl MailWindow {
         window: &mut Window,
         cx: &mut Context<Self>,
     ) {
-        let Some(uid) = ics_uid(&text) else { return };
+        let Some(key) = ics_uid(&text).map(|uid| self.invitation_key(account, uid)) else { return };
         let mail = match result {
             Ok(mail) => mail,
             Err(reason) => {
-                self.answers.remove(&uid);
+                self.answers.remove(&key);
                 let note = Notification::error(sm_core::t!("invitation.answer_failed", reason = reason));
                 return window.push_notification(note, cx);
             }
         };
-        self.answers.insert(uid, (answer, true));
+        self.standings.remove(&key);
+        self.answers.insert(key, (answer, true));
         self.events.retain(|(at, ..), _| *at != account);
         if account == self.selected.0 {
             self.load(true);
@@ -208,4 +256,26 @@ impl MailWindow {
         self.composed += 1;
         self.engine.send(account, Command::Send(self.composed, reply));
     }
+}
+
+// How many answered what, their names on hover; none while the calendar knows of no answer.
+fn others(standing: &Standing, muted: Hsla) -> Option<AnyElement> {
+    let answers = [
+        (Reply::Accepted, sm_core::t!("calendar.card.accepted")),
+        (Reply::Tentative, sm_core::t!("calendar.card.tentative")),
+        (Reply::Declined, sm_core::t!("calendar.card.declined")),
+        (Reply::Waiting, sm_core::t!("calendar.card.no_reply")),
+    ];
+    if standing.attendees.iter().all(|attendee| attendee.reply == Reply::Waiting) {
+        return None;
+    }
+    let counted = answers.into_iter().enumerate().filter_map(|(at, (reply, label))| {
+        let who = standing.attendees.iter().filter(|attendee| attendee.reply == reply);
+        let names: Vec<String> = who.map(|attendee| sm_core::respond::shown(&attendee.mailbox)).collect();
+        let count = (!names.is_empty()).then(|| format!("{label}: {}", names.len()))?;
+        let names = SharedString::from(names.join("\n"));
+        let tip = move |window: &mut Window, cx: &mut App| Tooltip::new(names.clone()).build(window, cx);
+        Some(div().id(("answers", at)).child(count).tooltip(tip))
+    });
+    Some(h_flex().gap_3().text_xs().text_color(muted).children(counted).into_any_element())
 }

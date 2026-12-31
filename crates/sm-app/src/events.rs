@@ -120,6 +120,7 @@ impl MailWindow {
                 self.note_changed(account, result, window, cx)
             }
             Event::FeedChecked(link, result) => self.feed_checked(link, result, cx),
+            Event::Standing(text, standing) => self.stands(account, &text, standing),
             Event::Answered(text, answer, result) => self.answered(account, text, answer, result, window, cx),
             Event::ReplyTaken(changed) => {
                 if changed {

@@ -143,8 +143,11 @@ struct MailWindow {
     restarting: Option<Task<()>>,
     // The dialog waiting for a link to be checked.
     subscribing: Option<WeakEntity<calendar_dialog::CalendarDialog>>,
-    // Invitations by UID: the answer given, and whether the server has it.
-    answers: HashMap<String, (Option<sm_core::Reply>, bool)>,
+    // Invitations by address and UID: the answer given, and whether the server has it.
+    answers: HashMap<(String, String), (Option<sm_core::Reply>, bool)>,
+    // The same, as the calendar tells them, and the mail last asked about.
+    standings: HashMap<(String, String), sm_core::Standing>,
+    standing_of: Option<html_view::BodyKey>,
     // Guests' replies already handed to the calendar.
     replies_taken: HashSet<String>,
     // Reminders shown, so each comes once.
@@ -638,6 +641,8 @@ impl MailWindow {
             answered: sm_engine::load_state(&profile, receipts::ANSWERED),
             filter: list_filter::Filter::All,
             answers: HashMap::new(),
+            standings: HashMap::new(),
+            standing_of: None,
             replies_taken: HashSet::new(),
             _reminders: Self::start_reminders(window, cx),
             collapsed: HashSet::new(),
@@ -1444,6 +1449,7 @@ impl Render for MailWindow {
             };
         }
         self.sync_html(window, cx);
+        self.ask_standing();
         #[cfg(target_os = "macos")]
         if window.is_window_active() {
             menus::show(self, cx);

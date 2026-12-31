@@ -523,6 +523,12 @@ async fn answer<M: MailBackend, C: CalendarBackend>(
         return report.check(&step("invitation attached"), false, &message.subject);
     };
     report.note(&step("accept"), cal.answer_invitation(&invitation, Some(Reply::Accepted), &mailbox(me)).await);
+    let standing = report.note(&step("standing"), cal.standing(&invitation, &message.id, &mailbox(me)).await).flatten();
+    report.check(
+        &step("accepted in the calendar"),
+        standing.as_ref().is_some_and(|standing| standing.answer == Reply::Accepted),
+        format!("{standing:?}"),
+    );
 }
 
 #[test]

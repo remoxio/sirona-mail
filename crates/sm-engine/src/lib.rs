@@ -95,6 +95,8 @@ pub enum Command {
     ExportEvents(String, PathBuf),
     // An invitation's text answered (none: a cancelled event taken out), as this address.
     AnswerInvitation(String, Option<Reply>, Mailbox),
+    // How an invitation stands in the calendar: its text, its message's id, and this address.
+    Standing(String, String, Mailbox),
     // A guest's reply, for the organizer at this address.
     TakeReply(String, Mailbox),
     Contacts,
@@ -151,6 +153,8 @@ pub enum Event {
     FeedChecked(String, Result<Option<String>, String>),
     // The invitation and answer; Ok(true) when the organizer is still to be told by mail.
     Answered(String, Option<Reply>, Result<bool, String>),
+    // The invitation's text; none when it is not in the calendar or could not be asked.
+    Standing(String, Option<sm_core::Standing>),
     // True when a guest's reply changed an event.
     ReplyTaken(bool),
     Contacts(Vec<Contact>),
@@ -277,6 +281,7 @@ impl Handle {
             | Command::SaveNote(..)
             | Command::DeleteNote(_)
             | Command::AnswerInvitation(..)
+            | Command::Standing(..)
             | Command::TakeReply(..) => self.calendar.as_ref(),
             Command::Contacts
             | Command::SaveContact(..)
@@ -681,6 +686,7 @@ impl Engine {
                 | Command::SaveNote(..)
                 | Command::DeleteNote(_)
                 | Command::AnswerInvitation(..)
+                | Command::Standing(..)
                 | Command::TakeReply(..)
         );
         let contacts = matches!(
@@ -1180,6 +1186,10 @@ impl<B: CalendarBackend + 'static> Worker for Calendars<B> {
                 let mail = self.0.answer_invitation(&text, answer, &me).await?;
                 Ok(Event::Answered(text, answer, Ok(mail)))
             }
+            Command::Standing(text, message, me) => {
+                let standing = self.0.standing(&text, &message, &me).await?;
+                Ok(Event::Standing(text, standing))
+            }
             Command::TakeReply(text, me) => Ok(Event::ReplyTaken(self.0.take_reply(&text, &me).await?)),
             Command::Tasks => {
                 let (lists, mut tasks) = self.0.tasks().await?;
@@ -1368,6 +1378,7 @@ fn answer(command: &Command, reason: String) -> Option<Event> {
         Command::SaveContact(..) | Command::DeleteContact(_) => Some(Event::ContactChanged(Err(reason))),
         Command::Directory(query) => Some(Event::Directory(query.clone(), Err(reason))),
         Command::AnswerInvitation(text, answer, _) => Some(Event::Answered(text.clone(), *answer, Err(reason))),
+        Command::Standing(text, ..) => Some(Event::Standing(text.clone(), None)),
         // The composer falls back to the account's address.
         Command::Identities => Some(Event::Identities(Vec::new())),
         _ => None,
@@ -1419,6 +1430,7 @@ fn stored(store: &Store, address: &str, command: &Command) -> sm_store::Result<O
         | Command::ImportContacts(_)
         | Command::ExportContacts(_)
         | Command::AnswerInvitation(..)
+        | Command::Standing(..)
         | Command::TakeReply(..)
         | Command::SetRead(..)
         | Command::Flag(..)

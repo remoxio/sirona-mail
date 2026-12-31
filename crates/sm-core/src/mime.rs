@@ -62,6 +62,13 @@ pub fn mailboxes(list: Option<&mail_parser::Address>) -> Vec<Mailbox> {
         })
         .collect()
 }
+
+// The people in one header's raw value.
+pub fn people(value: &str) -> Vec<Mailbox> {
+    let raw = format!("To: {}\r\n\r\n", value.replace(['\r', '\n'], " "));
+    MessageParser::default().parse(raw.as_bytes()).map(|message| mailboxes(message.to())).unwrap_or_default()
+}
+
 pub fn headers(message: &mail_parser::Message) -> Headers {
     let references = message.references().as_text_list().unwrap_or_default();
     Headers {
@@ -69,6 +76,8 @@ pub fn headers(message: &mail_parser::Message) -> Headers {
         reply_to: mailboxes(message.reply_to()),
         to: mailboxes(message.to()),
         cc: mailboxes(message.cc()),
+        written_to: Vec::new(),
+        written_cc: Vec::new(),
         message_id: message.message_id().unwrap_or_default().to_string(),
         references: references.iter().map(|id| id.to_string()).collect(),
         unsubscribe: message.header_raw("List-Unsubscribe").unwrap_or_default().trim().to_string(),

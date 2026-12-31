@@ -17,7 +17,8 @@ use serde::{Deserialize, Serialize};
 use sm_core::{
     Attendee, AutoReply, Busy, Calendar, CalendarBackend, CalendarEvent, Contact, ContactBackend, Error, Folder,
     FolderChange, FolderRole, MailBackend, Mailbox, MessageBody, MessageSummary, NewAttachment, Note, Outgoing, Repeat,
-    Reply, Respond, Result, Rule, ShowAs, Task, TaskList, changed_elsewhere, meeting_link, mime, other, search, timed,
+    Reply, Respond, Result, Rule, ShowAs, Standing, Task, TaskList, changed_elsewhere, meeting_link, mime, other,
+    search, timed,
 };
 
 const NTLM: &str = "the server wants a sign-in other than Basic or NTLM, which Sirona Mail doesn't speak";
@@ -949,6 +950,18 @@ impl EwsBackend {
         Ok(listed(&parse(&text)?).filter_map(summary).collect())
     }
 
+    // The calendar's event with the invitation's UID.
+    async fn invited(&self, invitation: &str) -> Result<String> {
+        let uid = sm_core::ics_uid(invitation).ok_or_else(|| other("the invitation could not be read"))?;
+        let goid = STANDARD.encode(clean_goid(&uid));
+        let body = format!(
+            r#"<m:FindItem Traversal="Shallow"><m:ItemShape>{}</m:ItemShape><m:Restriction><t:IsEqualTo><t:ExtendedFieldURI PropertySetId="6ED8DA90-450B-101B-98DA-00AA003F1305" PropertyId="35" PropertyType="Binary"/><t:FieldURIOrConstant><t:Constant Value="{goid}"/></t:FieldURIOrConstant></t:IsEqualTo></m:Restriction><m:ParentFolderIds>{}</m:ParentFolderIds></m:FindItem>"#,
+            shape("IdOnly", &["calendar:MyResponseType", "calendar:AppointmentReplyTime"]),
+            self.distinguished("calendar")
+        );
+        self.call("FindItem", &body).await
+    }
+
     async fn raw(&self, id: &str) -> Result<Vec<u8>> {
         let body = format!(
             "<m:GetItem><m:ItemShape><t:BaseShape>IdOnly</t:BaseShape><t:IncludeMimeContent>true</t:IncludeMimeContent></m:ItemShape><m:ItemIds>{}</m:ItemIds></m:GetItem>",
@@ -1711,14 +1724,22 @@ impl CalendarBackend for EwsBackend {
     }
 
     // Exchange put the invitation in the calendar; answering there tells the organizer.
+    async fn standing(&mut self, invitation: &str, _: &str, _: &Mailbox) -> Result<Option<Standing>> {
+        let text = self.invited(invitation).await?;
+        let doc = parse(&text)?;
+        let Some(event) = listed(&doc).next() else { return Ok(None) };
+        let answer = match self::text(event, "MyResponseType").as_str() {
+            "Accept" => Reply::Accepted,
+            "Tentative" => Reply::Tentative,
+            "Decline" => Reply::Declined,
+            _ => Reply::Waiting,
+        };
+        // An attendee's copy names nobody else's answer.
+        Ok(Some(Standing { answer, at: instant(&self::text(event, "AppointmentReplyTime")), attendees: Vec::new() }))
+    }
+
     async fn answer_invitation(&mut self, invitation: &str, answer: Option<Reply>, _: &Mailbox) -> Result<bool> {
-        let uid = sm_core::ics_uid(invitation).ok_or_else(|| other("the invitation could not be read"))?;
-        let goid = STANDARD.encode(clean_goid(&uid));
-        let body = format!(
-            r#"<m:FindItem Traversal="Shallow"><m:ItemShape><t:BaseShape>IdOnly</t:BaseShape></m:ItemShape><m:Restriction><t:IsEqualTo><t:ExtendedFieldURI PropertySetId="6ED8DA90-450B-101B-98DA-00AA003F1305" PropertyId="35" PropertyType="Binary"/><t:FieldURIOrConstant><t:Constant Value="{goid}"/></t:FieldURIOrConstant></t:IsEqualTo></m:Restriction><m:ParentFolderIds>{}</m:ParentFolderIds></m:FindItem>"#,
-            self.distinguished("calendar")
-        );
-        let text = self.call("FindItem", &body).await?;
+        let text = self.invited(invitation).await?;
         // Not in the calendar: the app mails the answer.
         let Some((id, version)) = listed(&parse(&text)?).find_map(item_id) else { return Ok(answer.is_some()) };
         let response = match answer {

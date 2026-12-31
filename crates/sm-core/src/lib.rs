@@ -190,6 +190,9 @@ pub struct Headers {
     pub reply_to: Vec<Mailbox>,
     pub to: Vec<Mailbox>,
     pub cc: Vec<Mailbox>,
+    // To and Cc as the mail itself has them, where the server names people's main addresses above.
+    pub written_to: Vec<Mailbox>,
+    pub written_cc: Vec<Mailbox>,
     // Without angle brackets.
     pub message_id: String,
     pub references: Vec<String>,
@@ -353,6 +356,15 @@ pub enum Reply {
 pub struct Attendee {
     pub mailbox: Mailbox,
     pub reply: Reply,
+}
+
+// How an invitation stands in the user's calendar.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct Standing {
+    pub answer: Reply,
+    // When the user answered, if the server tells.
+    pub at: Option<i64>,
+    pub attendees: Vec<Attendee>,
 }
 
 // Who is asked now: those asked before keep their answers, the new ones wait.
@@ -788,6 +800,16 @@ pub trait CalendarBackend: Send {
         answer: Option<Reply>,
         me: &Mailbox,
     ) -> impl Future<Output = Result<bool>> + Send;
+    // How the invitation in this message stands; none when it is not in the calendar.
+    fn standing(
+        &mut self,
+        invitation: &str,
+        message: &str,
+        me: &Mailbox,
+    ) -> impl Future<Output = Result<Option<Standing>>> + Send {
+        let _ = (invitation, message, me);
+        async { Ok(None) }
+    }
     // A guest's iMIP REPLY written into the organizer's event, where the server does not; true when it changed.
     fn take_reply(&mut self, reply: &str, me: &Mailbox) -> impl Future<Output = Result<bool>> + Send {
         let _ = (reply, me);

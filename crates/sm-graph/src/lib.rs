@@ -14,8 +14,8 @@ use sm_core::wide_search::{Finds, search_each};
 use sm_core::{
     Attendee, AutoReply, Busy, Calendar, CalendarBackend, CalendarEvent, Contact, ContactBackend, Error, Folder,
     FolderChange, FolderRole, Headers, Identity, MailBackend, Mailbox, MessageBody, MessageSummary, NewAttachment,
-    Outgoing, Repeat, Reply, Respond, Result, Rule, ShowAs, Task, TaskList, changed_elsewhere, ics_uid, meeting_link,
-    other, timed,
+    Outgoing, Repeat, Reply, Respond, Result, Rule, ShowAs, Standing, Task, TaskList, changed_elsewhere, ics_uid,
+    meeting_link, other, timed,
 };
 
 pub const GRAPH: &str = "https://graph.microsoft.com/v1.0";
@@ -1237,6 +1237,21 @@ impl GraphBackend {
         }))
     }
 
+    // The event a meeting mail is about, else the calendar's with its UID.
+    async fn invited(&self, invitation: &str, message: &str) -> Result<Option<Value>> {
+        let url = self.url(&["me", "messages", message], &[("$expand", "microsoft.graph.eventMessage/event")])?;
+        match self.get::<Value>(url, None).await {
+            Ok(mut found) if found["event"].is_object() => return Ok(Some(found["event"].take())),
+            Ok(_) | Err(Error::Other(_)) => {}
+            Err(error) => return Err(error),
+        }
+        let Some(uid) = ics_uid(invitation) else { return Ok(None) };
+        let filter = format!("iCalUId eq '{}'", uid.replace('\'', "''"));
+        let asked = [("$filter", filter.as_str()), ("$select", "id,responseStatus,attendees")];
+        let page: Page<Value> = self.get(self.url(&["me", "events"], &asked)?, None).await?;
+        Ok(page.value.into_iter().next())
+    }
+
     // Outlook puts invitations in the calendar itself; answering there tells the organizer.
     async fn answer(&self, invitation: &str, answer: Option<Reply>) -> Result<bool> {
         let uid = ics_uid(invitation).ok_or_else(|| other("the invitation could not be read"))?;
@@ -1312,6 +1327,8 @@ impl MailBackend for GraphBackend {
             reply_to: mailboxes(message.reply_to),
             to: mailboxes(message.to_recipients),
             cc: mailboxes(message.cc_recipients),
+            written_to: header("To").map(|value| sm_core::mime::people(&value)).unwrap_or_default(),
+            written_cc: header("Cc").map(|value| sm_core::mime::people(&value)).unwrap_or_default(),
             message_id: message.internet_message_id.trim_matches(['<', '>']).to_string(),
             references: Vec::new(),
             unsubscribe,
@@ -1680,6 +1697,10 @@ impl CalendarBackend for GraphBackend {
         self.answer(invitation, answer).await
     }
 
+    async fn standing(&mut self, invitation: &str, message: &str, _: &Mailbox) -> Result<Option<Standing>> {
+        Ok(self.invited(invitation, message).await?.map(|event| standing(&event)))
+    }
+
     // Work and school accounts only; Outlook.com answers that it can't.
     async fn free_busy(&mut self, _: &Mailbox, addresses: &[String], start: i64, end: i64) -> Result<Vec<Busy>> {
         let at = |time: i64| {
@@ -1731,6 +1752,32 @@ impl CalendarBackend for GraphBackend {
     async fn delete_task(&mut self, task: &Task) -> Result<()> {
         let url = self.url(&["me", "todo", "lists", &task.list, "tasks", &task.id], &[])?;
         self.call(|| self.request(Method::DELETE, url.clone())).await.map(drop)
+    }
+}
+
+fn reply(status: &Value) -> Reply {
+    match status["response"].as_str() {
+        Some("accepted") => Reply::Accepted,
+        Some("tentativelyAccepted") => Reply::Tentative,
+        Some("declined") => Reply::Declined,
+        _ => Reply::Waiting,
+    }
+}
+
+fn standing(event: &Value) -> Standing {
+    let text = |value: &Value| value.as_str().unwrap_or_default().to_string();
+    let attendees = event["attendees"].as_array().into_iter().flatten().map(|attendee| Attendee {
+        mailbox: Mailbox {
+            name: text(&attendee["emailAddress"]["name"]),
+            address: text(&attendee["emailAddress"]["address"]),
+        },
+        reply: reply(&attendee["status"]),
+    });
+    Standing {
+        answer: reply(&event["responseStatus"]),
+        // Year 1 stands for never.
+        at: event["responseStatus"]["time"].as_str().and_then(instant).filter(|at| *at > 0),
+        attendees: attendees.collect(),
     }
 }
 

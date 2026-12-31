@@ -19,7 +19,7 @@ use roxmltree::{Document, Node};
 use serde::Deserialize;
 use sm_core::{
     Attendee, Busy, Calendar, CalendarBackend, CalendarEvent, Contact, ContactBackend, Error, Mailbox, Repeat, Reply,
-    Result, ShowAs, Task, TaskList, changed_elsewhere, meeting_link, other,
+    Result, ShowAs, Standing, Task, TaskList, changed_elsewhere, meeting_link, other,
 };
 
 const DAV: &str = "DAV:";
@@ -252,6 +252,15 @@ pub fn with_reply(kept: &str, reply: &str, me: &Mailbox) -> Option<String> {
     }
     set_answer(&mut ical, guest.reply, &asked.mailbox);
     Some(ical.to_string())
+}
+
+// How the stored event stands for me.
+fn standing(kept: &str, me: &Mailbox) -> Option<Standing> {
+    let ical = ICalendar::parse(kept).ok()?;
+    let event = expand(by_uid(&ical).first()?, "", "", "", i64::MIN, i64::MAX, 1).into_iter().next()?;
+    let mine = |guest: &&Attendee| guest.mailbox.address.eq_ignore_ascii_case(&me.address);
+    let answer = event.attendees.iter().find(mine).map(|guest| guest.reply).unwrap_or_default();
+    Some(Standing { answer, at: None, attendees: event.attendees })
 }
 
 fn partstat(answer: Reply) -> ICalendarParticipationStatus {
@@ -2085,6 +2094,12 @@ impl CalendarBackend for DavBackend {
         self.after(result)
     }
 
+    async fn standing(&mut self, invitation: &str, _: &str, me: &Mailbox) -> Result<Option<Standing>> {
+        let Some(uid) = sm_core::ics_uid(invitation) else { return Ok(None) };
+        let result = self.find_uid(&uid).await.map(|kept| kept.and_then(|(_, _, kept)| standing(&kept, me)));
+        self.after(result)
+    }
+
     async fn take_reply(&mut self, reply: &str, me: &Mailbox) -> Result<bool> {
         let Some(found) = invitation(reply) else { return Ok(false) };
         let Some((url, etag, kept)) = self.find_uid(&found.uid).await? else { return Ok(false) };
@@ -2135,6 +2150,17 @@ impl ContactBackend for DavBackend {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn tells_my_answer_in_the_stored_event() {
+        let kept = "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nBEGIN:VEVENT\r\nUID:a\r\nDTSTART:20261216T090000Z\r\n\
+DTEND:20261216T100000Z\r\nATTENDEE;PARTSTAT=ACCEPTED:mailto:Me@x.com\r\nATTENDEE:mailto:bob@x.com\r\n\
+END:VEVENT\r\nEND:VCALENDAR\r\n";
+        let me = |address: &str| Mailbox { name: String::new(), address: address.into() };
+        let found = standing(kept, &me("me@x.com")).unwrap();
+        assert_eq!((found.answer, found.attendees.len()), (Reply::Accepted, 2));
+        assert_eq!(standing(kept, &me("bob@x.com")).unwrap().answer, Reply::Waiting);
+    }
 
     #[test]
     fn reads_googles_free_busy() {

@@ -93,11 +93,13 @@ pub fn one_time_code(subject: &str, text: &str) -> Option<String> {
         let after = chars.get(end).copied();
         // A sentence may end right after it.
         let ends = matches!(after, Some('.' | ',')) && chars.get(end + 1).is_none_or(|c| c.is_whitespace());
+        // "123 456 789": a longer number in groups.
+        let longer = after == Some(' ') && chars.get(end + 1).is_some_and(char::is_ascii_digit) && grouped;
         let bordered = ends || !after.is_some_and(|c| is_part(c) || c == '%');
         let before = if at > 0 { Some(chars[at - 1]) } else { None };
         let money = before.is_some_and(|c| "$€£¥#".contains(c));
         let sized = if grouped { digits.len() == 6 } else { (4..=8).contains(&digits.len()) };
-        if sized && bordered && !money && !year(&digits) {
+        if sized && bordered && !longer && !money && !year(&digits) {
             return Some(digits);
         }
         at = end.max(at + 1);
@@ -168,6 +170,7 @@ mod tests {
     fn finds_login_codes_but_not_dates_prices_or_phones() {
         assert_eq!(one_time_code("Your code", "Use 482913 to sign in.").as_deref(), Some("482913"));
         assert_eq!(one_time_code("Verification", "Code: 123 456").as_deref(), Some("123456"));
+        assert_eq!(one_time_code("Meeting", "ID: 123 456 789 012 3, code: Ab1Cd2"), None);
         assert_eq!(one_time_code("Order", "Total 4500 HUF"), None);
         assert_eq!(one_time_code("Your code", "Valid until 2026-12-23, call +36 1 234 5678, pay $1200."), None);
         assert_eq!(one_time_code("Meeting", "Room 4021 at 10:30"), None);

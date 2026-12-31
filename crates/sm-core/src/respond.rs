@@ -11,6 +11,14 @@ pub fn shown(mailbox: &Mailbox) -> String {
 }
 
 impl crate::Headers {
+    // To and Cc as the mail has them.
+    pub fn written(&self) -> (&[Mailbox], &[Mailbox]) {
+        match self.written_to.is_empty() && self.written_cc.is_empty() {
+            true => (&self.to, &self.cc),
+            false => (&self.written_to, &self.written_cc),
+        }
+    }
+
     // The To and Cc lines to read; none for a mail that names nobody.
     pub fn recipients(&self) -> Vec<String> {
         let people = |list: &[Mailbox]| {
@@ -20,8 +28,9 @@ impl crate::Headers {
             };
             list.iter().map(one).collect::<Vec<_>>().join(", ")
         };
-        let to = (!self.to.is_empty()).then(|| crate::t!("reading.to", address = people(&self.to)));
-        let cc = (!self.cc.is_empty()).then(|| format!("{}: {}", crate::t!("print.cc"), people(&self.cc)));
+        let (to, cc) = self.written();
+        let to = (!to.is_empty()).then(|| crate::t!("reading.to", address = people(to)));
+        let cc = (!cc.is_empty()).then(|| format!("{}: {}", crate::t!("print.cc"), people(cc)));
         to.into_iter().chain(cc).collect()
     }
 }
@@ -260,6 +269,8 @@ mod tests {
             ..Headers::default()
         };
         assert_eq!(headers.recipients(), ["To: Me <me@example.com>, Bob@example.com", "Cc: cy@example.com"]);
+        let written = Headers { written_to: crate::mime::people("=?utf-8?Q?J=C3=B3?= <alias@example.com>"), ..headers };
+        assert_eq!(written.recipients(), ["To: Jó <alias@example.com>"]);
         assert!(Headers::default().recipients().is_empty());
     }
 

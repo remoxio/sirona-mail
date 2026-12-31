@@ -303,6 +303,13 @@ DELETE FROM message_body WHERE html LIKE '%cid:%';
 PRAGMA user_version = 25;
 COMMIT;";
 
+// Outlook's mails (their ids are long) are fetched again for the addresses as written.
+const WRITTEN: &str = "BEGIN;
+DELETE FROM attachment WHERE length(message_id) > 60;
+DELETE FROM message_body WHERE length(id) > 60;
+PRAGMA user_version = 26;
+COMMIT;";
+
 const REPEATS: [Repeat; 7] =
     [Repeat::Never, Repeat::Daily, Repeat::Weekdays, Repeat::Weekly, Repeat::Monthly, Repeat::Yearly, Repeat::Other];
 
@@ -359,7 +366,14 @@ pub struct Waiting {
 }
 
 fn encode(headers: &Headers) -> String {
-    let lists = [("from", &headers.from), ("reply-to", &headers.reply_to), ("to", &headers.to), ("cc", &headers.cc)];
+    let lists = [
+        ("from", &headers.from),
+        ("reply-to", &headers.reply_to),
+        ("to", &headers.to),
+        ("cc", &headers.cc),
+        ("written-to", &headers.written_to),
+        ("written-cc", &headers.written_cc),
+    ];
     let mut lines: Vec<String> =
         lists.iter().flat_map(|(kind, list)| list.iter().map(move |mailbox| mailbox_line(kind, mailbox))).collect();
     lines.push(format!("id\t{}", clean(&headers.message_id)));
@@ -382,6 +396,8 @@ fn decode(text: &str) -> Headers {
             "reply-to" => headers.reply_to.push(mailbox()),
             "to" => headers.to.push(mailbox()),
             "cc" => headers.cc.push(mailbox()),
+            "written-to" => headers.written_to.push(mailbox()),
+            "written-cc" => headers.written_cc.push(mailbox()),
             "id" => headers.message_id = first.into(),
             "ref" => headers.references.push(first.into()),
             "unsub" => (headers.unsubscribe, headers.one_click) = (first.into(), second == "1"),
@@ -559,6 +575,9 @@ impl Store {
         }
         if version < 25 {
             connection.execute_batch(INLINE_PICTURES)?;
+        }
+        if version < 26 {
+            connection.execute_batch(WRITTEN)?;
         }
         Ok(Self { connection: Mutex::new(connection) })
     }

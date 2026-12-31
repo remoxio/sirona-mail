@@ -111,7 +111,9 @@ fn answer(body: &str) -> String {
     } else if body.contains("<m:FindFolder") {
         find_folder()
     } else if body.contains("<m:CalendarView") || body.contains(r#"PropertyId="35""#) {
-        found_items(r#"<t:CalendarItem><t:ItemId Id="e1" ChangeKey="DwAA"/></t:CalendarItem>"#)
+        found_items(
+            r#"<t:CalendarItem><t:ItemId Id="e1" ChangeKey="DwAA"/><t:MyResponseType>Accept</t:MyResponseType><t:AppointmentReplyTime>2026-12-16T07:47:00Z</t:AppointmentReplyTime></t:CalendarItem>"#,
+        )
     } else if body.contains("<m:FindItem") && body.contains(r#"Id="contacts""#) {
         // As grommunio and Exchange list them: without the addresses.
         found_items(
@@ -308,6 +310,8 @@ async fn answers_an_invitation_in_the_calendar() {
         "BEGIN:VCALENDAR\r\nMETHOD:REQUEST\r\nBEGIN:VEVENT\r\nUID:abc@example.com\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n";
     let me = Mailbox { name: String::new(), address: "me@example.com".into() };
     assert!(!backend.answer_invitation(invitation, Some(Reply::Tentative), &me).await.unwrap());
+    let standing = backend.standing(invitation, "m1", &me).await.unwrap().unwrap();
+    assert_eq!((standing.answer, standing.at), (Reply::Accepted, Some(1_797_407_220)));
     let log = log.lock().unwrap();
     let sent = log.iter().find(|body| body.contains("<m:CreateItem")).unwrap();
     assert!(sent.contains(r#"<t:TentativelyAcceptItem><t:ReferenceItemId Id="e1" ChangeKey="DwAA"/>"#), "{sent}");

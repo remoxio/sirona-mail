@@ -214,7 +214,9 @@ async fn reads_messages_bodies_and_marks_them_read() {
             "GET",
             "/me/messages/m1?",
             200,
-            r#"{"body":{"contentType":"html","content":"<p>Hi</p><img src=\"cid:logo@x\">"},"bodyPreview":"Hi","hasAttachments":true}"#,
+            r#"{"body":{"contentType":"html","content":"<p>Hi</p><img src=\"cid:logo@x\">"},"bodyPreview":"Hi","hasAttachments":true,
+                "toRecipients":[{"emailAddress":{"name":"Me","address":"main@x"}}],
+                "internetMessageHeaders":[{"name":"To","value":"alias@x"}]}"#,
         ),
         ("GET", "/me/messages/m2?", 200, r#"{"body":{"contentType":"text","content":"Build passed"},"hasAttachments":false}"#),
         ("PATCH", "/me/messages/m1", 200, r#"{"id":"m1","isRead":true}"#),
@@ -235,6 +237,10 @@ async fn reads_messages_bodies_and_marks_them_read() {
     );
     assert_eq!((messages[0].thread.as_str(), messages[1].thread.as_str()), ("c1", ""));
     let html = graph.body("f-inbox", "m1").await.unwrap();
+    assert_eq!(
+        (html.headers.to[0].address.as_str(), html.headers.recipients()),
+        ("main@x", vec!["To: alias@x".into()])
+    );
     assert_eq!(html.html.as_deref(), Some(r#"<p>Hi</p><img src="data:image/png;base64,iVBORw0K">"#));
     let listed: Vec<_> =
         html.attachments.iter().map(|a| (a.id.as_str(), a.name.as_str(), a.mime.as_str(), a.size)).collect();
@@ -694,4 +700,28 @@ async fn searches_the_whole_mailbox_page_by_page() {
     let inbox = |ids: &[&str]| ("f-inbox".to_string(), ids.iter().map(|id| id.to_string()).collect::<Vec<_>>());
     assert_eq!(answers[0], [inbox(&["m1"])]);
     assert_eq!(answers.last().unwrap()[..], [inbox(&["m1", "m3"]), ("f-sent".into(), Vec::new())]);
+}
+
+#[tokio::test]
+async fn tells_how_an_invitation_stands() {
+    let accepted = r#"{"id":"m1","event":{"id":"e1","responseStatus":{"response":"accepted","time":"2026-12-16T07:47:00Z"},
+        "attendees":[{"status":{"response":"none","time":"0001-01-01T00:00:00Z"},"emailAddress":{"name":"Bob","address":"bob@x"}}]}}"#;
+    let waiting =
+        r#"{"value":[{"id":"e2","responseStatus":{"response":"notResponded","time":"0001-01-01T00:00:00Z"}}]}"#;
+    let (base, seen) = graph(vec![
+        ("GET", "/me/messages/m1?", 200, accepted),
+        ("GET", "/me/messages/m2?", 200, r#"{"id":"m2"}"#),
+        ("GET", "/me/events?", 200, waiting),
+    ])
+    .await;
+    let mut graph = backend(&base);
+    let me = Mailbox { name: String::new(), address: "me@x".into() };
+    let text = "BEGIN:VCALENDAR\r\nMETHOD:REQUEST\r\nBEGIN:VEVENT\r\nUID:abc\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n";
+    let standing = graph.standing(text, "m1", &me).await.unwrap().unwrap();
+    assert_eq!((standing.answer, standing.at), (Reply::Accepted, Some(1_797_407_220)));
+    assert_eq!((standing.attendees[0].mailbox.name.as_str(), standing.attendees[0].reply), ("Bob", Reply::Waiting));
+    // Its event not beside the mail: found by UID.
+    let standing = graph.standing(text, "m2", &me).await.unwrap().unwrap();
+    assert_eq!((standing.answer, standing.at), (Reply::Waiting, None));
+    assert!(seen.lock().unwrap().last().unwrap().target.contains("iCalUId"));
 }

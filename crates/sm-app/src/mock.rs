@@ -689,6 +689,21 @@ impl CalendarBackend for SampleBackend {
         Ok(())
     }
 
+    async fn standing(&mut self, _: &str, _: &str, _: &Mailbox) -> Result<Option<sm_core::Standing>> {
+        let guest = |name: &str, address: &str, reply| Attendee {
+            mailbox: Mailbox { name: name.into(), address: address.into() },
+            reply,
+        };
+        Ok(Some(sm_core::Standing {
+            answer: Reply::Accepted,
+            at: Some(chrono::Utc::now().timestamp() - 1800),
+            attendees: vec![
+                guest("Me", "me@example.com", Reply::Accepted),
+                guest("Marco Rossi", "marco@example.com", Reply::Waiting),
+            ],
+        }))
+    }
+
     // As a server without the event: added, and the organizer told by mail.
     async fn answer_invitation(&mut self, _: &str, answer: Option<Reply>, _: &Mailbox) -> Result<bool> {
         Ok(answer.is_some())

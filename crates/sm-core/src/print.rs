@@ -13,8 +13,8 @@ pub fn page(message: &MessageSummary, body: &MessageBody, nonce: Option<u64>) ->
         .unwrap_or_default();
     let rows = [
         (crate::t!("print.from"), people(&body.headers.from)),
-        (crate::t!("print.to"), people(&body.headers.to)),
-        (crate::t!("print.cc"), people(&body.headers.cc)),
+        (crate::t!("print.to"), people(body.headers.written().0)),
+        (crate::t!("print.cc"), people(body.headers.written().1)),
         (crate::t!("print.date_label"), html_of_text(&date)),
     ];
     let rows: String = rows
