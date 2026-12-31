@@ -99,9 +99,10 @@ window.sirona = (() => {
       const [back, text, scheme] = dark ? ['#1f1f1f', '#e8e8e8', 'dark'] : ['#fff', '#000', 'light'];
       document.open();
       listen();
+      const inset = printed ? '' : 'padding: 6px !important; box-sizing: border-box !important;';
       // Gmail's default mail font.
       document.write(`<!DOCTYPE html><style>html { background: ${back}; color: ${text};
-        font: 13px/1.5 Arial, Helvetica, sans-serif; color-scheme: ${scheme} !important; scrollbar-width: thin; scrollbar-color: #9a9a9a transparent }</style>${html}`);
+        font: 13px/1.5 Arial, Helvetica, sans-serif; color-scheme: ${scheme} !important; scrollbar-width: thin; scrollbar-color: #9a9a9a transparent; ${inset} }</style>${html}`);
       document.close();
       requestAnimationFrame(() => requestAnimationFrame(() => tell('shown')));
       for (const sheet of document.styleSheets) {
