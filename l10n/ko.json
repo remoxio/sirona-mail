@@ -3832,5 +3832,41 @@
   },
   "composer.signature.edit": {
     "message": "서명 편집…"
+  },
+  "categories.title": {
+    "message": "범주"
+  },
+  "categories.add": {
+    "message": "새 범주"
+  },
+  "categories.name": {
+    "message": "이름"
+  },
+  "categories.edit": {
+    "message": "색 변경"
+  },
+  "categories.remove.text": {
+    "message": "이미 표시된 메일에는 남아 있습니다."
+  },
+  "categories.no_name": {
+    "message": "범주의 이름을 입력하세요."
+  },
+  "categories.same_name": {
+    "message": "이름이 “{name}”인 범주가 이미 있습니다."
+  },
+  "categories.save_failed": {
+    "message": "범주를 저장할 수 없습니다: {reason}"
+  },
+  "categories.read_failed": {
+    "message": "범주를 읽을 수 없습니다: {reason}"
+  },
+  "categories.note.server": {
+    "message": "이 범주는 서버에 보관되므로 다른 메일 앱과 웹에도 똑같이 표시됩니다."
+  },
+  "categories.note.app": {
+    "message": "이 계정의 서버는 범주 목록을 보관하지 않아 목록과 색을 이 앱에 보관합니다. 메일에 붙은 범주는 서버에 있습니다."
+  },
+  "categories.note.labels": {
+    "message": "Gmail에는 범주 대신 라벨이 있습니다. 폴더 목록에 있습니다."
   }
 }

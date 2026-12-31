@@ -3832,5 +3832,41 @@
   },
   "composer.signature.edit": {
     "message": "編輯簽名…"
+  },
+  "categories.title": {
+    "message": "類別"
+  },
+  "categories.add": {
+    "message": "新增類別"
+  },
+  "categories.name": {
+    "message": "名稱"
+  },
+  "categories.edit": {
+    "message": "變更色彩"
+  },
+  "categories.remove.text": {
+    "message": "已標記的郵件會保留它。"
+  },
+  "categories.no_name": {
+    "message": "請為類別命名。"
+  },
+  "categories.same_name": {
+    "message": "已有名為「{name}」的類別。"
+  },
+  "categories.save_failed": {
+    "message": "無法儲存類別：{reason}"
+  },
+  "categories.read_failed": {
+    "message": "無法讀取類別：{reason}"
+  },
+  "categories.note.server": {
+    "message": "這些類別儲存在伺服器上，因此您的其他郵件應用程式和網頁版會顯示相同的類別。"
+  },
+  "categories.note.app": {
+    "message": "此帳戶的伺服器不保存類別清單，因此清單及其色彩儲存在此應用程式中。郵件本身的類別在伺服器上。"
+  },
+  "categories.note.labels": {
+    "message": "Gmail 使用標籤而非類別。它們在資料夾中。"
   }
 }

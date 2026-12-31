@@ -15,6 +15,7 @@ macro_rules! secondary {
 mod about_dialog;
 mod ai;
 mod ai_log;
+mod categories_page;
 mod chrome;
 mod cleanup;
 mod events;
@@ -310,6 +311,9 @@ struct MailWindow {
     // The last answer per account, numbered.
     signature_saves: HashMap<usize, (u64, Result<(), String>)>,
     signatures: signatures_page::Kept,
+    categories: HashMap<usize, Result<Option<Vec<sm_core::Category>>, String>>,
+    category_saves: HashMap<usize, (u64, Result<(), String>)>,
+    own_categories: categories_page::Kept,
     shared_found: HashMap<usize, (u64, Result<Vec<sm_core::SharedMailbox>, String>)>,
     rules: HashMap<usize, rules::Asked>,
     _subscriptions: Vec<Subscription>,
@@ -742,6 +746,9 @@ impl MailWindow {
             composed: 0,
             outbox: sm_engine::load_state(&profile, outbox::OUTBOX),
             signatures: sm_engine::load_state(&profile, signatures_page::SIGNATURES),
+            own_categories: sm_engine::load_state(&profile, categories_page::CATEGORIES),
+            categories: HashMap::new(),
+            category_saves: HashMap::new(),
             collected: sm_engine::load_state(&profile, outbox::COLLECTED),
             going: HashMap::new(),
             profile,

@@ -10,6 +10,7 @@ use reqwest::{Client, Method, RequestBuilder, Response, StatusCode, Url};
 use serde::Deserialize;
 use serde::de::DeserializeOwned;
 use serde_json::{Value, json};
+use sm_core::categories::{self, Category};
 use sm_core::wide_search::{Finds, search_each};
 use sm_core::{
     Attendee, AutoReply, Busy, Calendar, CalendarBackend, CalendarEvent, Contact, ContactBackend, Error, Folder,
@@ -650,6 +651,7 @@ fn contact(contact: GraphContact) -> Contact {
 }
 
 const RULES: [&str; 4] = ["me", "mailFolders", "inbox", "messageRules"];
+const CATEGORIES: [&str; 3] = ["me", "outlook", "masterCategories"];
 type RuleText = fn(&Rule) -> &String;
 const RULE_CONDITIONS: [(&str, RuleText); 3] = [
     ("senderContains", |rule| &rule.from),
@@ -791,6 +793,17 @@ impl GraphBackend {
             }
             _ => segments.to_vec(),
         }
+    }
+
+    // Each with its id.
+    async fn master_categories(&self) -> Result<Vec<(String, Category)>> {
+        let page: Page<Value> = self.get(self.url(&CATEGORIES, &[("$top", "999")])?, None).await?;
+        let read = |found: &Value| {
+            let color = found["color"].as_str().and_then(|color| color.strip_prefix("preset")?.parse().ok());
+            let name = found["displayName"].as_str()?.to_string();
+            Some((found["id"].as_str()?.to_string(), Category { name, color }))
+        };
+        Ok(page.value.iter().filter_map(read).collect())
     }
 
     fn url(&self, segments: &[&str], query: &[(&str, &str)]) -> Result<Url> {
@@ -1496,6 +1509,33 @@ impl MailBackend for GraphBackend {
     async fn identities(&mut self) -> Result<Vec<Identity>> {
         let me: Value = self.get(self.url(&["me"], &[("$select", "displayName,mail")])?, None).await?;
         Ok(main_address(&me))
+    }
+
+    async fn categories(&mut self) -> Result<Option<Vec<Category>>> {
+        Ok(Some(self.master_categories().await?.iter().map(|(_, category)| category.clone()).collect()))
+    }
+
+    async fn save_category(&mut self, category: &Category) -> Result<()> {
+        let color = category.color.map_or("none".to_string(), |color| format!("preset{color}"));
+        let known = self.master_categories().await?;
+        let Some((id, _)) = known.iter().find(|(_, known)| categories::same(&known.name, &category.name)) else {
+            let body = json!({ "displayName": category.name, "color": color }).to_string();
+            return self.post(&CATEGORIES, body).await.map(drop);
+        };
+        let url = self.url(&[&CATEGORIES[..], &[id.as_str()]].concat(), &[])?;
+        let body = json!({ "color": color }).to_string();
+        self.call(|| {
+            Ok(self.request(Method::PATCH, url.clone())?.header(CONTENT_TYPE, "application/json").body(body.clone()))
+        })
+        .await
+        .map(drop)
+    }
+
+    async fn delete_category(&mut self, name: &str) -> Result<()> {
+        let known = self.master_categories().await?;
+        let Some((id, _)) = known.iter().find(|(_, known)| categories::same(&known.name, name)) else { return Ok(()) };
+        let url = self.url(&[&CATEGORIES[..], &[id.as_str()]].concat(), &[])?;
+        self.call(|| self.request(Method::DELETE, url.clone())).await.map(drop)
     }
 
     // Graph tells no quota.

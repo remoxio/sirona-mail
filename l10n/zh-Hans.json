@@ -3832,5 +3832,41 @@
   },
   "composer.signature.edit": {
     "message": "编辑签名…"
+  },
+  "categories.title": {
+    "message": "类别"
+  },
+  "categories.add": {
+    "message": "新建类别"
+  },
+  "categories.name": {
+    "message": "名称"
+  },
+  "categories.edit": {
+    "message": "更改颜色"
+  },
+  "categories.remove.text": {
+    "message": "已标记的邮件会保留它。"
+  },
+  "categories.no_name": {
+    "message": "请为类别命名。"
+  },
+  "categories.same_name": {
+    "message": "已有名为“{name}”的类别。"
+  },
+  "categories.save_failed": {
+    "message": "无法保存类别：{reason}"
+  },
+  "categories.read_failed": {
+    "message": "无法读取类别：{reason}"
+  },
+  "categories.note.server": {
+    "message": "这些类别保存在服务器上，因此您的其他邮件应用和网页版会显示相同的类别。"
+  },
+  "categories.note.app": {
+    "message": "此帐户的服务器不保存类别列表，因此列表及其颜色保存在此应用中。邮件本身的类别在服务器上。"
+  },
+  "categories.note.labels": {
+    "message": "Gmail 使用标签而不是类别。它们在文件夹中。"
   }
 }

@@ -3832,5 +3832,41 @@
   },
   "composer.signature.edit": {
     "message": "Redaguoti parašus…"
+  },
+  "categories.title": {
+    "message": "Kategorijos"
+  },
+  "categories.add": {
+    "message": "Nauja kategorija"
+  },
+  "categories.name": {
+    "message": "Pavadinimas"
+  },
+  "categories.edit": {
+    "message": "Keisti spalvą"
+  },
+  "categories.remove.text": {
+    "message": "Ja jau pažymėtuose laiškuose ji liks."
+  },
+  "categories.no_name": {
+    "message": "Suteikite kategorijai pavadinimą."
+  },
+  "categories.same_name": {
+    "message": "Kategorija pavadinimu „{name}“ jau yra."
+  },
+  "categories.save_failed": {
+    "message": "Nepavyko įrašyti kategorijos: {reason}"
+  },
+  "categories.read_failed": {
+    "message": "Nepavyko perskaityti kategorijų: {reason}"
+  },
+  "categories.note.server": {
+    "message": "Šios kategorijos laikomos serveryje, todėl kitos pašto programos ir žiniatinklis rodo tas pačias."
+  },
+  "categories.note.app": {
+    "message": "Šios paskyros serveris nelaiko kategorijų sąrašo, todėl sąrašas ir spalvos laikomi šioje programoje. Pačių laiškų kategorijos yra serveryje."
+  },
+  "categories.note.labels": {
+    "message": "„Gmail“ vietoj kategorijų turi etiketes. Jos yra tarp aplankų."
   }
 }

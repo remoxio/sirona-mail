@@ -10,6 +10,7 @@ pub mod about;
 pub mod ai;
 pub mod autostart;
 pub mod birthdays;
+pub mod categories;
 pub mod checks;
 pub mod cleanup;
 pub mod collected;
@@ -43,6 +44,7 @@ pub mod translate;
 pub mod wide_search;
 pub mod zoom;
 
+pub use categories::Category;
 pub use storage::Storage;
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Serialize, Deserialize)]
@@ -773,6 +775,18 @@ pub trait MailBackend: Send {
     // The one the server keeps for an own address; empty takes it away.
     fn set_signature(&mut self, _address: &str, _html: &str) -> impl Future<Output = Result<()>> + Send {
         async { Err(Error::Other("this server keeps no signatures".into())) }
+    }
+    // The list of categories with their colours; None where the server keeps none.
+    fn categories(&mut self) -> impl Future<Output = Result<Option<Vec<Category>>>> + Send {
+        async { Ok(None) }
+    }
+    // Adds it, or gives a known one its colour.
+    fn save_category(&mut self, _category: &Category) -> impl Future<Output = Result<()>> + Send {
+        async { Err(Error::Other("this server keeps no categories".into())) }
+    }
+    // Off the list; mail keeps it.
+    fn delete_category(&mut self, _name: &str) -> impl Future<Output = Result<()>> + Send {
+        async { Err(Error::Other("this server keeps no categories".into())) }
     }
     // Others' mailboxes this sign-in can open that the server can tell; Exchange and Graph tell none.
     fn shared_mailboxes(&mut self) -> impl Future<Output = Result<Vec<SharedMailbox>>> + Send {

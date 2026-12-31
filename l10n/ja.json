@@ -3832,5 +3832,41 @@
   },
   "composer.signature.edit": {
     "message": "署名を編集…"
+  },
+  "categories.title": {
+    "message": "分類"
+  },
+  "categories.add": {
+    "message": "新しい分類"
+  },
+  "categories.name": {
+    "message": "名前"
+  },
+  "categories.edit": {
+    "message": "色を変更"
+  },
+  "categories.remove.text": {
+    "message": "既に付いているメールには残ります。"
+  },
+  "categories.no_name": {
+    "message": "分類に名前を付けてください。"
+  },
+  "categories.same_name": {
+    "message": "「{name}」という分類は既にあります。"
+  },
+  "categories.save_failed": {
+    "message": "分類を保存できませんでした: {reason}"
+  },
+  "categories.read_failed": {
+    "message": "分類を読み込めませんでした: {reason}"
+  },
+  "categories.note.server": {
+    "message": "これらの分類はサーバーに保存されるため、ほかのメールアプリや Web でも同じものが表示されます。"
+  },
+  "categories.note.app": {
+    "message": "このアカウントのサーバーは分類の一覧を保存しないため、一覧と色はこのアプリに保存されます。メールに付いた分類はサーバーにあります。"
+  },
+  "categories.note.labels": {
+    "message": "Gmail には分類の代わりにラベルがあります。フォルダーの中にあります。"
   }
 }

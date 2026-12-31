@@ -3832,5 +3832,41 @@
   },
   "composer.signature.edit": {
     "message": "Muokkaa allekirjoituksia…"
+  },
+  "categories.title": {
+    "message": "Luokat"
+  },
+  "categories.add": {
+    "message": "Uusi luokka"
+  },
+  "categories.name": {
+    "message": "Nimi"
+  },
+  "categories.edit": {
+    "message": "Vaihda väri"
+  },
+  "categories.remove.text": {
+    "message": "Sillä jo merkityt viestit säilyttävät sen."
+  },
+  "categories.no_name": {
+    "message": "Anna luokalle nimi."
+  },
+  "categories.same_name": {
+    "message": "Luokka nimeltä ”{name}” on jo olemassa."
+  },
+  "categories.save_failed": {
+    "message": "Luokkaa ei voitu tallentaa: {reason}"
+  },
+  "categories.read_failed": {
+    "message": "Luokkia ei voitu lukea: {reason}"
+  },
+  "categories.note.server": {
+    "message": "Nämä luokat säilytetään palvelimella, joten muut sähköpostisovelluksesi ja verkkosivu näyttävät samat."
+  },
+  "categories.note.app": {
+    "message": "Tämän tilin palvelin ei pidä luetteloa luokista, joten luettelo ja värit säilytetään tässä sovelluksessa. Itse viestien luokat ovat palvelimella."
+  },
+  "categories.note.labels": {
+    "message": "Gmailissa on luokkien sijaan tunnisteet. Ne ovat kansioiden joukossa."
   }
 }

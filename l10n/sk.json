@@ -3832,5 +3832,41 @@
   },
   "composer.signature.edit": {
     "message": "Upraviť podpisy…"
+  },
+  "categories.title": {
+    "message": "Kategórie"
+  },
+  "categories.add": {
+    "message": "Nová kategória"
+  },
+  "categories.name": {
+    "message": "Názov"
+  },
+  "categories.edit": {
+    "message": "Zmeniť farbu"
+  },
+  "categories.remove.text": {
+    "message": "Pošta, ktorá ju už má, si ju ponechá."
+  },
+  "categories.no_name": {
+    "message": "Pomenujte kategóriu."
+  },
+  "categories.same_name": {
+    "message": "Kategória s názvom „{name}“ už existuje."
+  },
+  "categories.save_failed": {
+    "message": "Kategóriu sa nepodarilo uložiť: {reason}"
+  },
+  "categories.read_failed": {
+    "message": "Kategórie sa nepodarilo načítať: {reason}"
+  },
+  "categories.note.server": {
+    "message": "Tieto kategórie sú uložené na serveri, takže ostatné poštové aplikácie aj web zobrazujú rovnaké."
+  },
+  "categories.note.app": {
+    "message": "Server tohto účtu nevedie zoznam kategórií, preto sú zoznam a farby uložené v tejto aplikácii. Kategórie na samotnej pošte sú na serveri."
+  },
+  "categories.note.labels": {
+    "message": "Gmail má namiesto kategórií štítky. Nájdete ich medzi priečinkami."
   }
 }

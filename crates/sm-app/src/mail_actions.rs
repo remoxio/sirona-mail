@@ -402,12 +402,17 @@ impl MailWindow {
         cx.notify();
     }
 
-    // Thunderbird's tags and those already on this folder's mail; Gmail has labels instead.
+    // The account's and those already on this folder's mail; Gmail has labels instead.
     pub fn known_categories(&self) -> Vec<String> {
         if self.labels() {
             return Vec::new();
         }
-        let mut names: Vec<String> = sm_core::TAGS.iter().map(|tag| tag.to_string()).collect();
+        let mut names: Vec<String> =
+            self.categories_of(self.selected.0).0.into_iter().map(|category| category.name).collect();
+        // A server's list may still be empty.
+        if names.is_empty() {
+            names.extend(sm_core::TAGS.map(str::to_string));
+        }
         for message in self.unfiltered().into_iter().flatten() {
             names.extend(message.categories.iter().filter(|name| !names.contains(name)).cloned().collect::<Vec<_>>());
         }

@@ -3832,5 +3832,41 @@
   },
   "composer.signature.edit": {
     "message": "Sửa chữ ký…"
+  },
+  "categories.title": {
+    "message": "Danh mục"
+  },
+  "categories.add": {
+    "message": "Danh mục mới"
+  },
+  "categories.name": {
+    "message": "Tên"
+  },
+  "categories.edit": {
+    "message": "Đổi màu"
+  },
+  "categories.remove.text": {
+    "message": "Thư đã đánh dấu vẫn giữ danh mục này."
+  },
+  "categories.no_name": {
+    "message": "Hãy đặt tên cho danh mục."
+  },
+  "categories.same_name": {
+    "message": "Đã có danh mục tên “{name}”."
+  },
+  "categories.save_failed": {
+    "message": "Không lưu được danh mục: {reason}"
+  },
+  "categories.read_failed": {
+    "message": "Không đọc được danh mục: {reason}"
+  },
+  "categories.note.server": {
+    "message": "Các danh mục này được giữ trên máy chủ, nên các ứng dụng thư khác của bạn và web cũng hiển thị như vậy."
+  },
+  "categories.note.app": {
+    "message": "Máy chủ của tài khoản này không giữ danh sách danh mục, nên danh sách và màu được giữ trong ứng dụng này. Danh mục trên chính thư nằm trên máy chủ."
+  },
+  "categories.note.labels": {
+    "message": "Gmail dùng nhãn thay cho danh mục. Nhãn nằm trong các thư mục."
   }
 }

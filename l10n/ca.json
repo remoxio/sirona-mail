@@ -3832,5 +3832,41 @@
   },
   "composer.signature.edit": {
     "message": "Edita les signatures…"
+  },
+  "categories.title": {
+    "message": "Categories"
+  },
+  "categories.add": {
+    "message": "Categoria nova"
+  },
+  "categories.name": {
+    "message": "Nom"
+  },
+  "categories.edit": {
+    "message": "Canvia el color"
+  },
+  "categories.remove.text": {
+    "message": "El correu que ja la té la conserva."
+  },
+  "categories.no_name": {
+    "message": "Posa un nom a la categoria."
+  },
+  "categories.same_name": {
+    "message": "Ja hi ha una categoria anomenada «{name}»."
+  },
+  "categories.save_failed": {
+    "message": "No s’ha pogut desar la categoria: {reason}"
+  },
+  "categories.read_failed": {
+    "message": "No s’han pogut llegir les categories: {reason}"
+  },
+  "categories.note.server": {
+    "message": "Aquestes categories es desen al servidor, de manera que les altres aplicacions de correu i el web mostren les mateixes."
+  },
+  "categories.note.app": {
+    "message": "El servidor d’aquest compte no desa cap llista de categories, així que la llista i els colors es desen en aquesta aplicació. Les categories del correu mateix són al servidor."
+  },
+  "categories.note.labels": {
+    "message": "El Gmail té etiquetes en lloc de categories. Són entre les carpetes."
   }
 }

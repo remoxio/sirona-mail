@@ -3832,5 +3832,41 @@
   },
   "composer.signature.edit": {
     "message": "Редагувати підписи…"
+  },
+  "categories.title": {
+    "message": "Категорії"
+  },
+  "categories.add": {
+    "message": "Нова категорія"
+  },
+  "categories.name": {
+    "message": "Назва"
+  },
+  "categories.edit": {
+    "message": "Змінити колір"
+  },
+  "categories.remove.text": {
+    "message": "Пошта, що вже її має, її збереже."
+  },
+  "categories.no_name": {
+    "message": "Дайте категорії назву."
+  },
+  "categories.same_name": {
+    "message": "Категорія з назвою «{name}» уже є."
+  },
+  "categories.save_failed": {
+    "message": "Не вдалося зберегти категорію: {reason}"
+  },
+  "categories.read_failed": {
+    "message": "Не вдалося прочитати категорії: {reason}"
+  },
+  "categories.note.server": {
+    "message": "Ці категорії зберігаються на сервері, тому інші поштові програми та вебверсія показують ті самі."
+  },
+  "categories.note.app": {
+    "message": "Сервер цього облікового запису не веде списку категорій, тому список і кольори зберігаються в цій програмі. Категорії самих листів є на сервері."
+  },
+  "categories.note.labels": {
+    "message": "У Gmail замість категорій мітки. Вони серед папок."
   }
 }

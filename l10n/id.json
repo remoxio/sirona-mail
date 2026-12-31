@@ -3832,5 +3832,41 @@
   },
   "composer.signature.edit": {
     "message": "Edit tanda tangan…"
+  },
+  "categories.title": {
+    "message": "Kategori"
+  },
+  "categories.add": {
+    "message": "Kategori baru"
+  },
+  "categories.name": {
+    "message": "Nama"
+  },
+  "categories.edit": {
+    "message": "Ubah warna"
+  },
+  "categories.remove.text": {
+    "message": "Email yang sudah ditandai tetap memilikinya."
+  },
+  "categories.no_name": {
+    "message": "Beri nama kategori ini."
+  },
+  "categories.same_name": {
+    "message": "Sudah ada kategori bernama “{name}”."
+  },
+  "categories.save_failed": {
+    "message": "Kategori tidak dapat disimpan: {reason}"
+  },
+  "categories.read_failed": {
+    "message": "Kategori tidak dapat dibaca: {reason}"
+  },
+  "categories.note.server": {
+    "message": "Kategori ini disimpan di server, jadi aplikasi email Anda yang lain dan web menampilkan yang sama."
+  },
+  "categories.note.app": {
+    "message": "Server akun ini tidak menyimpan daftar kategori, jadi daftar dan warnanya disimpan di aplikasi ini. Kategori pada emailnya sendiri ada di server."
+  },
+  "categories.note.labels": {
+    "message": "Gmail memakai label, bukan kategori. Label ada di antara folder."
   }
 }

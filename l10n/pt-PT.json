@@ -3832,5 +3832,41 @@
   },
   "composer.signature.edit": {
     "message": "Editar assinaturas…"
+  },
+  "categories.title": {
+    "message": "Categorias"
+  },
+  "categories.add": {
+    "message": "Nova categoria"
+  },
+  "categories.name": {
+    "message": "Nome"
+  },
+  "categories.edit": {
+    "message": "Mudar a cor"
+  },
+  "categories.remove.text": {
+    "message": "O correio que já a tem mantém-na."
+  },
+  "categories.no_name": {
+    "message": "Dê um nome à categoria."
+  },
+  "categories.same_name": {
+    "message": "Já existe uma categoria chamada “{name}”."
+  },
+  "categories.save_failed": {
+    "message": "Não foi possível guardar a categoria: {reason}"
+  },
+  "categories.read_failed": {
+    "message": "Não foi possível ler as categorias: {reason}"
+  },
+  "categories.note.server": {
+    "message": "Estas categorias são guardadas no servidor, por isso as suas outras aplicações de correio e a Web mostram as mesmas."
+  },
+  "categories.note.app": {
+    "message": "O servidor desta conta não guarda uma lista de categorias, por isso a lista e as cores ficam nesta aplicação. As categorias do próprio correio estão no servidor."
+  },
+  "categories.note.labels": {
+    "message": "O Gmail tem etiquetas em vez de categorias. Estão entre as pastas."
   }
 }

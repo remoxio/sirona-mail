@@ -3832,5 +3832,41 @@
   },
   "composer.signature.edit": {
     "message": "แก้ไขลายเซ็น…"
+  },
+  "categories.title": {
+    "message": "หมวดหมู่"
+  },
+  "categories.add": {
+    "message": "หมวดหมู่ใหม่"
+  },
+  "categories.name": {
+    "message": "ชื่อ"
+  },
+  "categories.edit": {
+    "message": "เปลี่ยนสี"
+  },
+  "categories.remove.text": {
+    "message": "อีเมลที่ทำเครื่องหมายไว้แล้วจะยังมีหมวดหมู่นี้"
+  },
+  "categories.no_name": {
+    "message": "ตั้งชื่อหมวดหมู่"
+  },
+  "categories.same_name": {
+    "message": "มีหมวดหมู่ชื่อ “{name}” อยู่แล้ว"
+  },
+  "categories.save_failed": {
+    "message": "บันทึกหมวดหมู่ไม่ได้: {reason}"
+  },
+  "categories.read_failed": {
+    "message": "อ่านหมวดหมู่ไม่ได้: {reason}"
+  },
+  "categories.note.server": {
+    "message": "หมวดหมู่เหล่านี้เก็บไว้บนเซิร์ฟเวอร์ แอปอีเมลอื่นและเว็บจึงแสดงเหมือนกัน"
+  },
+  "categories.note.app": {
+    "message": "เซิร์ฟเวอร์ของบัญชีนี้ไม่เก็บรายการหมวดหมู่ รายการและสีจึงเก็บไว้ในแอปนี้ ส่วนหมวดหมู่บนอีเมลอยู่บนเซิร์ฟเวอร์"
+  },
+  "categories.note.labels": {
+    "message": "Gmail มีป้ายกำกับแทนหมวดหมู่ ซึ่งอยู่ในรายการโฟลเดอร์"
   }
 }

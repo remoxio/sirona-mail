@@ -39,11 +39,12 @@ const PAGES: [(&str, IconName); 5] = [
     ("settings.page.profile", IconName::UserCog),
 ];
 // After PAGES; the rail shows them first.
-const ACCOUNT_PAGES: [(AccountPage, &str, IconName); 5] = [
+const ACCOUNT_PAGES: [(AccountPage, &str, IconName); 6] = [
     (AccountPage::Account, "settings.page.account", IconName::Mail),
     (AccountPage::Shared, "settings.page.shared", IconName::Users),
     (AccountPage::AutoReply, "auto_reply.title", IconName::Reply),
     (AccountPage::Signatures, "signatures.title", IconName::Signature),
+    (AccountPage::Categories, "categories.title", IconName::Tag),
     (AccountPage::Storage, "settings.page.storage", IconName::HardDrive),
 ];
 const TEXT_SCALES: [(u32, &str); 4] = [

@@ -3832,5 +3832,41 @@
   },
   "composer.signature.edit": {
     "message": "Modifier les signatures…"
+  },
+  "categories.title": {
+    "message": "Catégories"
+  },
+  "categories.add": {
+    "message": "Nouvelle catégorie"
+  },
+  "categories.name": {
+    "message": "Nom"
+  },
+  "categories.edit": {
+    "message": "Changer la couleur"
+  },
+  "categories.remove.text": {
+    "message": "Les messages qui la portent déjà la conservent."
+  },
+  "categories.no_name": {
+    "message": "Donnez un nom à la catégorie."
+  },
+  "categories.same_name": {
+    "message": "Il existe déjà une catégorie nommée « {name} »."
+  },
+  "categories.save_failed": {
+    "message": "La catégorie n’a pas pu être enregistrée : {reason}"
+  },
+  "categories.read_failed": {
+    "message": "Les catégories n’ont pas pu être lues : {reason}"
+  },
+  "categories.note.server": {
+    "message": "Ces catégories sont conservées sur le serveur ; vos autres applications de messagerie et le Web affichent donc les mêmes."
+  },
+  "categories.note.app": {
+    "message": "Le serveur de ce compte ne tient pas de liste de catégories ; la liste et ses couleurs sont donc conservées dans cette application. Les catégories des messages eux-mêmes sont sur le serveur."
+  },
+  "categories.note.labels": {
+    "message": "Gmail a des libellés à la place des catégories. Ils se trouvent parmi les dossiers."
   }
 }

@@ -3832,5 +3832,41 @@
   },
   "composer.signature.edit": {
     "message": "Edytuj podpisy…"
+  },
+  "categories.title": {
+    "message": "Kategorie"
+  },
+  "categories.add": {
+    "message": "Nowa kategoria"
+  },
+  "categories.name": {
+    "message": "Nazwa"
+  },
+  "categories.edit": {
+    "message": "Zmień kolor"
+  },
+  "categories.remove.text": {
+    "message": "Poczta już nią oznaczona ją zachowa."
+  },
+  "categories.no_name": {
+    "message": "Nadaj kategorii nazwę."
+  },
+  "categories.same_name": {
+    "message": "Kategoria o nazwie „{name}” już istnieje."
+  },
+  "categories.save_failed": {
+    "message": "Nie udało się zapisać kategorii: {reason}"
+  },
+  "categories.read_failed": {
+    "message": "Nie udało się odczytać kategorii: {reason}"
+  },
+  "categories.note.server": {
+    "message": "Te kategorie są przechowywane na serwerze, więc inne aplikacje pocztowe i strona WWW pokazują te same."
+  },
+  "categories.note.app": {
+    "message": "Serwer tego konta nie prowadzi listy kategorii, więc lista i kolory są przechowywane w tej aplikacji. Kategorie samej poczty są na serwerze."
+  },
+  "categories.note.labels": {
+    "message": "Gmail ma etykiety zamiast kategorii. Są wśród folderów."
   }
 }

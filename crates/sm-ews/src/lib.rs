@@ -14,6 +14,7 @@ use reqwest::tls::TlsInfo;
 use reqwest::{Client, Response, StatusCode, Url};
 use roxmltree::{Document, Node};
 use serde::{Deserialize, Serialize};
+use sm_core::categories::{self, Category};
 use sm_core::{
     Attendee, AutoReply, Busy, Calendar, CalendarBackend, CalendarEvent, Contact, ContactBackend, Error, Folder,
     FolderChange, FolderRole, Identity, MailBackend, Mailbox, MessageBody, MessageSummary, NewAttachment, Note,
@@ -777,6 +778,39 @@ impl EwsBackend {
         format!(r#"<{prefix}:UserConfigurationName Name="OWA.UserOptions">{root}</{prefix}:UserConfigurationName>"#)
     }
 
+    fn categories_name(&self, prefix: &str) -> String {
+        let calendar = self.distinguished("calendar");
+        format!(r#"<{prefix}:UserConfigurationName Name="CategoryList">{calendar}</{prefix}:UserConfigurationName>"#)
+    }
+
+    // Outlook's own list of them, as its XML; empty before their first use, None where there is none.
+    async fn category_list(&self) -> Result<Option<String>> {
+        let body = format!(
+            "<m:GetUserConfiguration>{}<m:UserConfigurationProperties>XmlData</m:UserConfigurationProperties></m:GetUserConfiguration>",
+            self.categories_name("m")
+        );
+        let answer = self.soap("GetUserConfiguration", &body).await?;
+        let doc = parse(&answer)?;
+        if found(&doc, "ResponseCode").next().and_then(|code| code.text()) == Some("ErrorItemNotFound") {
+            return Ok(Some(String::new()));
+        }
+        let data = found(&doc, "XmlData").next().and_then(|data| data.text());
+        let Some(data) = data.filter(|_| refused(&doc).is_ok()) else { return Ok(None) };
+        let bytes = STANDARD.decode(data.split_whitespace().collect::<String>()).map_err(other)?;
+        Ok(Some(String::from_utf8_lossy(&bytes).trim_start_matches('\u{feff}').to_string()))
+    }
+
+    async fn change_categories(&self, change: impl FnOnce(&str) -> Result<String>) -> Result<()> {
+        let known = self.category_list().await?.ok_or_else(|| other("this server keeps no categories"))?;
+        let operation = if known.is_empty() { "CreateUserConfiguration" } else { "UpdateUserConfiguration" };
+        let body = format!(
+            "<m:{operation}><m:UserConfiguration>{}<t:XmlData>{}</t:XmlData></m:UserConfiguration></m:{operation}>",
+            self.categories_name("t"),
+            STANDARD.encode(change(&known)?)
+        );
+        self.call(operation, &body).await.map(drop)
+    }
+
     // Outlook on the web's settings: name, value and the whole entry; empty before their first use, None where there are none.
     async fn web_options(&self) -> Result<Option<Vec<(String, String, String)>>> {
         let body = format!(
@@ -1287,6 +1321,18 @@ impl MailBackend for EwsBackend {
         Ok(vec![Identity { address: String::new(), name: String::new(), signature, default: true }])
     }
 
+    async fn categories(&mut self) -> Result<Option<Vec<Category>>> {
+        self.category_list().await?.map(|xml| read_categories(&xml)).transpose()
+    }
+
+    async fn save_category(&mut self, category: &Category) -> Result<()> {
+        self.change_categories(|xml| with_category(xml, category)).await
+    }
+
+    async fn delete_category(&mut self, name: &str) -> Result<()> {
+        self.change_categories(|xml| without_category(xml, name)).await
+    }
+
     async fn set_signature(&mut self, _: &str, html: &str) -> Result<()> {
         let known = self.web_options().await?.ok_or_else(|| other("this server keeps no signatures"))?;
         let text = mime::text_of_html(html);
@@ -1479,6 +1525,80 @@ fn reprinted(node: Node, priority: i64) -> String {
         })
         .collect();
     format!("<t:{name}{attributes}>{inner}</t:{name}>")
+}
+
+fn category_node<'a, 'i>(doc: &'a Document<'i>, name: &str) -> Option<Node<'a, 'i>> {
+    let mut known = doc.descendants().filter(|node| node.tag_name().name() == "category");
+    known.find(|node| node.attribute("name").is_some_and(|known| categories::same(known, name)))
+}
+
+fn read_categories(xml: &str) -> Result<Vec<Category>> {
+    if xml.is_empty() {
+        return Ok(Vec::new());
+    }
+    let doc = parse(xml)?;
+    let known = doc.descendants().filter(|node| node.tag_name().name() == "category");
+    let read = known.filter_map(|node| {
+        // -1 is no colour.
+        let color = node.attribute("color").and_then(|color| color.parse().ok());
+        Some(Category { name: node.attribute("name")?.to_string(), color })
+    });
+    Ok(read.collect())
+}
+
+// Outlook's other notes on each category stay as they are.
+fn with_category(xml: &str, category: &Category) -> Result<String> {
+    let color = category.color.map_or("-1".to_string(), |color| color.to_string());
+    let empty = r#"<?xml version="1.0"?><categories default="" xmlns="CategoryList.xsd"></categories>"#;
+    let xml = if xml.is_empty() { empty } else { xml };
+    let doc = parse(xml)?;
+    if let Some(node) = category_node(&doc, &category.name) {
+        let changed = match node.attribute_node("color") {
+            Some(known) => (known.range_value(), color),
+            None => (
+                node.range().start + "<category".len()..node.range().start + "<category".len(),
+                format!(r#" color="{color}""#),
+            ),
+        };
+        return Ok(format!("{}{}{}", &xml[..changed.0.start], changed.1, &xml[changed.0.end..]));
+    }
+    let new = format!(
+        r#"<category name="{}" color="{color}" keyboardShortcut="0" guid="{{{}}}"/>"#,
+        escape(&category.name),
+        guid(&category.name)
+    );
+    let root = doc.root_element().range();
+    let whole = &xml[root.clone()];
+    Ok(match whole.rfind("</") {
+        Some(end) => format!("{}{new}{}", &xml[..root.start + end], &xml[root.start + end..]),
+        // <categories …/>
+        None => format!("{}>{new}</categories>{}", &xml[..root.end - 2], &xml[root.end..]),
+    })
+}
+
+fn without_category(xml: &str, name: &str) -> Result<String> {
+    if xml.is_empty() {
+        return Err(other("this category is not in the server's list"));
+    }
+    let doc = parse(xml)?;
+    Ok(match category_node(&doc, name) {
+        Some(node) => format!("{}{}", &xml[..node.range().start], &xml[node.range().end..]),
+        None => xml.to_string(),
+    })
+}
+
+// Outlook wants one per category; from the name and the time.
+fn guid(name: &str) -> String {
+    use std::hash::{BuildHasher, RandomState};
+    let [one, two] = [(); 2].map(|()| RandomState::new().hash_one(name));
+    format!(
+        "{:08X}-{:04X}-4{:03X}-8{:03X}-{:012X}",
+        one >> 32,
+        one & 0xFFFF,
+        (one >> 16) & 0xFFF,
+        two >> 52,
+        two & 0xFFFF_FFFF_FFFF
+    )
 }
 
 // EWS's out-of-office settings as the app's automatic reply: Known is "my contacts", None "my organisation".
@@ -2084,6 +2204,24 @@ milk &amp; bread
         let new: Vec<&str> =
             task_fields(None, &Task { title: "New".into(), ..Task::default() }).iter().map(|(uri, _)| *uri).collect();
         assert_eq!(new, ["item:Subject", "task:Status"]);
+    }
+
+    #[test]
+    fn changes_only_one_category_of_outlooks_list() {
+        let xml = r#"<?xml version="1.0"?><categories default="Red" xmlns="CategoryList.xsd"><category name="R&amp;D" color="0" usageCount="7" guid="{A}"/><category name="Trip" guid="{B}"/></categories>"#;
+        let named = |name: &str, color| Category { name: name.into(), color };
+        let blue = with_category(xml, &named("r&d", Some(7))).unwrap();
+        assert!(blue.contains(r#"<category name="R&amp;D" color="7" usageCount="7" guid="{A}"/>"#), "{blue}");
+        let both = with_category(&blue, &named("Trip", Some(3))).unwrap();
+        let more = with_category(&both, &named("<New>", None)).unwrap();
+        let list = [named("R&D", Some(7)), named("Trip", Some(3)), named("<New>", None)];
+        assert_eq!(read_categories(&more).unwrap(), list);
+        assert_eq!(read_categories(&without_category(&more, "Trip").unwrap()).unwrap().len(), 2);
+        let first = with_category("", &named("One", Some(1))).unwrap();
+        assert_eq!(read_categories(&first).unwrap(), [named("One", Some(1))]);
+        let closed = r#"<categories xmlns="CategoryList.xsd"/>"#;
+        assert_eq!(read_categories(&with_category(closed, &list[0]).unwrap()).unwrap(), [list[0].clone()]);
+        assert_eq!(read_categories("").unwrap(), []);
     }
 
     #[test]

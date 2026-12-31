@@ -3832,5 +3832,41 @@
   },
   "composer.signature.edit": {
     "message": "İmzaları düzenle…"
+  },
+  "categories.title": {
+    "message": "Kategoriler"
+  },
+  "categories.add": {
+    "message": "Yeni kategori"
+  },
+  "categories.name": {
+    "message": "Ad"
+  },
+  "categories.edit": {
+    "message": "Rengi değiştir"
+  },
+  "categories.remove.text": {
+    "message": "Bununla işaretlenmiş postalarda kalır."
+  },
+  "categories.no_name": {
+    "message": "Kategoriye bir ad verin."
+  },
+  "categories.same_name": {
+    "message": "“{name}” adlı bir kategori zaten var."
+  },
+  "categories.save_failed": {
+    "message": "Kategori kaydedilemedi: {reason}"
+  },
+  "categories.read_failed": {
+    "message": "Kategoriler okunamadı: {reason}"
+  },
+  "categories.note.server": {
+    "message": "Bu kategoriler sunucuda tutulur; diğer posta uygulamalarınız ve web de aynılarını gösterir."
+  },
+  "categories.note.app": {
+    "message": "Bu hesabın sunucusu kategori listesi tutmaz, bu yüzden liste ve renkler bu uygulamada tutulur. Postaların kendi kategorileri sunucudadır."
+  },
+  "categories.note.labels": {
+    "message": "Gmail’de kategoriler yerine etiketler vardır. Klasörlerin arasında bulunurlar."
   }
 }

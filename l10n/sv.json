@@ -3832,5 +3832,41 @@
   },
   "composer.signature.edit": {
     "message": "Redigera signaturer…"
+  },
+  "categories.title": {
+    "message": "Kategorier"
+  },
+  "categories.add": {
+    "message": "Ny kategori"
+  },
+  "categories.name": {
+    "message": "Namn"
+  },
+  "categories.edit": {
+    "message": "Byt färg"
+  },
+  "categories.remove.text": {
+    "message": "E-post som redan har den behåller den."
+  },
+  "categories.no_name": {
+    "message": "Ge kategorin ett namn."
+  },
+  "categories.same_name": {
+    "message": "Det finns redan en kategori med namnet ”{name}”."
+  },
+  "categories.save_failed": {
+    "message": "Kategorin kunde inte sparas: {reason}"
+  },
+  "categories.read_failed": {
+    "message": "Kategorierna kunde inte läsas: {reason}"
+  },
+  "categories.note.server": {
+    "message": "De här kategorierna finns på servern, så dina andra e-postappar och webben visar samma."
+  },
+  "categories.note.app": {
+    "message": "Kontots server har ingen lista över kategorier, så listan och färgerna sparas i den här appen. Kategorierna på själva e-posten finns på servern."
+  },
+  "categories.note.labels": {
+    "message": "Gmail har etiketter i stället för kategorier. De finns bland mapparna."
   }
 }

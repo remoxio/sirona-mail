@@ -4,6 +4,13 @@ use crate::*;
 // The sender column of the wide list.
 const WIDE_FROM: f32 = 220.;
 
+// Outlook has black and dark categories: light enough on a dark theme, dark enough on a light one.
+fn readable(color: u32, cx: &App) -> Hsla {
+    let mut color = Hsla::from(rgb(color));
+    color.l = if cx.theme().is_dark() { color.l.max(0.6) } else { color.l.min(0.42) };
+    color
+}
+
 impl MailWindow {
     pub(crate) fn typed(&mut self, index: usize, query: String, cx: &mut Context<Self>) {
         self.query[index] = query;
@@ -529,13 +536,13 @@ impl MailWindow {
                     .child(message.subject.clone()),
             )
             .children(message.categories.iter().take(3).map(|name| {
-                let color = rgb(sm_core::category_color(name));
+                let color = readable(self.category_color(name), cx);
                 div()
                     .flex_none()
                     .px_1p5()
                     .rounded(px(3.))
                     .text_xs()
-                    .bg(Hsla::from(color).opacity(0.15))
+                    .bg(color.opacity(0.15))
                     .text_color(color)
                     .child(name.clone())
             }))

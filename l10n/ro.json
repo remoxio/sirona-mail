@@ -3832,5 +3832,41 @@
   },
   "composer.signature.edit": {
     "message": "Editează semnăturile…"
+  },
+  "categories.title": {
+    "message": "Categorii"
+  },
+  "categories.add": {
+    "message": "Categorie nouă"
+  },
+  "categories.name": {
+    "message": "Nume"
+  },
+  "categories.edit": {
+    "message": "Schimbă culoarea"
+  },
+  "categories.remove.text": {
+    "message": "Mesajele care o au deja o păstrează."
+  },
+  "categories.no_name": {
+    "message": "Dați un nume categoriei."
+  },
+  "categories.same_name": {
+    "message": "Există deja o categorie numită „{name}”."
+  },
+  "categories.save_failed": {
+    "message": "Categoria nu a putut fi salvată: {reason}"
+  },
+  "categories.read_failed": {
+    "message": "Categoriile nu au putut fi citite: {reason}"
+  },
+  "categories.note.server": {
+    "message": "Aceste categorii sunt păstrate pe server, așa că celelalte aplicații de e-mail și webul le arată pe aceleași."
+  },
+  "categories.note.app": {
+    "message": "Serverul acestui cont nu păstrează o listă de categorii, așa că lista și culorile sunt păstrate în această aplicație. Categoriile de pe mesaje sunt pe server."
+  },
+  "categories.note.labels": {
+    "message": "Gmail are etichete în loc de categorii. Acestea se află printre dosare."
   }
 }

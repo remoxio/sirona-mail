@@ -3832,5 +3832,41 @@
   },
   "composer.signature.edit": {
     "message": "Редактиране на подписите…"
+  },
+  "categories.title": {
+    "message": "Категории"
+  },
+  "categories.add": {
+    "message": "Нова категория"
+  },
+  "categories.name": {
+    "message": "Име"
+  },
+  "categories.edit": {
+    "message": "Смяна на цвета"
+  },
+  "categories.remove.text": {
+    "message": "Вече отбелязаната с нея поща я запазва."
+  },
+  "categories.no_name": {
+    "message": "Дай име на категорията."
+  },
+  "categories.same_name": {
+    "message": "Вече има категория с име „{name}“."
+  },
+  "categories.save_failed": {
+    "message": "Категорията не можа да се запази: {reason}"
+  },
+  "categories.read_failed": {
+    "message": "Категориите не можаха да се прочетат: {reason}"
+  },
+  "categories.note.server": {
+    "message": "Тези категории се пазят на сървъра, затова другите ти пощенски приложения и уеб показват същите."
+  },
+  "categories.note.app": {
+    "message": "Сървърът на този акаунт не пази списък с категории, затова списъкът и цветовете са в това приложение. Категориите на самите писма са на сървъра."
+  },
+  "categories.note.labels": {
+    "message": "Gmail има етикети вместо категории. Те са сред папките."
   }
 }

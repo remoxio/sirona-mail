@@ -736,3 +736,27 @@ async fn tells_the_folders_sizes() {
     assert_eq!((storage.used, storage.folders), (None, vec![("f1".to_string(), 4096)]));
     assert!(seen.lock().unwrap()[0].body.contains("Long%200x0E08"));
 }
+
+#[tokio::test]
+async fn keeps_the_categories_in_outlooks_list() {
+    let list = r#"{"value":[{"id":"c1","displayName":"Work","color":"preset1"},{"id":"c2","displayName":"Plain","color":"none"}]}"#;
+    let routes = vec![
+        ("GET", "/me/outlook/masterCategories", 200, list),
+        ("PATCH", "/me/outlook/masterCategories/c1", 200, "{}"),
+        ("POST", "/me/outlook/masterCategories", 201, "{}"),
+        ("DELETE", "/me/outlook/masterCategories/c2", 204, ""),
+    ];
+    let (base, seen) = graph(routes).await;
+    let mut mail = backend(&base);
+    let named = |name: &str, color| sm_core::Category { name: name.into(), color };
+    assert_eq!(mail.categories().await.unwrap(), Some(vec![named("Work", Some(1)), named("Plain", None)]));
+    mail.save_category(&named("work", Some(7))).await.unwrap();
+    mail.save_category(&named("Trip", Some(3))).await.unwrap();
+    mail.delete_category("Plain").await.unwrap();
+    let seen = seen.lock().unwrap();
+    let sent = |method: &str| seen.iter().find(|asked| asked.method == method).unwrap().body.clone();
+    let json = |method: &str| serde_json::from_str::<serde_json::Value>(&sent(method)).unwrap();
+    assert_eq!(json("PATCH"), serde_json::json!({ "color": "preset7" }));
+    assert_eq!(json("POST"), serde_json::json!({ "displayName": "Trip", "color": "preset3" }));
+    assert_eq!(sent("DELETE"), "");
+}

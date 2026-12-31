@@ -3832,5 +3832,41 @@
   },
   "composer.signature.edit": {
     "message": "Muuda allkirju…"
+  },
+  "categories.title": {
+    "message": "Kategooriad"
+  },
+  "categories.add": {
+    "message": "Uus kategooria"
+  },
+  "categories.name": {
+    "message": "Nimi"
+  },
+  "categories.edit": {
+    "message": "Muuda värvi"
+  },
+  "categories.remove.text": {
+    "message": "Kirjad, millel see juba on, säilitavad selle."
+  },
+  "categories.no_name": {
+    "message": "Anna kategooriale nimi."
+  },
+  "categories.same_name": {
+    "message": "Kategooria nimega „{name}“ on juba olemas."
+  },
+  "categories.save_failed": {
+    "message": "Kategooriat ei saanud salvestada: {reason}"
+  },
+  "categories.read_failed": {
+    "message": "Kategooriaid ei saanud lugeda: {reason}"
+  },
+  "categories.note.server": {
+    "message": "Neid kategooriaid hoitakse serveris, seega näitavad teised meilirakendused ja veeb samu."
+  },
+  "categories.note.app": {
+    "message": "Selle konto server ei hoia kategooriate loendit, seega on loend ja värvid selles rakenduses. Kirjade enda kategooriad on serveris."
+  },
+  "categories.note.labels": {
+    "message": "Gmailis on kategooriate asemel sildid. Need on kaustade hulgas."
   }
 }

@@ -200,6 +200,19 @@ impl MailWindow {
                 let number = self.auto_replies.get(&account).map_or(1, |(number, _)| number + 1);
                 self.auto_replies.insert(account, (number, result));
             }
+            Event::Categories(result) => {
+                // A list once read stays when it can't be read again.
+                if result.is_ok() || !matches!(self.categories.get(&account), Some(Ok(_))) {
+                    self.categories.insert(account, result);
+                }
+            }
+            Event::CategorySaved(result) => {
+                if result.is_ok() {
+                    self.engine.send(account, Command::Categories);
+                }
+                let number = self.category_saves.get(&account).map_or(1, |(number, _)| number + 1);
+                self.category_saves.insert(account, (number, result));
+            }
             Event::SignatureSaved(result) => {
                 if result.is_ok() {
                     self.engine.send(account, Command::Identities);

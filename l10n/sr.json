@@ -3832,5 +3832,41 @@
   },
   "composer.signature.edit": {
     "message": "Уреди потписе…"
+  },
+  "categories.title": {
+    "message": "Категорије"
+  },
+  "categories.add": {
+    "message": "Нова категорија"
+  },
+  "categories.name": {
+    "message": "Назив"
+  },
+  "categories.edit": {
+    "message": "Промени боју"
+  },
+  "categories.remove.text": {
+    "message": "Пошта која је већ има задржава је."
+  },
+  "categories.no_name": {
+    "message": "Дајте категорији назив."
+  },
+  "categories.same_name": {
+    "message": "Већ постоји категорија са називом „{name}“."
+  },
+  "categories.save_failed": {
+    "message": "Категорија није могла да се сачува: {reason}"
+  },
+  "categories.read_failed": {
+    "message": "Категорије нису могле да се прочитају: {reason}"
+  },
+  "categories.note.server": {
+    "message": "Ове категорије се чувају на серверу, па друге апликације за пошту и веб приказују исте."
+  },
+  "categories.note.app": {
+    "message": "Сервер овог налога не чува списак категорија, па су списак и боје у овој апликацији. Категорије на самој пошти су на серверу."
+  },
+  "categories.note.labels": {
+    "message": "Gmail уместо категорија има ознаке. Налазе се међу фасциклама."
   }
 }

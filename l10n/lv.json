@@ -3832,5 +3832,41 @@
   },
   "composer.signature.edit": {
     "message": "Rediģēt parakstus…"
+  },
+  "categories.title": {
+    "message": "Kategorijas"
+  },
+  "categories.add": {
+    "message": "Jauna kategorija"
+  },
+  "categories.name": {
+    "message": "Nosaukums"
+  },
+  "categories.edit": {
+    "message": "Mainīt krāsu"
+  },
+  "categories.remove.text": {
+    "message": "Vēstulēs, kurām tā jau ir, tā paliek."
+  },
+  "categories.no_name": {
+    "message": "Dodiet kategorijai nosaukumu."
+  },
+  "categories.same_name": {
+    "message": "Kategorija ar nosaukumu “{name}” jau ir."
+  },
+  "categories.save_failed": {
+    "message": "Kategoriju neizdevās saglabāt: {reason}"
+  },
+  "categories.read_failed": {
+    "message": "Kategorijas neizdevās nolasīt: {reason}"
+  },
+  "categories.note.server": {
+    "message": "Šīs kategorijas glabājas serverī, tāpēc citas pasta lietotnes un tīmeklis rāda tās pašas."
+  },
+  "categories.note.app": {
+    "message": "Šī konta serveris neglabā kategoriju sarakstu, tāpēc saraksts un krāsas glabājas šajā lietotnē. Pašu vēstuļu kategorijas ir serverī."
+  },
+  "categories.note.labels": {
+    "message": "Gmail kategoriju vietā ir iezīmes. Tās ir starp mapēm."
   }
 }

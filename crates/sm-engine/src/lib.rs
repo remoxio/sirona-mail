@@ -26,7 +26,7 @@ pub use site_icon::{contact_photo, icon_mark, icon_png};
 use sm_auth::Tokens;
 pub use sm_auth::{OAuthSettings, Provider};
 use sm_core::{
-    Attachment, AutoReply, Calendar, CalendarBackend, CalendarEvent, Contact, ContactBackend, Error, Folder,
+    Attachment, AutoReply, Calendar, CalendarBackend, CalendarEvent, Category, Contact, ContactBackend, Error, Folder,
     FolderChange, Identity, MailBackend, Mailbox, MessageBody, MessageSummary, NewAttachment, Note, Outgoing, Reply,
     Rule, SharedMailbox, Task,
 };
@@ -129,6 +129,9 @@ pub enum Command {
     Identities,
     // An own address and the HTML its server keeps for it.
     SetSignature(String, String),
+    Categories,
+    SaveCategory(Category),
+    DeleteCategory(String),
     AutoReply,
     SetAutoReply(AutoReply),
     // The room these folders take.
@@ -186,6 +189,9 @@ pub enum Event {
     // Send-as addresses; empty if only its own.
     Identities(Vec<Identity>),
     SignatureSaved(Result<(), String>),
+    // None where the server keeps no list.
+    Categories(Result<Option<Vec<Category>>, String>),
+    CategorySaved(Result<(), String>),
     AutoReply(Result<AutoReply, String>),
     Storage(Result<sm_core::Storage, String>),
     SharedMailboxes(Result<Vec<SharedMailbox>, String>),
@@ -298,7 +304,9 @@ impl Handle {
             | Command::ImportContacts(_)
             | Command::ExportContacts(_) => self.contacts.as_ref(),
             Command::Identities | Command::SetSignature(..) => self.settings.as_ref().or(Some(&self.messages)),
-            Command::SharedMailboxes => Some(&self.messages),
+            Command::SharedMailboxes | Command::Categories | Command::SaveCategory(_) | Command::DeleteCategory(_) => {
+                Some(&self.messages)
+            }
             // Gmail's filters and vacation are in its API; other servers keep them beside the mail.
             Command::Rules
             | Command::SaveRule(..)
@@ -401,6 +409,7 @@ impl Engine {
             let index = self.start(backends, address, sender, Some(user), login, account.mail);
             if account.mail {
                 self.send(index, Command::Identities);
+                self.send(index, Command::Categories);
             }
             return index;
         }
@@ -424,6 +433,7 @@ impl Engine {
                 // The mailbox's main address, which may differ from the sign-in name.
                 if !shared && account.mail {
                     self.send(index, Command::Identities);
+                    self.send(index, Command::Categories);
                 }
                 return index;
             }
@@ -1004,6 +1014,15 @@ impl<B: MailBackend + 'static> Worker for Mail<B> {
             Command::Storage(folders) => Event::Storage(Ok(self.0.storage(&folders).await?)),
             Command::SharedMailboxes => Event::SharedMailboxes(Ok(self.0.shared_mailboxes().await?)),
             Command::Identities => Event::Identities(self.0.identities().await?),
+            Command::Categories => Event::Categories(Ok(self.0.categories().await?)),
+            Command::SaveCategory(category) => {
+                self.0.save_category(&category).await?;
+                Event::CategorySaved(Ok(()))
+            }
+            Command::DeleteCategory(name) => {
+                self.0.delete_category(&name).await?;
+                Event::CategorySaved(Ok(()))
+            }
             Command::SetSignature(address, html) => {
                 self.0.set_signature(&address, &html).await?;
                 Event::SignatureSaved(Ok(()))
@@ -1409,6 +1428,8 @@ fn answer(command: &Command, reason: String) -> Option<Event> {
         // The composer falls back to the account's address.
         Command::Identities => Some(Event::Identities(Vec::new())),
         Command::SetSignature(..) => Some(Event::SignatureSaved(Err(reason))),
+        Command::Categories => Some(Event::Categories(Err(reason))),
+        Command::SaveCategory(_) | Command::DeleteCategory(_) => Some(Event::CategorySaved(Err(reason))),
         _ => None,
     }
 }
@@ -1474,6 +1495,9 @@ fn stored(store: &Store, address: &str, command: &Command) -> sm_store::Result<O
         | Command::Search(..)
         | Command::Identities
         | Command::SetSignature(..)
+        | Command::Categories
+        | Command::SaveCategory(_)
+        | Command::DeleteCategory(_)
         | Command::AutoReply
         | Command::SetAutoReply(_)
         | Command::Storage(_)

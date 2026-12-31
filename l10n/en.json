@@ -5104,5 +5104,53 @@
   "composer.signature.edit": {
     "description": "Menu item opening the settings",
     "message": "Edit signatures…"
+  },
+  "categories.title": {
+    "description": "Settings page",
+    "message": "Categories"
+  },
+  "categories.add": {
+    "description": "Button",
+    "message": "New category"
+  },
+  "categories.name": {
+    "description": "Field",
+    "message": "Name"
+  },
+  "categories.edit": {
+    "description": "Tooltip",
+    "message": "Change colour"
+  },
+  "categories.remove.text": {
+    "description": "Under the question whether to delete a category",
+    "message": "Mail already marked with it keeps it."
+  },
+  "categories.no_name": {
+    "description": "Problem",
+    "message": "Give the category a name."
+  },
+  "categories.same_name": {
+    "description": "Problem",
+    "message": "There is already a category named “{name}”."
+  },
+  "categories.save_failed": {
+    "description": "Problem",
+    "message": "The category could not be saved: {reason}"
+  },
+  "categories.read_failed": {
+    "description": "Problem",
+    "message": "The categories could not be read: {reason}"
+  },
+  "categories.note.server": {
+    "description": "Top of the page",
+    "message": "These categories are kept on the server, so your other mail apps and the web show the same ones."
+  },
+  "categories.note.app": {
+    "description": "Top of the page",
+    "message": "This account’s server keeps no list of categories, so the list and its colours are kept in this app. The categories on the mail itself are on the server."
+  },
+  "categories.note.labels": {
+    "description": "On the page of a Gmail account",
+    "message": "Gmail has labels instead of categories. They are among the folders."
   }
 }

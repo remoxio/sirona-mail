@@ -360,6 +360,7 @@ impl MailWindow {
         match sm_engine::remove_account(&self.profile, &address) {
             Ok(()) => {
                 self.forget_signatures(&address);
+                self.forget_categories(&address);
                 self.reload(Some(address), window, cx)
             }
             Err(problem) => window.push_notification(Notification::error(problem), cx),

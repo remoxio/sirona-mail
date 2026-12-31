@@ -10,6 +10,7 @@ use sm_engine::Command;
 
 use crate::attachments_view::size_text;
 use crate::auto_reply_page::AutoReplyPage;
+use crate::categories_page::CategoriesPage;
 use crate::signatures_page::SignaturesPage;
 use crate::{MailWindow, account_dialog, role_icon, shared_dialog};
 
@@ -19,6 +20,7 @@ pub enum AccountPage {
     Shared,
     AutoReply,
     Signatures,
+    Categories,
     Storage,
 }
 
@@ -31,6 +33,7 @@ pub struct AccountPages {
     pub address: String,
     auto_reply: Option<Entity<AutoReplyPage>>,
     signatures: Option<Entity<SignaturesPage>>,
+    categories: Option<Entity<CategoriesPage>>,
     _mail: Option<Subscription>,
 }
 
@@ -52,7 +55,7 @@ fn boxed(border: Hsla) -> Div {
 impl AccountPages {
     pub fn new(mail: WeakEntity<MailWindow>, address: String, cx: &mut Context<Self>) -> Self {
         let watch = mail.upgrade().map(|mail| cx.observe(&mail, |_, _, cx| cx.notify()));
-        Self { mail, address, auto_reply: None, signatures: None, _mail: watch }
+        Self { mail, address, auto_reply: None, signatures: None, categories: None, _mail: watch }
     }
 
     // Asked each time the page is opened: it changes elsewhere too.
@@ -60,6 +63,11 @@ impl AccountPages {
         if page == AccountPage::AutoReply {
             let page = |mail| cx.new(|cx| AutoReplyPage::new(&mail, self.address.clone(), window, cx));
             self.auto_reply = self.mail.upgrade().map(page);
+            return;
+        }
+        if page == AccountPage::Categories {
+            let page = |mail| cx.new(|cx| CategoriesPage::new(&mail, self.address.clone(), window, cx));
+            self.categories = self.mail.upgrade().map(page);
             return;
         }
         if page == AccountPage::Signatures {
@@ -71,11 +79,11 @@ impl AccountPages {
             let Some(account) = mail.account_of(&self.address) else { return };
             match page {
                 AccountPage::Account => mail.engine.send(account, Command::Identities),
-                AccountPage::Shared | AccountPage::AutoReply | AccountPage::Signatures => {}
                 AccountPage::Storage => {
                     mail.storages.remove(&account);
                     mail.ask_storage(account);
                 }
+                _ => {}
             }
         });
     }
@@ -98,6 +106,7 @@ impl AccountPages {
             AccountPage::Account => self.account(cx).into_any_element(),
             AccountPage::Shared => self.shared(cx).into_any_element(),
             AccountPage::AutoReply => div().children(self.auto_reply.clone()).into_any_element(),
+            AccountPage::Categories => div().children(self.categories.clone()).into_any_element(),
             AccountPage::Signatures => div().children(self.signatures.clone()).into_any_element(),
             AccountPage::Storage => self.storage(cx).into_any_element(),
         }

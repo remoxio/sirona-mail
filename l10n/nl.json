@@ -3832,5 +3832,41 @@
   },
   "composer.signature.edit": {
     "message": "Handtekeningen bewerken…"
+  },
+  "categories.title": {
+    "message": "Categorieën"
+  },
+  "categories.add": {
+    "message": "Nieuwe categorie"
+  },
+  "categories.name": {
+    "message": "Naam"
+  },
+  "categories.edit": {
+    "message": "Kleur wijzigen"
+  },
+  "categories.remove.text": {
+    "message": "Mail die deze al heeft, houdt hem."
+  },
+  "categories.no_name": {
+    "message": "Geef de categorie een naam."
+  },
+  "categories.same_name": {
+    "message": "Er is al een categorie met de naam “{name}”."
+  },
+  "categories.save_failed": {
+    "message": "De categorie kon niet worden opgeslagen: {reason}"
+  },
+  "categories.read_failed": {
+    "message": "De categorieën konden niet worden gelezen: {reason}"
+  },
+  "categories.note.server": {
+    "message": "Deze categorieën staan op de server, dus je andere mailapps en het web tonen dezelfde."
+  },
+  "categories.note.app": {
+    "message": "De server van dit account houdt geen lijst met categorieën bij; daarom staan de lijst en de kleuren in deze app. De categorieën op de mail zelf staan op de server."
+  },
+  "categories.note.labels": {
+    "message": "Gmail heeft labels in plaats van categorieën. Ze staan bij de mappen."
   }
 }

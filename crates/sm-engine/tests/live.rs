@@ -234,6 +234,21 @@ async fn mail<B: MailBackend>(report: &mut Report, kind: &str, backend: &mut B, 
             report.note(&step("signature as before"), backend.set_signature(&address, &before).await);
         }
     }
+    match report.note(&step("categories"), backend.categories().await).flatten() {
+        None => println!("SKIP {kind} categories: the server keeps no list"),
+        Some(before) => {
+            let named = |color| Category { name: name.clone(), color: Some(color) };
+            for (what, color) in [("new category", 3), ("category's new colour", 9)] {
+                report.note(&step(what), backend.save_category(&named(color)).await);
+                let now = backend.categories().await;
+                let kept = now.as_ref().is_ok_and(|now| now.as_ref().is_some_and(|now| now.contains(&named(color))));
+                report.check(&step(&format!("{what} read back")), kept, format!("{now:?}"));
+            }
+            report.note(&step("delete category"), backend.delete_category(&name).await);
+            let now = backend.categories().await;
+            report.check(&step("categories as before"), now == Ok(Some(before)), format!("{now:?}"));
+        }
+    }
     match backend.auto_reply().await {
         Err(error) if kind == "IMAP" => println!("SKIP {kind} auto reply: {error}"),
         read => {

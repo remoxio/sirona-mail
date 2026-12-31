@@ -3832,5 +3832,41 @@
   },
   "composer.signature.edit": {
     "message": "Επεξεργασία υπογραφών…"
+  },
+  "categories.title": {
+    "message": "Κατηγορίες"
+  },
+  "categories.add": {
+    "message": "Νέα κατηγορία"
+  },
+  "categories.name": {
+    "message": "Όνομα"
+  },
+  "categories.edit": {
+    "message": "Αλλαγή χρώματος"
+  },
+  "categories.remove.text": {
+    "message": "Τα μηνύματα που την έχουν ήδη τη διατηρούν."
+  },
+  "categories.no_name": {
+    "message": "Δώστε όνομα στην κατηγορία."
+  },
+  "categories.same_name": {
+    "message": "Υπάρχει ήδη κατηγορία με όνομα «{name}»."
+  },
+  "categories.save_failed": {
+    "message": "Δεν ήταν δυνατή η αποθήκευση της κατηγορίας: {reason}"
+  },
+  "categories.read_failed": {
+    "message": "Δεν ήταν δυνατή η ανάγνωση των κατηγοριών: {reason}"
+  },
+  "categories.note.server": {
+    "message": "Αυτές οι κατηγορίες φυλάσσονται στον διακομιστή, οπότε οι άλλες εφαρμογές αλληλογραφίας και ο ιστός δείχνουν τις ίδιες."
+  },
+  "categories.note.app": {
+    "message": "Ο διακομιστής αυτού του λογαριασμού δεν κρατά λίστα κατηγοριών, γι’ αυτό η λίστα και τα χρώματα φυλάσσονται σε αυτήν την εφαρμογή. Οι κατηγορίες στα ίδια τα μηνύματα είναι στον διακομιστή."
+  },
+  "categories.note.labels": {
+    "message": "Το Gmail έχει ετικέτες αντί για κατηγορίες. Βρίσκονται στους φακέλους."
   }
 }

@@ -3844,5 +3844,41 @@
   },
   "composer.signature.edit": {
     "message": "Aláírások szerkesztése…"
+  },
+  "categories.title": {
+    "message": "Kategóriák"
+  },
+  "categories.add": {
+    "message": "Új kategória"
+  },
+  "categories.name": {
+    "message": "Név"
+  },
+  "categories.edit": {
+    "message": "Szín módosítása"
+  },
+  "categories.remove.text": {
+    "message": "A már megjelölt leveleken megmarad."
+  },
+  "categories.no_name": {
+    "message": "Adjon nevet a kategóriának."
+  },
+  "categories.same_name": {
+    "message": "Már van „{name}” nevű kategória."
+  },
+  "categories.save_failed": {
+    "message": "A kategóriát nem sikerült menteni: {reason}"
+  },
+  "categories.read_failed": {
+    "message": "A kategóriákat nem sikerült beolvasni: {reason}"
+  },
+  "categories.note.server": {
+    "message": "Ezeket a kategóriákat a kiszolgáló tárolja, így a többi levelezőalkalmazás és a webes felület is ugyanezeket mutatja."
+  },
+  "categories.note.app": {
+    "message": "A fiók kiszolgálója nem tárol kategórialistát, ezért a lista és a színek ebben az alkalmazásban vannak. Magukon a leveleken lévő kategóriák a kiszolgálón vannak."
+  },
+  "categories.note.labels": {
+    "message": "A Gmailben kategóriák helyett címkék vannak. Ezek a mappák között találhatók."
   }
 }

@@ -3832,5 +3832,41 @@
   },
   "composer.signature.edit": {
     "message": "Modifica firme…"
+  },
+  "categories.title": {
+    "message": "Categorie"
+  },
+  "categories.add": {
+    "message": "Nuova categoria"
+  },
+  "categories.name": {
+    "message": "Nome"
+  },
+  "categories.edit": {
+    "message": "Cambia colore"
+  },
+  "categories.remove.text": {
+    "message": "La posta che la ha già la conserva."
+  },
+  "categories.no_name": {
+    "message": "Dai un nome alla categoria."
+  },
+  "categories.same_name": {
+    "message": "Esiste già una categoria chiamata “{name}”."
+  },
+  "categories.save_failed": {
+    "message": "Impossibile salvare la categoria: {reason}"
+  },
+  "categories.read_failed": {
+    "message": "Impossibile leggere le categorie: {reason}"
+  },
+  "categories.note.server": {
+    "message": "Queste categorie sono conservate sul server, quindi le altre app di posta e il web mostrano le stesse."
+  },
+  "categories.note.app": {
+    "message": "Il server di questo account non tiene un elenco di categorie, quindi l’elenco e i colori sono conservati in questa app. Le categorie sulla posta stessa sono sul server."
+  },
+  "categories.note.labels": {
+    "message": "Gmail ha le etichette al posto delle categorie. Si trovano tra le cartelle."
   }
 }

@@ -3832,5 +3832,41 @@
   },
   "composer.signature.edit": {
     "message": "Rediger signaturer…"
+  },
+  "categories.title": {
+    "message": "Kategorier"
+  },
+  "categories.add": {
+    "message": "Ny kategori"
+  },
+  "categories.name": {
+    "message": "Navn"
+  },
+  "categories.edit": {
+    "message": "Skift farve"
+  },
+  "categories.remove.text": {
+    "message": "Mail, der allerede har den, beholder den."
+  },
+  "categories.no_name": {
+    "message": "Giv kategorien et navn."
+  },
+  "categories.same_name": {
+    "message": "Der er allerede en kategori med navnet “{name}”."
+  },
+  "categories.save_failed": {
+    "message": "Kategorien kunne ikke gemmes: {reason}"
+  },
+  "categories.read_failed": {
+    "message": "Kategorierne kunne ikke læses: {reason}"
+  },
+  "categories.note.server": {
+    "message": "Disse kategorier gemmes på serveren, så dine andre mailapps og nettet viser de samme."
+  },
+  "categories.note.app": {
+    "message": "Kontoens server gemmer ingen liste over kategorier, så listen og farverne gemmes i denne app. Kategorierne på selve mailen er på serveren."
+  },
+  "categories.note.labels": {
+    "message": "Gmail har etiketter i stedet for kategorier. De findes blandt mapperne."
   }
 }

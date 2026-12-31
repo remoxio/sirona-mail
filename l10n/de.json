@@ -3832,5 +3832,41 @@
   },
   "composer.signature.edit": {
     "message": "Signaturen bearbeiten…"
+  },
+  "categories.title": {
+    "message": "Kategorien"
+  },
+  "categories.add": {
+    "message": "Neue Kategorie"
+  },
+  "categories.name": {
+    "message": "Name"
+  },
+  "categories.edit": {
+    "message": "Farbe ändern"
+  },
+  "categories.remove.text": {
+    "message": "Bereits damit markierte Mail behält sie."
+  },
+  "categories.no_name": {
+    "message": "Bitte einen Namen für die Kategorie angeben."
+  },
+  "categories.same_name": {
+    "message": "Es gibt schon eine Kategorie namens „{name}“."
+  },
+  "categories.save_failed": {
+    "message": "Die Kategorie konnte nicht gespeichert werden: {reason}"
+  },
+  "categories.read_failed": {
+    "message": "Die Kategorien konnten nicht gelesen werden: {reason}"
+  },
+  "categories.note.server": {
+    "message": "Diese Kategorien liegen auf dem Server, daher zeigen andere Mail-Apps und das Web dieselben."
+  },
+  "categories.note.app": {
+    "message": "Der Server dieses Kontos führt keine Liste der Kategorien, daher liegen Liste und Farben in dieser App. Die Kategorien an den Mails selbst sind auf dem Server."
+  },
+  "categories.note.labels": {
+    "message": "Gmail hat Labels statt Kategorien. Sie stehen bei den Ordnern."
   }
 }

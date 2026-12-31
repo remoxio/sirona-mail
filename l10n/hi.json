@@ -3832,5 +3832,41 @@
   },
   "composer.signature.edit": {
     "message": "हस्ताक्षर संपादित करें…"
+  },
+  "categories.title": {
+    "message": "श्रेणियाँ"
+  },
+  "categories.add": {
+    "message": "नई श्रेणी"
+  },
+  "categories.name": {
+    "message": "नाम"
+  },
+  "categories.edit": {
+    "message": "रंग बदलें"
+  },
+  "categories.remove.text": {
+    "message": "जिस मेल पर यह पहले से है, उस पर बनी रहेगी।"
+  },
+  "categories.no_name": {
+    "message": "श्रेणी को नाम दें।"
+  },
+  "categories.same_name": {
+    "message": "“{name}” नाम की श्रेणी पहले से है।"
+  },
+  "categories.save_failed": {
+    "message": "श्रेणी सहेजी नहीं जा सकी: {reason}"
+  },
+  "categories.read_failed": {
+    "message": "श्रेणियाँ पढ़ी नहीं जा सकीं: {reason}"
+  },
+  "categories.note.server": {
+    "message": "ये श्रेणियाँ सर्वर पर रखी जाती हैं, इसलिए आपके दूसरे मेल ऐप और वेब भी यही दिखाते हैं।"
+  },
+  "categories.note.app": {
+    "message": "इस खाते का सर्वर श्रेणियों की सूची नहीं रखता, इसलिए सूची और रंग इस ऐप में रखे जाते हैं। मेल पर लगी श्रेणियाँ सर्वर पर हैं।"
+  },
+  "categories.note.labels": {
+    "message": "Gmail में श्रेणियों की जगह लेबल होते हैं। वे फ़ोल्डरों में हैं।"
   }
 }
