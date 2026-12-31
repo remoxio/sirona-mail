@@ -674,26 +674,11 @@
   "auto_reply.exchange.address": {
     "message": "Für automatische Antworten muss die Anmeldung des Kontos seine E-Mail-Adresse sein."
   },
-  "auto_reply.first_day": {
-    "message": "Erster Tag"
-  },
-  "auto_reply.first_day.none": {
-    "message": "Ab jetzt"
-  },
   "auto_reply.last_before_first": {
-    "message": "Der letzte Tag liegt vor dem ersten."
-  },
-  "auto_reply.last_day": {
-    "message": "Letzter Tag"
-  },
-  "auto_reply.last_day.none": {
-    "message": "Bis zum Deaktivieren"
+    "message": "Das Ende liegt vor dem Beginn."
   },
   "auto_reply.main_closed": {
     "message": "Das Hauptfenster ist geschlossen."
-  },
-  "auto_reply.message": {
-    "message": "Nachricht"
   },
   "auto_reply.no_text": {
     "message": "Schreiben Sie die zu sendende Antwort."
@@ -3766,5 +3751,26 @@
   },
   "storage.size": {
     "message": "Größe"
+  },
+  "auto_reply.saved": {
+    "message": "Gespeichert."
+  },
+  "auto_reply.dated": {
+    "message": "Antworten nur in einem Zeitraum senden"
+  },
+  "auto_reply.start": {
+    "message": "Beginn"
+  },
+  "auto_reply.end": {
+    "message": "Ende"
+  },
+  "auto_reply.inside": {
+    "message": "Automatische Antworten innerhalb der Organisation"
+  },
+  "auto_reply.outside": {
+    "message": "Antworten außerhalb der Organisation senden"
+  },
+  "rich.picture_too_large": {
+    "message": "Das Bild ist zu groß; erlaubt sind bis zu {size}."
   }
 }

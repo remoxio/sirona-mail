@@ -674,26 +674,11 @@
   "auto_reply.exchange.address": {
     "message": "स्वचालित उत्तरों के लिए खाते का साइन-इन उसका ईमेल पता होना चाहिए।"
   },
-  "auto_reply.first_day": {
-    "message": "पहला दिन"
-  },
-  "auto_reply.first_day.none": {
-    "message": "अभी से"
-  },
   "auto_reply.last_before_first": {
-    "message": "अंतिम दिन पहले दिन से पहले है।"
-  },
-  "auto_reply.last_day": {
-    "message": "अंतिम दिन"
-  },
-  "auto_reply.last_day.none": {
-    "message": "बंद करने तक"
+    "message": "समाप्ति आरंभ से पहले है।"
   },
   "auto_reply.main_closed": {
     "message": "मुख्य विंडो बंद है।"
-  },
-  "auto_reply.message": {
-    "message": "संदेश"
   },
   "auto_reply.no_text": {
     "message": "भेजने के लिए उत्तर लिखें।"
@@ -3766,5 +3751,26 @@
   },
   "storage.size": {
     "message": "आकार"
+  },
+  "auto_reply.saved": {
+    "message": "सहेजा गया।"
+  },
+  "auto_reply.dated": {
+    "message": "केवल एक समयावधि में उत्तर भेजें"
+  },
+  "auto_reply.start": {
+    "message": "आरंभ"
+  },
+  "auto_reply.end": {
+    "message": "समाप्ति"
+  },
+  "auto_reply.inside": {
+    "message": "संगठन के भीतर स्वचालित उत्तर"
+  },
+  "auto_reply.outside": {
+    "message": "संगठन के बाहर उत्तर भेजें"
+  },
+  "rich.picture_too_large": {
+    "message": "चित्र बहुत बड़ा है; यह {size} तक हो सकता है।"
   }
 }

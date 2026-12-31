@@ -674,26 +674,11 @@
   "auto_reply.exchange.address": {
     "message": "Balasan otomatis memerlukan info masuk akun berupa alamat emailnya."
   },
-  "auto_reply.first_day": {
-    "message": "Hari pertama"
-  },
-  "auto_reply.first_day.none": {
-    "message": "Mulai sekarang"
-  },
   "auto_reply.last_before_first": {
-    "message": "Hari terakhir mendahului hari pertama."
-  },
-  "auto_reply.last_day": {
-    "message": "Hari terakhir"
-  },
-  "auto_reply.last_day.none": {
-    "message": "Sampai dinonaktifkan"
+    "message": "Waktu selesai mendahului waktu mulai."
   },
   "auto_reply.main_closed": {
     "message": "Jendela utama ditutup."
-  },
-  "auto_reply.message": {
-    "message": "Pesan"
   },
   "auto_reply.no_text": {
     "message": "Tulis balasan yang akan dikirim."
@@ -3766,5 +3751,26 @@
   },
   "storage.size": {
     "message": "Ukuran"
+  },
+  "auto_reply.saved": {
+    "message": "Tersimpan."
+  },
+  "auto_reply.dated": {
+    "message": "Kirim balasan hanya selama jangka waktu tertentu"
+  },
+  "auto_reply.start": {
+    "message": "Mulai"
+  },
+  "auto_reply.end": {
+    "message": "Selesai"
+  },
+  "auto_reply.inside": {
+    "message": "Balasan otomatis di dalam organisasi"
+  },
+  "auto_reply.outside": {
+    "message": "Kirim balasan ke luar organisasi"
+  },
+  "rich.picture_too_large": {
+    "message": "Gambar terlalu besar; ukurannya boleh sampai {size}."
   }
 }

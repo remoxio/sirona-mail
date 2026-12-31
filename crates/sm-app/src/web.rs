@@ -4,6 +4,7 @@ use std::sync::Arc;
 
 use gpui_kit::{App, Entity, Global, Hsla};
 use gpui_web::{Pictures, WebView};
+use serde::Deserialize;
 
 // Chromium's own files.
 pub struct Folder(pub PathBuf);
@@ -30,6 +31,39 @@ pub fn css(color: Hsla) -> String {
     let color = color.to_rgb();
     let part = |part: f32| (part * 255.).round() as u8;
     format!("rgb({},{},{})", part(color.r), part(color.g), part(color.b))
+}
+
+// What the formatting buttons show.
+#[derive(Clone, Default, PartialEq, Deserialize)]
+pub struct Caret {
+    pub bold: bool,
+    pub italic: bool,
+    pub underline: bool,
+    pub strike: bool,
+    pub bullets: bool,
+    pub numbers: bool,
+    pub link: Option<String>,
+    pub selected: String,
+}
+
+// What the editor's page tells.
+#[derive(Deserialize)]
+#[serde(tag = "kind", rename_all = "lowercase")]
+pub enum EditorReport {
+    Caret(Caret),
+    Body {
+        html: String,
+        text: String,
+        // Put there by the app, not written.
+        #[serde(default)]
+        settled: bool,
+        #[serde(default)]
+        asked: bool,
+    },
+    Words {
+        check: u64,
+        lines: Vec<String>,
+    },
 }
 
 // A script's call with its values as JSON.

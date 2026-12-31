@@ -9,12 +9,14 @@ use sm_core::t;
 use sm_engine::Command;
 
 use crate::attachments_view::size_text;
+use crate::auto_reply_page::AutoReplyPage;
 use crate::{MailWindow, account_dialog, role_icon, shared_dialog};
 
 #[derive(Clone, Copy, PartialEq)]
 pub enum AccountPage {
     Account,
     Shared,
+    AutoReply,
     Storage,
 }
 
@@ -25,6 +27,7 @@ const EMPTY: f32 = 90.;
 pub struct AccountPages {
     mail: WeakEntity<MailWindow>,
     pub address: String,
+    auto_reply: Option<Entity<AutoReplyPage>>,
     _mail: Option<Subscription>,
 }
 
@@ -46,16 +49,21 @@ fn boxed(border: Hsla) -> Div {
 impl AccountPages {
     pub fn new(mail: WeakEntity<MailWindow>, address: String, cx: &mut Context<Self>) -> Self {
         let watch = mail.upgrade().map(|mail| cx.observe(&mail, |_, _, cx| cx.notify()));
-        Self { mail, address, _mail: watch }
+        Self { mail, address, auto_reply: None, _mail: watch }
     }
 
     // Asked each time the page is opened: it changes elsewhere too.
-    pub fn opened(&mut self, page: AccountPage, cx: &mut Context<Self>) {
+    pub fn opened(&mut self, page: AccountPage, window: &mut Window, cx: &mut Context<Self>) {
+        if page == AccountPage::AutoReply {
+            let page = |mail| cx.new(|cx| AutoReplyPage::new(&mail, self.address.clone(), window, cx));
+            self.auto_reply = self.mail.upgrade().map(page);
+            return;
+        }
         let _ = self.mail.update(cx, |mail, _| {
             let Some(account) = mail.account_of(&self.address) else { return };
             match page {
                 AccountPage::Account => mail.engine.send(account, Command::Identities),
-                AccountPage::Shared => {}
+                AccountPage::Shared | AccountPage::AutoReply => {}
                 AccountPage::Storage => {
                     mail.storages.remove(&account);
                     mail.ask_storage(account);
@@ -81,6 +89,7 @@ impl AccountPages {
         match page {
             AccountPage::Account => self.account(cx).into_any_element(),
             AccountPage::Shared => self.shared(cx).into_any_element(),
+            AccountPage::AutoReply => div().children(self.auto_reply.clone()).into_any_element(),
             AccountPage::Storage => self.storage(cx).into_any_element(),
         }
     }

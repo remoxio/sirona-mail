@@ -674,26 +674,11 @@
   "auto_reply.exchange.address": {
     "message": "Автоматичните отговори изискват влизането в акаунта да е имейл адресът му."
   },
-  "auto_reply.first_day": {
-    "message": "Първи ден"
-  },
-  "auto_reply.first_day.none": {
-    "message": "Отсега"
-  },
   "auto_reply.last_before_first": {
-    "message": "Последният ден е преди първия."
-  },
-  "auto_reply.last_day": {
-    "message": "Последен ден"
-  },
-  "auto_reply.last_day.none": {
-    "message": "До изключване"
+    "message": "Краят е преди началото."
   },
   "auto_reply.main_closed": {
     "message": "Главният прозорец е затворен."
-  },
-  "auto_reply.message": {
-    "message": "Съобщение"
   },
   "auto_reply.no_text": {
     "message": "Напишете отговора, който да се изпраща."
@@ -3766,5 +3751,26 @@
   },
   "storage.size": {
     "message": "Размер"
+  },
+  "auto_reply.saved": {
+    "message": "Запазено."
+  },
+  "auto_reply.dated": {
+    "message": "Изпращане на отговори само през определен период"
+  },
+  "auto_reply.start": {
+    "message": "Начало"
+  },
+  "auto_reply.end": {
+    "message": "Край"
+  },
+  "auto_reply.inside": {
+    "message": "Автоматични отговори в организацията"
+  },
+  "auto_reply.outside": {
+    "message": "Изпращане на отговори извън организацията"
+  },
+  "rich.picture_too_large": {
+    "message": "Картината е твърде голяма; може да е до {size}."
   }
 }

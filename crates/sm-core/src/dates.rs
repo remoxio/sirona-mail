@@ -358,8 +358,8 @@ pub fn due(event: &crate::CalendarEvent, now: i64) -> bool {
 }
 
 // "2026-12-24" in local time, from Unix ms.
-pub fn local_day(ms: i64) -> Option<String> {
-    DateTime::from_timestamp_millis(ms).map(|at| at.with_timezone(&Local).format("%Y-%m-%d").to_string())
+pub fn utc(ms: i64) -> Option<String> {
+    DateTime::from_timestamp_millis(ms).map(|at| at.format("%Y-%m-%dT%H:%M:%S+00:00").to_string())
 }
 
 // A reminder's snooze buttons: action id, label, seconds.

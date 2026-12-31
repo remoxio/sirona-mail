@@ -139,6 +139,12 @@ pub fn pictures_out(html: &str) -> (String, Vec<(String, Vec<u8>)>) {
     (out + rest, files)
 }
 
+// A picture written into the HTML itself.
+pub fn data_url(mime: &str, bytes: &[u8]) -> String {
+    use base64::Engine;
+    format!("data:{mime};base64,{}", base64::engine::general_purpose::STANDARD.encode(bytes))
+}
+
 // A picture's Content-ID: its file name in characters a URL keeps.
 pub fn picture_id(name: &str) -> String {
     name.chars()

@@ -419,7 +419,11 @@ fn auto_reply(found: &Value) -> AutoReply {
     AutoReply {
         on: found["isEnabled"].as_bool().unwrap_or_default(),
         subject: found["subject"].as_str().unwrap_or_default().to_string(),
-        text: found["textBody"].as_str().unwrap_or_default().to_string(),
+        text: match (found["textBody"].as_str(), found["htmlBody"].as_str()) {
+            (None | Some(""), Some(html)) => mime::text_of_html(html),
+            (text, _) => text.unwrap_or_default().to_string(),
+        },
+        html: found["htmlBody"].as_str().unwrap_or_default().to_string(),
         start: time("fromDate"),
         end: time("toDate"),
         ..AutoReply::default()
@@ -437,6 +441,7 @@ fn vacation(reply: &AutoReply) -> Value {
         "toDate": time(reply.end),
         "subject": subject,
         "textBody": reply.text,
+        "htmlBody": Some(&reply.html).filter(|html| !html.is_empty()),
     })
 }
 

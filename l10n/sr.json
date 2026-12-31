@@ -674,26 +674,11 @@
   "auto_reply.exchange.address": {
     "message": "За аутоматске одговоре пријава налога мора бити његова е-адреса."
   },
-  "auto_reply.first_day": {
-    "message": "Први дан"
-  },
-  "auto_reply.first_day.none": {
-    "message": "Од сада"
-  },
   "auto_reply.last_before_first": {
-    "message": "Последњи дан је пре првог."
-  },
-  "auto_reply.last_day": {
-    "message": "Последњи дан"
-  },
-  "auto_reply.last_day.none": {
-    "message": "До искључивања"
+    "message": "Крај је пре почетка."
   },
   "auto_reply.main_closed": {
     "message": "Главни прозор је затворен."
-  },
-  "auto_reply.message": {
-    "message": "Порука"
   },
   "auto_reply.no_text": {
     "message": "Напишите одговор који ће се слати."
@@ -3766,5 +3751,26 @@
   },
   "storage.size": {
     "message": "Величина"
+  },
+  "auto_reply.saved": {
+    "message": "Сачувано."
+  },
+  "auto_reply.dated": {
+    "message": "Шаљи одговоре само у одређеном периоду"
+  },
+  "auto_reply.start": {
+    "message": "Почетак"
+  },
+  "auto_reply.end": {
+    "message": "Крај"
+  },
+  "auto_reply.inside": {
+    "message": "Аутоматски одговори унутар организације"
+  },
+  "auto_reply.outside": {
+    "message": "Шаљи одговоре ван организације"
+  },
+  "rich.picture_too_large": {
+    "message": "Слика је превелика; може имати до {size}."
   }
 }

@@ -674,26 +674,11 @@
   "auto_reply.exchange.address": {
     "message": "Automatiniams atsakymams paskyros prisijungimo vardas turi būti jos el. pašto adresas."
   },
-  "auto_reply.first_day": {
-    "message": "Pirma diena"
-  },
-  "auto_reply.first_day.none": {
-    "message": "Nuo dabar"
-  },
   "auto_reply.last_before_first": {
-    "message": "Paskutinė diena yra ankstesnė už pirmą."
-  },
-  "auto_reply.last_day": {
-    "message": "Paskutinė diena"
-  },
-  "auto_reply.last_day.none": {
-    "message": "Kol išjungsite"
+    "message": "Pabaiga yra ankstesnė už pradžią."
   },
   "auto_reply.main_closed": {
     "message": "Pagrindinis langas uždarytas."
-  },
-  "auto_reply.message": {
-    "message": "Laiškas"
   },
   "auto_reply.no_text": {
     "message": "Parašykite siunčiamą atsakymą."
@@ -3766,5 +3751,26 @@
   },
   "storage.size": {
     "message": "Dydis"
+  },
+  "auto_reply.saved": {
+    "message": "Įrašyta."
+  },
+  "auto_reply.dated": {
+    "message": "Siųsti atsakymus tik tam tikru laikotarpiu"
+  },
+  "auto_reply.start": {
+    "message": "Pradžia"
+  },
+  "auto_reply.end": {
+    "message": "Pabaiga"
+  },
+  "auto_reply.inside": {
+    "message": "Automatiniai atsakymai organizacijos viduje"
+  },
+  "auto_reply.outside": {
+    "message": "Siųsti atsakymus už organizacijos ribų"
+  },
+  "rich.picture_too_large": {
+    "message": "Paveikslėlis per didelis; gali būti iki {size}."
   }
 }

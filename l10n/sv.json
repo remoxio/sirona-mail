@@ -674,26 +674,11 @@
   "auto_reply.exchange.address": {
     "message": "Automatiska svar kräver att kontots inloggning är dess e-postadress."
   },
-  "auto_reply.first_day": {
-    "message": "Första dag"
-  },
-  "auto_reply.first_day.none": {
-    "message": "Från nu"
-  },
   "auto_reply.last_before_first": {
-    "message": "Sista dagen infaller före den första."
-  },
-  "auto_reply.last_day": {
-    "message": "Sista dag"
-  },
-  "auto_reply.last_day.none": {
-    "message": "Tills det stängs av"
+    "message": "Slutet infaller före starten."
   },
   "auto_reply.main_closed": {
     "message": "Huvudfönstret är stängt."
-  },
-  "auto_reply.message": {
-    "message": "Meddelande"
   },
   "auto_reply.no_text": {
     "message": "Skriv svaret som ska skickas."
@@ -3766,5 +3751,26 @@
   },
   "storage.size": {
     "message": "Storlek"
+  },
+  "auto_reply.saved": {
+    "message": "Sparat."
+  },
+  "auto_reply.dated": {
+    "message": "Skicka bara svar under en viss tid"
+  },
+  "auto_reply.start": {
+    "message": "Start"
+  },
+  "auto_reply.end": {
+    "message": "Slut"
+  },
+  "auto_reply.inside": {
+    "message": "Automatiska svar inom organisationen"
+  },
+  "auto_reply.outside": {
+    "message": "Skicka svar utanför organisationen"
+  },
+  "rich.picture_too_large": {
+    "message": "Bilden är för stor; den får vara högst {size}."
   }
 }

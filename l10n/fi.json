@@ -674,26 +674,11 @@
   "auto_reply.exchange.address": {
     "message": "Automaattiset vastaukset edellyttävät, että tilin kirjautumistunnus on sen sähköpostiosoite."
   },
-  "auto_reply.first_day": {
-    "message": "Ensimmäinen päivä"
-  },
-  "auto_reply.first_day.none": {
-    "message": "Nyt alkaen"
-  },
   "auto_reply.last_before_first": {
-    "message": "Viimeinen päivä on ennen ensimmäistä."
-  },
-  "auto_reply.last_day": {
-    "message": "Viimeinen päivä"
-  },
-  "auto_reply.last_day.none": {
-    "message": "Kunnes poistetaan käytöstä"
+    "message": "Loppu on ennen alkua."
   },
   "auto_reply.main_closed": {
     "message": "Pääikkuna on suljettu."
-  },
-  "auto_reply.message": {
-    "message": "Viesti"
   },
   "auto_reply.no_text": {
     "message": "Kirjoita lähetettävä vastaus."
@@ -3766,5 +3751,26 @@
   },
   "storage.size": {
     "message": "Koko"
+  },
+  "auto_reply.saved": {
+    "message": "Tallennettu."
+  },
+  "auto_reply.dated": {
+    "message": "Lähetä vastauksia vain tiettynä aikana"
+  },
+  "auto_reply.start": {
+    "message": "Alku"
+  },
+  "auto_reply.end": {
+    "message": "Loppu"
+  },
+  "auto_reply.inside": {
+    "message": "Automaattiset vastaukset organisaation sisällä"
+  },
+  "auto_reply.outside": {
+    "message": "Lähetä vastauksia organisaation ulkopuolelle"
+  },
+  "rich.picture_too_large": {
+    "message": "Kuva on liian suuri; enimmäiskoko on {size}."
   }
 }

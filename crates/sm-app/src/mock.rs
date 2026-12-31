@@ -408,6 +408,16 @@ fn numbers(ids: &[String]) -> impl Iterator<Item = u32> + '_ {
 impl MailBackend for SampleBackend {
     fn set_secret(&mut self, _: String) {}
 
+    async fn auto_reply(&mut self) -> Result<sm_core::AutoReply> {
+        let html = "I'm on vacation until <b>January 3</b> and will reply when I'm back.".to_string();
+        Ok(sm_core::AutoReply { on: true, inside: Some(html), ..sm_core::AutoReply::default() })
+    }
+
+    async fn set_auto_reply(&mut self, reply: &sm_core::AutoReply) -> Result<sm_core::AutoReply> {
+        eprintln!("sample automatic reply: {reply:?}");
+        Ok(reply.clone())
+    }
+
     async fn storage(&mut self, folders: &[String]) -> Result<sm_core::Storage> {
         const MB: u64 = 1024 * 1024;
         let folders: Vec<_> =

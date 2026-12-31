@@ -231,6 +231,25 @@ async fn mail<B: MailBackend>(report: &mut Report, kind: &str, backend: &mut B, 
                 back.as_ref().is_ok_and(|reply| reply.on && reply.text.contains("Away until Monday")),
                 format!("{back:?}"),
             );
+            let start = chrono::Utc::now().timestamp() / 60 * 60_000 + 86_400_000;
+            let dated = AutoReply {
+                html: "Out <b>there</b>".into(),
+                inside: Some("In <i>here</i>".into()),
+                start: Some(start),
+                end: Some(start + 86_400_000),
+                ..away.clone()
+            };
+            report.note(&step("auto reply dated"), backend.set_auto_reply(&dated).await.map(drop));
+            let back = backend.auto_reply().await;
+            report.check(
+                &step("auto reply dates and texts"),
+                back.as_ref().is_ok_and(|reply| {
+                    (reply.start, reply.end) == (dated.start, dated.end)
+                        && reply.html.contains("<b>there</b>")
+                        && reply.inside.as_ref().is_none_or(|inside| inside.contains("<i>here</i>"))
+                }),
+                format!("{back:?}"),
+            );
             report.note(&step("auto reply off"), backend.set_auto_reply(&AutoReply::default()).await.map(drop));
         }
     }

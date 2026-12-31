@@ -674,26 +674,11 @@
   "auto_reply.exchange.address": {
     "message": "Automātiskajām atbildēm nepieciešams, lai konta pierakstīšanās vārds būtu tā e-pasta adrese."
   },
-  "auto_reply.first_day": {
-    "message": "Pirmā diena"
-  },
-  "auto_reply.first_day.none": {
-    "message": "No šī brīža"
-  },
   "auto_reply.last_before_first": {
-    "message": "Pēdējā diena ir pirms pirmās."
-  },
-  "auto_reply.last_day": {
-    "message": "Pēdējā diena"
-  },
-  "auto_reply.last_day.none": {
-    "message": "Līdz izslēgšanai"
+    "message": "Beigas ir pirms sākuma."
   },
   "auto_reply.main_closed": {
     "message": "Galvenais logs ir aizvērts."
-  },
-  "auto_reply.message": {
-    "message": "Ziņojums"
   },
   "auto_reply.no_text": {
     "message": "Uzrakstiet sūtāmo atbildi."
@@ -3766,5 +3751,26 @@
   },
   "storage.size": {
     "message": "Izmērs"
+  },
+  "auto_reply.saved": {
+    "message": "Saglabāts."
+  },
+  "auto_reply.dated": {
+    "message": "Sūtīt atbildes tikai noteiktā laikposmā"
+  },
+  "auto_reply.start": {
+    "message": "Sākums"
+  },
+  "auto_reply.end": {
+    "message": "Beigas"
+  },
+  "auto_reply.inside": {
+    "message": "Automātiskās atbildes organizācijā"
+  },
+  "auto_reply.outside": {
+    "message": "Sūtīt atbildes ārpus organizācijas"
+  },
+  "rich.picture_too_large": {
+    "message": "Attēls ir pārāk liels; tas var būt līdz {size}."
   }
 }

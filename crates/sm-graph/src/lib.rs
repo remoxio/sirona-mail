@@ -1975,6 +1975,8 @@ fn auto_reply(found: &Value) -> AutoReply {
     AutoReply {
         on: found["status"] != "disabled",
         text: sm_core::mime::text_of_html(found["externalReplyMessage"].as_str().unwrap_or_default()),
+        html: found["externalReplyMessage"].as_str().unwrap_or_default().to_string(),
+        inside: Some(found["internalReplyMessage"].as_str().unwrap_or_default().to_string()),
         contacts_only: found["externalAudience"] == "contactsOnly",
         domain_only: found["externalAudience"] == "none",
         start: time("scheduledStartDateTime").filter(|_| scheduled),
@@ -1998,11 +2000,11 @@ fn replies_setting(reply: &AutoReply) -> Value {
         (_, true) => "contactsOnly",
         _ => "all",
     };
-    let message = sm_core::mime::html_of_text(&reply.text);
+    let message = reply.page();
     let mut setting = json!({
         "status": status,
         "externalAudience": audience,
-        "internalReplyMessage": message,
+        "internalReplyMessage": reply.inside.as_ref().unwrap_or(&message),
         "externalReplyMessage": message,
     });
     if status == "scheduled" {
@@ -2121,6 +2123,13 @@ mod tests {
         assert_eq!(
             (setting["status"].as_str(), setting["externalAudience"].as_str()),
             (Some("scheduled"), Some("contactsOnly"))
+        );
+        assert_eq!(setting["internalReplyMessage"], "Away");
+        let inside = AutoReply { inside: Some("<b>In</b>".into()), ..reply.clone() };
+        let inside = replies_setting(&inside);
+        assert_eq!(
+            (&inside["internalReplyMessage"], &inside["externalReplyMessage"]),
+            (&json!("<b>In</b>"), &json!("Away"))
         );
         let back = auto_reply(&setting);
         assert_eq!((back.on, back.text.as_str(), back.contacts_only, back.start), (true, "Away", true, reply.start));

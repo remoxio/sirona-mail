@@ -674,26 +674,11 @@
   "auto_reply.exchange.address": {
     "message": "Οι αυτόματες απαντήσεις απαιτούν το όνομα σύνδεσης του λογαριασμού να είναι η διεύθυνση email του."
   },
-  "auto_reply.first_day": {
-    "message": "Πρώτη ημέρα"
-  },
-  "auto_reply.first_day.none": {
-    "message": "Από τώρα"
-  },
   "auto_reply.last_before_first": {
-    "message": "Η τελευταία ημέρα προηγείται της πρώτης."
-  },
-  "auto_reply.last_day": {
-    "message": "Τελευταία ημέρα"
-  },
-  "auto_reply.last_day.none": {
-    "message": "Μέχρι να απενεργοποιηθεί"
+    "message": "Η λήξη προηγείται της έναρξης."
   },
   "auto_reply.main_closed": {
     "message": "Το κύριο παράθυρο είναι κλειστό."
-  },
-  "auto_reply.message": {
-    "message": "Μήνυμα"
   },
   "auto_reply.no_text": {
     "message": "Γράψτε την απάντηση που θα σταλεί."
@@ -3766,5 +3751,26 @@
   },
   "storage.size": {
     "message": "Μέγεθος"
+  },
+  "auto_reply.saved": {
+    "message": "Αποθηκεύτηκε."
+  },
+  "auto_reply.dated": {
+    "message": "Αποστολή απαντήσεων μόνο σε χρονικό διάστημα"
+  },
+  "auto_reply.start": {
+    "message": "Έναρξη"
+  },
+  "auto_reply.end": {
+    "message": "Λήξη"
+  },
+  "auto_reply.inside": {
+    "message": "Αυτόματες απαντήσεις εντός του οργανισμού"
+  },
+  "auto_reply.outside": {
+    "message": "Αποστολή απαντήσεων εκτός του οργανισμού"
+  },
+  "rich.picture_too_large": {
+    "message": "Η εικόνα είναι πολύ μεγάλη· επιτρέπονται έως {size}."
   }
 }

@@ -6,11 +6,10 @@ use std::path::Path;
 use std::sync::{Arc, RwLock};
 
 use gpui_web::{WebView, WebViewEvent};
-use serde::Deserialize;
 use sm_core::respond::Quoted;
 use sm_core::rich;
 
-use crate::web::{self, call, css};
+use crate::web::{self, Caret, EditorReport, call, css};
 
 type Then = Box<dyn FnOnce(&mut Composer, &mut Window, &mut Context<Composer>)>;
 
@@ -43,38 +42,6 @@ pub(super) struct Opening {
     pub(super) own: String,
     pub(super) quoted: Option<Quoted>,
     pub(super) draft: Option<String>,
-}
-
-// What the formatting buttons show.
-#[derive(Clone, Default, PartialEq, Deserialize)]
-pub(super) struct Caret {
-    pub(super) bold: bool,
-    pub(super) italic: bool,
-    pub(super) underline: bool,
-    pub(super) strike: bool,
-    pub(super) bullets: bool,
-    pub(super) numbers: bool,
-    pub(super) link: Option<String>,
-    pub(super) selected: String,
-}
-
-#[derive(Deserialize)]
-#[serde(tag = "kind", rename_all = "lowercase")]
-enum Report {
-    Caret(Caret),
-    Body {
-        html: String,
-        text: String,
-        // Put there by the app, not written.
-        #[serde(default)]
-        settled: bool,
-        #[serde(default)]
-        asked: bool,
-    },
-    Words {
-        check: u64,
-        lines: Vec<String>,
-    },
 }
 
 #[derive(Default)]
@@ -215,14 +182,14 @@ impl Composer {
         self.script(&call!("open", opening), cx);
     }
 
-    fn told(&mut self, report: Report, window: &mut Window, cx: &mut Context<Self>) {
+    fn told(&mut self, report: EditorReport, window: &mut Window, cx: &mut Context<Self>) {
         match report {
-            Report::Caret(caret) => {
+            EditorReport::Caret(caret) => {
                 if std::mem::replace(&mut self.page.caret, caret.clone()) != caret {
                     cx.notify();
                 }
             }
-            Report::Body { html, text, settled, asked } => {
+            EditorReport::Body { html, text, settled, asked } => {
                 let (fresh, kept) = (settled && !self.written(cx), settled && self.snapshot(cx) == self.saved);
                 (self.page.html, self.page.text) = (html, text);
                 if fresh {
@@ -235,7 +202,7 @@ impl Composer {
                     then(self, window, cx);
                 }
             }
-            Report::Words { check, lines } => self.spell(check, lines, cx),
+            EditorReport::Words { check, lines } => self.spell(check, lines, cx),
         }
     }
 

@@ -674,26 +674,11 @@
   "auto_reply.exchange.address": {
     "message": "Les respostes automàtiques necessiten que l’inici de sessió del compte sigui la seva adreça electrònica."
   },
-  "auto_reply.first_day": {
-    "message": "Primer dia"
-  },
-  "auto_reply.first_day.none": {
-    "message": "Des d’ara"
-  },
   "auto_reply.last_before_first": {
-    "message": "L’últim dia és anterior al primer."
-  },
-  "auto_reply.last_day": {
-    "message": "Últim dia"
-  },
-  "auto_reply.last_day.none": {
-    "message": "Fins que es desactivi"
+    "message": "El final és anterior a l’inici."
   },
   "auto_reply.main_closed": {
     "message": "La finestra principal està tancada."
-  },
-  "auto_reply.message": {
-    "message": "Missatge"
   },
   "auto_reply.no_text": {
     "message": "Escriu la resposta que cal enviar."
@@ -3766,5 +3751,26 @@
   },
   "storage.size": {
     "message": "Mida"
+  },
+  "auto_reply.saved": {
+    "message": "Desat."
+  },
+  "auto_reply.dated": {
+    "message": "Envia respostes només durant un període"
+  },
+  "auto_reply.start": {
+    "message": "Inici"
+  },
+  "auto_reply.end": {
+    "message": "Final"
+  },
+  "auto_reply.inside": {
+    "message": "Respostes automàtiques dins de l’organització"
+  },
+  "auto_reply.outside": {
+    "message": "Envia respostes fora de l’organització"
+  },
+  "rich.picture_too_large": {
+    "message": "La imatge és massa gran; pot tenir fins a {size}."
   }
 }

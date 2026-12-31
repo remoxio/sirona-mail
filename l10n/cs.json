@@ -674,26 +674,11 @@
   "auto_reply.exchange.address": {
     "message": "Automatické odpovědi vyžadují, aby přihlašovacím jménem účtu byla jeho e-mailová adresa."
   },
-  "auto_reply.first_day": {
-    "message": "První den"
-  },
-  "auto_reply.first_day.none": {
-    "message": "Od teď"
-  },
   "auto_reply.last_before_first": {
-    "message": "Poslední den je dříve než první."
-  },
-  "auto_reply.last_day": {
-    "message": "Poslední den"
-  },
-  "auto_reply.last_day.none": {
-    "message": "Dokud nevypnete"
+    "message": "Konec je dříve než začátek."
   },
   "auto_reply.main_closed": {
     "message": "Hlavní okno je zavřené."
-  },
-  "auto_reply.message": {
-    "message": "Zpráva"
   },
   "auto_reply.no_text": {
     "message": "Napište odpověď k odeslání."
@@ -3766,5 +3751,26 @@
   },
   "storage.size": {
     "message": "Velikost"
+  },
+  "auto_reply.saved": {
+    "message": "Uloženo."
+  },
+  "auto_reply.dated": {
+    "message": "Odesílat odpovědi jen v určitém období"
+  },
+  "auto_reply.start": {
+    "message": "Začátek"
+  },
+  "auto_reply.end": {
+    "message": "Konec"
+  },
+  "auto_reply.inside": {
+    "message": "Automatické odpovědi uvnitř organizace"
+  },
+  "auto_reply.outside": {
+    "message": "Odesílat odpovědi mimo organizaci"
+  },
+  "rich.picture_too_large": {
+    "message": "Obrázek je příliš velký; může mít nejvýše {size}."
   }
 }

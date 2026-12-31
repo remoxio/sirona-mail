@@ -674,26 +674,11 @@
   "auto_reply.exchange.address": {
     "message": "Răspunsurile automate necesită ca datele de conectare ale contului să fie adresa sa de e-mail."
   },
-  "auto_reply.first_day": {
-    "message": "Prima zi"
-  },
-  "auto_reply.first_day.none": {
-    "message": "De acum"
-  },
   "auto_reply.last_before_first": {
-    "message": "Ultima zi este înaintea primei zile."
-  },
-  "auto_reply.last_day": {
-    "message": "Ultima zi"
-  },
-  "auto_reply.last_day.none": {
-    "message": "Până la dezactivare"
+    "message": "Sfârșitul este înaintea începutului."
   },
   "auto_reply.main_closed": {
     "message": "Fereastra principală este închisă."
-  },
-  "auto_reply.message": {
-    "message": "Mesaj"
   },
   "auto_reply.no_text": {
     "message": "Scrieți răspunsul de trimis."
@@ -3766,5 +3751,26 @@
   },
   "storage.size": {
     "message": "Dimensiune"
+  },
+  "auto_reply.saved": {
+    "message": "Salvat."
+  },
+  "auto_reply.dated": {
+    "message": "Trimite răspunsuri doar într-o anumită perioadă"
+  },
+  "auto_reply.start": {
+    "message": "Început"
+  },
+  "auto_reply.end": {
+    "message": "Sfârșit"
+  },
+  "auto_reply.inside": {
+    "message": "Răspunsuri automate în cadrul organizației"
+  },
+  "auto_reply.outside": {
+    "message": "Trimite răspunsuri în afara organizației"
+  },
+  "rich.picture_too_large": {
+    "message": "Imaginea este prea mare; poate avea cel mult {size}."
   }
 }

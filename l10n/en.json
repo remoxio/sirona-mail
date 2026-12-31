@@ -904,33 +904,13 @@
   "auto_reply.exchange.address": {
     "message": "Automatic replies need the account's sign-in to be its email address."
   },
-  "auto_reply.first_day": {
-    "description": "Field label",
-    "message": "First day"
-  },
-  "auto_reply.first_day.none": {
-    "description": "Date placeholder",
-    "message": "From now"
-  },
   "auto_reply.last_before_first": {
     "description": "Problem",
-    "message": "The last day comes before the first."
-  },
-  "auto_reply.last_day": {
-    "description": "Field label",
-    "message": "Last day"
-  },
-  "auto_reply.last_day.none": {
-    "description": "Date placeholder",
-    "message": "Until turned off"
+    "message": "The end comes before the start."
   },
   "auto_reply.main_closed": {
     "description": "Problem",
     "message": "The main window is closed."
-  },
-  "auto_reply.message": {
-    "description": "Field label",
-    "message": "Message"
   },
   "auto_reply.no_text": {
     "description": "Problem",
@@ -5016,5 +4996,33 @@
   "storage.size": {
     "description": "Column: how much space a folder takes",
     "message": "Size"
+  },
+  "auto_reply.saved": {
+    "description": "After saving",
+    "message": "Saved."
+  },
+  "auto_reply.dated": {
+    "description": "Checkbox above the start and end",
+    "message": "Send replies only during a time period"
+  },
+  "auto_reply.start": {
+    "description": "Beside a date and time",
+    "message": "Start"
+  },
+  "auto_reply.end": {
+    "description": "Beside a date and time",
+    "message": "End"
+  },
+  "auto_reply.inside": {
+    "description": "Above the text for colleagues",
+    "message": "Automatic replies inside your organisation"
+  },
+  "auto_reply.outside": {
+    "description": "Checkbox above the text for everyone else",
+    "message": "Send replies outside your organisation"
+  },
+  "rich.picture_too_large": {
+    "description": "{size} is such as 512 KB",
+    "message": "The picture is too large; it may have up to {size}."
   }
 }

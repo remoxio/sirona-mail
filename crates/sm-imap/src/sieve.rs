@@ -132,10 +132,10 @@ pub fn with_auto_reply(script: &str, reply: &AutoReply) -> Result<String> {
     let mut lines: Vec<String> = kept.lines().filter(|line| line.trim() != AWAY_REQUIRE).map(str::to_string).collect();
     let mut block = vec![AWAY_BEGIN.to_string(), format!("{AWAY}{}", serde_json::to_string(reply).map_err(other)?)];
     if reply.on {
-        let day = |ms: Option<i64>| ms.and_then(sm_core::dates::local_day);
-        let tests: Vec<String> = [("ge", day(reply.start)), ("lt", day(reply.end))]
+        let tests: Vec<String> = [("ge", reply.start), ("lt", reply.end)]
             .into_iter()
-            .filter_map(|(compare, day)| Some(format!(r#"currentdate :value "{compare}" "date" {}"#, quoted(&day?))))
+            .filter_map(|(compare, ms)| Some((compare, sm_core::dates::utc(ms?)?)))
+            .map(|(compare, at)| format!(r#"currentdate :zone "+0000" :value "{compare}" "iso8601" {}"#, quoted(&at)))
             .collect();
         let test = match tests.is_empty() {
             true => "true".to_string(),
@@ -143,7 +143,17 @@ pub fn with_auto_reply(script: &str, reply: &AutoReply) -> Result<String> {
         };
         let subject = Some(reply.subject.trim()).filter(|subject| !subject.is_empty());
         let subject = subject.map(|subject| format!(":subject {} ", quoted(subject))).unwrap_or_default();
-        block.push(format!("if {test} {{\r\n  vacation {subject}{};\r\n}}", quoted(reply.text.trim())));
+        let message = match reply.html.is_empty() {
+            true => quoted(reply.text.trim()),
+            false => format!(
+                ":mime {}",
+                quoted(&format!(
+                    "Content-Type: text/html; charset=utf-8\r\nContent-Transfer-Encoding: 8bit\r\n\r\n{}",
+                    reply.html
+                ))
+            ),
+        };
+        block.push(format!("if {test} {{\r\n  vacation {subject}{message};\r\n}}"));
         lines.insert(0, AWAY_REQUIRE.into());
     }
     block.push(AWAY_END.into());
@@ -236,8 +246,10 @@ mod tests {
         let off = with_auto_reply(&script, &AutoReply { on: false, ..reply.clone() }).unwrap();
         assert!(!off.contains("vacation ") && !off.contains(AWAY_REQUIRE), "{off}");
         assert_eq!(auto_reply_in(&off).text, reply.text);
-        let dated = with_auto_reply("", &AutoReply { start: Some(1_796_203_800_000), ..reply }).unwrap();
-        assert!(dated.contains(r#"allof (currentdate :value "ge" "date" ""#), "{dated}");
+        let html = "<b>Back</b>".to_string();
+        let dated = with_auto_reply("", &AutoReply { start: Some(1_796_203_800_000), html, ..reply }).unwrap();
+        assert!(dated.contains(r#""ge" "iso8601" "2026-12-02T09:30:00+00:00")"#), "{dated}");
+        assert!(dated.contains("vacation :subject \"Away\" :mime \"Content-Type: text/html"), "{dated}");
     }
 
     #[test]

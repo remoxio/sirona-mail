@@ -53,8 +53,8 @@ struct Vacation {
     response_subject: String,
     #[serde(default)]
     response_body_plain_text: String,
-    // Saved as plain text; Gmail uses it without HTML.
-    #[serde(default, skip_serializing)]
+    // Gmail takes this before the text.
+    #[serde(default, skip_serializing_if = "String::is_empty")]
     response_body_html: String,
     #[serde(default)]
     restrict_to_contacts: bool,
@@ -106,6 +106,8 @@ fn auto_reply(found: Vacation) -> AutoReply {
             true => text(&found.response_body_html),
             false => found.response_body_plain_text,
         },
+        html: found.response_body_html,
+        inside: None,
         contacts_only: found.restrict_to_contacts,
         domain_only: found.restrict_to_domain,
         start: time(found.start_time),
@@ -290,7 +292,7 @@ impl GmailSettings {
             enable_auto_reply: reply.on,
             response_subject: reply.subject.clone(),
             response_body_plain_text: reply.text.clone(),
-            response_body_html: String::new(),
+            response_body_html: reply.html.clone(),
             restrict_to_contacts: reply.contacts_only,
             restrict_to_domain: reply.domain_only,
             start_time: time(reply.start),

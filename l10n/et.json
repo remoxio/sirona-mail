@@ -674,26 +674,11 @@
   "auto_reply.exchange.address": {
     "message": "Automaatvastused nõuavad, et konto sisselogimisnimi oleks selle meiliaadress."
   },
-  "auto_reply.first_day": {
-    "message": "Esimene päev"
-  },
-  "auto_reply.first_day.none": {
-    "message": "Kohe"
-  },
   "auto_reply.last_before_first": {
-    "message": "Viimane päev on enne esimest."
-  },
-  "auto_reply.last_day": {
-    "message": "Viimane päev"
-  },
-  "auto_reply.last_day.none": {
-    "message": "Kuni väljalülitamiseni"
+    "message": "Lõpp on enne algust."
   },
   "auto_reply.main_closed": {
     "message": "Peaaken on suletud."
-  },
-  "auto_reply.message": {
-    "message": "Sõnum"
   },
   "auto_reply.no_text": {
     "message": "Kirjuta saadetav vastus."
@@ -3766,5 +3751,26 @@
   },
   "storage.size": {
     "message": "Suurus"
+  },
+  "auto_reply.saved": {
+    "message": "Salvestatud."
+  },
+  "auto_reply.dated": {
+    "message": "Saada vastuseid ainult kindlal ajavahemikul"
+  },
+  "auto_reply.start": {
+    "message": "Algus"
+  },
+  "auto_reply.end": {
+    "message": "Lõpp"
+  },
+  "auto_reply.inside": {
+    "message": "Automaatvastused organisatsiooni sees"
+  },
+  "auto_reply.outside": {
+    "message": "Saada vastuseid organisatsioonist väljapoole"
+  },
+  "rich.picture_too_large": {
+    "message": "Pilt on liiga suur; lubatud on kuni {size}."
   }
 }

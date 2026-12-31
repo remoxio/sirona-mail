@@ -1426,13 +1426,16 @@ fn read_oof(doc: &Document) -> Option<AutoReply> {
     let state = text(settings, "OofState");
     let audience = text(settings, "ExternalAudience");
     let duration = child(settings, "Duration");
-    let at = |name: &str| duration.and_then(|duration| instant(&text(duration, name)));
-    let message = child(settings, "InternalReply").map(|reply| text(reply, "Message")).unwrap_or_default();
+    let at = |name: &str| duration.and_then(|duration| instant(&text(duration, name))).map(|at| at * 1000);
+    let message = |name: &str| child(settings, name).map(|reply| text(reply, "Message")).unwrap_or_default();
+    let outside = message("ExternalReply");
     let scheduled = state == "Scheduled";
     Some(AutoReply {
         on: state != "Disabled",
         subject: String::new(),
-        text: if message.contains('<') { mime::text_of_html(&message) } else { message },
+        text: mime::text_of_html(&outside),
+        html: outside,
+        inside: Some(message("InternalReply")),
         contacts_only: audience == "Known",
         domain_only: audience == "None",
         start: at("StartTime").filter(|_| scheduled),
@@ -1441,7 +1444,11 @@ fn read_oof(doc: &Document) -> Option<AutoReply> {
 }
 
 fn write_oof(reply: &AutoReply) -> String {
-    let state = match (reply.on, reply.start.zip(reply.end)) {
+    // An open end lasts a year.
+    let now = Utc::now().timestamp_millis();
+    let start = reply.start.or(reply.end.map(|_| now));
+    let period = start.map(|start| (start, reply.end.unwrap_or(start + 365 * 86_400_000)));
+    let state = match (reply.on, period) {
         (false, _) => "Disabled",
         (true, None) => "Enabled",
         (true, Some(_)) => "Scheduled",
@@ -1454,12 +1461,13 @@ fn write_oof(reply: &AutoReply) -> String {
         "All"
     };
     // Exchange wants a window even when the reply is simply on.
-    let (start, end) = reply.start.zip(reply.end).unwrap_or((Utc::now().timestamp(), Utc::now().timestamp() + 86_400));
-    let message = escape(&mime::html_of_text(&reply.text));
+    let (start, end) = period.unwrap_or((now, now + 86_400_000));
+    let outside = escape(&reply.page());
+    let inside = reply.inside.as_ref().map_or_else(|| outside.clone(), |inside| escape(inside));
     format!(
-        "<t:UserOofSettings><t:OofState>{state}</t:OofState><t:ExternalAudience>{audience}</t:ExternalAudience><t:Duration><t:StartTime>{}</t:StartTime><t:EndTime>{}</t:EndTime></t:Duration><t:InternalReply><t:Message>{message}</t:Message></t:InternalReply><t:ExternalReply><t:Message>{message}</t:Message></t:ExternalReply></t:UserOofSettings>",
-        ews_time(start, false),
-        ews_time(end, false)
+        "<t:UserOofSettings><t:OofState>{state}</t:OofState><t:ExternalAudience>{audience}</t:ExternalAudience><t:Duration><t:StartTime>{}</t:StartTime><t:EndTime>{}</t:EndTime></t:Duration><t:InternalReply><t:Message>{inside}</t:Message></t:InternalReply><t:ExternalReply><t:Message>{outside}</t:Message></t:ExternalReply></t:UserOofSettings>",
+        ews_time(start / 1000, false),
+        ews_time(end / 1000, false)
     )
 }
 
@@ -2020,20 +2028,26 @@ milk &amp; bread
     #[test]
     fn reads_and_writes_the_out_of_office_reply() {
         let answer = wrapped(
-            r#"<m:ResponseMessage ResponseClass="Success"/><t:OofSettings><t:OofState>Scheduled</t:OofState><t:ExternalAudience>Known</t:ExternalAudience><t:Duration><t:StartTime>2027-01-04T08:00:00Z</t:StartTime><t:EndTime>2027-01-08T17:00:00Z</t:EndTime></t:Duration><t:InternalReply><t:Message>&lt;p&gt;Away &lt;b&gt;all&lt;/b&gt; week&lt;/p&gt;</t:Message></t:InternalReply></t:OofSettings>"#,
+            r#"<m:ResponseMessage ResponseClass="Success"/><t:OofSettings><t:OofState>Scheduled</t:OofState><t:ExternalAudience>Known</t:ExternalAudience><t:Duration><t:StartTime>2027-01-04T08:00:00Z</t:StartTime><t:EndTime>2027-01-08T17:00:00Z</t:EndTime></t:Duration><t:InternalReply><t:Message>&lt;p&gt;Away &lt;b&gt;all&lt;/b&gt; week&lt;/p&gt;</t:Message></t:InternalReply><t:ExternalReply><t:Message>Away</t:Message></t:ExternalReply></t:OofSettings>"#,
         );
         let reply = read_oof(&parse(&answer).unwrap()).unwrap();
         assert!(reply.on && reply.contacts_only && !reply.domain_only);
         assert_eq!(
             (reply.text.as_str(), reply.start, reply.end),
-            ("Away all week", Some(1_799_049_600), Some(1_799_427_600))
+            ("Away", Some(1_799_049_600_000), Some(1_799_427_600_000))
         );
+        assert_eq!(reply.inside.as_deref(), Some("<p>Away <b>all</b> week</p>"));
+        let dated = write_oof(&reply);
+        assert!(dated.contains("<t:StartTime>2027-01-04T08:00:00Z</t:StartTime>"), "{dated}");
         let written = write_oof(&AutoReply { on: true, start: None, end: None, domain_only: true, ..reply });
         assert!(
             written.contains("<t:OofState>Enabled</t:OofState><t:ExternalAudience>None</t:ExternalAudience>"),
             "{written}"
         );
-        assert!(written.contains("<t:Message>Away all week</t:Message>"), "{written}");
+        assert!(
+            written.contains("&lt;b&gt;all&lt;/b&gt;") && written.contains("<t:Message>Away</t:Message>"),
+            "{written}"
+        );
         assert!(write_oof(&AutoReply::default()).contains("<t:OofState>Disabled</t:OofState>"));
     }
 

@@ -674,26 +674,11 @@
   "auto_reply.exchange.address": {
     "message": "Otomatik yanıtlar için hesabın oturum açma adının e-posta adresi olması gerekir."
   },
-  "auto_reply.first_day": {
-    "message": "İlk gün"
-  },
-  "auto_reply.first_day.none": {
-    "message": "Şimdiden"
-  },
   "auto_reply.last_before_first": {
-    "message": "Son gün ilk günden önce."
-  },
-  "auto_reply.last_day": {
-    "message": "Son gün"
-  },
-  "auto_reply.last_day.none": {
-    "message": "Kapatılana kadar"
+    "message": "Bitiş başlangıçtan önce."
   },
   "auto_reply.main_closed": {
     "message": "Ana pencere kapalı."
-  },
-  "auto_reply.message": {
-    "message": "İleti"
   },
   "auto_reply.no_text": {
     "message": "Gönderilecek yanıtı yazın."
@@ -3766,5 +3751,26 @@
   },
   "storage.size": {
     "message": "Boyut"
+  },
+  "auto_reply.saved": {
+    "message": "Kaydedildi."
+  },
+  "auto_reply.dated": {
+    "message": "Yanıtları yalnızca belirli bir dönemde gönder"
+  },
+  "auto_reply.start": {
+    "message": "Başlangıç"
+  },
+  "auto_reply.end": {
+    "message": "Bitiş"
+  },
+  "auto_reply.inside": {
+    "message": "Kuruluş içinde otomatik yanıtlar"
+  },
+  "auto_reply.outside": {
+    "message": "Kuruluş dışına yanıt gönder"
+  },
+  "rich.picture_too_large": {
+    "message": "Resim çok büyük; en fazla {size} olabilir."
   }
 }

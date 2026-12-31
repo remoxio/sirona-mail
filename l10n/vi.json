@@ -674,26 +674,11 @@
   "auto_reply.exchange.address": {
     "message": "Trả lời tự động yêu cầu tên đăng nhập của tài khoản là địa chỉ email."
   },
-  "auto_reply.first_day": {
-    "message": "Ngày bắt đầu"
-  },
-  "auto_reply.first_day.none": {
-    "message": "Từ bây giờ"
-  },
   "auto_reply.last_before_first": {
-    "message": "Ngày cuối đứng trước ngày đầu."
-  },
-  "auto_reply.last_day": {
-    "message": "Ngày cuối"
-  },
-  "auto_reply.last_day.none": {
-    "message": "Đến khi tắt"
+    "message": "Kết thúc đứng trước bắt đầu."
   },
   "auto_reply.main_closed": {
     "message": "Cửa sổ chính đã đóng."
-  },
-  "auto_reply.message": {
-    "message": "Thư"
   },
   "auto_reply.no_text": {
     "message": "Hãy viết nội dung trả lời để gửi."
@@ -3766,5 +3751,26 @@
   },
   "storage.size": {
     "message": "Kích thước"
+  },
+  "auto_reply.saved": {
+    "message": "Đã lưu."
+  },
+  "auto_reply.dated": {
+    "message": "Chỉ gửi trả lời trong một khoảng thời gian"
+  },
+  "auto_reply.start": {
+    "message": "Bắt đầu"
+  },
+  "auto_reply.end": {
+    "message": "Kết thúc"
+  },
+  "auto_reply.inside": {
+    "message": "Trả lời tự động trong tổ chức"
+  },
+  "auto_reply.outside": {
+    "message": "Gửi trả lời ra ngoài tổ chức"
+  },
+  "rich.picture_too_large": {
+    "message": "Ảnh quá lớn; tối đa là {size}."
   }
 }

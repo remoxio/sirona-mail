@@ -683,26 +683,11 @@
   "auto_reply.exchange.address": {
     "message": "Az automatikus válaszhoz a fiók bejelentkezési neve az e-mail-cím kell legyen."
   },
-  "auto_reply.first_day": {
-    "message": "Első nap"
-  },
-  "auto_reply.first_day.none": {
-    "message": "Mostantól"
-  },
   "auto_reply.last_before_first": {
-    "message": "Az utolsó nap korábbi, mint az első."
-  },
-  "auto_reply.last_day": {
-    "message": "Utolsó nap"
-  },
-  "auto_reply.last_day.none": {
-    "message": "Kikapcsolásig"
+    "message": "A befejezés korábbi, mint a kezdés."
   },
   "auto_reply.main_closed": {
     "message": "A főablak be van zárva."
-  },
-  "auto_reply.message": {
-    "message": "Üzenet"
   },
   "auto_reply.no_text": {
     "message": "Írd meg a küldendő választ."
@@ -3778,5 +3763,26 @@
   },
   "storage.size": {
     "message": "Méret"
+  },
+  "auto_reply.saved": {
+    "message": "Mentve."
+  },
+  "auto_reply.dated": {
+    "message": "Válaszok küldése csak egy adott időszakban"
+  },
+  "auto_reply.start": {
+    "message": "Kezdés"
+  },
+  "auto_reply.end": {
+    "message": "Befejezés"
+  },
+  "auto_reply.inside": {
+    "message": "Automatikus válaszok a szervezeten belül"
+  },
+  "auto_reply.outside": {
+    "message": "Válaszok küldése a szervezeten kívülre is"
+  },
+  "rich.picture_too_large": {
+    "message": "A kép túl nagy; legfeljebb {size} lehet."
   }
 }

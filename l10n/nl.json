@@ -674,26 +674,11 @@
   "auto_reply.exchange.address": {
     "message": "Voor automatische antwoorden moet de aanmelding van het account het e-mailadres zijn."
   },
-  "auto_reply.first_day": {
-    "message": "Eerste dag"
-  },
-  "auto_reply.first_day.none": {
-    "message": "Vanaf nu"
-  },
   "auto_reply.last_before_first": {
-    "message": "De laatste dag valt vóór de eerste."
-  },
-  "auto_reply.last_day": {
-    "message": "Laatste dag"
-  },
-  "auto_reply.last_day.none": {
-    "message": "Tot u het uitschakelt"
+    "message": "Het einde valt vóór het begin."
   },
   "auto_reply.main_closed": {
     "message": "Het hoofdvenster is gesloten."
-  },
-  "auto_reply.message": {
-    "message": "Bericht"
   },
   "auto_reply.no_text": {
     "message": "Schrijf het antwoord dat moet worden verzonden."
@@ -3766,5 +3751,26 @@
   },
   "storage.size": {
     "message": "Grootte"
+  },
+  "auto_reply.saved": {
+    "message": "Opgeslagen."
+  },
+  "auto_reply.dated": {
+    "message": "Alleen antwoorden verzenden tijdens een periode"
+  },
+  "auto_reply.start": {
+    "message": "Begin"
+  },
+  "auto_reply.end": {
+    "message": "Einde"
+  },
+  "auto_reply.inside": {
+    "message": "Automatische antwoorden binnen de organisatie"
+  },
+  "auto_reply.outside": {
+    "message": "Antwoorden verzenden buiten de organisatie"
+  },
+  "rich.picture_too_large": {
+    "message": "De afbeelding is te groot; maximaal {size} is toegestaan."
   }
 }

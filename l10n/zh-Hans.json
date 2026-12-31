@@ -674,26 +674,11 @@
   "auto_reply.exchange.address": {
     "message": "自动回复要求帐户的登录名为其电子邮件地址。"
   },
-  "auto_reply.first_day": {
-    "message": "开始日期"
-  },
-  "auto_reply.first_day.none": {
-    "message": "从现在起"
-  },
   "auto_reply.last_before_first": {
-    "message": "结束日期早于开始日期。"
-  },
-  "auto_reply.last_day": {
-    "message": "结束日期"
-  },
-  "auto_reply.last_day.none": {
-    "message": "直到关闭"
+    "message": "结束时间早于开始时间。"
   },
   "auto_reply.main_closed": {
     "message": "主窗口已关闭。"
-  },
-  "auto_reply.message": {
-    "message": "邮件内容"
   },
   "auto_reply.no_text": {
     "message": "请撰写要发送的回复。"
@@ -3766,5 +3751,26 @@
   },
   "storage.size": {
     "message": "大小"
+  },
+  "auto_reply.saved": {
+    "message": "已保存。"
+  },
+  "auto_reply.dated": {
+    "message": "仅在一段时间内发送回复"
+  },
+  "auto_reply.start": {
+    "message": "开始"
+  },
+  "auto_reply.end": {
+    "message": "结束"
+  },
+  "auto_reply.inside": {
+    "message": "组织内的自动回复"
+  },
+  "auto_reply.outside": {
+    "message": "向组织外发送回复"
+  },
+  "rich.picture_too_large": {
+    "message": "图片太大，最大为 {size}。"
   }
 }

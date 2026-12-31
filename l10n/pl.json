@@ -674,26 +674,11 @@
   "auto_reply.exchange.address": {
     "message": "Odpowiedzi automatyczne wymagają, aby logowaniem konta był jego adres e-mail."
   },
-  "auto_reply.first_day": {
-    "message": "Pierwszy dzień"
-  },
-  "auto_reply.first_day.none": {
-    "message": "Od teraz"
-  },
   "auto_reply.last_before_first": {
-    "message": "Ostatni dzień jest wcześniejszy niż pierwszy."
-  },
-  "auto_reply.last_day": {
-    "message": "Ostatni dzień"
-  },
-  "auto_reply.last_day.none": {
-    "message": "Do wyłączenia"
+    "message": "Koniec jest wcześniejszy niż początek."
   },
   "auto_reply.main_closed": {
     "message": "Okno główne jest zamknięte."
-  },
-  "auto_reply.message": {
-    "message": "Wiadomość"
   },
   "auto_reply.no_text": {
     "message": "Napisz odpowiedź do wysłania."
@@ -3766,5 +3751,26 @@
   },
   "storage.size": {
     "message": "Rozmiar"
+  },
+  "auto_reply.saved": {
+    "message": "Zapisano."
+  },
+  "auto_reply.dated": {
+    "message": "Wysyłaj odpowiedzi tylko w określonym czasie"
+  },
+  "auto_reply.start": {
+    "message": "Początek"
+  },
+  "auto_reply.end": {
+    "message": "Koniec"
+  },
+  "auto_reply.inside": {
+    "message": "Odpowiedzi automatyczne w organizacji"
+  },
+  "auto_reply.outside": {
+    "message": "Wysyłaj odpowiedzi poza organizację"
+  },
+  "rich.picture_too_large": {
+    "message": "Obraz jest za duży; może mieć najwyżej {size}."
   }
 }

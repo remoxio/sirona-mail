@@ -39,9 +39,10 @@ const PAGES: [(&str, IconName); 5] = [
     ("settings.page.profile", IconName::UserCog),
 ];
 // After PAGES; the rail shows them first.
-const ACCOUNT_PAGES: [(AccountPage, &str, IconName); 3] = [
+const ACCOUNT_PAGES: [(AccountPage, &str, IconName); 4] = [
     (AccountPage::Account, "settings.page.account", IconName::Mail),
     (AccountPage::Shared, "settings.page.shared", IconName::Users),
+    (AccountPage::AutoReply, "auto_reply.title", IconName::Reply),
     (AccountPage::Storage, "settings.page.storage", IconName::HardDrive),
 ];
 const TEXT_SCALES: [(u32, &str); 4] = [
@@ -73,8 +74,24 @@ fn group(title: String, content: impl IntoElement) -> GroupBox {
 
 impl MailWindow {
     pub fn open_settings(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        self.show_settings(self.selected.0, window, cx);
+    }
+
+    pub fn open_account_page(
+        &mut self,
+        account: usize,
+        page: AccountPage,
+        window: &mut Window,
+        cx: &mut Context<Self>,
+    ) {
+        let at = ACCOUNT_PAGES.iter().position(|(known, ..)| *known == page).unwrap_or(0);
+        self.settings_page = PAGES.len() + at;
+        self.show_settings(account, window, cx);
+    }
+
+    fn show_settings(&mut self, account: usize, window: &mut Window, cx: &mut Context<Self>) {
         let mail = cx.weak_entity();
-        let account = self.accounts.get(self.selected.0).map(|account| account.address.clone());
+        let account = self.accounts.get(account).map(|account| account.address.clone());
         let last = PAGES.len() + account.as_ref().map_or(0, |_| ACCOUNT_PAGES.len()) - 1;
         let (settings, page, vault) = (self.settings.clone(), self.settings_page.min(last), self.vault.clone());
         let folder: SharedString = self.profile.dir().display().to_string().into();
@@ -334,7 +351,7 @@ impl SettingsDialog {
         ));
         cx.defer_in(window, move |this, window, cx| {
             this.ask_models(window, cx);
-            this.show_page(page, cx);
+            this.show_page(page, window, cx);
         });
         _watch.extend(account.iter().map(|pages| cx.observe(pages, |_, _, cx| cx.notify())));
         let backdrops = [true, false].map(|wide| {
@@ -906,13 +923,13 @@ impl SettingsDialog {
         vec![group(t!("settings.profile.folder"), folder), group(t!("settings.master"), master)]
     }
 
-    fn show_page(&mut self, page: usize, cx: &mut Context<Self>) {
+    fn show_page(&mut self, page: usize, window: &mut Window, cx: &mut Context<Self>) {
         self.page = page;
         let _ = self.mail.update(cx, |mail, _| mail.settings_page = page);
         if let (Some(pages), Some((page, ..))) =
             (&self.account, page.checked_sub(PAGES.len()).map(|at| ACCOUNT_PAGES[at]))
         {
-            pages.update(cx, |pages, cx| pages.opened(page, cx));
+            pages.update(cx, |pages, cx| pages.opened(page, window, cx));
         }
         cx.notify();
     }
@@ -936,7 +953,7 @@ impl SettingsDialog {
                     true => row.bg(selected).text_color(on_selected),
                     false => row.hover(|style| style.bg(hover)),
                 })
-                .on_click(cx.listener(move |this, _, _, cx| this.show_page(index, cx)))
+                .on_click(cx.listener(move |this, _, window, cx| this.show_page(index, window, cx)))
         };
         let account = self.account.as_ref().map(|pages| pages.read(cx).address.clone());
         v_flex()

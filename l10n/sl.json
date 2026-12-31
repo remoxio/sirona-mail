@@ -674,26 +674,11 @@
   "auto_reply.exchange.address": {
     "message": "Za samodejne odgovore mora biti vpisno ime računa njegov e-poštni naslov."
   },
-  "auto_reply.first_day": {
-    "message": "Prvi dan"
-  },
-  "auto_reply.first_day.none": {
-    "message": "Od zdaj"
-  },
   "auto_reply.last_before_first": {
-    "message": "Zadnji dan je pred prvim."
-  },
-  "auto_reply.last_day": {
-    "message": "Zadnji dan"
-  },
-  "auto_reply.last_day.none": {
-    "message": "Do izklopa"
+    "message": "Konec je pred začetkom."
   },
   "auto_reply.main_closed": {
     "message": "Glavno okno je zaprto."
-  },
-  "auto_reply.message": {
-    "message": "Sporočilo"
   },
   "auto_reply.no_text": {
     "message": "Napišite odgovor, ki naj se pošilja."
@@ -3766,5 +3751,26 @@
   },
   "storage.size": {
     "message": "Velikost"
+  },
+  "auto_reply.saved": {
+    "message": "Shranjeno."
+  },
+  "auto_reply.dated": {
+    "message": "Pošiljaj odgovore samo v določenem obdobju"
+  },
+  "auto_reply.start": {
+    "message": "Začetek"
+  },
+  "auto_reply.end": {
+    "message": "Konec"
+  },
+  "auto_reply.inside": {
+    "message": "Samodejni odgovori znotraj organizacije"
+  },
+  "auto_reply.outside": {
+    "message": "Pošiljaj odgovore zunaj organizacije"
+  },
+  "rich.picture_too_large": {
+    "message": "Slika je prevelika; dovoljeno je do {size}."
   }
 }

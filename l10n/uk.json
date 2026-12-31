@@ -674,26 +674,11 @@
   "auto_reply.exchange.address": {
     "message": "Для автоматичних відповідей іменем для входу має бути електронна адреса облікового запису."
   },
-  "auto_reply.first_day": {
-    "message": "Перший день"
-  },
-  "auto_reply.first_day.none": {
-    "message": "Відсьогодні"
-  },
   "auto_reply.last_before_first": {
-    "message": "Останній день передує першому."
-  },
-  "auto_reply.last_day": {
-    "message": "Останній день"
-  },
-  "auto_reply.last_day.none": {
-    "message": "Доки не вимкнути"
+    "message": "Кінець передує початку."
   },
   "auto_reply.main_closed": {
     "message": "Головне вікно закрито."
-  },
-  "auto_reply.message": {
-    "message": "Повідомлення"
   },
   "auto_reply.no_text": {
     "message": "Напишіть відповідь для надсилання."
@@ -3766,5 +3751,26 @@
   },
   "storage.size": {
     "message": "Розмір"
+  },
+  "auto_reply.saved": {
+    "message": "Збережено."
+  },
+  "auto_reply.dated": {
+    "message": "Надсилати відповіді лише протягом певного періоду"
+  },
+  "auto_reply.start": {
+    "message": "Початок"
+  },
+  "auto_reply.end": {
+    "message": "Кінець"
+  },
+  "auto_reply.inside": {
+    "message": "Автоматичні відповіді в організації"
+  },
+  "auto_reply.outside": {
+    "message": "Надсилати відповіді за межі організації"
+  },
+  "rich.picture_too_large": {
+    "message": "Зображення завелике; дозволено до {size}."
   }
 }

@@ -674,26 +674,11 @@
   "auto_reply.exchange.address": {
     "message": "Automatiske svar krever at kontoen logger på med e-postadressen."
   },
-  "auto_reply.first_day": {
-    "message": "Første dag"
-  },
-  "auto_reply.first_day.none": {
-    "message": "Fra nå"
-  },
   "auto_reply.last_before_first": {
-    "message": "Siste dag kommer før den første."
-  },
-  "auto_reply.last_day": {
-    "message": "Siste dag"
-  },
-  "auto_reply.last_day.none": {
-    "message": "Til den slås av"
+    "message": "Slutten kommer før starten."
   },
   "auto_reply.main_closed": {
     "message": "Hovedvinduet er lukket."
-  },
-  "auto_reply.message": {
-    "message": "Melding"
   },
   "auto_reply.no_text": {
     "message": "Skriv svaret som skal sendes."
@@ -3766,5 +3751,26 @@
   },
   "storage.size": {
     "message": "Størrelse"
+  },
+  "auto_reply.saved": {
+    "message": "Lagret."
+  },
+  "auto_reply.dated": {
+    "message": "Send bare svar i et tidsrom"
+  },
+  "auto_reply.start": {
+    "message": "Start"
+  },
+  "auto_reply.end": {
+    "message": "Slutt"
+  },
+  "auto_reply.inside": {
+    "message": "Automatiske svar i organisasjonen"
+  },
+  "auto_reply.outside": {
+    "message": "Send svar utenfor organisasjonen"
+  },
+  "rich.picture_too_large": {
+    "message": "Bildet er for stort; det kan være opptil {size}."
   }
 }

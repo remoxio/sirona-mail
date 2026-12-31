@@ -598,12 +598,26 @@ pub struct Identity {
 pub struct AutoReply {
     pub on: bool,
     pub subject: String,
+    // To everyone, or to those outside when `inside` has its own.
     pub text: String,
+    // The same formatted; empty when it is only text.
+    pub html: String,
+    // HTML for the own organisation, where the server keeps two texts.
+    pub inside: Option<String>,
     pub contacts_only: bool,
     // Workspace's "only my organisation", passed through.
     pub domain_only: bool,
     pub start: Option<i64>,
     pub end: Option<i64>,
+}
+
+impl AutoReply {
+    pub fn page(&self) -> String {
+        match self.html.is_empty() {
+            true => mime::html_of_text(&self.text),
+            false => self.html.clone(),
+        }
+    }
 }
 
 // Given conditions must all match, by "contains", any case.

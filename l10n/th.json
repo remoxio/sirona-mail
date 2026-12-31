@@ -674,26 +674,11 @@
   "auto_reply.exchange.address": {
     "message": "การตอบกลับอัตโนมัติต้องใช้การลงชื่อเข้าใช้ที่เป็นที่อยู่อีเมลของบัญชี"
   },
-  "auto_reply.first_day": {
-    "message": "วันแรก"
-  },
-  "auto_reply.first_day.none": {
-    "message": "ตั้งแต่ตอนนี้"
-  },
   "auto_reply.last_before_first": {
-    "message": "วันสุดท้ายมาก่อนวันแรก"
-  },
-  "auto_reply.last_day": {
-    "message": "วันสุดท้าย"
-  },
-  "auto_reply.last_day.none": {
-    "message": "จนกว่าจะปิด"
+    "message": "เวลาสิ้นสุดมาก่อนเวลาเริ่ม"
   },
   "auto_reply.main_closed": {
     "message": "หน้าต่างหลักถูกปิดแล้ว"
-  },
-  "auto_reply.message": {
-    "message": "ข้อความ"
   },
   "auto_reply.no_text": {
     "message": "เขียนข้อความตอบกลับที่จะส่ง"
@@ -3766,5 +3751,26 @@
   },
   "storage.size": {
     "message": "ขนาด"
+  },
+  "auto_reply.saved": {
+    "message": "บันทึกแล้ว"
+  },
+  "auto_reply.dated": {
+    "message": "ส่งการตอบกลับเฉพาะในช่วงเวลาที่กำหนด"
+  },
+  "auto_reply.start": {
+    "message": "เริ่ม"
+  },
+  "auto_reply.end": {
+    "message": "สิ้นสุด"
+  },
+  "auto_reply.inside": {
+    "message": "การตอบกลับอัตโนมัติภายในองค์กร"
+  },
+  "auto_reply.outside": {
+    "message": "ส่งการตอบกลับภายนอกองค์กร"
+  },
+  "rich.picture_too_large": {
+    "message": "รูปภาพใหญ่เกินไป มีขนาดได้ไม่เกิน {size}"
   }
 }

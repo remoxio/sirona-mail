@@ -674,26 +674,11 @@
   "auto_reply.exchange.address": {
     "message": "自動回覆要求帳戶的登入名稱為其電子郵件地址。"
   },
-  "auto_reply.first_day": {
-    "message": "開始日期"
-  },
-  "auto_reply.first_day.none": {
-    "message": "從現在起"
-  },
   "auto_reply.last_before_first": {
-    "message": "結束日期早於開始日期。"
-  },
-  "auto_reply.last_day": {
-    "message": "結束日期"
-  },
-  "auto_reply.last_day.none": {
-    "message": "直到關閉"
+    "message": "結束時間早於開始時間。"
   },
   "auto_reply.main_closed": {
     "message": "主視窗已關閉。"
-  },
-  "auto_reply.message": {
-    "message": "訊息"
   },
   "auto_reply.no_text": {
     "message": "請撰寫要傳送的回覆。"
@@ -3766,5 +3751,26 @@
   },
   "storage.size": {
     "message": "大小"
+  },
+  "auto_reply.saved": {
+    "message": "已儲存。"
+  },
+  "auto_reply.dated": {
+    "message": "僅在一段時間內傳送回覆"
+  },
+  "auto_reply.start": {
+    "message": "開始"
+  },
+  "auto_reply.end": {
+    "message": "結束"
+  },
+  "auto_reply.inside": {
+    "message": "組織內的自動回覆"
+  },
+  "auto_reply.outside": {
+    "message": "向組織外傳送回覆"
+  },
+  "rich.picture_too_large": {
+    "message": "圖片太大，最大為 {size}。"
   }
 }
