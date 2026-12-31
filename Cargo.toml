@@ -24,17 +24,17 @@ sm-store = { path = "crates/sm-store" }
 sm-pictures = { path = "crates/sm-pictures" }
 sm-engine = { path = "crates/sm-engine" }
 tokio = { version = "1", features = ["rt-multi-thread", "net", "sync", "macros", "time"] }
-desktop-look = { git = "https://github.com/remoxio/gpui-helper", rev = "e8601ec8bd37b7fa6abc6152ea92a2b1442ce219" }
-gpui-look = { git = "https://github.com/remoxio/gpui-helper", rev = "e8601ec8bd37b7fa6abc6152ea92a2b1442ce219" }
-gpui-web = { git = "https://github.com/remoxio/gpui-helper", rev = "e8601ec8bd37b7fa6abc6152ea92a2b1442ce219" }
+desktop-look = { git = "https://github.com/remoxio/gpui-helper", rev = "9ecb08e36a238cf29900bcffee9be6124507c3d9" }
+gpui-look = { git = "https://github.com/remoxio/gpui-helper", rev = "9ecb08e36a238cf29900bcffee9be6124507c3d9" }
+gpui-web = { git = "https://github.com/remoxio/gpui-helper", rev = "9ecb08e36a238cf29900bcffee9be6124507c3d9" }
 file-icons = { git = "https://github.com/remoxio/remoxio-shared", rev = "b7186336f767e0565d92a045953cc53981779def" }
 file-viewer = { git = "https://github.com/remoxio/remoxio-shared", rev = "b7186336f767e0565d92a045953cc53981779def" }
 file-viewer-gpui = { git = "https://github.com/remoxio/remoxio-shared", rev = "b7186336f767e0565d92a045953cc53981779def" }
 
 [patch.crates-io]
-gpui-component = { git = "https://github.com/remoxio/gpui-helper", rev = "e8601ec8bd37b7fa6abc6152ea92a2b1442ce219" }
-gpui-base = { git = "https://github.com/remoxio/gpui-helper", rev = "e8601ec8bd37b7fa6abc6152ea92a2b1442ce219" }
-gpui-pre-linux = { git = "https://github.com/remoxio/gpui-helper", rev = "e8601ec8bd37b7fa6abc6152ea92a2b1442ce219" }
+gpui-component = { git = "https://github.com/remoxio/gpui-helper", rev = "9ecb08e36a238cf29900bcffee9be6124507c3d9" }
+gpui-base = { git = "https://github.com/remoxio/gpui-helper", rev = "9ecb08e36a238cf29900bcffee9be6124507c3d9" }
+gpui-pre-linux = { git = "https://github.com/remoxio/gpui-helper", rev = "9ecb08e36a238cf29900bcffee9be6124507c3d9" }
 
 [profile.dev.package.argon2]
 opt-level = 3

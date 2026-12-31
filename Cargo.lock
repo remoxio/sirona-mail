@@ -1764,7 +1764,7 @@ dependencies = [
 [[package]]
 name = "desktop-look"
 version = "0.1.0"
-source = "git+https://github.com/remoxio/gpui-helper?rev=e8601ec8bd37b7fa6abc6152ea92a2b1442ce219#e8601ec8bd37b7fa6abc6152ea92a2b1442ce219"
+source = "git+https://github.com/remoxio/gpui-helper?rev=9ecb08e36a238cf29900bcffee9be6124507c3d9#9ecb08e36a238cf29900bcffee9be6124507c3d9"
 dependencies = [
  "dirs 6.0.0",
  "flate2",
@@ -2696,7 +2696,7 @@ dependencies = [
 [[package]]
 name = "gpui-base"
 version = "0.12.0"
-source = "git+https://github.com/remoxio/gpui-helper?rev=e8601ec8bd37b7fa6abc6152ea92a2b1442ce219#e8601ec8bd37b7fa6abc6152ea92a2b1442ce219"
+source = "git+https://github.com/remoxio/gpui-helper?rev=9ecb08e36a238cf29900bcffee9be6124507c3d9#9ecb08e36a238cf29900bcffee9be6124507c3d9"
 dependencies = [
  "aho-corasick",
  "anyhow",
@@ -2738,7 +2738,7 @@ dependencies = [
 [[package]]
 name = "gpui-component"
 version = "0.12.0"
-source = "git+https://github.com/remoxio/gpui-helper?rev=e8601ec8bd37b7fa6abc6152ea92a2b1442ce219#e8601ec8bd37b7fa6abc6152ea92a2b1442ce219"
+source = "git+https://github.com/remoxio/gpui-helper?rev=9ecb08e36a238cf29900bcffee9be6124507c3d9#9ecb08e36a238cf29900bcffee9be6124507c3d9"
 dependencies = [
  "anyhow",
  "core-text",
@@ -3152,7 +3152,7 @@ dependencies = [
 [[package]]
 name = "gpui-look"
 version = "0.1.0"
-source = "git+https://github.com/remoxio/gpui-helper?rev=e8601ec8bd37b7fa6abc6152ea92a2b1442ce219#e8601ec8bd37b7fa6abc6152ea92a2b1442ce219"
+source = "git+https://github.com/remoxio/gpui-helper?rev=9ecb08e36a238cf29900bcffee9be6124507c3d9#9ecb08e36a238cf29900bcffee9be6124507c3d9"
 dependencies = [
  "block2 0.6.2",
  "desktop-look",
@@ -3336,7 +3336,7 @@ dependencies = [
 [[package]]
 name = "gpui-pre-linux"
 version = "0.3.15"
-source = "git+https://github.com/remoxio/gpui-helper?rev=e8601ec8bd37b7fa6abc6152ea92a2b1442ce219#e8601ec8bd37b7fa6abc6152ea92a2b1442ce219"
+source = "git+https://github.com/remoxio/gpui-helper?rev=9ecb08e36a238cf29900bcffee9be6124507c3d9#9ecb08e36a238cf29900bcffee9be6124507c3d9"
 dependencies = [
  "accesskit 0.25.2",
  "accesskit_unix 0.24.2",
@@ -3664,7 +3664,7 @@ checksum = "59b763457f77f231e128f9cd5d29b34a41905f13b6ea8293e4763b479f5b156c"
 [[package]]
 name = "gpui-web"
 version = "0.1.0"
-source = "git+https://github.com/remoxio/gpui-helper?rev=e8601ec8bd37b7fa6abc6152ea92a2b1442ce219#e8601ec8bd37b7fa6abc6152ea92a2b1442ce219"
+source = "git+https://github.com/remoxio/gpui-helper?rev=9ecb08e36a238cf29900bcffee9be6124507c3d9#9ecb08e36a238cf29900bcffee9be6124507c3d9"
 dependencies = [
  "base64 0.22.1",
  "cef",
