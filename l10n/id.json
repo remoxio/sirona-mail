@@ -290,9 +290,6 @@
   "account.manager.add_shared": {
     "message": "Tambah kotak surat bersama…"
   },
-  "account.manager.auto_reply": {
-    "message": "Balasan otomatis…"
-  },
   "account.manager.close": {
     "message": "Tutup"
   },
@@ -316,9 +313,6 @@
   },
   "account.manager.remove": {
     "message": "Hapus…"
-  },
-  "account.manager.rules": {
-    "message": "Aturan…"
   },
   "account.manager.samples": {
     "message": "Akun contoh ditampilkan sampai Anda menambahkan akun sendiri."
@@ -2645,9 +2639,6 @@
   "rules.cancel": {
     "message": "Batal"
   },
-  "rules.close": {
-    "message": "Tutup"
-  },
   "rules.delete": {
     "message": "Hapus"
   },
@@ -2767,9 +2758,6 @@
   },
   "rules.summary.to": {
     "message": "Kepada berisi “{text}”"
-  },
-  "rules.title": {
-    "message": "Aturan untuk {account}"
   },
   "settings.ai.hint": {
     "message": "Nonaktif sampai diaktifkan. Pilih layanan AI Anda dan tempel kunci API dari akun Anda di sana; modelnya lalu ditampilkan. Teks hanya dikirim ke layanan itu. Dengan Ollama atau LM Studio di komputer ini, tidak ada yang keluar dari komputer."
@@ -3874,5 +3862,14 @@
   },
   "categories.note.labels": {
     "message": "Gmail memakai label, bukan kategori. Label ada di antara folder."
+  },
+  "account.settings.title": {
+    "message": "Pengaturan akun"
+  },
+  "rail.menu.account_settings": {
+    "message": "Pengaturan akun…"
+  },
+  "rules.page": {
+    "message": "Aturan"
   }
 }

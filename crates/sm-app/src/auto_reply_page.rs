@@ -1,4 +1,4 @@
-// Automatic replies as the account's server has them, a page of the settings.
+// Automatic replies as the account's server has them, a page of its settings.
 use chrono::{DateTime, Local, NaiveTime, TimeZone};
 use gpui_kit::component::button::ButtonVariants;
 use gpui_kit::component::calendar::Date;
@@ -14,17 +14,10 @@ use sm_core::{AutoReply, t};
 use sm_engine::Command;
 
 use crate::MailWindow;
-use crate::account_pages::AccountPage;
 use crate::event_dialog::{field_time, kit_date, kit_time, picked};
 use crate::rich_field::RichField;
 
 const LABEL: f32 = 80.;
-
-impl MailWindow {
-    pub fn edit_auto_reply(&mut self, account: usize, window: &mut Window, cx: &mut Context<Self>) {
-        self.open_account_page(account, AccountPage::AutoReply, window, cx);
-    }
-}
 
 #[derive(PartialEq)]
 enum State {

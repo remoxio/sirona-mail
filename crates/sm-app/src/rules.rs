@@ -49,20 +49,6 @@ impl MailWindow {
         }
     }
 
-    pub fn edit_rules(&mut self, account: usize, parent: &mut Window, cx: &mut Context<Self>) {
-        self.engine.send(account, Command::Rules);
-        let mail = cx.entity();
-        let build = move |_, _: &mut Window, cx: &mut App| {
-            cx.new(|cx| RulesDialog {
-                _mail: cx.observe(&mail, |_, _, cx| cx.notify()),
-                mail: mail.downgrade(),
-                account,
-            })
-        };
-        let title = t!("rules.title", account = self.accounts[account].name);
-        dialog_window::show(title, size(px(620.), px(460.)), parent, cx, build, |_, _, _| true);
-    }
-
     // `before` as read edits it; otherwise a new rule starts from `start`.
     fn open_rule(
         &mut self,
@@ -239,25 +225,42 @@ impl MailWindow {
     }
 }
 
-pub struct RulesDialog {
+pub struct RulesPage {
     mail: WeakEntity<MailWindow>,
-    account: usize,
+    address: String,
     _mail: Subscription,
 }
 
-impl RulesDialog {
+impl RulesPage {
+    pub fn new(mail: &Entity<MailWindow>, address: String, cx: &mut Context<Self>) -> Self {
+        mail.update(cx, |mail, _| {
+            if let Some(account) = mail.account_of(&address) {
+                mail.engine.send(account, Command::Rules);
+            }
+        });
+        Self { mail: mail.downgrade(), address, _mail: cx.observe(mail, |_, _, cx| cx.notify()) }
+    }
+
+    fn over(&self, cx: &mut App, run: impl FnOnce(&mut MailWindow, usize, &mut Context<MailWindow>)) {
+        let _ = self.mail.update(cx, |mail, cx| {
+            if let Some(account) = mail.account_of(&self.address) {
+                run(mail, account, cx);
+            }
+        });
+    }
+
     fn edit(&mut self, before: Option<Rule>, window: &mut Window, cx: &mut Context<Self>) {
-        let (account, start) = (self.account, before.clone().unwrap_or_default());
-        let _ = self.mail.update(cx, |mail, cx| mail.open_rule(account, before, start, window, cx));
+        let start = before.clone().unwrap_or_default();
+        self.over(cx, |mail, account, cx| mail.open_rule(account, before, start, window, cx));
     }
 }
 
-impl Render for RulesDialog {
-    fn render(&mut self, window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
+impl Render for RulesPage {
+    fn render(&mut self, _: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
         let (muted, border) = (cx.theme().muted_foreground, cx.theme().border);
         let Some(mail) = self.mail.upgrade() else { return v_flex() };
         let mail = mail.read(cx);
-        let account = self.account;
+        let Some(account) = mail.account_of(&self.address) else { return v_flex() };
         let state = mail.on_server(account);
         let rules = mail.shown_rules(account);
         let note = match &state {
@@ -296,8 +299,7 @@ impl Render for RulesDialog {
                             .icon(IconName::ArrowUp)
                             .tooltip(t!("rules.raise"))
                             .on_click(cx.listener(move |this, _, window, cx| {
-                                let account = this.account;
-                                let _ = this.mail.update(cx, |mail, cx| mail.raise_rule(account, at, window, cx));
+                                this.over(cx, |mail, account, cx| mail.raise_rule(account, at, window, cx));
                             })),
                     )
                 })
@@ -316,8 +318,8 @@ impl Render for RulesDialog {
                         .small()
                         .icon(IconName::Trash)
                         .tooltip(t!("rules.delete"))
-                        .on_click(cx.listener(move |this, _, window, cx| {
-                            let (mail, account, rule) = (this.mail.clone(), this.account, deleted.clone());
+                        .on_click(cx.listener(move |_, _, window, cx| {
+                            let (page, rule) = (cx.entity(), deleted.clone());
                             let title = t!("rules.delete.title");
                             dialog_window::question(
                                 title,
@@ -328,7 +330,9 @@ impl Render for RulesDialog {
                                 cx,
                                 move |window, cx| {
                                     let rule = rule.clone();
-                                    let _ = mail.update(cx, |mail, cx| mail.delete_rule(account, rule, window, cx));
+                                    page.update(cx, |page, cx| {
+                                        page.over(cx, |mail, account, cx| mail.delete_rule(account, rule, window, cx))
+                                    });
                                 },
                             );
                         })),
@@ -336,60 +340,31 @@ impl Render for RulesDialog {
         });
         let ready = matches!(state, Some(Ok(_)));
         let app_run = state == Some(Ok(false)) && !rules.is_empty();
-        let _ = window;
+        let new = crate::ribbon::sized("new-rule")
+            .primary()
+            .icon(IconName::Plus)
+            .label(t!("rules.new"))
+            .disabled(!ready)
+            .on_click(cx.listener(|this, _, window, cx| this.edit(None, window, cx)));
+        let run = crate::ribbon::sized("run-rules").outline().label(t!("rules.run")).on_click(cx.listener(
+            |this, _, _, cx| {
+                this.over(cx, |mail, account, _| {
+                    let inbox = folder_tree::with_role(&mail.accounts[account].folders, FolderRole::Inbox)
+                        .map(|inbox| inbox.id.clone());
+                    if let Some(inbox) = inbox
+                        && let Some(list) = mail.messages.get(&(account, inbox.clone())).cloned()
+                    {
+                        mail.run_rules(account, &inbox, &list, true);
+                    }
+                });
+            },
+        ));
         v_flex()
-            .size_full()
-            .p_4()
             .gap_3()
-            .text_sm()
+            .child(h_flex().gap_2().justify_end().when(app_run, |row| row.child(run)).child(new))
             .children(note.map(|note| div().text_color(muted).whitespace_normal().child(note)))
-            .child(
-                v_flex()
-                    .id("rules")
-                    .h(px(260.))
-                    .overflow_y_scroll()
-                    .children(rows)
-                    .when(ready && rules.is_empty(), |list| {
-                        list.child(div().text_color(muted).child(t!("rules.empty")))
-                    }),
-            )
-            .child(
-                h_flex()
-                    .gap_2()
-                    .child(
-                        crate::ribbon::sized("new-rule")
-                            .outline()
-                            .icon(IconName::Plus)
-                            .label(t!("rules.new"))
-                            .disabled(!ready)
-                            .on_click(cx.listener(|this, _, window, cx| this.edit(None, window, cx))),
-                    )
-                    .when(app_run, |row| {
-                        row.child(crate::ribbon::sized("run-rules").outline().label(t!("rules.run")).on_click(
-                            cx.listener(|this, _, _, cx| {
-                                let account = this.account;
-                                let _ = this.mail.update(cx, |mail, _| {
-                                    let inbox =
-                                        folder_tree::with_role(&mail.accounts[account].folders, FolderRole::Inbox)
-                                            .map(|inbox| inbox.id.clone());
-                                    if let Some(inbox) = inbox
-                                        && let Some(list) = mail.messages.get(&(account, inbox.clone())).cloned()
-                                    {
-                                        mail.run_rules(account, &inbox, &list, true);
-                                    }
-                                });
-                            }),
-                        ))
-                    })
-                    .child(div().flex_1())
-                    .child(
-                        crate::ribbon::sized("rules-close")
-                            .primary()
-                            .label(t!("rules.close"))
-                            .min_w(px(80.))
-                            .on_click(|_, window, cx| dialog_window::close(window, cx)),
-                    ),
-            )
+            .child(v_flex().children(rows))
+            .when(ready && rules.is_empty(), |page| page.child(div().text_color(muted).child(t!("rules.empty"))))
     }
 }
 

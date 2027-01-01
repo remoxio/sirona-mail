@@ -290,9 +290,6 @@
   "account.manager.add_shared": {
     "message": "Lisa ühispostkast…"
   },
-  "account.manager.auto_reply": {
-    "message": "Automaatvastused…"
-  },
   "account.manager.close": {
     "message": "Sulge"
   },
@@ -316,9 +313,6 @@
   },
   "account.manager.remove": {
     "message": "Eemalda…"
-  },
-  "account.manager.rules": {
-    "message": "Reeglid…"
   },
   "account.manager.samples": {
     "message": "Kuvatakse näidiskontosid, kuni lisad oma konto."
@@ -2645,9 +2639,6 @@
   "rules.cancel": {
     "message": "Tühista"
   },
-  "rules.close": {
-    "message": "Sulge"
-  },
   "rules.delete": {
     "message": "Kustuta"
   },
@@ -2767,9 +2758,6 @@
   },
   "rules.summary.to": {
     "message": "Adressaat sisaldab „{text}“"
-  },
-  "rules.title": {
-    "message": "Konto {account} reeglid"
   },
   "settings.ai.hint": {
     "message": "Väljas, kuni sisse lülitad. Vali oma AI-teenus ja kleebi sealse konto API-võti; seejärel loetletakse selle mudelid. Tekst läheb ainult sellele teenusele. Selle arvuti Ollama või LM Studio puhul ei lahku siit midagi."
@@ -3874,5 +3862,14 @@
   },
   "categories.note.labels": {
     "message": "Gmailis on kategooriate asemel sildid. Need on kaustade hulgas."
+  },
+  "account.settings.title": {
+    "message": "Konto seaded"
+  },
+  "rail.menu.account_settings": {
+    "message": "Konto seaded…"
+  },
+  "rules.page": {
+    "message": "Reeglid"
   }
 }

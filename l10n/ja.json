@@ -290,9 +290,6 @@
   "account.manager.add_shared": {
     "message": "共有メールボックスを追加…"
   },
-  "account.manager.auto_reply": {
-    "message": "自動応答…"
-  },
   "account.manager.close": {
     "message": "閉じる"
   },
@@ -316,9 +313,6 @@
   },
   "account.manager.remove": {
     "message": "削除…"
-  },
-  "account.manager.rules": {
-    "message": "ルール…"
   },
   "account.manager.samples": {
     "message": "自分のアカウントを追加するまで、サンプル アカウントが表示されます。"
@@ -2645,9 +2639,6 @@
   "rules.cancel": {
     "message": "キャンセル"
   },
-  "rules.close": {
-    "message": "閉じる"
-  },
   "rules.delete": {
     "message": "削除"
   },
@@ -2767,9 +2758,6 @@
   },
   "rules.summary.to": {
     "message": "宛先に “{text}” を含む"
-  },
-  "rules.title": {
-    "message": "{account} のルール"
   },
   "settings.ai.hint": {
     "message": "オンにするまで無効です。AI サービスを選び、そのアカウントの API キーを貼り付けると、モデルが一覧表示されます。テキストはそのサービスにのみ送られます。このコンピューターの Ollama または LM Studio なら、何も外部に出ません。"
@@ -3874,5 +3862,14 @@
   },
   "categories.note.labels": {
     "message": "Gmail には分類の代わりにラベルがあります。フォルダーの中にあります。"
+  },
+  "account.settings.title": {
+    "message": "アカウント設定"
+  },
+  "rail.menu.account_settings": {
+    "message": "アカウント設定…"
+  },
+  "rules.page": {
+    "message": "ルール"
   }
 }

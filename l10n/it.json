@@ -290,9 +290,6 @@
   "account.manager.add_shared": {
     "message": "Aggiungi cassetta postale condivisa…"
   },
-  "account.manager.auto_reply": {
-    "message": "Risposte automatiche…"
-  },
   "account.manager.close": {
     "message": "Chiudi"
   },
@@ -316,9 +313,6 @@
   },
   "account.manager.remove": {
     "message": "Rimuovi…"
-  },
-  "account.manager.rules": {
-    "message": "Regole…"
   },
   "account.manager.samples": {
     "message": "Vengono mostrati account di esempio finché non aggiungi i tuoi."
@@ -2645,9 +2639,6 @@
   "rules.cancel": {
     "message": "Annulla"
   },
-  "rules.close": {
-    "message": "Chiudi"
-  },
   "rules.delete": {
     "message": "Elimina"
   },
@@ -2767,9 +2758,6 @@
   },
   "rules.summary.to": {
     "message": "A contiene “{text}”"
-  },
-  "rules.title": {
-    "message": "Regole per {account}"
   },
   "settings.ai.hint": {
     "message": "Disattivato finché non lo attivi. Scegli il tuo servizio di IA e incolla la chiave API del tuo account su quel servizio; verranno elencati i suoi modelli. Il testo viene inviato solo a quel servizio. Con Ollama o LM Studio su questo computer non esce nulla."
@@ -3874,5 +3862,14 @@
   },
   "categories.note.labels": {
     "message": "Gmail ha le etichette al posto delle categorie. Si trovano tra le cartelle."
+  },
+  "account.settings.title": {
+    "message": "Impostazioni account"
+  },
+  "rail.menu.account_settings": {
+    "message": "Impostazioni account…"
+  },
+  "rules.page": {
+    "message": "Regole"
   }
 }

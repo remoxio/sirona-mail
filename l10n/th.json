@@ -290,9 +290,6 @@
   "account.manager.add_shared": {
     "message": "เพิ่มกล่องจดหมายที่ใช้ร่วมกัน…"
   },
-  "account.manager.auto_reply": {
-    "message": "การตอบกลับอัตโนมัติ…"
-  },
   "account.manager.close": {
     "message": "ปิด"
   },
@@ -316,9 +313,6 @@
   },
   "account.manager.remove": {
     "message": "เอาออก…"
-  },
-  "account.manager.rules": {
-    "message": "กฎ…"
   },
   "account.manager.samples": {
     "message": "จะแสดงบัญชีตัวอย่างจนกว่าคุณจะเพิ่มบัญชีของคุณเอง"
@@ -2645,9 +2639,6 @@
   "rules.cancel": {
     "message": "ยกเลิก"
   },
-  "rules.close": {
-    "message": "ปิด"
-  },
   "rules.delete": {
     "message": "ลบ"
   },
@@ -2767,9 +2758,6 @@
   },
   "rules.summary.to": {
     "message": "ถึง มีคำว่า “{text}”"
-  },
-  "rules.title": {
-    "message": "กฎสำหรับ {account}"
   },
   "settings.ai.hint": {
     "message": "ปิดอยู่จนกว่าจะเปิด เลือกบริการ AI และวางคีย์ API จากบัญชีของคุณที่นั่น แล้วรายชื่อโมเดลจะแสดง ข้อความจะส่งไปยังบริการนั้นเท่านั้น หากใช้ Ollama หรือ LM Studio บนคอมพิวเตอร์เครื่องนี้ จะไม่มีข้อมูลออกจากเครื่อง"
@@ -3874,5 +3862,14 @@
   },
   "categories.note.labels": {
     "message": "Gmail มีป้ายกำกับแทนหมวดหมู่ ซึ่งอยู่ในรายการโฟลเดอร์"
+  },
+  "account.settings.title": {
+    "message": "การตั้งค่าบัญชี"
+  },
+  "rail.menu.account_settings": {
+    "message": "การตั้งค่าบัญชี…"
+  },
+  "rules.page": {
+    "message": "กฎ"
   }
 }

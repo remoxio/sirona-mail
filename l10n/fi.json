@@ -290,9 +290,6 @@
   "account.manager.add_shared": {
     "message": "Lisää jaettu postilaatikko…"
   },
-  "account.manager.auto_reply": {
-    "message": "Automaattiset vastaukset…"
-  },
   "account.manager.close": {
     "message": "Sulje"
   },
@@ -316,9 +313,6 @@
   },
   "account.manager.remove": {
     "message": "Poista…"
-  },
-  "account.manager.rules": {
-    "message": "Säännöt…"
   },
   "account.manager.samples": {
     "message": "Mallitilit näkyvät, kunnes lisäät omasi."
@@ -2645,9 +2639,6 @@
   "rules.cancel": {
     "message": "Peruuta"
   },
-  "rules.close": {
-    "message": "Sulje"
-  },
   "rules.delete": {
     "message": "Poista"
   },
@@ -2767,9 +2758,6 @@
   },
   "rules.summary.to": {
     "message": "Vastaanottaja sisältää ”{text}”"
-  },
-  "rules.title": {
-    "message": "Tilin {account} säännöt"
   },
   "settings.ai.hint": {
     "message": "Pois, kunnes otat sen käyttöön. Valitse AI-palvelu ja liitä API-avain sen tililtäsi; mallit näytetään sen jälkeen. Teksti lähetetään vain kyseiseen palveluun. Ollaman tai LM Studion kanssa mitään ei lähde tältä tietokoneelta."
@@ -3874,5 +3862,14 @@
   },
   "categories.note.labels": {
     "message": "Gmailissa on luokkien sijaan tunnisteet. Ne ovat kansioiden joukossa."
+  },
+  "account.settings.title": {
+    "message": "Tilin asetukset"
+  },
+  "rail.menu.account_settings": {
+    "message": "Tilin asetukset…"
+  },
+  "rules.page": {
+    "message": "Säännöt"
   }
 }

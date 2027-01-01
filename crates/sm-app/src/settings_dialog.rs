@@ -23,7 +23,6 @@ use sm_core::t;
 use sm_engine::{Appearance, Backdrop, Density, Settings, Vault};
 
 use crate::MailWindow;
-use crate::account_pages::{AccountPage, AccountPages};
 use crate::profile_view::{self, Ask};
 
 const APPEARANCES: [(Appearance, &str); 3] = [
@@ -37,15 +36,6 @@ const PAGES: [(&str, IconName); 5] = [
     ("settings.page.calendar", IconName::Calendar),
     ("settings.page.ai", IconName::Sparkles),
     ("settings.page.profile", IconName::UserCog),
-];
-// After PAGES; the rail shows them first.
-const ACCOUNT_PAGES: [(AccountPage, &str, IconName); 6] = [
-    (AccountPage::Account, "settings.page.account", IconName::Mail),
-    (AccountPage::Shared, "settings.page.shared", IconName::Users),
-    (AccountPage::AutoReply, "auto_reply.title", IconName::Reply),
-    (AccountPage::Signatures, "signatures.title", IconName::Signature),
-    (AccountPage::Categories, "categories.title", IconName::Tag),
-    (AccountPage::Storage, "settings.page.storage", IconName::HardDrive),
 ];
 const TEXT_SCALES: [(u32, &str); 4] = [
     (90, "settings.text_size.smaller"),
@@ -76,39 +66,17 @@ fn group(title: String, content: impl IntoElement) -> GroupBox {
 
 impl MailWindow {
     pub fn open_settings(&mut self, window: &mut Window, cx: &mut Context<Self>) {
-        self.show_settings(self.selected.0, window, cx);
-    }
-
-    pub fn open_account_page(
-        &mut self,
-        account: usize,
-        page: AccountPage,
-        window: &mut Window,
-        cx: &mut Context<Self>,
-    ) {
-        let at = ACCOUNT_PAGES.iter().position(|(known, ..)| *known == page).unwrap_or(0);
-        self.settings_page = PAGES.len() + at;
-        self.show_settings(account, window, cx);
-    }
-
-    fn show_settings(&mut self, account: usize, window: &mut Window, cx: &mut Context<Self>) {
         let mail = cx.weak_entity();
-        let account = self.accounts.get(account).map(|account| account.address.clone());
-        let last = PAGES.len() + account.as_ref().map_or(0, |_| ACCOUNT_PAGES.len()) - 1;
-        let (settings, page, vault) = (self.settings.clone(), self.settings_page.min(last), self.vault.clone());
+        let (settings, page, vault) = (self.settings.clone(), self.settings_page, self.vault.clone());
         let folder: SharedString = self.profile.dir().display().to_string().into();
         let sent = crate::ai::log(self);
         let build = move |owner: Option<Main>, window: &mut Window, cx: &mut App| {
-            let account = account.map(|address| cx.new(|cx| AccountPages::new(mail.clone(), address, cx)));
-            cx.new(|cx| SettingsDialog::new(mail, owner, settings, (page, account), folder, vault, sent, window, cx))
+            cx.new(|cx| SettingsDialog::new(mail, owner, settings, page, folder, vault, sent, window, cx))
         };
         if dialog_window::separate() {
-            let size = size(px(WIDTH), px(HEIGHT + 76.));
-            let opened = move |main, window: &mut Window, cx: &mut App| (build(Some(main), window, cx), None);
-            return match instant() {
-                true => dialog_window::open_headed(t!("settings.title"), size, window, cx, opened),
-                false => dialog_window::open(t!("settings.title"), size, window, cx, opened),
-            };
+            return open_separate(t!("settings.title"), WIDTH, window, cx, |main, window, cx| {
+                build(Some(main), window, cx)
+            });
         }
         let view = build(None, window, cx);
         window.open_dialog(cx, move |dialog, _, cx| {
@@ -123,13 +91,116 @@ impl MailWindow {
     }
 }
 
+// The settings' and the account settings' window.
+pub fn open_separate<V: Render>(
+    title: String,
+    width: f32,
+    window: &mut Window,
+    cx: &mut App,
+    build: impl FnOnce(Main, &mut Window, &mut App) -> Entity<V> + 'static,
+) {
+    let size = size(px(width), px(HEIGHT + 76.));
+    let opened = move |main, window: &mut Window, cx: &mut App| (build(main, window, cx), None);
+    match instant() {
+        true => dialog_window::open_headed(title, size, window, cx, opened),
+        false => dialog_window::open(title, size, window, cx, opened),
+    }
+}
+
+// Rails and page over the buttons; GNOME's has its title and a cross instead.
+pub fn framed(title: String, page: Div, footer: Option<AnyElement>, cx: &App) -> Div {
+    let page = page.w_full().items_start().gap_3().text_sm();
+    if instant() {
+        let close = crate::ribbon::sized("settings-close")
+            .ghost()
+            .small()
+            .icon(IconName::Close)
+            .tooltip(t!("common.close"))
+            .rounded_full()
+            .on_click(|_, window, cx| dialog_window::close(window, cx));
+        let title = div().min_w_0().truncate().text_xl().font_weight(FontWeight::SEMIBOLD).child(title);
+        let heading = h_flex().justify_between().items_center().child(title).child(close);
+        return v_flex().w_full().h(px(HEIGHT)).gap_4().child(heading).child(page.flex_1().min_h_0());
+    }
+    match footer {
+        Some(footer) => v_flex().w_full().h(px(HEIGHT)).child(page.flex_1().min_h_0()).child(line_over(
+            div().pt_4().child(footer),
+            px(0.),
+            cx,
+        )),
+        None => v_flex().w_full().child(page.h(px(BODY_HEIGHT))),
+    }
+}
+
+pub fn rail(id: &'static str, width: f32) -> Stateful<Div> {
+    v_flex().id(id).w(px(width)).flex_none().h_full().overflow_y_scroll().gap(px(2.)).p(px(6.)).rounded(px(8.))
+}
+
+// `fill`: the chosen row's background and text.
+pub fn rail_row(
+    id: impl Into<ElementId>,
+    icon: Option<IconName>,
+    label: String,
+    fill: Option<(Hsla, Hsla)>,
+    cx: &App,
+) -> Stateful<Div> {
+    let hover = cx.theme().foreground.opacity(0.06);
+    h_flex()
+        .id(id)
+        .h(px(34.))
+        .flex_none()
+        .px_2()
+        .gap_2()
+        .rounded(px(6.))
+        .cursor_pointer()
+        .children(icon.map(|icon| Icon::new(icon).size_4().flex_none()))
+        .child(div().min_w_0().truncate().child(label))
+        .map(|row| match fill {
+            Some((back, text)) => row.bg(back).text_color(text),
+            None => row.hover(|style| style.bg(hover)),
+        })
+}
+
+// A page under its title, scrolling.
+pub fn titled(title: String, content: impl IntoIterator<Item = AnyElement>, cx: &App) -> Div {
+    let lined = lined(cx);
+    let body = edge_scrolled(
+        v_flex()
+            .id("settings-page-body")
+            .flex_1()
+            .min_h_0()
+            .gap_3()
+            .pt_3()
+            .when(lined, |el| el.pb_4())
+            .children(content),
+    )
+    .when(lined, |el| el.mb(px(-16.)));
+    let (mac, fluent) = (cx.has_global::<MacControls>(), control_style() == Some(ControlStyle::Fluent));
+    v_flex()
+        .flex_1()
+        .min_w_0()
+        .h_full()
+        .child(
+            div()
+                .pt_1()
+                .pb_2()
+                .map(|el| match () {
+                    _ if mac => el.text_base().font_semibold(),
+                    _ if fluent => el.text_xl().font_semibold(),
+                    _ => el.text_lg().font_semibold(),
+                })
+                .child(title),
+        )
+        .when(lined, |page| page.child(div().h(px(1.)).mr(px(-16.)).bg(cx.theme().border)))
+        .child(body)
+}
+
 pub struct SettingsDialog {
     mail: WeakEntity<MailWindow>,
     owner: Option<Main>,
     draft: Settings,
     saved: Settings,
     page: usize,
-    account: Option<Entity<AccountPages>>,
     seconds: Entity<InputState>,
     days: Entity<InputState>,
     folder: SharedString,
@@ -199,7 +270,7 @@ impl SettingsDialog {
         mail: WeakEntity<MailWindow>,
         owner: Option<Main>,
         settings: Settings,
-        (page, account): (usize, Option<Entity<AccountPages>>),
+        page: usize,
         folder: SharedString,
         vault: Arc<Vault>,
         sent: Vec<sm_core::ai::Sent>,
@@ -351,11 +422,7 @@ impl SettingsDialog {
                 cx.notify();
             },
         ));
-        cx.defer_in(window, move |this, window, cx| {
-            this.ask_models(window, cx);
-            this.show_page(page, window, cx);
-        });
-        _watch.extend(account.iter().map(|pages| cx.observe(pages, |_, _, cx| cx.notify())));
+        cx.defer_in(window, |this, window, cx| this.ask_models(window, cx));
         let backdrops = [true, false].map(|wide| {
             let opacity = f32::from(if wide { settings.rail_backdrop } else { settings.narrow_rail_backdrop }.opacity);
             let slider = cx.new(|_| SliderState::new().min(0.).max(100.).step(5.).default_value(opacity));
@@ -373,7 +440,6 @@ impl SettingsDialog {
             draft,
             saved: settings,
             page,
-            account,
             seconds,
             days,
             folder,
@@ -928,155 +994,44 @@ impl SettingsDialog {
         vec![group(t!("settings.profile.folder"), folder), group(t!("settings.master"), master)]
     }
 
-    fn show_page(&mut self, page: usize, window: &mut Window, cx: &mut Context<Self>) {
+    fn show_page(&mut self, page: usize, cx: &mut Context<Self>) {
         self.page = page;
         let _ = self.mail.update(cx, |mail, _| mail.settings_page = page);
-        if let (Some(pages), Some((page, ..))) =
-            (&self.account, page.checked_sub(PAGES.len()).map(|at| ACCOUNT_PAGES[at]))
-        {
-            pages.update(cx, |pages, cx| pages.opened(page, window, cx));
-        }
         cx.notify();
     }
 
     fn rail(&self, cx: &Context<Self>) -> impl IntoElement + use<> {
-        let theme = cx.theme();
-        let (selected, on_selected, hover) = (theme.primary, theme.primary_foreground, theme.foreground.opacity(0.06));
-        let (muted, border) = (theme.muted_foreground, theme.border);
-        let row = |index: usize, label: &'static str, icon: IconName| {
-            h_flex()
-                .id(("settings-page", index))
-                .h(px(34.))
-                .flex_none()
-                .px_2()
-                .gap_2()
-                .rounded(px(6.))
-                .cursor_pointer()
-                .child(Icon::new(icon).size_4().flex_none())
-                .child(div().min_w_0().truncate().child(tr(label)))
-                .map(|row| match index == self.page {
-                    true => row.bg(selected).text_color(on_selected),
-                    false => row.hover(|style| style.bg(hover)),
-                })
-                .on_click(cx.listener(move |this, _, window, cx| this.show_page(index, window, cx)))
-        };
-        let account = self.account.as_ref().map(|pages| pages.read(cx).address.clone());
-        v_flex()
-            .id("settings-rail")
-            .w(px(200.))
-            .flex_none()
-            .h_full()
-            .overflow_y_scroll()
-            .gap(px(2.))
-            .p(px(6.))
-            .bg(theme.muted)
-            .rounded(px(8.))
-            .when_some(account, |rail, address| {
-                rail.child(div().px_2().py_1().text_xs().text_color(muted).truncate().child(address))
-                    .children(
-                        ACCOUNT_PAGES
-                            .iter()
-                            .enumerate()
-                            .map(|(at, (_, label, icon))| row(PAGES.len() + at, label, *icon)),
-                    )
-                    .child(div().h(px(1.)).flex_none().my_1().bg(border))
-            })
-            .children(PAGES.iter().enumerate().map(|(index, (label, icon))| row(index, label, *icon)))
+        let fill = (cx.theme().primary, cx.theme().primary_foreground);
+        rail("settings-rail", 200.).bg(cx.theme().muted).children(PAGES.iter().enumerate().map(
+            |(at, (label, icon))| {
+                let fill = (at == self.page).then_some(fill);
+                rail_row(("settings-page", at), Some(*icon), tr(label), fill, cx)
+                    .on_click(cx.listener(move |this, _, _, cx| this.show_page(at, cx)))
+            },
+        ))
     }
 
-    fn page(&self, cx: &mut Context<Self>) -> impl IntoElement + use<> {
-        let account = self.page.checked_sub(PAGES.len()).map(|at| ACCOUNT_PAGES[at]);
+    fn page(&self, cx: &Context<Self>) -> Div {
         let groups = match self.page {
             0 => self.appearance_page(cx),
             1 => self.mail_page(cx),
             2 => self.calendar_page(cx),
             3 => self.ai_page(cx),
-            4 => self.profile_page(cx),
-            _ => Vec::new(),
+            _ => self.profile_page(cx),
         };
-        let of_account = account.zip(self.account.as_ref());
-        let of_account = of_account.map(|((page, ..), pages)| pages.update(cx, |pages, cx| pages.page(page, cx)));
-        let lined = lined(cx);
-        let body = edge_scrolled(
-            v_flex()
-                .id("settings-page-body")
-                .flex_1()
-                .min_h_0()
-                .gap_3()
-                .pt_3()
-                .when(lined, |el| el.pb_4())
-                .children(groups)
-                .children(of_account),
-        )
-        .when(lined, |el| el.mb(px(-16.)));
-        let (mac, fluent) = (cx.has_global::<MacControls>(), control_style() == Some(ControlStyle::Fluent));
-        v_flex()
-            .flex_1()
-            .min_w_0()
-            .h_full()
-            .child(
-                div()
-                    .pt_1()
-                    .pb_2()
-                    .map(|el| match () {
-                        _ if mac => el.text_base().font_semibold(),
-                        _ if fluent => el.text_xl().font_semibold(),
-                        _ => el.text_lg().font_semibold(),
-                    })
-                    .child(tr(account.map_or_else(|| PAGES[self.page].0, |(_, label, _)| label))),
-            )
-            .when(lined, |page| page.child(div().h(px(1.)).mr(px(-16.)).bg(cx.theme().border)))
-            .child(body)
+        titled(tr(PAGES[self.page].0), groups.into_iter().map(IntoElement::into_any_element), cx)
     }
 }
 
 impl Render for SettingsDialog {
     fn render(&mut self, window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
-        if instant() {
-            if self.draft != self.saved {
-                cx.defer_in(window, |this, window, cx| this.apply(window, cx));
-            }
-            let close = crate::ribbon::sized("settings-close")
-                .ghost()
-                .small()
-                .icon(IconName::Close)
-                .tooltip(t!("common.close"))
-                .rounded_full()
-                .on_click(|_, window, cx| dialog_window::close(window, cx));
-            let title = div().text_xl().font_weight(FontWeight::SEMIBOLD).child(t!("settings.title"));
-            let page = h_flex()
-                .w_full()
-                .flex_1()
-                .min_h_0()
-                .items_start()
-                .gap_3()
-                .text_sm()
-                .child(self.rail(cx))
-                .child(self.page(cx));
-            let heading = h_flex().justify_between().items_center().child(title).child(close);
-            return v_flex().w_full().h(px(HEIGHT)).gap_4().child(heading).child(page).into_any_element();
+        let changed = self.draft != self.saved;
+        if instant() && changed {
+            cx.defer_in(window, |this, window, cx| this.apply(window, cx));
         }
-        let page = h_flex()
-            .w_full()
-            .map(|page| match self.owner {
-                Some(_) => page.flex_1().min_h_0(),
-                None => page.h(px(BODY_HEIGHT)),
-            })
-            .items_start()
-            .gap_3()
-            .text_sm()
-            .child(self.rail(cx))
-            .child(self.page(cx));
-        let footer = self
-            .owner
-            .is_some()
-            .then(|| line_over(div().pt_4().child(buttons(&cx.entity(), self.draft != self.saved)), px(0.), cx));
-        v_flex()
-            .w_full()
-            .when(self.owner.is_some(), |el| el.h(px(HEIGHT)))
-            .child(page)
-            .children(footer)
-            .into_any_element()
+        let page = h_flex().child(self.rail(cx)).child(self.page(cx));
+        let footer = self.owner.is_some().then(|| buttons(&cx.entity(), changed).into_any_element());
+        framed(t!("settings.title"), page, footer, cx)
     }
 }
 

@@ -290,9 +290,6 @@
   "account.manager.add_shared": {
     "message": "Paylaşılan posta kutusu ekle…"
   },
-  "account.manager.auto_reply": {
-    "message": "Otomatik yanıtlar…"
-  },
   "account.manager.close": {
     "message": "Kapat"
   },
@@ -316,9 +313,6 @@
   },
   "account.manager.remove": {
     "message": "Kaldır…"
-  },
-  "account.manager.rules": {
-    "message": "Kurallar…"
   },
   "account.manager.samples": {
     "message": "Kendi hesabınızı ekleyene kadar örnek hesaplar gösterilir."
@@ -2645,9 +2639,6 @@
   "rules.cancel": {
     "message": "İptal"
   },
-  "rules.close": {
-    "message": "Kapat"
-  },
   "rules.delete": {
     "message": "Sil"
   },
@@ -2767,9 +2758,6 @@
   },
   "rules.summary.to": {
     "message": "Kime “{text}” içeriyor"
-  },
-  "rules.title": {
-    "message": "{account} için kurallar"
   },
   "settings.ai.hint": {
     "message": "Siz açana kadar kapalıdır. Yapay zeka hizmetinizi seçip oradaki hesabınızdan API anahtarını yapıştırın; ardından modelleri listelenir. Metin yalnızca bu hizmete gider. Bu bilgisayarda Ollama veya LM Studio ile hiçbir şey dışarı çıkmaz."
@@ -3874,5 +3862,14 @@
   },
   "categories.note.labels": {
     "message": "Gmail’de kategoriler yerine etiketler vardır. Klasörlerin arasında bulunurlar."
+  },
+  "account.settings.title": {
+    "message": "Hesap ayarları"
+  },
+  "rail.menu.account_settings": {
+    "message": "Hesap ayarları…"
+  },
+  "rules.page": {
+    "message": "Kurallar"
   }
 }

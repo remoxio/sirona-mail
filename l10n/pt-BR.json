@@ -290,9 +290,6 @@
   "account.manager.add_shared": {
     "message": "Adicionar caixa de correio compartilhada…"
   },
-  "account.manager.auto_reply": {
-    "message": "Respostas automáticas…"
-  },
   "account.manager.close": {
     "message": "Fechar"
   },
@@ -316,9 +313,6 @@
   },
   "account.manager.remove": {
     "message": "Remover…"
-  },
-  "account.manager.rules": {
-    "message": "Regras…"
   },
   "account.manager.samples": {
     "message": "Contas de exemplo são exibidas até você adicionar as suas."
@@ -2645,9 +2639,6 @@
   "rules.cancel": {
     "message": "Cancelar"
   },
-  "rules.close": {
-    "message": "Fechar"
-  },
   "rules.delete": {
     "message": "Excluir"
   },
@@ -2767,9 +2758,6 @@
   },
   "rules.summary.to": {
     "message": "Para contém “{text}”"
-  },
-  "rules.title": {
-    "message": "Regras de {account}"
   },
   "settings.ai.hint": {
     "message": "Desativado até ser ligado. Escolha seu serviço de IA e cole a chave de API da sua conta; os modelos são então listados. O texto vai somente para esse serviço. Com o Ollama ou o LM Studio neste computador, nada sai dele."
@@ -3874,5 +3862,14 @@
   },
   "categories.note.labels": {
     "message": "O Gmail tem marcadores em vez de categorias. Eles estão entre as pastas."
+  },
+  "account.settings.title": {
+    "message": "Configurações da conta"
+  },
+  "rail.menu.account_settings": {
+    "message": "Configurações da conta…"
+  },
+  "rules.page": {
+    "message": "Regras"
   }
 }

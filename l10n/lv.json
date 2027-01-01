@@ -290,9 +290,6 @@
   "account.manager.add_shared": {
     "message": "Pievienot koplietotu pastkasti…"
   },
-  "account.manager.auto_reply": {
-    "message": "Automātiskās atbildes…"
-  },
   "account.manager.close": {
     "message": "Aizvērt"
   },
@@ -316,9 +313,6 @@
   },
   "account.manager.remove": {
     "message": "Noņemt…"
-  },
-  "account.manager.rules": {
-    "message": "Kārtulas…"
   },
   "account.manager.samples": {
     "message": "Kamēr nepievienosit savu kontu, tiek rādīti paraugkonti."
@@ -2645,9 +2639,6 @@
   "rules.cancel": {
     "message": "Atcelt"
   },
-  "rules.close": {
-    "message": "Aizvērt"
-  },
   "rules.delete": {
     "message": "Dzēst"
   },
@@ -2767,9 +2758,6 @@
   },
   "rules.summary.to": {
     "message": "Kam satur “{text}”"
-  },
-  "rules.title": {
-    "message": "{account} kārtulas"
   },
   "settings.ai.hint": {
     "message": "Izslēgts, līdz ieslēdzat. Izvēlieties savu AI pakalpojumu un ielīmējiet API atslēgu no sava konta tur; pēc tam tiek parādīti tā modeļi. Teksts nonāk tikai šajā pakalpojumā. Ar Ollama vai LM Studio šajā datorā nekas to nepamet."
@@ -3874,5 +3862,14 @@
   },
   "categories.note.labels": {
     "message": "Gmail kategoriju vietā ir iezīmes. Tās ir starp mapēm."
+  },
+  "account.settings.title": {
+    "message": "Konta iestatījumi"
+  },
+  "rail.menu.account_settings": {
+    "message": "Konta iestatījumi…"
+  },
+  "rules.page": {
+    "message": "Kārtulas"
   }
 }

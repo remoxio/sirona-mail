@@ -290,9 +290,6 @@
   "account.manager.add_shared": {
     "message": "Adăugare cutie poștală partajată…"
   },
-  "account.manager.auto_reply": {
-    "message": "Răspunsuri automate…"
-  },
   "account.manager.close": {
     "message": "Închideți"
   },
@@ -316,9 +313,6 @@
   },
   "account.manager.remove": {
     "message": "Eliminare…"
-  },
-  "account.manager.rules": {
-    "message": "Reguli…"
   },
   "account.manager.samples": {
     "message": "Sunt afișate conturi demonstrative până când adăugați contul dvs."
@@ -2645,9 +2639,6 @@
   "rules.cancel": {
     "message": "Anulați"
   },
-  "rules.close": {
-    "message": "Închideți"
-  },
   "rules.delete": {
     "message": "Ștergere"
   },
@@ -2767,9 +2758,6 @@
   },
   "rules.summary.to": {
     "message": "Către conține „{text}”"
-  },
-  "rules.title": {
-    "message": "Reguli pentru {account}"
   },
   "settings.ai.hint": {
     "message": "Dezactivat până când îl activați. Alegeți serviciul AI și lipiți cheia API din contul dvs. de acolo; apoi apar modelele lui. Textul ajunge doar la acel serviciu. Cu Ollama sau LM Studio pe acest computer, nimic nu îl părăsește."
@@ -3874,5 +3862,14 @@
   },
   "categories.note.labels": {
     "message": "Gmail are etichete în loc de categorii. Acestea se află printre dosare."
+  },
+  "account.settings.title": {
+    "message": "Setări cont"
+  },
+  "rail.menu.account_settings": {
+    "message": "Setări cont…"
+  },
+  "rules.page": {
+    "message": "Reguli"
   }
 }

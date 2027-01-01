@@ -1,16 +1,20 @@
-// The settings of the account in use, as its server has them.
+// One account's settings, as its server has them: groups, their pages beside them.
 use gpui_kit::assets::IconName;
 use gpui_kit::component::button::ButtonVariants;
-use gpui_kit::component::{ActiveTheme, Disableable, Icon, StyledExt, h_flex, v_flex};
+use gpui_kit::component::{ActiveTheme, Disableable, Icon, StyledExt, WindowExt, h_flex, v_flex};
 use gpui_kit::prelude::FluentBuilder;
 use gpui_kit::*;
+use gpui_look::dialogs::window as dialog_window;
+use sm_core::l10n::tr;
 use sm_core::storage::{self, Row};
 use sm_core::t;
-use sm_engine::Command;
+use sm_engine::{AccountConfig, Command};
 
 use crate::attachments_view::size_text;
 use crate::auto_reply_page::AutoReplyPage;
 use crate::categories_page::CategoriesPage;
+use crate::rules::RulesPage;
+use crate::settings_dialog::{framed, open_separate, rail, rail_row, titled};
 use crate::signatures_page::SignaturesPage;
 use crate::{MailWindow, account_dialog, role_icon, shared_dialog};
 
@@ -22,22 +26,81 @@ pub enum AccountPage {
     Signatures,
     Categories,
     Storage,
+    Rules,
 }
+
+type Page = (AccountPage, &'static str);
+
+const GROUPS: [(&str, IconName, &[Page]); 2] = [
+    (
+        "account.manager.column.account",
+        IconName::CircleUser,
+        &[
+            (AccountPage::Account, "settings.page.account"),
+            (AccountPage::Shared, "settings.page.shared"),
+            (AccountPage::AutoReply, "auto_reply.title"),
+            (AccountPage::Signatures, "signatures.title"),
+            (AccountPage::Categories, "categories.title"),
+            (AccountPage::Storage, "settings.page.storage"),
+        ],
+    ),
+    ("settings.page.mail", IconName::Mail, &[(AccountPage::Rules, "rules.page")]),
+];
+const WIDTH: f32 = 1000.;
 
 const SHOWN_APART: usize = 3;
 const SIZE: f32 = 90.;
 const EMPTY: f32 = 90.;
 
-pub struct AccountPages {
+pub struct AccountSettings {
     mail: WeakEntity<MailWindow>,
-    pub address: String,
+    address: String,
+    page: AccountPage,
     auto_reply: Option<Entity<AutoReplyPage>>,
     signatures: Option<Entity<SignaturesPage>>,
     categories: Option<Entity<CategoriesPage>>,
+    rules: Option<Entity<RulesPage>>,
     _mail: Option<Subscription>,
 }
 
+// Left out where the server has nothing to set.
+fn offered(page: AccountPage, config: Option<&AccountConfig>) -> bool {
+    match page {
+        AccountPage::Shared => config.is_some_and(shared_dialog::can_share),
+        AccountPage::AutoReply => config.is_none_or(|config| config.pop3.is_none()),
+        _ => true,
+    }
+}
+
 impl MailWindow {
+    // At the page last seen.
+    pub fn open_account_settings(&mut self, account: usize, window: &mut Window, cx: &mut Context<Self>) {
+        self.open_account_page(account, self.account_page, window, cx);
+    }
+
+    pub fn open_account_page(
+        &mut self,
+        account: usize,
+        page: AccountPage,
+        window: &mut Window,
+        cx: &mut Context<Self>,
+    ) {
+        let Some(address) = self.accounts.get(account).map(|account| account.address.clone()) else { return };
+        let config = self.configs.iter().find(|config| config.address == address);
+        let page = if offered(page, config) { page } else { AccountPage::Account };
+        let title = format!("{} · {address}", t!("account.settings.title"));
+        let mail = cx.weak_entity();
+        let build =
+            move |window: &mut Window, cx: &mut App| cx.new(|cx| AccountSettings::new(mail, address, page, window, cx));
+        if dialog_window::separate() {
+            return open_separate(title, WIDTH, window, cx, |_, window, cx| build(window, cx));
+        }
+        let view = build(window, cx);
+        window.open_dialog(cx, move |dialog, _, _| {
+            dialog.title(title.clone()).width(px(WIDTH)).overlay_closable(false).child(view.clone())
+        });
+    }
+
     pub fn ask_storage(&mut self, account: usize) {
         let Some(folders) = self.accounts.get(account).map(|account| storage::filled(&account.folders)) else { return };
         self.engine.send(account, Command::Storage(folders));
@@ -52,28 +115,38 @@ fn boxed(border: Hsla) -> Div {
     v_flex().border_1().border_color(border).rounded(px(6.)).overflow_hidden()
 }
 
-impl AccountPages {
-    pub fn new(mail: WeakEntity<MailWindow>, address: String, cx: &mut Context<Self>) -> Self {
+impl AccountSettings {
+    fn new(
+        mail: WeakEntity<MailWindow>,
+        address: String,
+        page: AccountPage,
+        window: &mut Window,
+        cx: &mut Context<Self>,
+    ) -> Self {
         let watch = mail.upgrade().map(|mail| cx.observe(&mail, |_, _, cx| cx.notify()));
-        Self { mail, address, auto_reply: None, signatures: None, categories: None, _mail: watch }
+        // The opener is still at work on the main window.
+        cx.defer_in(window, move |this, window, cx| this.show(page, window, cx));
+        Self { mail, address, page, auto_reply: None, signatures: None, categories: None, rules: None, _mail: watch }
     }
 
     // Asked each time the page is opened: it changes elsewhere too.
-    pub fn opened(&mut self, page: AccountPage, window: &mut Window, cx: &mut Context<Self>) {
-        if page == AccountPage::AutoReply {
-            let page = |mail| cx.new(|cx| AutoReplyPage::new(&mail, self.address.clone(), window, cx));
-            self.auto_reply = self.mail.upgrade().map(page);
-            return;
-        }
-        if page == AccountPage::Categories {
-            let page = |mail| cx.new(|cx| CategoriesPage::new(&mail, self.address.clone(), window, cx));
-            self.categories = self.mail.upgrade().map(page);
-            return;
-        }
-        if page == AccountPage::Signatures {
-            let page = |mail| cx.new(|cx| SignaturesPage::new(&mail, self.address.clone(), window, cx));
-            self.signatures = self.mail.upgrade().map(page);
-            return;
+    fn show(&mut self, page: AccountPage, window: &mut Window, cx: &mut Context<Self>) {
+        self.page = page;
+        let _ = self.mail.update(cx, |mail, _| mail.account_page = page);
+        cx.notify();
+        let (Some(mail), address) = (self.mail.upgrade(), self.address.clone()) else { return };
+        match page {
+            AccountPage::AutoReply => {
+                self.auto_reply = Some(cx.new(|cx| AutoReplyPage::new(&mail, address, window, cx)));
+            }
+            AccountPage::Categories => {
+                self.categories = Some(cx.new(|cx| CategoriesPage::new(&mail, address, window, cx)));
+            }
+            AccountPage::Signatures => {
+                self.signatures = Some(cx.new(|cx| SignaturesPage::new(&mail, address, window, cx)));
+            }
+            AccountPage::Rules => self.rules = Some(cx.new(|cx| RulesPage::new(&mail, address, cx))),
+            _ => {}
         }
         let _ = self.mail.update(cx, |mail, _| {
             let Some(account) = mail.account_of(&self.address) else { return };
@@ -101,7 +174,7 @@ impl AccountPages {
         });
     }
 
-    pub fn page(&self, page: AccountPage, cx: &mut Context<Self>) -> AnyElement {
+    fn page(&self, page: AccountPage, cx: &mut Context<Self>) -> AnyElement {
         match page {
             AccountPage::Account => self.account(cx).into_any_element(),
             AccountPage::Shared => self.shared(cx).into_any_element(),
@@ -109,6 +182,7 @@ impl AccountPages {
             AccountPage::Categories => div().children(self.categories.clone()).into_any_element(),
             AccountPage::Signatures => div().children(self.signatures.clone()).into_any_element(),
             AccountPage::Storage => self.storage(cx).into_any_element(),
+            AccountPage::Rules => div().children(self.rules.clone()).into_any_element(),
         }
     }
 
@@ -140,12 +214,6 @@ impl AccountPages {
                                 div().text_xs().text_color(muted).child(account_dialog::service_name(config))
                             })),
                     )
-                    .child(
-                        crate::ribbon::sized("account-rules")
-                            .outline()
-                            .label(t!("account.manager.rules"))
-                            .on_click(cx.listener(|this, _, window, cx| this.over(window, cx, MailWindow::edit_rules))),
-                    )
                     .when(config.is_some(), |row| {
                         row.child(
                             crate::ribbon::sized("account-edit").outline().label(t!("account.manager.edit")).on_click(
@@ -172,10 +240,6 @@ impl AccountPages {
         let Some(mail) = self.mail.upgrade() else { return div() };
         let mail = mail.read(cx);
         let (muted, border) = (cx.theme().muted_foreground, cx.theme().border);
-        let config = mail.configs.iter().find(|config| config.address == self.address);
-        if !config.is_some_and(shared_dialog::can_share) {
-            return div().text_color(muted).whitespace_normal().child(t!("shared.unoffered"));
-        }
         let open = mail.configs.iter().filter(|config| config.owner.as_ref() == Some(&self.address));
         let rows: Vec<Div> = open
             .enumerate()
@@ -310,5 +374,66 @@ impl AccountPages {
                         })),
                 ),
             )
+    }
+}
+
+impl Render for AccountSettings {
+    fn render(&mut self, _: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
+        let theme = cx.theme();
+        let (strong, soft) = ((theme.primary, theme.primary_foreground), theme.primary.opacity(0.16));
+        let soft = (soft, theme.foreground);
+        let holds = |pages: &[Page]| pages.iter().any(|(page, _)| *page == self.page);
+        let (_, _, pages) = GROUPS.into_iter().find(|(_, _, pages)| holds(pages)).unwrap_or(GROUPS[0]);
+        let name = pages.iter().find(|(page, _)| *page == self.page).map_or("", |(_, name)| name);
+        let groups = GROUPS.into_iter().map(|(label, icon, pages)| {
+            let first = pages[0].0;
+            let chosen = holds(pages);
+            rail_row(label, Some(icon), tr(label), chosen.then_some(strong), cx).on_click(cx.listener(
+                move |this, _, window, cx| {
+                    if !chosen {
+                        this.show(first, window, cx);
+                    }
+                },
+            ))
+        });
+        let groups = rail("account-groups", 150.).bg(theme.muted).children(groups);
+        let mail = self.mail.upgrade();
+        let config =
+            mail.as_ref().and_then(|mail| mail.read(cx).configs.iter().find(|config| config.address == self.address));
+        let shown: Vec<Page> = pages.iter().copied().filter(|(page, _)| offered(*page, config)).collect();
+        let rows = shown.into_iter().map(|(page, label)| {
+            rail_row(label, None, tr(label), (page == self.page).then_some(soft), cx)
+                .on_click(cx.listener(move |this, _, window, cx| this.show(page, window, cx)))
+        });
+        let rows = rail("account-pages", 180.).children(rows);
+        let page = titled(tr(name), [self.page(self.page, cx)], cx);
+        let close = crate::ribbon::sized("account-settings-close")
+            .outline()
+            .label(t!("common.close"))
+            .min_w(px(80.))
+            .on_click(|_, window, cx| dialog_window::close(window, cx));
+        let close = h_flex().justify_end().child(close).into_any_element();
+        let title = format!("{} · {}", t!("account.settings.title"), self.address);
+        framed(title, h_flex().child(groups).child(rows).child(page), Some(close), cx)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{AccountPage, offered};
+    use sm_engine::AccountConfig;
+
+    #[test]
+    fn leaves_out_what_a_server_cannot_set() {
+        let account = |server: &str| -> AccountConfig {
+            toml::from_str(&format!("name = \"A\"\naddress = \"a@example.com\"\ncolor = 1\nicon = \"mail\"\n{server}"))
+                .unwrap()
+        };
+        let host = "{ host = \"mail.example.com\", port = 1, username = \"a\" }";
+        let (pop3, imap) = (account(&format!("pop3 = {host}")), account(&format!("imap = {host}")));
+        for page in [AccountPage::Shared, AccountPage::AutoReply] {
+            assert!(offered(page, Some(&imap)) && !offered(page, Some(&pop3)));
+        }
+        assert!(offered(AccountPage::Rules, Some(&pop3)));
     }
 }

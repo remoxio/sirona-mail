@@ -290,9 +290,6 @@
   "account.manager.add_shared": {
     "message": "Добавяне на споделена пощенска кутия…"
   },
-  "account.manager.auto_reply": {
-    "message": "Автоматични отговори…"
-  },
   "account.manager.close": {
     "message": "Затваряне"
   },
@@ -316,9 +313,6 @@
   },
   "account.manager.remove": {
     "message": "Премахване…"
-  },
-  "account.manager.rules": {
-    "message": "Правила…"
   },
   "account.manager.samples": {
     "message": "Показват се примерни акаунти, докато не добавите свои."
@@ -2645,9 +2639,6 @@
   "rules.cancel": {
     "message": "Отказ"
   },
-  "rules.close": {
-    "message": "Затваряне"
-  },
   "rules.delete": {
     "message": "Изтриване"
   },
@@ -2767,9 +2758,6 @@
   },
   "rules.summary.to": {
     "message": "„До“ съдържа „{text}“"
-  },
-  "rules.title": {
-    "message": "Правила за {account}"
   },
   "settings.ai.hint": {
     "message": "Изключено, докато не го включите. Изберете услугата за AI и поставете API ключа от акаунта си там; след това моделите ѝ се показват в списък. Текстът отива само към тази услуга. С Ollama или LM Studio на този компютър нищо не го напуска."
@@ -3874,5 +3862,14 @@
   },
   "categories.note.labels": {
     "message": "Gmail има етикети вместо категории. Те са сред папките."
+  },
+  "account.settings.title": {
+    "message": "Настройки на акаунта"
+  },
+  "rail.menu.account_settings": {
+    "message": "Настройки на акаунта…"
+  },
+  "rules.page": {
+    "message": "Правила"
   }
 }

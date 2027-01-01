@@ -290,9 +290,6 @@
   "account.manager.add_shared": {
     "message": "Agregar buzón compartido…"
   },
-  "account.manager.auto_reply": {
-    "message": "Respuestas automáticas…"
-  },
   "account.manager.close": {
     "message": "Cerrar"
   },
@@ -316,9 +313,6 @@
   },
   "account.manager.remove": {
     "message": "Quitar…"
-  },
-  "account.manager.rules": {
-    "message": "Reglas…"
   },
   "account.manager.samples": {
     "message": "Se muestran cuentas de ejemplo hasta que agregue las suyas."
@@ -2645,9 +2639,6 @@
   "rules.cancel": {
     "message": "Cancelar"
   },
-  "rules.close": {
-    "message": "Cerrar"
-  },
   "rules.delete": {
     "message": "Eliminar"
   },
@@ -2767,9 +2758,6 @@
   },
   "rules.summary.to": {
     "message": "Para contiene “{text}”"
-  },
-  "rules.title": {
-    "message": "Reglas de {account}"
   },
   "settings.ai.hint": {
     "message": "Desactivado hasta que se active. Elija su servicio de IA y pegue la clave de API de su cuenta en él; después se muestran sus modelos. El texto solo va a ese servicio. Con Ollama o LM Studio en este equipo, nada sale de él."
@@ -3874,5 +3862,14 @@
   },
   "categories.note.labels": {
     "message": "Gmail tiene etiquetas en lugar de categorías. Están entre las carpetas."
+  },
+  "account.settings.title": {
+    "message": "Opciones de la cuenta"
+  },
+  "rail.menu.account_settings": {
+    "message": "Opciones de la cuenta…"
+  },
+  "rules.page": {
+    "message": "Reglas"
   }
 }

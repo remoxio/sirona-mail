@@ -290,9 +290,6 @@
   "account.manager.add_shared": {
     "message": "Gedeeld postvak toevoegen…"
   },
-  "account.manager.auto_reply": {
-    "message": "Automatische antwoorden…"
-  },
   "account.manager.close": {
     "message": "Sluiten"
   },
@@ -316,9 +313,6 @@
   },
   "account.manager.remove": {
     "message": "Verwijderen…"
-  },
-  "account.manager.rules": {
-    "message": "Regels…"
   },
   "account.manager.samples": {
     "message": "Voorbeeldaccounts worden getoond totdat u eigen accounts toevoegt."
@@ -2645,9 +2639,6 @@
   "rules.cancel": {
     "message": "Annuleren"
   },
-  "rules.close": {
-    "message": "Sluiten"
-  },
   "rules.delete": {
     "message": "Verwijderen"
   },
@@ -2767,9 +2758,6 @@
   },
   "rules.summary.to": {
     "message": "Aan bevat ‘{text}’"
-  },
-  "rules.title": {
-    "message": "Regels voor {account}"
   },
   "settings.ai.hint": {
     "message": "Uit totdat u het aanzet. Kies uw AI-service en plak de API-sleutel uit uw account daar; de modellen worden dan weergegeven. Tekst gaat alleen naar die service. Met Ollama of LM Studio op deze computer verlaat niets de computer."
@@ -3874,5 +3862,14 @@
   },
   "categories.note.labels": {
     "message": "Gmail heeft labels in plaats van categorieën. Ze staan bij de mappen."
+  },
+  "account.settings.title": {
+    "message": "Accountinstellingen"
+  },
+  "rail.menu.account_settings": {
+    "message": "Accountinstellingen…"
+  },
+  "rules.page": {
+    "message": "Regels"
   }
 }

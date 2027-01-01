@@ -290,9 +290,6 @@
   "account.manager.add_shared": {
     "message": "Přidat sdílenou schránku…"
   },
-  "account.manager.auto_reply": {
-    "message": "Automatické odpovědi…"
-  },
   "account.manager.close": {
     "message": "Zavřít"
   },
@@ -316,9 +313,6 @@
   },
   "account.manager.remove": {
     "message": "Odebrat…"
-  },
-  "account.manager.rules": {
-    "message": "Pravidla…"
   },
   "account.manager.samples": {
     "message": "Dokud nepřidáte vlastní účty, zobrazují se ukázkové."
@@ -2645,9 +2639,6 @@
   "rules.cancel": {
     "message": "Zrušit"
   },
-  "rules.close": {
-    "message": "Zavřít"
-  },
   "rules.delete": {
     "message": "Smazat"
   },
@@ -2767,9 +2758,6 @@
   },
   "rules.summary.to": {
     "message": "Komu obsahuje „{text}“"
-  },
-  "rules.title": {
-    "message": "Pravidla pro účet {account}"
   },
   "settings.ai.hint": {
     "message": "Vypnuto, dokud to nezapnete. Zvolte službu AI a vložte klíč API ze svého účtu u ní; poté se zobrazí seznam jejích modelů. Text jde jen do této služby. S Ollama nebo LM Studio v tomto počítači nic neodchází."
@@ -3874,5 +3862,14 @@
   },
   "categories.note.labels": {
     "message": "Gmail má místo kategorií štítky. Najdete je mezi složkami."
+  },
+  "account.settings.title": {
+    "message": "Nastavení účtu"
+  },
+  "rail.menu.account_settings": {
+    "message": "Nastavení účtu…"
+  },
+  "rules.page": {
+    "message": "Pravidla"
   }
 }

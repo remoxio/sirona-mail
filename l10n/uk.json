@@ -290,9 +290,6 @@
   "account.manager.add_shared": {
     "message": "Додати спільну поштову скриньку…"
   },
-  "account.manager.auto_reply": {
-    "message": "Автоматичні відповіді…"
-  },
   "account.manager.close": {
     "message": "Закрити"
   },
@@ -316,9 +313,6 @@
   },
   "account.manager.remove": {
     "message": "Видалити…"
-  },
-  "account.manager.rules": {
-    "message": "Правила…"
   },
   "account.manager.samples": {
     "message": "Приклади облікових записів показуються, доки ви не додасте власні."
@@ -2645,9 +2639,6 @@
   "rules.cancel": {
     "message": "Скасувати"
   },
-  "rules.close": {
-    "message": "Закрити"
-  },
   "rules.delete": {
     "message": "Видалити"
   },
@@ -2767,9 +2758,6 @@
   },
   "rules.summary.to": {
     "message": "«Кому» містить «{text}»"
-  },
-  "rules.title": {
-    "message": "Правила для {account}"
   },
   "settings.ai.hint": {
     "message": "Вимкнено, доки ви не ввімкнете. Виберіть службу AI і вставте API-ключ зі свого облікового запису там; після цього з’явиться список її моделей. Текст надсилається лише цій службі. З Ollama або LM Studio на цьому компʼютері ніщо не залишає його."
@@ -3874,5 +3862,14 @@
   },
   "categories.note.labels": {
     "message": "У Gmail замість категорій мітки. Вони серед папок."
+  },
+  "account.settings.title": {
+    "message": "Параметри облікового запису"
+  },
+  "rail.menu.account_settings": {
+    "message": "Параметри облікового запису…"
+  },
+  "rules.page": {
+    "message": "Правила"
   }
 }

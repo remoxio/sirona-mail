@@ -290,9 +290,6 @@
   "account.manager.add_shared": {
     "message": "Προσθήκη κοινόχρηστου γραμματοκιβωτίου…"
   },
-  "account.manager.auto_reply": {
-    "message": "Αυτόματες απαντήσεις…"
-  },
   "account.manager.close": {
     "message": "Κλείσιμο"
   },
@@ -316,9 +313,6 @@
   },
   "account.manager.remove": {
     "message": "Κατάργηση…"
-  },
-  "account.manager.rules": {
-    "message": "Κανόνες…"
   },
   "account.manager.samples": {
     "message": "Εμφανίζονται δοκιμαστικοί λογαριασμοί μέχρι να προσθέσετε τους δικούς σας."
@@ -2645,9 +2639,6 @@
   "rules.cancel": {
     "message": "Ακύρωση"
   },
-  "rules.close": {
-    "message": "Κλείσιμο"
-  },
   "rules.delete": {
     "message": "Διαγραφή"
   },
@@ -2767,9 +2758,6 @@
   },
   "rules.summary.to": {
     "message": "Το «Προς» περιέχει «{text}»"
-  },
-  "rules.title": {
-    "message": "Κανόνες για {account}"
   },
   "settings.ai.hint": {
     "message": "Ανενεργό μέχρι να το ενεργοποιήσετε. Επιλέξτε την υπηρεσία AI σας και επικολλήστε το κλειδί API από τον εκεί λογαριασμό σας· τότε εμφανίζονται τα μοντέλα της. Το κείμενο πηγαίνει μόνο σε αυτή την υπηρεσία. Με Ollama ή LM Studio σε αυτόν τον υπολογιστή, τίποτα δεν φεύγει από αυτόν."
@@ -3874,5 +3862,14 @@
   },
   "categories.note.labels": {
     "message": "Το Gmail έχει ετικέτες αντί για κατηγορίες. Βρίσκονται στους φακέλους."
+  },
+  "account.settings.title": {
+    "message": "Ρυθμίσεις λογαριασμού"
+  },
+  "rail.menu.account_settings": {
+    "message": "Ρυθμίσεις λογαριασμού…"
+  },
+  "rules.page": {
+    "message": "Κανόνες"
   }
 }

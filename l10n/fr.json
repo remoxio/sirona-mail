@@ -290,9 +290,6 @@
   "account.manager.add_shared": {
     "message": "Ajouter une boîte aux lettres partagée…"
   },
-  "account.manager.auto_reply": {
-    "message": "Réponses automatiques…"
-  },
   "account.manager.close": {
     "message": "Fermer"
   },
@@ -316,9 +313,6 @@
   },
   "account.manager.remove": {
     "message": "Supprimer…"
-  },
-  "account.manager.rules": {
-    "message": "Règles…"
   },
   "account.manager.samples": {
     "message": "Des comptes d’exemple sont affichés tant que vous n’ajoutez pas les vôtres."
@@ -2645,9 +2639,6 @@
   "rules.cancel": {
     "message": "Annuler"
   },
-  "rules.close": {
-    "message": "Fermer"
-  },
   "rules.delete": {
     "message": "Supprimer"
   },
@@ -2767,9 +2758,6 @@
   },
   "rules.summary.to": {
     "message": "Le destinataire contient « {text} »"
-  },
-  "rules.title": {
-    "message": "Règles de {account}"
   },
   "settings.ai.hint": {
     "message": "Désactivé tant que vous ne l’activez pas. Choisissez votre service d’IA et collez la clé API de votre compte ; ses modèles sont alors répertoriés. Le texte n’est envoyé qu’à ce service. Avec Ollama ou LM Studio sur cet ordinateur, rien n’en sort."
@@ -3874,5 +3862,14 @@
   },
   "categories.note.labels": {
     "message": "Gmail a des libellés à la place des catégories. Ils se trouvent parmi les dossiers."
+  },
+  "account.settings.title": {
+    "message": "Réglages du compte"
+  },
+  "rail.menu.account_settings": {
+    "message": "Réglages du compte…"
+  },
+  "rules.page": {
+    "message": "Règles"
   }
 }

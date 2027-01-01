@@ -290,9 +290,6 @@
   "account.manager.add_shared": {
     "message": "공유 사서함 추가…"
   },
-  "account.manager.auto_reply": {
-    "message": "자동 회신…"
-  },
   "account.manager.close": {
     "message": "닫기"
   },
@@ -316,9 +313,6 @@
   },
   "account.manager.remove": {
     "message": "제거…"
-  },
-  "account.manager.rules": {
-    "message": "규칙…"
   },
   "account.manager.samples": {
     "message": "내 계정을 추가하기 전까지 샘플 계정이 표시됩니다."
@@ -2645,9 +2639,6 @@
   "rules.cancel": {
     "message": "취소"
   },
-  "rules.close": {
-    "message": "닫기"
-  },
   "rules.delete": {
     "message": "삭제"
   },
@@ -2767,9 +2758,6 @@
   },
   "rules.summary.to": {
     "message": "받는 사람에 “{text}” 포함"
-  },
-  "rules.title": {
-    "message": "{account}의 규칙"
   },
   "settings.ai.hint": {
     "message": "켜기 전에는 사용하지 않습니다. AI 서비스를 선택하고 해당 계정의 API 키를 붙여 넣으면 모델 목록이 표시됩니다. 텍스트는 그 서비스에만 전송됩니다. 이 컴퓨터의 Ollama나 LM Studio를 사용하면 아무것도 밖으로 나가지 않습니다."
@@ -3874,5 +3862,14 @@
   },
   "categories.note.labels": {
     "message": "Gmail에는 범주 대신 라벨이 있습니다. 폴더 목록에 있습니다."
+  },
+  "account.settings.title": {
+    "message": "계정 설정"
+  },
+  "rail.menu.account_settings": {
+    "message": "계정 설정…"
+  },
+  "rules.page": {
+    "message": "규칙"
   }
 }

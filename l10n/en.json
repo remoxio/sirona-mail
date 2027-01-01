@@ -399,10 +399,6 @@
     "description": "Account menu: open another's or a shared mailbox with this account",
     "message": "Add shared mailbox…"
   },
-  "account.manager.auto_reply": {
-    "description": "Accounts dialog",
-    "message": "Automatic replies…"
-  },
   "account.manager.close": {
     "description": "Accounts dialog",
     "message": "Close"
@@ -434,10 +430,6 @@
   "account.manager.remove": {
     "description": "Accounts dialog",
     "message": "Remove…"
-  },
-  "account.manager.rules": {
-    "description": "Accounts dialog",
-    "message": "Rules…"
   },
   "account.manager.samples": {
     "description": "Accounts dialog",
@@ -3533,10 +3525,6 @@
     "description": "Button",
     "message": "Cancel"
   },
-  "rules.close": {
-    "description": "Button",
-    "message": "Close"
-  },
   "rules.delete": {
     "description": "Button and rule action",
     "message": "Delete"
@@ -3696,10 +3684,6 @@
   "rules.summary.to": {
     "description": "Part of a rule's one-line summary",
     "message": "To contains “{text}”"
-  },
-  "rules.title": {
-    "description": "Dialog title",
-    "message": "Rules for {account}"
   },
   "settings.ai.hint": {
     "description": "Under the switch",
@@ -5160,5 +5144,17 @@
   "categories.note.labels": {
     "description": "On the page of a Gmail account",
     "message": "Gmail has labels instead of categories. They are among the folders."
+  },
+  "account.settings.title": {
+    "description": "Title of the window with one account's settings; its address follows",
+    "message": "Account settings"
+  },
+  "rail.menu.account_settings": {
+    "description": "Menu item and button: open the account's settings",
+    "message": "Account settings…"
+  },
+  "rules.page": {
+    "description": "Page of the account settings: mail rules",
+    "message": "Rules"
   }
 }

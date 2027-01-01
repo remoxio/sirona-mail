@@ -290,9 +290,6 @@
   "account.manager.add_shared": {
     "message": "Legg til delt postboks …"
   },
-  "account.manager.auto_reply": {
-    "message": "Automatiske svar …"
-  },
   "account.manager.close": {
     "message": "Lukk"
   },
@@ -316,9 +313,6 @@
   },
   "account.manager.remove": {
     "message": "Fjern …"
-  },
-  "account.manager.rules": {
-    "message": "Regler …"
   },
   "account.manager.samples": {
     "message": "Eksempelkontoer vises til du legger til dine egne."
@@ -2645,9 +2639,6 @@
   "rules.cancel": {
     "message": "Avbryt"
   },
-  "rules.close": {
-    "message": "Lukk"
-  },
   "rules.delete": {
     "message": "Slett"
   },
@@ -2767,9 +2758,6 @@
   },
   "rules.summary.to": {
     "message": "Til inneholder «{text}»"
-  },
-  "rules.title": {
-    "message": "Regler for {account}"
   },
   "settings.ai.hint": {
     "message": "Av til du slår det på. Velg AI-tjenesten og lim inn API-nøkkelen fra kontoen din der; modellene listes deretter. Teksten går bare til den tjenesten. Med Ollama eller LM Studio på denne datamaskinen forlater ingenting den."
@@ -3874,5 +3862,14 @@
   },
   "categories.note.labels": {
     "message": "Gmail har etiketter i stedet for kategorier. De ligger blant mappene."
+  },
+  "account.settings.title": {
+    "message": "Kontoinnstillinger"
+  },
+  "rail.menu.account_settings": {
+    "message": "Kontoinnstillinger …"
+  },
+  "rules.page": {
+    "message": "Regler"
   }
 }

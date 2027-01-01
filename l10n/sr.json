@@ -290,9 +290,6 @@
   "account.manager.add_shared": {
     "message": "Додај дељено поштанско сандуче…"
   },
-  "account.manager.auto_reply": {
-    "message": "Аутоматски одговори…"
-  },
   "account.manager.close": {
     "message": "Затвори"
   },
@@ -316,9 +313,6 @@
   },
   "account.manager.remove": {
     "message": "Уклони…"
-  },
-  "account.manager.rules": {
-    "message": "Правила…"
   },
   "account.manager.samples": {
     "message": "Примери налога се приказују док не додате своје."
@@ -2645,9 +2639,6 @@
   "rules.cancel": {
     "message": "Откажи"
   },
-  "rules.close": {
-    "message": "Затвори"
-  },
   "rules.delete": {
     "message": "Избриши"
   },
@@ -2767,9 +2758,6 @@
   },
   "rules.summary.to": {
     "message": "За садржи „{text}”"
-  },
-  "rules.title": {
-    "message": "Правила за {account}"
   },
   "settings.ai.hint": {
     "message": "Искључено док га не укључите. Изаберите AI услугу и налепите API кључ са свог налога тамо; затим се наводе њени модели. Текст иде само тој услузи. Уз Ollama или LM Studio на овом рачунару ништа не излази из њега."
@@ -3874,5 +3862,14 @@
   },
   "categories.note.labels": {
     "message": "Gmail уместо категорија има ознаке. Налазе се међу фасциклама."
+  },
+  "account.settings.title": {
+    "message": "Подешавања налога"
+  },
+  "rail.menu.account_settings": {
+    "message": "Подешавања налога…"
+  },
+  "rules.page": {
+    "message": "Правила"
   }
 }

@@ -290,9 +290,6 @@
   "account.manager.add_shared": {
     "message": "साझा मेलबॉक्स जोड़ें…"
   },
-  "account.manager.auto_reply": {
-    "message": "स्वचालित उत्तर…"
-  },
   "account.manager.close": {
     "message": "बंद करें"
   },
@@ -316,9 +313,6 @@
   },
   "account.manager.remove": {
     "message": "निकालें…"
-  },
-  "account.manager.rules": {
-    "message": "नियम…"
   },
   "account.manager.samples": {
     "message": "जब तक आप अपने खाते नहीं जोड़ते, नमूना खाते दिखाए जाते हैं।"
@@ -2645,9 +2639,6 @@
   "rules.cancel": {
     "message": "रद्द करें"
   },
-  "rules.close": {
-    "message": "बंद करें"
-  },
   "rules.delete": {
     "message": "डिलीट"
   },
@@ -2767,9 +2758,6 @@
   },
   "rules.summary.to": {
     "message": "'प्रति' में “{text}” है"
-  },
-  "rules.title": {
-    "message": "{account} के नियम"
   },
   "settings.ai.hint": {
     "message": "चालू करने तक बंद। अपनी AI सेवा चुनें और वहाँ अपने खाते से API कुंजी पेस्ट करें; फिर उसके मॉडल सूचीबद्ध होते हैं। टेक्स्ट केवल उसी सेवा को जाता है। इस कंप्यूटर पर Ollama या LM Studio के साथ कुछ भी बाहर नहीं जाता।"
@@ -3874,5 +3862,14 @@
   },
   "categories.note.labels": {
     "message": "Gmail में श्रेणियों की जगह लेबल होते हैं। वे फ़ोल्डरों में हैं।"
+  },
+  "account.settings.title": {
+    "message": "खाता सेटिंग"
+  },
+  "rail.menu.account_settings": {
+    "message": "खाता सेटिंग…"
+  },
+  "rules.page": {
+    "message": "नियम"
   }
 }

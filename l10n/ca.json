@@ -290,9 +290,6 @@
   "account.manager.add_shared": {
     "message": "Afegeix una bústia compartida…"
   },
-  "account.manager.auto_reply": {
-    "message": "Respostes automàtiques…"
-  },
   "account.manager.close": {
     "message": "Tanca"
   },
@@ -316,9 +313,6 @@
   },
   "account.manager.remove": {
     "message": "Elimina…"
-  },
-  "account.manager.rules": {
-    "message": "Regles…"
   },
   "account.manager.samples": {
     "message": "Es mostren comptes d’exemple fins que n’afegeixis els teus."
@@ -2645,9 +2639,6 @@
   "rules.cancel": {
     "message": "Cancel·la"
   },
-  "rules.close": {
-    "message": "Tanca"
-  },
   "rules.delete": {
     "message": "Suprimeix"
   },
@@ -2767,9 +2758,6 @@
   },
   "rules.summary.to": {
     "message": "El destinatari conté «{text}»"
-  },
-  "rules.title": {
-    "message": "Regles de {account}"
   },
   "settings.ai.hint": {
     "message": "Desactivada fins que l’activis. Tria el servei d’IA i enganxa la clau d’API del teu compte; llavors es llisten els seus models. El text només va a aquest servei. Amb Ollama o LM Studio en aquest ordinador, no en surt res."
@@ -3874,5 +3862,14 @@
   },
   "categories.note.labels": {
     "message": "El Gmail té etiquetes en lloc de categories. Són entre les carpetes."
+  },
+  "account.settings.title": {
+    "message": "Configuració del compte"
+  },
+  "rail.menu.account_settings": {
+    "message": "Configuració del compte…"
+  },
+  "rules.page": {
+    "message": "Regles"
   }
 }

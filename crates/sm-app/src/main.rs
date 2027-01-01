@@ -25,6 +25,7 @@ mod glide;
 mod list;
 mod reading;
 use crate::html_view::HtmlHost;
+use account_pages::AccountPage;
 use sm_core::{conversations, dates, folder_tree, list_filter, respond, t, wide_search};
 mod account_dialog;
 mod account_icon;
@@ -272,6 +273,7 @@ struct MailWindow {
     settings: Settings,
     marking: Option<Task<()>>,
     settings_page: usize,
+    account_page: AccountPage,
     // Content coming in: count, from how far left, for how long.
     entering: (usize, f32, std::time::Duration),
     // The last mail drawn whole, kept up while the next one lays out.
@@ -404,6 +406,7 @@ actions!(
         OpenSettings,
         ManageAccounts,
         AddAccount,
+        OpenAccountSettings,
         EditRules,
         AboutApp,
         ShowShortcuts,
@@ -728,6 +731,7 @@ impl MailWindow {
             settings,
             marking: None,
             settings_page: 0,
+            account_page: AccountPage::Account,
             entering: (0, 0., glide::VIEW),
             last_read: RefCell::default(),
             holding: Cell::default(),
@@ -774,7 +778,8 @@ impl MailWindow {
         let settings = Ok(self.settings.clone());
         let start = Start { engine, accounts, configs, events, banner, settings, profile, vault, opened: Opened::Open };
         let old = std::mem::replace(self, MailWindow::new(start, window, cx));
-        (self.composers, self.composed, self.settings_page) = (old.composers, old.composed, old.settings_page);
+        (self.composers, self.composed) = (old.composers, old.composed);
+        (self.settings_page, self.account_page) = (old.settings_page, old.account_page);
         (self.reminded, self.reminder_snoozes) = (old.reminded, old.reminder_snoozes);
         (self.outbox, self.going, self.collected) = (old.outbox, old.going, old.collected);
         self.answers = old.answers;
@@ -1505,7 +1510,12 @@ impl Render for MailWindow {
             )
             .on_action(cx.listener(|this, _: &AccountSwitcher, window, cx| this.toggle_switcher(window, cx)))
             .on_action(cx.listener(|this, _: &AddAccount, window, cx| this.edit_account(None, window, cx)))
-            .on_action(cx.listener(|this, _: &EditRules, window, cx| this.edit_rules(this.selected.0, window, cx)))
+            .on_action(cx.listener(|this, _: &OpenAccountSettings, window, cx| {
+                this.open_account_settings(this.selected.0, window, cx)
+            }))
+            .on_action(cx.listener(|this, _: &EditRules, window, cx| {
+                this.open_account_page(this.selected.0, AccountPage::Rules, window, cx)
+            }))
             .on_action(cx.listener(|_, _: &AboutApp, window, cx| about_dialog::open(window, cx)))
             .on_action(cx.listener(|this, menus::Run(command): &menus::Run, window, cx| this.run(*command, window, cx)))
             .on_action(cx.listener(|_, _: &ShowShortcuts, window, cx| shortcuts_dialog::open(window, cx)))

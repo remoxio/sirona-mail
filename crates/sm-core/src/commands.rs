@@ -47,6 +47,7 @@ pub enum Command {
     Ahead,
     SendReceive,
     Accounts,
+    AccountSettings,
     AddAccount,
     Rules,
     Shortcuts,
@@ -138,7 +139,10 @@ pub const MENUS: [(&str, Items); 8] = [
             Some(Ahead),
         ],
     ),
-    ("menu.tools", &[Some(SendReceive), None, Some(Accounts), Some(AddAccount), None, Some(Rules)]),
+    (
+        "menu.tools",
+        &[Some(SendReceive), None, Some(Accounts), Some(AddAccount), Some(AccountSettings), None, Some(Rules)],
+    ),
     ("menu.help", &[Some(Shortcuts), Some(About)]),
 ];
 
@@ -160,7 +164,7 @@ pub const RIBBON: [(&str, &[Group]); 4] = [
         "menu.tools",
         &[
             ("ribbon.send_receive", &[SendReceive]),
-            ("ribbon.accounts", &[Accounts, AddAccount]),
+            ("ribbon.accounts", &[Accounts, AddAccount, AccountSettings]),
             ("ribbon.mail", &[Rules]),
             ("ribbon.options", &[Settings]),
         ],
@@ -219,6 +223,7 @@ pub fn label(command: Command) -> String {
         Ahead => crate::t!("command.ahead"),
         Accounts => crate::t!("rail.menu.accounts"),
         AddAccount => crate::t!("rail.menu.add_account"),
+        AccountSettings => crate::t!("rail.menu.account_settings"),
         Rules => crate::t!("rail.menu.rules"),
         Shortcuts => crate::t!("rail.menu.shortcuts"),
         About => crate::t!("rail.menu.about"),

@@ -290,9 +290,6 @@
   "account.manager.add_shared": {
     "message": "Thêm hộp thư dùng chung…"
   },
-  "account.manager.auto_reply": {
-    "message": "Trả lời tự động…"
-  },
   "account.manager.close": {
     "message": "Đóng"
   },
@@ -316,9 +313,6 @@
   },
   "account.manager.remove": {
     "message": "Xóa…"
-  },
-  "account.manager.rules": {
-    "message": "Quy tắc…"
   },
   "account.manager.samples": {
     "message": "Các tài khoản mẫu được hiển thị cho đến khi bạn thêm tài khoản của mình."
@@ -2645,9 +2639,6 @@
   "rules.cancel": {
     "message": "Hủy"
   },
-  "rules.close": {
-    "message": "Đóng"
-  },
   "rules.delete": {
     "message": "Xóa"
   },
@@ -2767,9 +2758,6 @@
   },
   "rules.summary.to": {
     "message": "Người nhận chứa “{text}”"
-  },
-  "rules.title": {
-    "message": "Quy tắc cho {account}"
   },
   "settings.ai.hint": {
     "message": "Tắt cho đến khi được bật. Chọn dịch vụ AI và dán khóa API từ tài khoản của bạn tại đó; các mô hình sẽ được liệt kê. Văn bản chỉ gửi đến dịch vụ đó. Với Ollama hoặc LM Studio trên máy tính này, không có gì rời khỏi máy."
@@ -3874,5 +3862,14 @@
   },
   "categories.note.labels": {
     "message": "Gmail dùng nhãn thay cho danh mục. Nhãn nằm trong các thư mục."
+  },
+  "account.settings.title": {
+    "message": "Cài đặt tài khoản"
+  },
+  "rail.menu.account_settings": {
+    "message": "Cài đặt tài khoản…"
+  },
+  "rules.page": {
+    "message": "Quy tắc"
   }
 }

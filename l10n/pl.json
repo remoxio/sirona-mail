@@ -290,9 +290,6 @@
   "account.manager.add_shared": {
     "message": "Dodaj udostępnioną skrzynkę…"
   },
-  "account.manager.auto_reply": {
-    "message": "Odpowiedzi automatyczne…"
-  },
   "account.manager.close": {
     "message": "Zamknij"
   },
@@ -316,9 +313,6 @@
   },
   "account.manager.remove": {
     "message": "Usuń…"
-  },
-  "account.manager.rules": {
-    "message": "Reguły…"
   },
   "account.manager.samples": {
     "message": "Dopóki nie dodasz własnych, wyświetlane są konta przykładowe."
@@ -2645,9 +2639,6 @@
   "rules.cancel": {
     "message": "Anuluj"
   },
-  "rules.close": {
-    "message": "Zamknij"
-  },
   "rules.delete": {
     "message": "Usuń"
   },
@@ -2767,9 +2758,6 @@
   },
   "rules.summary.to": {
     "message": "Do zawiera „{text}”"
-  },
-  "rules.title": {
-    "message": "Reguły konta {account}"
   },
   "settings.ai.hint": {
     "message": "Wyłączone, dopóki nie włączysz. Wybierz usługę AI i wklej klucz API ze swojego konta w niej; potem pojawi się lista jej modeli. Tekst trafia tylko do tej usługi. Z Ollama lub LM Studio na tym komputerze nic go nie opuszcza."
@@ -3874,5 +3862,14 @@
   },
   "categories.note.labels": {
     "message": "Gmail ma etykiety zamiast kategorii. Są wśród folderów."
+  },
+  "account.settings.title": {
+    "message": "Ustawienia konta"
+  },
+  "rail.menu.account_settings": {
+    "message": "Ustawienia konta…"
+  },
+  "rules.page": {
+    "message": "Reguły"
   }
 }

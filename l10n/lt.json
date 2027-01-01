@@ -290,9 +290,6 @@
   "account.manager.add_shared": {
     "message": "Pridėti bendrai naudojamą pašto dėžutę…"
   },
-  "account.manager.auto_reply": {
-    "message": "Automatiniai atsakymai…"
-  },
   "account.manager.close": {
     "message": "Uždaryti"
   },
@@ -316,9 +313,6 @@
   },
   "account.manager.remove": {
     "message": "Šalinti…"
-  },
-  "account.manager.rules": {
-    "message": "Taisyklės…"
   },
   "account.manager.samples": {
     "message": "Kol nepridėsite savų, rodomos pavyzdinės paskyros."
@@ -2645,9 +2639,6 @@
   "rules.cancel": {
     "message": "Atšaukti"
   },
-  "rules.close": {
-    "message": "Uždaryti"
-  },
   "rules.delete": {
     "message": "Ištrinti"
   },
@@ -2767,9 +2758,6 @@
   },
   "rules.summary.to": {
     "message": "Gavėjo lauke yra „{text}“"
-  },
-  "rules.title": {
-    "message": "{account} taisyklės"
   },
   "settings.ai.hint": {
     "message": "Išjungta, kol neįjungsite. Pasirinkite DI paslaugą ir įklijuokite API raktą iš savo paskyros joje; tada bus pateikti jos modeliai. Tekstas siunčiamas tik tai paslaugai. Naudojant Ollama ar LM Studio šiame kompiuteryje, niekas jo nepalieka."
@@ -3874,5 +3862,14 @@
   },
   "categories.note.labels": {
     "message": "„Gmail“ vietoj kategorijų turi etiketes. Jos yra tarp aplankų."
+  },
+  "account.settings.title": {
+    "message": "Paskyros nustatymai"
+  },
+  "rail.menu.account_settings": {
+    "message": "Paskyros nustatymai…"
+  },
+  "rules.page": {
+    "message": "Taisyklės"
   }
 }

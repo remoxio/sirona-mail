@@ -290,9 +290,6 @@
   "account.manager.add_shared": {
     "message": "新增共用信箱…"
   },
-  "account.manager.auto_reply": {
-    "message": "自動回覆…"
-  },
   "account.manager.close": {
     "message": "關閉"
   },
@@ -316,9 +313,6 @@
   },
   "account.manager.remove": {
     "message": "移除…"
-  },
-  "account.manager.rules": {
-    "message": "規則…"
   },
   "account.manager.samples": {
     "message": "在您新增自己的帳戶之前，會顯示範例帳戶。"
@@ -2645,9 +2639,6 @@
   "rules.cancel": {
     "message": "取消"
   },
-  "rules.close": {
-    "message": "關閉"
-  },
   "rules.delete": {
     "message": "刪除"
   },
@@ -2767,9 +2758,6 @@
   },
   "rules.summary.to": {
     "message": "收件者包含「{text}」"
-  },
-  "rules.title": {
-    "message": "{account} 的規則"
   },
   "settings.ai.hint": {
     "message": "開啟前為停用狀態。請選擇您的 AI 服務，並貼上該服務帳戶的 API 金鑰；接著會列出其模型。文字只會傳送給該服務。若使用本機的 Ollama 或 LM Studio，任何內容都不會離開電腦。"
@@ -3874,5 +3862,14 @@
   },
   "categories.note.labels": {
     "message": "Gmail 使用標籤而非類別。它們在資料夾中。"
+  },
+  "account.settings.title": {
+    "message": "帳戶設定"
+  },
+  "rail.menu.account_settings": {
+    "message": "帳戶設定…"
+  },
+  "rules.page": {
+    "message": "規則"
   }
 }

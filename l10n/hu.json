@@ -299,9 +299,6 @@
   "account.manager.add_shared": {
     "message": "Megosztott postafiók hozzáadása…"
   },
-  "account.manager.auto_reply": {
-    "message": "Automatikus válaszok…"
-  },
   "account.manager.close": {
     "message": "Bezárás"
   },
@@ -325,9 +322,6 @@
   },
   "account.manager.remove": {
     "message": "Eltávolítás…"
-  },
-  "account.manager.rules": {
-    "message": "Szabályok…"
   },
   "account.manager.samples": {
     "message": "Amíg nem adsz hozzá sajátot, mintafiókok látszanak."
@@ -2657,9 +2651,6 @@
   "rules.cancel": {
     "message": "Mégse"
   },
-  "rules.close": {
-    "message": "Bezárás"
-  },
   "rules.delete": {
     "message": "Törlés"
   },
@@ -2779,9 +2770,6 @@
   },
   "rules.summary.to": {
     "message": "Címzett tartalmazza: „{text}”"
-  },
-  "rules.title": {
-    "message": "Szabályok – {account}"
   },
   "settings.ai.hint": {
     "message": "Bekapcsolásig ki van kapcsolva. Válaszd ki az AI-szolgáltatásodat, és másold be az ottani fiókod API-kulcsát; ezután megjelennek a modelljei. Szöveg csak ehhez a szolgáltatáshoz megy. Gépen futó Ollamával vagy LM Studióval semmi nem hagyja el a gépet."
@@ -3886,5 +3874,14 @@
   },
   "categories.note.labels": {
     "message": "A Gmailben kategóriák helyett címkék vannak. Ezek a mappák között találhatók."
+  },
+  "account.settings.title": {
+    "message": "Fiókbeállítások"
+  },
+  "rail.menu.account_settings": {
+    "message": "Fiókbeállítások…"
+  },
+  "rules.page": {
+    "message": "Szabályok"
   }
 }

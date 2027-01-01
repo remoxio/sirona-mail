@@ -290,9 +290,6 @@
   "account.manager.add_shared": {
     "message": "Freigegebenes Postfach hinzufügen…"
   },
-  "account.manager.auto_reply": {
-    "message": "Automatische Antworten…"
-  },
   "account.manager.close": {
     "message": "Schließen"
   },
@@ -316,9 +313,6 @@
   },
   "account.manager.remove": {
     "message": "Entfernen…"
-  },
-  "account.manager.rules": {
-    "message": "Regeln…"
   },
   "account.manager.samples": {
     "message": "Beispielkonten werden angezeigt, bis Sie eigene hinzufügen."
@@ -2645,9 +2639,6 @@
   "rules.cancel": {
     "message": "Abbrechen"
   },
-  "rules.close": {
-    "message": "Schließen"
-  },
   "rules.delete": {
     "message": "Löschen"
   },
@@ -2767,9 +2758,6 @@
   },
   "rules.summary.to": {
     "message": "An enthält „{text}“"
-  },
-  "rules.title": {
-    "message": "Regeln für {account}"
   },
   "settings.ai.hint": {
     "message": "Deaktiviert, bis Sie es einschalten. Wählen Sie Ihren KI-Dienst und fügen Sie den API-Schlüssel aus Ihrem dortigen Konto ein; seine Modelle werden dann aufgelistet. Text geht nur an diesen Dienst. Mit Ollama oder LM Studio auf diesem Computer verlässt nichts den Computer."
@@ -3874,5 +3862,14 @@
   },
   "categories.note.labels": {
     "message": "Gmail hat Labels statt Kategorien. Sie stehen bei den Ordnern."
+  },
+  "account.settings.title": {
+    "message": "Kontoeinstellungen"
+  },
+  "rail.menu.account_settings": {
+    "message": "Kontoeinstellungen…"
+  },
+  "rules.page": {
+    "message": "Regeln"
   }
 }

@@ -290,9 +290,6 @@
   "account.manager.add_shared": {
     "message": "Dodaj nabiralnik v skupni rabi …"
   },
-  "account.manager.auto_reply": {
-    "message": "Samodejni odgovori …"
-  },
   "account.manager.close": {
     "message": "Zapri"
   },
@@ -316,9 +313,6 @@
   },
   "account.manager.remove": {
     "message": "Odstrani …"
-  },
-  "account.manager.rules": {
-    "message": "Pravila …"
   },
   "account.manager.samples": {
     "message": "Dokler ne dodate svojih računov, so prikazani vzorčni."
@@ -2645,9 +2639,6 @@
   "rules.cancel": {
     "message": "Prekliči"
   },
-  "rules.close": {
-    "message": "Zapri"
-  },
   "rules.delete": {
     "message": "Izbriši"
   },
@@ -2767,9 +2758,6 @@
   },
   "rules.summary.to": {
     "message": "Za vsebuje »{text}«"
-  },
-  "rules.title": {
-    "message": "Pravila za {account}"
   },
   "settings.ai.hint": {
     "message": "Izklopljeno, dokler ne vklopite. Izberite storitev AI in prilepite ključ API iz svojega računa pri njej; nato so navedeni njeni modeli. Besedilo gre samo tej storitvi. Z Ollama ali LM Studio v tem računalniku ga nič ne zapusti."
@@ -3874,5 +3862,14 @@
   },
   "categories.note.labels": {
     "message": "Gmail ima namesto kategorij oznake. Najdete jih med mapami."
+  },
+  "account.settings.title": {
+    "message": "Nastavitve računa"
+  },
+  "rail.menu.account_settings": {
+    "message": "Nastavitve računa …"
+  },
+  "rules.page": {
+    "message": "Pravila"
   }
 }

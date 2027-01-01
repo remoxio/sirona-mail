@@ -440,7 +440,7 @@ impl MailWindow {
                 .menu(sm_core::t!("rail.menu.accounts"), Box::new(ManageAccounts))
                 .menu(sm_core::t!("rail.menu.add_account"), Box::new(AddAccount))
                 .separator()
-                .menu(sm_core::t!("rail.menu.rules"), Box::new(EditRules))
+                .menu(sm_core::t!("rail.menu.account_settings"), Box::new(OpenAccountSettings))
                 .menu(sm_core::t!("rail.menu.settings"), Box::new(OpenSettings))
                 .separator()
                 .menu(sm_core::t!("rail.menu.shortcuts"), Box::new(ShowShortcuts))

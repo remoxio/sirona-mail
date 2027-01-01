@@ -12,7 +12,7 @@ use sm_core::t;
 use crate::session::View;
 use crate::{MailWindow, Status, VIEWS, account_dialog, view_title};
 
-const WIDTH: f32 = 900.;
+const WIDTH: f32 = 1000.;
 const NAME: f32 = 180.;
 const ROW: f32 = 36.;
 // A tick per tab, then Status and the row's menu.
@@ -22,14 +22,9 @@ const MORE: f32 = 36.;
 
 type Run = fn(&WeakEntity<MailWindow>, &str, &mut Window, &mut App);
 
-// An account's actions, in its row's menu and its rail button's.
+// In the account's row menu and its rail card's.
 fn actions(menu: PopupMenu, item: impl Fn(String, Run) -> PopupMenuItem) -> PopupMenu {
-    menu.item(item(t!("account.manager.edit"), edit))
-        .item(item(t!("account.manager.rules"), rules))
-        .item(item(t!("account.manager.auto_reply"), auto_reply))
-        .item(item(t!("account.manager.add_shared"), add_shared))
-        .separator()
-        .item(item(t!("account.manager.remove"), remove))
+    menu.item(item(t!("account.manager.edit"), edit)).item(item(t!("account.manager.remove"), remove))
 }
 
 impl MailWindow {
@@ -57,7 +52,10 @@ impl MailWindow {
     // Right click on an account in the rail.
     pub fn account_menu(&self, index: usize, menu: PopupMenu, mail: WeakEntity<Self>) -> PopupMenu {
         let Some(address) = self.accounts.get(index).map(|account| account.address.clone()) else { return menu };
-        actions(menu, |label, run| {
+        let (owner, own) = (mail.clone(), address.clone());
+        let settings = PopupMenuItem::new(t!("rail.menu.account_settings"))
+            .on_click(move |_, window, cx| settings(&owner, &own, window, cx));
+        actions(menu.item(settings).separator(), |label, run| {
             let (mail, address) = (mail.clone(), address.clone());
             PopupMenuItem::new(label).on_click(move |_, window, cx| {
                 let then = Some((address.clone(), run));
@@ -90,16 +88,8 @@ fn remove(mail: &WeakEntity<MailWindow>, address: &str, window: &mut Window, cx:
     over(mail, address, window, cx, |mail, index, window, cx| mail.ask_remove(index, window, cx));
 }
 
-fn rules(mail: &WeakEntity<MailWindow>, address: &str, window: &mut Window, cx: &mut App) {
-    over(mail, address, window, cx, |mail, index, window, cx| mail.edit_rules(index, window, cx));
-}
-
-fn auto_reply(mail: &WeakEntity<MailWindow>, address: &str, window: &mut Window, cx: &mut App) {
-    over(mail, address, window, cx, |mail, index, window, cx| mail.edit_auto_reply(index, window, cx));
-}
-
-fn add_shared(mail: &WeakEntity<MailWindow>, address: &str, window: &mut Window, cx: &mut App) {
-    over(mail, address, window, cx, |mail, index, window, cx| mail.add_shared(index, window, cx));
+fn settings(mail: &WeakEntity<MailWindow>, address: &str, window: &mut Window, cx: &mut App) {
+    over(mail, address, window, cx, |mail, index, window, cx| mail.open_account_settings(index, window, cx));
 }
 
 pub struct AccountManager {
@@ -302,7 +292,7 @@ impl Render for AccountManager {
         let button = |id: &'static str, icon: IconName, label: String| {
             crate::ribbon::sized(id).outline().icon(icon).label(label).disabled(at.is_none())
         };
-        let (picked_edit, picked_remove) = (picked.clone(), picked.clone());
+        let (picked_edit, picked_settings, picked_remove) = (picked.clone(), picked.clone(), picked.clone());
         let (up, down) = (picked.clone(), picked.clone());
         let step = |id, icon, label: String, address: Option<String>, down: bool, allowed: bool| {
             crate::ribbon::sized(id).outline().icon(icon).tooltip(label).disabled(!allowed).on_click(cx.listener(
@@ -313,6 +303,7 @@ impl Render for AccountManager {
             ))
         };
         let buttons = h_flex()
+            .flex_wrap()
             .gap_2()
             .child(
                 crate::ribbon::sized("add-account")
@@ -330,6 +321,13 @@ impl Render for AccountManager {
                     }
                 },
             )))
+            .child(button("account-settings", IconName::UserCog, t!("rail.menu.account_settings")).on_click(
+                cx.listener(move |this, _, window, cx| {
+                    if let Some(address) = &picked_settings {
+                        settings(&this.mail, address, window, cx);
+                    }
+                }),
+            ))
             .child(button("remove-account", IconName::Trash, t!("account.manager.remove")).on_click(cx.listener(
                 move |this, _, window, cx| {
                     if let Some(address) = &picked_remove {
@@ -369,9 +367,9 @@ impl Render for AccountManager {
                     let _ = this.mail.update(cx, |mail, cx| mail.receive_accounts(window, cx));
                 }),
             ))
-            .child(div().flex_1())
             .child(
                 crate::ribbon::sized("accounts-close")
+                    .ml_auto()
                     .outline()
                     .label(t!("account.manager.close"))
                     .min_w(px(80.))
