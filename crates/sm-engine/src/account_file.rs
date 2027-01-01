@@ -195,6 +195,24 @@ fn fill(table: &mut Table, account: &AccountConfig) {
     });
     let list: Array = subscriptions.collect();
     set(table, "subscriptions", (!list.is_empty()).then(|| value(list)));
+    let rules = account.rules.iter().map(|rule| {
+        let filled = |field: &str| Some(field).filter(|field| !field.is_empty()).and_then(text);
+        let on = |mark: bool| mark.then(|| true.into());
+        Value::InlineTable(inline_table([
+            ("name", filled(&rule.name)),
+            ("from", filled(&rule.from)),
+            ("to", filled(&rule.to)),
+            ("subject", filled(&rule.subject)),
+            ("attachment", on(rule.attachment)),
+            ("move_to", filled(&rule.move_to)),
+            ("read", on(rule.read)),
+            ("delete", on(rule.delete)),
+            ("flag", on(rule.flag)),
+            ("forward", filled(&rule.forward)),
+        ]))
+    });
+    let list: Array = rules.collect();
+    set(table, "rules", (!list.is_empty()).then(|| value(list)));
 }
 
 #[cfg(test)]
@@ -230,6 +248,20 @@ mod tests {
         (work.mail, work.contacts) = (false, false);
         work.signature = "Ada Weber\nSirona Ltd.".into();
         work.aliases = vec!["Ada <ada@work.example>".into(), "sales@work.example".into()];
+        let every = sm_core::Rule {
+            name: "All".into(),
+            from: "ada@".into(),
+            to: "team@".into(),
+            subject: "\"Q4\"".into(),
+            attachment: true,
+            move_to: "Projects".into(),
+            read: true,
+            delete: true,
+            flag: true,
+            forward: "bob@work.example".into(),
+            ..Default::default()
+        };
+        work.rules = vec![every, sm_core::Rule { subject: "news".into(), delete: true, ..Default::default() }];
         put_account(&profile, &work).unwrap();
         let accounts = load_accounts(&profile).unwrap();
         assert_eq!(accounts.iter().map(|account| account.icon.as_str()).collect::<Vec<_>>(), ["house", "briefcase"]);
@@ -237,6 +269,7 @@ mod tests {
         assert_eq!((services(&accounts[0]), services(&accounts[1])), ((false, true, false), (true, true, true)));
         assert_eq!(accounts[0].subscriptions, work.subscriptions);
         assert_eq!((&accounts[0].signature, &accounts[0].aliases), (&work.signature, &work.aliases));
+        assert_eq!(accounts[0].rules, work.rules);
         assert_eq!(accounts[1], home);
         let text = std::fs::read_to_string(profile.file("accounts.toml")).unwrap();
         assert!(text.starts_with("# my accounts"), "{text}");
