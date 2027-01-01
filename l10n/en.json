@@ -171,10 +171,6 @@
     "description": "Field label and column header",
     "message": "Email address"
   },
-  "account.field.aliases": {
-    "description": "Other addresses to send from",
-    "message": "Other addresses"
-  },
   "account.field.aliases.placeholder": {
     "description": "Add or edit account dialog",
     "message": "More addresses to send from, if any"
@@ -462,10 +458,6 @@
   "account.problem.address": {
     "description": "Add or edit account dialog",
     "message": "Enter the account's email address."
-  },
-  "account.problem.aliases": {
-    "description": "reason says what is wrong with the addresses",
-    "message": "Other addresses: {reason}"
   },
   "account.problem.caldav": {
     "description": "Add or edit account dialog",

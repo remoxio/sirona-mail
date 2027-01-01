@@ -119,9 +119,6 @@
   "account.field.address": {
     "message": "Mailadresse"
   },
-  "account.field.aliases": {
-    "message": "Andre adresser"
-  },
   "account.field.aliases.placeholder": {
     "message": "Flere adresser at sende fra, hvis der er nogen"
   },
@@ -337,9 +334,6 @@
   },
   "account.problem.address": {
     "message": "Indtast kontoens mailadresse."
-  },
-  "account.problem.aliases": {
-    "message": "Andre adresser: {reason}"
   },
   "account.problem.caldav": {
     "message": "Indtast kalenderserverens adresse, eller lad Kalender være slået fra."

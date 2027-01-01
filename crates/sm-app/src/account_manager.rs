@@ -24,48 +24,32 @@ type Run = fn(&WeakEntity<MailWindow>, &str, &mut Window, &mut App);
 
 // In the account's row menu and its rail card's.
 fn actions(menu: PopupMenu, item: impl Fn(String, Run) -> PopupMenuItem) -> PopupMenu {
-    menu.item(item(t!("account.manager.edit"), edit)).item(item(t!("account.manager.remove"), remove))
+    menu.item(item(t!("account.manager.edit"), edit))
+        .item(item(t!("rail.menu.account_settings"), settings))
+        .separator()
+        .item(item(t!("account.manager.remove"), remove))
 }
 
 impl MailWindow {
     pub fn manage_accounts(&mut self, window: &mut Window, cx: &mut Context<Self>) {
-        self.open_manager(None, window, cx);
-    }
-
-    // With `then`, its account chosen and its action open over the manager.
-    fn open_manager(&mut self, then: Option<(String, Run)>, window: &mut Window, cx: &mut Context<Self>) {
         let mail = cx.weak_entity();
-        let picked = match &then {
-            Some((address, _)) => Some(address.clone()),
-            None => self.accounts.get(self.selected.0).map(|account| account.address.clone()),
-        };
-        let build = move |owner, window: &mut Window, cx: &mut App| {
-            if let Some((address, run)) = then {
-                let mail = mail.clone();
-                window.defer(cx, move |window, cx| run(&mail, &address, window, cx));
-            }
-            cx.new(|cx| AccountManager::new(mail, owner, picked, cx))
-        };
+        let picked = self.accounts.get(self.selected.0).map(|account| account.address.clone());
+        let build =
+            move |owner, _: &mut Window, cx: &mut App| cx.new(|cx| AccountManager::new(mail, owner, picked, cx));
         dialog_window::show(t!("account.manager.title"), size(px(WIDTH), px(380.)), window, cx, build, |_, _, _| true);
     }
 
     // Right click on an account in the rail.
     pub fn account_menu(&self, index: usize, menu: PopupMenu, mail: WeakEntity<Self>) -> PopupMenu {
         let Some(address) = self.accounts.get(index).map(|account| account.address.clone()) else { return menu };
-        let (owner, own) = (mail.clone(), address.clone());
-        let settings = PopupMenuItem::new(t!("rail.menu.account_settings"))
-            .on_click(move |_, window, cx| settings(&owner, &own, window, cx));
-        actions(menu.item(settings).separator(), |label, run| {
+        actions(menu, |label, run| {
             let (mail, address) = (mail.clone(), address.clone());
-            PopupMenuItem::new(label).on_click(move |_, window, cx| {
-                let then = Some((address.clone(), run));
-                let _ = mail.update(cx, |mail, cx| mail.open_manager(then, window, cx));
-            })
+            PopupMenuItem::new(label).on_click(move |_, window, cx| run(&mail, &address, window, cx))
         })
     }
 }
 
-// Dialogs open over the manager.
+// Dialogs open over the window the menu is in.
 fn over(
     mail: &WeakEntity<MailWindow>,
     address: &str,
@@ -292,7 +276,7 @@ impl Render for AccountManager {
         let button = |id: &'static str, icon: IconName, label: String| {
             crate::ribbon::sized(id).outline().icon(icon).label(label).disabled(at.is_none())
         };
-        let (picked_edit, picked_settings, picked_remove) = (picked.clone(), picked.clone(), picked.clone());
+        let picked_remove = picked.clone();
         let (up, down) = (picked.clone(), picked.clone());
         let step = |id, icon, label: String, address: Option<String>, down: bool, allowed: bool| {
             crate::ribbon::sized(id).outline().icon(icon).tooltip(label).disabled(!allowed).on_click(cx.listener(
@@ -314,20 +298,6 @@ impl Render for AccountManager {
                         let _ = this.mail.update(cx, |mail, cx| mail.edit_account(None, window, cx));
                     })),
             )
-            .child(button("edit-account", IconName::Pencil, t!("account.manager.edit")).on_click(cx.listener(
-                move |this, _, window, cx| {
-                    if let Some(address) = &picked_edit {
-                        edit(&this.mail, address, window, cx);
-                    }
-                },
-            )))
-            .child(button("account-settings", IconName::UserCog, t!("rail.menu.account_settings")).on_click(
-                cx.listener(move |this, _, window, cx| {
-                    if let Some(address) = &picked_settings {
-                        settings(&this.mail, address, window, cx);
-                    }
-                }),
-            ))
             .child(button("remove-account", IconName::Trash, t!("account.manager.remove")).on_click(cx.listener(
                 move |this, _, window, cx| {
                     if let Some(address) = &picked_remove {

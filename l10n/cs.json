@@ -119,9 +119,6 @@
   "account.field.address": {
     "message": "E-mailová adresa"
   },
-  "account.field.aliases": {
-    "message": "Další adresy"
-  },
   "account.field.aliases.placeholder": {
     "message": "Další adresy pro odesílání, pokud nějaké máte"
   },
@@ -337,9 +334,6 @@
   },
   "account.problem.address": {
     "message": "Zadejte e-mailovou adresu účtu."
-  },
-  "account.problem.aliases": {
-    "message": "Další adresy: {reason}"
   },
   "account.problem.caldav": {
     "message": "Zadejte adresu serveru kalendáře, nebo nechte Kalendář vypnutý."

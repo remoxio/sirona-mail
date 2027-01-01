@@ -1,6 +1,7 @@
 // One account's settings, as its server has them: groups, their pages beside them.
 use gpui_kit::assets::IconName;
 use gpui_kit::component::button::ButtonVariants;
+use gpui_kit::component::input::{Input, InputEvent, InputState};
 use gpui_kit::component::{ActiveTheme, Disableable, Icon, StyledExt, WindowExt, h_flex, v_flex};
 use gpui_kit::prelude::FluentBuilder;
 use gpui_kit::*;
@@ -60,7 +61,9 @@ pub struct AccountSettings {
     signatures: Option<Entity<SignaturesPage>>,
     categories: Option<Entity<CategoriesPage>>,
     rules: Option<Entity<RulesPage>>,
-    _mail: Option<Subscription>,
+    alias: Entity<InputState>,
+    problem: Option<String>,
+    _watch: Vec<Subscription>,
 }
 
 // Left out where the server has nothing to set.
@@ -123,10 +126,30 @@ impl AccountSettings {
         window: &mut Window,
         cx: &mut Context<Self>,
     ) -> Self {
-        let watch = mail.upgrade().map(|mail| cx.observe(&mail, |_, _, cx| cx.notify()));
+        let alias = cx.new(|cx| InputState::new(window, cx).placeholder(t!("account.field.aliases.placeholder")));
+        let mut watch = vec![cx.subscribe_in(&alias, window, |this, _, event: &InputEvent, window, cx| match event {
+            InputEvent::PressEnter { .. } => this.add_aliases(window, cx),
+            InputEvent::Change => {
+                this.problem = None;
+                cx.notify();
+            }
+            _ => {}
+        })];
+        watch.extend(mail.upgrade().map(|mail| cx.observe(&mail, |_, _, cx| cx.notify())));
         // The opener is still at work on the main window.
         cx.defer_in(window, move |this, window, cx| this.show(page, window, cx));
-        Self { mail, address, page, auto_reply: None, signatures: None, categories: None, rules: None, _mail: watch }
+        Self {
+            mail,
+            address,
+            page,
+            auto_reply: None,
+            signatures: None,
+            categories: None,
+            rules: None,
+            alias,
+            problem: None,
+            _watch: watch,
+        }
     }
 
     // Asked each time the page is opened: it changes elsewhere too.
@@ -186,19 +209,74 @@ impl AccountSettings {
         }
     }
 
+    fn add_aliases(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        let typed = self.alias.read(cx).value().to_string();
+        let found = match sm_core::parse_addresses(&typed) {
+            Ok(found) => found,
+            Err(wrong) => {
+                self.problem = Some(t!("contacts.bad_address", address = wrong));
+                return cx.notify();
+            }
+        };
+        self.over(window, cx, |mail, account, window, cx| {
+            let known = mail.senders(account).into_iter().map(|(_, identity)| identity.address).collect();
+            let more = sm_core::unknown_addresses(found, known);
+            let more = more.iter().map(sm_core::respond::shown);
+            let address = mail.accounts[account].address.clone();
+            mail.change_config(&address, window, cx, |config| config.aliases.extend(more));
+        });
+        self.alias.update(cx, |input, cx| input.set_value("", window, cx));
+    }
+
     fn account(&self, cx: &mut Context<Self>) -> Div {
         let Some(mail) = self.mail.upgrade() else { return div() };
         let mail = mail.read(cx);
         let (muted, border) = (cx.theme().muted_foreground, cx.theme().border);
         let config = mail.configs.iter().find(|config| config.address == self.address);
         let known = mail.account_of(&self.address).and_then(|account| mail.identities.get(&account));
-        let addresses = known.into_iter().flatten().map(|identity| {
-            let name = Some(&identity.name).filter(|name| !name.is_empty());
+        let known = known.into_iter().flatten().map(|identity| (identity.address.clone(), identity.name.clone()));
+        let mut own: Vec<(String, String)> = known.collect();
+        if own.is_empty() {
+            own.push((self.address.clone(), String::new()));
+        }
+        let entry = |address: String, name: String| {
             line(border)
-                .child(div().flex_1().min_w_0().truncate().child(identity.address.clone()))
-                .children(name.map(|name| div().text_color(muted).child(name.clone())))
+                .child(div().flex_1().min_w_0().truncate().child(address))
+                .when(!name.is_empty(), |row| row.child(div().text_color(muted).child(name)))
+        };
+        let aliases = config.map(|config| config.aliases.clone()).unwrap_or_default();
+        let aliases = aliases.into_iter().enumerate().map(|(at, alias)| {
+            let mailbox = sm_core::parse_addresses(&alias).ok().and_then(|found| found.into_iter().next());
+            let (address, name) = mailbox.map_or((alias.clone(), String::new()), |one| (one.address, one.name));
+            entry(address, name).child(
+                crate::ribbon::sized(("alias-remove", at))
+                    .ghost()
+                    .icon(IconName::Trash)
+                    .tooltip(t!("composer.attachment.remove"))
+                    .on_click(cx.listener(move |this, _, window, cx| {
+                        let (address, alias) = (this.address.clone(), alias.clone());
+                        this.over(window, cx, |mail, _, window, cx| {
+                            mail.change_config(&address, window, cx, |config| {
+                                config.aliases.retain(|kept| *kept != alias)
+                            });
+                        })
+                    })),
+            )
         });
+        let aliases: Vec<Div> = aliases.collect();
+        let addresses = own.into_iter().map(|(address, name)| entry(address, name)).chain(aliases);
+        let addresses = addresses.enumerate().map(|(at, row)| row.when(at == 0, |row| row.border_t_0()));
         let addresses: Vec<Div> = addresses.collect();
+        let add = config.map(|_| {
+            h_flex().gap_2().child(div().flex_1().min_w_0().child(Input::new(&self.alias))).child(
+                crate::ribbon::sized("alias-add")
+                    .outline()
+                    .icon(IconName::Plus)
+                    .label(t!("shared.add"))
+                    .on_click(cx.listener(|this, _, window, cx| this.add_aliases(window, cx))),
+            )
+        });
+        let problem = self.problem.clone();
         v_flex()
             .gap_4()
             .child(
@@ -226,14 +304,14 @@ impl AccountSettings {
                         )
                     }),
             )
-            .when(!addresses.is_empty(), |page| {
-                page.child(
-                    v_flex()
-                        .gap_2()
-                        .child(div().font_medium().child(t!("account.page.addresses")))
-                        .child(boxed(border).children(addresses)),
-                )
-            })
+            .child(
+                v_flex()
+                    .gap_2()
+                    .child(div().font_medium().child(t!("account.page.addresses")))
+                    .child(boxed(border).children(addresses))
+                    .children(add)
+                    .children(problem.map(|text| div().text_color(cx.theme().danger).child(text))),
+            )
     }
 
     fn shared(&self, cx: &mut Context<Self>) -> Div {

@@ -263,10 +263,9 @@ enum Field {
     Username,
     Caldav,
     Carddav,
-    Aliases,
 }
 
-const FIELD_COUNT: usize = Field::Aliases as usize + 1;
+const FIELD_COUNT: usize = Field::Carddav as usize + 1;
 
 impl MailWindow {
     // Sample accounts can't be edited.
@@ -467,9 +466,6 @@ impl AccountDialog {
                 Field::Username => (incoming.map(|(.., user)| user.clone()), t!("account.field.username.placeholder")),
                 Field::Caldav => (url(caldav), t!("account.field.caldav.placeholder")),
                 Field::Carddav => (url(carddav), t!("account.field.carddav.placeholder")),
-                Field::Aliases => {
-                    (account.map(|account| account.aliases.join(", ")), t!("account.field.aliases.placeholder"))
-                }
             }
         };
         let fields = std::array::from_fn(|at| {
@@ -716,17 +712,12 @@ impl AccountDialog {
                     self.editing.as_ref().map_or((true, true), |before| (before.calendar, before.contacts));
             }
         }
-        account.aliases = match sm_core::parse_addresses(&self.text(Field::Aliases, cx)) {
-            Ok(list) => list.iter().map(crate::respond::shown).collect(),
-            Err(problem) => return Err((FINISH, t!("account.problem.aliases", reason = problem))),
-        };
         if adding && !VIEWS.iter().any(|(view, ..)| self.usable(*view)) {
             return Err((SERVICES, t!("account.problem.no_service")));
         }
         let looks_only = self.editing.as_ref().is_some_and(|before| {
             let mut same = before.clone();
             (same.name, same.color, same.icon) = (account.name.clone(), account.color, account.icon.clone());
-            same.aliases = account.aliases.clone();
             same == account
         });
         Ok((account, password.clone(), !looks_only || !password.is_empty()))
@@ -1165,7 +1156,6 @@ const FIELDS: [Field; FIELD_COUNT] = [
     Field::Username,
     Field::Caldav,
     Field::Carddav,
-    Field::Aliases,
 ];
 
 fn row(label: impl Into<SharedString>, content: impl IntoElement) -> Div {
@@ -1312,7 +1302,6 @@ impl AccountDialog {
             .child(self.field(t!("account.field.sender"), Field::Sender))
             .child(row(t!("account.field.colour"), self.swatches(cx)))
             .child(row(t!("account.field.icon"), self.icons(cx)))
-            .child(self.field(t!("account.field.aliases"), Field::Aliases))
             .when(self.editing.is_none(), |page| {
                 page.child(row("", div().pt_2().text_xs().text_color(muted).whitespace_normal().child(note)))
             })

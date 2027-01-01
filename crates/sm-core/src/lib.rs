@@ -254,6 +254,16 @@ pub struct Mailbox {
     pub address: String,
 }
 
+// Those of `found` not in `known`, each once, in any case.
+pub fn unknown_addresses(found: Vec<Mailbox>, mut known: Vec<String>) -> Vec<Mailbox> {
+    let mut fresh = |mailbox: &Mailbox| {
+        let new = !known.iter().any(|address| address.eq_ignore_ascii_case(&mailbox.address));
+        known.push(mailbox.address.clone());
+        new
+    };
+    found.into_iter().filter(|mailbox| fresh(mailbox)).collect()
+}
+
 // Err holds the first invalid entry.
 pub fn parse_addresses(text: &str) -> std::result::Result<Vec<Mailbox>, String> {
     let mut entries = vec![String::new()];
@@ -1087,6 +1097,9 @@ mod tests {
             ])
         );
         assert_eq!(parse_addresses("  "), Ok(Vec::new()));
+        let typed = parse_addresses("Me@example.org, Sales <sales@example.org>, SALES@example.org").unwrap();
+        let new = unknown_addresses(typed, vec!["me@example.org".into()]);
+        assert_eq!(new, [Mailbox { name: "Sales".into(), address: "sales@example.org".into() }]);
         for wrong in ["ada", "ada@", "@example.com", "ada @example.com", "Ada <ada@example.com", "a@b.", "a<b@c.d>e"] {
             assert_eq!(parse_addresses(&format!("bob@example.org, {wrong}")), Err(wrong.to_string()), "{wrong}");
         }

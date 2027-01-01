@@ -119,9 +119,6 @@
   "account.field.address": {
     "message": "전자 메일 주소"
   },
-  "account.field.aliases": {
-    "message": "다른 주소"
-  },
   "account.field.aliases.placeholder": {
     "message": "보내기에 사용할 추가 주소(선택)"
   },
@@ -337,9 +334,6 @@
   },
   "account.problem.address": {
     "message": "계정의 전자 메일 주소를 입력하세요."
-  },
-  "account.problem.aliases": {
-    "message": "다른 주소: {reason}"
   },
   "account.problem.caldav": {
     "message": "일정 서버 주소를 입력하거나 일정을 꺼 두세요."

@@ -12,7 +12,7 @@ use gpui_kit::*;
 use gpui_look::dialogs::window as dialog_window;
 use gpui_look::dialogs::{Role, responses};
 use sm_core::{FolderRole, MessageSummary, Rule, t};
-use sm_engine::Command;
+use sm_engine::{AccountConfig, Command};
 
 use crate::mail_actions::Act;
 use crate::{MailWindow, folder_tree};
@@ -145,18 +145,29 @@ impl MailWindow {
         cx: &mut Context<Self>,
         change: impl FnOnce(&mut Vec<Rule>),
     ) {
-        let address = &self.accounts[account].address;
-        let Some(at) = self.configs.iter().position(|config| &config.address == address) else {
-            let note = Notification::warning(t!("rules.sample"));
-            return window.push_notification(note, cx);
-        };
+        let address = self.accounts[account].address.clone();
+        if !self.change_config(&address, window, cx, |config| change(&mut config.rules)) {
+            window.push_notification(Notification::warning(t!("rules.sample")), cx);
+        }
+    }
+
+    // False for a sample account, which has none.
+    pub fn change_config(
+        &mut self,
+        address: &str,
+        window: &mut Window,
+        cx: &mut Context<Self>,
+        change: impl FnOnce(&mut AccountConfig),
+    ) -> bool {
+        let Some(at) = self.configs.iter().position(|config| config.address == address) else { return false };
         let mut config = self.configs[at].clone();
-        change(&mut config.rules);
+        change(&mut config);
         match sm_engine::put_account(&self.profile, &config) {
             Ok(()) => self.configs[at] = config,
             Err(problem) => window.push_notification(Notification::error(problem), cx),
         }
         cx.notify();
+        true
     }
 
     // New Inbox mail meets the app's rules; `all` runs them on the whole list.

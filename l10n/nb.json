@@ -119,9 +119,6 @@
   "account.field.address": {
     "message": "E-postadresse"
   },
-  "account.field.aliases": {
-    "message": "Andre adresser"
-  },
   "account.field.aliases.placeholder": {
     "message": "Flere adresser å sende fra, om noen"
   },
@@ -337,9 +334,6 @@
   },
   "account.problem.address": {
     "message": "Skriv inn kontoens e-postadresse."
-  },
-  "account.problem.aliases": {
-    "message": "Andre adresser: {reason}"
   },
   "account.problem.caldav": {
     "message": "Skriv inn adressen til kalenderserveren, eller la Kalender være av."

@@ -119,9 +119,6 @@
   "account.field.address": {
     "message": "电子邮件地址"
   },
-  "account.field.aliases": {
-    "message": "其他地址"
-  },
   "account.field.aliases.placeholder": {
     "message": "其他发件地址（如有）"
   },
@@ -337,9 +334,6 @@
   },
   "account.problem.address": {
     "message": "请输入帐户的电子邮件地址。"
-  },
-  "account.problem.aliases": {
-    "message": "其他地址：{reason}"
   },
   "account.problem.caldav": {
     "message": "请输入日历服务器地址，或保持日历关闭。"

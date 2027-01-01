@@ -119,9 +119,6 @@
   "account.field.address": {
     "message": "メール アドレス"
   },
-  "account.field.aliases": {
-    "message": "その他のアドレス"
-  },
   "account.field.aliases.placeholder": {
     "message": "送信に使う追加のアドレス (任意)"
   },
@@ -337,9 +334,6 @@
   },
   "account.problem.address": {
     "message": "アカウントのメール アドレスを入力してください。"
-  },
-  "account.problem.aliases": {
-    "message": "その他のアドレス: {reason}"
   },
   "account.problem.caldav": {
     "message": "予定表サーバーのアドレスを入力するか、予定表をオフのままにしてください。"

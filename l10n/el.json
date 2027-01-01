@@ -119,9 +119,6 @@
   "account.field.address": {
     "message": "Διεύθυνση ηλεκτρονικού ταχυδρομείου"
   },
-  "account.field.aliases": {
-    "message": "Άλλες διευθύνσεις"
-  },
   "account.field.aliases.placeholder": {
     "message": "Επιπλέον διευθύνσεις αποστολής, αν υπάρχουν"
   },
@@ -337,9 +334,6 @@
   },
   "account.problem.address": {
     "message": "Πληκτρολογήστε τη διεύθυνση email του λογαριασμού."
-  },
-  "account.problem.aliases": {
-    "message": "Άλλες διευθύνσεις: {reason}"
   },
   "account.problem.caldav": {
     "message": "Πληκτρολογήστε τη διεύθυνση του διακομιστή ημερολογίου ή αφήστε το Ημερολόγιο ανενεργό."

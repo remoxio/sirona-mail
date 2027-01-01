@@ -119,9 +119,6 @@
   "account.field.address": {
     "message": "ที่อยู่อีเมล"
   },
-  "account.field.aliases": {
-    "message": "ที่อยู่อื่น"
-  },
   "account.field.aliases.placeholder": {
     "message": "ที่อยู่เพิ่มเติมสำหรับใช้ส่ง (ถ้ามี)"
   },
@@ -337,9 +334,6 @@
   },
   "account.problem.address": {
     "message": "ป้อนที่อยู่อีเมลของบัญชี"
-  },
-  "account.problem.aliases": {
-    "message": "ที่อยู่อื่น: {reason}"
   },
   "account.problem.caldav": {
     "message": "ป้อนที่อยู่เซิร์ฟเวอร์ปฏิทิน หรือปิดปฏิทินไว้"

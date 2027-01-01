@@ -119,9 +119,6 @@
   "account.field.address": {
     "message": "El. pašto adresas"
   },
-  "account.field.aliases": {
-    "message": "Kiti adresai"
-  },
   "account.field.aliases.placeholder": {
     "message": "Papildomi adresai, iš kurių siųsti, jei yra"
   },
@@ -337,9 +334,6 @@
   },
   "account.problem.address": {
     "message": "Įveskite paskyros el. pašto adresą."
-  },
-  "account.problem.aliases": {
-    "message": "Kiti adresai: {reason}"
   },
   "account.problem.caldav": {
     "message": "Įveskite kalendoriaus serverio adresą arba palikite kalendorių išjungtą."

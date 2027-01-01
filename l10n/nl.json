@@ -119,9 +119,6 @@
   "account.field.address": {
     "message": "E-mailadres"
   },
-  "account.field.aliases": {
-    "message": "Andere adressen"
-  },
   "account.field.aliases.placeholder": {
     "message": "Meer adressen om vanaf te verzenden, indien van toepassing"
   },
@@ -337,9 +334,6 @@
   },
   "account.problem.address": {
     "message": "Voer het e-mailadres van het account in."
-  },
-  "account.problem.aliases": {
-    "message": "Andere adressen: {reason}"
   },
   "account.problem.caldav": {
     "message": "Voer het adres van de agendaserver in, of laat Agenda uit."

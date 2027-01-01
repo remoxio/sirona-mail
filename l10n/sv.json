@@ -119,9 +119,6 @@
   "account.field.address": {
     "message": "E-postadress"
   },
-  "account.field.aliases": {
-    "message": "Andra adresser"
-  },
   "account.field.aliases.placeholder": {
     "message": "Fler adresser att skicka från, om det finns några"
   },
@@ -337,9 +334,6 @@
   },
   "account.problem.address": {
     "message": "Ange kontots e-postadress."
-  },
-  "account.problem.aliases": {
-    "message": "Andra adresser: {reason}"
   },
   "account.problem.caldav": {
     "message": "Ange kalenderserverns adress eller låt Kalender vara av."

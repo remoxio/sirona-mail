@@ -119,9 +119,6 @@
   "account.field.address": {
     "message": "E-posta adresi"
   },
-  "account.field.aliases": {
-    "message": "Diğer adresler"
-  },
   "account.field.aliases.placeholder": {
     "message": "Varsa, gönderim için başka adresler"
   },
@@ -337,9 +334,6 @@
   },
   "account.problem.address": {
     "message": "Hesabın e-posta adresini girin."
-  },
-  "account.problem.aliases": {
-    "message": "Diğer adresler: {reason}"
   },
   "account.problem.caldav": {
     "message": "Takvim sunucusunun adresini girin veya Takvim'i kapalı bırakın."

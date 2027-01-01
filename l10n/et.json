@@ -119,9 +119,6 @@
   "account.field.address": {
     "message": "Meiliaadress"
   },
-  "account.field.aliases": {
-    "message": "Muud aadressid"
-  },
   "account.field.aliases.placeholder": {
     "message": "Veel aadresse, millelt saata, kui neid on"
   },
@@ -337,9 +334,6 @@
   },
   "account.problem.address": {
     "message": "Sisesta konto meiliaadress."
-  },
-  "account.problem.aliases": {
-    "message": "Muud aadressid: {reason}"
   },
   "account.problem.caldav": {
     "message": "Sisesta kalendriserveri aadress või jäta Kalender välja lülitatuks."

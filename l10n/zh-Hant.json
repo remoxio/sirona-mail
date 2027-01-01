@@ -119,9 +119,6 @@
   "account.field.address": {
     "message": "電子郵件地址"
   },
-  "account.field.aliases": {
-    "message": "其他地址"
-  },
   "account.field.aliases.placeholder": {
     "message": "其他寄件地址（如有）"
   },
@@ -337,9 +334,6 @@
   },
   "account.problem.address": {
     "message": "請輸入帳戶的電子郵件地址。"
-  },
-  "account.problem.aliases": {
-    "message": "其他地址：{reason}"
   },
   "account.problem.caldav": {
     "message": "請輸入行事曆伺服器位址，或讓行事曆保持關閉。"

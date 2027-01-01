@@ -119,9 +119,6 @@
   "account.field.address": {
     "message": "Endereço de e-mail"
   },
-  "account.field.aliases": {
-    "message": "Outros endereços"
-  },
   "account.field.aliases.placeholder": {
     "message": "Mais endereços para envio, se houver"
   },
@@ -337,9 +334,6 @@
   },
   "account.problem.address": {
     "message": "Digite o endereço de e-mail da conta."
-  },
-  "account.problem.aliases": {
-    "message": "Outros endereços: {reason}"
   },
   "account.problem.caldav": {
     "message": "Digite o endereço do servidor de calendário ou deixe Calendário desativado."

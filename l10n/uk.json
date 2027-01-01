@@ -119,9 +119,6 @@
   "account.field.address": {
     "message": "Електронна адреса"
   },
-  "account.field.aliases": {
-    "message": "Інші адреси"
-  },
   "account.field.aliases.placeholder": {
     "message": "Інші адреси для надсилання, якщо є"
   },
@@ -337,9 +334,6 @@
   },
   "account.problem.address": {
     "message": "Введіть електронну адресу облікового запису."
-  },
-  "account.problem.aliases": {
-    "message": "Інші адреси: {reason}"
   },
   "account.problem.caldav": {
     "message": "Введіть адресу сервера календарів або залиште «Календар» вимкненим."

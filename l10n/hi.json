@@ -119,9 +119,6 @@
   "account.field.address": {
     "message": "ईमेल पता"
   },
-  "account.field.aliases": {
-    "message": "अन्य पते"
-  },
   "account.field.aliases.placeholder": {
     "message": "भेजने के लिए अन्य पते, यदि कोई हों"
   },
@@ -337,9 +334,6 @@
   },
   "account.problem.address": {
     "message": "खाते का ईमेल पता दर्ज करें।"
-  },
-  "account.problem.aliases": {
-    "message": "अन्य पते: {reason}"
   },
   "account.problem.caldav": {
     "message": "कैलेंडर सर्वर का पता दर्ज करें, या कैलेंडर बंद रहने दें।"

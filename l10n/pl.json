@@ -119,9 +119,6 @@
   "account.field.address": {
     "message": "Adres e-mail"
   },
-  "account.field.aliases": {
-    "message": "Inne adresy"
-  },
   "account.field.aliases.placeholder": {
     "message": "Inne adresy do wysyłania, jeśli są"
   },
@@ -337,9 +334,6 @@
   },
   "account.problem.address": {
     "message": "Wprowadź adres e-mail konta."
-  },
-  "account.problem.aliases": {
-    "message": "Inne adresy: {reason}"
   },
   "account.problem.caldav": {
     "message": "Wprowadź adres serwera kalendarza albo pozostaw Kalendarz wyłączony."

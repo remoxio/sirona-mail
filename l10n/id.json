@@ -119,9 +119,6 @@
   "account.field.address": {
     "message": "Alamat email"
   },
-  "account.field.aliases": {
-    "message": "Alamat lain"
-  },
   "account.field.aliases.placeholder": {
     "message": "Alamat lain untuk mengirim, jika ada"
   },
@@ -337,9 +334,6 @@
   },
   "account.problem.address": {
     "message": "Masukkan alamat email akun."
-  },
-  "account.problem.aliases": {
-    "message": "Alamat lain: {reason}"
   },
   "account.problem.caldav": {
     "message": "Masukkan alamat server kalender, atau biarkan Kalender nonaktif."

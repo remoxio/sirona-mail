@@ -119,9 +119,6 @@
   "account.field.address": {
     "message": "Indirizzo di posta elettronica"
   },
-  "account.field.aliases": {
-    "message": "Altri indirizzi"
-  },
   "account.field.aliases.placeholder": {
     "message": "Altri indirizzi da cui inviare, se presenti"
   },
@@ -337,9 +334,6 @@
   },
   "account.problem.address": {
     "message": "Immetti l’indirizzo di posta dell’account."
-  },
-  "account.problem.aliases": {
-    "message": "Altri indirizzi: {reason}"
   },
   "account.problem.caldav": {
     "message": "Immetti l’indirizzo del server del calendario oppure lascia il Calendario disattivato."

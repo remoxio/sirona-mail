@@ -119,9 +119,6 @@
   "account.field.address": {
     "message": "Địa chỉ email"
   },
-  "account.field.aliases": {
-    "message": "Địa chỉ khác"
-  },
   "account.field.aliases.placeholder": {
     "message": "Các địa chỉ khác để gửi thư, nếu có"
   },
@@ -337,9 +334,6 @@
   },
   "account.problem.address": {
     "message": "Nhập địa chỉ email của tài khoản."
-  },
-  "account.problem.aliases": {
-    "message": "Địa chỉ khác: {reason}"
   },
   "account.problem.caldav": {
     "message": "Nhập địa chỉ máy chủ lịch, hoặc để Lịch ở trạng thái tắt."

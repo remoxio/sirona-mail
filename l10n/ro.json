@@ -119,9 +119,6 @@
   "account.field.address": {
     "message": "Adresă de e-mail"
   },
-  "account.field.aliases": {
-    "message": "Alte adrese"
-  },
   "account.field.aliases.placeholder": {
     "message": "Alte adrese de pe care se poate trimite, dacă există"
   },
@@ -337,9 +334,6 @@
   },
   "account.problem.address": {
     "message": "Introduceți adresa de e-mail a contului."
-  },
-  "account.problem.aliases": {
-    "message": "Alte adrese: {reason}"
   },
   "account.problem.caldav": {
     "message": "Introduceți adresa serverului de calendar sau lăsați Calendar dezactivat."

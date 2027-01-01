@@ -119,9 +119,6 @@
   "account.field.address": {
     "message": "Adresa e-pošte"
   },
-  "account.field.aliases": {
-    "message": "Druge adrese"
-  },
   "account.field.aliases.placeholder": {
     "message": "Dodatne adrese za slanje, ako postoje"
   },
@@ -337,9 +334,6 @@
   },
   "account.problem.address": {
     "message": "Unesite adresu e-pošte računa."
-  },
-  "account.problem.aliases": {
-    "message": "Druge adrese: {reason}"
   },
   "account.problem.caldav": {
     "message": "Unesite adresu poslužitelja kalendara ili ostavite Kalendar isključen."

@@ -119,9 +119,6 @@
   "account.field.address": {
     "message": "Adreça electrònica"
   },
-  "account.field.aliases": {
-    "message": "Altres adreces"
-  },
   "account.field.aliases.placeholder": {
     "message": "Més adreces des d’on enviar, si n’hi ha"
   },
@@ -337,9 +334,6 @@
   },
   "account.problem.address": {
     "message": "Introdueix l’adreça electrònica del compte."
-  },
-  "account.problem.aliases": {
-    "message": "Altres adreces: {reason}"
   },
   "account.problem.caldav": {
     "message": "Introdueix l’adreça del servidor de calendari o deixa Calendari desactivat."
